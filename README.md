@@ -1,4 +1,5 @@
-# naturAlly - A smart financial advisor that will allow users to have an overview of as well as interact with their bank accounts from different institutions, insurances, contracts, and capital investments in a single location
+# naturAlly
+A smart financial advisor that will allow users to have an overview of as well as interact with their bank accounts from different institutions, insurances, contracts, and capital investments in a single location
 
 <p>
   <!-- iOS -->
