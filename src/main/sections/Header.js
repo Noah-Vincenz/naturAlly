@@ -20,7 +20,7 @@ export class Header extends React.Component {
             <View style={styles.headStyle}>
                 <Image
                     style={styles.logoStyle}
-                    source={ require('./img/beeone_logo.png')}
+                    source={ require('./img/naturAlly-logo.png')}
                 />
                 <Text 
                     style={styles.headText} 
