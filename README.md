@@ -1,6 +1,4 @@
 # naturAlly
-A smart financial advisor that will allow users to have an overview of as well as interact with their bank accounts from different institutions, insurances, contracts, and capital investments in a single location
-
 <p>
   <!-- iOS -->
   <a href="https://itunes.apple.com/app/apple-store/id982107779">
@@ -16,7 +14,7 @@ A smart financial advisor that will allow users to have an overview of as well a
   </a>
 </p>
 
-This is a prototype for a native mobile application that makes use of open banking.
+A smart financial advisor leveraging open banking that will allow users to have an overview of as well as interact with their bank accounts from different institutions, insurances, contracts, and capital investments in a single location
 
 Login                      |  View accounts            |  Add account              |  Create counterparty      |  Make payment
 :-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:
