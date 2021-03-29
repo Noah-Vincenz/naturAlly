@@ -14,7 +14,7 @@ export function SignInScreen({ navigation }) {
   
     return (
       <View style={styles.container}>
-        <Text style={styles.beeOne}>BeeOne</Text>
+        <Text style={styles.naturAlly}>naturAlly</Text>
         <View style={styles.textInputView}>
           <TextInput style={styles.textInput}
             placeholder="Username"
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
       alignItems: 'center',
       justifyContent: 'center'
     },
-    beeOne:{
+    naturAlly:{
       color: GREEN_PARIS,
       fontWeight: FONT_WEIGHT_BOLD,
       fontSize: FONT_SIZE_LOGO,
