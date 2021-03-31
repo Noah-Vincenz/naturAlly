@@ -22,7 +22,7 @@ import { PayScreen } from './finances/PayScreen.js';
 import { AccountInformationScreen } from './finances/AccountInformationScreen.js';
 import { StackActions } from '@react-navigation/native';
 import { ImpactScreen } from './ImpactScreen';
-import { SafeScreen } from './SafeScreen';
+import { DocsScreen } from './DocsScreen';
 import { AccountsScreen } from './AccountsScreen';
 import { HomeScreen } from './HomeScreen';
 import { MyContext } from '../util/Context';
@@ -34,7 +34,7 @@ const TransferStack = createStackNavigator();
 const PayStack = createStackNavigator();
 const FinancesStack = createStackNavigator();
 const ImpactStack = createStackNavigator();
-const SafeStack = createStackNavigator();
+const DocsStack = createStackNavigator();
 const GoalsStack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
@@ -191,18 +191,18 @@ const GoalsNavStack = () => {
   );
 }
 
-// Safe Screens
-const SafeNavStack = () => {
+// Docs Screens
+const DocsNavStack = () => {
   return (
-    <SafeStack.Navigator initialRouteName="Safe">
-      <SafeStack.Screen name="Safe" component={SafeScreen} options={{
+    <DocsStack.Navigator initialRouteName="Docs">
+      <DocsStack.Screen name="Docs" component={DocsScreen} options={{
         headerLeft: LeftHeader,
         headerRight: RightHeader,
         headerTitleStyle: {
           fontSize: FONT_SIZE_STANDARD_LARGE
         }
       }}/>
-    </SafeStack.Navigator>
+    </DocsStack.Navigator>
   );
 }
 
@@ -222,7 +222,7 @@ export function ScreensTabNavigator() {
             iconName = focused ? require('resources/img/impact.png') : require('resources/img/impact-gr.png');
           } else if (route.name == 'Goals') {
             iconName = focused ? require('resources/img/goals.png') : require('resources/img/goals-gr.png');
-          } else if (route.name == 'Safe') {
+          } else if (route.name == 'Docs') {
             iconName = focused ? require('resources/img/docs.png') : require('resources/img/docs-gr.png');
           }
           return <Image source={iconName} style={styles.tabIconImg}/>;
@@ -233,7 +233,7 @@ export function ScreensTabNavigator() {
       <Tab.Screen name="Finances" component={FinancesNavStack}/>
       <Tab.Screen name="Impact" component={ImpactNavStack}/>
       <Tab.Screen name="Goals" component={GoalsNavStack}/>
-      <Tab.Screen name="Safe" component={SafeNavStack}/>
+      <Tab.Screen name="Docs" component={DocsNavStack}/>
     </Tab.Navigator>
   );
 }
