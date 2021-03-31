@@ -65,7 +65,7 @@ export function AddAccountScreen({ navigation }) {
         {/* TODO: use onPress redirect to API's redirect URL to accept permission to access bank account data for 90 days> */}
         <Image
           style={styles.bankLogo}
-          source={getLogoSourcePath(item.id)}
+          source={getLogoSourcePath(item.id, true)}
         />
         <View style={styles.bankIdContainer}>
           <Text style={styles.accountContainerText}>{getRealBankName(item.id)}</Text>

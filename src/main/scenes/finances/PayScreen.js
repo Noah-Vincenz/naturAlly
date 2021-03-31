@@ -62,7 +62,7 @@ export function PayScreen({ route, navigation }) {
                         <View style={styles.accountContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(fromAccount.bank_id)}
+                                source={getLogoSourcePath(fromAccount.bank_id, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
                                 <Text style={styles.accountContainerTopText}>{fromAccount.label} ({getRealBankId(fromAccount.bank_id)})</Text>
