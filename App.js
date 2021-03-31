@@ -28,7 +28,7 @@ export default App = () => {
 
   useEffect(() => {
     const loadFonts = async () => {
-      Font.loadAsync({ Netto: require('./assets/fonts/netto.ttf')} )
+      Font.loadAsync({ Netto: require('./assets/fonts/nettoPro.ttf')} )
       .then(() => {
         const customTextProps = {
           style: {
