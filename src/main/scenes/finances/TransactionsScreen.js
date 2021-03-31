@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useReducer } from 'react';
 import { ActivityIndicator, StyleSheet, SectionList, Text, TextInput, View, TouchableOpacity, Image, Icon } from 'react-native';
-import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL } from 'resources/styles/typography';
+import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from '../../util/StorageHelper';
 import { base_url, joinPath, getTransactions } from '../../util/ObpApiUtils';
@@ -69,7 +69,7 @@ export function TransactionsScreen({ route, navigation }) {
                   {item.details.value.amount}{getCurrencySymbol(item.details.value.currency)}
               </Text>
               <Text style={[
-                styles.balanceDetail, 
+                styles.detailsText, 
                 item.details.new_balance.amount > 0 ? styles.amountDetailGreen :  styles.amountDetailRed, 
                 ]}>
                   {item.details.new_balance.amount}{getCurrencySymbol(item.details.new_balance.currency)}</Text>
@@ -131,10 +131,11 @@ const styles = StyleSheet.create({
       borderBottomWidth: 0.5,
       backgroundColor: WHITE,
       padding: '1%',
-      paddingVertical: '3%'
+      paddingVertical: '3%',
     },
     detailsText: {
-      color: GREY_DARK
+      color: GREY_DARK,
+      fontSize: FONT_SIZE_STANDARD_SMALL
     },
     descriptionDetail: {
       flex: 1.3,
@@ -148,7 +149,7 @@ const styles = StyleSheet.create({
     amountDetailGreen: {
       flex: 1,
       textAlign: 'right',
-      color: GREEN_STANDARD
+      color: GREEN_STANDARD,
     },
     balanceDetailRed: {
       flex: 1,
