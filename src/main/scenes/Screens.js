@@ -54,7 +54,7 @@ const RightHeader = () => {
   return (
     <TouchableOpacity style={styles.messagesButton}>
       <Image
-        source={require('resources/img/chat.png')}
+        source={require('resources/img/chat-copy.png')}
         style={styles.messagesButtonImg}
       />
     </TouchableOpacity>
