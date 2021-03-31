@@ -210,14 +210,8 @@ const SafeNavStack = () => {
 export function ScreensTabNavigator() {
   return (
     <Tab.Navigator initialRouteName="Finances" 
-      tabBarOptions={{
-        activeTintColor: GREEN_PARIS,
-        inactiveTintColor: GREY_LIGHT,
-        labelStyle: {
-          fontSize: FONT_SIZE_SMALL
-        },
-      }}
       screenOptions={({ route }) => ({
+        tabBarLabel:() => {return null},
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
           if (route.name == 'Home') {
@@ -264,7 +258,7 @@ const styles = StyleSheet.create({
     height: 40,
   },
   tabIconImg: {
-    marginTop: '1.5%',
+    marginTop: '2%',
     flex: 1,
     resizeMode: 'contain',
   }
