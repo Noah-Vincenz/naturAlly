@@ -62,7 +62,7 @@ export function TransferScreen({ route, navigation }) {
                         <View style={styles.accountContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(fromAccount.bank_id)}
+                                source={getLogoSourcePath(fromAccount.bank_id, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
                                 <Text style={styles.accountContainerTopText}>{fromAccount.label} ({fromAccount.bank_id})</Text>
@@ -100,7 +100,7 @@ export function TransferScreen({ route, navigation }) {
                         <View style={styles.accountContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(toAccount.bank_id)}
+                                source={getLogoSourcePath(toAccount.bank_id, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
                                 <Text style={styles.accountContainerTopText}>{toAccount.label} ({toAccount.bank_id})</Text>

@@ -1,14 +1,14 @@
-export function getLogoSourcePath(bankId) {
+export function getLogoSourcePath(bankId, large) {
     switch (bankId) {
-      case 'rbs': return require('resources/img/rbs-logo.png');
-      case 'hsbc-test': return require('resources/img/hsbc-logo.png');
-      case 'testowy_bank_id': return require('resources/img/db-logo.png');
-      case 'gh.29.us': return require('resources/img/db-logo.png');
-      case 'chase': return require('resources/img/hsbc-logo.png');
-      case 'test-bank': return require('resources/img/natwest-logo.png');
-      case 'nordea': return require('resources/img/lloyds-logo.png');
-      case 'nordeaab': return require('resources/img/revolut-logo.png');
-      default: return require('resources/img/rbs-logo.png');
+      case 'rbs': return large ? require('resources/img/rbs-logo-large.png') : require('resources/img/rbs-logo.png');
+      case 'hsbc-test': return large ? require('resources/img/hsbc-logo-large.png') : require('resources/img/hsbc-logo.png');
+      case 'testowy_bank_id': return large ? require('resources/img/db-logo-large.png') : require('resources/img/db-logo.png');
+      case 'gh.29.us': return large ? require('resources/img/db-logo-large.png') : require('resources/img/db-logo.png');
+      case 'chase': return large ? require('resources/img/hsbc-logo-large.png') : require('resources/img/hsbc-logo.png');
+      case 'test-bank': return large ? require('resources/img/natwest-logo-large.png') : require('resources/img/natwest-logo.png');
+      case 'nordea': return large ? require('resources/img/lloyds-logo-large.png') : require('resources/img/lloyds-logo.png');
+      case 'nordeaab': return large ? require('resources/img/revolut-logo-large.png') : require('resources/img/revolut-logo.png');
+      default: return large ? require('resources/img/rbs-logo-large.png') : require('resources/img/rbs-logo.png');
     }
 }
 
