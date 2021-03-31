@@ -26,7 +26,7 @@ export const GREEN_STANDARD = "#00b300"
 
 // green from light to dark
 export const GREEN_MINT = '#98fb98'
-export const GREEN_PARIS = '#50c878'
+export const GREEN_TARGETS = '#4d9f39'
 export const GREEN_KELLY = '#69ab68'
 export const GREEN_FOREST = '#508d4f'
 export const GREEN_SACRAMENTO = '#40713f'

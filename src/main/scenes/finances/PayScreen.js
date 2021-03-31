@@ -4,7 +4,7 @@ import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STA
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, initiateCounterPartyTransactionRequest, answerChallenge } from 'src/util/ObpApiUtils';
-import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, GREEN_PARIS, WHITE, BLACK, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
+import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, GREEN_TARGETS, WHITE, BLACK, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { RadioButton } from 'src/model/RadioButton.js';
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '85%',
         padding: '1.5%',
-        backgroundColor: GREEN_PARIS,
+        backgroundColor: GREEN_TARGETS,
         borderRadius: 20,
         marginVertical: '1%'
     },
