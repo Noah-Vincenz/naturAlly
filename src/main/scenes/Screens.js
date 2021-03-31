@@ -54,7 +54,7 @@ const RightHeader = () => {
   return (
     <TouchableOpacity style={styles.messagesButton}>
       <Image
-        source={require('resources/img/comu.png')}
+        source={require('resources/img/chat.png')}
         style={styles.messagesButtonImg}
       />
     </TouchableOpacity>
@@ -229,7 +229,7 @@ export function ScreensTabNavigator() {
           } else if (route.name == 'Goals') {
             iconName = focused ? require('resources/img/goals.png') : require('resources/img/goals-gr.png');
           } else if (route.name == 'Safe') {
-            iconName = focused ? require('resources/img/safe.png') : require('resources/img/safe-gr.png');
+            iconName = focused ? require('resources/img/docs.png') : require('resources/img/docs-gr.png');
           }
           return <Image source={iconName} style={styles.tabIconImg}/>;
         },
