@@ -4,11 +4,11 @@ import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resour
 import { WHITE, SECONDARY, GREEN_PARIS } from 'resources/styles/colours'
 import { GREY_LIGHT, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 
-export function SafeScreen({ navigation }) {
+export function DocsScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <View style={styles.mainContainer}>
-        <Text>...my safe</Text>
+        <Text>...my docs</Text>
       </View>
     </View>
   );
