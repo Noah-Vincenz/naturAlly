@@ -7,7 +7,7 @@ import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answ
 import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK } from 'resources/styles/colours';
 import { StackActions, useNavigation } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
-import { BLACK, GREEN_FOREST, GREEN_KELLY, GREEN_MINT, GREEN_PARIS, GREEN_SACRAMENTO, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
+import { BLACK, GREEN_FOREST, GREEN_KELLY, GREEN_MINT, GREEN_TARGETS, GREEN_SACRAMENTO, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { createCounterParty } from '../../util/ObpApiUtils';
 
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     },
     toggleButtonPressed: {
         flex: 1,
-        backgroundColor: GREEN_PARIS,
+        backgroundColor: GREEN_TARGETS,
         borderColor: GREEN_SACRAMENTO,
         borderRadius: 15,
         borderWidth: 1,
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '85%',
         padding: '1.5%',
-        backgroundColor: GREEN_PARIS,
+        backgroundColor: GREEN_TARGETS,
         borderRadius: 20,
         marginVertical: '1%'
     },
