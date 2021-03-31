@@ -3,7 +3,7 @@ import { Text, View, TextInput, TouchableOpacity, StyleSheet, Image } from 'reac
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
 import { WHITE, SECONDARY } from 'resources/styles/colours'
 import { MyContext } from '../util/Context';
-import { GREEN_MINT, GREEN_KELLY, GREEN_SACRAMENTO, GREEN_PARIS, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, BLUE_MEDIUM, BLUE_DARK, GREEN_FOREST, GREY_EXTRA_LIGHT } from '../resources/styles/colours';
+import { GREEN_MINT, GREEN_KELLY, GREEN_SACRAMENTO, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, BLUE_MEDIUM, BLUE_DARK, GREEN_FOREST, GREY_EXTRA_LIGHT } from '../resources/styles/colours';
 import { FONT_SIZE_STANDARD, FONT_SIZE_LOGO, FONT_SIZE_SMALL, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 
 export function SignInScreen({ navigation }) {
@@ -25,19 +25,21 @@ export function SignInScreen({ navigation }) {
             placeholder="Username"
             value={username}
             onChangeText={setUsername}
+            textContentType="oneTimeCode" // to hide password suggestion in keyboard
           />
         </View>
         <View style={styles.textInputView}>
-          <TextInput style={styles.textInput}
+          <TextInput style={[styles.textInput, styles.textInputPassword]}
             placeholder="Password"
             value={password}
             onChangeText={setPassword}
             secureTextEntry
+            textContentType="oneTimeCode" // to hide password suggestion in keyboard
           />
+          <TouchableOpacity style={styles.forgotButton}>
+            <Text style={styles.forgotButtonText}>Forgot Password</Text>
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity>
-          <Text style={styles.forgotButton}>Forgot Password?</Text>
-        </TouchableOpacity>
         {/* to be changed for PROD*/}
         {/* <TouchableOpacity style={styles.buttonStyles} onPress={() => signIn({ username, password })}> */}
         <TouchableOpacity style={styles.signInButton} onPress={() => signIn({ username: "REDACTED_TEST_EMAIL", password: "REDACTED_TEST_PASSWORD" })}>
@@ -55,12 +57,12 @@ const styles = StyleSheet.create({
       backgroundColor: GREY_EXTRA_LIGHT,
       flex: 1,
       alignItems: 'center',
-      justifyContent: 'center'
     },
     logoView: {
-      width: '80%',
-      height: '40%',
-      marginBottom: '8%'
+      width: '70%',
+      height: '30%',
+      marginTop: '30%',
+      marginBottom: '10%',
     },
     logoImg: {
       flex: 1,
@@ -69,22 +71,32 @@ const styles = StyleSheet.create({
       resizeMode: 'contain',
     },
     textInputView: {
-      width: '80%',
-      backgroundColor: GREEN_KELLY,
+      width: '85%',
+      backgroundColor: GREY_MEDIUM,
       borderRadius: 25,
       height: 50,
       marginBottom: '2%',
-      justifyContent: "center",
-      padding: '2%'
+      justifyContent: 'flex-start',
+      padding: '2%',
+      flexDirection: 'row'
     },
     textInput: {
-      color: GREEN_SACRAMENTO,
-      fontSize: FONT_SIZE_STANDARD
+      width: '100%',
+      color: GREY_DARK,
+      fontSize: FONT_SIZE_STANDARD,
+    },
+    textInputPassword: {
+      color: GREY_DARK,
+      fontSize: FONT_SIZE_STANDARD,
+      flex: 1.4
     },
     forgotButton: {
+      flex: 1,
+      alignSelf: 'center'
+    },
+    forgotButtonText: {
       color: WHITE,
       fontSize: FONT_SIZE_SMALL,
-      marginVertical: '2%'
     },
     buttonText: {
       color: WHITE,
@@ -93,10 +105,11 @@ const styles = StyleSheet.create({
       textAlign: 'center'
     },
     signInButton: {
+      marginTop: '5%',
       marginBottom: '2%',
       textAlign: 'center',
       padding: '2%',
-      backgroundColor: GREEN_PARIS,
+      backgroundColor: GREEN_TARGETS,
       width: '50%',
       borderRadius: 30,
     },

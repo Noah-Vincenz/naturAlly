@@ -9,7 +9,7 @@ import { AddCategoryScreen } from 'src/scenes/goals/AddCategoryScreen.js';
 import { GoalsScreen } from 'src/scenes/GoalsScreen.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from '../util/StorageHelper';
-import { GREEN_MINT, GREEN_PARIS, GREY_LIGHT } from 'resources/styles/colours';
+import { GREEN_MINT, GREEN_TARGETS, GREY_LIGHT } from 'resources/styles/colours';
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD } from 'resources/styles/typography';
 import { TransferScreen } from './finances/TransferScreen.js';
 import { DirectDebitsScreen } from './finances/DirectDebitsScreen.js';

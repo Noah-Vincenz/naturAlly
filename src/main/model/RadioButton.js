@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, TextInput } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { WHITE, GREY_DARK, GREY_EXTRA_LIGHT, GREY_LIGHT } from 'resources/styles/colours';
-import { GREEN_MINT, GREEN_PARIS } from '../resources/styles/colours';
+import { GREEN_MINT, GREEN_TARGETS } from '../resources/styles/colours';
 
 export const RadioButton = ({ onPress, selected, children }) => {
     return (
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
         height: '90%',
         width: '90%',
         borderRadius: 20,
-        backgroundColor: GREEN_PARIS
+        backgroundColor: GREEN_TARGETS
     },
     radioButtonText: {
         color: GREY_DARK,
