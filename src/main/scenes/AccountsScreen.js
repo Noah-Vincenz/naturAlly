@@ -70,7 +70,7 @@ export function AccountsScreen({ navigation }) {
                 <View style={styles.accountContainerTop}>
                   <Image
                   style={styles.bankLogo}
-                  source={getLogoSourcePath(item.bank_id)}
+                  source={getLogoSourcePath(item.bank_id, false)}
                   />
                   <View style={styles.labelAndBankIdContainer}>
                     <Text style={styles.accountContainerTopText}>{item.label} ({getRealBankId(item.bank_id)})</Text>
