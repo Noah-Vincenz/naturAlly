@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { Text, View, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
 import { WHITE, SECONDARY } from 'resources/styles/colours'
 import { MyContext } from '../util/Context';
@@ -14,7 +14,12 @@ export function SignInScreen({ navigation }) {
   
     return (
       <View style={styles.container}>
-        <Text style={styles.naturAlly}>naturAlly</Text>
+        <View style={styles.logoView}>
+          <Image
+            source={require('resources/img/naturAlly-logo-text.png')}
+            style={styles.logoImg}
+          />
+        </View>
         <View style={styles.textInputView}>
           <TextInput style={styles.textInput}
             placeholder="Username"
@@ -52,11 +57,16 @@ const styles = StyleSheet.create({
       alignItems: 'center',
       justifyContent: 'center'
     },
-    naturAlly:{
-      color: GREEN_PARIS,
-      fontWeight: FONT_WEIGHT_BOLD,
-      fontSize: FONT_SIZE_LOGO,
-      marginBottom: '10%'
+    logoView: {
+      width: '80%',
+      height: '40%',
+      marginBottom: '8%'
+    },
+    logoImg: {
+      flex: 1,
+      width: null,
+      height: null,
+      resizeMode: 'contain',
     },
     textInputView: {
       width: '80%',
