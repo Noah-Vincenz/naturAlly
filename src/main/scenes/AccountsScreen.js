@@ -89,7 +89,7 @@ export function AccountsScreen({ navigation }) {
                       fromAccount: item
                     }
                   })}>
-                  <Text style={styles.payTransferButtonText}>Pay</Text>
+                  <Text style={styles.payTransferButtonText}>PAY</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.payTransferButton} onPress={() => 
                   navigation.navigate('Transfer between accounts', { 
@@ -99,7 +99,7 @@ export function AccountsScreen({ navigation }) {
                       fromAccount: item
                     }
                   })}>
-                  <Text style={styles.payTransferButtonText}>Transfer</Text>
+                  <Text style={styles.payTransferButtonText}>TRANSFER</Text>
                 </TouchableOpacity>
               </View>
             </View>
