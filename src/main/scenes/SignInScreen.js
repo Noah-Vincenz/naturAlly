@@ -74,11 +74,13 @@ const styles = StyleSheet.create({
       width: '85%',
       backgroundColor: GREY_MEDIUM,
       borderRadius: 25,
+      borderWidth: 1,
+      borderColor: GREY_DARK,
       height: 50,
       marginBottom: '2%',
       justifyContent: 'flex-start',
       padding: '2%',
-      flexDirection: 'row'
+      flexDirection: 'row',
     },
     textInput: {
       width: '100%',
