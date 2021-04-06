@@ -1,6 +1,32 @@
 export const joinPath = (...paths) => paths.map(it=> it.replace(/^\/|\/$/g, '')).join('/')
 
-export const base_url = 'https://apisandbox.openbankproject.com'
+export const base_url = 'https://banksapi.io'
+
+export const getManagementAccessToken = async (consumerKey) => {
+    try {   
+        let response = await fetch(joinPath(base_url, '/auth/oauth2/token'), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Authorization': `Basic ${consumerKey}`
+            },
+            body: 
+                'grant_type=client_credentials'
+        });
+        let json = await response.json();
+        return json;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const getUserAccessToken = async (username, password, consumerKey) => {
+    try {   
+        let response = await fetch(joinPath(base_url, '/my/logins/direct'), {})
+    } catch (error) {
+        console.error(error);
+    }
+}
 
 export const login = async (username, password, consumerKey) => {
     try {   
