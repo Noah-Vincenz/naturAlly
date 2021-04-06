@@ -6,8 +6,8 @@ import { SplashScreen } from 'src/scenes/SplashScreen.js';
 import { StyleSheet, View, Alert } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { MyContext } from 'src/util/Context';
-import { ObpApiUtils } from 'src/util/ObpApiUtils.js';
-import { joinPath, base_url, login } from 'src/util/ObpApiUtils';
+import { BanksApiUtils } from 'src/util/BanksApiUtils.js';
+import { joinPath, base_url, login } from 'src/util/BanksApiUtils';
 import { reducer, initialState } from 'src/reducer.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper.js'
@@ -17,6 +17,7 @@ import { ScreensTabNavigator } from './src/main/scenes/Screens';
 import { setCustomTextInput, setCustomText } from 'react-native-global-props';
 import * as Font from 'expo-font';
 import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/styles/typography';
+import { getManagementAccessToken } from './src/main/util/BanksApiUtils';
 
 const Stack = createStackNavigator();
 
@@ -60,6 +61,13 @@ export default App = () => {
         console.log(`Login credentials submitted: ${data.username}, ${data.password}`)
         // send username and password to server and get token
         // persist token using `AsyncStorage`
+
+        getManagementAccessToken(consumerKey)
+        .then((json) => {
+          console.log(json.access_token);
+          console.log(json.tenant);
+        })
+        /*
         login(data.username, data.password, consumerKey)
         .then((json) => { 
           if (json.token == null || json.token == undefined || json.token == '') {
@@ -75,6 +83,7 @@ export default App = () => {
             dispatch({ type: 'SIGN_IN', obpToken: json.token }); 
           }
         })
+        */
         .catch((error) => console.error(error))
       },
       signOut: () => {
