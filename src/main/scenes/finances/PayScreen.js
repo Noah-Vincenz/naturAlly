@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, 
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from 'src/util/StorageHelper';
-import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, initiateCounterPartyTransactionRequest, answerChallenge } from 'src/util/ObpApiUtils';
+import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, initiateCounterPartyTransactionRequest, answerChallenge } from 'src/util/BanksApiUtils';
 import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, GREEN_TARGETS, WHITE, BLACK, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
