@@ -16,7 +16,7 @@ export function AddAccountScreen({ navigation }) {
   const columns = 2;
 
   useEffect(() => {
-    getAsyncStorage('obpToken')
+    getAsyncStorage('managementToken')
     .then((token) => {
       getBanks(token)
       .then((banks) => { 

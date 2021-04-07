@@ -20,7 +20,7 @@ export function PaySomeoneNewScreen({ route, navigation }) {
     const [routingAddress, setRoutingAddress] = useState('');
 
     const onCreateButtonPressed = () => {
-        getAsyncStorage('obpToken')
+        getAsyncStorage('managementToken')
         .then((token) => {
             /*
             the below ensures that the call is made with an existing OBP account
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '85%',
         padding: '1.5%',
-        backgroundColor: GREY_MEDIUM,
+        backgroundColor: GREY_LIGHT,
         borderRadius: 20,
         marginVertical: '1%'
     },

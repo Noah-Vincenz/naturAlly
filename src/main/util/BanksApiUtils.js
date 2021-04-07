@@ -1,3 +1,5 @@
+import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper.js'
+
 export const joinPath = (...paths) => paths.map(it=> it.replace(/^\/|\/$/g, '')).join('/')
 
 export const base_url = 'https://REDACTED_BANKS_HOST'
@@ -14,6 +16,7 @@ export const getManagementAccessToken = async (consumerKey) => {
                 'grant_type=client_credentials'
         });
         let json = await response.json();
+        setAsyncStorage('managementToken', json);
         return json;
     } catch (error) {
         console.error(error);
@@ -22,7 +25,38 @@ export const getManagementAccessToken = async (consumerKey) => {
 
 export const getUserAccessToken = async (username, password, consumerKey) => {
     try {   
-        let response = await fetch(joinPath(base_url, '/my/logins/direct'), {})
+        let response = await fetch(joinPath(base_url, '/auth/oauth2/token'), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Authorization': `Basic ${consumerKey}`
+            },
+            body: 
+                `grant_type=password&username=${username}&password=${password}`
+        });
+        let json = await response.json();
+        setAsyncStorage('userToken', json);
+        return json;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const createUser = async (managementAccessToken, tenant, usernameIn, passwordIn) => {
+    try {   
+        let response = await fetch(joinPath(base_url, `/auth/mgmt/v1/tenants/${tenant}/users`), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${managementAccessToken}`
+            },
+            body: JSON.stringify({
+                username: usernameIn,
+                password: passwordIn
+            })
+        });
+        let json = await response.json();
+        return json;
     } catch (error) {
         console.error(error);
     }
