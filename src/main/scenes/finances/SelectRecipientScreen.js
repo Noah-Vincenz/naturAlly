@@ -15,7 +15,7 @@ export function SelectRecipientScreen({ route, navigation }) {
     const [state, dispatch] = useReducer(selectRecipientReducer, initialState);
 
     const retrieveCounterParties = () => {
-        getAsyncStorage('obpToken')
+        getAsyncStorage('managementToken')
         .then((token) => {
             getCounterParties(fromAccount.bank_id, fromAccount.id, token)
             .then((counterParties) => {

@@ -1,22 +1,33 @@
 export const reducer = (prevState, action) => {
     switch (action.type) {
-      case 'RESTORE_TOKEN':
+      case 'RESTORE_MANAGEMENTTOKEN':
         return {
           ...prevState,
-          obpToken: action.obpToken,
+          managementToken: action.managementToken,
           isLoading: false,
         };
-      case 'SIGN_IN':
+      case 'RESTORE_USERTOKEN':
         return {
           ...prevState,
-          isSignout: false,
-          obpToken: action.obpToken,
+          userToken: action.userToken,
+          isLoading: false,
+        };
+      case 'SIGN_IN_MANAGEMENT':
+        return {
+          ...prevState,
+          managementToken: action.managementToken,
+        };
+      case 'SIGN_IN_USER':
+        return {
+          ...prevState,
+          userToken: action.userToken,
+          isSignout: false
         };
       case 'SIGN_OUT':
         return {
           ...prevState,
           isSignout: true,
-          obpToken: null,
+          managementToken: null,
         };
     }
 };
@@ -24,5 +35,6 @@ export const reducer = (prevState, action) => {
 export const initialState = {
     isLoading: true,
     isSignout: false,
-    obpToken: null,
+    managementToken: null,
+    userToken: null
 };
