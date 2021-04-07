@@ -42,10 +42,10 @@ export function SignInScreen({ navigation }) {
         </View>
         {/* to be changed for PROD*/}
         {/* <TouchableOpacity style={styles.buttonStyles} onPress={() => signIn({ username, password })}> */}
-        <TouchableOpacity style={styles.signInButton} onPress={() => signIn({ username: "REDACTED_SANDBOX_EMAIL", password: "REDACTED_SANDBOX_PWD" })}>
+        <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
           <Text style={styles.buttonText}>Sign in</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.signUpButton} onPress={() => signIn({ username: "REDACTED_SANDBOX_EMAIL", password: "REDACTED_SANDBOX_PWD" })}>
+        <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
           <Text style={styles.signUpButtonText}>Sign up</Text>
         </TouchableOpacity>
       </View>
@@ -116,14 +116,17 @@ const styles = StyleSheet.create({
       borderRadius: 30,
     },
     signUpButton: {
-      backgroundColor: GREY_MEDIUM,
+      backgroundColor: GREEN_TARGETS,
       textAlign: 'center',
       padding: '2%',
       width: '50%',
       borderRadius: 30,
     },
+    buttonDisabled: {
+      backgroundColor: GREY_LIGHT
+    },
     signUpButtonText: {
-      color: GREY_DARK,
+      color: WHITE,
       fontWeight: FONT_WEIGHT_REGULAR,
       fontSize: FONT_SIZE_STANDARD,
       textAlign: 'center',

@@ -186,7 +186,7 @@ export function PayScreen({ route, navigation }) {
 };
 
 function transfer(fromBankId, fromAccountId, counterPartyId, reference, amount) {
-    getAsyncStorage('obpToken')
+    getAsyncStorage('managementToken')
     .then((token) => {
         getChallengeTypes(fromBankId, fromAccountId, token)
         .then((challengeTypes) => {
@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '85%',
         padding: '1.5%',
-        backgroundColor: GREY_MEDIUM,
+        backgroundColor: GREY_LIGHT,
         borderRadius: 20,
         marginVertical: '1%'
     },

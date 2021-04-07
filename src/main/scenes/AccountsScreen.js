@@ -27,7 +27,7 @@ export function AccountsScreen({ navigation }) {
   // };
 
   const retrieveAccounts = () => {
-    getAsyncStorage('obpToken')
+    getAsyncStorage('managementToken')
     .then((token) => {
       getBankIdsAndAccountIdsAndAccountTypesAndRoutings(token)
       .then((bankIdsAndAccountIdsAndAccountTypesAndRoutings) => {
