@@ -17,13 +17,12 @@ import { ScreensTabNavigator } from './src/main/scenes/Screens';
 import { setCustomTextInput, setCustomText } from 'react-native-global-props';
 import * as Font from 'expo-font';
 import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/styles/typography';
-import { getManagementAccessToken } from './src/main/util/BanksApiUtils';
+import { getManagementAccessToken, getUserAccessToken } from './src/main/util/BanksApiUtils';
 
 const Stack = createStackNavigator();
 
 export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [obpToken, setToken] = useState('');
   const consumerKey = process.env['CONSUMER_KEY'];
   const [fontsLoading, setFontsLoading] = useState(true);
 
@@ -47,10 +46,19 @@ export default App = () => {
     // Fetch the token from storage then navigate to our appropriate place
     // the loading screen will be unmounted and thrown away
     const bootstrapAsync = async () => {
-      getAsyncStorage('obpToken')
-      .then((token) => { 
-        console.log(`token to restore: ${token}`); 
-        dispatch({ type: 'RESTORE_TOKEN', obpToken: token }); 
+      getAsyncStorage('managementToken')
+      .then((managementToken) => { 
+        console.log(`management token to restore: ${managementToken}`); 
+        if (managementToken != null) {
+          dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: managementToken }); 
+          getAsyncStorage('userToken')
+          .then((userToken) => { 
+            if (userToken != null) {
+              console.log(`user token to restore: ${userToken}`); 
+              dispatch({ type: 'RESTORE_USERTOKEN', userToken: userToken }); 
+            }
+          });
+        }
       });
     };
     bootstrapAsync();
@@ -63,9 +71,25 @@ export default App = () => {
         // persist token using `AsyncStorage`
 
         getManagementAccessToken(consumerKey)
-        .then((json) => {
-          console.log(json.access_token);
-          console.log(json.tenant);
+        .then((managementAccess) => {
+          console.log(managementAccess.access_token);
+          console.log(managementAccess.tenant);
+          dispatch({ type: 'SIGN_IN_MANAGEMENT', managementToken: managementAccess }); 
+          getUserAccessToken(consumerKey, data.username, data.password)
+          .then((userAccess) => {
+            if (userAccess == undefined) {
+              Alert.alert(
+                "Authentication Error",
+                "User could not be logged in.\nPlease ensure username and password are correct or sign up.",
+                [{ text: "OK" }],
+                { cancelable: false }
+              );
+            } else {
+              console.log(userAccess.access_token);
+              console.log(userAccess.tenant);
+              dispatch({ type: 'SIGN_IN_USER', userToken: userAccess }); 
+            }
+          });
         })
         /*
         login(data.username, data.password, consumerKey)
@@ -87,11 +111,25 @@ export default App = () => {
         .catch((error) => console.error(error))
       },
       signOut: () => {
-        removeAsyncStorage('obpToken')
+        removeAsyncStorage('managementToken')
         .then((bool) => { console.log(`signed out: ${bool}`); dispatch({ type: 'SIGN_OUT' }) })
       }, 
       signUp: async data => {
-        dispatch({ type: 'SIGN_IN', obpToken: 'dummy-auth-token' });
+        console.log(`Signup credentials submitted: ${data.username}, ${data.password}`)
+        // send username and password to server and get token
+        // persist token using `AsyncStorage`
+        getManagementAccessToken(consumerKey)
+        .then((managementAccess) => {
+          console.log(managementAccess.access_token);
+          console.log(managementAccess.tenant);
+          dispatch({ type: 'SIGN_IN_MANAGEMENT', managementToken: managementAccess }); 
+          getUserAccessToken(consumerKey)
+          .then((userAccess) => {
+            console.log(userAccess.access_token);
+            console.log(userAccess.tenant);
+            dispatch({ type: 'SIGN_IN_USER', userToken: userAccess }); 
+          })
+        })
       },
     }),
     []
@@ -102,8 +140,11 @@ export default App = () => {
       <NavigationContainer>
         <Stack.Navigator headerMode="none">
           {state.isLoading || fontsLoading ? (
-            <Stack.Screen name="Splash Screen" component={SplashScreen} />
-          ) : state.obpToken == null ? ( // No token found, user is not signed in
+            <Stack.Screen 
+              name="Splash Screen" 
+              component={SplashScreen} 
+              />
+          ) : state.managementToken == null || state.userToken == null ? ( // No token found, user is not signed in
             <Stack.Screen
               name="Sign In"
               component={SignInScreen}

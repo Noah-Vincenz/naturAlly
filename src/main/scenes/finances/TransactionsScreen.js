@@ -15,7 +15,7 @@ export function TransactionsScreen({ route, navigation }) {
   const [isLoading, setLoading] = useState(true);
 
   useEffect(() => {
-    getAsyncStorage('obpToken')
+    getAsyncStorage('managementToken')
     .then((token) => {
       getTransactions(fromAccount.bank_id, fromAccount.id, token)
       .then((transactionsReturned) => {
