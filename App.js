@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { SignInScreen } from 'src/scenes/SignInScreen.js';
 import { SplashScreen } from 'src/scenes/SplashScreen.js';
-import { StyleSheet, View, Alert } from 'react-native';
+import { View, Alert } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { MyContext } from 'src/util/Context';
 import { BanksApiUtils } from 'src/util/BanksApiUtils.js';
@@ -17,9 +17,10 @@ import { ScreensTabNavigator } from './src/main/scenes/Screens';
 import { setCustomTextInput, setCustomText } from 'react-native-global-props';
 import * as Font from 'expo-font';
 import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/styles/typography';
-import { getManagementAccessToken, getUserAccessToken } from './src/main/util/BanksApiUtils';
+import { createUser, createManagementAccessToken, createUserAccessToken } from './src/main/util/BanksApiUtils';
 
 const Stack = createStackNavigator();
+const moment = require('moment');
 
 export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -47,18 +48,32 @@ export default App = () => {
     // the loading screen will be unmounted and thrown away
     const bootstrapAsync = async () => {
       getAsyncStorage('managementToken')
-      .then((managementToken) => { 
-        console.log(`management token to restore: ${managementToken}`); 
-        if (managementToken != null) {
-          dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: managementToken }); 
-          getAsyncStorage('userToken')
-          .then((userToken) => { 
-            if (userToken != null) {
-              console.log(`user token to restore: ${userToken}`); 
-              dispatch({ type: 'RESTORE_USERTOKEN', userToken: userToken }); 
-            }
+      .then((managementAccessTokenFromStorage) => { 
+        if (managementAccessTokenFromStorage == null || managementAccessTokenFromStorage == undefined) { // create new token on startup
+          createManagementAccessToken(consumerKey)
+          .then((newManagementAccessToken) => {
+            setAsyncStorage('managementToken', newManagementAccessToken)
+            dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken }); 
           });
+        } else { // management access token exists in storage
+          if (hasExpired(managementAccessTokenFromStorage.validTo)) { // create new token on startup
+            createManagementAccessToken(consumerKey)
+            .then((newManagementAccessToken) => {
+              setAsyncStorage('managementToken', newManagementAccessToken)
+              dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken }); 
+            });
+          } else {
+            console.log('Found management access token that is still valid for more than 10 minutes');
+            dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: managementAccessTokenFromStorage }); 
+          }
         }
+      }); 
+      getAsyncStorage('userToken')
+      .then((userTokenFromStorage) => { 
+        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+          console.log(`user token to restore: ${userTokenFromStorage.access_token} with validTo: ${userTokenFromStorage.validTo}`); 
+        }
+        dispatch({ type: 'RESTORE_USERTOKEN', userToken: userTokenFromStorage }); 
       });
     };
     bootstrapAsync();
@@ -67,67 +82,45 @@ export default App = () => {
   const authContext = useMemo(() => ({
       signIn: async data => {        
         console.log(`Login credentials submitted: ${data.username}, ${data.password}`)
-        // send username and password to server and get token
-        // persist token using `AsyncStorage`
-
-        getManagementAccessToken(consumerKey)
-        .then((managementAccess) => {
-          console.log(managementAccess.access_token);
-          console.log(managementAccess.tenant);
-          dispatch({ type: 'SIGN_IN_MANAGEMENT', managementToken: managementAccess }); 
-          getUserAccessToken(consumerKey, data.username, data.password)
-          .then((userAccess) => {
-            if (userAccess == undefined) {
-              Alert.alert(
-                "Authentication Error",
-                "User could not be logged in.\nPlease ensure username and password are correct or sign up.",
-                [{ text: "OK" }],
-                { cancelable: false }
-              );
-            } else {
-              console.log(userAccess.access_token);
-              console.log(userAccess.tenant);
-              dispatch({ type: 'SIGN_IN_USER', userToken: userAccess }); 
-            }
-          });
-        })
-        /*
-        login(data.username, data.password, consumerKey)
-        .then((json) => { 
-          if (json.token == null || json.token == undefined || json.token == '') {
+        // we can assume there is a valid management access token already (see useEffect above)
+        // and that there is no valid user token, otherwise user would have been directly forwarded to main screen
+        createUserAccessToken(data.username, data.password, consumerKey, dispatch)
+        .then((newUserAccessToken) => {
+          if (newUserAccessToken == null) {
+            dispatch({ type: 'NOT_LOADING' }); 
             Alert.alert(
               "Authentication Error",
-              "User could not be logged in.\nPlease ensure username and password are correct.",
+              "User could not be logged in.\nPlease ensure username and password are correct or sign up.",
               [{ text: "OK" }],
               { cancelable: false }
             );
           } else {
-            setToken(json.token); 
-            setAsyncStorage('obpToken', json.token)
-            dispatch({ type: 'SIGN_IN', obpToken: json.token }); 
+            console.log(`Created new user access token ${newUserAccessToken.access_token}`);
+            setAsyncStorage('userToken', newUserAccessToken)
+            dispatch({ type: 'SIGN_IN_USER', userToken: newUserAccessToken }); 
           }
         })
-        */
-        .catch((error) => console.error(error))
       },
       signOut: () => {
         removeAsyncStorage('managementToken')
-        .then((bool) => { console.log(`signed out: ${bool}`); dispatch({ type: 'SIGN_OUT' }) })
+        .then((bool) => { console.log(`signed out management access: ${bool}`); dispatch({ type: 'SIGN_OUT_MANAGEMENT' }) })
+        removeAsyncStorage('userToken')
+        .then((bool) => { console.log(`signed out user access: ${bool}`); dispatch({ type: 'SIGN_OUT_USER' }) })
       }, 
       signUp: async data => {
-        console.log(`Signup credentials submitted: ${data.username}, ${data.password}`)
-        // send username and password to server and get token
-        // persist token using `AsyncStorage`
-        getManagementAccessToken(consumerKey)
-        .then((managementAccess) => {
-          console.log(managementAccess.access_token);
-          console.log(managementAccess.tenant);
-          dispatch({ type: 'SIGN_IN_MANAGEMENT', managementToken: managementAccess }); 
-          getUserAccessToken(consumerKey)
-          .then((userAccess) => {
-            console.log(userAccess.access_token);
-            console.log(userAccess.tenant);
-            dispatch({ type: 'SIGN_IN_USER', userToken: userAccess }); 
+        console.log(`Signup credentials submitted: ${data.username}, ${data.password}`);
+        // we can assume there is a valid management access token already (see useEffect above)
+        getAsyncStorage('managementToken')
+        .then((managementAccessTokenFromStorage) => {
+          createUser(managementAccessTokenFromStorage, data.username, data.password)
+          .then(() => {
+            console.log('Created user.');
+            createUserAccessToken(consumerKey, data.username, data.password, dispatch)
+            .then((newUserAccessToken) => {
+              console.log(`User logged in with ${newUserAccessToken.access_token}`);
+              setAsyncStorage('userToken', newUserAccessToken);
+              dispatch({ type: 'SIGN_IN_USER', userToken: newUserAccessToken }); 
+            });
           })
         })
       },
@@ -140,11 +133,8 @@ export default App = () => {
       <NavigationContainer>
         <Stack.Navigator headerMode="none">
           {state.isLoading || fontsLoading ? (
-            <Stack.Screen 
-              name="Splash Screen" 
-              component={SplashScreen} 
-              />
-          ) : state.managementToken == null || state.userToken == null ? ( // No token found, user is not signed in
+            <Stack.Screen name="Splash Screen" component={SplashScreen} />
+          ) : state.userToken == null || hasExpired(state.userToken.validTo) ? ( // No token found or token has expired, user is not signed in
             <Stack.Screen
               name="Sign In"
               component={SignInScreen}
@@ -164,9 +154,24 @@ export default App = () => {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+function getCurrentDateTime() {
+  const options = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Berlin' };
+  const currentDtStr = new Date().toLocaleString('de-DE', options);
+  const arr = currentDtStr.split(', ');
+  const dArr = arr[0].split('.');
+  const day = dArr[0];
+  const month = dArr[1] - 1;
+  const year = dArr[2];
+  const tArr = arr[1].split(':');
+  const hour = tArr[0];
+  const minute = tArr[1];
+  const second = tArr[2];
+  return new Date(year, month, day, hour, minute, second);
+}
 
+function hasExpired(validTo) {
+  const expiryDt = new Date(moment(validTo, 'YYYY-MM-DD hh:mm:ss'));
+  const currentDt = getCurrentDateTime();
+  const TEN_MIN=10*60*1000;
+  return (expiryDt - currentDt) < TEN_MIN;
+}

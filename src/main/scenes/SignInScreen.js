@@ -10,7 +10,7 @@ export function SignInScreen({ navigation }) {
     const [username, setUsername] = React.useState('');
     const [password, setPassword] = React.useState('');
   
-    const { signIn } = React.useContext(MyContext);
+    const { signIn, signUp } = React.useContext(MyContext);
   
     return (
       <View style={styles.container}>
