@@ -86,7 +86,7 @@ export default App = () => {
         // and that there is no valid user token, otherwise user would have been directly forwarded to main screen
         createUserAccessToken(data.username, data.password, consumerKey, dispatch)
         .then((newUserAccessToken) => {
-          if (newUserAccessToken == null) {
+          if (newUserAccessToken == null || newUserAccessToken == undefined) {
             dispatch({ type: 'NOT_LOADING' }); 
             Alert.alert(
               "Authentication Error",
@@ -101,29 +101,43 @@ export default App = () => {
           }
         })
       },
+      signUp: async data => {
+        console.log(`Signup credentials submitted: ${data.username}, ${data.password}`);
+        // we can assume there is a valid management access token already (see useEffect above)
+        // check if user already exists so we do not recreate the user credentials
+        createUserAccessToken(data.username, data.password, consumerKey, dispatch)
+        .then((existingUserAccessToken) => {
+          if (existingUserAccessToken == null || existingUserAccessToken == undefined) { // user does not yet exist
+            getAsyncStorage('managementToken')
+            .then((managementAccessTokenFromStorage) => {
+              createUser(managementAccessTokenFromStorage, data.username, data.password)
+              .then(() => {
+                console.log('Created user.');
+                createUserAccessToken(consumerKey, data.username, data.password, dispatch)
+                .then((newUserAccessToken) => {
+                  console.log(`User logged in with ${newUserAccessToken.access_token}`);
+                  setAsyncStorage('userToken', newUserAccessToken);
+                  dispatch({ type: 'SIGN_IN_USER', userToken: newUserAccessToken }); 
+                });
+              });
+            });
+          } else { // user already exists
+            dispatch({ type: 'NOT_LOADING' }); 
+            Alert.alert(
+              "Authentication Error",
+              "User credentials already exist.\nPlease sign in.",
+              [{ text: "OK" }],
+              { cancelable: false }
+            );
+          }
+        });
+      },
       signOut: () => {
         removeAsyncStorage('managementToken')
         .then((bool) => { console.log(`signed out management access: ${bool}`); dispatch({ type: 'SIGN_OUT_MANAGEMENT' }) })
         removeAsyncStorage('userToken')
         .then((bool) => { console.log(`signed out user access: ${bool}`); dispatch({ type: 'SIGN_OUT_USER' }) })
-      }, 
-      signUp: async data => {
-        console.log(`Signup credentials submitted: ${data.username}, ${data.password}`);
-        // we can assume there is a valid management access token already (see useEffect above)
-        getAsyncStorage('managementToken')
-        .then((managementAccessTokenFromStorage) => {
-          createUser(managementAccessTokenFromStorage, data.username, data.password)
-          .then(() => {
-            console.log('Created user.');
-            createUserAccessToken(consumerKey, data.username, data.password, dispatch)
-            .then((newUserAccessToken) => {
-              console.log(`User logged in with ${newUserAccessToken.access_token}`);
-              setAsyncStorage('userToken', newUserAccessToken);
-              dispatch({ type: 'SIGN_IN_USER', userToken: newUserAccessToken }); 
-            });
-          })
-        })
-      },
+      }
     }),
     []
   );
