@@ -29,18 +29,20 @@ export function AccountsScreen({ navigation }) {
   const retrieveAccounts = () => {
     getAsyncStorage('managementToken')
     .then((token) => {
-      getBankIdsAndAccountIdsAndAccountTypesAndRoutings(token)
-      .then((bankIdsAndAccountIdsAndAccountTypesAndRoutings) => {
-        const promises = []; // to store all returned promises
-        bankIdsAndAccountIdsAndAccountTypesAndRoutings.bankIds.forEach(function (item, index) { // we use promises here to run asynchronous operations in parallel
-          const acc = getAccount(item, bankIdsAndAccountIdsAndAccountTypesAndRoutings.accountIds[index], bankIdsAndAccountIdsAndAccountTypesAndRoutings.accountTypes[index], bankIdsAndAccountIdsAndAccountTypesAndRoutings.accountRoutings[index], token)
-          promises.push(acc);
-        }); 
-        Promise.all(promises).then((listOfAccounts) => { // Promise.all() to collect results in order
-          // only when all promises have been collected this is executed
-          dispatch({ type: 'LOAD_ACCOUNTS', listOfAccounts: listOfAccounts }); // sets loading to false and sets accounts
-        });     
-      });
+      // getBankIdsAndAccountIdsAndAccountTypesAndRoutings(token)
+      // .then((bankIdsAndAccountIdsAndAccountTypesAndRoutings) => {
+      //   const promises = []; // to store all returned promises
+      //   bankIdsAndAccountIdsAndAccountTypesAndRoutings.bankIds.forEach(function (item, index) { // we use promises here to run asynchronous operations in parallel
+      //     const acc = getAccount(item, bankIdsAndAccountIdsAndAccountTypesAndRoutings.accountIds[index], bankIdsAndAccountIdsAndAccountTypesAndRoutings.accountTypes[index], bankIdsAndAccountIdsAndAccountTypesAndRoutings.accountRoutings[index], token)
+      //     promises.push(acc);
+      //   }); 
+      //   Promise.all(promises).then((listOfAccounts) => { // Promise.all() to collect results in order
+      //     // only when all promises have been collected this is executed
+      //     dispatch({ type: 'LOAD_ACCOUNTS', listOfAccounts: listOfAccounts }); // sets loading to false and sets accounts
+      //   });     
+      // });
+      // the below is temporary, delete once ready
+      dispatch({ type: 'LOAD_ACCOUNTS', listOfAccounts: [] }); // sets loading to false and sets accounts
     });
   }
 
