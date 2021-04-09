@@ -9,6 +9,7 @@ import { BLACK, GREEN_FOREST, GREEN_MINT, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, 
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { accountsReducer, initialState } from 'src/scenes/finances/reducers/AccountsReducer.js';
+import { getBankAccesses } from '../util/BanksApiUtils';
 
 export function AccountsScreen({ navigation }) {
   const [state, dispatch] = useReducer(accountsReducer, initialState);
@@ -27,8 +28,12 @@ export function AccountsScreen({ navigation }) {
   // };
 
   const retrieveAccounts = () => {
-    getAsyncStorage('managementToken')
-    .then((token) => {
+    getAsyncStorage('userToken')
+    .then((userAccess) => {
+      getBankAccesses(userAccess)
+      .then((response) => {
+        console.log(response)
+      })
       // getBankIdsAndAccountIdsAndAccountTypesAndRoutings(token)
       // .then((bankIdsAndAccountIdsAndAccountTypesAndRoutings) => {
       //   const promises = []; // to store all returned promises

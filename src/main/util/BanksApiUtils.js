@@ -59,6 +59,21 @@ export const createUser = async (managementAccess, usernameIn, passwordIn) => {
     }
 }
 
+export const getBankAccesses = async (userAccess) => {
+    try {   
+        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge`), {
+            headers: {
+                'Accept': 'application/json',
+                'Authorization': `Bearer ${userAccess.access_token}`
+            }
+        });
+        let json = await response.json();
+        return json;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 export const login = async (username, password, consumerKey) => {
     try {   
         let response = await fetch(joinPath(base_url, '/my/logins/direct'), {
