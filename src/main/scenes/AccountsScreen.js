@@ -57,22 +57,14 @@ export function AccountsScreen({ navigation }) {
     .then((userAccess) => {
       getBankAccesses(userAccess)
       .then((response) => {
-        console.log(response)
+        const accounts = []
+        Object.keys(response).forEach(function(property) {
+          // property is the property name
+          // accounts[property] is the property value
+          accounts.push(...response[property]['bankprodukte']); // push all bankprodukte array elems to accounts array
+        });
+        dispatch({ type: 'LOAD_ACCOUNTS', listOfAccounts: accounts }); // sets loading to false and sets accounts
       })
-      // getBankIdsAndAccountIdsAndAccountTypesAndRoutings(token)
-      // .then((bankIdsAndAccountIdsAndAccountTypesAndRoutings) => {
-      //   const promises = []; // to store all returned promises
-      //   bankIdsAndAccountIdsAndAccountTypesAndRoutings.bankIds.forEach(function (item, index) { // we use promises here to run asynchronous operations in parallel
-      //     const acc = getAccount(item, bankIdsAndAccountIdsAndAccountTypesAndRoutings.accountIds[index], bankIdsAndAccountIdsAndAccountTypesAndRoutings.accountTypes[index], bankIdsAndAccountIdsAndAccountTypesAndRoutings.accountRoutings[index], token)
-      //     promises.push(acc);
-      //   }); 
-      //   Promise.all(promises).then((listOfAccounts) => { // Promise.all() to collect results in order
-      //     // only when all promises have been collected this is executed
-      //     dispatch({ type: 'LOAD_ACCOUNTS', listOfAccounts: listOfAccounts }); // sets loading to false and sets accounts
-      //   });     
-      // });
-      // the below is temporary, delete once ready
-      dispatch({ type: 'LOAD_ACCOUNTS', listOfAccounts: [] }); // sets loading to false and sets accounts
     });
   }
 
@@ -117,15 +109,15 @@ export function AccountsScreen({ navigation }) {
                 <View style={styles.accountContainerTop}>
                   <Image
                   style={styles.bankLogo}
-                  source={getLogoSourcePath(item.bank_id, false)}
+                  source={getLogoSourcePath(item.kreditinstitut, false)}
                   />
                   <View style={styles.labelAndBankIdContainer}>
-                    <Text style={styles.accountContainerTopText}>{item.label} ({getRealBankId(item.bank_id)})</Text>
+                    <Text style={styles.accountContainerTopText}>{item.bezeichnung}</Text>
                   </View>
                 </View>
                 <View style={styles.accountContainerMiddle}>
-                  <Text style={styles.accountContainerMiddleText}>{item.account_type}</Text>
-                  <Text style={styles.accountContainerMiddleText}>{item.balance.amount} ({item.balance.currency})</Text>
+                  <Text style={styles.accountContainerMiddleText}>{item.kategorie}</Text>
+                  <Text style={styles.accountContainerMiddleText}>{item.saldo} ({item.waehrung})</Text>
                 </View>
               </TouchableOpacity>
               <View style={styles.accountContainerBottom}>
