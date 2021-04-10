@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, SectionList, Text, TextInput, View, Touc
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from '../../util/StorageHelper';
-import { base_url, joinPath, getTransactions } from '../../util/BanksApiUtils';
+import { base_url, joinPath, getTransactions, queryTurnovers } from '../../util/BanksApiUtils';
 import { getLogoSourcePath, getRealBankName, getRealBankId } from '../../util/AccountUtils';
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
 import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, RED_STANDARD, GREEN_STANDARD } from '../../resources/styles/colours';
@@ -15,13 +15,14 @@ export function TransactionsScreen({ route, navigation }) {
   const [isLoading, setLoading] = useState(true);
 
   useEffect(() => {
-    getAsyncStorage('managementToken')
-    .then((token) => {
-      getTransactions(fromAccount.bank_id, fromAccount.id, token)
+    getAsyncStorage('userToken')
+    .then((userAccess) => {
+      queryTurnovers(fromAccount.bankAccessId, fromAccount.id, userAccess)
       .then((transactionsReturned) => {
+        console.log(transactionsReturned);
         const groupedTxs = transactionsReturned.reduce((transactionsReturned, elem) => {   
           const titles = transactionsReturned.map(item => item.title);
-          const elemDate = Moment(elem['details']['completed']).format('DD MMM YYYY').toString()
+          const elemDate = Moment(elem.buchungsdatum).format('DD MMM YYYY').toString(); 
           if (titles.includes(elemDate)) {
             transactionsReturned.filter(item => item.title == elemDate)[0].data.push(elem);
           } else {
@@ -50,29 +51,22 @@ export function TransactionsScreen({ route, navigation }) {
             <View style={styles.headerContainer}>
               <Text style={[styles.dateHeader, styles.headerText]}>{title}</Text>
               <Text style={[styles.amountHeader, styles.headerText]}>Amount</Text>
-              <Text style={[styles.balanceHeader, styles.headerText]}>Balance</Text>
             </View>
           )}
           renderItem={({item}) => (
             <View style={styles.detailsContainer}>
               <Text style={[styles.descriptionDetail, styles.detailsText]}>
-                {item.other_account.holder.name === "" ? (
-                  item.details.description // internal transfer between accounts
-                ) : (
-                  item.other_account.holder.name // external transfer
-                )}
+                {item.gegenkontoInhaber}
               </Text>
-              <Text style={[
-                styles.detailsText,
-                item.details.value.amount > 0 ? styles.amountDetailGreen :  styles.amountDetailRed, 
-                ]}>
-                  {item.details.value.amount}{getCurrencySymbol(item.details.value.currency)}
-              </Text>
-              <Text style={[
-                styles.detailsText, 
-                item.details.new_balance.amount > 0 ? styles.amountDetailGreen :  styles.amountDetailRed, 
-                ]}>
-                  {item.details.new_balance.amount}{getCurrencySymbol(item.details.new_balance.currency)}</Text>
+              {item.betrag > 0 ? (
+                <Text style={[styles.detailsText, styles.amountDetailGreen]}>
+                +{item.betrag.toFixed(2)}€
+                </Text>
+              ) : (
+                <Text style={[styles.detailsText, styles.amountDetailRed]}>
+                {item.betrag.toFixed(2)}€
+                </Text>
+              )}
             </View>
           )}
         />
@@ -119,10 +113,6 @@ const styles = StyleSheet.create({
       flex: 1,
       textAlign: 'right',
     },
-    balanceHeader: {
-      flex: 1,
-      textAlign: 'right',
-    },
     detailsContainer: {
       flexDirection: 'row',
       borderColor: GREY_MEDIUM,
@@ -138,7 +128,7 @@ const styles = StyleSheet.create({
       fontSize: FONT_SIZE_STANDARD_SMALL
     },
     descriptionDetail: {
-      flex: 1.3,
+      flex: 2.5,
       textAlign: 'left',
     },
     amountDetailRed: {
@@ -151,14 +141,4 @@ const styles = StyleSheet.create({
       textAlign: 'right',
       color: GREEN_STANDARD,
     },
-    balanceDetailRed: {
-      flex: 1,
-      textAlign: 'right',
-      color: RED_STANDARD
-    },
-    balanceDetailGreen: {
-      flex: 1,
-      textAlign: 'right',
-      color: GREEN_STANDARD
-    }
 });
