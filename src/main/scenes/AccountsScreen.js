@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useReducer } from 'react';
-import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image } from 'react-native';
+import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, Linking } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
 import { WHITE, SECONDARY } from 'resources/styles/colours'
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,10 +9,35 @@ import { BLACK, GREEN_FOREST, GREEN_MINT, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, 
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { accountsReducer, initialState } from 'src/scenes/finances/reducers/AccountsReducer.js';
-import { getBankAccesses } from '../util/BanksApiUtils';
+import { createBankAccess, getBankAccesses } from '../util/BanksApiUtils';
+
+const useMount = func => useEffect(() => func(), []);
+
+const useInitialURL = () => {
+  const [url, setUrl] = useState(null);
+  const [processing, setProcessing] = useState(true);
+
+  useMount(() => {
+    const getUrlAsync = async () => {
+      // Get the deep link used to open the app
+      const initialUrl = await Linking.getInitialURL();
+
+      // The setTimeout is just for testing purpose
+      setTimeout(() => {
+        setUrl(initialUrl);
+        setProcessing(false);
+      }, 1000);
+    };
+
+    getUrlAsync();
+  });
+
+  return { url, processing };
+};
 
 export function AccountsScreen({ navigation }) {
   const [state, dispatch] = useReducer(accountsReducer, initialState);
+  const { url: initialUrl, processing } = useInitialURL();
   // const [isAddButtonVisible, setAddButtonVisible] = useState(true);
   // const handleScroll = (nativeEvent) => {
   //   if (isCloseToBottom(nativeEvent)) {
@@ -59,6 +84,21 @@ export function AccountsScreen({ navigation }) {
     return unsubscribe;
   }, [navigation]);
 
+  const addAccount = () => {
+    getAsyncStorage('userToken')
+    .then((userTokenFromStorage) => {
+      createBankAccess(userTokenFromStorage)
+      .then((response) => {
+        const location = response.headers.get('Location')
+        if (location == null) {
+          console.log('Could not create bank access URL.')
+        } else {
+          const redirectURL = location + `&callbackUrl=${initialUrl}`
+          Linking.openURL(redirectURL);
+        }
+      });
+    });
+  }
   return (
     <View style={styles.container}>
       {state.isLoading ? <ActivityIndicator/> : (
@@ -115,7 +155,10 @@ export function AccountsScreen({ navigation }) {
       )}
       {/* {isAddButtonVisible && ( */}
       <View style={styles.addAccountContainer}>
-        <TouchableOpacity style={styles.addAccountButton} onPress={() => navigation.navigate('Add Account')}>
+        <TouchableOpacity style={styles.addAccountButton} onPress={() => 
+          addAccount()
+          // navigation.navigate('Add Account')
+          }>
           <Text style={styles.addAccountButtonText}>Add Account</Text>
         </TouchableOpacity>
       </View>
