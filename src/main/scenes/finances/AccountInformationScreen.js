@@ -11,30 +11,26 @@ import { BLACK, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT } from '../../resources
 
 export function AccountInformationScreen({ route, navigation }) {
   const { fromAccount } = route.params;
-
+  console.log(fromAccount)
   return (
     <View style={styles.container}>
       <View style={styles.accountContainer}>
         <View style={styles.accountContainerTop}>
           <Image
           style={styles.bankLogo}
-          source={getLogoSourcePath(fromAccount.bank_id, false)}
+          source={getLogoSourcePath(fromAccount.kreditinstitut, false)}
           />
           <View style={styles.labelAndBankIdContainer}>
-            <Text style={styles.accountContainerTopText}>{fromAccount.label} ({getRealBankId(fromAccount.bank_id)})</Text>
+            <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung}</Text>
           </View>
         </View>
         <View style={styles.schemesContainer}>
-          {fromAccount.account_routings.length > 0 && ( 
-            <Text style={styles.schemesContainerText}>{fromAccount.account_routings[0].scheme} - {fromAccount.account_routings[0].address}</Text>
-          )}
-          {fromAccount.account_routings.length > 1 && (
-            <Text style={styles.schemesContainerText}>{fromAccount.account_routings[1].scheme} - {fromAccount.account_routings[1].address}</Text>
-          )}
+          <Text style={styles.schemesContainerText}>BIC - {fromAccount.bic}</Text>
+          <Text style={styles.schemesContainerText}>IBAN - {fromAccount.iban}</Text>
         </View>
         <View style={styles.accountContainerMiddle}>
-          <Text style={styles.accountContainerMiddleText}>{fromAccount.account_type}</Text>
-          <Text style={styles.accountContainerMiddleText}>{fromAccount.balance.amount} ({fromAccount.balance.currency})</Text>
+          <Text style={styles.accountContainerMiddleText}>{fromAccount.kategorie}</Text>
+          <Text style={styles.accountContainerMiddleText}>{fromAccount.saldo} ({fromAccount.waehrung})</Text>
         </View>
       </View>
       <TouchableOpacity style={styles.buttonContainer} onPress={() => { 
