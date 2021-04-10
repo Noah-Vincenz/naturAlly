@@ -1,3 +1,5 @@
+import { v4 as uuidv4 } from 'uuid';
+
 export const joinPath = (...paths) => paths.map(it=> it.replace(/^\/|\/$/g, '')).join('/')
 
 export const base_url = 'https://banksapi.io'
@@ -69,6 +71,24 @@ export const getBankAccesses = async (userAccess) => {
         });
         let json = await response.json();
         return json;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const createBankAccess = async (userAccess) => {
+    var obj = {};
+    obj[uuidv4()] = {}; // create new random uuid
+    try {   
+        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge`), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${userAccess.access_token}`
+            },
+            body: JSON.stringify(obj)
+        });
+        return response;
     } catch (error) {
         console.error(error);
     }
