@@ -58,10 +58,13 @@ export function AccountsScreen({ navigation }) {
       getBankAccesses(userAccess)
       .then((response) => {
         const accounts = []
-        Object.keys(response).forEach(function(property) {
-          // property is the property name
-          // accounts[property] is the property value
-          accounts.push(...response[property]['bankprodukte']); // push all bankprodukte array elems to accounts array
+        Object.keys(response).forEach(function(bankAccessId) {
+          // accounts[bankAccessId] is the bank access object
+          response[bankAccessId]['bankprodukte'].forEach(function(bankProduct) {
+            bankProduct['bankAccessId'] = bankAccessId;
+            console.log(bankProduct['relations']);
+            accounts.push(bankProduct);
+          })
         });
         dispatch({ type: 'LOAD_ACCOUNTS', listOfAccounts: accounts }); // sets loading to false and sets accounts
       })
