@@ -28,10 +28,12 @@ import { HomeScreen } from './HomeScreen';
 import { MyContext } from '../util/Context';
 import { Ionicons } from '@expo/vector-icons';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
+import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
 
 const HomeStack = createStackNavigator();
 const TransferStack = createStackNavigator();
 const PayStack = createStackNavigator();
+const TransactionDetailsStack = createStackNavigator();
 const FinancesStack = createStackNavigator();
 const ImpactStack = createStackNavigator();
 const DocsStack = createStackNavigator();
@@ -118,6 +120,19 @@ const PayNavStack = () => {
   );
 }
 
+// Finances Screen
+const TransactionDetailsNavStack = () => {
+  return (
+    <TransactionDetailsStack.Navigator mode="modal" initialRouteName="Transaction Details">
+      <TransactionDetailsStack.Screen name="Transaction Details" component={TransactionDetailsScreen} options={{
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_SMALL
+        }
+      }}/>
+    </TransactionDetailsStack.Navigator>
+  );
+}
+
 // Finances Screens
 const FinancesNavStack = () => {
   return (
@@ -141,6 +156,7 @@ const FinancesNavStack = () => {
           fontSize: FONT_SIZE_SMALL
         }
       }}/>
+      <FinancesStack.Screen name="Transaction Details" component={TransactionDetailsNavStack} options={{ headerShown: false }}/>
       <FinancesStack.Screen name="Transactions" component={TransactionsScreen} options={{
         headerTitleStyle: {
           fontSize: FONT_SIZE_SMALL
