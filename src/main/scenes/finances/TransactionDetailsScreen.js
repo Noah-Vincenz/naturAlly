@@ -11,7 +11,7 @@ import Moment from 'moment';
 
 export function TransactionDetailsScreen({ route, navigation }) {
   const { transaction } = route.params;
-
+  
   return (
     <View style={styles.container}>
       <View style={styles.transactionContainer}>
