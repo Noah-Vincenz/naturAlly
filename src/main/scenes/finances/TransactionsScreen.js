@@ -55,12 +55,10 @@ export function TransactionsScreen({ route, navigation }) {
           )}
           renderItem={({item}) => (
             <TouchableOpacity style={styles.detailsContainer} onPress={() => {
-                navigation.navigate('Transaction Details', { 
-                  screen: 'Transaction Details', // this needs to be specifically stated to allow passing of params into nested navigator
-                  params: {
-                    transaction: item
-                  }
-                })}}>
+                navigation.navigate('Transaction Details', {
+                  transaction: item
+                });
+                }}>
               <Text style={[styles.descriptionDetail, styles.detailsText]}>
                 {item.gegenkontoInhaber}
               </Text>

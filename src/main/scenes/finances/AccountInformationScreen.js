@@ -34,9 +34,12 @@ export function AccountInformationScreen({ route, navigation }) {
         </View>
       </View>
       <TouchableOpacity style={styles.buttonContainer} onPress={() => { 
-        navigation.navigate('Transactions', {
-          fromAccount: fromAccount
-        });
+        navigation.navigate('Transactions', { 
+          screen: 'Transactions', // this needs to be specifically stated to allow passing of params into nested navigator
+          params: {
+            fromAccount: fromAccount
+          }
+        })
       }}>
         <Text style={styles.buttonText}>Transactions</Text>
         <View style={styles.buttonIcon}>
