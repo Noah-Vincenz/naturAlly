@@ -33,7 +33,8 @@ import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
 const HomeStack = createStackNavigator();
 const TransferStack = createStackNavigator();
 const PayStack = createStackNavigator();
-const TransactionDetailsStack = createStackNavigator();
+const TransactionsStack = createStackNavigator();
+const AccountInformationStack = createStackNavigator();
 const FinancesStack = createStackNavigator();
 const ImpactStack = createStackNavigator();
 const DocsStack = createStackNavigator();
@@ -98,7 +99,6 @@ const TransferNavStack = () => {
 
 // Finances Screen
 const PayNavStack = () => {
-  const navigation = useNavigation()
   return (
     <PayStack.Navigator mode="modal" initialRouteName="Make a payment">
       <PayStack.Screen name="Make a payment" component={PayScreen} options={{
@@ -121,15 +121,44 @@ const PayNavStack = () => {
 }
 
 // Finances Screen
-const TransactionDetailsNavStack = () => {
+const TransactionsNavStack = () => {
   return (
-    <TransactionDetailsStack.Navigator mode="modal" initialRouteName="Transaction Details">
-      <TransactionDetailsStack.Screen name="Transaction Details" component={TransactionDetailsScreen} options={{
+    <TransactionsStack.Navigator mode="modal" initialRouteName="Transactions">
+      <TransactionsStack.Screen name="Transactions" component={TransactionsScreen} options={{
         headerTitleStyle: {
           fontSize: FONT_SIZE_SMALL
         }
       }}/>
-    </TransactionDetailsStack.Navigator>
+      <TransactionsStack.Screen name="Transaction Details" component={TransactionDetailsScreen} options={{
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_SMALL
+        }
+      }}/>
+    </TransactionsStack.Navigator>
+  );
+}
+
+// Finances Screen
+const AccountInformationNavStack = () => {
+  return (
+    <AccountInformationStack.Navigator initialRouteName="Account Information">
+      <AccountInformationStack.Screen name="Account Information" component={AccountInformationScreen} options={{
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_SMALL
+        }
+      }}/>
+      <AccountInformationStack.Screen name="Transactions" component={TransactionsNavStack} options={{ headerShown: false }}/>
+      <AccountInformationStack.Screen name="Direct Debits" component={DirectDebitsScreen} options={{
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_SMALL
+        }
+      }}/>
+      <AccountInformationStack.Screen name="Standing Orders" component={StandingOrdersScreen} options={{
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_SMALL
+        }
+      }}/>
+    </AccountInformationStack.Navigator>
   );
 }
 
@@ -151,18 +180,14 @@ const FinancesNavStack = () => {
       }}/>
       <FinancesStack.Screen name="Transfer between accounts" component={TransferNavStack} options={{ headerShown: false }}/>
       <FinancesStack.Screen name="Make a payment" component={PayNavStack} options={{ headerShown: false }}/>
-      <FinancesStack.Screen name="Account Information" component={AccountInformationScreen} options={{
+      <FinancesStack.Screen name="Account Information" component={AccountInformationNavStack} options={{ headerShown: false }}/>
+      {/* <FinancesStack.Screen name="Transactions" component={TransactionsNavStack} options={{ headerShown: false }}/> */}
+      {/* <FinancesStack.Screen name="Transactions" component={TransactionsScreen} options={{
         headerTitleStyle: {
           fontSize: FONT_SIZE_SMALL
         }
-      }}/>
-      <FinancesStack.Screen name="Transaction Details" component={TransactionDetailsNavStack} options={{ headerShown: false }}/>
-      <FinancesStack.Screen name="Transactions" component={TransactionsScreen} options={{
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
-        }
-      }}/>
-      <FinancesStack.Screen name="Direct Debits" component={DirectDebitsScreen} options={{
+      }}/> */}
+      {/* <FinancesStack.Screen name="Direct Debits" component={DirectDebitsScreen} options={{
         headerTitleStyle: {
           fontSize: FONT_SIZE_SMALL
         }
@@ -171,7 +196,7 @@ const FinancesNavStack = () => {
         headerTitleStyle: {
           fontSize: FONT_SIZE_SMALL
         }
-      }}/>
+      }}/> */}
     </FinancesStack.Navigator>
   );
 }

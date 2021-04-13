@@ -107,7 +107,10 @@ export function AccountsScreen({ navigation }) {
             <View style={styles.accountContainer}>
               <TouchableOpacity onPress={() => {
                 navigation.navigate('Account Information', { 
-                  fromAccount: item
+                  screen: 'Account Information', // this needs to be specifically stated to allow passing of params into nested navigator
+                  params: {
+                    fromAccount: item
+                  }
                 })}}>
                 <View style={styles.accountContainerTop}>
                   <Image
