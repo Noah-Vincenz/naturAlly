@@ -23,6 +23,7 @@ import { AccountInformationScreen } from './finances/AccountInformationScreen.js
 import { StackActions } from '@react-navigation/native';
 import { ImpactScreen } from './ImpactScreen';
 import { DocsScreen } from './DocsScreen';
+import { LeftHeader, RightHeader } from 'sections/Headers.js'
 import { AccountsScreen } from './AccountsScreen';
 import { HomeScreen } from './HomeScreen';
 import { MyContext } from '../util/Context';
@@ -40,29 +41,6 @@ const ImpactStack = createStackNavigator();
 const DocsStack = createStackNavigator();
 const GoalsStack = createStackNavigator();
 const Tab = createBottomTabNavigator();
-
-const LeftHeader = () => {
-  const { signOut } = React.useContext(MyContext);
-  return (
-    <TouchableOpacity style={styles.signOutButton} onPress={signOut}>
-      <Image
-        source={require('resources/img/profile.png')}
-        style={styles.signOutButtonImg}
-      />
-    </TouchableOpacity>
-  );
-};
-
-const RightHeader = () => {
-  return (
-    <TouchableOpacity style={styles.messagesButton}>
-      <Image
-        source={require('resources/img/chat-copy.png')}
-        style={styles.messagesButtonImg}
-      />
-    </TouchableOpacity>
-  );
-};
 
 // Home Screens
 const HomeNavStack = () => {
@@ -181,22 +159,6 @@ const FinancesNavStack = () => {
       <FinancesStack.Screen name="Transfer between accounts" component={TransferNavStack} options={{ headerShown: false }}/>
       <FinancesStack.Screen name="Make a payment" component={PayNavStack} options={{ headerShown: false }}/>
       <FinancesStack.Screen name="Account Information" component={AccountInformationNavStack} options={{ headerShown: false }}/>
-      {/* <FinancesStack.Screen name="Transactions" component={TransactionsNavStack} options={{ headerShown: false }}/> */}
-      {/* <FinancesStack.Screen name="Transactions" component={TransactionsScreen} options={{
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
-        }
-      }}/> */}
-      {/* <FinancesStack.Screen name="Direct Debits" component={DirectDebitsScreen} options={{
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
-        }
-      }}/>
-      <FinancesStack.Screen name="Standing Orders" component={StandingOrdersScreen} options={{
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
-        }
-      }}/> */}
     </FinancesStack.Navigator>
   );
 }
@@ -280,24 +242,6 @@ export function ScreensTabNavigator() {
 }
 
 const styles = StyleSheet.create({
-  signOutButton: {
-    paddingHorizontal: '10%',
-    flex: 1,
-    resizeMode: 'contain',
-  },
-  signOutButtonImg: {
-    width: 40,
-    height: 40,
-  },
-  messagesButton: {
-    paddingHorizontal: '10%',
-    flex: 1,
-    resizeMode: 'contain',
-  },
-  messagesButtonImg: {
-    width: 40,
-    height: 40,
-  },
   tabIconImg: {
     marginTop: '2%',
     flex: 1,

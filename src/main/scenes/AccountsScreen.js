@@ -155,8 +155,7 @@ export function AccountsScreen({ navigation }) {
       <View style={styles.addAccountContainer}>
         <TouchableOpacity style={styles.addAccountButton} onPress={() => 
           addAccount()
-          // navigation.navigate('Add Account')
-          }>
+        }>
           <Text style={styles.addAccountButtonText}>Add Account</Text>
         </TouchableOpacity>
       </View>
