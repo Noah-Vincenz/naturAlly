@@ -70,6 +70,8 @@ export const getBankAccesses = async (userAccess) => {
             }
         });
         let json = await response.json();
+        // console.log('BANK ACCESSES');
+        // console.log(json);
         return json;
     } catch (error) {
         console.error(error);
@@ -96,7 +98,7 @@ export const createBankAccess = async (userAccess) => {
 
 export const queryTurnovers = async(bankAccessId, id, userAccess) => {
     try {   
-        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge/${bankAccessId}/${id}/kontoumsaetze`), {
+        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge/${bankAccessId}/${id}/kontoumsaetze?tag=categories`), {
             headers: {
                 'Authorization': `Bearer ${userAccess.access_token}`
             }
