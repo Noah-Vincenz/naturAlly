@@ -120,6 +120,12 @@ export function AccountsScreen({ navigation }) {
                   <View style={styles.labelAndBankIdContainer}>
                     <Text style={styles.accountContainerTopText}>{item.bezeichnung}</Text>
                   </View>
+                  <TouchableOpacity style={styles.refreshButton}>
+                    <Image
+                      source={require('resources/img/refresh-icon.png')}
+                      style={styles.refreshButtonImg}
+                    />
+                  </TouchableOpacity>
                 </View>
                 <View style={styles.accountContainerMiddle}>
                   <Text style={styles.accountContainerMiddleText}>{item.kategorie}</Text>
@@ -195,6 +201,15 @@ const styles = StyleSheet.create({
     },
     labelAndBankIdContainer: {
       flex: 10
+    },
+    refreshButton: {
+      flex: 1
+    },
+    refreshButtonImg: {
+      flex: 1,
+      width: null,
+      height: null,
+      resizeMode: 'contain',
     },
     accountContainerMiddle: {
       backgroundColor: WHITE,
