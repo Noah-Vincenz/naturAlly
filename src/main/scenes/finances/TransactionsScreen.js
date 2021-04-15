@@ -19,7 +19,6 @@ export function TransactionsScreen({ route, navigation }) {
     .then((userAccess) => {
       queryTurnovers(fromAccount.bankAccessId, fromAccount.id, userAccess)
       .then((transactionsReturned) => {
-        console.log(transactionsReturned);
         const groupedTxs = transactionsReturned.reduce((transactionsReturned, elem) => {   
           const titles = transactionsReturned.map(item => item.title);
           const elemDate = Moment(elem.buchungsdatum).format('DD MMM YYYY').toString(); 
