@@ -30,7 +30,7 @@ import { MyContext } from '../util/Context';
 import { Ionicons } from '@expo/vector-icons';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
 import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
-import { BLACK } from '../resources/styles/colours';
+import { BLACK, GREY_MEDIUM } from '../resources/styles/colours';
 
 const HomeStack = createStackNavigator();
 const TransferStack = createStackNavigator();
@@ -113,15 +113,17 @@ const TransactionsNavStack = ({ navigation }) => {
           fontSize: FONT_SIZE_SMALL
         },
         headerLeft: () => (
-          <Icon name="close"
-            onPress={() => {
-              navigation.navigate('Transactions', {
-                screen: 'Transactions' // this needs to be specifically stated to allow passing of params into nested navigator
-              });
-            }}
-            size={30} color='#007bff' // default systemBlue - Light
-            style={styles.closeIcon}
-          />
+          <TouchableOpacity style={styles.backButton} onPress={() => {
+            navigation.navigate('Transactions', {
+              screen: 'Transactions' // this needs to be specifically stated to allow passing of params into nested navigator
+            });
+          }}>
+            <Icon name="close" 
+              style={styles.closeIcon} 
+              color='#007bff' // default systemBlue - Light
+              size={35}
+            />
+          </TouchableOpacity>
         ),
       }}/>
     </TransactionsStack.Navigator>
@@ -258,6 +260,10 @@ const styles = StyleSheet.create({
     marginTop: '2%',
     flex: 1,
     resizeMode: 'contain',
+  },
+  backButton: {
+    height: '100%',
+    justifyContent: 'center',
   },
   closeIcon: {
     paddingLeft: '15%'
