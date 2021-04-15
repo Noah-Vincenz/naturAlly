@@ -14,6 +14,9 @@ export function TransactionsScreen({ route, navigation }) {
   const [transactions, setTransactions] = useState([]);
   const [isLoading, setLoading] = useState(true);
 
+  console.log('KONTO UMSAETZE');
+  console.log(transactions);
+  
   useEffect(() => {
     getAsyncStorage('userToken')
     .then((userAccess) => {

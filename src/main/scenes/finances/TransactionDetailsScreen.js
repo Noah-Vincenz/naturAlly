@@ -31,6 +31,8 @@ export function TransactionDetailsScreen({ route, navigation }) {
         )}
         <Text style={styles.subHeader}>Reference</Text>
         <Text style={styles.fieldText}>{transaction.verwendungszweck}</Text>
+        <Text style={styles.subHeader}>Category</Text>
+        <Text style={styles.fieldText}>{transaction.tags[0].displayName}</Text>
         <Text style={styles.subHeader}>Date posted</Text>
         <Text style={styles.fieldText}>{Moment(transaction.wertstellungsdatum).format('DD MMM YYYY').toString()}</Text>
         <Text style={styles.subHeader}>Transaction date</Text>
