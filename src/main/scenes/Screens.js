@@ -30,6 +30,7 @@ import { MyContext } from '../util/Context';
 import { Ionicons } from '@expo/vector-icons';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
 import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
+import { BLACK } from '../resources/styles/colours';
 
 const HomeStack = createStackNavigator();
 const TransferStack = createStackNavigator();
@@ -99,7 +100,7 @@ const PayNavStack = () => {
 }
 
 // Finances Screen
-const TransactionsNavStack = () => {
+const TransactionsNavStack = ({ navigation }) => {
   return (
     <TransactionsStack.Navigator mode="modal" initialRouteName="Transactions">
       <TransactionsStack.Screen name="Transactions" component={TransactionsScreen} options={{
@@ -110,7 +111,18 @@ const TransactionsNavStack = () => {
       <TransactionsStack.Screen name="Transaction Details" component={TransactionDetailsScreen} options={{
         headerTitleStyle: {
           fontSize: FONT_SIZE_SMALL
-        }
+        },
+        headerLeft: () => (
+          <Icon name="close"
+            onPress={() => {
+              navigation.navigate('Transactions', {
+                screen: 'Transactions' // this needs to be specifically stated to allow passing of params into nested navigator
+              });
+            }}
+            size={30} color='#007bff' // default systemBlue - Light
+            style={styles.closeIcon}
+          />
+        ),
       }}/>
     </TransactionsStack.Navigator>
   );
@@ -246,5 +258,8 @@ const styles = StyleSheet.create({
     marginTop: '2%',
     flex: 1,
     resizeMode: 'contain',
+  },
+  closeIcon: {
+    paddingLeft: '15%'
   }
 })
