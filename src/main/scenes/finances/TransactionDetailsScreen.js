@@ -8,6 +8,7 @@ import { getLogoSourcePath, getRealBankName, getRealBankId } from '../../util/Ac
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
 import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, RED_STANDARD, GREEN_STANDARD } from '../../resources/styles/colours';
 import Moment from 'moment';
+import { FONT_SIZE_STANDARD_LARGE } from '../../resources/styles/typography';
 
 export function TransactionDetailsScreen({ route, navigation }) {
   const { transaction } = route.params;
@@ -15,20 +16,25 @@ export function TransactionDetailsScreen({ route, navigation }) {
   return (
     <View style={styles.container}>
       <View style={styles.transactionContainer}>
+        <Text style={styles.subHeader}>Recipient</Text>
+        <Text style={styles.fieldText}>{transaction.gegenkontoInhaber}</Text>
+        <Text style={styles.fieldText}>{transaction.gegenkontoIban}</Text>
+        <Text style={styles.subHeader}>Amount</Text>
         {transaction.betrag > 0 ? (
-          <Text style={styles.amountGreen}>
+          <Text style={styles.fieldText}>
             +{transaction.betrag.toFixed(2)}€
           </Text>
         ) : (
-          <Text style={styles.amountRed}>
+          <Text style={styles.fieldText}>
             {transaction.betrag.toFixed(2)}€
           </Text>
         )}
-        <Text style={styles.fieldText}>{Moment(transaction.buchungsdatum).format('DD MMM YYYY').toString()}</Text>
-        <Text style={styles.fieldText}>{transaction.gegenkontoIban}</Text>
-        <Text style={styles.fieldText}>{transaction.gegenkontoInhaber}</Text>
+        <Text style={styles.subHeader}>Reference</Text>
         <Text style={styles.fieldText}>{transaction.verwendungszweck}</Text>
+        <Text style={styles.subHeader}>Date posted</Text>
         <Text style={styles.fieldText}>{Moment(transaction.wertstellungsdatum).format('DD MMM YYYY').toString()}</Text>
+        <Text style={styles.subHeader}>Transaction date</Text>
+        <Text style={styles.fieldText}>{Moment(transaction.buchungsdatum).format('DD MMM YYYY').toString()}</Text>
       </View>
     </View>
   );
@@ -42,15 +48,13 @@ const styles = StyleSheet.create({
     },
     transactionContainer: {
       width: '100%',
+      paddingHorizontal: '1%'
+    },
+    subHeader: {
+      marginTop: '3%'
     },
     fieldText: {
       color: GREY_DARK,
-      fontSize: FONT_SIZE_STANDARD_SMALL
-    },
-    amountRed: {
-      color: RED_STANDARD
-    },
-    amountGreen: {
-      color: GREEN_STANDARD,
-    },
+      fontSize: FONT_SIZE_SMALL
+    }
 });
