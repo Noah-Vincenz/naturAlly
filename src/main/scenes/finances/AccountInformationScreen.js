@@ -11,7 +11,6 @@ import { BLACK, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT } from '../../resources
 
 export function AccountInformationScreen({ route, navigation }) {
   const { fromAccount } = route.params;
-  console.log(fromAccount)
   return (
     <View style={styles.container}>
       <View style={styles.accountContainer}>
