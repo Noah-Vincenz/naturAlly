@@ -70,8 +70,6 @@ export const getBankAccesses = async (userAccess) => {
             }
         });
         let json = await response.json();
-        // console.log('BANK ACCESSES');
-        // console.log(json);
         return json;
     } catch (error) {
         console.error(error);
@@ -96,7 +94,7 @@ export const createBankAccess = async (userAccess) => {
     }
 }
 
-export const queryTurnovers = async(bankAccessId, id, userAccess) => {
+export const queryTurnovers = async (bankAccessId, id, userAccess) => {
     try {   
         let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge/${bankAccessId}/${id}/kontoumsaetze?categorize=true`), {
             headers: {
@@ -108,6 +106,27 @@ export const queryTurnovers = async(bankAccessId, id, userAccess) => {
     } catch (error) {
         console.error(error);
     }
+}
+
+export const refreshBankAccess = async (userAccess, bankAccessId) => {
+    return new Promise(resolve => {
+        var obj = {};
+        obj[bankAccessId] = {};
+        fetch(joinPath(base_url, `/customer/v2/bankzugaenge?refresh=true`), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${userAccess.access_token}`
+            },
+            body: JSON.stringify(obj)
+        })
+        .then((response) => {
+            resolve(response)
+        })
+        .catch((error) => {
+            console.error(error);
+        });
+    })
 }
 
 export const login = async (username, password, consumerKey) => {
