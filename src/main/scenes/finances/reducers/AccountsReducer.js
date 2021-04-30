@@ -19,5 +19,4 @@ export const initialState = {
     bankAccesses: [],
     isLoading: true,
     isRefreshing: false,
-    accounts: [],
 };

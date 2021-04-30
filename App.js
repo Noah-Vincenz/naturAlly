@@ -6,6 +6,7 @@ import { SplashScreen } from 'src/scenes/SplashScreen.js';
 import { View, Alert } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { MyContext } from 'src/util/Context';
+import { Provider as StoreProvider } from 'react-redux'
 import { BanksApiUtils } from 'src/util/BanksApiUtils.js';
 import { joinPath, base_url, login } from 'src/util/BanksApiUtils';
 import { reducer, initialState } from 'src/reducer.js';
