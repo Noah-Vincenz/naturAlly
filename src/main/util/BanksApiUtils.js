@@ -86,7 +86,9 @@ export const createBankAccess = async (userAccess) => {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${userAccess.access_token}`
             },
-            body: JSON.stringify(obj)
+            body: JSON.stringify(obj),
+            refresh: true,
+            maxTransactions: 'all'
         });
         return response;
     } catch (error) {
