@@ -109,10 +109,10 @@ export const queryTurnovers = async (bankAccessId, id, userAccess) => {
 }
 
 export const refreshBankAccess = async (userAccess, bankAccessId) => {
-    return new Promise(resolve => {
-        var obj = {};
-        obj[bankAccessId] = {};
-        fetch(joinPath(base_url, `/customer/v2/bankzugaenge?refresh=true`), {
+    var obj = {};
+    obj[bankAccessId] = {};
+    try {
+        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge?refresh=true`), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -120,13 +120,10 @@ export const refreshBankAccess = async (userAccess, bankAccessId) => {
             },
             body: JSON.stringify(obj)
         })
-        .then((response) => {
-            resolve(response)
-        })
-        .catch((error) => {
-            console.error(error);
-        });
-    })
+        return response;
+    } catch (error) {
+        console.error(error);
+    }
 }
 
 export const login = async (username, password, consumerKey) => {
