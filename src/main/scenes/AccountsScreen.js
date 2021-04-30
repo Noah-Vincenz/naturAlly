@@ -9,7 +9,7 @@ import { BLACK, GREEN_FOREST, GREEN_MINT, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, 
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { accountsReducer, initialState } from 'src/scenes/finances/reducers/AccountsReducer.js';
-import { createBankAccess, getBankAccesses, refreshBankAccess } from '../util/BanksApiUtils';
+import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent } from '../util/BanksApiUtils';
 
 const useMount = func => useEffect(() => func(), []);
 
@@ -44,6 +44,7 @@ export function AccountsScreen({ navigation }) {
   }, []);
 
   const forceRefreshFromBank = (bankAccessId) => {
+    console.log("Force refreshing access from bank")
     getAsyncStorage('userToken')
     .then((userAccess) => {
       refreshBankAccess(userAccess, bankAccessId)
@@ -57,8 +58,24 @@ export function AccountsScreen({ navigation }) {
     });
   }
 
+  const renewConsent = (href) => {
+    console.log("Renewing user consent for bank")
+    getAsyncStorage('userToken')
+    .then((userAccess) => {
+      renewUserConsent(userAccess, href)
+      .then((response) => {
+        const location = response.headers.get('Location')
+        if (location == null) {
+          console.log('Could not create consent renewal URL.')
+        } else {
+          const redirectURL = location + `&callbackUrl=${initialUrl}`
+          Linking.openURL(redirectURL);
+        }
+      });
+    });
+  }
+
   const retrieveAccounts = () => {
-    console.log("RETRIEVE ACCOUNTS");
     getAsyncStorage('userToken')
     .then((userAccess) => {
       getBankAccesses(userAccess)
@@ -130,12 +147,23 @@ export function AccountsScreen({ navigation }) {
                   <View style={styles.labelAndBankIdContainer}>
                     <Text style={styles.accountContainerTopText}>{item.bezeichnung}</Text>
                   </View>
-                  <TouchableOpacity style={styles.refreshButton} onPress={() => forceRefreshFromBank(item.bankAccessId)}>
-                    <Image
-                      source={require('resources/img/refresh.png')}
-                      style={styles.refreshButtonImg}
-                    />
-                  </TouchableOpacity>
+                  {item.relations.filter(relation => relation.rel == "get_kontoumsaetze").length != 0 ? (
+                    <TouchableOpacity style={styles.refreshButton} onPress={() => 
+                      renewConsent(item.relations.filter(relation => relation.rel == "get_kontoumsaetze")[0].href)
+                    }>
+                      <Image
+                        source={require('resources/img/refresh.png')}
+                        style={styles.refreshButtonImg}
+                      />
+                    </TouchableOpacity>
+                  ) : (
+                    <TouchableOpacity style={styles.refreshButton} onPress={() => forceRefreshFromBank(item.bankAccessId)}>
+                      <Image
+                        source={require('resources/img/refresh.png')}
+                        style={styles.refreshButtonImg}
+                      />
+                    </TouchableOpacity>
+                  )}
                 </View>
                 <View style={styles.accountContainerMiddle}>
                   <Text style={styles.accountContainerMiddleText}>{item.kategorie}</Text>
