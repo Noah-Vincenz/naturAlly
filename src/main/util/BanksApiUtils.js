@@ -142,7 +142,8 @@ export const getProviders = async (userAccess) => {
 
 export const queryTurnovers = async (bankAccessId, id, userAccess) => {
     try {   
-        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge/${bankAccessId}/${id}/kontoumsaetze?categorize=true`), {
+        // use ?tag=categories if this is returning too much info
+        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge/${bankAccessId}/${id}/kontoumsaetze?tag=true`), {
             headers: {
                 'Authorization': `Bearer ${userAccess.access_token}`
             }
