@@ -125,6 +125,21 @@ export const renewUserConsent = async (userAccess, href) => {
     }
 }
 
+export const getProviders = async (userAccess) => {
+    try {   
+        let response = await fetch(joinPath(base_url, "/providers/v2"), {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${userAccess.access_token}`
+            }
+        });
+        let json = await response.json();
+        return json;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 export const queryTurnovers = async (bankAccessId, id, userAccess) => {
     try {   
         let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge/${bankAccessId}/${id}/kontoumsaetze?categorize=true`), {
