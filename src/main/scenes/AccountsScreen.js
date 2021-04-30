@@ -35,35 +35,30 @@ const useInitialURL = () => {
 export function AccountsScreen({ navigation }) {
   const [state, dispatch] = useReducer(accountsReducer, initialState);
   const { url: initialUrl, processing } = useInitialURL();
-  const [bankAccesses, setBankAccesses] = useState([])
 
-  const onRefresh = useCallback(() => {
-    dispatch({ type: 'REFRESH' }); // sets refreshing to true
-    getAsyncStorage('userToken')
-    .then((userAccess) => {
-      // for every bankAccess we want to refresh
-      const promises = []; // to store all returned promises
-      console.log(`trying to refresh ${state.bankAccesses.length} bankAccesses`);
-      state.bankAccesses.map((bankAccess) => bankAccess.bankAccessId).forEach(function(bankAccessId) {
-        const response = refreshBankAccess(userAccess, bankAccessId)
-        promises.push(response);
-      });
-      Promise.all(promises).then((responses) => { // Promise.all() to collect results in order
-        // only when all promises have been collected this is executed
-        responses.forEach((response) => {
-          if (response.status == 201) {
-            console.log('Refreshed the bank access');
-          } else {
-            console.log('Could not refresh the bank access');
-          }
-        });
-        console.log('Reloading accounts');
-        retrieveAccounts()
-      });
-    });
+  // TODO: check if any of these contain relation "rel": "start_sca", if so, display refresh button and once pressed
+  // redirect to "href" url and append callback url
+  const onRefreshControlPulled = useCallback(() => {
+    dispatch({ type: 'REFRESH' }) // sets refreshing to true
+    retrieveAccounts()
   }, []);
 
+  const forceRefreshFromBank = (bankAccessId) => {
+    getAsyncStorage('userToken')
+    .then((userAccess) => {
+      refreshBankAccess(userAccess, bankAccessId)
+      .then((response) => {
+        if (response.status == 201) {
+          console.log('Refreshed the bank access');
+        } else {
+          console.log('Could not refresh the bank access');
+        }
+      });
+    });
+  }
+
   const retrieveAccounts = () => {
+    console.log("RETRIEVE ACCOUNTS");
     getAsyncStorage('userToken')
     .then((userAccess) => {
       getBankAccesses(userAccess)
@@ -77,13 +72,11 @@ export function AccountsScreen({ navigation }) {
           })
         });
         dispatch({ type: 'LOAD_ACCESSES', listOfAccesses: accesses }); // sets loading to false and sets accounts
-        setBankAccesses(accesses);
       })
     });
   }
 
   useEffect(() => {
-    // Subscribe for the focus listener to refresh the array of accounts whenever the screen is loaded
     const unsubscribe = navigation.addListener('focus', () => {
       retrieveAccounts()
     });
@@ -106,18 +99,6 @@ export function AccountsScreen({ navigation }) {
     });
   }
 
-  // const [isAddButtonVisible, setAddButtonVisible] = useState(true);
-  // const handleScroll = (nativeEvent) => {
-  //   if (isCloseToBottom(nativeEvent)) {
-  //     setAddButtonVisible(false);
-  //   }
-  // }
-  // const handleNoScroll = () => setAddButtonVisible(true);
-  // const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
-  //   const paddingToBottom = 20;
-  //   return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom;
-  // };
-
   return (
     <View style={styles.container}>
       {state.isLoading ? <ActivityIndicator/> : (
@@ -125,12 +106,11 @@ export function AccountsScreen({ navigation }) {
           style={styles.accountsListContainer}
           data={state.bankAccesses}
           keyExtractor={(item, index) => `list-item-${index}`}
-          // onScroll={({nativeEvent}) => handleScroll(nativeEvent)} // hide button to add account if we are at the bottom of screen
-          // onScrollEndDrag={handleNoScroll} // show button to add account
           refreshControl={
             <RefreshControl
               refreshing={state.isRefreshing}
-              onRefresh={onRefresh}
+              value={state.bankAccesses}
+              onRefresh={onRefreshControlPulled}
             />
           }
           renderItem={({item}) => 
@@ -150,6 +130,12 @@ export function AccountsScreen({ navigation }) {
                   <View style={styles.labelAndBankIdContainer}>
                     <Text style={styles.accountContainerTopText}>{item.bezeichnung}</Text>
                   </View>
+                  <TouchableOpacity style={styles.refreshButton} onPress={() => forceRefreshFromBank(item.bankAccessId)}>
+                    <Image
+                      source={require('resources/img/refresh.png')}
+                      style={styles.refreshButtonImg}
+                    />
+                  </TouchableOpacity>
                 </View>
                 <View style={styles.accountContainerMiddle}>
                   <Text style={styles.accountContainerMiddleText}>{item.kategorie}</Text>
@@ -170,7 +156,7 @@ export function AccountsScreen({ navigation }) {
                   navigation.navigate('Transfer between accounts', { 
                     screen: 'Transfer between accounts', // this needs to be specifically stated to allow passing of params into nested navigator
                     params: {
-                      accountsList: state.accounts,
+                      accountsList: state.bankAccesses,
                       fromAccount: item
                     }
                   })}>
@@ -181,7 +167,6 @@ export function AccountsScreen({ navigation }) {
           }
         />
       )}
-      {/* {isAddButtonVisible && ( */}
       <View style={styles.addAccountContainer}>
         <TouchableOpacity style={styles.addAccountButton} onPress={() => 
           addAccount()
@@ -189,7 +174,6 @@ export function AccountsScreen({ navigation }) {
           <Text style={styles.addAccountButtonText}>Add Account</Text>
         </TouchableOpacity>
       </View>
-      {/* )} */}
     </View>
   );
 };
@@ -202,7 +186,6 @@ const styles = StyleSheet.create({
     },
     accountsListContainer: {
       width: '100%',
-      paddingBottom: '20%'
     },
     accountContainer: {
       alignSelf: 'center',
@@ -226,6 +209,15 @@ const styles = StyleSheet.create({
     labelAndBankIdContainer: {
       flex: 10
     },
+    refreshButton: {
+      flex: 1
+    },
+    refreshButtonImg: {
+      flex: 1,
+      width: null,
+      height: null,
+      resizeMode: 'contain',
+    },
     accountContainerMiddle: {
       backgroundColor: WHITE,
       alignItems: 'flex-start',
@@ -237,10 +229,7 @@ const styles = StyleSheet.create({
     },
     addAccountContainer: {
       width: '100%',
-      position:'absolute',
-      bottom: 0,
       alignItems: 'center',
-      justifyContent: 'center'
     },
     addAccountButton: {
       width: '85%',
