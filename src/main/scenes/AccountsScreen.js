@@ -9,7 +9,7 @@ import { BLACK, GREEN_FOREST, GREEN_MINT, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, 
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { accountsReducer, initialState } from 'src/scenes/finances/reducers/AccountsReducer.js';
-import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent } from '../util/BanksApiUtils';
+import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent, deleteAllBankAccesses, getProviders } from '../util/BanksApiUtils';
 
 const useMount = func => useEffect(() => func(), []);
 
@@ -76,6 +76,7 @@ export function AccountsScreen({ navigation }) {
   }
 
   const retrieveAccounts = () => {
+    console.log("Retrieving bank accesses")
     getAsyncStorage('userToken')
     .then((userAccess) => {
       getBankAccesses(userAccess)
@@ -86,10 +87,11 @@ export function AccountsScreen({ navigation }) {
           response[bankAccessId]['bankprodukte'].forEach(function(bankProduct) {
             bankProduct['bankAccessId'] = bankAccessId;
             accesses.push(bankProduct);
+            console.log(bankProduct)
           })
         });
         dispatch({ type: 'LOAD_ACCESSES', listOfAccesses: accesses }); // sets loading to false and sets accounts
-      })
+      });
     });
   }
 
