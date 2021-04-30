@@ -76,6 +76,20 @@ export const getBankAccesses = async (userAccess) => {
     }
 }
 
+export const deleteAllBankAccesses = async (userAccess) => {
+    try {   
+        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge`), {
+            method: 'DELETE',
+            headers: {
+                'Authorization': `Bearer ${userAccess.access_token}`
+            },
+        });
+        return response;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 export const createBankAccess = async (userAccess) => {
     var obj = {};
     obj[uuidv4()] = {}; // create new random uuid
@@ -87,8 +101,23 @@ export const createBankAccess = async (userAccess) => {
                 'Authorization': `Bearer ${userAccess.access_token}`
             },
             body: JSON.stringify(obj),
-            refresh: true,
-            maxTransactions: 'all'
+            refresh: true
+            // maxTransactions: 'all'
+        });
+        return response;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const renewUserConsent = async (userAccess, href) => {
+    try {   
+        let response = await fetch(joinPath(href), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${userAccess.access_token}`
+            },
         });
         return response;
     } catch (error) {
@@ -102,6 +131,7 @@ export const queryTurnovers = async (bankAccessId, id, userAccess) => {
             headers: {
                 'Authorization': `Bearer ${userAccess.access_token}`
             }
+            // from: isoDateTime need to add this param to allow retrieval of turnovers > 90 days (if we use maxTransactions above)
         });
         let json = await response.json();
         return json;
