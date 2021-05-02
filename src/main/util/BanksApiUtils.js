@@ -2,7 +2,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 export const joinPath = (...paths) => paths.map(it=> it.replace(/^\/|\/$/g, '')).join('/')
 
-export const base_url = 'https://REDACTED_BANKS_HOST'
+export const base_url = 'https://REDACTED_BANKS_HOST' // 'https://test.REDACTED_BANKS_HOST'
 
 export const createManagementAccessToken = async (consumerKey) => {
     try {   

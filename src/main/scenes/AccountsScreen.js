@@ -149,9 +149,9 @@ export function AccountsScreen({ navigation }) {
                   <View style={styles.labelAndBankIdContainer}>
                     <Text style={styles.accountContainerTopText}>{item.bezeichnung}</Text>
                   </View>
-                  {item.relations.filter(relation => relation.rel == "get_kontoumsaetze").length != 0 ? (
+                  {item.relations.filter(relation => relation.rel == "start_sca").length != 0 ? (
                     <TouchableOpacity style={styles.refreshButton} onPress={() => 
-                      renewConsent(item.relations.filter(relation => relation.rel == "get_kontoumsaetze")[0].href)
+                      renewConsent(item.relations.filter(relation => relation.rel == "start_sca")[0].href)
                     }>
                       <Image
                         source={require('resources/img/refresh.png')}
