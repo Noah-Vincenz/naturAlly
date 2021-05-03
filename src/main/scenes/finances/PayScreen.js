@@ -65,12 +65,12 @@ export function PayScreen({ route, navigation }) {
                                 source={getLogoSourcePath(fromAccount.bank_id, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{fromAccount.label} ({getRealBankId(fromAccount.bank_id)})</Text>
+                                <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung}</Text>
                             </View>
                         </View>
                         <View style={styles.accountContainerMiddle}>
-                            <Text style={styles.accountContainerMiddleText}>{fromAccount.account_type}</Text>
-                            <Text style={styles.accountContainerMiddleText}>{fromAccount.balance.amount} ({fromAccount.balance.currency})</Text>
+                            <Text style={styles.accountContainerMiddleText}>{fromAccount.kategorie}</Text>
+                            <Text style={styles.accountContainerMiddleText}>{fromAccount.saldo} ({fromAccount.waehrung})</Text>
                         </View>
                     </View>
                 </View>
