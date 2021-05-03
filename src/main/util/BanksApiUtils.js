@@ -207,6 +207,22 @@ export const getBankProduct = async (userAccess, accessId, productId) => {
     }
 }
 
+export const getPortfolioPositions = async (userAccess, url) => {
+    return new Promise(resolve => {
+        fetch(url, {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${userAccess.access_token}`
+          },
+        })
+        .then((response) => response.json())
+        .then((json) => resolve(json))
+        .catch((error) => {
+          console.error(error);
+        });
+    });
+}
+
 export const login = async (username, password, consumerKey) => {
     try {   
         let response = await fetch(joinPath(base_url, '/my/logins/direct'), {
