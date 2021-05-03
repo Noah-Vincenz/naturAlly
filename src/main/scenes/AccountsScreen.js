@@ -36,8 +36,6 @@ export function AccountsScreen({ navigation }) {
   const [state, dispatch] = useReducer(accountsReducer, initialState);
   const { url: initialUrl, processing } = useInitialURL();
 
-  // TODO: check if any of these contain relation "rel": "start_sca", if so, display refresh button and once pressed
-  // redirect to "href" url and append callback url
   const onRefreshControlPulled = useCallback(() => {
     dispatch({ type: 'REFRESH' }) // sets refreshing to true
     retrieveAccounts()
