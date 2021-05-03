@@ -174,6 +174,39 @@ export const refreshBankAccess = async (userAccess, bankAccessId) => {
     }
 }
 
+export const triggerPayment = async (userAccess, url) => {
+    console.log(url)
+    var obj = {};
+    try {   
+        let response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${userAccess.access_token}`
+            },
+            body: JSON.stringify(obj),
+        });
+        return response;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const getBankProduct = async (userAccess, accessId, productId) => {
+    try {   
+        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge/${accessId}/${productId}`), {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${userAccess.access_token}`
+            }
+        });
+        let json = await response.json();
+        return json;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 export const login = async (username, password, consumerKey) => {
     try {   
         let response = await fetch(joinPath(base_url, '/my/logins/direct'), {

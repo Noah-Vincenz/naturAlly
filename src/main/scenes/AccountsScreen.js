@@ -9,7 +9,7 @@ import { BLACK, GREEN_FOREST, GREEN_MINT, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, 
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { accountsReducer, initialState } from 'src/scenes/finances/reducers/AccountsReducer.js';
-import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent, deleteAllBankAccesses, getProviders } from '../util/BanksApiUtils';
+import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent, deleteAllBankAccesses, getProviders, triggerPayment, getBankProduct } from '../util/BanksApiUtils';
 
 const useMount = func => useEffect(() => func(), []);
 
@@ -95,6 +95,22 @@ export function AccountsScreen({ navigation }) {
     });
   }
 
+  const pay = (url) => {
+    getAsyncStorage('userToken')
+    .then((userTokenFromStorage) => {
+      triggerPayment(userTokenFromStorage, url)
+      .then((response) => {
+        const location = response.headers.get('Location')
+        if (location == null) {
+          console.log('Could not create payment URL.')
+        } else {
+          const redirectURL = location + `&callbackUrl=${initialUrl}`
+          Linking.openURL(redirectURL);
+        }
+      });
+    });
+  }
+
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
       retrieveAccounts()
@@ -173,13 +189,17 @@ export function AccountsScreen({ navigation }) {
                 </View>
               </TouchableOpacity>
               <View style={styles.accountContainerBottom}>
-                <TouchableOpacity style={styles.payTransferButton} onPress={() =>
-                  navigation.navigate('Make a payment', { 
-                    screen: 'Make a payment', // this needs to be specifically stated to allow passing of params into nested navigator
-                    params: {
-                      fromAccount: item
-                    }
-                  })}>
+                <TouchableOpacity style={styles.payTransferButton} onPress={() => {
+                  const url = item.relations.filter(relation => relation.rel == "start_ueberweisung")
+                  if (url.length == 0) console.log("Transfers from this account are not supported")
+                  else pay(url[0].href)
+                  // navigation.navigate('Make a payment', { 
+                  //   screen: 'Make a payment', // this needs to be specifically stated to allow passing of params into nested navigator
+                  //   params: {
+                  //     fromAccount: item
+                  //   }
+                  // })}>
+                }}>
                   <Text style={styles.payTransferButtonText}>PAY</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.payTransferButton} onPress={() => 
