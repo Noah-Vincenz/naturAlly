@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, TextInput, ScrollView } from 'react-native';
+import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, TextInput, ScrollView, Linking } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_SMALL } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from 'src/util/StorageHelper';
-import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge } from 'src/util/BanksApiUtils';
+import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge, triggerPayment } from 'src/util/BanksApiUtils';
 import { GREY_LIGHT, BLACK, GREY_MEDIUM, GREY_DARK, GREEN_TARGETS, WHITE, GREEN_SACRAMENTO, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
@@ -14,8 +14,31 @@ import Moment from 'moment';
 
 var PickerItem = Picker.Item;
 
+// for redirect
+const useMount = func => useEffect(() => func(), []);
+// for redirect also
+const useInitialURL = () => {
+    const [url, setUrl] = useState(null);
+    const [processing, setProcessing] = useState(true);
+  
+    useMount(() => {
+      const getUrlAsync = async () => {
+        // Get the deep link used to open the app
+        const initialUrl = await Linking.getInitialURL();
+        // The setTimeout is just for testing purpose
+        setTimeout(() => {
+          setUrl(initialUrl);
+          setProcessing(false);
+        }, 1000);
+      };
+      getUrlAsync();
+    });
+    return { url, processing };
+  };
+
 export function TransferScreen({ route, navigation }) {
-    const { accountsList, fromAccount, toAccount } = route.params;
+    const { url: initialUrl, processing } = useInitialURL();
+    const { accountsList, fromAccount, url, toAccount } = route.params;
     const [amount, setAmount] = useState('');
     const [reference, setReference] = useState('');
     const [transferType, setTransferType] = useState('');
@@ -45,14 +68,32 @@ export function TransferScreen({ route, navigation }) {
     };
   
     const onRadioBtnClick = (item) => {
-        let updatedState = transferTypeList.map((it) =>
-        it.id === item.id
-            ? { ...it, selected: true }
-            : { ...it, selected: false }
-        );
-        setTransferTypeList(updatedState);
-        setTransferType(item.name);
+        if (item.name != "Standing Order") { // disable standing orders for Banks API
+            let updatedState = transferTypeList.map((it) =>
+            it.id === item.id
+                ? { ...it, selected: true }
+                : { ...it, selected: false }
+            );
+            setTransferTypeList(updatedState);
+            setTransferType(item.name);
+        }
     };
+
+    const pay = () => {
+        getAsyncStorage('userToken')
+        .then((userTokenFromStorage) => {
+          triggerPayment(userTokenFromStorage, url, toAccount.bezeichnung, reference, toAccount.iban, 'EUR', amount)
+          .then((response) => {
+            const location = response.headers.get('Location')
+            if (location == null) {
+              console.log('Could not create payment URL.')
+            } else {
+              const redirectURL = location + `&callbackUrl=${initialUrl}`
+              Linking.openURL(redirectURL);
+            }
+          });
+        });
+    }
 
     return (
         <View style={styles.container}>
@@ -62,15 +103,15 @@ export function TransferScreen({ route, navigation }) {
                         <View style={styles.accountContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(fromAccount.bank_id, false)}
+                                source={getLogoSourcePath(fromAccount.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{fromAccount.label} ({fromAccount.bank_id})</Text>
+                                <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung}</Text>
                             </View>
                         </View>
                         <View style={styles.accountContainerMiddle}>
-                            <Text style={styles.accountContainerMiddleText}>{fromAccount.account_type}</Text>
-                            <Text style={styles.accountContainerMiddleText}>{fromAccount.balance.amount} ({fromAccount.balance.currency})</Text>
+                            <Text style={styles.accountContainerMiddleText}>{fromAccount.kategorie}</Text>
+                            <Text style={styles.accountContainerMiddleText}>{fromAccount.saldo} ({fromAccount.waehrung})</Text>
                         </View>
                     </View>
                 </View>
@@ -100,15 +141,15 @@ export function TransferScreen({ route, navigation }) {
                         <View style={styles.accountContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(toAccount.bank_id, false)}
+                                source={getLogoSourcePath(toAccount.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{toAccount.label} ({toAccount.bank_id})</Text>
+                                <Text style={styles.accountContainerTopText}>{toAccount.bezeichnung}</Text>
                             </View>
                         </View>
                         <View style={styles.accountContainerMiddle}>
-                            <Text style={styles.accountContainerMiddleText}>{toAccount.account_type}</Text>
-                            <Text style={styles.accountContainerMiddleText}>{toAccount.balance.amount} ({toAccount.balance.currency})</Text>
+                            <Text style={styles.accountContainerMiddleText}>{toAccount.kategorie}</Text>
+                            <Text style={styles.accountContainerMiddleText}>{toAccount.saldo} ({toAccount.waehrung})</Text>
                         </View>
                     </TouchableOpacity>
                 )}
@@ -176,7 +217,10 @@ export function TransferScreen({ route, navigation }) {
                     )}
                 </View>
                 <TouchableOpacity style={amount > 0 && toAccount != undefined && reference != '' ? styles.doneButtonEnabled : styles.doneButtonDisabled} disabled={amount == 0 || toAccount == undefined || reference == ''} onPress={() => {
-                    transfer(fromAccount.bank_id, fromAccount.id, toAccount.bank_id, toAccount.id, amount, fromAccount.balance.currency, reference)
+                    // Banks API
+                    pay()
+                    // OpenBankProject API
+                    // transfer(fromAccount.bank_id, fromAccount.id, toAccount.bank_id, toAccount.id, amount, fromAccount.balance.currency, reference)
                     // apply timeout to show updated account balances - unless transfer is taking longer than expected
                     // we could add another API call here to check for the status of the transaction request
                     setTimeout(navigation.goBack,

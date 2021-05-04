@@ -28,15 +28,15 @@ export function ChooseAccountScreen({ route, navigation }) {
                         <View style={styles.accountContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(item.bank_id, false)}
+                                source={getLogoSourcePath(item.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{item.label} ({item.bank_id})</Text>
+                                <Text style={styles.accountContainerTopText}>{item.bezeichnung}</Text>
                             </View>
                         </View>
                         <View style={styles.accountContainerMiddle}>
-                            <Text style={styles.accountContainerMiddleText}>{item.account_type}</Text>
-                            <Text style={styles.accountContainerMiddleText}>{item.balance.amount} ({item.balance.currency})</Text>
+                            <Text style={styles.accountContainerMiddleText}>{item.kategorie}</Text>
+                            <Text style={styles.accountContainerMiddleText}>{item.saldo} ({item.waehrung})</Text>
                         </View>
                     </TouchableOpacity>
                 }
