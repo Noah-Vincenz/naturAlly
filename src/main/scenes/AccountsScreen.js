@@ -11,8 +11,9 @@ import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { accountsReducer, initialState } from 'src/scenes/finances/reducers/AccountsReducer.js';
 import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent, deleteAllBankAccesses, getProviders, triggerPayment, getBankProduct } from '../util/BanksApiUtils';
 
+// for redirect
 const useMount = func => useEffect(() => func(), []);
-
+// for redirect also
 const useInitialURL = () => {
   const [url, setUrl] = useState(null);
   const [processing, setProcessing] = useState(true);
@@ -85,26 +86,10 @@ export function AccountsScreen({ navigation }) {
           response[bankAccessId]['bankprodukte'].forEach(function(bankProduct) {
             bankProduct['bankAccessId'] = bankAccessId;
             accesses.push(bankProduct);
-            console.log(bankProduct)
+            // console.log(bankProduct)
           })
         });
         dispatch({ type: 'LOAD_ACCESSES', listOfAccesses: accesses }); // sets loading to false and sets accounts
-      });
-    });
-  }
-
-  const pay = (url) => {
-    getAsyncStorage('userToken')
-    .then((userTokenFromStorage) => {
-      triggerPayment(userTokenFromStorage, url)
-      .then((response) => {
-        const location = response.headers.get('Location')
-        if (location == null) {
-          console.log('Could not create payment URL.')
-        } else {
-          const redirectURL = location + `&callbackUrl=${initialUrl}`
-          Linking.openURL(redirectURL);
-        }
       });
     });
   }
@@ -189,14 +174,13 @@ export function AccountsScreen({ navigation }) {
               {item.relations.filter(relation => relation.rel == "start_ueberweisung").length > 0 && (
                 <View style={styles.accountContainerBottom}>
                   <TouchableOpacity style={styles.payTransferButton} onPress={() => {
-                    // const url = item.relations.filter(relation => relation.rel == "start_ueberweisung")[0].href
-                    // pay(url[0].href)
-                    // navigation.navigate('Make a payment', { 
-                    //   screen: 'Make a payment', // this needs to be specifically stated to allow passing of params into nested navigator
-                    //   params: {
-                    //     fromAccount: item
-                    //   }
-                    // })}>
+                    navigation.navigate('Make a payment', { 
+                      screen: 'Make a payment', // this needs to be specifically stated to allow passing of params into nested navigator
+                      params: {
+                        fromAccount: item,
+                        url: item.relations.filter(relation => relation.rel == "start_ueberweisung")[0].href
+                      }
+                    })
                   }}>
                     <Text style={styles.payTransferButtonText}>PAY</Text>
                   </TouchableOpacity>
@@ -205,7 +189,8 @@ export function AccountsScreen({ navigation }) {
                       screen: 'Transfer between accounts', // this needs to be specifically stated to allow passing of params into nested navigator
                       params: {
                         accountsList: state.bankAccesses,
-                        fromAccount: item
+                        fromAccount: item,
+                        url: item.relations.filter(relation => relation.rel == "start_ueberweisung")[0].href
                       }
                     })}>
                     <Text style={styles.payTransferButtonText}>TRANSFER</Text>

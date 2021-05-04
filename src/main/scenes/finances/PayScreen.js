@@ -15,7 +15,7 @@ import Moment from 'moment';
 var PickerItem = Picker.Item;
 
 export function PayScreen({ route, navigation }) {
-    const { fromAccount, counterParty } = route.params;
+    const { fromAccount, url, counterParty } = route.params;
     const [amount, setAmount] = useState('');
     const [reference, setReference] = useState('');
     const [transferType, setTransferType] = useState('');
@@ -54,6 +54,22 @@ export function PayScreen({ route, navigation }) {
         setTransferType(item.name);
     };
 
+    const pay = () => {
+        getAsyncStorage('userToken')
+        .then((userTokenFromStorage) => {
+          triggerPayment(userTokenFromStorage, url, counterParty.name, reference, counterParty.iban, 'EUR', amount)
+          .then((response) => {
+            const location = response.headers.get('Location')
+            if (location == null) {
+              console.log('Could not create payment URL.')
+            } else {
+              const redirectURL = location + `&callbackUrl=${initialUrl}`
+              Linking.openURL(redirectURL);
+            }
+          });
+        });
+    }
+
     return (
         <View style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -62,7 +78,7 @@ export function PayScreen({ route, navigation }) {
                         <View style={styles.accountContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(fromAccount.bank_id, false)}
+                                source={getLogoSourcePath(fromAccount.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
                                 <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung}</Text>
@@ -171,7 +187,10 @@ export function PayScreen({ route, navigation }) {
                     )}
                 </View>
                 <TouchableOpacity style={amount > 0 && counterParty != undefined && reference != '' ? styles.doneButtonEnabled : styles.doneButtonDisabled} disabled={amount == 0 || counterParty == undefined || reference == ''} onPress={() => {
-                    transfer(fromAccount.bank_id, fromAccount.id, counterParty.counterparty_id, reference, amount);
+                    // Banks API
+                    pay()
+                    // OpenBankProject API
+                    // transfer(fromAccount.bank_id, fromAccount.id, counterParty.counterparty_id, reference, amount);
                     // apply timeout to show updated account balances - unless transfer is taking longer than expected
                     // we could add another API call here to check for the status of the transaction request
                     setTimeout(navigation.goBack,

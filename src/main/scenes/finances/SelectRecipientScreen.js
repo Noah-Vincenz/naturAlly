@@ -27,7 +27,8 @@ export function SelectRecipientScreen({ route, navigation }) {
     useEffect(() => {
         // Subscribe for the focus listener to refresh the array of accounts whenever the screen is loaded
         const unsubscribe = navigation.addListener('focus', () => {
-            retrieveCounterParties()
+            // OpenBankProject
+            // retrieveCounterParties()
         });
         return unsubscribe;
     }, [navigation]);
