@@ -45,13 +45,15 @@ export function PayScreen({ route, navigation }) {
     };
   
     const onRadioBtnClick = (item) => {
-        let updatedState = transferTypeList.map((it) =>
-        it.id === item.id
-            ? { ...it, selected: true }
-            : { ...it, selected: false }
-        );
-        setTransferTypeList(updatedState);
-        setTransferType(item.name);
+        if (item.name != "Standing Order") { // disable standing orders for Banks API
+            let updatedState = transferTypeList.map((it) =>
+            it.id === item.id
+                ? { ...it, selected: true }
+                : { ...it, selected: false }
+            );
+            setTransferTypeList(updatedState);
+            setTransferType(item.name);
+        }
     };
 
     const pay = () => {
