@@ -177,6 +177,14 @@ export const refreshBankAccess = async (userAccess, bankAccessId) => {
 export const triggerPayment = async (userAccess, url) => {
     console.log(url)
     var obj = {};
+    // pre-filling info from my UI
+    // obj["empfaenger"] = "N26 Account"
+    // obj["verwendungszweck"] = "Some reference"
+    // obj["iban"] = "DE07100110012629532239"
+    // obj["bic"] = "NTSBDEB1XXX" -- not needed? 
+    // obj["waehrung"] = "EUR"
+    // obj["betrag"] = "22"
+    // obj["ausfuehrungsdatum"] = "2021-05-04" -- not needed?
     try {   
         let response = await fetch(url, {
             method: 'POST',
