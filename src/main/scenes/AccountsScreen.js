@@ -186,31 +186,32 @@ export function AccountsScreen({ navigation }) {
                   <Text style={styles.accountContainerMiddleText}>{item.saldo} ({item.waehrung})</Text>
                 </View>
               </TouchableOpacity>
-              <View style={styles.accountContainerBottom}>
-                <TouchableOpacity style={styles.payTransferButton} onPress={() => {
-                  const url = item.relations.filter(relation => relation.rel == "start_ueberweisung")
-                  if (url.length == 0) console.log("Transfers from this account are not supported")
-                  else pay(url[0].href)
-                  // navigation.navigate('Make a payment', { 
-                  //   screen: 'Make a payment', // this needs to be specifically stated to allow passing of params into nested navigator
-                  //   params: {
-                  //     fromAccount: item
-                  //   }
-                  // })}>
-                }}>
-                  <Text style={styles.payTransferButtonText}>PAY</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.payTransferButton} onPress={() => 
-                  navigation.navigate('Transfer between accounts', { 
-                    screen: 'Transfer between accounts', // this needs to be specifically stated to allow passing of params into nested navigator
-                    params: {
-                      accountsList: state.bankAccesses,
-                      fromAccount: item
-                    }
-                  })}>
-                  <Text style={styles.payTransferButtonText}>TRANSFER</Text>
-                </TouchableOpacity>
-              </View>
+              {item.relations.filter(relation => relation.rel == "start_ueberweisung").length > 0 && (
+                <View style={styles.accountContainerBottom}>
+                  <TouchableOpacity style={styles.payTransferButton} onPress={() => {
+                    // const url = item.relations.filter(relation => relation.rel == "start_ueberweisung")[0].href
+                    // pay(url[0].href)
+                    // navigation.navigate('Make a payment', { 
+                    //   screen: 'Make a payment', // this needs to be specifically stated to allow passing of params into nested navigator
+                    //   params: {
+                    //     fromAccount: item
+                    //   }
+                    // })}>
+                  }}>
+                    <Text style={styles.payTransferButtonText}>PAY</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={styles.payTransferButton} onPress={() => 
+                    navigation.navigate('Transfer between accounts', { 
+                      screen: 'Transfer between accounts', // this needs to be specifically stated to allow passing of params into nested navigator
+                      params: {
+                        accountsList: state.bankAccesses,
+                        fromAccount: item
+                      }
+                    })}>
+                    <Text style={styles.payTransferButtonText}>TRANSFER</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
             </View>
           }
         />
