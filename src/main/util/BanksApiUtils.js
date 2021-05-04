@@ -4,6 +4,8 @@ export const joinPath = (...paths) => paths.map(it=> it.replace(/^\/|\/$/g, ''))
 
 export const base_url = 'https://REDACTED_BANKS_HOST' // 'https://test.REDACTED_BANKS_HOST'
 
+// Banks API
+
 export const createManagementAccessToken = async (consumerKey) => {
     try {   
         let response = await fetch(joinPath(base_url, '/auth/oauth2/token'), {
@@ -174,16 +176,15 @@ export const refreshBankAccess = async (userAccess, bankAccessId) => {
     }
 }
 
-export const triggerPayment = async (userAccess, url) => {
-    console.log(url)
+export const triggerPayment = async (userAccess, url, recipient, reference, iban, currency, amount) => {
     var obj = {};
     // pre-filling info from my UI
-    // obj["empfaenger"] = "N26 Account"
-    // obj["verwendungszweck"] = "Some reference"
-    // obj["iban"] = "DE07100110012629532239"
+    obj["empfaenger"] = recipient
+    obj["verwendungszweck"] = reference
+    obj["iban"] = iban
     // obj["bic"] = "NTSBDEB1XXX" -- not needed? 
-    // obj["waehrung"] = "EUR"
-    // obj["betrag"] = "22"
+    obj["waehrung"] = currency
+    obj["betrag"] = amount
     // obj["ausfuehrungsdatum"] = "2021-05-04" -- not needed?
     try {   
         let response = await fetch(url, {
@@ -230,6 +231,8 @@ export const getPortfolioPositions = async (userAccess, url) => {
         });
     });
 }
+
+// OpenBankProject API
 
 export const login = async (username, password, consumerKey) => {
     try {   
