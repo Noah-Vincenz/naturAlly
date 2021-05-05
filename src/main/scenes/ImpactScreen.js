@@ -59,7 +59,7 @@ export function ImpactScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      {isLoading ? <ActivityIndicator/> : (
+      {isLoading ? <ActivityIndicator size='large'/> : (
         <FlatList 
           style={styles.accountsListContainer}
           data={portfolios}
