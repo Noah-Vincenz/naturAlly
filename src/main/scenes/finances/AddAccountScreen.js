@@ -82,7 +82,7 @@ export function AddAccountScreen({ navigation }) {
           value={search}
           placeholder="Search"
         />
-        {isLoading ? <ActivityIndicator/> : (
+        {isLoading ? <ActivityIndicator size='large'/> : (
             <FlatList 
               style={styles.accountsContainer}
               numColumns={columns}
