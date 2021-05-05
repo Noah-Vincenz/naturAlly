@@ -34,7 +34,7 @@ const useInitialURL = () => {
       getUrlAsync();
     });
     return { url, processing };
-  };
+};
 
 export function TransferScreen({ route, navigation }) {
     const { url: initialUrl, processing } = useInitialURL();
