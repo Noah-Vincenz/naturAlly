@@ -41,7 +41,7 @@ export function TransactionsScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      {isLoading ? <ActivityIndicator/> : (
+      {isLoading ? <ActivityIndicator size='large'/> : (
         <SectionList 
           style={styles.transactionsContainer}
           sections={transactions}
