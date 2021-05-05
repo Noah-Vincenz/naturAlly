@@ -114,14 +114,11 @@ export function PayScreen({ route, navigation }) {
                             fromAccount: fromAccount
                         });}}>
                         <View style={styles.counterPartyContainerTop}>
-                            <Text style={styles.counterPartyContainerTopText}>{counterParty.name} ({counterParty.currency})</Text>
+                            <Text style={styles.counterPartyContainerTopText}>{counterParty.name}</Text>
                         </View>
                         <View style={styles.counterPartyContainerMiddle}>
-                            <Text style={styles.counterPartyContainerMiddleText}>{counterParty.description}</Text>
-                            <Text style={styles.counterPartyContainerMiddleText}>{counterParty.other_account_routing_scheme} - {counterParty.other_account_routing_address}</Text>
-                            {counterParty.other_account_secondary_routing_scheme != undefined && counterParty.other_account_secondary_routing_scheme != "" && (
-                                <Text style={styles.counterPartyContainerMiddleText}>{counterParty.other_account_secondary_routing_scheme} - {counterParty.other_account_secondary_routing_address}</Text>
-                            )}
+                            <Text style={styles.counterPartyContainerMiddleText}>{counterParty.iban}</Text>
+                            <Text style={styles.counterPartyContainerMiddleText}>{counterParty.bic}</Text>
                         </View>
                     </TouchableOpacity>
                 )}

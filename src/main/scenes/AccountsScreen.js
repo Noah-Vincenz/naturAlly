@@ -119,7 +119,7 @@ export function AccountsScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      {state.isLoading ? <ActivityIndicator/> : (
+      {state.isLoading ? <ActivityIndicator size='large'/> : (
         <FlatList 
           style={styles.accountsListContainer}
           data={state.bankAccesses}
