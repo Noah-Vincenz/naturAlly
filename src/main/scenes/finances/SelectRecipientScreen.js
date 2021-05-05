@@ -8,11 +8,9 @@ import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, WHITE, GREY_EXTRA_LIGHT } from 'res
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
 import { Icon } from 'react-native-elements';
-import { selectRecipientReducer, initialState } from 'src/scenes/finances/reducers/SelectRecipientReducer.js';
 
 export function SelectRecipientScreen({ route, navigation }) {
     const { fromAccount, counterParty } = route.params;
-    const [state, dispatch] = useReducer(selectRecipientReducer, initialState);
     const [counterParties, setCounterParties] = useState([]);
     const [isLoading, setLoading] = useState(true);
 

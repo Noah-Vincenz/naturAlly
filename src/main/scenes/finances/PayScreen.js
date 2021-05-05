@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, TextInput, ScrollView } from 'react-native';
+import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, TextInput, ScrollView, Linking } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from 'src/util/StorageHelper';
-import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, initiateCounterPartyTransactionRequest, answerChallenge } from 'src/util/BanksApiUtils';
+import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, initiateCounterPartyTransactionRequest, answerChallenge, triggerPayment } from 'src/util/BanksApiUtils';
 import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, GREEN_TARGETS, WHITE, BLACK, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
@@ -14,8 +14,31 @@ import Moment from 'moment';
 
 var PickerItem = Picker.Item;
 
+// for redirect
+const useMount = func => useEffect(() => func(), []);
+// for redirect also
+const useInitialURL = () => {
+    const [url, setUrl] = useState(null);
+    const [processing, setProcessing] = useState(true);
+  
+    useMount(() => {
+      const getUrlAsync = async () => {
+        // Get the deep link used to open the app
+        const initialUrl = await Linking.getInitialURL();
+        // The setTimeout is just for testing purpose
+        setTimeout(() => {
+          setUrl(initialUrl);
+          setProcessing(false);
+        }, 1000);
+      };
+      getUrlAsync();
+    });
+    return { url, processing };
+};
+
 export function PayScreen({ route, navigation }) {
     const { fromAccount, url, counterParty } = route.params;
+    const { url: initialUrl, processing } = useInitialURL();
     const [amount, setAmount] = useState('');
     const [reference, setReference] = useState('');
     const [transferType, setTransferType] = useState('');

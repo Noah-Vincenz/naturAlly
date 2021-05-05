@@ -19,6 +19,11 @@ export function PaySomeoneNewScreen({ route, navigation }) {
     const [routingScheme, setRoutingScheme] = useState('IBAN');
     const [routingAddress, setRoutingAddress] = useState('');
 
+    // updated PaySomeoneNewScreen to feed counterparty object correctly back to prev screen
+    // check if BIC is needed in redirect UI ie execute APIUtils function without setting field, 
+    // if not, can leave it out in PaySomeoneNewScreen
+    // disable Account Number
+
     const onCreateButtonPressed = () => {
         getAsyncStorage('managementToken')
         .then((token) => {
