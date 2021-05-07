@@ -91,6 +91,7 @@ export function PaySomeoneNewScreen({ route, navigation }) {
                     placeholder={routingScheme}
                     value={routingAddress}
                     onChangeText={setRoutingAddress}
+                    autoCapitalize='characters'
                 />
             </View>
             <TouchableOpacity 
