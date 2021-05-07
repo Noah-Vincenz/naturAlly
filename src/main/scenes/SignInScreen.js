@@ -26,6 +26,7 @@ export function SignInScreen({ navigation }) {
             value={username}
             onChangeText={setUsername}
             textContentType="oneTimeCode" // to hide password suggestion in keyboard
+            autoCapitalize='none'
           />
         </View>
         <View style={styles.textInputView}>
@@ -35,6 +36,7 @@ export function SignInScreen({ navigation }) {
             onChangeText={setPassword}
             secureTextEntry
             textContentType="oneTimeCode" // to hide password suggestion in keyboard
+            autoCapitalize='none'
           />
           <TouchableOpacity style={styles.forgotButton}>
             <Text style={styles.forgotButtonText}>Forgot Password</Text>
