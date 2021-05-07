@@ -27,7 +27,6 @@ export function SelectRecipientScreen({ route, navigation }) {
                         const mapEntry = counterPartiesMap.get(tx.gegenkontoIban)
                         counterPartiesMap.set(tx.gegenkontoIban, 
                             {
-                                bic: mapEntry.bic,
                                 iban: mapEntry.iban,
                                 name: mapEntry.name,
                                 count: mapEntry.count + 1
@@ -36,7 +35,6 @@ export function SelectRecipientScreen({ route, navigation }) {
                     } else {
                         counterPartiesMap.set(tx.gegenkontoIban, 
                             {
-                                bic: tx.gegenkontoBic,
                                 iban: tx.gegenkontoIban,
                                 name: tx.gegenkontoInhaber,
                                 count: 1  
@@ -90,7 +88,6 @@ export function SelectRecipientScreen({ route, navigation }) {
                             </View>
                             <View style={styles.counterPartyContainerMiddle}>
                                 <Text style={styles.counterPartyContainerMiddleText}>{item.iban}</Text>
-                                <Text style={styles.counterPartyContainerMiddleText}>{item.bic}</Text>
                             </View>
                         </TouchableOpacity>
                     }

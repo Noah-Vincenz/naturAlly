@@ -141,7 +141,6 @@ export function PayScreen({ route, navigation }) {
                         </View>
                         <View style={styles.counterPartyContainerMiddle}>
                             <Text style={styles.counterPartyContainerMiddleText}>{counterParty.iban}</Text>
-                            <Text style={styles.counterPartyContainerMiddleText}>{counterParty.bic}</Text>
                         </View>
                     </TouchableOpacity>
                 )}
