@@ -24,8 +24,8 @@ export function AccountInformationScreen({ route, navigation }) {
           </View>
         </View>
         <View style={styles.schemesContainer}>
-          <Text style={styles.schemesContainerText}>BIC - {fromAccount.bic}</Text>
           <Text style={styles.schemesContainerText}>IBAN - {fromAccount.iban}</Text>
+          <Text style={styles.schemesContainerText}>BIC - {fromAccount.bic}</Text>
         </View>
         <View style={styles.accountContainerMiddle}>
           <Text style={styles.accountContainerMiddleText}>{fromAccount.kategorie}</Text>
