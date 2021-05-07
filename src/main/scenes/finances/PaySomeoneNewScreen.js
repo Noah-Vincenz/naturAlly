@@ -19,28 +19,14 @@ export function PaySomeoneNewScreen({ route, navigation }) {
     const [routingScheme, setRoutingScheme] = useState('IBAN');
     const [routingAddress, setRoutingAddress] = useState('');
 
-    // updated PaySomeoneNewScreen to feed counterparty object correctly back to prev screen
-    // check if BIC is needed in redirect UI ie execute APIUtils function without setting field, 
-    // if not, can leave it out in PaySomeoneNewScreen
-    // disable Account Number
-
     const onCreateButtonPressed = () => {
-        getAsyncStorage('managementToken')
-        .then((token) => {
-            /*
-            the below ensures that the call is made with an existing OBP account
-            using this account:
-            "email":"REDACTED_SANDBOX_EMAIL", "password":"REDACTED_SANDBOX_PWD", "bankid:"gh.29.us",
-            "routingScheme": "IBAN", "routingAddress":"US12 1234 5123 4516 7274 2013 377",
-            "accountid": "73a12430-136b-485d-934d-e51b0aa68de0", "currency": "USD", "amount": "7531.54" 
-            */
-            createCounterParty(fromAccount.bank_id, fromAccount.id, name, description, 'USD', 'IBAN', 'US12 1234 5123 4516 7274 2013 377', 'gh.29.us', token)
-            // apply timeout to show updated account balances - unless transaction is taking longer than expected
-            // we could add another API call here to check for the status of the transaction request
-            setTimeout(navigation.goBack,
-                250
-            );
-        })
+        navigation.navigate('Make a payment', { 
+            screen: 'Make a payment',
+            counterParty: {
+                name: name, 
+                iban: routingAddress
+            }
+        });
     }
 
     return (
@@ -52,20 +38,20 @@ export function PaySomeoneNewScreen({ route, navigation }) {
                     onChangeText={setName}
                 />
             </View>
-            <View style={styles.textInputView}>
+            {/* <View style={styles.textInputView}>
                 <TextInput style={styles.textInput}
                     placeholder="Description"
                     value={description}
                     onChangeText={setDescription}
                 />
-            </View>
+            </View> */}
             <View style={styles.currencyContainer}>
                 <Text style={styles.currencyText}>Currency:</Text>
                 <DropDownPicker
                     items={[
                         {label: 'EUR - Euro', value: 'EUR', textStyle: styles.itemText},
-                        {label: 'CHF - Swiss franc', value: 'CHF', textStyle: styles.itemText},
-                        {label: 'GBP - British pound', value: 'GBP', textStyle: styles.itemText},
+                        {label: 'CHF - Swiss franc', value: 'CHF', disabled: true, textStyle: styles.itemText},
+                        {label: 'GBP - British pound', value: 'GBP', disabled: true, textStyle: styles.itemText},
                     ]}
                     defaultValue={'EUR'}
                     containerStyle={styles.currencyDropDown}
@@ -75,7 +61,13 @@ export function PaySomeoneNewScreen({ route, navigation }) {
                 />
             </View>
             <View style={styles.toggleGroup}>
-                {routingScheme == 'IBAN' ? (
+                <TouchableOpacity style={styles.toggleButtonPressed} onPress={() => { setRoutingScheme('IBAN') }}>
+                    <Text style={styles.toggleButtonTextPressed}>IBAN</Text>
+                </TouchableOpacity>  
+                <TouchableOpacity disabed={true} style={styles.toggleButtonNormal}>
+                    <Text style={styles.toggleButtonTextNormal}>Account Number</Text>
+                </TouchableOpacity>
+                {/* {routingScheme == 'IBAN' ? (
                     <TouchableOpacity style={styles.toggleButtonPressed} onPress={() => { setRoutingScheme('IBAN') }}>
                         <Text style={styles.toggleButtonTextPressed}>IBAN</Text>
                     </TouchableOpacity>   
@@ -92,7 +84,7 @@ export function PaySomeoneNewScreen({ route, navigation }) {
                     <TouchableOpacity style={styles.toggleButtonNormal} onPress={() => { setRoutingScheme('Account Number') }}>
                         <Text style={styles.toggleButtonTextNormal}>Account Number</Text>
                     </TouchableOpacity>  
-                )}          
+                )}           */}
             </View>
             <View style={styles.textInputView}>
                 <TextInput style={styles.textInput}
@@ -102,9 +94,9 @@ export function PaySomeoneNewScreen({ route, navigation }) {
                 />
             </View>
             <TouchableOpacity 
-                style={name != undefined && description != undefined && routingScheme != undefined && routingAddress != undefined ? styles.createButtonEnabled
+                style={name != '' && routingAddress != '' ? styles.createButtonEnabled
                     : styles.createButtonDisabled} 
-                disabled={name == undefined || description == undefined || routingScheme == undefined || routingAddress == undefined} 
+                disabled={name == '' || routingAddress == ''} 
                 onPress={onCreateButtonPressed}>
                 <Text style={styles.createButtonText}>Create</Text>
             </TouchableOpacity>
