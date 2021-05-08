@@ -92,17 +92,19 @@ export function AccountsScreen({ navigation }) {
         const accesses = []
         Object.keys(response).forEach(function(bankAccessId) {
           // accounts[bankAccessId] is the bank access object
-          response[bankAccessId]['bankprodukte'].forEach(function(bankProduct) {
+          response[bankAccessId]['bankprodukte'].forEach((bankProduct) => {
             bankProduct['bankAccessId'] = bankAccessId;
             accesses.push(bankProduct);
           })
         });
         const groupedAccesses = accesses.reduce((accesses, elem) => {   
           const titles = accesses.map(item => item.title);
-          const sectionTitle = getSectionTitle(elem.kategorie)
+          const sectionTitle = getSectionTitle(elem.kategorie);
           if (titles.includes(sectionTitle)) {
+            elem['index'] = accesses.length - 1;
             accesses.filter(item => item.title == sectionTitle)[0].content.push(elem);
           } else {
+            elem['index'] = accesses.length;
             accesses.push({
               title: sectionTitle, 
               content: [elem]
@@ -146,11 +148,19 @@ export function AccountsScreen({ navigation }) {
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionHeaderText}>{section.title}</Text>
         <View style={styles.sectionHeaderIcon}>
-          <Icon
-            name='chevron-right'
-            color={BLACK}
-            size={35}
-          />
+          {activeSections.includes(section.content[0].index) ? ( // change to down arrow if item is opened
+            <Icon
+              name='keyboard-arrow-down'
+              color={BLACK}
+              size={35}
+            />
+          ) : (
+            <Icon
+              name='keyboard-arrow-right'
+              color={BLACK}
+              size={35}
+            />
+          )}
         </View>
       </View>
     );
