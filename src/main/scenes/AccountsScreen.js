@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useReducer, useCallback } from 'react';
+import { Icon } from 'react-native-elements';
 import { RefreshControl, ScrollView, ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, Linking } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
 import { WHITE, SECONDARY } from 'resources/styles/colours'
@@ -12,6 +13,7 @@ import { accountsReducer, initialState } from 'src/scenes/finances/reducers/Acco
 import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent, deleteAllBankAccesses, getProviders, triggerPayment, getBankProduct } from '../util/BanksApiUtils';
 import { Pressable } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
+import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
 
 // for redirect
 const useMount = func => useEffect(() => func(), []);
@@ -40,6 +42,7 @@ export function AccountsScreen({ navigation }) {
   const { url: initialUrl, processing } = useInitialURL();
   const [activeSections, setActiveSections] = useState([]);
 
+  // functions
   const onRefreshControlPulled = useCallback(() => {
     dispatch({ type: 'REFRESH' }) // sets refreshing to true
     retrieveAccounts()
@@ -132,10 +135,20 @@ export function AccountsScreen({ navigation }) {
     });
   }
 
+  const updateSections = (activeSectionsIn) => setActiveSections(activeSectionsIn);
+  
+  // render components 
   const renderHeader = (section) => {
     return (
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionHeaderText}>{section.title}</Text>
+        <View style={styles.sectionHeaderIcon}>
+          <Icon
+            name='chevron-right'
+            color={GREY_DARK}
+            size={35}
+          />
+        </View>
       </View>
     );
   };
@@ -218,10 +231,6 @@ export function AccountsScreen({ navigation }) {
     );
   };
 
-  const updateSections = (activeSectionsIn) => {
-    setActiveSections(activeSectionsIn);
-  };
-  
   return (
     <ScrollView
       contentContainerStyle={styles.container}
@@ -254,38 +263,44 @@ export function AccountsScreen({ navigation }) {
   );
 };
 
+// util functions
 const getSectionTitle = (kategorie) => {
   switch (kategorie) {
     case 'GIROKONTO':
     case 'TAGESGELDKONTO':
-      return 'CURRENT & SAVINGS';
+      return 'Current & Savings';
     case 'BAUSPARVERTRAG':
-      return 'LOANS';
+      return 'Loans';
     case 'VISA':
-      return 'CARDS';
+      return 'Cards';
     case 'DEPOT':
-      return 'INVESTMENT';
+      return 'Investment';
     default:
-      return 'OTHER';
+      return 'Other';
   }
 }
 
 const styles = StyleSheet.create({
     container: {
       backgroundColor: GREY_EXTRA_LIGHT,
-      flex: 1,
-      alignItems: 'center',
     },
     accordion: {
       width: '100%',
     },
     sectionHeader: {
-      width: '100%',
       padding: '2%',
-      backgroundColor: GREY_EXTRA_LIGHT
+      backgroundColor: GREY_EXTRA_LIGHT,
+      flexDirection: 'row'
+    },
+    sectionHeaderText: {
+      fontSize: FONT_SIZE_STANDARD_LARGE,
+    },
+    sectionHeaderIcon: {
+      alignSelf: 'center',
+      position: 'absolute',
+      right: 0
     },
     sectionContent: {
-      width: '100%',
     },
     accountContainer: {
       alignSelf: 'center',
@@ -330,13 +345,15 @@ const styles = StyleSheet.create({
     addAccountContainer: {
       width: '100%',
       alignItems: 'center',
+      marginVertical: '2%',
+      position: 'relative',
+      bottom: 0,
     },
     addAccountButton: {
       width: '85%',
       padding: '1.5%',
       backgroundColor: GREEN_TARGETS,
       borderRadius: 20,
-      marginBottom: '1%'
     },
     addAccountButtonText: {
       color: WHITE,
@@ -356,7 +373,6 @@ const styles = StyleSheet.create({
       textAlign: 'center',
     },
     accountContainerTopText: {
-      color: GREY_DARK
     },
     accountContainerMiddleText: {
       fontSize: FONT_SIZE_SMALL,
