@@ -62,7 +62,7 @@ export function SelectRecipientScreen({ route, navigation }) {
                 <Text style={styles.paySomeoneNewText}>Add new recipient</Text>
                 <View style={styles.paySomeoneNewIcon}>
                     <Icon
-                    name='chevron-right'
+                    name='keyboard-arrow-right'
                     color={GREY_DARK}
                     size={35}
                     />
