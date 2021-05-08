@@ -43,7 +43,7 @@ export function AccountInformationScreen({ route, navigation }) {
         <Text style={styles.buttonText}>Transactions</Text>
         <View style={styles.buttonIcon}>
             <Icon
-              name='chevron-right'
+              name='keyboard-arrow-right'
               color={GREY_DARK}
               size={35}
             />
@@ -57,7 +57,7 @@ export function AccountInformationScreen({ route, navigation }) {
         <Text style={styles.buttonText}>Standing Orders</Text>
         <View style={styles.buttonIcon}>
             <Icon
-            name='chevron-right'
+            name='keyboard-arrow-right'
             color={GREY_DARK}
             size={35}
             />
@@ -71,7 +71,7 @@ export function AccountInformationScreen({ route, navigation }) {
         <Text style={styles.buttonText}>Direct Debits</Text>
         <View style={styles.buttonIcon}>
             <Icon
-            name='chevron-right'
+            name='keyboard-arrow-right'
             color={GREY_DARK}
             size={35}
             />
