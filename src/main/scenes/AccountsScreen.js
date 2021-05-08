@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useReducer, useCallback } from 'react';
 import { Icon } from 'react-native-elements';
-import { RefreshControl, ScrollView, ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, Linking } from 'react-native';
+import { RefreshControl, ScrollView, ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, Linking, LogBox } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
 import { WHITE, SECONDARY } from 'resources/styles/colours'
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -14,6 +14,9 @@ import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent,
 import { Pressable } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
+
+// need to find way to not use FlatList inside ScrollView (if possible)
+LogBox.ignoreLogs(['VirtualizedLists should never be nested inside plain ScrollViews with the same orientation - use another VirtualizedList-backed container instead.']);
 
 // for redirect
 const useMount = func => useEffect(() => func(), []);
@@ -145,7 +148,7 @@ export function AccountsScreen({ navigation }) {
         <View style={styles.sectionHeaderIcon}>
           <Icon
             name='chevron-right'
-            color={GREY_DARK}
+            color={BLACK}
             size={35}
           />
         </View>
@@ -239,6 +242,7 @@ export function AccountsScreen({ navigation }) {
           refreshing={state.isRefreshing}
           value={state.bankAccesses}
           onRefresh={onRefreshControlPulled}
+          style={{backgroundColor: GREY_EXTRA_LIGHT}}
         />
       }
     >
@@ -289,8 +293,8 @@ const styles = StyleSheet.create({
     },
     sectionHeader: {
       padding: '2%',
-      backgroundColor: GREY_EXTRA_LIGHT,
-      flexDirection: 'row'
+      flexDirection: 'row',
+      backgroundColor: GREY_EXTRA_LIGHT
     },
     sectionHeaderText: {
       fontSize: FONT_SIZE_STANDARD_LARGE,
