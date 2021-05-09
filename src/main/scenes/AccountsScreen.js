@@ -99,17 +99,19 @@ export function AccountsScreen({ navigation }) {
         });
         const groupedAccesses = accesses.reduce((accesses, elem) => {   
           const titles = accesses.map(item => item.title);
-          const sectionTitle = getSectionTitle(elem.kategorie);
+          const sectionObj = getSection(elem.kategorie);
+          const sectionTitle = sectionObj.title;
+          const sectionIndex = sectionObj.index;
+          elem['index'] = sectionIndex;
           if (titles.includes(sectionTitle)) {
-            elem['index'] = accesses.length - 1;
             accesses.filter(item => item.title == sectionTitle)[0].content.push(elem);
           } else {
-            elem['index'] = accesses.length;
             accesses.push({
               title: sectionTitle, 
               content: [elem]
             });
           }
+          accesses.sort(compare);
           return accesses;
         }, []);
         dispatch({ type: 'LOAD_ACCESSES', listOfAccesses: groupedAccesses }); // sets loading to false and sets accounts
@@ -278,20 +280,47 @@ export function AccountsScreen({ navigation }) {
 };
 
 // util functions
-const getSectionTitle = (kategorie) => {
+const getSection = (kategorie) => {
   switch (kategorie) {
     case 'GIROKONTO':
     case 'TAGESGELDKONTO':
-      return 'Current & Savings';
-    case 'BAUSPARVERTRAG':
-      return 'Loans';
-    case 'VISA':
-      return 'Cards';
+      return {
+        title: 'Current & Savings',
+        index: 0
+      };
     case 'DEPOT':
-      return 'Investment';
+      return {
+        title: 'Investment',
+        index: 1
+      };
+    case 'VISA':
+      return {
+        title: 'Cards',
+        index: 2
+      };
+    case 'BAUSPARVERTRAG':
+      return {
+        title: 'Loans',
+        index: 3
+      };
     default:
-      return 'Other';
+      return {
+        title: 'Other',
+        index: 4
+      };
   }
+}
+
+// sort array bay increasing index returned from getSection function
+function compare(sectionA, sectionB) {
+  if (sectionA.content[0].index < sectionB.content[0].index){
+    return -1;
+  }
+  return 1;
+}
+
+const insertItemAtIndex = (arr, item, index) => {
+  arr.splice(index, 0, item);
 }
 
 const styles = StyleSheet.create({
