@@ -229,7 +229,7 @@ export function AccountsScreen({ navigation }) {
                   navigation.navigate('Transfer between accounts', { 
                     screen: 'Transfer between accounts', // this needs to be specifically stated to allow passing of params into nested navigator
                     params: {
-                      accountsList: state.bankAccesses,
+                      accountsList: state.bankAccesses.filter(bankAccess => bankAccess.title == "Current & Savings")[0].content,
                       fromAccount: item,
                       url: item.relations.filter(relation => relation.rel == "start_ueberweisung")[0].href
                     }
