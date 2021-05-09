@@ -99,7 +99,7 @@ export function AccountsScreen({ navigation }) {
         });
         const groupedAccesses = accesses.reduce((accesses, elem) => {   
           const titles = accesses.map(item => item.title);
-          const sectionObj = getSection(elem.kategorie);
+          const sectionObj = getSection(elem.kategorie, elem.saldo);
           const sectionTitle = sectionObj.title;
           const sectionIndex = sectionObj.index;
           elem['index'] = sectionIndex;
@@ -280,7 +280,7 @@ export function AccountsScreen({ navigation }) {
 };
 
 // util functions
-const getSection = (kategorie) => {
+const getSection = (kategorie, balance) => {
   switch (kategorie) {
     case 'GIROKONTO':
     case 'TAGESGELDKONTO':
@@ -299,10 +299,17 @@ const getSection = (kategorie) => {
         index: 2
       };
     case 'BAUSPARVERTRAG':
-      return {
-        title: 'Loans',
-        index: 3
-      };
+      if (balance >= 0) { // this is a savings account
+        return {
+          title: 'Current & Savings',
+          index: 0
+        };
+      } else {
+        return {
+          title: 'Loans',
+          index: 3
+        };
+      }
     default:
       return {
         title: 'Other',
@@ -317,10 +324,6 @@ function compare(sectionA, sectionB) {
     return -1;
   }
   return 1;
-}
-
-const insertItemAtIndex = (arr, item, index) => {
-  arr.splice(index, 0, item);
 }
 
 const styles = StyleSheet.create({
