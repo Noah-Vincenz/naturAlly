@@ -3,7 +3,7 @@ import { Text, View, TextInput, TouchableOpacity, StyleSheet, Image } from 'reac
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
 import { WHITE, SECONDARY } from 'resources/styles/colours'
 import { MyContext } from '../util/Context';
-import { GREEN_MINT, GREEN_KELLY, GREEN_SACRAMENTO, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, BLUE_MEDIUM, BLUE_DARK, GREEN_FOREST, GREY_EXTRA_LIGHT } from '../resources/styles/colours';
+import { BLACK, DARK_BACKGROUND_1, GREY_EXTRA_DARK, DARK_BACKGROUND_2, DARK_BACKGROUND_3, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, BLUE_MEDIUM, BLUE_DARK, GREEN_FOREST, GREY_EXTRA_LIGHT, WHITE_DARK, GREEN_HOME_DARK } from '../resources/styles/colours';
 import { FONT_SIZE_STANDARD, FONT_SIZE_LOGO, FONT_SIZE_SMALL, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 
 export function SignInScreen({ navigation }) {
@@ -20,18 +20,18 @@ export function SignInScreen({ navigation }) {
             style={styles.logoImg}
           />
         </View>
-        <View style={styles.textInputView}>
-          <TextInput style={styles.textInput}
-            placeholder="Username"
-            value={username}
-            onChangeText={setUsername}
-            textContentType="oneTimeCode" // to hide password suggestion in keyboard
-            autoCapitalize='none'
-          />
-        </View>
+        <TextInput style={styles.textInputView}
+          placeholder="Username"
+          placeholderTextColor={GREEN_HOME_DARK}
+          value={username}
+          onChangeText={setUsername}
+          textContentType="oneTimeCode" // to hide password suggestion in keyboard
+          autoCapitalize='none'
+        />
         <View style={styles.textInputView}>
           <TextInput style={[styles.textInput, styles.textInputPassword]}
             placeholder="Password"
+            placeholderTextColor={GREEN_HOME_DARK}
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -42,13 +42,11 @@ export function SignInScreen({ navigation }) {
             <Text style={styles.forgotButtonText}>Forgot Password</Text>
           </TouchableOpacity>
         </View>
-        {/* to be changed for PROD*/}
-        {/* <TouchableOpacity style={styles.buttonStyles} onPress={() => signIn({ username, password })}> */}
         <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
-          <Text style={styles.buttonText}>Sign in</Text>
+          <Text style={username != '' && password != '' ? styles.signInButtonText : [styles.signInButtonText, styles.buttonTextDisabled]}>Sign in</Text>
         </TouchableOpacity>
         <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
-          <Text style={styles.signUpButtonText}>Sign up</Text>
+          <Text style={username != '' && password != '' ? styles.signUpButtonText : [styles.signUpButtonText, styles.buttonTextDisabled]}>Sign up</Text>
         </TouchableOpacity>
       </View>
     );
@@ -56,7 +54,6 @@ export function SignInScreen({ navigation }) {
 
 const styles = StyleSheet.create({
     container:{
-      backgroundColor: GREY_EXTRA_LIGHT,
       flex: 1,
       alignItems: 'center',
     },
@@ -74,7 +71,7 @@ const styles = StyleSheet.create({
     },
     textInputView: {
       width: '85%',
-      backgroundColor: GREY_MEDIUM,
+      backgroundColor: GREY_EXTRA_DARK,
       borderRadius: 25,
       borderWidth: 1,
       borderColor: GREY_DARK,
@@ -86,51 +83,48 @@ const styles = StyleSheet.create({
     },
     textInput: {
       width: '100%',
-      color: GREY_DARK,
       fontSize: FONT_SIZE_STANDARD,
     },
     textInputPassword: {
-      color: GREY_DARK,
       fontSize: FONT_SIZE_STANDARD,
       flex: 1.4
     },
     forgotButton: {
       flex: 1,
-      alignSelf: 'center'
+      alignSelf: 'center',
+      backgroundColor: GREY_EXTRA_DARK
     },
     forgotButtonText: {
-      color: WHITE,
       fontSize: FONT_SIZE_SMALL,
     },
-    buttonText: {
-      color: WHITE,
+    signInButtonText: {
+      color: GREY_EXTRA_DARK,
       fontWeight: FONT_WEIGHT_BOLD,
       fontSize: FONT_SIZE_HEADING,
       textAlign: 'center'
+    },
+    signUpButtonText: {
+      color: GREY_EXTRA_DARK,
+      textAlign: 'center'
+    },
+    buttonTextDisabled: {
+      color: WHITE,
     },
     signInButton: {
       marginTop: '5%',
       marginBottom: '2%',
       textAlign: 'center',
       padding: '2%',
-      backgroundColor: GREEN_TARGETS,
       width: '50%',
       borderRadius: 30,
     },
     signUpButton: {
-      backgroundColor: GREEN_TARGETS,
       textAlign: 'center',
       padding: '2%',
       width: '50%',
       borderRadius: 30,
     },
     buttonDisabled: {
-      backgroundColor: GREY_LIGHT
-    },
-    signUpButtonText: {
-      color: WHITE,
-      fontWeight: FONT_WEIGHT_REGULAR,
-      fontSize: FONT_SIZE_STANDARD,
-      textAlign: 'center',
+      backgroundColor: GREY_EXTRA_DARK,
     },
   });

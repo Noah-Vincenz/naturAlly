@@ -254,7 +254,7 @@ export function AccountsScreen({ navigation }) {
           refreshing={state.isRefreshing}
           value={state.bankAccesses}
           onRefresh={onRefreshControlPulled}
-          style={{backgroundColor: GREY_EXTRA_LIGHT}}
+          // style={{backgroundColor: GREY_EXTRA_LIGHT}}
         />
       }
     >
@@ -328,7 +328,7 @@ function compare(sectionA, sectionB) {
 
 const styles = StyleSheet.create({
     container: {
-      backgroundColor: GREY_EXTRA_LIGHT,
+      // backgroundColor: GREY_EXTRA_LIGHT,
     },
     accordion: {
       width: '100%',
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
     sectionHeader: {
       padding: '2%',
       flexDirection: 'row',
-      backgroundColor: GREY_EXTRA_LIGHT
+      // backgroundColor: GREY_EXTRA_LIGHT
     },
     sectionHeaderText: {
       fontSize: FONT_SIZE_STANDARD_LARGE,
@@ -352,12 +352,12 @@ const styles = StyleSheet.create({
       alignSelf: 'center',
       width: '97%',
       marginVertical: '1%',
-      borderColor: GREY_DARK,
+      // borderColor: GREY_DARK,
       borderWidth: 1,
     },
     accountContainerTop: {
       flexDirection: 'row',
-      backgroundColor: WHITE,
+      // backgroundColor: WHITE,
       padding: '2%',
     },
     bankLogo: {
@@ -380,12 +380,12 @@ const styles = StyleSheet.create({
       resizeMode: 'contain',
     },
     accountContainerMiddle: {
-      backgroundColor: WHITE,
+      // backgroundColor: WHITE,
       alignItems: 'flex-start',
       padding: '1%',
     },
     accountContainerBottom: {
-      backgroundColor: WHITE,
+      // backgroundColor: WHITE,
       flexDirection: 'row',
     },
     addAccountContainer: {
@@ -398,30 +398,30 @@ const styles = StyleSheet.create({
     addAccountButton: {
       width: '85%',
       padding: '1.5%',
-      backgroundColor: GREEN_TARGETS,
+      // backgroundColor: GREEN_TARGETS,
       borderRadius: 20,
     },
     addAccountButtonText: {
-      color: WHITE,
+      // color: WHITE,
       textAlign: 'center',
       fontSize: FONT_SIZE_HEADING
     },
     payTransferButton: {
       flex: 1,
       padding: '2%',
-      backgroundColor: WHITE,
-      borderColor: GREY_MEDIUM,
+      // backgroundColor: WHITE,
+      // borderColor: GREY_MEDIUM,
       borderWidth: 1,
       borderBottomWidth: 0
     },
     payTransferButtonText: {
-      color: GREY_DARK,
+      // color: GREY_DARK,
       textAlign: 'center',
     },
     accountContainerTopText: {
     },
     accountContainerMiddleText: {
       fontSize: FONT_SIZE_SMALL,
-      color: GREY_DARK
+      // color: GREY_DARK
     }
 });
