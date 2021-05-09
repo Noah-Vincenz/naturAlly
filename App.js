@@ -15,10 +15,11 @@ import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper.js'
 import { removeAsyncStorage } from 'src/util/StorageHelper';
 import { Screens } from 'src/scenes/Screens.js';
 import { ScreensTabNavigator } from './src/main/scenes/Screens';
-import { setCustomTextInput, setCustomText } from 'react-native-global-props';
+import { setCustomTextInput, setCustomText, setCustomTouchableOpacity, setCustomScrollView, setCustomView } from 'react-native-global-props';
 import * as Font from 'expo-font';
 import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/styles/typography';
 import { createUser, createManagementAccessToken, createUserAccessToken } from './src/main/util/BanksApiUtils';
+import { BLACK, DARK_BACKGROUND, GREEN_HOME_DARK, WHITE_DARK, GREY_DARK, GREEN_TARGETS_DARK } from './src/main/resources/styles/colours';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -36,11 +37,25 @@ export default App = () => {
           style: {
             fontFamily: 'Netto',
             fontSize: FONT_SIZE_STANDARD,
-            fontWeight: FONT_WEIGHT_REGULAR
+            fontWeight: FONT_WEIGHT_REGULAR,
+            color: WHITE_DARK
           }
         };
         setCustomText(customTextProps);
         setCustomTextInput(customTextProps);
+        const customButtonProps = {
+          style: {
+            backgroundColor: GREEN_HOME_DARK
+          }
+        };
+        setCustomTouchableOpacity(customButtonProps);
+        const customViewProps = {
+          style: {
+            backgroundColor: DARK_BACKGROUND
+          }
+        };
+        setCustomView(customViewProps)
+        setCustomScrollView(customViewProps)
         setFontsLoading(false);
       });
     }
@@ -143,9 +158,27 @@ export default App = () => {
     []
   );
 
+  // once app is installed on phone, we want to enable users to be able to set dark / light mode from settings
+  // can then make use of useTheme and check if 'light' or 'dark'
+  // see: https://reactnavigation.org/docs/themes/
+  const MyDarkTheme = {
+    dark: false,
+    colors: {
+      primary: WHITE_DARK,
+      secondary: WHITE_DARK,
+      background: DARK_BACKGROUND,
+      card: GREY_DARK, // header and footer
+      text: WHITE_DARK,
+      border: WHITE_DARK,
+      notification: WHITE_DARK,
+      // placeholder: WHITE_DARK, 
+      // underlineColor: 'transparent',
+    },
+  };
+
   return (
     <MyContext.Provider value={authContext}>
-      <NavigationContainer>
+      <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator headerMode="none">
           {state.isLoading || fontsLoading ? (
             <Stack.Screen name="Splash Screen" component={SplashScreen} />
