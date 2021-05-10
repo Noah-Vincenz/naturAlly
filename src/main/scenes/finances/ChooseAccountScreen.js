@@ -7,6 +7,7 @@ import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answ
 import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
+import { GREY_EXTRA_DARK } from '../../resources/styles/colours';
 
 export function ChooseAccountScreen({ route, navigation }) {
     const { accountsList, fromAccount } = route.params;
@@ -47,7 +48,6 @@ export function ChooseAccountScreen({ route, navigation }) {
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: GREY_EXTRA_LIGHT,
         flex: 1,
         alignItems: 'center',
     },
@@ -58,13 +58,10 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '97%',
         marginVertical: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
-        borderTopWidth: 1.5,
+        backgroundColor: GREY_EXTRA_DARK
     },
     accountContainerTop: {
         flexDirection: 'row',
-        backgroundColor: WHITE,
         padding: '2%',
     },
     bankLogo: {
@@ -77,15 +74,13 @@ const styles = StyleSheet.create({
         flex: 10
     },
     accountContainerMiddle: {
-        backgroundColor: WHITE,
         alignItems: 'flex-start',
         padding: '1%',
     },
     accountContainerTopText: {
-        color: GREY_DARK
     },
     accountContainerMiddleText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_DARK
+        color: GREY_MEDIUM
     }
 });
