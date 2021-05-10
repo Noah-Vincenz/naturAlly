@@ -82,7 +82,7 @@ export function TransferScreen({ route, navigation }) {
     const pay = () => {
         getAsyncStorage('userToken')
         .then((userTokenFromStorage) => {
-          triggerPayment(userTokenFromStorage, url, toAccount.bezeichnung, reference, toAccount.iban, 'EUR', amount)
+          triggerPayment(userTokenFromStorage, url, toAccount.bezeichnung.trim(), reference, toAccount.iban, 'EUR', amount)
           .then((response) => {
             const location = response.headers.get('Location')
             if (location == null) {

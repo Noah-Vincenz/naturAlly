@@ -151,16 +151,16 @@ export function AccountsScreen({ navigation }) {
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionHeaderText}>{section.title}</Text>
         <View style={styles.sectionHeaderIcon}>
-          {activeSections.includes(section.content[0].index) ? ( // change to down arrow if item is opened
+          {activeSections.includes(section.content[0].index) ? ( // change to up arrow if item is opened
             <Icon
-              name='keyboard-arrow-down'
+              name='keyboard-arrow-up'
               color={WHITE_DARK}
               size={35}
               style={{backgroundColor: DARK_BACKGROUND}}
             />
           ) : (
             <Icon
-              name='keyboard-arrow-right'
+              name='keyboard-arrow-down'
               color={WHITE_DARK}
               size={35}
               style={{backgroundColor: DARK_BACKGROUND}}

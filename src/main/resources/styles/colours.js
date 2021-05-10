@@ -42,6 +42,7 @@ export const WARNING = '#ffae00'
 export const ALERT = '#cc4b37'
 
 // blue
+export const SYSTEM_BLUE_DEFAULT = '#007bff' // default systemBlue - Light, used for back buttons in ios
 export const BLUE_MEDIUM = "#465881"
 export const BLUE_DARK = "#003f5c"
 

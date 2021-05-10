@@ -46,7 +46,6 @@ const styles = StyleSheet.create({
     container: {
       flex: 1,
       alignItems: 'center',
-      backgroundColor: GREY_EXTRA_LIGHT
     },
     transactionContainer: {
       width: '100%',
@@ -56,7 +55,7 @@ const styles = StyleSheet.create({
       marginTop: '3%'
     },
     fieldText: {
-      color: GREY_DARK,
+      color: GREY_MEDIUM,
       fontSize: FONT_SIZE_SMALL
     }
 });
