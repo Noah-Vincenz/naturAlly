@@ -6,7 +6,7 @@ import { getAsyncStorage } from '../../util/StorageHelper';
 import { base_url, joinPath, getTransactions, queryTurnovers } from '../../util/BanksApiUtils';
 import { getLogoSourcePath, getRealBankName, getRealBankId } from '../../util/AccountUtils';
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
-import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, RED_STANDARD, GREEN_STANDARD } from '../../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, GREEN_DARK, RED_DARK, GREY_EXTRA_DARK } from '../../resources/styles/colours';
 import Moment from 'moment';
 
 export function TransactionsScreen({ route, navigation }) {
@@ -95,18 +95,19 @@ const styles = StyleSheet.create({
     container: {
       flex: 1,
       alignItems: 'center',
-      backgroundColor: GREY_EXTRA_LIGHT
     },
     transactionsContainer: {
       width: '100%',
     },
     headerText: {
+      color: GREY_LIGHT,
+      fontSize: FONT_SIZE_SMALL
     },
     headerContainer: {
       flexDirection: 'row',
       width: '100%',
-      marginTop: '2%',
-      paddingHorizontal: '1%',
+      marginVertical: '2%',
+      paddingHorizontal: '2%',
     },
     dateHeader: {
       flex: 1.3,
@@ -118,17 +119,16 @@ const styles = StyleSheet.create({
     },
     detailsContainer: {
       flexDirection: 'row',
-      borderColor: GREY_MEDIUM,
-      borderWidth: 1,
+      borderColor: GREY_DARK,
       borderTopWidth: 0.5,
       borderBottomWidth: 0.5,
-      backgroundColor: WHITE,
+      backgroundColor: GREY_EXTRA_DARK,
       padding: '1%',
       paddingVertical: '3%',
     },
     detailsText: {
-      color: GREY_DARK,
-      fontSize: FONT_SIZE_STANDARD_SMALL
+      color: GREY_MEDIUM,
+      fontSize: FONT_SIZE_SMALL
     },
     descriptionDetail: {
       flex: 2.5,
@@ -137,11 +137,11 @@ const styles = StyleSheet.create({
     amountDetailRed: {
       flex: 1,
       textAlign: 'right',
-      color: RED_STANDARD
+      color: RED_DARK
     },
     amountDetailGreen: {
       flex: 1,
       textAlign: 'right',
-      color: GREEN_STANDARD,
+      color: GREEN_DARK,
     },
 });
