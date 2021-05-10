@@ -3,7 +3,7 @@ import { Text, View, TextInput, TouchableOpacity, StyleSheet, Image } from 'reac
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
 import { WHITE, SECONDARY } from 'resources/styles/colours'
 import { MyContext } from '../util/Context';
-import { BLACK, DARK_BACKGROUND_1, GREY_EXTRA_DARK, DARK_BACKGROUND_2, DARK_BACKGROUND_3, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, BLUE_MEDIUM, BLUE_DARK, GREEN_FOREST, GREY_EXTRA_LIGHT, WHITE_DARK, GREEN_HOME_DARK } from '../resources/styles/colours';
+import { BLACK, DARK_BACKGROUND_1, GREY_EXTRA_DARK, DARK_BACKGROUND_2, DARK_BACKGROUND_3, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, BLUE_MEDIUM, BLUE_DARK, GREEN_FOREST, GREY_EXTRA_LIGHT, WHITE_DARK, GREEN_HOME_DARK, DARK_BACKGROUND } from '../resources/styles/colours';
 import { FONT_SIZE_STANDARD, FONT_SIZE_LOGO, FONT_SIZE_SMALL, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 
 export function SignInScreen({ navigation }) {
@@ -16,7 +16,7 @@ export function SignInScreen({ navigation }) {
       <View style={styles.container}>
         <View style={styles.logoView}>
           <Image
-            source={require('resources/img/naturAlly-logo-text.png')}
+            source={require('resources/img/naturAlly-logo-dark-text.png')}
             style={styles.logoImg}
           />
         </View>
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
       textAlign: 'center'
     },
     buttonTextDisabled: {
-      color: WHITE,
+      color: WHITE_DARK,
     },
     signInButton: {
       marginTop: '5%',

@@ -15,11 +15,11 @@ import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper.js'
 import { removeAsyncStorage } from 'src/util/StorageHelper';
 import { Screens } from 'src/scenes/Screens.js';
 import { ScreensTabNavigator } from './src/main/scenes/Screens';
-import { setCustomTextInput, setCustomText, setCustomTouchableOpacity, setCustomScrollView, setCustomView } from 'react-native-global-props';
+import { setCustomTextInput, setCustomText, setCustomTouchableOpacity, setCustomScrollView, setCustomActivityIndicator, setCustomView } from 'react-native-global-props';
 import * as Font from 'expo-font';
 import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/styles/typography';
 import { createUser, createManagementAccessToken, createUserAccessToken } from './src/main/util/BanksApiUtils';
-import { BLACK, DARK_BACKGROUND, GREEN_HOME_DARK, WHITE_DARK, GREY_DARK, GREEN_TARGETS_DARK } from './src/main/resources/styles/colours';
+import { BLACK, DARK_BACKGROUND, GREEN_HOME_DARK, WHITE_DARK, GREY_DARK, GREEN_TARGETS_DARK, GREY_EXTRA_DARK } from './src/main/resources/styles/colours';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -49,13 +49,12 @@ export default App = () => {
           }
         };
         setCustomTouchableOpacity(customButtonProps);
-        const customViewProps = {
+        const customActivityIndicatorProps = {
           style: {
-            backgroundColor: DARK_BACKGROUND
+            color: WHITE_DARK
           }
         };
-        setCustomView(customViewProps)
-        setCustomScrollView(customViewProps)
+        setCustomActivityIndicator(customActivityIndicatorProps)
         setFontsLoading(false);
       });
     }
@@ -162,17 +161,15 @@ export default App = () => {
   // can then make use of useTheme and check if 'light' or 'dark'
   // see: https://reactnavigation.org/docs/themes/
   const MyDarkTheme = {
-    dark: false,
+    dark: true,
     colors: {
       primary: WHITE_DARK,
       secondary: WHITE_DARK,
       background: DARK_BACKGROUND,
-      card: GREY_DARK, // header and footer
+      card: GREY_EXTRA_DARK, // header and footer
       text: WHITE_DARK,
-      border: WHITE_DARK,
+      border: GREY_EXTRA_DARK, // border of header and footer
       notification: WHITE_DARK,
-      // placeholder: WHITE_DARK, 
-      // underlineColor: 'transparent',
     },
   };
 

@@ -27,9 +27,9 @@ export const GREEN_HOME_DARK = '#7EC3BB' // standard color
 // export const NEON_VIOLET = '#BB86FC'
 // export const NEON_TURQUOISE = '#03DAC5'
 
-export const WHITE_DARK = '#FDFDFD' // high emphasis text items
+export const WHITE_DARK = '#F7F7F7' // highest emphasis text items
 // grey
-export const GREY_EXTRA_LIGHT = '#f5f5f5' // medium high emphasis text items
+export const GREY_EXTRA_LIGHT = '#f3f3f3' // high emphasis text items
 export const GREY_LIGHT = '#e6e6e6' // medium emphasis text items
 export const GREY_MEDIUM = '#cacaca' // medium low emphasis text items
 export const GREY_DARK = '#8a8a8a' // low emphasis text items
