@@ -7,7 +7,7 @@ import { getAsyncStorage } from '../../util/StorageHelper';
 import { base_url, joinPath } from '../../util/BanksApiUtils';
 import { getLogoSourcePath, getRealBankName, getRealBankId } from '../../util/AccountUtils';
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
-import { BLACK, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT } from '../../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 export function AccountInformationScreen({ route, navigation }) {
   const { fromAccount } = route.params;
@@ -20,7 +20,7 @@ export function AccountInformationScreen({ route, navigation }) {
           source={getLogoSourcePath(fromAccount.kreditinstitut, false)}
           />
           <View style={styles.labelAndBankIdContainer}>
-            <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung}</Text>
+            <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung.trim()}</Text>
           </View>
         </View>
         <View style={styles.schemesContainer}>
@@ -44,7 +44,7 @@ export function AccountInformationScreen({ route, navigation }) {
         <View style={styles.buttonIcon}>
             <Icon
               name='keyboard-arrow-right'
-              color={GREY_DARK}
+              color={WHITE_DARK}
               size={35}
             />
         </View>
@@ -58,7 +58,7 @@ export function AccountInformationScreen({ route, navigation }) {
         <View style={styles.buttonIcon}>
             <Icon
             name='keyboard-arrow-right'
-            color={GREY_DARK}
+            color={WHITE_DARK}
             size={35}
             />
         </View>
@@ -72,7 +72,7 @@ export function AccountInformationScreen({ route, navigation }) {
         <View style={styles.buttonIcon}>
             <Icon
             name='keyboard-arrow-right'
-            color={GREY_DARK}
+            color={WHITE_DARK}
             size={35}
             />
         </View>
@@ -85,19 +85,15 @@ const styles = StyleSheet.create({
     container: {
       flex: 1,
       alignItems: 'center',
-      backgroundColor: GREY_EXTRA_LIGHT
     },
     accountsContainer: {
-      backgroundColor: GREY_LIGHT,
       width: '100%',
     },
     accountContainer: {
       alignSelf: 'center',
       width: '97%',
       marginVertical: '1%',
-      borderColor: GREY_DARK,
-      borderWidth: 1,
-      backgroundColor: WHITE,
+      backgroundColor: GREY_EXTRA_DARK,
     },
     accountContainerTop: {
       flexDirection: 'row',
@@ -114,39 +110,37 @@ const styles = StyleSheet.create({
       flex: 10
     },
     schemesContainer: {
-      backgroundColor: WHITE,
       alignItems: 'flex-start',
       padding: '1%',
       marginBottom: '2%'
     },
     schemesContainerText: {
       fontSize: FONT_SIZE_SMALL,
-      color: GREY_DARK
+      color: GREY_MEDIUM
     },
     accountContainerMiddle: {
       alignItems: 'flex-start',
       padding: '1%',
     },
+    accountContainerTopText: {
+      color: GREY_EXTRA_LIGHT
+    },
     accountContainerMiddleText: {
       fontSize: FONT_SIZE_SMALL,
-      color: GREY_DARK
-    },
-    accountContainerTopText: {
-      color: GREY_DARK
+      color: GREY_MEDIUM
     },
     buttonContainer: {
-      backgroundColor: WHITE,
+      backgroundColor: GREY_EXTRA_DARK,
       alignSelf: 'center',
-      width: '99.5%',
+      width: '97%',
       margin: '0.5%',
-      borderColor: GREY_MEDIUM,
+      borderColor: GREY_DARK,
       borderWidth: 1,
       paddingVertical: '4%',
       paddingLeft: '2%',
       flexDirection: 'row'
     },
     buttonText: {
-      color: GREY_DARK
     },
     buttonIcon: {
       alignSelf: 'center',
