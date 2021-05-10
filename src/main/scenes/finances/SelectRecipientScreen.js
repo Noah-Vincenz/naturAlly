@@ -8,6 +8,7 @@ import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, WHITE, GREY_EXTRA_LIGHT } from 'res
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
 import { Icon } from 'react-native-elements';
+import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 export function SelectRecipientScreen({ route, navigation }) {
     const { fromAccount, counterParty } = route.params;
@@ -63,7 +64,7 @@ export function SelectRecipientScreen({ route, navigation }) {
                 <View style={styles.paySomeoneNewIcon}>
                     <Icon
                     name='keyboard-arrow-right'
-                    color={GREY_DARK}
+                    color={WHITE_DARK}
                     size={35}
                     />
                 </View>
@@ -106,7 +107,6 @@ function compare(a, b) {
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: GREY_EXTRA_LIGHT,
         flex: 1,
         alignItems: 'center',
     },
@@ -114,19 +114,18 @@ const styles = StyleSheet.create({
         marginTop: '5%'
     },
     paySomeoneNewContainer: {
-        backgroundColor: WHITE,
+        backgroundColor: GREY_EXTRA_DARK,
         alignSelf: 'center',
         width: '99.5%',
-        margin: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
-        borderTopWidth: 1.5,
+        marginTop: '1%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
         paddingVertical: '4%',
         paddingLeft: '2%',
         flexDirection: 'row'
     },
     paySomeoneNewText: {
-        color: GREY_DARK
     },
     paySomeoneNewIcon: {
         alignSelf: 'center',
@@ -134,31 +133,32 @@ const styles = StyleSheet.create({
         right: 0
     },
     counterPartiesContainer: {
-        width: '99.5%',
+        width: '100%',
     },
     counterPartyContainer: {
         alignSelf: 'center',
         width: '100%',
-        marginVertical: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
-        borderTopWidth: 1.5,
+        marginTop: '1%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
+        backgroundColor: GREY_EXTRA_DARK
     },
     counterPartyContainerTop: {
         flexDirection: 'row',
-        backgroundColor: WHITE,
-        padding: '2%',
+        paddingLeft: '2%',
+        paddingVertical: '1.5%'
     },
     counterPartyContainerMiddle: {
-        backgroundColor: WHITE,
         alignItems: 'flex-start',
-        padding: '1%',
+        paddingLeft: '2%',
+        paddingVertical: '1.5%'
     },
     counterPartyContainerTopText: {
-        color: GREY_DARK
+        color: GREY_LIGHT
     },
     counterPartyContainerMiddleText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_DARK
+        color: GREY_MEDIUM
     }
 });

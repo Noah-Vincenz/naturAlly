@@ -31,7 +31,7 @@ export function ChooseAccountScreen({ route, navigation }) {
                                 source={getLogoSourcePath(item.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{item.bezeichnung}</Text>
+                                <Text style={styles.accountContainerTopText}>{item.bezeichnung.trim()}</Text>
                             </View>
                         </View>
                         <View style={styles.accountContainerMiddle}>
