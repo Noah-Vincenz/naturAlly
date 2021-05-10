@@ -400,12 +400,11 @@ const styles = StyleSheet.create({
       bottom: 0,
     },
     addAccountButton: {
-      width: '85%',
+      width: '70%',
       padding: '1.5%',
       borderRadius: 20,
     },
     addAccountButtonText: {
-      color: GREY_EXTRA_DARK,
       textAlign: 'center',
       fontSize: FONT_SIZE_HEADING,
     },
