@@ -6,6 +6,7 @@ import { GREY_LIGHT, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { getBankAccesses, getPortfolioPositions } from '../util/BanksApiUtils';
 import { FONT_SIZE_SMALL } from '../resources/styles/typography';
+import { GREY_EXTRA_DARK } from '../resources/styles/colours';
 
 export function ImpactScreen({ navigation }) {
   const [portfolios, setPortfolios] = useState([]);
@@ -89,10 +90,9 @@ const styles = StyleSheet.create({
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: GREY_EXTRA_LIGHT,
   },
   itemContainer: {
-    backgroundColor: WHITE,
+    backgroundColor: GREY_EXTRA_DARK,
     marginVertical: '2%',
     padding: '2%'
   },

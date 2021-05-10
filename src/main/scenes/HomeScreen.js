@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, TextInput, Image } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD } from 'resources/styles/typography';
 import { GREEN_TARGETS, GREY_LIGHT, BLACK, WHITE, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
+import { GREEN_DARK, GREY_EXTRA_DARK } from '../resources/styles/colours';
 
 export function HomeScreen({ navigation }) {
   const [message, setMessage] = useState('');
@@ -12,6 +13,7 @@ export function HomeScreen({ navigation }) {
         <View style={styles.postContainer}> 
           <TextInput style={styles.textInput}
             placeholder="What would you like to share?"
+            placeholderTextColor={GREY_DARK}
             value={message}
             onChangeText={setMessage}
           />
@@ -30,7 +32,6 @@ export function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   parentContainer:{
-    backgroundColor: GREY_EXTRA_LIGHT,
     flex: 1,
   },
   mainContainer:{
@@ -40,7 +41,7 @@ const styles = StyleSheet.create({
   postContainer:{
     borderRadius: 5,
     width: '95%',
-    backgroundColor: WHITE,
+    backgroundColor: GREY_EXTRA_DARK,
     height: '25%',
     marginVertical: '2%',
     alignItems: 'center',
@@ -55,7 +56,8 @@ const styles = StyleSheet.create({
   addPhotoButton: {
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: GREY_LIGHT,
+    borderColor: GREY_MEDIUM,
+    backgroundColor: GREY_MEDIUM,
     width: '100%',
     marginVertical: '1%',
     position:'absolute',
@@ -75,7 +77,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
       textAlign: 'center',
-      color: BLACK,
+      color: GREY_EXTRA_DARK,
       fontSize: FONT_SIZE_HEADING
   },
 });
