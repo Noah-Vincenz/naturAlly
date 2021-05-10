@@ -24,8 +24,7 @@ export const YELLOW_SCORE_DARK = '#FBDB7A'
 export const GOLD_IMPACT_DARK = '#E2E299'
 export const GREEN_HOME_DARK = '#7EC3BB' // standard color
 // example colors
-// export const NEON_VIOLET = '#BB86FC'
-// export const NEON_TURQUOISE = '#03DAC5'
+export const NEON_TURQUOISE = '#03DAC5' // used for header buttons
 
 export const WHITE_DARK = '#F7F7F7' // highest emphasis text items
 // grey
@@ -47,9 +46,9 @@ export const BLUE_MEDIUM = "#465881"
 export const BLUE_DARK = "#003f5c"
 
 // red 
-export const RED_STANDARD = "#e60000"
+export const RED_DARK = "#FFA18A"
 // green
-export const GREEN_STANDARD = "#00b300"
+export const GREEN_DARK = "#B7E3B2"
 
 // green
 export const GREEN_TARGETS = '#4d9f39'
