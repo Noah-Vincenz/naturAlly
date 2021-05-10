@@ -4,13 +4,14 @@ import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STA
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, initiateCounterPartyTransactionRequest, answerChallenge, triggerPayment } from 'src/util/BanksApiUtils';
-import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, GREEN_TARGETS, WHITE, BLACK, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
+import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, GREEN_HOME_DARK, WHITE, BLACK, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { RadioButton } from 'src/model/RadioButton.js';
 import Picker from '@gregfrench/react-native-wheel-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
+import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 var PickerItem = Picker.Item;
 
@@ -106,7 +107,7 @@ export function PayScreen({ route, navigation }) {
                                 source={getLogoSourcePath(fromAccount.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung}</Text>
+                                <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung.trim()}</Text>
                             </View>
                         </View>
                         <View style={styles.accountContainerMiddle}>
@@ -116,7 +117,7 @@ export function PayScreen({ route, navigation }) {
                     </View>
                 </View>
                 {counterParty == null ? (
-                    <TouchableOpacity style={styles.accountContainer} onPress={() => {
+                    <TouchableOpacity style={styles.counterPartyContainerTopPrefilled} onPress={() => {
                         navigation.navigate('Select recipient', {
                             fromAccount: fromAccount
                         });
@@ -149,6 +150,7 @@ export function PayScreen({ route, navigation }) {
                     <TextInput style={styles.inputViewTextInput}
                         keyboardType = 'numeric'
                         placeholder = '0'
+                        placeholderTextColor={GREY_DARK}
                         value={amount}
                         onChangeText={setAmount}
                     />
@@ -157,6 +159,7 @@ export function PayScreen({ route, navigation }) {
                     <Text style={styles.inputViewText}>Reference</Text>
                     <TextInput style={styles.inputViewTextInput}
                         placeholder = 'Reference'
+                        placeholderTextColor={GREY_DARK}
                         value={reference}
                         onChangeText={setReference}
                     />
@@ -218,7 +221,7 @@ export function PayScreen({ route, navigation }) {
                         250
                     );
                 }}>
-                    <Text style={styles.doneButtonText}>Done</Text>
+                    <Text style={amount > 0 && counterParty != undefined && reference != '' ? styles.doneButtonEnabledText : styles.doneButtonDisabledText}>Done</Text>
                 </TouchableOpacity>
             </ScrollView>
         </View>
@@ -261,7 +264,6 @@ function transfer(fromBankId, fromAccountId, counterPartyId, reference, amount) 
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: GREY_EXTRA_LIGHT,
         flex: 1,
     },
     scrollContainer: {
@@ -270,12 +272,19 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     accountContainer: {
-        backgroundColor: WHITE,
+        backgroundColor: GREY_EXTRA_DARK,
         alignSelf: 'center',
+        marginTop: '1%',
         width: '97%',
-        marginBottom: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
+    },
+    counterPartyContainerTopPrefilled: {
+        backgroundColor: GREY_EXTRA_DARK,
+        alignSelf: 'center',
+        marginTop: '1%',
+        width: '100%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
     },
     accountContainerTop: {
         flexDirection: 'row',
@@ -297,68 +306,65 @@ const styles = StyleSheet.create({
         paddingBottom: '2%'
     },
     accountContainerTopText: {
-        color: GREY_DARK
     },
     accountContainerMiddleText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_DARK
+        color: GREY_MEDIUM
     },
     counterPartyContainer: {
         alignSelf: 'center',
-        width: '97%',
-        marginVertical: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
+        width: '100%',
+        backgroundColor: GREY_EXTRA_DARK,
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
+        marginTop: '1%',
     },
     counterPartyContainerTop: {
         flexDirection: 'row',
-        backgroundColor: WHITE,
         padding: '2%',
     },
     counterPartyContainerMiddle: {
-        backgroundColor: WHITE,
         alignItems: 'flex-start',
-        padding: '1%',
+        padding: '2%',
     },
     counterPartyContainerTopText: {
-        color: GREY_DARK
     },
     counterPartyContainerMiddleText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_DARK
+        color: GREY_MEDIUM
     },
     amountContainer: {
         paddingVertical: '2%',
         alignSelf: 'center',
-        width: '97%',
-        backgroundColor: WHITE,
+        backgroundColor: GREY_EXTRA_DARK,
         alignItems: 'center',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
-        marginBottom: '0.5%',
+        width: '100%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
+        marginTop: '1%',
     },
     standingOrderContainer: {
-        backgroundColor: WHITE,
         alignSelf: 'center',
-        width: '97%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
+        width: '100%',
+        marginTop: '1%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
     },
     inputView: {
         paddingTop: '2%',
         alignItems: 'center',
-        backgroundColor: GREY_MEDIUM
     },
     inputViewText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_MEDIUM,
         alignSelf: 'flex-start',
         paddingLeft: '2%',
     },
     inputViewTextInput: {
         width: '100%',
         fontSize: FONT_SIZE_STANDARD_LARGE,
-        color: GREY_DARK,
         alignSelf: 'flex-start',
         paddingLeft: '2%',
     },
@@ -366,14 +372,13 @@ const styles = StyleSheet.create({
         height: 140,
     },
     frequencyPickerItem: {
-        color: BLACK,
+        // color: BLACK,
         height: '100%',
     },
     doneButtonEnabled: {
         alignSelf: 'center',
         width: '85%',
         padding: '1.5%',
-        backgroundColor: GREEN_TARGETS,
         borderRadius: 20,
         marginVertical: '1%'
     },
@@ -381,12 +386,17 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '85%',
         padding: '1.5%',
-        backgroundColor: GREY_LIGHT,
+        backgroundColor: GREY_EXTRA_DARK,
         borderRadius: 20,
         marginVertical: '1%'
     },
-    doneButtonText: {
-        color: WHITE,
+    doneButtonEnabledText: {
+        color: GREY_EXTRA_DARK,
+        textAlign: 'center',
+        fontSize: FONT_SIZE_HEADING
+    },
+    doneButtonDisabledText: {
+        color: WHITE_DARK,
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING
     }
