@@ -353,21 +353,20 @@ const styles = StyleSheet.create({
     },
     doneButtonEnabled: {
         alignSelf: 'center',
-        width: '85%',
+        width: '70%',
         padding: '1.5%',
         borderRadius: 20,
         marginVertical: '1%'
     },
     doneButtonDisabled: {
         alignSelf: 'center',
-        width: '85%',
+        width: '70%',
         padding: '1.5%',
         backgroundColor: GREY_EXTRA_DARK,
         borderRadius: 20,
         marginVertical: '1%'
     },
     doneButtonText: {
-        color: WHITE_DARK,
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING
     }
