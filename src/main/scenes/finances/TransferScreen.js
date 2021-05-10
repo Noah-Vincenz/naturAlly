@@ -11,6 +11,7 @@ import { RadioButton } from 'src/model/RadioButton.js';
 import Picker from '@gregfrench/react-native-wheel-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
+import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 var PickerItem = Picker.Item;
 
@@ -158,6 +159,7 @@ export function TransferScreen({ route, navigation }) {
                     <TextInput style={styles.inputViewTextInput}
                         keyboardType = 'numeric'
                         placeholder = '0'
+                        placeholderTextColor={GREY_DARK}
                         value={amount}
                         onChangeText={setAmount}
                     />
@@ -166,6 +168,7 @@ export function TransferScreen({ route, navigation }) {
                     <Text style={styles.inputViewText}>Reference</Text>
                     <TextInput style={styles.inputViewTextInput}
                         placeholder = 'Reference'
+                        placeholderTextColor={GREY_DARK}
                         value={reference}
                         onChangeText={setReference}
                     />
@@ -270,7 +273,6 @@ function transfer (fromBankId, fromAccountId, toBankId, toAccountId, amount, cur
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: GREY_EXTRA_LIGHT,
         flex: 1,
     },
     scrollContainer: {
@@ -279,12 +281,10 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     accountContainer: {
-        backgroundColor: WHITE,
+        backgroundColor: GREY_EXTRA_DARK,
         alignSelf: 'center',
         width: '97%',
-        marginBottom: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
+        marginTop: '1%',
     },
     accountContainerTop: {
         flexDirection: 'row',
@@ -301,48 +301,46 @@ const styles = StyleSheet.create({
     },
     accountContainerMiddle: {
         alignItems: 'flex-start',
-        padding: '1%',
-        paddingBottom: '2%'
+        padding: '2%',
     },
     accountContainerTopText: {
-        color: GREY_DARK
     },
     accountContainerMiddleText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_DARK
+        color: GREY_MEDIUM
     },
     amountContainer: {
         paddingVertical: '2%',
         alignSelf: 'center',
-        width: '97%',
-        backgroundColor: WHITE,
+        backgroundColor: GREY_EXTRA_DARK,
         alignItems: 'center',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
-        marginBottom: '0.5%',
+        width: '100%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
+        marginTop: '1%',
     },
     standingOrderContainer: {
         backgroundColor: WHITE,
         alignSelf: 'center',
-        width: '97%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
+        width: '100%',
+        marginTop: '1%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
     },
     inputView: {
         paddingTop: '2%',
         alignItems: 'center',
-        backgroundColor: GREY_MEDIUM
     },
     inputViewText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_MEDIUM,
         alignSelf: 'flex-start',
         paddingLeft: '2%',
     },
     inputViewTextInput: {
         width: '100%',
         fontSize: FONT_SIZE_STANDARD_LARGE,
-        color: GREY_DARK,
         alignSelf: 'flex-start',
         paddingLeft: '2%',
     },
@@ -350,14 +348,13 @@ const styles = StyleSheet.create({
         height: 140,
     },
     frequencyPickerItem: {
-        color: BLACK,
+        // color: BLACK,
         height: '100%',
     },
     doneButtonEnabled: {
         alignSelf: 'center',
         width: '85%',
         padding: '1.5%',
-        backgroundColor: GREEN_TARGETS,
         borderRadius: 20,
         marginVertical: '1%'
     },
@@ -365,12 +362,12 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '85%',
         padding: '1.5%',
-        backgroundColor: GREY_LIGHT,
+        backgroundColor: GREY_EXTRA_DARK,
         borderRadius: 20,
         marginVertical: '1%'
     },
     doneButtonText: {
-        color: WHITE,
+        color: WHITE_DARK,
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING
     }
