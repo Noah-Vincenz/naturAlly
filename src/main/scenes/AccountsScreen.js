@@ -6,7 +6,7 @@ import { WHITE, SECONDARY } from 'resources/styles/colours'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { base_url, joinPath, getAccount, getBankIdsAndAccountIdsAndAccountTypesAndRoutings } from 'src/util/BanksApiUtils';
-import { BLACK, GREEN_FOREST, GREEN_MINT, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
+import { BLACK, WHITE_DARK, GREY_EXTRA_DARK, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { accountsReducer, initialState } from 'src/scenes/finances/reducers/AccountsReducer.js';
@@ -14,6 +14,7 @@ import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent,
 import { Pressable } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
+import { DARK_BACKGROUND } from '../resources/styles/colours';
 
 // need to find way to not use FlatList inside ScrollView (if possible)
 LogBox.ignoreLogs(['VirtualizedLists should never be nested inside plain ScrollViews with the same orientation - use another VirtualizedList-backed container instead.']);
@@ -153,14 +154,16 @@ export function AccountsScreen({ navigation }) {
           {activeSections.includes(section.content[0].index) ? ( // change to down arrow if item is opened
             <Icon
               name='keyboard-arrow-down'
-              color={BLACK}
+              color={WHITE_DARK}
               size={35}
+              style={{backgroundColor: DARK_BACKGROUND}}
             />
           ) : (
             <Icon
               name='keyboard-arrow-right'
-              color={BLACK}
+              color={WHITE_DARK}
               size={35}
+              style={{backgroundColor: DARK_BACKGROUND}}
             />
           )}
         </View>
@@ -173,6 +176,7 @@ export function AccountsScreen({ navigation }) {
       <FlatList 
         style={styles.sectionContent}
         data={section.content}
+        scrollEnabled={false}
         keyExtractor={(item, index) => `list-item-${index}`}
         renderItem={({item}) => 
           <View style={styles.accountContainer}>
@@ -189,7 +193,7 @@ export function AccountsScreen({ navigation }) {
                 source={getLogoSourcePath(item.kreditinstitut, false)}
                 />
                 <View style={styles.labelAndBankIdContainer}>
-                  <Text style={styles.accountContainerTopText}>{item.bezeichnung}</Text>
+                  <Text style={styles.accountContainerTopText}>{item.bezeichnung.trim()}</Text>
                 </View>
                 {item.relations.filter(relation => relation.rel == "start_sca").length != 0 ? (
                   <TouchableOpacity style={styles.refreshButton} onPress={() => 
@@ -251,10 +255,10 @@ export function AccountsScreen({ navigation }) {
       contentContainerStyle={styles.container}
       refreshControl={
         <RefreshControl
+          tintColor={WHITE_DARK}
           refreshing={state.isRefreshing}
           value={state.bankAccesses}
           onRefresh={onRefreshControlPulled}
-          // style={{backgroundColor: GREY_EXTRA_LIGHT}}
         />
       }
     >
@@ -328,7 +332,6 @@ function compare(sectionA, sectionB) {
 
 const styles = StyleSheet.create({
     container: {
-      // backgroundColor: GREY_EXTRA_LIGHT,
     },
     accordion: {
       width: '100%',
@@ -336,7 +339,6 @@ const styles = StyleSheet.create({
     sectionHeader: {
       padding: '2%',
       flexDirection: 'row',
-      // backgroundColor: GREY_EXTRA_LIGHT
     },
     sectionHeaderText: {
       fontSize: FONT_SIZE_STANDARD_LARGE,
@@ -344,7 +346,7 @@ const styles = StyleSheet.create({
     sectionHeaderIcon: {
       alignSelf: 'center',
       position: 'absolute',
-      right: 0
+      right: 0,
     },
     sectionContent: {
     },
@@ -352,26 +354,27 @@ const styles = StyleSheet.create({
       alignSelf: 'center',
       width: '97%',
       marginVertical: '1%',
-      // borderColor: GREY_DARK,
-      borderWidth: 1,
     },
     accountContainerTop: {
       flexDirection: 'row',
-      // backgroundColor: WHITE,
+      backgroundColor: GREY_EXTRA_DARK,
       padding: '2%',
+      borderWidth: 0,
+      marginBottom: -1 // otherwise a line is shown between accountContainerTop and accountContainerMiddle
     },
     bankLogo: {
       flex: 1,
       width: null,
       height: null,
       resizeMode: 'contain',
-      marginRight: '1%'
+      marginRight: '2%'
     },
     labelAndBankIdContainer: {
       flex: 10
     },
     refreshButton: {
-      flex: 1
+      flex: 1,
+      backgroundColor: 'transparent'
     },
     refreshButtonImg: {
       flex: 1,
@@ -380,12 +383,13 @@ const styles = StyleSheet.create({
       resizeMode: 'contain',
     },
     accountContainerMiddle: {
-      // backgroundColor: WHITE,
+      backgroundColor: GREY_EXTRA_DARK,
       alignItems: 'flex-start',
       padding: '1%',
+      borderWidth: 0,
     },
     accountContainerBottom: {
-      // backgroundColor: WHITE,
+      backgroundColor: GREY_EXTRA_DARK,
       flexDirection: 'row',
     },
     addAccountContainer: {
@@ -398,30 +402,30 @@ const styles = StyleSheet.create({
     addAccountButton: {
       width: '85%',
       padding: '1.5%',
-      // backgroundColor: GREEN_TARGETS,
       borderRadius: 20,
     },
     addAccountButtonText: {
-      // color: WHITE,
+      color: GREY_EXTRA_DARK,
       textAlign: 'center',
-      fontSize: FONT_SIZE_HEADING
+      fontSize: FONT_SIZE_HEADING,
     },
     payTransferButton: {
       flex: 1,
       padding: '2%',
-      // backgroundColor: WHITE,
-      // borderColor: GREY_MEDIUM,
+      borderColor: GREY_EXTRA_DARK,
       borderWidth: 1,
-      borderBottomWidth: 0
+      borderBottomWidth: 0,
+      backgroundColor: GREY_MEDIUM
     },
     payTransferButtonText: {
-      // color: GREY_DARK,
+      color: GREY_EXTRA_DARK,
       textAlign: 'center',
     },
     accountContainerTopText: {
+      color: GREY_EXTRA_LIGHT,
     },
     accountContainerMiddleText: {
       fontSize: FONT_SIZE_SMALL,
-      // color: GREY_DARK
+      color: GREY_MEDIUM
     }
 });
