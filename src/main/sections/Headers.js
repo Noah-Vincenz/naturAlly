@@ -5,10 +5,10 @@ import { StyleSheet, Image, TouchableOpacity } from 'react-native';
 export const LeftHeader = () => {
     const { signOut } = useContext(MyContext);
     return (
-      <TouchableOpacity style={styles.signOutButton} onPress={signOut}>
+      <TouchableOpacity style={styles.button} onPress={signOut}>
         <Image
           source={require('resources/img/profile.png')}
-          style={styles.signOutButtonImg}
+          style={styles.buttonImg}
         />
       </TouchableOpacity>
     );
@@ -16,37 +16,24 @@ export const LeftHeader = () => {
   
 export const RightHeader = () => {
     return (
-      <TouchableOpacity style={styles.messagesButton}>
+      <TouchableOpacity style={styles.button}>
         <Image
           source={require('resources/img/chat-copy.png')}
-          style={styles.messagesButtonImg}
+          style={styles.buttonImg}
         />
       </TouchableOpacity>
     );
 };
 
 const styles = StyleSheet.create({
-    signOutButton: {
+    button: {
       paddingHorizontal: '10%',
       flex: 1,
       resizeMode: 'contain',
+      backgroundColor: 'transparent'
     },
-    signOutButtonImg: {
-      width: 40,
-      height: 40,
+    buttonImg: {
+      width: 42,
+      height: 42,
     },
-    messagesButton: {
-      paddingHorizontal: '10%',
-      flex: 1,
-      resizeMode: 'contain',
-    },
-    messagesButtonImg: {
-      width: 40,
-      height: 40,
-    },
-    tabIconImg: {
-      marginTop: '2%',
-      flex: 1,
-      resizeMode: 'contain',
-    }
   })
