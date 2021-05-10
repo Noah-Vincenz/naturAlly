@@ -23,6 +23,16 @@ export const ORANGE_RISK_DARK = '#FEB294'
 export const YELLOW_SCORE_DARK = '#FBDB7A'
 export const GOLD_IMPACT_DARK = '#E2E299'
 export const GREEN_HOME_DARK = '#7EC3BB' // standard color
+// non dark CI colors
+export const GREEN_TARGETS = '#4d9f39'
+export const GREEN_PROFILE = '#397a41'
+export const BLUE_COMMUNICATION = '#0d8ac9'
+export const BLUE_DOCUMENTS = '#1a486a'
+export const RED_FINANCE = '#a01641'
+export const ORANGE_RISK = '#fe6925'
+export const YELLOW_SCORE = '#f9c100'
+export const GOLD_IMPACT = '#c18d28'
+export const GREEN_HOME = '#105c4f' // standard color
 // example colors
 export const NEON_TURQUOISE = '#03DAC5' // used for header buttons
 
@@ -50,6 +60,3 @@ export const BLUE_DARK = "#003f5c"
 export const RED_DARK = "#FFA18A"
 // green
 export const GREEN_DARK = "#B7E3B2"
-
-// green
-export const GREEN_TARGETS = '#4d9f39'

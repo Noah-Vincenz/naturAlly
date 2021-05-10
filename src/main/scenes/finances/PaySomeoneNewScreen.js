@@ -66,7 +66,7 @@ export function PaySomeoneNewScreen({ route, navigation }) {
                     onChangeItem={item => setCurrency(item)}
                     selectedLabelStyle={{ color: GREY_DARK, backgroundColor: 'transparent' }}
                     activeLabelStyle={{ color: GREY_DARK }}   
-                    arrowColor={NEON_TURQUOISE}
+                    arrowColor={GREEN_TARGETS}
                 />
             </View>
             <View style={styles.toggleGroup}>
@@ -196,14 +196,14 @@ const styles = StyleSheet.create({
     },
     createButtonEnabled: {
         alignSelf: 'center',
-        width: '85%',
+        width: '70%',
         padding: '1.5%',
         borderRadius: 20,
         marginVertical: '1%'
     },
     createButtonDisabled: {
         alignSelf: 'center',
-        width: '85%',
+        width: '70%',
         padding: '1.5%',
         backgroundColor: GREY_EXTRA_DARK,
         borderRadius: 20,
