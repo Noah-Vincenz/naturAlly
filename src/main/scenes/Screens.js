@@ -30,7 +30,7 @@ import { MyContext } from '../util/Context';
 import { Ionicons } from '@expo/vector-icons';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
 import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
-import { BLACK, GREY_MEDIUM } from '../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_MEDIUM, WHITE, WHITE_DARK } from '../resources/styles/colours';
 
 const HomeStack = createStackNavigator();
 const TransferStack = createStackNavigator();
@@ -159,8 +159,16 @@ const FinancesNavStack = () => {
   return (
     <FinancesStack.Navigator initialRouteName="Finances">
       <FinancesStack.Screen name="Finances" component={AccountsScreen} options={{
+        style: {
+          backgroundColor: '#CE4418',
+          paddingBottom: 3
+        },
         headerLeft: LeftHeader,
         headerRight: RightHeader,
+        // headerTintColor: GREY_DARK,
+        // headerStyle: {
+        //   backgroundColor: GREY_DARK
+        // },
         headerTitleStyle: {
           fontSize: FONT_SIZE_STANDARD_LARGE
         }
@@ -226,7 +234,7 @@ const DocsNavStack = () => {
 // Tab navigator for all screens
 export function ScreensTabNavigator() {
   return (
-    <Tab.Navigator initialRouteName="Finances" 
+    <Tab.Navigator initialRouteName="Finances"
       screenOptions={({ route }) => ({
         tabBarLabel:() => {return null},
         tabBarIcon: ({ focused, color, size }) => {
