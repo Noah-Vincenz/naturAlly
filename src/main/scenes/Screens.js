@@ -30,7 +30,7 @@ import { MyContext } from '../util/Context';
 import { Ionicons } from '@expo/vector-icons';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
 import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
-import { BLACK, GREY_DARK, GREY_MEDIUM, NEON_TURQUOISE, WHITE, WHITE_DARK } from '../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_MEDIUM, NEON_TURQUOISE, ORANGE_RISK, WHITE, WHITE_DARK } from '../resources/styles/colours';
 
 const HomeStack = createStackNavigator();
 const TransferStack = createStackNavigator();
@@ -120,7 +120,7 @@ const TransactionsNavStack = ({ navigation }) => {
           }}>
             <Icon name="close" 
               style={styles.closeIcon} 
-              color={NEON_TURQUOISE}
+              color={GREEN_TARGETS}
               size={35}
             />
           </TouchableOpacity>
