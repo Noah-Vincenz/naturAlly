@@ -19,7 +19,7 @@ import { setCustomTextInput, setCustomText, setCustomTouchableOpacity, setCustom
 import * as Font from 'expo-font';
 import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/styles/typography';
 import { createUser, createManagementAccessToken, createUserAccessToken } from './src/main/util/BanksApiUtils';
-import { BLACK, DARK_BACKGROUND, GREEN_HOME_DARK, WHITE_DARK, GREY_DARK, GREEN_TARGETS_DARK, GREY_EXTRA_DARK } from './src/main/resources/styles/colours';
+import { BLACK, DARK_BACKGROUND, NEON_TURQUOISE, GREEN_HOME_DARK, WHITE_DARK, GREY_DARK, GREEN_TARGETS_DARK, GREY_EXTRA_DARK } from './src/main/resources/styles/colours';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -163,8 +163,8 @@ export default App = () => {
   const MyDarkTheme = {
     dark: true,
     colors: {
-      primary: WHITE_DARK,
-      secondary: WHITE_DARK,
+      primary: NEON_TURQUOISE, // header buttons
+      secondary: NEON_TURQUOISE, // header buttons
       background: DARK_BACKGROUND,
       card: GREY_EXTRA_DARK, // header and footer
       text: WHITE_DARK,
