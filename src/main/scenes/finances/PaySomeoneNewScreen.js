@@ -151,7 +151,6 @@ const styles = StyleSheet.create({
     },
     currencyDropDownContainerStyle: {
         height: 50,
-        // backgroundColor: 'transparent',
         color: GREY_MEDIUM,
         borderWidth: 0
     },
