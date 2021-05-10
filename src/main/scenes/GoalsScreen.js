@@ -18,7 +18,6 @@ const styles = StyleSheet.create({
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: GREY_EXTRA_LIGHT,
   },
   mainContainer: {
     width: '100%',
