@@ -132,10 +132,11 @@ const styles = StyleSheet.create({
     buttonContainer: {
       backgroundColor: GREY_EXTRA_DARK,
       alignSelf: 'center',
-      width: '97%',
+      width: '100%',
       margin: '0.5%',
       borderColor: GREY_DARK,
-      borderWidth: 1,
+      borderBottomWidth: 0.5,
+      borderTopWidth: 0.5,
       paddingVertical: '4%',
       paddingLeft: '2%',
       flexDirection: 'row'

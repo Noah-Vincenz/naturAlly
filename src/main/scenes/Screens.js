@@ -30,7 +30,7 @@ import { MyContext } from '../util/Context';
 import { Ionicons } from '@expo/vector-icons';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
 import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
-import { BLACK, GREY_DARK, GREY_MEDIUM, WHITE, WHITE_DARK } from '../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_MEDIUM, NEON_TURQUOISE, WHITE, WHITE_DARK } from '../resources/styles/colours';
 
 const HomeStack = createStackNavigator();
 const TransferStack = createStackNavigator();
@@ -120,7 +120,7 @@ const TransactionsNavStack = ({ navigation }) => {
           }}>
             <Icon name="close" 
               style={styles.closeIcon} 
-              color='#007bff' // default systemBlue - Light
+              color={NEON_TURQUOISE}
               size={35}
             />
           </TouchableOpacity>
@@ -272,8 +272,9 @@ const styles = StyleSheet.create({
   backButton: {
     height: '100%',
     justifyContent: 'center',
+    backgroundColor: 'transparent'
   },
   closeIcon: {
-    paddingLeft: '15%'
+    paddingLeft: '15%',
   }
 })
