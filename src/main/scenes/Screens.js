@@ -240,15 +240,15 @@ export function ScreensTabNavigator() {
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
           if (route.name == 'Home') {
-            iconName = focused ? require('resources/img/home.png') : require('resources/img/home-gr.png');
+            iconName = focused ? require('resources/img/home-dark.png') : require('resources/img/home-dark-gr.png');
           } else if (route.name == 'Finances') {
-            iconName = focused ? require('resources/img/finances.png') : require('resources/img/finances-gr.png');
+            iconName = focused ? require('resources/img/finances-dark.png') : require('resources/img/finances-dark-gr.png');
           } else if (route.name == 'Impact') {
-            iconName = focused ? require('resources/img/impact.png') : require('resources/img/impact-gr.png');
+            iconName = focused ? require('resources/img/impact-dark.png') : require('resources/img/impact-dark-gr.png');
           } else if (route.name == 'Goals') {
-            iconName = focused ? require('resources/img/goals.png') : require('resources/img/goals-gr.png');
+            iconName = focused ? require('resources/img/goals-dark.png') : require('resources/img/goals-dark-gr.png');
           } else if (route.name == 'Docs') {
-            iconName = focused ? require('resources/img/docs.png') : require('resources/img/docs-gr.png');
+            iconName = focused ? require('resources/img/docs-dark.png') : require('resources/img/docs-dark-gr.png');
           }
           return <Image source={iconName} style={styles.tabIconImg}/>;
         },
