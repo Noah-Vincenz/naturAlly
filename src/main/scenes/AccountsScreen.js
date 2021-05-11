@@ -414,10 +414,10 @@ const styles = StyleSheet.create({
       borderColor: GREY_EXTRA_DARK,
       borderWidth: 1,
       borderBottomWidth: 0,
-      backgroundColor: GREY_MEDIUM
+      backgroundColor: GREY_DARK
     },
     payTransferButtonText: {
-      color: GREY_EXTRA_DARK,
+      color: WHITE_DARK,
       textAlign: 'center',
     },
     accountContainerTopText: {
