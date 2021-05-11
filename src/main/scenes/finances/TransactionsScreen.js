@@ -41,7 +41,7 @@ export function TransactionsScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      {isLoading ? <ActivityIndicator size='large'/> : (
+      {isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
         <SectionList 
           style={styles.transactionsContainer}
           sections={transactions}
@@ -95,6 +95,9 @@ const styles = StyleSheet.create({
     container: {
       flex: 1,
       alignItems: 'center',
+    },
+    activityIndicator: {
+      marginTop: '5%'
     },
     transactionsContainer: {
       width: '100%',
