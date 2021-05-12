@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
         height: '90%',
         width: '90%',
         borderRadius: 20,
-        backgroundColor: GREEN_TARGETS
+        backgroundColor: ORANGE_RISK
     },
     radioButtonText: {
         backgroundColor: GREY_EXTRA_DARK,
