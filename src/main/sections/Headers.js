@@ -1,17 +1,23 @@
 import React, { useContext } from 'react';
 import { MyContext } from '../util/Context';
-import { StyleSheet, Image, TouchableOpacity } from 'react-native';
+import { StyleSheet, Image, TouchableOpacity, View } from 'react-native';
+import IOSIcon from "react-native-vector-icons/Ionicons";
+import { useNavigation } from '@react-navigation/native';
 
 export const LeftHeader = () => {
-    const { signOut } = useContext(MyContext);
-    return (
-      <TouchableOpacity style={styles.button} onPress={signOut}>
-        <Image
-          source={require('resources/img/profile.png')}
-          style={styles.buttonImg}
-        />
-      </TouchableOpacity>
-    );
+  const navigation = useNavigation();
+  return (
+    <TouchableOpacity style={styles.button} onPress={() => navigation.openDrawer()}>
+      {/* <IOSIcon
+        name="ios-menu"
+        size={30}
+      /> */}
+      <Image
+        source={require('resources/img/profile.png')}
+        style={styles.buttonImg}
+      />
+    </TouchableOpacity>
+  );
 };
   
 export const RightHeader = () => {
