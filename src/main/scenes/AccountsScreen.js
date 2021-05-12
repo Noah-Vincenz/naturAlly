@@ -406,6 +406,7 @@ const styles = StyleSheet.create({
     },
     addAccountButtonText: {
       textAlign: 'center',
+      color: GREY_EXTRA_DARK,
       fontSize: FONT_SIZE_HEADING,
     },
     payTransferButton: {

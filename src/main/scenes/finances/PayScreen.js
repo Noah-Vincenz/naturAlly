@@ -392,7 +392,8 @@ const styles = StyleSheet.create({
     },
     doneButtonEnabledText: {
         textAlign: 'center',
-        fontSize: FONT_SIZE_HEADING
+        fontSize: FONT_SIZE_HEADING,
+        color: GREY_EXTRA_DARK
     },
     doneButtonDisabledText: {
         textAlign: 'center',
