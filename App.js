@@ -14,7 +14,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper.js'
 import { removeAsyncStorage } from 'src/util/StorageHelper';
 import { Screens } from 'src/scenes/Screens.js';
-import { ScreensTabNavigator } from './src/main/scenes/Screens';
+import { ScreensTabNavigator, MyDrawer } from './src/main/scenes/Screens';
 import { setCustomTextInput, setCustomText, setCustomTouchableOpacity, setCustomScrollView, setCustomActivityIndicator, setCustomView } from 'react-native-global-props';
 import * as Font from 'expo-font';
 import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/styles/typography';
@@ -191,7 +191,7 @@ export default App = () => {
               }}
             />
           ) : (
-            <Stack.Screen name="Main Tabs" component={ScreensTabNavigator}/> // User is signed in
+            <Stack.Screen name="Main Tabs" component={MyDrawer}/> // User is signed in
           )}
         </Stack.Navigator>
       </NavigationContainer>
