@@ -22,7 +22,7 @@ export function SignInScreen({ navigation }) {
         </View>
         <TextInput style={styles.textInputView}
           placeholder="Username"
-          placeholderTextColor={GREEN_TARGETS_DARK}
+          placeholderTextColor={ORANGE_RISK_DARK}
           value={username}
           onChangeText={setUsername}
           textContentType="oneTimeCode" // to hide password suggestion in keyboard
@@ -31,7 +31,7 @@ export function SignInScreen({ navigation }) {
         <View style={styles.textInputView}>
           <TextInput style={[styles.textInput, styles.textInputPassword]}
             placeholder="Password"
-            placeholderTextColor={GREEN_TARGETS_DARK}
+            placeholderTextColor={ORANGE_RISK_DARK}
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -43,10 +43,10 @@ export function SignInScreen({ navigation }) {
           </TouchableOpacity>
         </View>
         <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
-          <Text style={username != '' && password != '' ? styles.signInButtonText : [styles.signInButtonText, styles.buttonTextDisabled]}>Sign in</Text>
+          <Text style={username != '' && password != '' ? styles.signInButtonTextEnabled : styles.signInButtonTextDisabled}>Sign in</Text>
         </TouchableOpacity>
         <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
-          <Text style={username != '' && password != '' ? styles.signUpButtonText : [styles.signUpButtonText, styles.buttonTextDisabled]}>Sign up</Text>
+          <Text style={username != '' && password != '' ? styles.signUpButtonTextEnabled : styles.signUpButtonTextDisabled}>Sign up</Text>
         </TouchableOpacity>
       </View>
     );
@@ -97,16 +97,23 @@ const styles = StyleSheet.create({
     forgotButtonText: {
       fontSize: FONT_SIZE_SMALL,
     },
-    signInButtonText: {
+    signInButtonTextEnabled: {
+      fontWeight: FONT_WEIGHT_BOLD,
+      fontSize: FONT_SIZE_HEADING,
+      textAlign: 'center',
+      color: GREY_EXTRA_DARK
+    },
+    signInButtonTextDisabled: {
       fontWeight: FONT_WEIGHT_BOLD,
       fontSize: FONT_SIZE_HEADING,
       textAlign: 'center'
     },
-    signUpButtonText: {
-      textAlign: 'center'
+    signUpButtonTextEnabled: {
+      textAlign: 'center',
+      color: GREY_EXTRA_DARK
     },
-    buttonTextDisabled: {
-      color: WHITE_DARK,
+    signUpButtonTextDisabled: {
+      textAlign: 'center'
     },
     signInButton: {
       marginTop: '5%',

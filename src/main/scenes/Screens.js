@@ -30,7 +30,7 @@ import { MyContext } from '../util/Context';
 import { Ionicons } from '@expo/vector-icons';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
 import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
-import { BLACK, GREY_DARK, GREY_MEDIUM, NEON_TURQUOISE, ORANGE_RISK, WHITE, WHITE_DARK } from '../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, NEON_TURQUOISE, ORANGE_RISK, WHITE, WHITE_DARK } from '../resources/styles/colours';
 import { createDrawerNavigator, DrawerContentScrollView, DrawerItemList, DrawerItem } from '@react-navigation/drawer';
 import IOSIcon from "react-native-vector-icons/Ionicons";
 import { ProfileScreen } from './ProfileScreen';
@@ -124,7 +124,7 @@ const TransactionsNavStack = ({ navigation }) => {
           }}>
             <Icon name="close" 
               style={styles.closeIcon} 
-              color={GREEN_TARGETS}
+              color={ORANGE_RISK}
               size={35}
             />
           </TouchableOpacity>
@@ -245,15 +245,15 @@ export function ScreensTabNavigator() {
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
           if (route.name == 'Home') {
-            iconName = focused ? require('resources/img/home-dark.png') : require('resources/img/home-dark-gr.png');
+            iconName = focused ? require('resources/img/home-orange-selected.png') : require('resources/img/home-orange.png');
           } else if (route.name == 'Finances') {
-            iconName = focused ? require('resources/img/finances-dark.png') : require('resources/img/finances-dark-gr.png');
+            iconName = focused ? require('resources/img/finances-orange-selected.png') : require('resources/img/finances-orange.png');
           } else if (route.name == 'Impact') {
-            iconName = focused ? require('resources/img/impact-dark.png') : require('resources/img/impact-dark-gr.png');
+            iconName = focused ? require('resources/img/impact-orange-selected.png') : require('resources/img/impact-orange.png');
           } else if (route.name == 'Goals') {
-            iconName = focused ? require('resources/img/goals-dark.png') : require('resources/img/goals-dark-gr.png');
+            iconName = focused ? require('resources/img/goals-orange-selected.png') : require('resources/img/goals-orange.png');
           } else if (route.name == 'Docs') {
-            iconName = focused ? require('resources/img/docs-dark.png') : require('resources/img/docs-dark-gr.png');
+            iconName = focused ? require('resources/img/docs-orange-selected.png') : require('resources/img/docs-orange.png');
           }
           return <Image source={iconName} style={styles.tabIconImg}/>;
         },
@@ -273,7 +273,7 @@ export function MyDrawer() {
   return (
     <Drawer.Navigator 
       initialRouteName="Management" 
-      openByDefault
+      // openByDefault
       // drawerType={'back'} // or 'permanent' -- back pushes outer contents to side
       // drawerStyle={{width: '75%'}}
       overlayColor="transparent"
@@ -282,7 +282,7 @@ export function MyDrawer() {
           <DrawerContentScrollView {...props}>
             <View style={styles.logoView}>
               <Image
-                source={require('resources/img/naturAlly-logo-dark-text.png')}
+                source={require('resources/img/naturAlly-logo-dark.png')}
                 style={styles.logoImg}
               />
             </View>
@@ -292,7 +292,7 @@ export function MyDrawer() {
             <DrawerItem label="Groups"/>
             <DrawerItem label="Events"/>
             <DrawerItem label="Copy People"/>
-            <DrawerItem label="Logout" onPress={signOut} />
+            <DrawerItem label="Logout" onPress={signOut}/>
           </DrawerContentScrollView>
         )
     }}>
@@ -311,8 +311,8 @@ export function MyDrawer() {
 
 const styles = StyleSheet.create({
   logoView: {
-    height: '30%',
-    marginVertical: '5%'
+    height: '20%',
+    marginVertical: '3%'
   },
   logoImg: {
     flex: 1,
