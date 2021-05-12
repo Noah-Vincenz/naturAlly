@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View, Button, Image, TouchableOpacity } from 'react-native';
 import { Icon } from 'react-native-elements'
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
@@ -31,6 +31,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
 import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
 import { BLACK, GREY_DARK, GREY_MEDIUM, NEON_TURQUOISE, ORANGE_RISK, WHITE, WHITE_DARK } from '../resources/styles/colours';
+import { createDrawerNavigator, DrawerContentScrollView, DrawerItemList, DrawerItem } from '@react-navigation/drawer';
+import IOSIcon from "react-native-vector-icons/Ionicons";
+import { ProfileScreen } from './ProfileScreen';
 
 const HomeStack = createStackNavigator();
 const TransferStack = createStackNavigator();
@@ -42,6 +45,7 @@ const ImpactStack = createStackNavigator();
 const DocsStack = createStackNavigator();
 const GoalsStack = createStackNavigator();
 const Tab = createBottomTabNavigator();
+const Drawer = createDrawerNavigator();
 
 // Home Screens
 const HomeNavStack = () => {
@@ -156,6 +160,7 @@ const AccountInformationNavStack = () => {
 
 // Finances Screens
 const FinancesNavStack = () => {
+  const navigation = useNavigation();
   return (
     <FinancesStack.Navigator initialRouteName="Finances">
       <FinancesStack.Screen name="Finances" component={AccountsScreen} options={{
@@ -263,7 +268,62 @@ export function ScreensTabNavigator() {
   );
 }
 
+export function MyDrawer() {
+  const { signOut } = useContext(MyContext);
+  return (
+    <Drawer.Navigator 
+      initialRouteName="Management" 
+      openByDefault
+      // drawerType={'back'} // or 'permanent' -- back pushes outer contents to side
+      // drawerStyle={{width: '75%'}}
+      overlayColor="transparent"
+      drawerContent={props => {
+        return (
+          <DrawerContentScrollView {...props}>
+            <View style={styles.logoView}>
+              <Image
+                source={require('resources/img/naturAlly-logo-dark-text.png')}
+                style={styles.logoImg}
+              />
+            </View>
+            <DrawerItemList {...props} />
+            <DrawerItem label="Watchlist"/>
+            <DrawerItem label="Discover"/>
+            <DrawerItem label="Groups"/>
+            <DrawerItem label="Events"/>
+            <DrawerItem label="Copy People"/>
+            <DrawerItem label="Logout" onPress={signOut} />
+          </DrawerContentScrollView>
+        )
+    }}>
+      <Drawer.Screen name="Profile" component={ProfileScreen} options={{ 
+        // drawerIcon: config => 
+        //   <Image
+        //     source={require('resources/img/profile.png')}
+        //     style={styles.drawerIconImg}
+        //   />,
+        drawerLabel: 'Profile' 
+      }}/>
+      <Drawer.Screen name="Management" component={ScreensTabNavigator} options={{ drawerLabel: 'Management' }}/>
+    </Drawer.Navigator>
+  );
+}
+
 const styles = StyleSheet.create({
+  logoView: {
+    height: '30%',
+    marginVertical: '5%'
+  },
+  logoImg: {
+    flex: 1,
+    width: null,
+    height: null,
+    resizeMode: 'contain',
+  },
+  drawerIconImg: {
+    height: 40,
+    width: 40
+  },
   tabIconImg: {
     marginTop: '2%',
     flex: 1,
