@@ -230,7 +230,7 @@ export function TransferScreen({ route, navigation }) {
                         250
                     );
                 }}>
-                    <Text style={styles.doneButtonText}>Done</Text>
+                    <Text style={amount > 0 && toAccount != undefined && reference != '' ? styles.doneButtonEnabledText : styles.doneButtonDisabledText}>Done</Text>
                 </TouchableOpacity>
             </ScrollView>
         </View>
@@ -366,7 +366,12 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         marginVertical: '1%'
     },
-    doneButtonText: {
+    doneButtonEnabledText: {
+        textAlign: 'center',
+        fontSize: FONT_SIZE_HEADING,
+        color: GREY_EXTRA_DARK
+    },
+    doneButtonDisabledText: {
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING
     }

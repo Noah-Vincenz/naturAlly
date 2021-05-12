@@ -45,7 +45,7 @@ export default App = () => {
         setCustomTextInput(customTextProps);
         const customButtonProps = {
           style: {
-            backgroundColor: GREEN_TARGETS
+            backgroundColor: ORANGE_RISK
           }
         };
         setCustomTouchableOpacity(customButtonProps);
@@ -163,8 +163,8 @@ export default App = () => {
   const MyDarkTheme = {
     dark: true,
     colors: {
-      primary: GREEN_TARGETS, // header buttons
-      secondary: GREEN_TARGETS, // header buttons
+      primary: ORANGE_RISK, // header buttons
+      secondary: ORANGE_RISK, // header buttons
       background: DARK_BACKGROUND,
       card: GREY_EXTRA_DARK, // header and footer
       text: WHITE_DARK,
