@@ -11,7 +11,7 @@ import { getLogoSourcePath } from 'src/util/AccountUtils';
 import { BLACK, GREEN_FOREST, GREEN_HOME_DARK, GREEN_MINT, GREEN_TARGETS, GREEN_SACRAMENTO, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { createCounterParty } from '../../util/BanksApiUtils';
-import { GREEN_DARK, GREY_EXTRA_DARK, ORANGE_RISK, GREY_EXTRA_DARK_2, NEON_TURQUOISE, WHITE_DARK } from '../../resources/styles/colours';
+import { GREEN_DARK, GREY_EXTRA_DARK, ORANGE_RISK, GREY_EXTRA_DARK_2, NEON_TURQUOISE, WHITE_DARK, ORANGE_RISK_DARK } from '../../resources/styles/colours';
 import { FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 
 export function PaySomeoneNewScreen({ route, navigation }) {
@@ -66,7 +66,7 @@ export function PaySomeoneNewScreen({ route, navigation }) {
                     onChangeItem={item => setCurrency(item)}
                     selectedLabelStyle={{ color: GREY_DARK, backgroundColor: 'transparent' }}
                     activeLabelStyle={{ color: GREY_DARK }}   
-                    arrowColor={ORANGE_RISK}
+                    arrowColor={ORANGE_RISK_DARK}
                 />
             </View>
             <View style={styles.toggleGroup}>
