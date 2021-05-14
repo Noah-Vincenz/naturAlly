@@ -171,6 +171,8 @@ export function AccountsScreen({ navigation }) {
     );
   };
 
+  console.log(state.bankAccesses)
+
   const renderContent = (section) => {
     return (
       <FlatList 
