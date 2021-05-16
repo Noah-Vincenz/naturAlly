@@ -66,7 +66,7 @@ export function PaySomeoneNewScreen({ route, navigation }) {
                     onChangeItem={item => setCurrency(item)}
                     selectedLabelStyle={{ color: GREY_DARK, backgroundColor: 'transparent' }}
                     activeLabelStyle={{ color: GREY_DARK }}   
-                    arrowColor={ORANGE_RISK_DARK}
+                    arrowColor={ORANGE_RISK}
                 />
             </View>
             <View style={styles.toggleGroup}>

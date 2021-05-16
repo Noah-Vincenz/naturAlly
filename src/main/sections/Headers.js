@@ -13,7 +13,7 @@ export const LeftHeader = () => {
         size={30}
       /> */}
       <Image
-        source={require('resources/img/profile-dark.png')}
+        source={require('resources/img/profile-dark-gr.png')}
         style={styles.buttonImg}
       />
     </TouchableOpacity>
@@ -24,7 +24,7 @@ export const RightHeader = () => {
     return (
       <TouchableOpacity style={styles.button}>
         <Image
-          source={require('resources/img/chat-dark.png')}
+          source={require('resources/img/chat-dark-gr.png')}
           style={styles.buttonImg}
         />
       </TouchableOpacity>
