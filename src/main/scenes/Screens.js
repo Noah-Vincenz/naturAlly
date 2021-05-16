@@ -124,7 +124,7 @@ const TransactionsNavStack = ({ navigation }) => {
           }}>
             <Icon name="close" 
               style={styles.closeIcon} 
-              color={ORANGE_RISK_DARK}
+              color={ORANGE_RISK}
               size={35}
             />
           </TouchableOpacity>
