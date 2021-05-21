@@ -11,7 +11,7 @@ import { getLogoSourcePath } from 'src/util/AccountUtils';
 import { BLACK, GREEN_FOREST, GREEN_HOME_DARK, GREEN_MINT, GREEN_TARGETS, GREEN_SACRAMENTO, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { createCounterParty } from '../../util/BanksApiUtils';
-import { GREEN_DARK, GREY_EXTRA_DARK, ORANGE_RISK, GREY_EXTRA_DARK_2, NEON_TURQUOISE, WHITE_DARK, ORANGE_RISK_DARK } from '../../resources/styles/colours';
+import { GREEN_DARK, GREY_EXTRA_DARK, ORANGE_RISK, GREY_EXTRA_DARK_2, NEON_TURQUOISE, WHITE_DARK, ORANGE_RISK_DARK, DARK_BACKGROUND } from '../../resources/styles/colours';
 import { FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 
 export function PaySomeoneNewScreen({ route, navigation }) {
@@ -179,35 +179,33 @@ const styles = StyleSheet.create({
     },
     toggleButtonPressed: {
         flex: 1,
-        borderColor: GREY_DARK,
+        borderColor: GREY_EXTRA_DARK,
         borderRadius: 15,
         borderWidth: 1,
         justifyContent: 'center',
     },
     toggleButtonTextNormal: {
         alignSelf: 'center',
-        fontSize: FONT_SIZE_SMALL,
-        color: GREY_EXTRA_DARK
+        fontSize: FONT_SIZE_STANDARD_SMALL,
+        color: GREY_DARK
     },
     toggleButtonTextPressed: {
         alignSelf: 'center',
-        fontSize: FONT_SIZE_SMALL,
-        color: GREY_EXTRA_DARK
+        fontSize: FONT_SIZE_STANDARD_SMALL,
+        color: DARK_BACKGROUND
     },
     createButtonEnabled: {
         alignSelf: 'center',
         width: '70%',
         padding: '1.5%',
-        borderRadius: 20,
-        marginVertical: '1%'
+        borderRadius: 10,
     },
     createButtonDisabled: {
         alignSelf: 'center',
         width: '70%',
         padding: '1.5%',
         backgroundColor: GREY_EXTRA_DARK,
-        borderRadius: 20,
-        marginVertical: '1%'
+        borderRadius: 10,
     },
     createButtonDisabledText: {
         color: WHITE_DARK,
@@ -215,7 +213,7 @@ const styles = StyleSheet.create({
         fontSize: FONT_SIZE_HEADING
     },
     createButtonEnabledText: {
-        color: GREY_EXTRA_DARK,
+        color: DARK_BACKGROUND,
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING
     }

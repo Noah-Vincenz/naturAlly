@@ -404,11 +404,11 @@ const styles = StyleSheet.create({
     addAccountButton: {
       width: '70%',
       padding: '1.5%',
-      borderRadius: 20,
+      borderRadius: 10,
     },
     addAccountButtonText: {
       textAlign: 'center',
-      color: GREY_EXTRA_DARK,
+      color: DARK_BACKGROUND,
       fontSize: FONT_SIZE_HEADING,
     },
     payTransferButton: {
