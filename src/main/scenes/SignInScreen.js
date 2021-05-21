@@ -4,7 +4,8 @@ import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography
 import { WHITE, SECONDARY } from 'resources/styles/colours'
 import { MyContext } from '../util/Context';
 import { BLACK, DARK_BACKGROUND_1, GREY_EXTRA_DARK, DARK_BACKGROUND_2, DARK_BACKGROUND_3, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, BLUE_MEDIUM, BLUE_DARK, GREEN_FOREST, GREY_EXTRA_LIGHT, WHITE_DARK, GREEN_HOME_DARK, DARK_BACKGROUND, ORANGE_RISK, ORANGE_RISK_DARK, GREEN_TARGETS_DARK } from '../resources/styles/colours';
-import { FONT_SIZE_STANDARD, FONT_SIZE_LOGO, FONT_SIZE_SMALL, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
+import { FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_LARGE, FONT_SIZE_LOGO, FONT_SIZE_SMALL, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
+import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 
 export function SignInScreen({ navigation }) {
     const [username, setUsername] = React.useState('');
@@ -87,7 +88,7 @@ const styles = StyleSheet.create({
     },
     textInputPassword: {
       fontSize: FONT_SIZE_STANDARD,
-      flex: 1.4
+      flex: 1.6
     },
     forgotButton: {
       flex: 1,
@@ -99,21 +100,21 @@ const styles = StyleSheet.create({
     },
     signInButtonTextEnabled: {
       fontWeight: FONT_WEIGHT_BOLD,
-      fontSize: FONT_SIZE_HEADING,
+      fontSize: FONT_SIZE_LARGE,
       textAlign: 'center',
-      color: GREY_EXTRA_DARK
+      color: DARK_BACKGROUND
     },
     signInButtonTextDisabled: {
       fontWeight: FONT_WEIGHT_BOLD,
-      fontSize: FONT_SIZE_HEADING,
+      fontSize: FONT_SIZE_LARGE,
       textAlign: 'center'
     },
     signUpButtonTextEnabled: {
       textAlign: 'center',
-      color: GREY_EXTRA_DARK
+      color: DARK_BACKGROUND
     },
     signUpButtonTextDisabled: {
-      textAlign: 'center'
+      textAlign: 'center',
     },
     signInButton: {
       marginTop: '5%',
