@@ -11,7 +11,7 @@ import { RadioButton } from 'src/model/RadioButton.js';
 import Picker from '@gregfrench/react-native-wheel-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
-import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { DARK_BACKGROUND, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 var PickerItem = Picker.Item;
 
@@ -379,21 +379,21 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '70%',
         padding: '1.5%',
-        borderRadius: 20,
-        marginVertical: '1%'
+        borderRadius: 10,
+        marginVertical: '2%'
     },
     doneButtonDisabled: {
         alignSelf: 'center',
         width: '70%',
         padding: '1.5%',
         backgroundColor: GREY_EXTRA_DARK,
-        borderRadius: 20,
-        marginVertical: '1%'
+        borderRadius: 10,
+        marginVertical: '2%',
     },
     doneButtonEnabledText: {
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING,
-        color: GREY_EXTRA_DARK
+        color: DARK_BACKGROUND
     },
     doneButtonDisabledText: {
         textAlign: 'center',
