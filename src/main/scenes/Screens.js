@@ -26,9 +26,10 @@ import { DocsScreen } from './DocsScreen';
 import { LeftHeader, RightHeader } from 'sections/Headers.js'
 import { AccountsScreen } from './AccountsScreen';
 import { HomeScreen } from './HomeScreen';
+import { InvestmentDetailsScreen } from './InvestmentDetailsScreen';
 import { MyContext } from '../util/Context';
 import { Ionicons } from '@expo/vector-icons';
-import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
+import { FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
 import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, NEON_TURQUOISE, ORANGE_RISK, ORANGE_RISK_DARK, WHITE, WHITE_DARK } from '../resources/styles/colours';
 import { createDrawerNavigator, DrawerContentScrollView, DrawerItemList, DrawerItem } from '@react-navigation/drawer';
@@ -42,6 +43,7 @@ const TransactionsStack = createStackNavigator();
 const AccountInformationStack = createStackNavigator();
 const FinancesStack = createStackNavigator();
 const ImpactStack = createStackNavigator();
+const InvestmentStack = createStackNavigator();
 const DocsStack = createStackNavigator();
 const GoalsStack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -68,12 +70,12 @@ const TransferNavStack = () => {
     <TransferStack.Navigator mode="modal" initialRouteName="Transfer between accounts">
       <TransferStack.Screen name="Transfer between accounts" component={TransferScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
       <TransferStack.Screen name="Choose account" component={ChooseAccountScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
     </TransferStack.Navigator>
@@ -86,17 +88,17 @@ const PayNavStack = () => {
     <PayStack.Navigator mode="modal" initialRouteName="Make a payment">
       <PayStack.Screen name="Make a payment" component={PayScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
       <PayStack.Screen name="Select recipient" component={SelectRecipientScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
       <PayStack.Screen name="Pay someone new" component={PaySomeoneNewScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
     </PayStack.Navigator>
@@ -109,12 +111,12 @@ const TransactionsNavStack = ({ navigation }) => {
     <TransactionsStack.Navigator mode="modal" initialRouteName="Transactions">
       <TransactionsStack.Screen name="Transactions" component={TransactionsScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
       <TransactionsStack.Screen name="Transaction Details" component={TransactionDetailsScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         },
         headerLeft: () => (
           <TouchableOpacity style={styles.backButton} onPress={() => {
@@ -140,18 +142,18 @@ const AccountInformationNavStack = () => {
     <AccountInformationStack.Navigator initialRouteName="Account Information">
       <AccountInformationStack.Screen name="Account Information" component={AccountInformationScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
       <AccountInformationStack.Screen name="Transactions" component={TransactionsNavStack} options={{ headerShown: false }}/>
       <AccountInformationStack.Screen name="Direct Debits" component={DirectDebitsScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
       <AccountInformationStack.Screen name="Standing Orders" component={StandingOrdersScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
     </AccountInformationStack.Navigator>
@@ -180,7 +182,7 @@ const FinancesNavStack = () => {
       }}/>
       <FinancesStack.Screen name="Add Account" component={AddAccountScreen} options={{
         headerTitleStyle: {
-          fontSize: FONT_SIZE_SMALL
+          fontSize: FONT_SIZE_STANDARD_SMALL
         }
       }}/>
       <FinancesStack.Screen name="Transfer between accounts" component={TransferNavStack} options={{ headerShown: false }}/>
@@ -191,16 +193,43 @@ const FinancesNavStack = () => {
 }
 
 // Impact Screens
-const ImpactNavStack = () => {
+const InvestmentNavStack = ({ navigation }) => {
   return (
-    <ImpactStack.Navigator initialRouteName="Impact">
-        <ImpactStack.Screen name="Impact" component={ImpactScreen} options={{
+    <InvestmentStack.Navigator mode="modal" initialRouteName="Impact">
+      <InvestmentStack.Screen name="Impact" component={ImpactScreen} options={{
           headerLeft: LeftHeader,
           headerRight: RightHeader,
           headerTitleStyle: {
             fontSize: FONT_SIZE_STANDARD_LARGE
           }
         }}/>
+      <InvestmentStack.Screen name="Investment Details" component={InvestmentDetailsScreen} options={{
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD_SMALL
+        },
+        headerLeft: () => (
+          <TouchableOpacity style={styles.backButton} onPress={() => {
+            navigation.navigate('Impact', {
+              screen: 'Impact' // this needs to be specifically stated to allow passing of params into nested navigator
+            });
+          }}>
+            <Icon name="close" 
+              style={styles.closeIcon} 
+              color={ORANGE_RISK}
+              size={35}
+            />
+          </TouchableOpacity>
+        ),
+      }}/>
+    </InvestmentStack.Navigator>
+  );
+}
+
+// Impact Screens
+const ImpactNavStack = () => {
+  return (
+    <ImpactStack.Navigator initialRouteName="Impact">
+        <ImpactStack.Screen name="Impact" component={InvestmentNavStack} options={{headerShown: false}}/>
     </ImpactStack.Navigator>
   );
 }
