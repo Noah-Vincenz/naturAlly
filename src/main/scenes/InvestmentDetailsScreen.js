@@ -6,7 +6,7 @@ import { getAsyncStorage } from '../util/StorageHelper';
 import { base_url, joinPath, getTransactions, queryTurnovers } from '../util/BanksApiUtils';
 import { getLogoSourcePath, getRealBankName, getRealBankId } from '../util/AccountUtils';
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
-import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, RED_STANDARD, GREEN_STANDARD } from '../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, RED_STANDARD, GREEN_STANDARD, GREEN_TARGETS } from '../resources/styles/colours';
 import Moment from 'moment';
 import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
 import {
@@ -17,17 +17,26 @@ import {
   ContributionGraph,
   StackedBarChart
 } from "react-native-chart-kit";
+import { Dimensions } from "react-native";
+import { ScrollView } from 'react-native-gesture-handler';
 
-export function TransactionDetailsScreen({ route, navigation }) {
-  const { transaction } = route.params;
+const screenWidth = Dimensions.get("window").width;
+
+// TODO: add date time picker to pick time window of value development
+
+export function InvestmentDetailsScreen({ route, navigation }) {
+  const { investment } = route.params;
   
   const chartConfig = {
-    backgroundColor: "#e26a00",
+    // backgroundColor: "#e26a00",
+    backgroundGradientFromOpacity: 0,
+    backgroundGradientToOpacity: 0,
     backgroundGradientFrom: "#1E2923",
     backgroundGradientFromOpacity: 0,
     backgroundGradientTo: "#08130D",
     backgroundGradientToOpacity: 0.5,
     decimalPlaces: 2, // optional, defaults to 2dp
+    // color: (opacity = 0) => GREEN_TARGETS,
     color: (opacity = 1) => `rgba(26, 255, 146, ${opacity})`,
     labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
     strokeWidth: 2, // optional, default 3
@@ -37,7 +46,7 @@ export function TransactionDetailsScreen({ route, navigation }) {
       borderRadius: 16
     },
     propsForDots: {
-      r: "6",
+      r: "2",
       strokeWidth: "2",
       stroke: "#ffa726"
     }
@@ -45,28 +54,8 @@ export function TransactionDetailsScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.transactionContainer}>
-        <Text style={styles.subHeader}>Recipient</Text>
-        <Text style={styles.fieldText}>{transaction.gegenkontoInhaber}</Text>
-        <Text style={styles.fieldText}>{transaction.gegenkontoIban}</Text>
-        <Text style={styles.subHeader}>Amount</Text>
-        {transaction.betrag > 0 ? (
-          <Text style={styles.fieldText}>
-            +{transaction.betrag.toFixed(2)}€
-          </Text>
-        ) : (
-          <Text style={styles.fieldText}>
-            {transaction.betrag.toFixed(2)}€
-          </Text>
-        )}
-        <Text style={styles.subHeader}>Reference</Text>
-        <Text style={styles.fieldText}>{transaction.verwendungszweck}</Text>
-        <Text style={styles.subHeader}>Category</Text>
-        <Text style={styles.fieldText}>{transaction.tags[0].displayName}</Text>
-        <Text style={styles.subHeader}>Date posted</Text>
-        <Text style={styles.fieldText}>{Moment(transaction.wertstellungsdatum).format('DD MMM YYYY').toString()}</Text>
-        <Text style={styles.subHeader}>Transaction date</Text>
-        <Text style={styles.fieldText}>{Moment(transaction.buchungsdatum).format('DD MMM YYYY').toString()}</Text>
+      <ScrollView style={styles.scrollView}>
+        <Text style={styles.titleText}>{trimName(investment.name)}</Text>
         <LineChart
           data={{
             labels: ["January", "February", "March", "April", "May", "June"],
@@ -84,30 +73,59 @@ export function TransactionDetailsScreen({ route, navigation }) {
                 strokeWidth: 2 // optional
               }
             ],
-            legend: ["Rainy Days"] // optional
+            // legend: ["Development"] // optional
           }}
-          width={200} // from react-native
-          height={220}
+          width={screenWidth} // from react-native
+          height={450}
           yAxisLabel="$"
           yAxisSuffix="k"
           yAxisInterval={1} // optional, defaults to 1
-          verticalLabelRotation={30}
+          verticalLabelRotation={50}
           chartConfig={chartConfig}
           bezier
         />
-      </View>
+        <Text style={styles.subHeader}>Name</Text>
+        <Text style={styles.fieldText}>{investment.name}</Text>
+        <Text style={styles.subHeader}>Gesamtwert</Text>
+        <Text style={styles.fieldText}>{investment.gesamtwert}</Text>
+        <Text style={styles.subHeader}>Handelsplatz</Text>
+        <Text style={styles.fieldText}>{investment.handelsplatz}</Text>
+        <Text style={styles.subHeader}>Kurs</Text>
+        <Text style={styles.fieldText}>{investment.kurs}</Text>
+        <Text style={styles.subHeader}>Kursdatum</Text>
+        <Text style={styles.fieldText}>{investment.kursDatum}</Text>
+        <Text style={styles.subHeader}>Menge</Text>
+        <Text style={styles.fieldText}>{investment.menge}</Text>
+        <Text style={styles.subHeader}>Waehrung</Text>
+        <Text style={styles.fieldText}>{investment.waehrung}</Text>
+        <Text style={styles.subHeader}>Wkn</Text>
+        <Text style={styles.fieldText}>{investment.wkn}</Text>
+      </ScrollView>
     </View>
   );
 };
 
+function trimName(initialString) {
+  if(initialString.length > 12) {
+    const newStr = initialString.substring(0, 12);
+    if (newStr[11] == " ") return newStr.trim();
+    else return newStr + ".";
+  } else {
+    return initialString
+  }
+}
+
 const styles = StyleSheet.create({
     container: {
       flex: 1,
-      alignItems: 'center',
+      alignItems: 'flex-start',
     },
-    transactionContainer: {
-      width: '100%',
-      paddingHorizontal: '1%'
+    scrollView: {
+      paddingHorizontal: '2%'
+    },
+    titleText: {
+      alignSelf: 'center',
+      marginVertical: '2%'
     },
     subHeader: {
       marginTop: '3%'
@@ -115,5 +133,5 @@ const styles = StyleSheet.create({
     fieldText: {
       color: GREY_MEDIUM,
       fontSize: FONT_SIZE_SMALL
-    }
+    },
 });

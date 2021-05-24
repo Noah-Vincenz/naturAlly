@@ -57,7 +57,7 @@ export function TransactionsScreen({ route, navigation }) {
                 navigation.navigate('Transaction Details', {
                   transaction: item
                 });
-                }}>
+            }}>
               <Text style={[styles.descriptionDetail, styles.detailsText]}>
                 {item.gegenkontoInhaber}
               </Text>

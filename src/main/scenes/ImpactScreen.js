@@ -87,7 +87,7 @@ export function ImpactScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      {isLoading ? <ActivityIndicator size='large'/> : (
+      {isLoading ? <ActivityIndicator style={styles.activityIndicator} size='large'/> : (
         <FlatList 
           style={styles.accountsListContainer}
           data={portfolios}
@@ -101,7 +101,11 @@ export function ImpactScreen({ navigation }) {
             />
           }
           renderItem={({item}) => 
-            <View style={styles.itemContainer}>
+            <TouchableOpacity style={styles.itemContainer} onPress={() => {
+              navigation.navigate('Investment Details', {
+                investment: item
+              });
+            }}>
               <View style={styles.textContainer}>
                 <Text>{trimName(item.name)}</Text>
                 <Text style={styles.smallText}>{item.kurs}</Text>
@@ -113,12 +117,12 @@ export function ImpactScreen({ navigation }) {
                     datasets: [
                       {
                         data: [
-                          Math.random() * 100,
-                          Math.random() * 100,
-                          Math.random() * 100,
-                          Math.random() * 100,
-                          Math.random() * 100,
-                          Math.random() * 100
+                          Math.random(),
+                          Math.random(),
+                          Math.random(),
+                          Math.random(),
+                          Math.random(),
+                          Math.random()
                         ],
                         strokeWidth: 3 // optional, line width
                       }
@@ -132,7 +136,7 @@ export function ImpactScreen({ navigation }) {
                   bezier
                 />
               </View>
-            </View>
+            </TouchableOpacity>
           }
         />
       )}
@@ -155,6 +159,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
+  },
+  activityIndicator: {
+    marginTop: '5%'
   },
   itemContainer: {
     backgroundColor: GREY_EXTRA_DARK,
