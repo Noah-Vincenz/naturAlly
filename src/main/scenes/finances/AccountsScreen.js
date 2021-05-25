@@ -10,11 +10,11 @@ import { BLACK, WHITE_DARK, GREY_EXTRA_DARK, GREEN_TARGETS, GREY_DARK, GREY_LIGH
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { accountsReducer, initialState } from 'src/scenes/finances/reducers/AccountsReducer.js';
-import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent, deleteAllBankAccesses, getProviders, triggerPayment, getBankProduct } from '../util/BanksApiUtils';
+import { createBankAccess, getBankAccesses, refreshBankAccess, renewUserConsent, deleteAllBankAccesses, getProviders, triggerPayment, getBankProduct } from '../../util/BanksApiUtils';
 import { Pressable } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
-import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
-import { DARK_BACKGROUND } from '../resources/styles/colours';
+import { FONT_SIZE_STANDARD_LARGE } from '../../resources/styles/typography';
+import { DARK_BACKGROUND } from '../../resources/styles/colours';
 
 // need to find way to not use FlatList inside ScrollView (if possible)
 LogBox.ignoreLogs(['VirtualizedLists should never be nested inside plain ScrollViews with the same orientation - use another VirtualizedList-backed container instead.']);

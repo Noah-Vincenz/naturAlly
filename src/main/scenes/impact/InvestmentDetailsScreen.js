@@ -1,14 +1,7 @@
-import React, { useEffect, useState, useReducer } from 'react';
-import { ActivityIndicator, StyleSheet, SectionList, Text, TextInput, View, TouchableOpacity, Image, Icon } from 'react-native';
-import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from 'resources/styles/typography';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getAsyncStorage } from '../util/StorageHelper';
-import { base_url, joinPath, getTransactions, queryTurnovers } from '../util/BanksApiUtils';
-import { getLogoSourcePath, getRealBankName, getRealBankId } from '../util/AccountUtils';
-import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
-import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, RED_STANDARD, GREEN_STANDARD, GREEN_TARGETS } from '../resources/styles/colours';
-import Moment from 'moment';
-import { FONT_SIZE_STANDARD_LARGE } from '../resources/styles/typography';
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { FONT_SIZE_SMALL } from 'resources/styles/typography';
+import { GREY_MEDIUM } from 'resources/styles/colours';
 import {
   LineChart,
   BarChart,
@@ -54,7 +47,7 @@ export function InvestmentDetailsScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      <ScrollView style={styles.scrollView}>
+      <ScrollView contentContainerStyle={{paddingTop: '2%', paddingBottom: '5%'}} style={styles.scrollView}>
         <Text style={styles.titleText}>{trimName(investment.name)}</Text>
         <LineChart
           data={{
@@ -121,11 +114,11 @@ const styles = StyleSheet.create({
       alignItems: 'flex-start',
     },
     scrollView: {
-      paddingHorizontal: '2%'
+      paddingHorizontal: '2%',
     },
     titleText: {
       alignSelf: 'center',
-      marginVertical: '2%'
+      marginBottom: '2%'
     },
     subHeader: {
       marginTop: '3%'
