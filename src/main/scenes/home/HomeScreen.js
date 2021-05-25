@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, TextInput, Image } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD } from 'resources/styles/typography';
 import { GREEN_TARGETS, GREY_LIGHT, BLACK, WHITE, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
-import { GREEN_DARK, GREY_EXTRA_DARK } from '../resources/styles/colours';
+import { GREEN_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { FONT_SIZE_STANDARD_LARGE } from '../../resources/styles/typography';
 
 export function HomeScreen({ navigation }) {
   const [message, setMessage] = useState('');
@@ -17,12 +18,8 @@ export function HomeScreen({ navigation }) {
             value={message}
             onChangeText={setMessage}
           />
-          <TouchableOpacity style={styles.addPhotoButton}>
-            <Image
-                source={require('resources/img/camera-icon.png')}
-                style={styles.addPhotoButtonImg}
-            />
-            <Text style={styles.buttonText}>Add a photo</Text>
+          <TouchableOpacity style={styles.shareButton}>
+            <Text style={styles.buttonText}>SHARE</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -49,11 +46,9 @@ const styles = StyleSheet.create({
   },
   textInput: {
     width: '100%',
-    fontWeight: FONT_WEIGHT_REGULAR,
-    fontSize: FONT_SIZE_STANDARD,
-    color: GREY_DARK,
   },
-  addPhotoButton: {
+  shareButton: {
+    backgroundColor: GREY_DARK,
     borderRadius: 5,
     width: '100%',
     marginVertical: '1%',
@@ -67,15 +62,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   },
-  addPhotoButtonImg: {
-    position:'absolute',
-    left: 0,
-    width: 60,
-    height: 60,
-  },
   buttonText: {
       textAlign: 'center',
-      color: GREY_EXTRA_DARK,
-      fontSize: FONT_SIZE_HEADING
+      fontSize: FONT_SIZE_STANDARD_LARGE
   },
 });

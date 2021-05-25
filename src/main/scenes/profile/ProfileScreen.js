@@ -4,9 +4,9 @@ import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resour
 import { WHITE, SECONDARY, GREEN_TARGETS } from 'resources/styles/colours'
 import { GREY_LIGHT, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { getAsyncStorage } from 'src/util/StorageHelper';
-import { getBankAccesses, getPortfolioPositions } from '../util/BanksApiUtils';
-import { FONT_SIZE_SMALL } from '../resources/styles/typography';
-import { GREY_EXTRA_DARK } from '../resources/styles/colours';
+import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils';
+import { FONT_SIZE_SMALL } from '../../resources/styles/typography';
+import { GREY_EXTRA_DARK } from '../../resources/styles/colours';
 
 export function ProfileScreen({ navigation }) {
   
