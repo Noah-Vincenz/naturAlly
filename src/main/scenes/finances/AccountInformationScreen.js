@@ -1,13 +1,9 @@
-import React, { useEffect, useState, useReducer } from 'react';
-import { ActivityIndicator, StyleSheet, FlatList, Text, TextInput, View, TouchableOpacity, Image } from 'react-native';
+import React from 'react';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import { Icon } from 'react-native-elements';
-import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL } from 'resources/styles/typography';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getAsyncStorage } from '../../util/StorageHelper';
-import { base_url, joinPath } from '../../util/BanksApiUtils';
-import { getLogoSourcePath, getRealBankName, getRealBankId } from '../../util/AccountUtils';
-import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
-import { BLACK, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { FONT_SIZE_SMALL } from 'resources/styles/typography';
+import { getLogoSourcePath } from '../../util/AccountUtils';
+import { GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 export function AccountInformationScreen({ route, navigation }) {
   const { fromAccount } = route.params;

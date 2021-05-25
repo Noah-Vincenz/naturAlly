@@ -1,20 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
-import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
-import { WHITE, SECONDARY, GREEN_TARGETS } from 'resources/styles/colours'
-import { GREY_LIGHT, GREY_EXTRA_LIGHT, DARK_BACKGROUND } from 'resources/styles/colours';
+import { GREEN_TARGETS } from 'resources/styles/colours'
 import { getAsyncStorage } from 'src/util/StorageHelper';
-import { getBankAccesses, getPortfolioPositions } from '../util/BanksApiUtils';
-import { FONT_SIZE_SMALL } from '../resources/styles/typography';
-import { GREY_EXTRA_DARK, WHITE_DARK } from '../resources/styles/colours';
-import {
-  LineChart,
-  BarChart,
-  PieChart,
-  ProgressChart,
-  ContributionGraph,
-  StackedBarChart
-} from "react-native-chart-kit";
+import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils';
+import { FONT_SIZE_SMALL } from '../../resources/styles/typography';
+import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { LineChart } from "react-native-chart-kit";
 import { Dimensions } from "react-native";
 
 const screenWidth = Dimensions.get("window").width;
