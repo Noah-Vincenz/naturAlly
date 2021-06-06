@@ -158,6 +158,29 @@ export const queryTurnovers = async (bankAccessId, id, userAccess) => {
     }
 }
 
+export const queryCategorisedTurnovers = async (bankAccessId, id, userAccess) => {
+    return new Promise(resolve => {
+        fetch(joinPath(base_url, `/customer/v2/bankzugaenge/${bankAccessId}/${id}/kontoumsaetze?tag=true`), {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${userAccess.access_token}`
+            // from: isoDateTime need to add this param to allow retrieval of turnovers > 90 days (if we use maxTransactions above)
+          },
+        })
+        .then((response) => response.json())
+        .then((json) => resolve(json.map((transaction) => {
+            return {
+                category: transaction.tags[0]['tagTreeItem']['displayName'],
+                betrag: transaction.betrag
+            }
+        })))
+        .catch((error) => {
+          console.error(error);
+        });
+    });
+}
+
+
 export const refreshBankAccess = async (userAccess, bankAccessId) => {
     var obj = {};
     obj[bankAccessId] = {};
