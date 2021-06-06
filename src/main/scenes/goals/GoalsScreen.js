@@ -24,8 +24,10 @@ export function GoalsScreen({ navigation }) {
           // accounts[bankAccessId] is the bank access object
           response[bankAccessId]['bankprodukte'].forEach((bankProduct) => {
             bankProduct['bankAccessId'] = bankAccessId;
-            // if bankProduct['bezeichnung'] == 'Girokonto'
-            accesses.push(bankProduct);
+            // VISA does not have categories for payments
+            if (bankProduct['kategorie'] == 'GIROKONTO'|| bankProduct['kategorie'] == 'TAGESGELDKONTO' || bankProduct['kategorie'] == 'VISA') {
+              accesses.push(bankProduct);
+            }
           })
         });
         const promises = [];
