@@ -6,7 +6,7 @@ import { getAsyncStorage } from '../../util/StorageHelper';
 import { base_url, joinPath, getTransactions, queryTurnovers } from '../../util/BanksApiUtils';
 import { getLogoSourcePath, getRealBankName, getRealBankId } from '../../util/AccountUtils';
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
-import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, GREEN_DARK, RED_DARK, GREY_EXTRA_DARK } from '../../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, GREEN_DARK, RED_DARK, GREY_EXTRA_DARK, DARK_BACKGROUND } from '../../resources/styles/colours';
 import Moment from 'moment';
 
 export function TransactionsScreen({ route, navigation }) {
@@ -63,11 +63,11 @@ export function TransactionsScreen({ route, navigation }) {
               </Text>
               {item.betrag > 0 ? (
                 <Text style={[styles.detailsText, styles.amountDetailGreen]}>
-                +{item.betrag.toFixed(2)}€
+                +{formatAmount(item.betrag.toFixed(2))}€
                 </Text>
               ) : (
                 <Text style={[styles.detailsText, styles.amountDetailRed]}>
-                {item.betrag.toFixed(2)}€
+                {formatAmount(item.betrag.toFixed(2))}€
                 </Text>
               )}
             </TouchableOpacity>
@@ -91,6 +91,11 @@ function getCurrencySymbol(currency) {
   }
 }
 
+// .toLocaleString("en-US") doesnt work because this will remove our 2 trailing decimal places
+function formatAmount(amount) {
+  return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
 const styles = StyleSheet.create({
     container: {
       flex: 1,
@@ -109,8 +114,10 @@ const styles = StyleSheet.create({
     headerContainer: {
       flexDirection: 'row',
       width: '100%',
-      marginVertical: '2%',
-      paddingHorizontal: '2%',
+      padding: '2%',
+      borderColor: GREY_DARK,
+      borderBottomWidth: 0.5,
+      backgroundColor: DARK_BACKGROUND
     },
     dateHeader: {
       flex: 1.3,
@@ -123,7 +130,6 @@ const styles = StyleSheet.create({
     detailsContainer: {
       flexDirection: 'row',
       borderColor: GREY_DARK,
-      borderTopWidth: 0.5,
       borderBottomWidth: 0.5,
       backgroundColor: GREY_EXTRA_DARK,
       padding: '1%',
