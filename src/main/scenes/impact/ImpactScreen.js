@@ -3,8 +3,8 @@ import { StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, FlatList, 
 import { GREEN_TARGETS } from 'resources/styles/colours'
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils';
-import { FONT_SIZE_SMALL } from '../../resources/styles/typography';
-import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
+import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, GREY_LIGHT, GREY_MEDIUM, WHITE_DARK } from '../../resources/styles/colours';
 import { LineChart } from "react-native-chart-kit";
 import { Dimensions } from "react-native";
 
@@ -16,10 +16,13 @@ export function ImpactScreen({ navigation }) {
   const [isRefreshing, setRefreshing] = useState(true);
 
   const chartConfig = {
+    backgroundColor: (opacity = 0) => GREEN_DARK,
+    backgroundGradientFrom: WHITE_DARK,
+    // backgroundGradientTo: '#444',
     backgroundGradientFromOpacity: 0,
     backgroundGradientToOpacity: 0,
     decimalPlaces: 2, // optional, defaults to 2dp
-    color: (opacity = 0) => GREEN_TARGETS,
+    color: (opacity = 0) => GREEN_DARK,
     strokeWidth: 2, // optional, default 3
     barPercentage: 0.5,
     useShadowColorFromDataset: false, // optional
@@ -97,35 +100,37 @@ export function ImpactScreen({ navigation }) {
                 investment: item
               });
             }}>
-              <View style={styles.textContainer}>
-                <Text>{trimName(item.name)}</Text>
-                <Text style={styles.smallText}>{item.kurs}</Text>
-                <Text style={styles.smallText}>{(item.menge * item.kurs).toFixed(2)}{item.waehrung}</Text>
-              </View>
-              <View style={styles.lineChartContainer}>
-                <LineChart
-                  data={{
-                    datasets: [
-                      {
-                        data: [
-                          Math.random(),
-                          Math.random(),
-                          Math.random(),
-                          Math.random(),
-                          Math.random(),
-                          Math.random()
-                        ],
-                        strokeWidth: 3 // optional, line width
-                      }
-                    ]
-                  }}
-                  width={screenWidth * 0.35 } // - 2% because of 2% padding inside itemContainer
-                  height={70}
-                  style={{ paddingRight: 0 }}
-                  chartConfig={chartConfig}
-                  withHorizontalLabels={false}
-                  bezier
-                />
+              <View style={styles.innerItemContainer}>
+                <View style={styles.textContainer}>
+                  <Text style={styles.topText}>{trimName(item.name)}</Text>
+                  <Text style={styles.subText}>{item.name}</Text>
+                  <Text style={styles.smallText}>{item.kurs}</Text>
+                </View>
+                <View style={styles.lineChartContainer}>
+                  <LineChart
+                    data={{
+                      datasets: [
+                        {
+                          data: [
+                            Math.random(),
+                            Math.random(),
+                            Math.random(),
+                            Math.random(),
+                            Math.random(),
+                            Math.random()
+                          ],
+                          strokeWidth: 3 // optional, line width
+                        }
+                      ]
+                    }}
+                    width={screenWidth * 0.35 } // - 2% because of 2% padding inside itemContainer
+                    height={70}
+                    style={{ paddingRight: 0 }}
+                    chartConfig={chartConfig}
+                    withHorizontalLabels={false}
+                    bezier
+                  />
+                </View>
               </View>
             </TouchableOpacity>
           }
@@ -155,21 +160,37 @@ const styles = StyleSheet.create({
     marginTop: '5%'
   },
   itemContainer: {
-    backgroundColor: GREY_EXTRA_DARK,
-    marginVertical: '2%',
+    backgroundColor: DARK_BACKGROUND,
     padding: '2%',
+    width: '100%',
+  },
+  innerItemContainer: {
+    paddingBottom: '2%',
     flexDirection: 'row',
-    width: '100%'
+    borderBottomColor: GREY_EXTRA_DARK,
+    borderBottomWidth: 0.5
   },
   textContainer: {
     width: '50%',
+    marginBottom: '2%'
   },
   lineChartContainer: {
     justifyContent: 'center',
     alignItems: 'flex-end',
     width: '50%',
   },
+  topText: {
+    color: WHITE_DARK,
+    fontSize: FONT_SIZE_STANDARD_SMALL,
+    marginVertical: '1%'
+  },
+  subText: {
+    color: GREY_DARK,
+    fontSize: FONT_SIZE_SMALL,
+    marginVertical: '1%'
+  },
   smallText: {
-    fontSize: FONT_SIZE_SMALL
+    fontSize: FONT_SIZE_SMALL,
+    marginVertical: '0.5%'
   }
 });
