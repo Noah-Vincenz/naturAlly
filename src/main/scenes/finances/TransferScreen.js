@@ -294,7 +294,8 @@ const styles = StyleSheet.create({
         flex: 1,
         width: null,
         height: null,
-        resizeMode: 'contain'
+        resizeMode: 'contain',
+        marginRight: '1%'
     },
     labelAndBankIdContainer: {
         flex: 10
