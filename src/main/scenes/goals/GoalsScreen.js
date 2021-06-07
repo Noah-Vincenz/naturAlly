@@ -8,7 +8,9 @@ import { getBankAccesses, queryTurnovers, queryCategorisedTurnovers } from '../.
 import { validate } from 'uuid';
 import { CustomPieChart } from 'src/scenes/goals/CustomPieChart.js'
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
+import { formatAmount } from '../../util/HelperFunctions';
 
+// TODO: add datepicker to only categorise payments from selected timeframe
 export function GoalsScreen({ navigation }) {
   const [categories, setCategories] = useState([]);
   const [isLoading, setLoading] = useState(true);
@@ -100,15 +102,6 @@ export function GoalsScreen({ navigation }) {
 // sort array by decreasing population
 function compare(elemA, elemB) {
   return elemB.amount - elemA.amount
-}
-
-function getRndInteger(min, max) {
-  return Math.floor(Math.random() * (max - min + 1) ) + min;
-}
-
-// .toLocaleString("en-US") doesnt work because this will remove our 2 trailing decimal places
-function formatAmount(amount) {
-  return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 const styles = StyleSheet.create({

@@ -239,20 +239,19 @@ export const getBankProduct = async (userAccess, accessId, productId) => {
     }
 }
 
-export const getPortfolioPositions = async (userAccess, url) => {
-    return new Promise(resolve => {
-        fetch(url, {
+export const getPortfolioPositions = async (userAccess, bankAccessId, id) => {
+    try {
+        let response = await fetch(joinPath(base_url, `/customer/v2/bankzugaenge/${bankAccessId}/${id}/depotpositionen`), {
           headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${userAccess.access_token}`
           },
-        })
-        .then((response) => response.json())
-        .then((json) => resolve(json))
-        .catch((error) => {
-          console.error(error);
         });
-    });
+        let json = await response.json();
+        return json;
+    } catch (error) {
+        console.error(error);
+    }
 }
 
 // OpenBankProject API

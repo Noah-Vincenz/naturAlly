@@ -15,6 +15,7 @@ import { Pressable } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
 import { FONT_SIZE_STANDARD_LARGE } from '../../resources/styles/typography';
 import { DARK_BACKGROUND } from '../../resources/styles/colours';
+import { formatAmount } from '../../util/HelperFunctions';
 
 // need to find way to not use FlatList inside ScrollView (if possible)
 LogBox.ignoreLogs(['VirtualizedLists should never be nested inside plain ScrollViews with the same orientation - use another VirtualizedList-backed container instead.']);
@@ -103,6 +104,7 @@ export function AccountsScreen({ navigation }) {
           const sectionObj = getSection(elem.kategorie, elem.saldo);
           const sectionTitle = sectionObj.title;
           const sectionIndex = sectionObj.index;
+          elem.sectionTitle = sectionTitle;
           elem['index'] = sectionIndex;
           if (titles.includes(sectionTitle)) {
             accesses.filter(item => item.title == sectionTitle)[0].content.push(elem);
@@ -183,12 +185,29 @@ export function AccountsScreen({ navigation }) {
         renderItem={({item}) => 
           <View style={styles.accountContainer}>
             <TouchableOpacity onPress={() => {
-              navigation.navigate('Account Information', { 
-                screen: 'Account Information', // this needs to be specifically stated to allow passing of params into nested navigator
-                params: {
-                  fromAccount: item
+                if (item.sectionTitle == 'Current & Savings') {
+                  navigation.navigate('Account Information', { 
+                    screen: 'Account Information', // this needs to be specifically stated to allow passing of params into nested navigator
+                    params: {
+                      fromAccount: item
+                    }
+                  })
+                } else if (item.sectionTitle == 'Investment') {
+                  navigation.navigate('Depot Information', { 
+                    screen: 'Depot Information', // this needs to be specifically stated to allow passing of params into nested navigator
+                    params: {
+                      fromAccount: item
+                    }
+                  })
+                } else { // 'Cards
+                  navigation.navigate('Card Information', { 
+                    screen: 'Card Information', // this needs to be specifically stated to allow passing of params into nested navigator
+                    params: {
+                      fromAccount: item
+                    }
+                  })
                 }
-              })}}>
+              }}>
               <View style={styles.accountContainerTop}>
                 <Image
                 style={styles.bankLogo}
@@ -217,7 +236,7 @@ export function AccountsScreen({ navigation }) {
               </View>
               <View style={styles.accountContainerMiddle}>
                 <Text style={styles.accountContainerMiddleText}>{item.kategorie}</Text>
-                <Text style={styles.accountContainerMiddleText}>{item.saldo} ({item.waehrung})</Text>
+                <Text style={styles.accountContainerMiddleText}>{formatAmount(item.saldo)} ({item.waehrung})</Text>
               </View>
             </TouchableOpacity>
             {item.relations.filter(relation => relation.rel == "start_ueberweisung").length > 0 && (
