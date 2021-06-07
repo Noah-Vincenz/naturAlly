@@ -1,6 +1,8 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { InvestmentNavStack } from './InvestmentNavStack';
+import { ImpactScreen } from '../ImpactScreen';
+import { LeftHeader, RightHeader } from '../../../sections/Headers';
+import { FONT_SIZE_STANDARD_LARGE } from '../../../resources/styles/typography';
 
 const ImpactStack = createStackNavigator();
 
@@ -8,7 +10,13 @@ const ImpactStack = createStackNavigator();
 export const ImpactNavStack = () => {
   return (
     <ImpactStack.Navigator initialRouteName="Impact">
-        <ImpactStack.Screen name="Impact" component={InvestmentNavStack} options={{headerShown: false}}/>
+      <ImpactStack.Screen name="Impact" component={ImpactScreen} options={{
+          headerLeft: LeftHeader,
+          headerRight: RightHeader,
+          headerTitleStyle: {
+              fontSize: FONT_SIZE_STANDARD_LARGE
+          }
+      }}/>
     </ImpactStack.Navigator>
   );
 }

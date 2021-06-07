@@ -8,6 +8,8 @@ import { AccountsScreen } from '../AccountsScreen';
 import { TransferNavStack } from './TransferNavStack';
 import { PayNavStack } from './PayNavStack';
 import { AccountInformationNavStack } from './AccountInformationNavStack';
+import { DepotInformationNavStack } from './DepotInformationNavStack';
+import { CardInformationNavStack } from './CardInformationNavStack';
 
 const FinancesStack = createStackNavigator();
 
@@ -39,6 +41,8 @@ export const FinancesNavStack = () => {
         <FinancesStack.Screen name="Transfer between accounts" component={TransferNavStack} options={{ headerShown: false }}/>
         <FinancesStack.Screen name="Make a payment" component={PayNavStack} options={{ headerShown: false }}/>
         <FinancesStack.Screen name="Account Information" component={AccountInformationNavStack} options={{ headerShown: false }}/>
+        <FinancesStack.Screen name="Depot Information" component={DepotInformationNavStack} options={{ headerShown: false }}/>
+        <FinancesStack.Screen name="Card Information" component={CardInformationNavStack} options={{ headerShown: false }}/>
         </FinancesStack.Navigator>
     );
 }
