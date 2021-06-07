@@ -8,6 +8,7 @@ import { getLogoSourcePath, getRealBankName, getRealBankId } from '../../util/Ac
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
 import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, GREEN_DARK, RED_DARK, GREY_EXTRA_DARK, DARK_BACKGROUND } from '../../resources/styles/colours';
 import Moment from 'moment';
+import { formatAmount } from '../../util/HelperFunctions';
 
 export function TransactionsScreen({ route, navigation }) {
   const { fromAccount } = route.params;
@@ -89,11 +90,6 @@ function getCurrencySymbol(currency) {
     case 'CHF':
       return 'CHf';
   }
-}
-
-// .toLocaleString("en-US") doesnt work because this will remove our 2 trailing decimal places
-function formatAmount(amount) {
-  return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 const styles = StyleSheet.create({

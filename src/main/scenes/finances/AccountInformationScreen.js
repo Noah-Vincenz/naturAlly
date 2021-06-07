@@ -4,6 +4,7 @@ import { Icon } from 'react-native-elements';
 import { FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { getLogoSourcePath } from '../../util/AccountUtils';
 import { GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { formatAmount } from '../../util/HelperFunctions';
 
 export function AccountInformationScreen({ route, navigation }) {
   const { fromAccount } = route.params;
@@ -25,7 +26,7 @@ export function AccountInformationScreen({ route, navigation }) {
         </View>
         <View style={styles.accountContainerMiddle}>
           <Text style={styles.accountContainerMiddleText}>{fromAccount.kategorie}</Text>
-          <Text style={styles.accountContainerMiddleText}>{fromAccount.saldo} ({fromAccount.waehrung})</Text>
+          <Text style={styles.accountContainerMiddleText}>{formatAmount(fromAccount.saldo)} ({fromAccount.waehrung})</Text>
         </View>
       </View>
       <TouchableOpacity style={styles.buttonContainer} onPress={() => { 
