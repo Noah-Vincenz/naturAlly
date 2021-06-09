@@ -91,6 +91,7 @@ const styles = StyleSheet.create({
       width: '97%',
       marginVertical: '1%',
       backgroundColor: GREY_EXTRA_DARK,
+      borderRadius: 5
     },
     accountContainerTop: {
       flexDirection: 'row',

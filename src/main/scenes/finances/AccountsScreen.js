@@ -183,65 +183,63 @@ export function AccountsScreen({ navigation }) {
         scrollEnabled={false}
         keyExtractor={(item, index) => `list-item-${index}`}
         renderItem={({item}) => 
-          <View style={styles.accountContainer}>
-            <TouchableOpacity onPress={() => {
-                if (item.sectionTitle == 'Current & Savings') {
-                  navigation.navigate('Account Information', { 
-                    screen: 'Account Information', // this needs to be specifically stated to allow passing of params into nested navigator
-                    params: {
-                      fromAccount: item
-                    }
-                  })
-                } else if (item.sectionTitle == 'Investment') {
-                  navigation.navigate('Depot Information', { 
-                    screen: 'Depot Information', // this needs to be specifically stated to allow passing of params into nested navigator
-                    params: {
-                      fromAccount: item
-                    }
-                  })
-                } else { // 'Cards
-                  navigation.navigate('Card Information', { 
-                    screen: 'Card Information', // this needs to be specifically stated to allow passing of params into nested navigator
-                    params: {
-                      fromAccount: item
-                    }
-                  })
+          <TouchableOpacity style={styles.accountContainer} onPress={() => {
+            if (item.sectionTitle == 'Current & Savings') {
+              navigation.navigate('Account Information', { 
+                screen: 'Account Information', // this needs to be specifically stated to allow passing of params into nested navigator
+                params: {
+                  fromAccount: item
                 }
-              }}>
-              <View style={styles.accountContainerTop}>
-                <Image
+              })
+            } else if (item.sectionTitle == 'Investment') {
+              navigation.navigate('Depot Information', { 
+                screen: 'Depot Information', // this needs to be specifically stated to allow passing of params into nested navigator
+                params: {
+                  fromAccount: item
+                }
+              })
+            } else { // 'Credit Cards'
+              navigation.navigate('Card Information', { 
+                screen: 'Card Information', // this needs to be specifically stated to allow passing of params into nested navigator
+                params: {
+                  fromAccount: item
+                }
+              })
+            }
+          }}>
+            <View style={styles.accountContainerTop}>
+              <Image
                 style={styles.bankLogo}
                 source={getLogoSourcePath(item.kreditinstitut, false)}
-                />
-                <View style={styles.labelAndBankIdContainer}>
-                  <Text style={styles.accountContainerTopText}>{item.bezeichnung.trim()}</Text>
-                </View>
-                {item.relations.filter(relation => relation.rel == "start_sca").length != 0 ? (
-                  <TouchableOpacity style={styles.refreshButton} onPress={() => 
-                    renewConsent(item.relations.filter(relation => relation.rel == "start_sca")[0].href)
-                  }>
-                    <Image
-                      source={require('resources/img/refresh.png')}
-                      style={styles.refreshButtonImg}
-                    />
-                  </TouchableOpacity>
-                ) : (
-                  <TouchableOpacity style={styles.refreshButton} onPress={() => forceRefreshFromBank(item.bankAccessId)}>
-                    <Image
-                      source={require('resources/img/refresh.png')}
-                      style={styles.refreshButtonImg}
-                    />
-                  </TouchableOpacity>
-                )}
+              />
+              <View style={styles.labelAndBankIdContainer}>
+                <Text style={styles.accountContainerTopText}>{item.bezeichnung.trim()}</Text>
               </View>
-              <View style={styles.accountContainerMiddle}>
-                <Text style={styles.accountContainerMiddleText}>{item.kategorie}</Text>
-                <Text style={styles.accountContainerMiddleText}>{formatAmount(item.saldo)} ({item.waehrung})</Text>
-              </View>
-            </TouchableOpacity>
+              {item.relations.filter(relation => relation.rel == "start_sca").length != 0 ? (
+                <TouchableOpacity style={styles.refreshButton} onPress={() => 
+                  renewConsent(item.relations.filter(relation => relation.rel == "start_sca")[0].href)
+                }>
+                  <Image
+                    source={require('resources/img/refresh.png')}
+                    style={styles.refreshButtonImg}
+                  />
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity style={styles.refreshButton} onPress={() => forceRefreshFromBank(item.bankAccessId)}>
+                  <Image
+                    source={require('resources/img/refresh.png')}
+                    style={styles.refreshButtonImg}
+                  />
+                </TouchableOpacity>
+              )}
+            </View>
+            <View style={styles.accountContainerMiddle}>
+              <Text style={styles.accountContainerMiddleText}>{item.kategorie}</Text>
+              <Text style={styles.accountContainerMiddleText}>{formatAmount(item.saldo)} ({item.waehrung})</Text>
+            </View>
             {item.relations.filter(relation => relation.rel == "start_ueberweisung").length > 0 && (
               <View style={styles.accountContainerBottom}>
-                <TouchableOpacity style={styles.payTransferButton} onPress={() => {
+                <TouchableOpacity style={[styles.payTransferButton, styles.payButton]} onPress={() => {
                   navigation.navigate('Make a payment', { 
                     screen: 'Make a payment', // this needs to be specifically stated to allow passing of params into nested navigator
                     params: {
@@ -252,7 +250,7 @@ export function AccountsScreen({ navigation }) {
                 }}>
                   <Text style={styles.payTransferButtonText}>PAY</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.payTransferButton} onPress={() => 
+                <TouchableOpacity style={[styles.payTransferButton, styles.transferButton]} onPress={() => 
                   navigation.navigate('Transfer between accounts', { 
                     screen: 'Transfer between accounts', // this needs to be specifically stated to allow passing of params into nested navigator
                     params: {
@@ -265,7 +263,7 @@ export function AccountsScreen({ navigation }) {
                 </TouchableOpacity>
               </View>
             )}
-          </View>
+          </TouchableOpacity>
         }
       />
     );
@@ -320,7 +318,7 @@ const getSection = (kategorie, balance) => {
       };
     case 'VISA':
       return {
-        title: 'Cards',
+        title: 'Credit Cards',
         index: 2
       };
     case 'BAUSPARVERTRAG':
@@ -375,8 +373,11 @@ const styles = StyleSheet.create({
       alignSelf: 'center',
       width: '97%',
       marginVertical: '1%',
+      backgroundColor: DARK_BACKGROUND,
     },
     accountContainerTop: {
+      borderTopLeftRadius: 5,
+      borderTopRightRadius: 5,
       flexDirection: 'row',
       backgroundColor: GREY_EXTRA_DARK,
       padding: '2%',
@@ -408,10 +409,14 @@ const styles = StyleSheet.create({
       alignItems: 'flex-start',
       padding: '1%',
       borderWidth: 0,
+      borderBottomLeftRadius: 5,
+      borderBottomRightRadius: 5,
     },
     accountContainerBottom: {
       backgroundColor: GREY_EXTRA_DARK,
       flexDirection: 'row',
+      borderBottomLeftRadius: 5,
+      borderBottomRightRadius: 5,
     },
     addAccountContainer: {
       width: '100%',
@@ -421,7 +426,7 @@ const styles = StyleSheet.create({
       bottom: 0,
     },
     addAccountButton: {
-      width: '70%',
+      width: '60%',
       padding: '1.5%',
       borderRadius: 10,
     },
@@ -432,15 +437,23 @@ const styles = StyleSheet.create({
     },
     payTransferButton: {
       flex: 1,
+      margin: '1%',
+      marginTop: '0%',
       padding: '2%',
-      borderColor: GREY_EXTRA_DARK,
-      borderWidth: 1,
-      borderBottomWidth: 0,
-      backgroundColor: GREY_DARK
+      borderColor: GREY_DARK,
+      borderWidth: 0.5,
+      borderRadius: 5,
+      backgroundColor: GREY_EXTRA_DARK
     },
     payTransferButtonText: {
       color: WHITE_DARK,
       textAlign: 'center',
+    },
+    payButton: {
+      marginRight: '0.5%'
+    },
+    transferButton: {
+      marginLeft: '0.5%'
     },
     accountContainerTopText: {
       color: GREY_EXTRA_LIGHT,
