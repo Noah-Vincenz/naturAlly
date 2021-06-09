@@ -196,13 +196,13 @@ const styles = StyleSheet.create({
     },
     createButtonEnabled: {
         alignSelf: 'center',
-        width: '70%',
+        width: '60%',
         padding: '1.5%',
         borderRadius: 10,
     },
     createButtonDisabled: {
         alignSelf: 'center',
-        width: '70%',
+        width: '60%',
         padding: '1.5%',
         backgroundColor: GREY_EXTRA_DARK,
         borderRadius: 10,

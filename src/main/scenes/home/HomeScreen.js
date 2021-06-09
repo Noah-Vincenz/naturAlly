@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   shareButton: {
-    backgroundColor: GREY_DARK,
+    backgroundColor: GREY_EXTRA_DARK,
     borderRadius: 5,
     width: '100%',
     marginVertical: '1%',
@@ -60,10 +60,11 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    borderColor: GREY_DARK,
+    borderWidth: 0.5
   },
   buttonText: {
-      textAlign: 'center',
-      fontSize: FONT_SIZE_STANDARD_LARGE
+    textAlign: 'center',
   },
 });
