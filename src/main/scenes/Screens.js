@@ -29,6 +29,7 @@ import { ImpactNavStack } from './impact/navigators/ImpactNavStack';
 import { ImpactScreen } from './impact/ImpactScreen';
 import { GoalsNavStack } from './goals/navigators/GoalsNavStack';
 import { DocsNavStack } from './docs/navigators/DocsNavStack';
+import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -93,12 +94,8 @@ export function MyDrawer() {
           </DrawerContentScrollView>
         )
     }}>
-      <Drawer.Screen name="Profile" component={ProfileScreen} options={{ 
-        // drawerIcon: config => 
-        //   <Image
-        //     source={require('resources/img/profile.png')}
-        //     style={styles.drawerIconImg}
-        //   />,
+      <Drawer.Screen name="Profile" component={ProfileNavStack} options={{ 
+        headerShown: false,
         drawerLabel: 'Profile' 
       }}/>
       <Drawer.Screen name="Management" component={ScreensTabNavigator} options={{ drawerLabel: 'Management' }}/>
