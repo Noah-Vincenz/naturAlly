@@ -276,6 +276,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         marginTop: '1%',
         width: '97%',
+        borderRadius: 5
     },
     counterPartyContainerTopPrefilled: {
         backgroundColor: GREY_EXTRA_DARK,
@@ -319,6 +320,7 @@ const styles = StyleSheet.create({
         borderTopWidth: 0.5,
         borderBottomWidth: 0.5,
         marginTop: '1%',
+        borderRadius: 5
     },
     counterPartyContainerTop: {
         flexDirection: 'row',
@@ -377,14 +379,14 @@ const styles = StyleSheet.create({
     },
     doneButtonEnabled: {
         alignSelf: 'center',
-        width: '70%',
+        width: '60%',
         padding: '1.5%',
         borderRadius: 10,
         marginVertical: '2%'
     },
     doneButtonDisabled: {
         alignSelf: 'center',
-        width: '70%',
+        width: '60%',
         padding: '1.5%',
         backgroundColor: GREY_EXTRA_DARK,
         borderRadius: 10,

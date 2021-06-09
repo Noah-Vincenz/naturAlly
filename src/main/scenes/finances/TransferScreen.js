@@ -117,7 +117,7 @@ export function TransferScreen({ route, navigation }) {
                     </View>
                 </View>
                 {toAccount == null ? (
-                    <TouchableOpacity style={styles.accountContainer} onPress={() => {
+                    <TouchableOpacity style={styles.counterPartyContainerTopPrefilled} onPress={() => {
                         navigation.navigate('Choose account', {
                             accountsList: accountsList,
                             fromAccount: fromAccount
@@ -133,24 +133,24 @@ export function TransferScreen({ route, navigation }) {
                         </View>
                     </TouchableOpacity>
                 ) : (
-                    <TouchableOpacity style={styles.accountContainer} onPress={() => { 
+                    <TouchableOpacity style={styles.counterPartyContainer} onPress={() => { 
                         navigation.navigate('Choose account', {
                             accountsList: accountsList,
                             fromAccount: fromAccount
                         });
                         }}>
-                        <View style={styles.accountContainerTop}>
+                        <View style={styles.counterPartyContainerTop}>
                             <Image
                                 style={styles.bankLogo}
                                 source={getLogoSourcePath(toAccount.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{toAccount.bezeichnung}</Text>
+                                <Text style={styles.counterPartyContainerTopText}>{toAccount.bezeichnung}</Text>
                             </View>
                         </View>
-                        <View style={styles.accountContainerMiddle}>
-                            <Text style={styles.accountContainerMiddleText}>{toAccount.kategorie}</Text>
-                            <Text style={styles.accountContainerMiddleText}>{toAccount.saldo} ({toAccount.waehrung})</Text>
+                        <View style={styles.counterPartyContainerMiddle}>
+                            <Text style={styles.counterPartyContainerMiddleText}>{toAccount.kategorie}</Text>
+                            <Text style={styles.counterPartyContainerMiddleText}>{toAccount.saldo} ({toAccount.waehrung})</Text>
                         </View>
                     </TouchableOpacity>
                 )}
@@ -285,6 +285,16 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '97%',
         marginTop: '1%',
+        borderRadius: 5
+    },
+    counterPartyContainerTopPrefilled: {
+        backgroundColor: GREY_EXTRA_DARK,
+        alignSelf: 'center',
+        marginTop: '1%',
+        width: '100%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
     },
     accountContainerTop: {
         flexDirection: 'row',
@@ -310,6 +320,31 @@ const styles = StyleSheet.create({
         fontSize: FONT_SIZE_SMALL,
         color: GREY_MEDIUM
     },
+    counterPartyContainer: {
+        alignSelf: 'center',
+        width: '100%',
+        backgroundColor: GREY_EXTRA_DARK,
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
+        marginTop: '1%',
+        borderRadius: 5
+    },
+    counterPartyContainerTop: {
+        flexDirection: 'row',
+        padding: '2%',
+    },
+    counterPartyContainerMiddle: {
+        alignItems: 'flex-start',
+        padding: '2%',
+    },
+    counterPartyContainerTopText: {
+    },
+    counterPartyContainerMiddleText: {
+        fontSize: FONT_SIZE_SMALL,
+        color: GREY_MEDIUM
+    },
+
     amountContainer: {
         paddingVertical: '2%',
         alignSelf: 'center',
@@ -349,19 +384,18 @@ const styles = StyleSheet.create({
         height: 140,
     },
     frequencyPickerItem: {
-        // color: BLACK,
         height: '100%',
     },
     doneButtonEnabled: {
         alignSelf: 'center',
-        width: '70%',
+        width: '60%',
         padding: '1.5%',
         borderRadius: 10,
         marginVertical: '2%'
     },
     doneButtonDisabled: {
         alignSelf: 'center',
-        width: '70%',
+        width: '60%',
         padding: '1.5%',
         backgroundColor: GREY_EXTRA_DARK,
         borderRadius: 10,
