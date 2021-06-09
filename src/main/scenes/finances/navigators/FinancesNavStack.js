@@ -25,10 +25,6 @@ export const FinancesNavStack = () => {
             },
             headerLeft: LeftHeader,
             headerRight: RightHeader,
-            // headerTintColor: GREY_DARK,
-            // headerStyle: {
-            //   backgroundColor: GREY_DARK
-            // },
             headerTitleStyle: {
                 fontSize: FONT_SIZE_STANDARD_LARGE
             }
