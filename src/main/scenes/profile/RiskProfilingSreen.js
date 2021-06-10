@@ -1,54 +1,215 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { StyleSheet, Text, View, Image, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, Image, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { WHITE, SECONDARY, GREEN_TARGETS } from 'resources/styles/colours'
 import { GREY_LIGHT, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils';
-import { FONT_SIZE_SMALL } from '../../resources/styles/typography';
-import { DARK_BACKGROUND, GREY_EXTRA_DARK } from '../../resources/styles/colours';
+import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
+import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons';
+import { Table, Row, Rows } from 'react-native-table-component';
+import { questionFiveOptions, questionFourOptions, questionOneOptions, questionSevenOptions, questionSixOptions, questionThreeOptions, questionTwoOptions } from './RiskProfilingQuestionsData';
 
 export function RiskProfilingScreen({ navigation }) {
+  const [questionOnePoints, setQuestionOnePoints] = useState(null);
+  const [questionOneOptionsList, setQuestionOneOptionsList] = useState(questionOneOptions);
+  const [questionTwoPoints, setQuestionTwoPoints] = useState(null);
+  const [questionTwoOptionsList, setQuestionTwoOptionsList] = useState(questionTwoOptions);
+  const [questionThreePoints, setQuestionThreePoints] = useState(null);
+  const [questionThreeOptionsList, setQuestionThreeOptionsList] = useState(questionThreeOptions);
+  const [questionFourPoints, setQuestionFourPoints] = useState(null);
+  const [questionFourOptionsList, setQuestionFourOptionsList] = useState(questionFourOptions);
+  const [questionFivePoints, setQuestionFivePoints] = useState(null);
+  const [questionFiveOptionsList, setQuestionFiveOptionsList] = useState(questionFiveOptions);
+  const [questionSixPoints, setQuestionSixPoints] = useState(null);
+  const [questionSixOptionsList, setQuestionSixOptionsList] = useState(questionSixOptions);
+  const [questionSevenPoints, setQuestionSevenPoints] = useState(null);
+  const [questionSevenOptionsList, setQuestionSevenOptionsList] = useState(questionSevenOptions);
+  const tableHead = ['Selection', 'Average Annual Return', 'Best-case', 'Worst-case'];
+  const tableData = [
+    [<TableRadioButton
+      onPress={() => onRadioBtnClick(questionSevenOptionsList[0], questionSevenOptionsList, setQuestionSevenOptionsList, setQuestionSevenPoints)}
+      selected={questionSevenOptionsList[0].selected}
+      key={questionSevenOptionsList[0].id}
+    />, '7.2%', '16.3%', '-5.6%'],
+    [<TableRadioButton
+      onPress={() => onRadioBtnClick(questionSevenOptionsList[1], questionSevenOptionsList, setQuestionSevenOptionsList, setQuestionSevenPoints)}
+      selected={questionSevenOptionsList[1].selected}
+      key={questionSevenOptionsList[1].id}
+    />, '9.0%', '25.0%', '-12.1%'],
+    [<TableRadioButton
+      onPress={() => onRadioBtnClick(questionSevenOptionsList[2], questionSevenOptionsList, setQuestionSevenOptionsList, setQuestionSevenPoints)}
+      selected={questionSevenOptionsList[2].selected}
+      key={questionSevenOptionsList[2].id}
+    />, '10.4%', '33.6%', '-18.2%'],
+    [<TableRadioButton
+      onPress={() => onRadioBtnClick(questionSevenOptionsList[3], questionSevenOptionsList, setQuestionSevenOptionsList, setQuestionSevenPoints)}
+      selected={questionSevenOptionsList[3].selected}
+      key={questionSevenOptionsList[3].id}
+    />, '11.7%', '42.8%', '-24.0%'],
+    [<TableRadioButton
+      onPress={() => onRadioBtnClick(questionSevenOptionsList[4], questionSevenOptionsList, setQuestionSevenOptionsList, setQuestionSevenPoints)}
+      selected={questionSevenOptionsList[4].selected}
+      key={questionSevenOptionsList[4].id}
+      style={styles.radioButton}
+    />, '12.5%', '50.0%', '-28.2%']
+  ];
+
+  const onRadioBtnClick = (item, list, setList, setPoints) => {
+    let updatedState = list.map((it) =>
+    it.id === item.id
+        ? { ...it, selected: true }
+        : { ...it, selected: false }
+    );
+    setList(updatedState);
+    setPoints(item.points);
+  };
+
+  function doneEnabled() {
+    return questionOnePoints != null && questionTwoPoints != null && questionThreePoints != null && questionFourPoints != null && questionFivePoints != null && questionSixPoints != null && questionSevenPoints != null;
+  }
+  
+  function doneDisabled() {
+    return questionOnePoints == null || questionTwoPoints == null || questionThreePoints == null || questionFourPoints == null || questionFivePoints == null || questionSixPoints == null || questionSevenPoints == null;
+  }
 
   return (
-    <View style={styles.container}>
-      <Text>...my risk profiling...</Text>
-    </View>
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.questionText}>1. I plan to begin withdrawing money from my investments in:</Text>
+      {questionOneOptionsList.map((item) => (
+        <RadioButtonWithText
+          onPress={() => onRadioBtnClick(item, questionOneOptionsList, setQuestionOneOptionsList, setQuestionOnePoints)}
+          selected={item.selected}
+          key={item.id}
+        >
+          {item.name}
+        </RadioButtonWithText>
+      ))}
+      <Text style={styles.questionText}>2. Once I begin withdrawing funds from my investments, I plan to spend all of the funds in:</Text>
+      {questionTwoOptionsList.map((item) => (
+        <RadioButtonWithText
+          onPress={() => onRadioBtnClick(item, questionTwoOptionsList, setQuestionTwoOptionsList, setQuestionTwoPoints)}
+          selected={item.selected}
+          key={item.id}
+        >
+          {item.name}
+        </RadioButtonWithText>
+      ))}
+      <Text style={styles.questionText}>3. I would describe my knowledge of investments as:</Text>
+      {questionThreeOptionsList.map((item) => (
+        <RadioButtonWithText
+          onPress={() => onRadioBtnClick(item, questionThreeOptionsList, setQuestionThreeOptionsList, setQuestionThreePoints)}
+          selected={item.selected}
+          key={item.id}
+        >
+          {item.name}
+        </RadioButtonWithText>
+      ))}
+      <Text style={styles.questionText}>4. When I invest my money, I am:</Text>
+      {questionFourOptionsList.map((item) => (
+        <RadioButtonWithText
+          onPress={() => onRadioBtnClick(item, questionFourOptionsList, setQuestionFourOptionsList, setQuestionFourPoints)}
+          selected={item.selected}
+          key={item.id}
+        >
+          {item.name}
+        </RadioButtonWithText>
+      ))}
+      <Text style={styles.questionText}>5. Select the investments you currently own:</Text>
+      {questionFiveOptionsList.map((item) => (
+        <RadioButtonWithText
+          onPress={() => onRadioBtnClick(item, questionFiveOptionsList, setQuestionFiveOptionsList, setQuestionFivePoints)}
+          selected={item.selected}
+          key={item.id}
+        >
+          {item.name}
+        </RadioButtonWithText>
+      ))}
+      <Text style={styles.questionText}>6. Consider this scenario:</Text>
+      {questionSixOptionsList.map((item) => (
+        <RadioButtonWithText
+          onPress={() => onRadioBtnClick(item, questionSixOptionsList, setQuestionSixOptionsList, setQuestionSixPoints)}
+          selected={item.selected}
+          key={item.id}
+        >
+          {item.name}
+        </RadioButtonWithText>
+      ))}
+      <Text style={styles.questionText}>7. Review the chart below. We’ve outlined the most likely best-case and worst-case annual returns of five hypothetical investment plans. Which range of possible outcomes is most acceptable to you?</Text>
+      <Text style={styles.noteText}>The figures are hypothetical and do not represent the performance of any particular investment.</Text>
+      <Table borderStyle={styles.tableBorder}>
+        <Row data={tableHead} flexArr={[1, 1.2, 1.2, 1.2]} style={styles.tableHead} textStyle={styles.tableHeadText}/>
+        <Rows data={tableData} flexArr={[1, 1.2, 1.2, 1.2]} textStyle={styles.tableRowText}/>
+      </Table>
+      <TouchableOpacity style={doneEnabled() ? styles.doneButtonEnabled : styles.doneButtonDisabled} disabled={doneDisabled()} onPress={() => {
+        const horizonScore = questionOnePoints + questionTwoPoints;
+        const riskToleranceScore = questionThreePoints + questionFourPoints + questionFivePoints + questionSixPoints + questionSevenPoints;
+        console.log(horizonScore)
+        console.log(riskToleranceScore)
+        // go to confirmation screen showing colours and outcome of calculation; pass horizonScore and riskToleranceScore to next screen
+      }}>
+          <Text style={doneEnabled() ? styles.doneButtonEnabledText : styles.doneButtonDisabledText}>Done</Text>
+      </TouchableOpacity>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: DARK_BACKGROUND
+    padding: '2%',
+    paddingTop: 0
   },
-  topContainer: {
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row'
+  questionText: {
+    fontSize: FONT_SIZE_STANDARD_SMALL,
+    marginTop: '4%',
+    marginBottom: '2%'
   },
-  profilePictureContainer: {
-    flex: 1,
-    backgroundColor: 'transparent'
+  noteText: {
+    fontSize: FONT_SIZE_STANDARD_SMALL,
+    marginBottom: '2%',
+    color: GREY_DARK
   },
-  profilePictureImg: {
-    flex: 1,
-    width: null,
-    height: null,
-    resizeMode: 'contain',
+  tableBorder: {
+    borderWidth: 0.5, 
+    borderColor: GREY_DARK
   },
-  nameContainer: {
-    flex: 4,
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center'
+  tableHead: { 
   },
-  middleContainer: {
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center'
+  tableHeadText: {
+    fontSize: FONT_SIZE_STANDARD_SMALL,
+    alignSelf: 'center',
+    margin: '2%'
   },
+  tableRowText: {
+    fontSize: FONT_SIZE_SMALL,
+    alignSelf: 'center'
+  },
+  radioButton: {
+    backgroundColor: GREY_EXTRA_DARK
+  },
+  doneButtonEnabled: {
+    alignSelf: 'center',
+    width: '60%',
+    padding: '1.5%',
+    borderRadius: 10,
+    marginVertical: '4%'
+  },
+  doneButtonDisabled: {
+    alignSelf: 'center',
+    width: '60%',
+    padding: '1.5%',
+    backgroundColor: GREY_EXTRA_DARK,
+    borderRadius: 10,
+    marginVertical: '4%',
+  },
+  doneButtonEnabledText: {
+    textAlign: 'center',
+    fontSize: FONT_SIZE_HEADING,
+    color: DARK_BACKGROUND
+  },
+  doneButtonDisabledText: {
+    textAlign: 'center',
+    fontSize: FONT_SIZE_HEADING
+  }
 });
