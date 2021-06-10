@@ -3,8 +3,9 @@ import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, 
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { WHITE, GREY_DARK, GREY_EXTRA_LIGHT, GREY_LIGHT } from 'resources/styles/colours';
 import { GREEN_MINT, GREEN_TARGETS, GREEN_TARGETS_DARK, GREY_EXTRA_DARK, NEON_TURQUOISE, ORANGE_RISK, ORANGE_RISK_DARK } from '../resources/styles/colours';
+import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 
-export const RadioButton = ({ onPress, selected, children }) => {
+export const RadioButtonWithText = ({ onPress, selected, children }) => {
     return (
         <View style={styles.radioButtonContainer}>
         <TouchableOpacity onPress={onPress} style={styles.radioButton}>
@@ -12,6 +13,16 @@ export const RadioButton = ({ onPress, selected, children }) => {
         </TouchableOpacity>
         <TouchableOpacity onPress={onPress}>
             <Text style={styles.radioButtonText}>{children}</Text>
+        </TouchableOpacity>
+        </View>
+    );
+};
+
+export const TableRadioButton = ({ onPress, selected, children }) => {
+    return (
+        <View style={styles.tableRadioButtonContainer}>
+        <TouchableOpacity onPress={onPress} style={styles.radioButton}>
+            {selected ? <View style={styles.radioButtonIcon} /> : null}
         </TouchableOpacity>
         </View>
     );
@@ -43,6 +54,12 @@ const styles = StyleSheet.create({
     },
     radioButtonText: {
         backgroundColor: GREY_EXTRA_DARK,
-        paddingLeft: '3%'
+        paddingLeft: '3%',
+        fontSize: FONT_SIZE_STANDARD_SMALL
+    },
+    tableRadioButtonContainer: {
+        width: '100%',
+        alignItems: 'center',
+        padding: '2%',
     }
 });

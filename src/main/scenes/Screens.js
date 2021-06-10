@@ -90,6 +90,7 @@ export function MyDrawer() {
             <DrawerItem label="Groups"/>
             <DrawerItem label="Events"/>
             <DrawerItem label="Copy People"/>
+            <DrawerItem label="Invite Friends"/>
             <DrawerItem label="Logout" onPress={signOut}/>
           </DrawerContentScrollView>
         )
