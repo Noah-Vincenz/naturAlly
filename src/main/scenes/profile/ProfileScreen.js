@@ -9,24 +9,38 @@ import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/style
 import { DARK_BACKGROUND, GREY_DARK, GREY_EXTRA_DARK, GREY_EXTRA_DARK_2, GREY_MEDIUM } from '../../resources/styles/colours';
 
 export function ProfileScreen({ navigation }) {
-  
+  const [riskProfile, setRiskProfile] = useState(null);
+  // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
     <View style={styles.container}>
       <View style={styles.topContainer}>
         <TouchableOpacity style={styles.profilePictureContainer}> 
           <Image
-            source={require('resources/img/profile-picture.png')}
+            source={require('resources/img/profile-icon.png')}
             style={styles.profilePictureImg}
           />
         </TouchableOpacity>
         <View style={styles.nameContainer}>
-          <Text style={styles.name}>Noah-Vincenz Noeh</Text>
+          <Text style={styles.name}>Max Mustermann</Text>
           <Text style={styles.job}>Software Engineer</Text>
         </View>
       </View>
       <View style={styles.middleContainer}>
+        <Text style={styles.riskProfile}>Risk Profile:</Text>
         <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-          <Text>Calculate Risk Profile</Text>
+          {riskProfile == null ? (
+            <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
+          ) : (
+            <Text style={styles.calculateRiskProfileButtonText}>Calculate Again</Text>
+          )}
+        </TouchableOpacity>
+        <Text style={styles.riskProfile}>ESG Profile:</Text>
+        <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+          {riskProfile == null ? (
+            <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
+          ) : (
+            <Text style={styles.calculateRiskProfileButtonText}>Calculate Again</Text>
+          )}
         </TouchableOpacity>
       </View>
     </View>
@@ -44,11 +58,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: '10%',
     backgroundColor: GREY_EXTRA_DARK,
+    borderColor: GREY_DARK,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
   },
   profilePictureContainer: {
     flex: 1,
     backgroundColor: 'transparent',
-    height: '100%'
+    height: '100%',
+    padding: '1%'
   },
   profilePictureImg: {
     flex: 1,
@@ -63,15 +81,28 @@ const styles = StyleSheet.create({
     paddingLeft: '2%'
   },
   name: {
-    
+    color: GREY_EXTRA_LIGHT
   },
   job: {
     color: GREY_MEDIUM,
     fontSize: FONT_SIZE_STANDARD_SMALL
   },
-  middleContainer: {
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center'
+  riskProfile: {
+    color: GREY_LIGHT,
   },
+  middleContainer: {
+    padding: '2%'
+  },
+  calculateRiskProfileButton: {
+    alignSelf: 'center',
+    borderRadius: 10,
+    width: '60%',
+    alignContent: 'center',
+    alignItems: 'center',
+    marginVertical: '2%'
+  },
+  calculateRiskProfileButtonText: {
+    color: DARK_BACKGROUND,
+    fontSize: FONT_SIZE_HEADING
+  }
 });
