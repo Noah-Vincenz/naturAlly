@@ -281,7 +281,7 @@ export function AccountsScreen({ navigation }) {
         />
       }
     >
-      {state.isLoading ? <ActivityIndicator size='large'/> : (
+      {state.isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
         <Accordion
           containerStyle={styles.accordion}
           sections={state.bankAccesses}
@@ -351,6 +351,9 @@ function compare(sectionA, sectionB) {
 
 const styles = StyleSheet.create({
     container: {
+    },
+    activityIndicator: {
+      marginTop: '5%'
     },
     accordion: {
       width: '100%',

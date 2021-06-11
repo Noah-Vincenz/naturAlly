@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         padding: '1%',
         backgroundColor: GREY_EXTRA_DARK,
+        marginVertical: -1
     },
     radioButton: {
         height: 30,

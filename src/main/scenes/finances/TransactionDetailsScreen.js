@@ -4,7 +4,7 @@ import { FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { GREY_MEDIUM } from '../../resources/styles/colours';
 import Moment from 'moment';
 
-export function TransactionDetailsScreen({ route, navigation }) {
+export function RiskProfileOutcomeScreen({ route, navigation }) {
   const { transaction } = route.params;
   
   return (

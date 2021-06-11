@@ -9,9 +9,10 @@ import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/style
 import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons';
 import { Table, Row, Rows } from 'react-native-table-component';
-import { questionFiveOptions, questionFourOptions, questionOneOptions, questionSevenOptions, questionSixOptions, questionThreeOptions, questionTwoOptions } from './RiskProfilingQuestionsData';
+import { questionFiveOptions, questionFourOptions, questionOneOptions, questionSevenOptions, questionSixOptions, questionThreeOptions, questionTwoOptions } from './util/RiskProfilingQuestionsData';
 
 export function RiskProfilingScreen({ navigation }) {
+  const [riskToleranceDisabled, setRiskToleranceDisabled] = useState(true);
   const [questionOnePoints, setQuestionOnePoints] = useState(null);
   const [questionOneOptionsList, setQuestionOneOptionsList] = useState(questionOneOptions);
   const [questionTwoPoints, setQuestionTwoPoints] = useState(null);
@@ -66,6 +67,15 @@ export function RiskProfilingScreen({ navigation }) {
     setPoints(item.points);
   };
 
+  const updateRiskToleranceDisabled = (updatedPoints, otherPoints) => {
+    const timeHorizonScore = updatedPoints + otherPoints;
+    if (updatedPoints != null && otherPoints != null && timeHorizonScore > 2) {
+      setRiskToleranceDisabled(false);
+    } else {
+      setRiskToleranceDisabled(true);
+    }
+  }
+
   function doneEnabled() {
     return questionOnePoints != null && questionTwoPoints != null && questionThreePoints != null && questionFourPoints != null && questionFivePoints != null && questionSixPoints != null && questionSevenPoints != null;
   }
@@ -79,7 +89,10 @@ export function RiskProfilingScreen({ navigation }) {
       <Text style={styles.questionText}>1. I plan to begin withdrawing money from my investments in:</Text>
       {questionOneOptionsList.map((item) => (
         <RadioButtonWithText
-          onPress={() => onRadioBtnClick(item, questionOneOptionsList, setQuestionOneOptionsList, setQuestionOnePoints)}
+          onPress={() => {
+            onRadioBtnClick(item, questionOneOptionsList, setQuestionOneOptionsList, setQuestionOnePoints);
+            updateRiskToleranceDisabled(item.points, questionTwoPoints);
+          }}
           selected={item.selected}
           key={item.id}
         >
@@ -89,67 +102,87 @@ export function RiskProfilingScreen({ navigation }) {
       <Text style={styles.questionText}>2. Once I begin withdrawing funds from my investments, I plan to spend all of the funds in:</Text>
       {questionTwoOptionsList.map((item) => (
         <RadioButtonWithText
-          onPress={() => onRadioBtnClick(item, questionTwoOptionsList, setQuestionTwoOptionsList, setQuestionTwoPoints)}
+          onPress={() => {
+            onRadioBtnClick(item, questionTwoOptionsList, setQuestionTwoOptionsList, setQuestionTwoPoints);
+            updateRiskToleranceDisabled(item.points, questionOnePoints);
+          }}
           selected={item.selected}
           key={item.id}
         >
           {item.name}
         </RadioButtonWithText>
       ))}
-      <Text style={styles.questionText}>3. I would describe my knowledge of investments as:</Text>
-      {questionThreeOptionsList.map((item) => (
-        <RadioButtonWithText
-          onPress={() => onRadioBtnClick(item, questionThreeOptionsList, setQuestionThreeOptionsList, setQuestionThreePoints)}
-          selected={item.selected}
-          key={item.id}
-        >
-          {item.name}
-        </RadioButtonWithText>
-      ))}
-      <Text style={styles.questionText}>4. When I invest my money, I am:</Text>
-      {questionFourOptionsList.map((item) => (
-        <RadioButtonWithText
-          onPress={() => onRadioBtnClick(item, questionFourOptionsList, setQuestionFourOptionsList, setQuestionFourPoints)}
-          selected={item.selected}
-          key={item.id}
-        >
-          {item.name}
-        </RadioButtonWithText>
-      ))}
-      <Text style={styles.questionText}>5. Select the investments you currently own:</Text>
-      {questionFiveOptionsList.map((item) => (
-        <RadioButtonWithText
-          onPress={() => onRadioBtnClick(item, questionFiveOptionsList, setQuestionFiveOptionsList, setQuestionFivePoints)}
-          selected={item.selected}
-          key={item.id}
-        >
-          {item.name}
-        </RadioButtonWithText>
-      ))}
-      <Text style={styles.questionText}>6. Consider this scenario:</Text>
-      {questionSixOptionsList.map((item) => (
-        <RadioButtonWithText
-          onPress={() => onRadioBtnClick(item, questionSixOptionsList, setQuestionSixOptionsList, setQuestionSixPoints)}
-          selected={item.selected}
-          key={item.id}
-        >
-          {item.name}
-        </RadioButtonWithText>
-      ))}
-      <Text style={styles.questionText}>7. Review the chart below. We’ve outlined the most likely best-case and worst-case annual returns of five hypothetical investment plans. Which range of possible outcomes is most acceptable to you?</Text>
-      <Text style={styles.noteText}>The figures are hypothetical and do not represent the performance of any particular investment.</Text>
-      <Table borderStyle={styles.tableBorder}>
-        <Row data={tableHead} flexArr={[1, 1.2, 1.2, 1.2]} style={styles.tableHead} textStyle={styles.tableHeadText}/>
-        <Rows data={tableData} flexArr={[1, 1.2, 1.2, 1.2]} textStyle={styles.tableRowText}/>
-      </Table>
+      {riskToleranceDisabled && (
+        <Text style={styles.noteText}>
+          A score of less than 3 indicates a very short investment time horizon. 
+          For such a short time horizon, a relatively low-risk portfolio of 40% short-term 
+          (average maturity of five years or less) bonds or bond funds and 60% cash investments is suggested, 
+          as stock investments may be significantly more volatile in the short term.
+        </Text>
+      )}
+      {riskToleranceDisabled == false && (
+        <View>
+          <Text style={styles.questionText}>3. I would describe my knowledge of investments as:</Text>
+          {questionThreeOptionsList.map((item) => (
+            <RadioButtonWithText
+              onPress={() => onRadioBtnClick(item, questionThreeOptionsList, setQuestionThreeOptionsList, setQuestionThreePoints)}
+              selected={item.selected}
+              key={item.id}
+              disabled={riskToleranceDisabled}
+            >
+              {item.name}
+            </RadioButtonWithText>
+          ))}
+          <Text style={styles.questionText}>4. When I invest my money, I am:</Text>
+          {questionFourOptionsList.map((item) => (
+            <RadioButtonWithText
+              onPress={() => onRadioBtnClick(item, questionFourOptionsList, setQuestionFourOptionsList, setQuestionFourPoints)}
+              selected={item.selected}
+              key={item.id}
+              disabled={riskToleranceDisabled}
+            >
+              {item.name}
+            </RadioButtonWithText>
+          ))}
+          <Text style={styles.questionText}>5. Select the investments you currently own:</Text>
+          {questionFiveOptionsList.map((item) => (
+            <RadioButtonWithText
+              onPress={() => onRadioBtnClick(item, questionFiveOptionsList, setQuestionFiveOptionsList, setQuestionFivePoints)}
+              selected={item.selected}
+              key={item.id}
+              disabled={riskToleranceDisabled}
+            >
+              {item.name}
+            </RadioButtonWithText>
+          ))}
+          <Text style={styles.questionText}>6. Consider this scenario:</Text>
+          {questionSixOptionsList.map((item) => (
+            <RadioButtonWithText
+              onPress={() => onRadioBtnClick(item, questionSixOptionsList, setQuestionSixOptionsList, setQuestionSixPoints)}
+              selected={item.selected}
+              key={item.id}
+              disabled={riskToleranceDisabled}
+            >
+              {item.name}
+            </RadioButtonWithText>
+          ))}
+          <Text style={styles.questionText}>7. Review the chart below. We’ve outlined the most likely best-case and worst-case annual returns of five hypothetical investment plans. Which range of possible outcomes is most acceptable to you?</Text>
+          <Text style={styles.noteText}>The figures are hypothetical and do not represent the performance of any particular investment.</Text>
+          <Table borderStyle={styles.tableBorder}>
+            <Row data={tableHead} flexArr={[1, 1.2, 1.2, 1.2]} style={styles.tableHead} textStyle={styles.tableHeadText}/>
+            <Rows data={tableData} flexArr={[1, 1.2, 1.2, 1.2]} textStyle={styles.tableRowText}/>
+          </Table>
+        </View>
+      )}
       <TouchableOpacity style={doneEnabled() ? styles.doneButtonEnabled : styles.doneButtonDisabled} disabled={doneDisabled()} onPress={() => {
-        const horizonScore = questionOnePoints + questionTwoPoints;
+        const timeHorizonScore = questionOnePoints + questionTwoPoints;
         const riskToleranceScore = questionThreePoints + questionFourPoints + questionFivePoints + questionSixPoints + questionSevenPoints;
-        console.log(horizonScore)
-        console.log(riskToleranceScore)
-        // go to confirmation screen showing colours and outcome of calculation; pass horizonScore and riskToleranceScore to next screen
+        navigation.navigate('Risk Profiling Outcome', { 
+          timeHorizonScore: timeHorizonScore,
+          riskToleranceScore: riskToleranceScore
+        })
       }}>
-          <Text style={doneEnabled() ? styles.doneButtonEnabledText : styles.doneButtonDisabledText}>Done</Text>
+        <Text style={doneEnabled() ? styles.doneButtonEnabledText : styles.doneButtonDisabledText}>Done</Text>
       </TouchableOpacity>
     </ScrollView>
   );
