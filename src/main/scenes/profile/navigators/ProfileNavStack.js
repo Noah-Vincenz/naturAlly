@@ -21,7 +21,7 @@ export const ProfileNavStack = () => {
             fontSize: FONT_SIZE_STANDARD_LARGE
         }
       }}/>
-      <ProfileStack.Screen name="Risk Profiling" component={RiskProfilingNavStack} options={{ headerShown: false }}/>
+      <ProfileStack.Screen name="Risk Profiling" component={RiskProfilingNavStack}/>
     </ProfileStack.Navigator>
   );
 }

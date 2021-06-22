@@ -15,19 +15,8 @@ const RiskProfileStack = createStackNavigator();
 export const RiskProfilingNavStack = ({ navigation }) => {
   return (
     <RiskProfileStack.Navigator mode="modal" initialRouteName="RiskProfilingScreen">
-      <RiskProfileStack.Screen name="Risk Profiling" component={RiskProfilingScreen} options={{
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_SMALL
-        },
-        headerLeft: LeftHeaderBackOnly,
-        headerTitleStyle: {
-            fontSize: FONT_SIZE_STANDARD_LARGE
-        }
-      }}/>
+      <RiskProfileStack.Screen name="Risk Profiling" component={RiskProfilingScreen} options={{ headerShown: false }} />
       <RiskProfileStack.Screen name="Risk Profiling Outcome" component={RiskProfilingOutcomeScreen} options={{
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_SMALL
-        },
         headerLeft: () => (
           <TouchableOpacity style={styles.backButton} onPress={() => {
             navigation.navigate('Profile', {

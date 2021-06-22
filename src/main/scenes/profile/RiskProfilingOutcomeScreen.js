@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useReducer } from 'react';
 import { StyleSheet, Text, View, ActivityIndicator, Image } from 'react-native';
 import { FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { BLUE_COMMUNICATION, GOLD_IMPACT, GREEN_PROFILE, GREEN_TARGETS, GREY_MEDIUM, ORANGE_RISK, RED_FINANCE, YELLOW_SCORE } from '../../resources/styles/colours';
@@ -22,40 +22,44 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   const [fiveSrriOpaque, setFiveSrriOpaque] = useState(false); // calculate SRRI
   const [sixOpaque, setSixOpaque] = useState(true); // calculate SRRI
 
+  console.log(`timeHorizonScore = ${timeHorizonScore}`);
+  console.log(`riskToleranceScore = ${riskToleranceScore}`);
+  
   useEffect(() => {
+    console.log('Setting investor profile');
     if (isConservative(timeHorizonScore, riskToleranceScore)) {
+      setTwoRiskOpaque(true);
+      setThreeRiskOpaque(true);
+      setFourRiskOpaque(true);
+      setFiveRiskOpaque(true);
       setInvestorProfile(1);
-      setTwoRiskOpaque(true);
-      setThreeRiskOpaque(true);
-      setFourRiskOpaque(true);
-      setFiveRiskOpaque(true);
     } else if (isModeratelyConservative(timeHorizonScore, riskToleranceScore)) {
+      setOneRiskOpaque(true);
+      setThreeRiskOpaque(true);
+      setFourRiskOpaque(true);
+      setFiveRiskOpaque(true);
       setInvestorProfile(2);
-      setOneRiskOpaque(true);
-      setThreeRiskOpaque(true);
-      setFourRiskOpaque(true);
-      setFiveRiskOpaque(true);
     } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
+      setOneRiskOpaque(true);
+      setTwoRiskOpaque(true);
+      setFourRiskOpaque(true);
+      setFiveRiskOpaque(true);
       setInvestorProfile(3);
-      setOneRiskOpaque(true);
-      setTwoRiskOpaque(true);
-      setFourRiskOpaque(true);
-      setFiveRiskOpaque(true);
     } else if (isModeratelyAggressive(timeHorizonScore, riskToleranceScore)) { 
-      setInvestorProfile(4);
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFiveRiskOpaque(true);
+      setInvestorProfile(4);
     } else { 
-      setInvestorProfile(5);
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFourRiskOpaque(true);
+      setInvestorProfile(5);
     }
   });
-
+  
   const getDescription = (profile) => {
     if (profile == 1) return 'For investors who seek current income and stability and are less concerned about growth.';
     else if (profile == 2) return 'For investors who seek current income and stability, with modest potential for increase in the value of their investments.';
