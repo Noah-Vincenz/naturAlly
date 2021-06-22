@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useReducer } from 'react';
 import { StyleSheet, Text, View, Image, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { WHITE, SECONDARY, GREEN_TARGETS } from 'resources/styles/colours'
@@ -8,8 +8,14 @@ import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { DARK_BACKGROUND, GREY_DARK, GREY_EXTRA_DARK, GREY_EXTRA_DARK_2, GREY_MEDIUM } from '../../resources/styles/colours';
 
-export function ProfileScreen({ navigation }) {
+export function ProfileScreen({ route, navigation }) {
+  // const { investorProfile } = route.params;
   const [riskProfile, setRiskProfile] = useState(null);
+
+  console.log('INVESTORPROFILE');
+  const investorProfile = null;
+  // console.log(state.investorProfile);
+
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
     <View style={styles.container}>
@@ -28,7 +34,7 @@ export function ProfileScreen({ navigation }) {
       <View style={styles.middleContainer}>
         <Text style={styles.riskProfile}>Risk Profile:</Text>
         <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-          {riskProfile == null ? (
+          {investorProfile == null ? (
             <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
           ) : (
             <Text style={styles.calculateRiskProfileButtonText}>Calculate Again</Text>
@@ -36,7 +42,7 @@ export function ProfileScreen({ navigation }) {
         </TouchableOpacity>
         <Text style={styles.riskProfile}>ESG Profile:</Text>
         <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-          {riskProfile == null ? (
+          {investorProfile == null ? (
             <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
           ) : (
             <Text style={styles.calculateRiskProfileButtonText}>Calculate Again</Text>

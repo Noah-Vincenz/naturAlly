@@ -37,7 +37,7 @@ const Drawer = createDrawerNavigator();
 // Tab navigator for all screens
 export function ScreensTabNavigator() {
   return (
-    <Tab.Navigator initialRouteName="Finances"
+    <Tab.Navigator initialRouteName='Home'
       screenOptions={({ route }) => ({
         tabBarLabel:() => {return null},
         tabBarIcon: ({ focused, color, size }) => {
