@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useReducer } from 'react';
 import { StyleSheet, Text, View, ScrollView, Image, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { WHITE, SECONDARY, GREEN_TARGETS } from 'resources/styles/colours'
@@ -27,6 +27,9 @@ export function RiskProfilingScreen({ navigation }) {
   const [questionSixOptionsList, setQuestionSixOptionsList] = useState(questionSixOptions);
   const [questionSevenPoints, setQuestionSevenPoints] = useState(null);
   const [questionSevenOptionsList, setQuestionSevenOptionsList] = useState(questionSevenOptions);
+  const [doneDisabled, setDoneDisabled] = useState(true);
+  const [timeHorizonScore, setTimeHorizonScore] =  useState(null);
+  const [riskToleranceScore, setRiskToleranceScore] =  useState(null);
   const tableHead = ['Selection', 'Average Annual Return', 'Best-case', 'Worst-case'];
   const tableData = [
     [<TableRadioButton
@@ -67,21 +70,34 @@ export function RiskProfilingScreen({ navigation }) {
     setPoints(item.points);
   };
 
+  // updating state is done asynchronously
+  // this function gets triggered whenever one of the dependencies in the square brackets gets changed
+  useEffect(() => {
+    console.log('done disabled?');
+    console.log(questionOnePoints == null || questionTwoPoints == null || questionThreePoints == null || questionFourPoints == null || questionFivePoints == null || questionSixPoints == null || questionSevenPoints == null);
+    setDoneDisabled(questionOnePoints == null || questionTwoPoints == null || questionThreePoints == null || questionFourPoints == null || questionFivePoints == null || questionSixPoints == null || questionSevenPoints == null);
+
+    console.log('HARD SETTING... ');
+    if (questionOnePoints != null && questionTwoPoints != null) {
+      console.log('HARD SETTING timeHorizonScore to');
+      console.log(questionOnePoints + questionTwoPoints); 
+      setTimeHorizonScore(questionOnePoints + questionTwoPoints);
+      // dispatch({ type: 'SET_TIME_HORIZON', timeHorizonScore: questionOnePoints + questionTwoPoints });
+    }
+    if (questionThreePoints != null && questionFourPoints != null && questionFivePoints != null && questionSixPoints != null && questionSevenPoints != null) {
+      console.log('HARD SETTING riskToleranceScore to');
+      console.log(questionThreePoints + questionFourPoints + questionFivePoints + questionSixPoints + questionSevenPoints); 
+      setRiskToleranceScore(questionThreePoints + questionFourPoints + questionFivePoints + questionSixPoints + questionSevenPoints);
+      // dispatch({ type: 'SET_RISK_TOLERANCE', riskToleranceScore: questionThreePoints + questionFourPoints + questionFivePoints + questionSixPoints + questionSevenPoints });
+    }
+  }, [questionOnePoints, questionTwoPoints, questionThreePoints, questionFourPoints, questionFivePoints, questionSixPoints, questionSevenPoints]);
+
   const updateRiskToleranceDisabled = (updatedPoints, otherPoints) => {
-    const timeHorizonScore = updatedPoints + otherPoints;
-    if (updatedPoints != null && otherPoints != null && timeHorizonScore > 2) {
+    if (updatedPoints != null && otherPoints != null && updatedPoints + otherPoints > 2) {
       setRiskToleranceDisabled(false);
     } else {
       setRiskToleranceDisabled(true);
     }
-  }
-
-  function doneEnabled() {
-    return questionOnePoints != null && questionTwoPoints != null && questionThreePoints != null && questionFourPoints != null && questionFivePoints != null && questionSixPoints != null && questionSevenPoints != null;
-  }
-  
-  function doneDisabled() {
-    return questionOnePoints == null || questionTwoPoints == null || questionThreePoints == null || questionFourPoints == null || questionFivePoints == null || questionSixPoints == null || questionSevenPoints == null;
   }
 
   return (
@@ -103,8 +119,17 @@ export function RiskProfilingScreen({ navigation }) {
       {questionTwoOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
-            onRadioBtnClick(item, questionTwoOptionsList, setQuestionTwoOptionsList, setQuestionTwoPoints);
+            // onRadioBtnClick(item, questionTwoOptionsList, setQuestionTwoOptionsList, setQuestionTwoPoints);
+            let updatedState = questionTwoOptionsList.map((it) =>
+            it.id === item.id
+                ? { ...it, selected: true }
+                : { ...it, selected: false }
+            );
+            setQuestionTwoOptionsList(updatedState);
+            setQuestionTwoPoints(item.points);
             updateRiskToleranceDisabled(item.points, questionOnePoints);
+            console.log(`+questionOnePoints ${questionOnePoints}`);
+            console.log(`+questionTwoPoints ${questionTwoPoints}`);
           }}
           selected={item.selected}
           key={item.id}
@@ -128,7 +153,7 @@ export function RiskProfilingScreen({ navigation }) {
               onPress={() => onRadioBtnClick(item, questionThreeOptionsList, setQuestionThreeOptionsList, setQuestionThreePoints)}
               selected={item.selected}
               key={item.id}
-              disabled={riskToleranceDisabled}
+              disabled={riskToleranceDisabled == true}
             >
               {item.name}
             </RadioButtonWithText>
@@ -139,7 +164,7 @@ export function RiskProfilingScreen({ navigation }) {
               onPress={() => onRadioBtnClick(item, questionFourOptionsList, setQuestionFourOptionsList, setQuestionFourPoints)}
               selected={item.selected}
               key={item.id}
-              disabled={riskToleranceDisabled}
+              disabled={riskToleranceDisabled == true}
             >
               {item.name}
             </RadioButtonWithText>
@@ -150,7 +175,7 @@ export function RiskProfilingScreen({ navigation }) {
               onPress={() => onRadioBtnClick(item, questionFiveOptionsList, setQuestionFiveOptionsList, setQuestionFivePoints)}
               selected={item.selected}
               key={item.id}
-              disabled={riskToleranceDisabled}
+              disabled={riskToleranceDisabled == true}
             >
               {item.name}
             </RadioButtonWithText>
@@ -161,7 +186,7 @@ export function RiskProfilingScreen({ navigation }) {
               onPress={() => onRadioBtnClick(item, questionSixOptionsList, setQuestionSixOptionsList, setQuestionSixPoints)}
               selected={item.selected}
               key={item.id}
-              disabled={riskToleranceDisabled}
+              disabled={riskToleranceDisabled == true}
             >
               {item.name}
             </RadioButtonWithText>
@@ -174,15 +199,13 @@ export function RiskProfilingScreen({ navigation }) {
           </Table>
         </View>
       )}
-      <TouchableOpacity style={doneEnabled() ? styles.doneButtonEnabled : styles.doneButtonDisabled} disabled={doneDisabled()} onPress={() => {
-        const timeHorizonScore = questionOnePoints + questionTwoPoints;
-        const riskToleranceScore = questionThreePoints + questionFourPoints + questionFivePoints + questionSixPoints + questionSevenPoints;
-        navigation.navigate('Risk Profiling Outcome', { 
+      <TouchableOpacity style={doneDisabled ? styles.doneButtonDisabled : styles.doneButtonEnabled} disabled={doneDisabled} onPress={() => {
+        navigation.navigate('Risk Profiling Outcome', {
           timeHorizonScore: timeHorizonScore,
           riskToleranceScore: riskToleranceScore
         })
       }}>
-        <Text style={doneEnabled() ? styles.doneButtonEnabledText : styles.doneButtonDisabledText}>Done</Text>
+        <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>Done</Text>
       </TouchableOpacity>
     </ScrollView>
   );
