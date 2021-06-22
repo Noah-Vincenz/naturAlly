@@ -122,12 +122,13 @@ export function AccountsScreen({ navigation }) {
     });
   }
 
-  useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
-      retrieveAccounts()
-    });
-    return unsubscribe;
-  }, [navigation]);
+  // TODO: uncomment once BanksAPI access is reenabled
+  // useEffect(() => {
+  //   const unsubscribe = navigation.addListener('focus', () => {
+  //     retrieveAccounts()
+  //   });
+  //   return unsubscribe;
+  // }, [navigation]);
 
   const addAccount = () => {
     getAsyncStorage('userToken')
