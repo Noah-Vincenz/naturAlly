@@ -10,10 +10,15 @@ import { DARK_BACKGROUND, GREY_DARK, GREY_EXTRA_DARK, GREY_EXTRA_DARK_2, GREY_ME
 
 export function ProfileScreen({ route, navigation }) {
   // const { investorProfile } = route.params;
-  const [riskProfile, setRiskProfile] = useState(null);
+  const [investorProfile, setInvestorProfile] = useState(null);
 
-  console.log('INVESTORPROFILE');
-  const investorProfile = null;
+
+  useEffect(() => {
+    getAsyncStorage('investorProfile')
+    .then((investorProfileFromStorage) => {
+      setInvestorProfile(investorProfileFromStorage);
+    }); 
+  });
   // console.log(state.investorProfile);
 
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
@@ -33,21 +38,31 @@ export function ProfileScreen({ route, navigation }) {
       </View>
       <View style={styles.middleContainer}>
         <Text style={styles.riskProfile}>Risk Profile:</Text>
-        <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-          {investorProfile == null ? (
-            <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
+        {investorProfile == null ? (
+            <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+              <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
+            </TouchableOpacity>
           ) : (
-            <Text style={styles.calculateRiskProfileButtonText}>Calculate Again</Text>
-          )}
-        </TouchableOpacity>
+            <View>
+              <Text>{investorProfile}</Text>
+              <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+                <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
+              </TouchableOpacity>
+            </View>
+        )}
         <Text style={styles.riskProfile}>ESG Profile:</Text>
-        <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-          {investorProfile == null ? (
-            <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
+        {investorProfile == null ? (
+            <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+              <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
+            </TouchableOpacity>
           ) : (
-            <Text style={styles.calculateRiskProfileButtonText}>Calculate Again</Text>
-          )}
-        </TouchableOpacity>
+            <View>
+              <Text>{investorProfile}</Text>
+              <TouchableOpacity style={styles.calculateRiskProfileButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+                <Text style={styles.calculateRiskProfileButtonText}>Calculate</Text>
+              </TouchableOpacity>
+            </View>
+        )}
       </View>
     </View>
   );

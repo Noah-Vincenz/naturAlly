@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, ActivityIndicator, Image } from 'react-native';
 import { FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { BLUE_COMMUNICATION, GOLD_IMPACT, GREEN_PROFILE, GREEN_TARGETS, GREY_MEDIUM, ORANGE_RISK, RED_FINANCE, YELLOW_SCORE } from '../../resources/styles/colours';
 import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
+import { setAsyncStorage } from '../../util/StorageHelper';
 import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative } from './util/RiskProfilingCalculation';
 
 // TODO: calculate SRRI
@@ -33,30 +34,35 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setFourRiskOpaque(true);
       setFiveRiskOpaque(true);
       setInvestorProfile(1);
+      setAsyncStorage('investorProfile', 1);
     } else if (isModeratelyConservative(timeHorizonScore, riskToleranceScore)) {
       setOneRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFourRiskOpaque(true);
       setFiveRiskOpaque(true);
       setInvestorProfile(2);
+      setAsyncStorage('investorProfile', 2);
     } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
       setFourRiskOpaque(true);
       setFiveRiskOpaque(true);
       setInvestorProfile(3);
+      setAsyncStorage('investorProfile', 3);
     } else if (isModeratelyAggressive(timeHorizonScore, riskToleranceScore)) { 
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFiveRiskOpaque(true);
       setInvestorProfile(4);
+      setAsyncStorage('investorProfile', 4);
     } else { 
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFourRiskOpaque(true);
       setInvestorProfile(5);
+      setAsyncStorage('investorProfile', 5);
     }
   });
   
@@ -87,18 +93,18 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   return (
     <View style={styles.container}>
       {investorProfile == null ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
-        <View>
-          <Text style={styles.textStyle}>Congratulations! You have successfully assessed your risk profile</Text>
+        <View style={styles.outerView}>
+          <Text style={styles.textStyle}>Congratulations! You have successfully assessed your risk profile:</Text>
           <View style={styles.symbolPictureContainer}> 
             <Image
               source={getSymbolUrl()}
               style={styles.symbolPictureImg}
             />
           </View>
-          <View style={styles.viewHeaderStyle}>
+          {/* <View style={styles.viewHeaderStyle}> */}
             <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
-            <Text style={styles.textHeaderValueStyle}>{getRiskProfileName(investorProfile)}</Text>
-          </View>
+            <Text style={styles.textHeaderRiskProfileValueStyle}>{getRiskProfileName(investorProfile)}</Text>
+          {/* </View> */}
           <View style={styles.profileColourBar}>
             <View style={oneRiskOpaque ? [styles.profileOneRiskBar, styles.opaque] : styles.profileOneRiskBar}/>
             <View style={twoRiskOpaque ? [styles.profileTwoBar, styles.opaque] : styles.profileTwoBar}/>
@@ -131,7 +137,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
-    padding: '3%'
+    padding: '3%',
+    width: '100%'
+  },
+  outerView: {
+    width: '100%'
   },
   activityIndicator: {
     marginTop: '5%'
@@ -157,6 +167,11 @@ const styles = StyleSheet.create({
     marginLeft: '2%',
     fontSize: FONT_SIZE_STANDARD_LARGE,
     color: GREY_MEDIUM
+  },
+  textHeaderRiskProfileValueStyle: {
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: GREY_MEDIUM,
+    marginBottom: '2%'
   },
   textStyle: {
     paddingBottom: '2%',
@@ -220,6 +235,6 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 15
   },
   opaque: {
-    opacity: 0.25
+    opacity: 0.15
   }
 });
