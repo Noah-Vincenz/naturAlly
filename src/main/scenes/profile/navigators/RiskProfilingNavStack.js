@@ -10,12 +10,13 @@ import { Icon } from 'react-native-elements'
 import { ORANGE_RISK } from '../../../resources/styles/colours.js';
 
 const RiskProfileStack = createStackNavigator();
+const RiskProfileOutcomeStack = createStackNavigator();
 
 // Profile Screens
 export const RiskProfilingNavStack = ({ navigation }) => {
   return (
-    <RiskProfileStack.Navigator mode="modal" initialRouteName="RiskProfilingScreen">
-      <RiskProfileStack.Screen name="Risk Profiling" component={RiskProfilingScreen} options={{ headerShown: false }} />
+    <RiskProfileStack.Navigator mode="modal" initialRouteName="Risk Profiling">
+      <RiskProfileStack.Screen name="Risk Profiling" component={RiskProfilingScreen} />
       <RiskProfileStack.Screen name="Risk Profiling Outcome" component={RiskProfilingOutcomeScreen} options={{
         headerLeft: () => (
           <TouchableOpacity style={styles.backButton} onPress={() => {
