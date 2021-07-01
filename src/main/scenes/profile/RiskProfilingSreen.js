@@ -180,7 +180,8 @@ export function RiskProfilingScreen({ navigation }) {
               {item.name}
             </RadioButtonWithText>
           ))}
-          <Text style={styles.questionText}>6. Consider this scenario:</Text>
+          <Text style={styles.questionText}>6. Consider this scenario: Imagine that in the past three months, the overall
+stock market lost 25% of its value. An individual stock investment you own also lost 25% of its value. What would you do?</Text>
           {questionSixOptionsList.map((item) => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item, questionSixOptionsList, setQuestionSixOptionsList, setQuestionSixPoints)}

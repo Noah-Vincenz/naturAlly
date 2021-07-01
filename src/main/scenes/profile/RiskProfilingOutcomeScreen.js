@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, ActivityIndicator, Image } from 'react-native';
 import { FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { BLUE_COMMUNICATION, GOLD_IMPACT, GREEN_PROFILE, GREEN_TARGETS, GREY_MEDIUM, ORANGE_RISK, RED_FINANCE, YELLOW_SCORE } from '../../resources/styles/colours';
 import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
-import { setAsyncStorage } from '../../util/StorageHelper';
+import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative } from './util/RiskProfilingCalculation';
 
 // TODO: calculate SRRI
@@ -27,43 +27,39 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   console.log(`riskToleranceScore = ${riskToleranceScore}`);
   
   useEffect(() => {
-    console.log('Setting investor profile');
     if (isConservative(timeHorizonScore, riskToleranceScore)) {
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFourRiskOpaque(true);
       setFiveRiskOpaque(true);
       setInvestorProfile(1);
-      setAsyncStorage('investorProfile', 1);
     } else if (isModeratelyConservative(timeHorizonScore, riskToleranceScore)) {
       setOneRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFourRiskOpaque(true);
       setFiveRiskOpaque(true);
       setInvestorProfile(2);
-      setAsyncStorage('investorProfile', 2);
     } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
       setFourRiskOpaque(true);
       setFiveRiskOpaque(true);
       setInvestorProfile(3);
-      setAsyncStorage('investorProfile', 3);
     } else if (isModeratelyAggressive(timeHorizonScore, riskToleranceScore)) { 
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFiveRiskOpaque(true);
       setInvestorProfile(4);
-      setAsyncStorage('investorProfile', 4);
     } else { 
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFourRiskOpaque(true);
       setInvestorProfile(5);
-      setAsyncStorage('investorProfile', 5);
     }
+    setAsyncStorage('timeHorizonScore', timeHorizonScore);
+    setAsyncStorage('riskToleranceScore', riskToleranceScore);
   });
   
   const getDescription = (profile) => {
@@ -103,7 +99,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
           </View>
           {/* <View style={styles.viewHeaderStyle}> */}
             <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
-            <Text style={styles.textHeaderRiskProfileValueStyle}>{getRiskProfileName(investorProfile)}</Text>
+            <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
           {/* </View> */}
           <View style={styles.profileColourBar}>
             <View style={oneRiskOpaque ? [styles.profileOneRiskBar, styles.opaque] : styles.profileOneRiskBar}/>
