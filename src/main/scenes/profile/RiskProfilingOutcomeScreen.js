@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useReducer } from 'react';
 import { StyleSheet, Text, View, ActivityIndicator, Image } from 'react-native';
 import { FONT_SIZE_SMALL } from 'resources/styles/typography';
-import { BLUE_COMMUNICATION, GOLD_IMPACT, GREEN_PROFILE, GREEN_TARGETS, GREY_MEDIUM, ORANGE_RISK, RED_FINANCE, YELLOW_SCORE } from '../../resources/styles/colours';
+import { BLUE_COMMUNICATION, BLUE_COMMUNICATION_DARK, GOLD_IMPACT, GOLD_IMPACT_DARK, GREEN_PROFILE, GREEN_PROFILE_DARK, GREEN_TARGETS, GREEN_TARGETS_DARK, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, RED_FINANCE, YELLOW_SCORE, YELLOW_SCORE_DARK } from '../../resources/styles/colours';
 import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative } from './util/RiskProfilingCalculation';
@@ -231,6 +231,6 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 15
   },
   opaque: {
-    opacity: 0.15
+    opacity: 0.35
   }
 });
