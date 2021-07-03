@@ -4,12 +4,13 @@ import { FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { BLUE_COMMUNICATION, BLUE_COMMUNICATION_DARK, GOLD_IMPACT, GOLD_IMPACT_DARK, GREEN_PROFILE, GREEN_PROFILE_DARK, GREEN_TARGETS, GREEN_TARGETS_DARK, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, RED_FINANCE, YELLOW_SCORE, YELLOW_SCORE_DARK } from '../../resources/styles/colours';
 import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
-import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative } from './util/RiskProfilingCalculation';
+import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative, isSrri0, isSrri1, isSrri2, isSrri3, isSrri4, isSrri5 } from './util/RiskProfilingCalculation';
 
 // TODO: calculate SRRI
 export function RiskProfilingOutcomeScreen({ route, navigation }) {
   const { timeHorizonScore, riskToleranceScore } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
+  const [srriProfile, setSrriProfile] = useState(null);
   const [zeroOpaque, setZeroOpaque] = useState(true); // calculate SRRI
   const [oneRiskOpaque, setOneRiskOpaque] = useState(false);
   const [oneSrriOpaque, setOneSrriOpaque] = useState(true); // calculate SRRI
@@ -22,12 +23,14 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   const [fiveRiskOpaque, setFiveRiskOpaque] = useState(false);
   const [fiveSrriOpaque, setFiveSrriOpaque] = useState(false); // calculate SRRI
   const [sixOpaque, setSixOpaque] = useState(true); // calculate SRRI
+  const [sevenOpaque, setSevenOpaque] = useState(true); // calculate SRRI
 
   console.log(`timeHorizonScore = ${timeHorizonScore}`);
   console.log(`riskToleranceScore = ${riskToleranceScore}`);
   
   useEffect(() => {
     if (isConservative(timeHorizonScore, riskToleranceScore)) {
+      setOneRiskOpaque(false);
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFourRiskOpaque(true);
@@ -35,6 +38,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setInvestorProfile(1);
     } else if (isModeratelyConservative(timeHorizonScore, riskToleranceScore)) {
       setOneRiskOpaque(true);
+      setTwoRiskOpaque(false);
       setThreeRiskOpaque(true);
       setFourRiskOpaque(true);
       setFiveRiskOpaque(true);
@@ -42,6 +46,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
     } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
+      setThreeRiskOpaque(false);
       setFourRiskOpaque(true);
       setFiveRiskOpaque(true);
       setInvestorProfile(3);
@@ -49,6 +54,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setOneRiskOpaque(true);
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
+      setFourRiskOpaque(false);
       setFiveRiskOpaque(true);
       setInvestorProfile(4);
     } else { 
@@ -56,10 +62,75 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setTwoRiskOpaque(true);
       setThreeRiskOpaque(true);
       setFourRiskOpaque(true);
+      setFiveRiskOpaque(false);
       setInvestorProfile(5);
     }
-    setAsyncStorage('timeHorizonScore', timeHorizonScore);
-    setAsyncStorage('riskToleranceScore', riskToleranceScore);
+    setAsyncStorage('investorProfile', investorProfile)
+    if (isSrri0(timeHorizonScore, riskToleranceScore)) {
+      setZeroOpaque(false);
+      setOneSrriOpaque(true);
+      setTwoSrriOpaque(true);
+      setThreeSrriOpaque(true);
+      setFourSrriOpaque(true);
+      setFiveSrriOpaque(true);
+      setSixOpaque(true);
+      setSrriProfile(0);
+    } else if (isSrri1(timeHorizonScore, riskToleranceScore)) {
+      setZeroOpaque(true);
+      setOneSrriOpaque(false);
+      setTwoSrriOpaque(true);
+      setThreeSrriOpaque(true);
+      setFourSrriOpaque(true);
+      setFiveSrriOpaque(true);
+      setSixOpaque(true);
+      setSrriProfile(1);
+    } else if (isSrri2(timeHorizonScore, riskToleranceScore)) {
+      setZeroOpaque(true);
+      setOneSrriOpaque(true);
+      setTwoSrriOpaque(false);
+      setThreeSrriOpaque(true);
+      setFourSrriOpaque(true);
+      setFiveSrriOpaque(true);
+      setSixOpaque(true);
+      setSrriProfile(2);
+    } else if (isSrri3(timeHorizonScore, riskToleranceScore)) { 
+      setZeroOpaque(true);
+      setOneSrriOpaque(true);
+      setTwoSrriOpaque(true);
+      setThreeSrriOpaque(false);
+      setFourSrriOpaque(true);
+      setFiveSrriOpaque(true);
+      setSixOpaque(true);
+      setSrriProfile(3);
+    } else if (isSrri4(timeHorizonScore, riskToleranceScore)) { 
+      setZeroOpaque(true);
+      setOneSrriOpaque(true);
+      setTwoSrriOpaque(true);
+      setThreeSrriOpaque(true);
+      setFourSrriOpaque(false);
+      setFiveSrriOpaque(true);
+      setSixOpaque(true);
+      setSrriProfile(4);
+     } else if (isSrri5(timeHorizonScore, riskToleranceScore)) { 
+      setZeroOpaque(true);
+      setOneSrriOpaque(true);
+      setTwoSrriOpaque(true);
+      setThreeSrriOpaque(true);
+      setFourSrriOpaque(true);
+      setFiveSrriOpaque(false);
+      setSixOpaque(true);
+      setSrriProfile(5);
+    } else { 
+      setZeroOpaque(true);
+      setOneSrriOpaque(true);
+      setTwoSrriOpaque(true);
+      setThreeSrriOpaque(true);
+      setFourSrriOpaque(true);
+      setFiveSrriOpaque(true);
+      setSixOpaque(false);
+      setSrriProfile(6);
+    }
+    setAsyncStorage('srriProfile', srriProfile)
   });
   
   const getDescription = (profile) => {
@@ -111,7 +182,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
           <Text style={styles.textDescriptionStyle}>{getDescription(investorProfile)}</Text>
           <View style={styles.viewHeaderStyle}>
             <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
-            <Text style={styles.textHeaderValueStyle}>6</Text>
+            <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
           </View>
           <View style={styles.profileColourBar}>
             <View style={zeroOpaque ? [styles.profileZeroBar, styles.opaque] : styles.profileZeroBar}/>
