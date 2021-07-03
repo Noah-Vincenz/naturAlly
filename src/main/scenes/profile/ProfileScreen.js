@@ -9,12 +9,14 @@ import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } f
 import { BLUE_COMMUNICATION, DARK_BACKGROUND, GOLD_IMPACT, GREEN_PROFILE, GREY_DARK, GREY_EXTRA_DARK, GREY_EXTRA_DARK_2, GREY_MEDIUM, ORANGE_RISK, RED_FINANCE, YELLOW_SCORE } from '../../resources/styles/colours';
 import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative } from './util/RiskProfilingCalculation';
 import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { Dimensions } from "react-native";
+
+const screenWidth = Dimensions.get("window").width;
 
 export function ProfileScreen({ route, navigation }) {
   // const { investorProfile } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
-  const [timeHorizonScore, setTimeHorizonScore] = useState(null);
-  const [riskToleranceScore, setRiskToleranceScore] = useState(null);
+  const [srriProfile, setSrriProfile] = useState(null);
   const [zeroOpaque, setZeroOpaque] = useState(true); // calculate SRRI
   const [oneRiskOpaque, setOneRiskOpaque] = useState(false);
   const [oneSrriOpaque, setOneSrriOpaque] = useState(true); // calculate SRRI
@@ -29,47 +31,110 @@ export function ProfileScreen({ route, navigation }) {
   const [sixOpaque, setSixOpaque] = useState(true); // calculate SRRI
 
   useEffect(() => {
-    getAsyncStorage('timeHorizonScore')
-    .then((timeHorizonScoreFromStorage) => {
-      setTimeHorizonScore(timeHorizonScoreFromStorage);
-      getAsyncStorage('riskToleranceScore')
-      .then((riskToleranceScoreFromStorage) => {
-        setRiskToleranceScore(riskToleranceScoreFromStorage);
-        if (isConservative(timeHorizonScoreFromStorage, riskToleranceScoreFromStorage)) {
-          setOneRiskOpaque(false);
-          setTwoRiskOpaque(true);
-          setThreeRiskOpaque(true);
-          setFourRiskOpaque(true);
-          setFiveRiskOpaque(true);
-          setInvestorProfile(1);
-        } else if (isModeratelyConservative(timeHorizonScoreFromStorage, riskToleranceScoreFromStorage)) {
-          setOneRiskOpaque(true);
-          setTwoRiskOpaque(false);
-          setThreeRiskOpaque(true);
-          setFourRiskOpaque(true);
-          setFiveRiskOpaque(true);
-          setInvestorProfile(2);
-        } else if (isModerate(timeHorizonScoreFromStorage, riskToleranceScoreFromStorage)) {
-          setOneRiskOpaque(true);
-          setTwoRiskOpaque(true);
-          setThreeRiskOpaque(false);
-          setFourRiskOpaque(true);
-          setFiveRiskOpaque(true);
-          setInvestorProfile(3);
-        } else if (isModeratelyAggressive(timeHorizonScoreFromStorage, riskToleranceScoreFromStorage)) { 
-          setOneRiskOpaque(true);
-          setTwoRiskOpaque(true);
-          setThreeRiskOpaque(true);
-          setFourRiskOpaque(false);
-          setFiveRiskOpaque(true);
-          setInvestorProfile(4);
-        } else { 
-          setOneRiskOpaque(true);
-          setTwoRiskOpaque(true);
-          setThreeRiskOpaque(true);
-          setFourRiskOpaque(true);
-          setFiveRiskOpaque(false);
-          setInvestorProfile(5);
+    getAsyncStorage('investorProfile')
+    .then((investorProfileFromStorage) => {
+      setInvestorProfile(investorProfileFromStorage);
+      if (investorProfileFromStorage == 1) {
+        setOneRiskOpaque(false);
+        setTwoRiskOpaque(true);
+        setThreeRiskOpaque(true);
+        setFourRiskOpaque(true);
+        setFiveRiskOpaque(true);
+        setInvestorProfile(1);
+      } else if (investorProfileFromStorage == 2) {
+        setOneRiskOpaque(true);
+        setTwoRiskOpaque(false);
+        setThreeRiskOpaque(true);
+        setFourRiskOpaque(true);
+        setFiveRiskOpaque(true);
+        setInvestorProfile(2);
+      } else if (investorProfileFromStorage == 3) {
+        setOneRiskOpaque(true);
+        setTwoRiskOpaque(true);
+        setThreeRiskOpaque(false);
+        setFourRiskOpaque(true);
+        setFiveRiskOpaque(true);
+        setInvestorProfile(3);
+      } else if (investorProfileFromStorage == 4) { 
+        setOneRiskOpaque(true);
+        setTwoRiskOpaque(true);
+        setThreeRiskOpaque(true);
+        setFourRiskOpaque(false);
+        setFiveRiskOpaque(true);
+        setInvestorProfile(4);
+      } else if (investorProfileFromStorage != null) {
+        setOneRiskOpaque(true);
+        setTwoRiskOpaque(true);
+        setThreeRiskOpaque(true);
+        setFourRiskOpaque(true);
+        setFiveRiskOpaque(false);
+        setInvestorProfile(5);
+      }
+      getAsyncStorage('srriProfile')
+      .then((srriProfileFromStorage) => {
+        if (srriProfileFromStorage == 0) {
+          setZeroOpaque(false);
+          setOneSrriOpaque(true);
+          setTwoSrriOpaque(true);
+          setThreeSrriOpaque(true);
+          setFourSrriOpaque(true);
+          setFiveSrriOpaque(true);
+          setSixOpaque(true);
+          setSrriProfile(0);
+        } else if (srriProfileFromStorage == 1) {
+          setZeroOpaque(true);
+          setOneSrriOpaque(false);
+          setTwoSrriOpaque(true);
+          setThreeSrriOpaque(true);
+          setFourSrriOpaque(true);
+          setFiveSrriOpaque(true);
+          setSixOpaque(true);
+          setSrriProfile(1);
+        } else if (srriProfileFromStorage == 2) {
+          setZeroOpaque(true);
+          setOneSrriOpaque(true);
+          setTwoSrriOpaque(false);
+          setThreeSrriOpaque(true);
+          setFourSrriOpaque(true);
+          setFiveSrriOpaque(true);
+          setSixOpaque(true);
+          setSrriProfile(2);
+        } else if (srriProfileFromStorage == 3) { 
+          setZeroOpaque(true);
+          setOneSrriOpaque(true);
+          setTwoSrriOpaque(true);
+          setThreeSrriOpaque(false);
+          setFourSrriOpaque(true);
+          setFiveSrriOpaque(true);
+          setSixOpaque(true);
+          setSrriProfile(3);
+        } else if (srriProfileFromStorage == 4) { 
+          setZeroOpaque(true);
+          setOneSrriOpaque(true);
+          setTwoSrriOpaque(true);
+          setThreeSrriOpaque(true);
+          setFourSrriOpaque(false);
+          setFiveSrriOpaque(true);
+          setSixOpaque(true);
+          setSrriProfile(4);
+        } else if (srriProfileFromStorage == 5) { 
+          setZeroOpaque(true);
+          setOneSrriOpaque(true);
+          setTwoSrriOpaque(true);
+          setThreeSrriOpaque(true);
+          setFourSrriOpaque(true);
+          setFiveSrriOpaque(false);
+          setSixOpaque(true);
+          setSrriProfile(5);
+        } else if (srriProfileFromStorage != null) { 
+          setZeroOpaque(true);
+          setOneSrriOpaque(true);
+          setTwoSrriOpaque(true);
+          setThreeSrriOpaque(true);
+          setFourSrriOpaque(true);
+          setFiveSrriOpaque(true);
+          setSixOpaque(false);
+          setSrriProfile(6);
         }
       });
     }); 
@@ -91,16 +156,23 @@ export function ProfileScreen({ route, navigation }) {
         </View>
       </View>
       <View style={styles.middleContainer}>
-          {timeHorizonScore == null || riskToleranceScore == null ? (
+          {investorProfile == null || srriProfile == null ? (
             <View style={styles.profileSection}>
-              <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
-              <TouchableOpacity style={styles.assessButtonRiskProfile} onPress={() => navigation.navigate('Risk Profiling')}> 
+              <View style={styles.viewHeaderStyle}>
+                <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
+              </View>
+              <View style={styles.viewHeaderStyle}>
+                <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
+              </View>
+              <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
                 <Text style={styles.assessButtonText}>Assess</Text>
               </TouchableOpacity>
             </View>
           ) : (
             <View style={styles.profileSection}>
-              <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
+              <View style={styles.viewHeaderStyle}>
+                <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
+              </View>
               <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
               <View style={styles.profileColourBar}>
                 <View style={oneRiskOpaque ? [styles.profileOneRiskBar, styles.opaque] : styles.profileOneRiskBar}/>
@@ -111,7 +183,7 @@ export function ProfileScreen({ route, navigation }) {
               </View>
               <View style={styles.viewHeaderStyle}>
                 <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
-                <Text style={styles.textHeaderValueStyle}>6</Text>
+                <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
               </View>
               <View style={styles.profileColourBar}>
                 <View style={zeroOpaque ? [styles.profileZeroBar, styles.opaque] : styles.profileZeroBar}/>
@@ -122,19 +194,19 @@ export function ProfileScreen({ route, navigation }) {
                 <View style={fiveSrriOpaque ? [styles.profileFiveSrriBar, styles.opaque] : styles.profileFiveSrriBar}/>
                 <View style={sixOpaque ? [styles.profileSixBar, styles.opaque] : styles.profileSixBar}/>
               </View>
-              <TouchableOpacity style={styles.assessButtonRiskProfile} onPress={() => navigation.navigate('Risk Profiling')}> 
+              <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
                 <Text style={styles.assessButtonText}>Reassess</Text>
               </TouchableOpacity>
             </View>
           )}
-        <View style={styles.profileSection}>
-          <View style={styles.viewHeaderStyle}>
-            <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
+          <View style={styles.profileSection}>
+            <View style={styles.viewHeaderStyle}>
+              <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
+            </View>
+            <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+              <Text style={styles.assessButtonText}>Assess</Text>
+            </TouchableOpacity>
           </View>
-          <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-            <Text style={styles.assessButtonText}>Assess</Text>
-          </TouchableOpacity>
-        </View>
       </View>
     </View>
   );
@@ -199,27 +271,19 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     paddingBottom: 0
   },
-  assessButtonRiskProfile: {
-    alignSelf: 'center',
-    borderRadius: 10,
-    width: '60%',
-    alignItems: 'center',
-    marginVertical: '4%',
-    marginBottom: '-8%'
-  },
   assessButton: {
     alignSelf: 'center',
     borderRadius: 10,
     width: '60%',
     alignItems: 'center',
-    marginVertical: '4%',
+    marginVertical: screenWidth * 0.04,
   },
   assessButtonText: {
     color: DARK_BACKGROUND,
     fontSize: FONT_SIZE_HEADING
   },
   viewHeaderStyle: {
-    marginVertical: '3%',
+    marginVertical: screenWidth * 0.01,
     flexDirection: 'row'
   },
   textHeaderNameStyle: {
@@ -235,7 +299,7 @@ const styles = StyleSheet.create({
   profileColourBar: {
     alignSelf: 'center',
     flexDirection: 'row',
-    height: '12%',
+    height: screenWidth * 0.08,
     width: '80%'
   },
   profileZeroBar: {
