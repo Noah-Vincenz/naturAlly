@@ -91,45 +91,42 @@ export function ProfileScreen({ route, navigation }) {
         </View>
       </View>
       <View style={styles.middleContainer}>
-        <View style={styles.profileSection}>
-          <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
           {timeHorizonScore == null || riskToleranceScore == null ? (
-              <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+            <View style={styles.profileSection}>
+              <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
+              <TouchableOpacity style={styles.assessButtonRiskProfile} onPress={() => navigation.navigate('Risk Profiling')}> 
                 <Text style={styles.assessButtonText}>Assess</Text>
               </TouchableOpacity>
-            ) : (
-              <View style={styles.riskProfileContainer}>
-                <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
-                <View style={styles.profileColourBarTop}>
-                  <View style={oneRiskOpaque ? [styles.profileOneRiskBar, styles.opaque] : styles.profileOneRiskBar}/>
-                  <View style={twoRiskOpaque ? [styles.profileTwoBar, styles.opaque] : styles.profileTwoBar}/>
-                  <View style={threeRiskOpaque ? [styles.profileThreeBar, styles.opaque] : styles.profileThreeBar}/>
-                  <View style={fourRiskOpaque ? [styles.profileFourBar, styles.opaque] : styles.profileFourBar}/>
-                  <View style={fiveRiskOpaque ? [styles.profileFiveRiskBar, styles.opaque] : styles.profileFiveRiskBar}/>
-                </View>
-                <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-                  <Text style={styles.assessButtonText}>Reassess</Text>
-                </TouchableOpacity>
+            </View>
+          ) : (
+            <View style={styles.profileSection}>
+              <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
+              <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
+              <View style={styles.profileColourBar}>
+                <View style={oneRiskOpaque ? [styles.profileOneRiskBar, styles.opaque] : styles.profileOneRiskBar}/>
+                <View style={twoRiskOpaque ? [styles.profileTwoBar, styles.opaque] : styles.profileTwoBar}/>
+                <View style={threeRiskOpaque ? [styles.profileThreeBar, styles.opaque] : styles.profileThreeBar}/>
+                <View style={fourRiskOpaque ? [styles.profileFourBar, styles.opaque] : styles.profileFourBar}/>
+                <View style={fiveRiskOpaque ? [styles.profileFiveRiskBar, styles.opaque] : styles.profileFiveRiskBar}/>
               </View>
+              <View style={styles.viewHeaderStyle}>
+                <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
+                <Text style={styles.textHeaderValueStyle}>6</Text>
+              </View>
+              <View style={styles.profileColourBar}>
+                <View style={zeroOpaque ? [styles.profileZeroBar, styles.opaque] : styles.profileZeroBar}/>
+                <View style={oneSrriOpaque ? [styles.profileOneSrriBar, styles.opaque] : styles.profileOneSrriBar}/>
+                <View style={twoSrriOpaque ? [styles.profileTwoBar, styles.opaque] : styles.profileTwoBar}/>
+                <View style={threeSrriOpaque ? [styles.profileThreeBar, styles.opaque] : styles.profileThreeBar}/>
+                <View style={fourSrriOpaque ? [styles.profileFourBar, styles.opaque] : styles.profileFourBar}/>
+                <View style={fiveSrriOpaque ? [styles.profileFiveSrriBar, styles.opaque] : styles.profileFiveSrriBar}/>
+                <View style={sixOpaque ? [styles.profileSixBar, styles.opaque] : styles.profileSixBar}/>
+              </View>
+              <TouchableOpacity style={styles.assessButtonRiskProfile} onPress={() => navigation.navigate('Risk Profiling')}> 
+                <Text style={styles.assessButtonText}>Reassess</Text>
+              </TouchableOpacity>
+            </View>
           )}
-        </View>
-        {timeHorizonScore != null && riskToleranceScore != null && (
-          <View style={styles.profileSection}>
-            <View style={styles.viewHeaderStyle}>
-              <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
-              <Text style={styles.textHeaderValueStyle}>6</Text>
-            </View>
-            <View style={styles.profileColourBarMiddle}>
-              <View style={zeroOpaque ? [styles.profileZeroBar, styles.opaque] : styles.profileZeroBar}/>
-              <View style={oneSrriOpaque ? [styles.profileOneSrriBar, styles.opaque] : styles.profileOneSrriBar}/>
-              <View style={twoSrriOpaque ? [styles.profileTwoBar, styles.opaque] : styles.profileTwoBar}/>
-              <View style={threeSrriOpaque ? [styles.profileThreeBar, styles.opaque] : styles.profileThreeBar}/>
-              <View style={fourSrriOpaque ? [styles.profileFourBar, styles.opaque] : styles.profileFourBar}/>
-              <View style={fiveSrriOpaque ? [styles.profileFiveSrriBar, styles.opaque] : styles.profileFiveSrriBar}/>
-              <View style={sixOpaque ? [styles.profileSixBar, styles.opaque] : styles.profileSixBar}/>
-            </View>
-          </View>
-        )}
         <View style={styles.profileSection}>
           <View style={styles.viewHeaderStyle}>
             <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
@@ -153,7 +150,7 @@ const getRiskProfileName = (number) => {
 
 const styles = StyleSheet.create({
   container: {
-      flex: 1,
+    flex: 1,
   },
   topContainer: {
     width: '100%',
@@ -198,15 +195,24 @@ const styles = StyleSheet.create({
     padding: '2%',
   },
   profileSection: {
-    height: '30%'
+    borderColor: GREY_DARK,
+    borderBottomWidth: 1,
+    paddingBottom: 0
+  },
+  assessButtonRiskProfile: {
+    alignSelf: 'center',
+    borderRadius: 10,
+    width: '60%',
+    alignItems: 'center',
+    marginVertical: '4%',
+    marginBottom: '-8%'
   },
   assessButton: {
     alignSelf: 'center',
     borderRadius: 10,
     width: '60%',
-    alignContent: 'center',
     alignItems: 'center',
-    marginTop: '5%'
+    marginVertical: '4%',
   },
   assessButtonText: {
     color: DARK_BACKGROUND,
@@ -217,28 +223,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   textHeaderNameStyle: {
-    fontSize: FONT_SIZE_STANDARD_LARGE
   },
   textHeaderValueStyle: {
     marginLeft: '2%',
-    fontSize: FONT_SIZE_STANDARD_LARGE,
     color: GREY_MEDIUM
   },
   textHeaderRiskProfileValueStyle: {
-    fontSize: FONT_SIZE_STANDARD_LARGE,
     color: GREY_MEDIUM,
     marginBottom: '2%'
   },
-  profileColourBarTop: {
+  profileColourBar: {
     alignSelf: 'center',
     flexDirection: 'row',
-    height: '20%',
-    width: '80%'
-  },
-  profileColourBarMiddle: {
-    alignSelf: 'center',
-    flexDirection: 'row',
-    height: '15%',
+    height: '12%',
     width: '80%'
   },
   profileZeroBar: {
