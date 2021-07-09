@@ -140,11 +140,12 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   }
 
   function getSymbolUrl() {
-    if (investorProfile == 1) return require('resources/img/green_profile_triangle.png');
-    else if (investorProfile == 2) return require('resources/img/blue_communication_square.png');
-    else if (investorProfile == 3) return require('resources/img/gold_impact_circle.png');
-    else if (investorProfile == 4) return require('resources/img/yellow_score_semicircle.png');
-    else return require('resources/img/orange_risk_triangle.png');
+    // if (investorProfile == 1) return require('resources/img/green_profile_triangle.png');
+    // else if (investorProfile == 2) return require('resources/img/blue_communication_square.png');
+    // else if (investorProfile == 3) return require('resources/img/gold_impact_circle.png');
+    // else if (investorProfile == 4) return require('resources/img/yellow_score_semicircle.png');
+    // else return require('resources/img/orange_risk_triangle.png');
+    return require('resources/img/orange_risk_triangle.png');
   }
 
   const getRiskProfileName = (number) => {
