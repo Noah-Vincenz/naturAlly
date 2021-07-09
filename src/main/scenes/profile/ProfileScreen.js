@@ -6,7 +6,7 @@ import { GREY_LIGHT, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils';
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
-import { BLUE_COMMUNICATION, DARK_BACKGROUND, GOLD_IMPACT, GREEN_PROFILE, GREY_DARK, GREY_EXTRA_DARK, GREY_EXTRA_DARK_2, GREY_MEDIUM, ORANGE_RISK, RED_FINANCE, YELLOW_SCORE } from '../../resources/styles/colours';
+import { BLUE_COMMUNICATION, DARK_BACKGROUND, GOLD_IMPACT, GREEN_PROFILE, GREY_DARK, GREY_EXTRA_DARK, GREY_EXTRA_DARK_2, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, ORANGE_RISK_NEXT_TO_SELECTED, ORANGE_RISK_UNSELECTED, RED_FINANCE, WHITE_DARK, YELLOW_SCORE } from '../../resources/styles/colours';
 import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative } from './util/RiskProfilingCalculation';
 import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import { Dimensions } from "react-native";
@@ -17,123 +17,123 @@ export function ProfileScreen({ route, navigation }) {
   // const { investorProfile } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
-  const [zeroOpaque, setZeroOpaque] = useState(true); // calculate SRRI
-  const [oneRiskOpaque, setOneRiskOpaque] = useState(false);
-  const [oneSrriOpaque, setOneSrriOpaque] = useState(true); // calculate SRRI
-  const [twoRiskOpaque, setTwoRiskOpaque] = useState(false);
-  const [twoSrriOpaque, setTwoSrriOpaque] = useState(true); // calculate SRRI
-  const [threeRiskOpaque, setThreeRiskOpaque] = useState(false);
-  const [threeSrriOpaque, setThreeSrriOpaque] = useState(true); // calculate SRRI
-  const [fourRiskOpaque, setFourRiskOpaque] = useState(false);
-  const [fourSrriOpaque, setFourSrriOpaque] = useState(true); // calculate SRRI
-  const [fiveRiskOpaque, setFiveRiskOpaque] = useState(false);
-  const [fiveSrriOpaque, setFiveSrriOpaque] = useState(false); // calculate SRRI
-  const [sixOpaque, setSixOpaque] = useState(true); // calculate SRRI
+  const [riskOneColourTone, setRiskOneColourTone] = useState(1);
+  const [riskTwoColourTone, setRiskTwoColourTone] = useState(1);
+  const [riskThreeColourTone, setRiskThreeColourTone] = useState(1);
+  const [riskFourColourTone, setRiskFourColourTone] = useState(1);
+  const [riskFiveColourTone, setRiskFiveColourTone] = useState(1);
+  const [srriZeroColourTone, setSrriZeroColourTone] = useState(1);
+  const [srriOneColourTone, setSrriOneColourTone] = useState(1);
+  const [srriTwoColourTone, setSrriTwoColourTone] = useState(1);
+  const [srriThreeColourTone, setSrriThreeColourTone] = useState(1);
+  const [srriFourColourTone, setSrriFourColourTone] = useState(1);
+  const [srriFiveColourTone, setSrriFiveColourTone] = useState(1);
+  const [srriSixColourTone, setSrriSixColourTone] = useState(1);
 
   useEffect(() => {
     getAsyncStorage('investorProfile')
     .then((investorProfileFromStorage) => {
       setInvestorProfile(investorProfileFromStorage);
       if (investorProfileFromStorage == 1) {
-        setOneRiskOpaque(false);
-        setTwoRiskOpaque(true);
-        setThreeRiskOpaque(true);
-        setFourRiskOpaque(true);
-        setFiveRiskOpaque(true);
+        setRiskOneColourTone(1);
+        setRiskTwoColourTone(2);
+        setRiskThreeColourTone(3);
+        setRiskFourColourTone(3);
+        setRiskFiveColourTone(3);
         setInvestorProfile(1);
       } else if (investorProfileFromStorage == 2) {
-        setOneRiskOpaque(true);
-        setTwoRiskOpaque(false);
-        setThreeRiskOpaque(true);
-        setFourRiskOpaque(true);
-        setFiveRiskOpaque(true);
+        setRiskOneColourTone(2);
+        setRiskTwoColourTone(1);
+        setRiskThreeColourTone(2);
+        setRiskFourColourTone(3);
+        setRiskFiveColourTone(3);
         setInvestorProfile(2);
       } else if (investorProfileFromStorage == 3) {
-        setOneRiskOpaque(true);
-        setTwoRiskOpaque(true);
-        setThreeRiskOpaque(false);
-        setFourRiskOpaque(true);
-        setFiveRiskOpaque(true);
+        setRiskOneColourTone(3);
+        setRiskTwoColourTone(2);
+        setRiskThreeColourTone(1);
+        setRiskFourColourTone(2);
+        setRiskFiveColourTone(3);
         setInvestorProfile(3);
       } else if (investorProfileFromStorage == 4) { 
-        setOneRiskOpaque(true);
-        setTwoRiskOpaque(true);
-        setThreeRiskOpaque(true);
-        setFourRiskOpaque(false);
-        setFiveRiskOpaque(true);
+        setRiskOneColourTone(3);
+        setRiskTwoColourTone(3);
+        setRiskThreeColourTone(2);
+        setRiskFourColourTone(1);
+        setRiskFiveColourTone(2);
         setInvestorProfile(4);
       } else if (investorProfileFromStorage != null) {
-        setOneRiskOpaque(true);
-        setTwoRiskOpaque(true);
-        setThreeRiskOpaque(true);
-        setFourRiskOpaque(true);
-        setFiveRiskOpaque(false);
+        setRiskOneColourTone(3);
+        setRiskTwoColourTone(3);
+        setRiskThreeColourTone(3);
+        setRiskFourColourTone(2);
+        setRiskFiveColourTone(1);
         setInvestorProfile(5);
       }
       getAsyncStorage('srriProfile')
       .then((srriProfileFromStorage) => {
         if (srriProfileFromStorage == 0) {
-          setZeroOpaque(false);
-          setOneSrriOpaque(true);
-          setTwoSrriOpaque(true);
-          setThreeSrriOpaque(true);
-          setFourSrriOpaque(true);
-          setFiveSrriOpaque(true);
-          setSixOpaque(true);
+          setSrriZeroColourTone(1);
+          setSrriOneColourTone(2);
+          setSrriTwoColourTone(3);
+          setSrriThreeColourTone(3);
+          setSrriFourColourTone(3);
+          setSrriFiveColourTone(3);
+          setSrriSixColourTone(3);
           setSrriProfile(0);
         } else if (srriProfileFromStorage == 1) {
-          setZeroOpaque(true);
-          setOneSrriOpaque(false);
-          setTwoSrriOpaque(true);
-          setThreeSrriOpaque(true);
-          setFourSrriOpaque(true);
-          setFiveSrriOpaque(true);
-          setSixOpaque(true);
+          setSrriZeroColourTone(2);
+          setSrriOneColourTone(1);
+          setSrriTwoColourTone(2);
+          setSrriThreeColourTone(3);
+          setSrriFourColourTone(3);
+          setSrriFiveColourTone(3);
+          setSrriSixColourTone(3);
           setSrriProfile(1);
         } else if (srriProfileFromStorage == 2) {
-          setZeroOpaque(true);
-          setOneSrriOpaque(true);
-          setTwoSrriOpaque(false);
-          setThreeSrriOpaque(true);
-          setFourSrriOpaque(true);
-          setFiveSrriOpaque(true);
-          setSixOpaque(true);
+          setSrriZeroColourTone(3);
+          setSrriOneColourTone(2);
+          setSrriTwoColourTone(1);
+          setSrriThreeColourTone(1);
+          setSrriFourColourTone(3);
+          setSrriFiveColourTone(3);
+          setSrriSixColourTone(3);
           setSrriProfile(2);
         } else if (srriProfileFromStorage == 3) { 
-          setZeroOpaque(true);
-          setOneSrriOpaque(true);
-          setTwoSrriOpaque(true);
-          setThreeSrriOpaque(false);
-          setFourSrriOpaque(true);
-          setFiveSrriOpaque(true);
-          setSixOpaque(true);
+          setSrriZeroColourTone(3);
+          setSrriOneColourTone(3);
+          setSrriTwoColourTone(2);
+          setSrriThreeColourTone(1);
+          setSrriFourColourTone(2);
+          setSrriFiveColourTone(3);
+          setSrriSixColourTone(3);
           setSrriProfile(3);
         } else if (srriProfileFromStorage == 4) { 
-          setZeroOpaque(true);
-          setOneSrriOpaque(true);
-          setTwoSrriOpaque(true);
-          setThreeSrriOpaque(true);
-          setFourSrriOpaque(false);
-          setFiveSrriOpaque(true);
-          setSixOpaque(true);
+          setSrriZeroColourTone(3);
+          setSrriOneColourTone(3);
+          setSrriTwoColourTone(3);
+          setSrriThreeColourTone(2);
+          setSrriFourColourTone(1);
+          setSrriFiveColourTone(2);
+          setSrriSixColourTone(3);
           setSrriProfile(4);
         } else if (srriProfileFromStorage == 5) { 
-          setZeroOpaque(true);
-          setOneSrriOpaque(true);
-          setTwoSrriOpaque(true);
-          setThreeSrriOpaque(true);
-          setFourSrriOpaque(true);
-          setFiveSrriOpaque(false);
-          setSixOpaque(true);
+          setSrriZeroColourTone(3);
+          setSrriOneColourTone(3);
+          setSrriTwoColourTone(3);
+          setSrriThreeColourTone(3);
+          setSrriFourColourTone(2);
+          setSrriFiveColourTone(1);
+          setSrriSixColourTone(2);
           setSrriProfile(5);
         } else if (srriProfileFromStorage != null) { 
-          setZeroOpaque(true);
-          setOneSrriOpaque(true);
-          setTwoSrriOpaque(true);
-          setThreeSrriOpaque(true);
-          setFourSrriOpaque(true);
-          setFiveSrriOpaque(true);
-          setSixOpaque(false);
+          setSrriZeroColourTone(3);
+          setSrriOneColourTone(3);
+          setSrriTwoColourTone(3);
+          setSrriThreeColourTone(3);
+          setSrriFourColourTone(3);
+          setSrriFiveColourTone(2);
+          setSrriSixColourTone(1);
           setSrriProfile(6);
         }
       });
@@ -175,24 +175,24 @@ export function ProfileScreen({ route, navigation }) {
               </View>
               <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
               <View style={styles.profileColourBar}>
-                <View style={oneRiskOpaque ? [styles.profileOneRiskBar, styles.opaque] : styles.profileOneRiskBar}/>
-                <View style={twoRiskOpaque ? [styles.profileTwoBar, styles.opaque] : styles.profileTwoBar}/>
-                <View style={threeRiskOpaque ? [styles.profileThreeBar, styles.opaque] : styles.profileThreeBar}/>
-                <View style={fourRiskOpaque ? [styles.profileFourBar, styles.opaque] : styles.profileFourBar}/>
-                <View style={fiveRiskOpaque ? [styles.profileFiveRiskBar, styles.opaque] : styles.profileFiveRiskBar}/>
+                <View style={[styles.profileOneRiskBar, riskOneColourTone == 1 && styles.selected, riskOneColourTone == 2 && styles.nextToSelected, riskOneColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileTwoBar, riskTwoColourTone == 1 && styles.selected, riskTwoColourTone == 2 && styles.nextToSelected, riskTwoColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileThreeBar, riskThreeColourTone == 1 && styles.selected, riskThreeColourTone == 2 && styles.nextToSelected, riskThreeColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileFourBar, riskFourColourTone == 1 && styles.selected, riskFourColourTone == 2 && styles.nextToSelected, riskFourColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileFiveRiskBar, riskFiveColourTone == 1 && styles.selected, riskFiveColourTone == 2 && styles.nextToSelected, riskFiveColourTone == 3 && styles.unselected]}/>
               </View>
               <View style={styles.viewHeaderStyle}>
                 <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
                 <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
               </View>
               <View style={styles.profileColourBar}>
-                <View style={zeroOpaque ? [styles.profileZeroBar, styles.opaque] : styles.profileZeroBar}/>
-                <View style={oneSrriOpaque ? [styles.profileOneSrriBar, styles.opaque] : styles.profileOneSrriBar}/>
-                <View style={twoSrriOpaque ? [styles.profileTwoBar, styles.opaque] : styles.profileTwoBar}/>
-                <View style={threeSrriOpaque ? [styles.profileThreeBar, styles.opaque] : styles.profileThreeBar}/>
-                <View style={fourSrriOpaque ? [styles.profileFourBar, styles.opaque] : styles.profileFourBar}/>
-                <View style={fiveSrriOpaque ? [styles.profileFiveSrriBar, styles.opaque] : styles.profileFiveSrriBar}/>
-                <View style={sixOpaque ? [styles.profileSixBar, styles.opaque] : styles.profileSixBar}/>
+                <View style={[styles.profileZeroBar, srriZeroColourTone == 1 && styles.selected, srriZeroColourTone == 2 && styles.nextToSelected, srriZeroColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileOneSrriBar, srriOneColourTone == 1 && styles.selected, srriOneColourTone == 2 && styles.nextToSelected, srriOneColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileTwoBar, srriTwoColourTone == 1 && styles.selected, srriTwoColourTone == 2 && styles.nextToSelected, srriTwoColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileThreeBar, srriThreeColourTone == 1 && styles.selected, srriThreeColourTone == 2 && styles.nextToSelected, srriThreeColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileFourBar, srriFourColourTone == 1 && styles.selected, srriFourColourTone == 2 && styles.nextToSelected, srriFourColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileFiveSrriBar, srriFiveColourTone == 1 && styles.selected, srriFiveColourTone == 2 && styles.nextToSelected, srriFiveColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileSixBar, srriSixColourTone == 1 && styles.selected, srriSixColourTone == 2 && styles.nextToSelected, srriSixColourTone == 3 && styles.unselected]}/>
               </View>
               <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
                 <Text style={styles.assessButtonText}>Reassess</Text>
@@ -303,50 +303,75 @@ const styles = StyleSheet.create({
     width: '80%'
   },
   profileZeroBar: {
-    backgroundColor: GREEN_TARGETS,
     flex: 1,
     borderTopLeftRadius: 15,
-    borderBottomLeftRadius: 15
+    borderBottomLeftRadius: 15,
+    borderRightWidth: 1,
+    borderRightColor: DARK_BACKGROUND
   },
   profileOneRiskBar: {
-    backgroundColor: GREEN_PROFILE,
     flex: 1,
     borderTopLeftRadius: 15,
-    borderBottomLeftRadius: 15
+    borderBottomLeftRadius: 15,
+    borderRightWidth: 1,
+    borderRightColor: DARK_BACKGROUND
   },
   profileOneSrriBar: {
-    backgroundColor: GREEN_PROFILE,
-    flex: 1
+    flex: 1,
+    borderRightWidth: 1,
+    borderRightColor: DARK_BACKGROUND,
+    borderLeftWidth: 1,
+    borderLeftColor: DARK_BACKGROUND
   },
   profileTwoBar: {
-    backgroundColor: BLUE_COMMUNICATION,
-    flex: 1
+    flex: 1,
+    borderRightWidth: 1,
+    borderRightColor: DARK_BACKGROUND,
+    borderLeftWidth: 1,
+    borderLeftColor: DARK_BACKGROUND
   },
   profileThreeBar: {
-    backgroundColor: GOLD_IMPACT,
-    flex: 1
+    flex: 1,
+    borderRightWidth: 1,
+    borderRightColor: DARK_BACKGROUND,
+    borderLeftWidth: 1,
+    borderLeftColor: DARK_BACKGROUND
   },
   profileFourBar: {
-    backgroundColor: YELLOW_SCORE,
     flex: 1,
+    borderRightWidth: 1,
+    borderRightColor: DARK_BACKGROUND,
+    borderLeftWidth: 1,
+    borderLeftColor: DARK_BACKGROUND
   },
   profileFiveRiskBar: {
-    backgroundColor: ORANGE_RISK,
     flex: 1,
     borderTopRightRadius: 15,
-    borderBottomRightRadius: 15
+    borderBottomRightRadius: 15,
+    borderLeftWidth: 1,
+    borderLeftColor: DARK_BACKGROUND
   },
   profileFiveSrriBar: {
-    backgroundColor: ORANGE_RISK,
     flex: 1,
+    borderRightWidth: 1,
+    borderRightColor: DARK_BACKGROUND,
+    borderLeftWidth: 1,
+    borderLeftColor: DARK_BACKGROUND
   },
   profileSixBar: {
-    backgroundColor: RED_FINANCE,
     flex: 1,
     borderTopRightRadius: 15,
-    borderBottomRightRadius: 15
+    borderBottomRightRadius: 15,
+    borderLeftWidth: 1,
+    borderLeftColor: DARK_BACKGROUND
   },
-  opaque: {
-    opacity: 0.15
+  selected: {
+    backgroundColor: ORANGE_RISK
+  },
+  nextToSelected: {
+    backgroundColor: ORANGE_RISK_NEXT_TO_SELECTED
+  },
+  unselected: {
+    backgroundColor: ORANGE_RISK_UNSELECTED
   }
 });
