@@ -140,6 +140,15 @@ export function ProfileScreen({ route, navigation }) {
     }); 
   });
 
+  function getSymbolUrl() {
+    // if (investorProfile == 1) return require('resources/img/green_profile_triangle.png');
+    // else if (investorProfile == 2) return require('resources/img/blue_communication_square.png');
+    // else if (investorProfile == 3) return require('resources/img/gold_impact_circle.png');
+    // else if (investorProfile == 4) return require('resources/img/yellow_score_semicircle.png');
+    // else return require('resources/img/orange_risk_triangle.png');
+    return require('resources/img/orange_risk_triangle.png');
+  }
+
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
     <View style={styles.container}>
@@ -154,6 +163,14 @@ export function ProfileScreen({ route, navigation }) {
           <Text style={styles.name}>Max Mustermann</Text>
           <Text style={styles.job}>Software Engineer</Text>
         </View>
+        {investorProfile != null && (
+          <View style={styles.symbolPictureContainer}> 
+            <Image
+              source={getSymbolUrl()}
+              style={styles.symbolPictureImg}
+            />
+          </View>
+        )}
       </View>
       <View style={styles.middleContainer}>
           {investorProfile == null || srriProfile == null ? (
@@ -259,6 +276,18 @@ const styles = StyleSheet.create({
   job: {
     color: GREY_MEDIUM,
     fontSize: FONT_SIZE_STANDARD_SMALL
+  },
+  symbolPictureContainer: {
+    flex: 1,
+    backgroundColor: 'transparent',
+    height: '70%',
+    marginRight: '2%'
+  },
+  symbolPictureImg: {
+    flex: 1,
+    width: null,
+    height: null,
+    resizeMode: 'contain',
   },
   riskProfile: {
     color: GREY_LIGHT,
