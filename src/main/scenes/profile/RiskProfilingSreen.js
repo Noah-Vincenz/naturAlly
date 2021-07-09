@@ -1,10 +1,6 @@
 import React, { useState, useEffect, useCallback, useReducer } from 'react';
 import { StyleSheet, Text, View, ScrollView, Image, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
-import { WHITE, SECONDARY, GREEN_TARGETS } from 'resources/styles/colours'
-import { GREY_LIGHT, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
-import { getAsyncStorage } from 'src/util/StorageHelper';
-import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils';
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons';
