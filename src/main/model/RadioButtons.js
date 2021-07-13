@@ -8,12 +8,12 @@ import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 export const RadioButtonWithText = ({ onPress, selected, children }) => {
     return (
         <View style={styles.radioButtonContainer}>
-        <TouchableOpacity onPress={onPress} style={styles.radioButton}>
-            {selected ? <View style={styles.radioButtonIcon} /> : null}
-        </TouchableOpacity>
-        <TouchableOpacity onPress={onPress}>
-            <Text style={styles.radioButtonText}>{children}</Text>
-        </TouchableOpacity>
+            <TouchableOpacity onPress={onPress} style={styles.radioButton}>
+                {selected ? <View style={styles.radioButtonIcon} /> : null}
+            </TouchableOpacity>
+            <TouchableOpacity onPress={onPress} style={styles.radioButtonTextButton}>
+                <Text style={styles.radioButtonText}>{children}</Text>
+            </TouchableOpacity>
         </View>
     );
 };
@@ -53,10 +53,13 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         backgroundColor: ORANGE_RISK
     },
+    radioButtonTextButton: {
+        flex: 1, 
+    },
     radioButtonText: {
         backgroundColor: GREY_EXTRA_DARK,
-        paddingLeft: '3%',
-        fontSize: FONT_SIZE_STANDARD_SMALL
+        paddingLeft: '2.5%',
+        fontSize: FONT_SIZE_STANDARD_SMALL,
     },
     tableRadioButtonContainer: {
         width: '100%',

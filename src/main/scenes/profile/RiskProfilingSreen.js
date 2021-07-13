@@ -115,17 +115,8 @@ export function RiskProfilingScreen({ navigation }) {
       {questionTwoOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
-            // onRadioBtnClick(item, questionTwoOptionsList, setQuestionTwoOptionsList, setQuestionTwoPoints);
-            let updatedState = questionTwoOptionsList.map((it) =>
-            it.id === item.id
-                ? { ...it, selected: true }
-                : { ...it, selected: false }
-            );
-            setQuestionTwoOptionsList(updatedState);
-            setQuestionTwoPoints(item.points);
+            onRadioBtnClick(item, questionTwoOptionsList, setQuestionTwoOptionsList, setQuestionTwoPoints);
             updateRiskToleranceDisabled(item.points, questionOnePoints);
-            console.log(`+questionOnePoints ${questionOnePoints}`);
-            console.log(`+questionTwoPoints ${questionTwoPoints}`);
           }}
           selected={item.selected}
           key={item.id}

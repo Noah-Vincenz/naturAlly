@@ -220,7 +220,7 @@ export function ProfileScreen({ route, navigation }) {
             <View style={styles.viewHeaderStyle}>
               <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
             </View>
-            <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+            <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
               <Text style={styles.assessButtonText}>Assess</Text>
             </TouchableOpacity>
           </View>
