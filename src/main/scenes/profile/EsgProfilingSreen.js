@@ -17,8 +17,7 @@ export function EsgProfilingScreen({ navigation }) {
   const [questionFourPoints, setQuestionFourPoints] = useState(null);
   const [questionFourOptionsList, setQuestionFourOptionsList] = useState(questionFourOptions);
   const [doneDisabled, setDoneDisabled] = useState(true);
-  const [timeHorizonScore, setTimeHorizonScore] =  useState(null);
-  const [riskToleranceScore, setRiskToleranceScore] =  useState(null);
+  const [overallPoints, setOverallPoints] =  useState(0);
 
   const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
     if (item.selected) {
@@ -46,6 +45,9 @@ export function EsgProfilingScreen({ navigation }) {
     console.log('done disabled?');
     console.log(questionTwoPoints == null || questionFourPoints == null);
     setDoneDisabled(questionTwoPoints == null || questionFourPoints == null);
+    if (questionTwoPoints != null && questionFourPoints != null) {
+      setOverallPoints(questionOnePoints + questionTwoPoints + questionThreePoints + questionFourPoints);
+    }
   }, [questionOnePoints, questionTwoPoints, questionThreePoints, questionFourPoints]);
 
   return (
@@ -99,9 +101,8 @@ export function EsgProfilingScreen({ navigation }) {
         </RadioButtonWithText>
       ))}
       <TouchableOpacity style={doneDisabled ? styles.doneButtonDisabled : styles.doneButtonEnabled} disabled={doneDisabled} onPress={() => {
-        navigation.navigate('Risk Profiling Outcome', {
-          timeHorizonScore: timeHorizonScore,
-          riskToleranceScore: riskToleranceScore
+        navigation.navigate('ESG Profiling Outcome', {
+          esgScore: overallPoints
         })
       }}>
         <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>Done</Text>
