@@ -17,6 +17,8 @@ export function ProfileScreen({ route, navigation }) {
   // const { investorProfile } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
+  const [esgProfilePoints, setEsgProfilePoints] = useState(null);
+  const [esgProfileMeaning, setEsgProfileMeaning] = useState(null);
   const [riskOneColourTone, setRiskOneColourTone] = useState(1);
   const [riskTwoColourTone, setRiskTwoColourTone] = useState(1);
   const [riskThreeColourTone, setRiskThreeColourTone] = useState(1);
@@ -137,6 +139,14 @@ export function ProfileScreen({ route, navigation }) {
           setSrriProfile(6);
         }
       });
+      getAsyncStorage('esgProfilePoints')
+      .then((esgProfilePointsFromStorage) => {
+        setEsgProfilePoints(esgProfilePointsFromStorage);
+        getAsyncStorage('esgProfileMeaning')
+        .then((esgProfileMeaningFromStorage) => {
+          setEsgProfileMeaning(esgProfileMeaningFromStorage);
+        });
+      });
     }); 
   });
 
@@ -216,14 +226,26 @@ export function ProfileScreen({ route, navigation }) {
               </TouchableOpacity>
             </View>
           )}
-          <View style={styles.profileSection}>
-            <View style={styles.viewHeaderStyle}>
-              <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
+          {esgProfilePoints == null || esgProfileMeaning == null ? (
+            <View style={styles.profileSection}>
+              <View style={styles.viewHeaderStyle}>
+                <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
+              </View>
+              <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
+                <Text style={styles.assessButtonText}>Assess</Text>
+              </TouchableOpacity>
             </View>
-            <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
-              <Text style={styles.assessButtonText}>Assess</Text>
-            </TouchableOpacity>
-          </View>
+          ) : (
+            <View style={styles.profileSection}>
+              <View style={styles.viewHeaderStyle}>
+                <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
+                <Text style={styles.textHeaderValueStyle}>{esgProfilePoints} - {esgProfileMeaning}</Text>
+              </View>
+              <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
+                <Text style={styles.assessButtonText}>Reassess</Text>
+              </TouchableOpacity>
+            </View>
+          )}
       </View>
     </View>
   );
