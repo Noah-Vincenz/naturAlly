@@ -22,7 +22,8 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   const [srriFourColourTone, setSrriFourColourTone] = useState(1);
   const [srriFiveColourTone, setSrriFiveColourTone] = useState(1);
   const [srriSixColourTone, setSrriSixColourTone] = useState(1);
-  
+  const [symbol, setSymbol] = useState(null);
+
   console.log(`timeHorizonScore = ${timeHorizonScore}`);
   console.log(`riskToleranceScore = ${riskToleranceScore}`);
   
@@ -34,6 +35,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setRiskFourColourTone(3);
       setRiskFiveColourTone(3);
       setInvestorProfile(1);
+      setSymbol(require('resources/img/formen/risiko/dreieck-originalorange.png'));
     } else if (isModeratelyConservative(timeHorizonScore, riskToleranceScore)) {
       setRiskOneColourTone(2);
       setRiskTwoColourTone(1);
@@ -41,6 +43,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setRiskFourColourTone(3);
       setRiskFiveColourTone(3);
       setInvestorProfile(2);
+      setSymbol(require('resources/img/formen/risiko/kreis-originalorange.png'));
     } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
       setRiskOneColourTone(3);
       setRiskTwoColourTone(2);
@@ -48,6 +51,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setRiskFourColourTone(2);
       setRiskFiveColourTone(3);
       setInvestorProfile(3);
+      setSymbol(require('resources/img/formen/risiko/parallelogramm-originalorange.png'));
     } else if (isModeratelyAggressive(timeHorizonScore, riskToleranceScore)) { 
       setRiskOneColourTone(3);
       setRiskTwoColourTone(3);
@@ -55,6 +59,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setRiskFourColourTone(1);
       setRiskFiveColourTone(2);
       setInvestorProfile(4);
+      setSymbol(require('resources/img/formen/risiko/quadrat-originalorange.png'));
     } else { 
       setRiskOneColourTone(3);
       setRiskTwoColourTone(3);
@@ -62,8 +67,8 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setRiskFourColourTone(2);
       setRiskFiveColourTone(1);
       setInvestorProfile(5);
+      setSymbol(require('resources/img/formen/risiko/rechtwinkel-dreieck-originalorange.png'));
     }
-    setAsyncStorage('investorProfile', investorProfile)
     if (isSrri0(timeHorizonScore, riskToleranceScore)) {
       setSrriZeroColourTone(1);
       setSrriOneColourTone(2);
@@ -128,7 +133,16 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
       setSrriSixColourTone(1);
       setSrriProfile(6);
     }
-    setAsyncStorage('srriProfile', srriProfile)
+    setAsyncStorage('investorProfile', investorProfile)
+    .then(_ => {
+      setAsyncStorage('srriProfile', srriProfile)
+      .then(_ => {
+        setAsyncStorage('symbol', symbol)
+        .then(_ => {
+          return;
+        });
+      });
+    });
   });
   
   const getDescription = (profile) => {
@@ -137,15 +151,6 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
     else if (profile == 3) return 'For long-term investors who don’t need current income and want some growth potential. Likely to entail some fluctuations in value, but presents less volatility than the overall equity market.';
     else if (profile == 4) return 'For long-term investors who want good growth potential and don’t need current income. Entails a fair amount of volatility, but not as much as a portfolio invested exclusively in equities.';
     else return 'For long-term investors who want high growth potential and don’t need current income. May entail substantial year-to-year volatility in value in exchange for potentially high long-term returns.';
-  }
-
-  function getSymbolUrl() {
-    // if (investorProfile == 1) return require('resources/img/green_profile_triangle.png');
-    // else if (investorProfile == 2) return require('resources/img/blue_communication_square.png');
-    // else if (investorProfile == 3) return require('resources/img/gold_impact_circle.png');
-    // else if (investorProfile == 4) return require('resources/img/yellow_score_semicircle.png');
-    // else return require('resources/img/orange_risk_triangle.png');
-    return require('resources/img/orange_risk_triangle.png');
   }
 
   const getRiskProfileName = (number) => {
@@ -163,14 +168,12 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
           <Text style={styles.textStyle}>Congratulations! You have successfully assessed your risk profile:</Text>
           <View style={styles.symbolPictureContainer}> 
             <Image
-              source={getSymbolUrl()}
+              source={symbol}
               style={styles.symbolPictureImg}
             />
           </View>
-          {/* <View style={styles.viewHeaderStyle}> */}
-            <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
-            <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
-          {/* </View> */}
+          <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
+          <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
           <View style={styles.profileColourBar}>
             <View style={[styles.profileOneRiskBar, riskOneColourTone == 1 && styles.selected, riskOneColourTone == 2 && styles.nextToSelected, riskOneColourTone == 3 && styles.unselected]}/>
             <View style={[styles.profileTwoBar, riskTwoColourTone == 1 && styles.selected, riskTwoColourTone == 2 && styles.nextToSelected, riskTwoColourTone == 3 && styles.unselected]}/>

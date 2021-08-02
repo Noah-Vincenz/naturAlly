@@ -31,10 +31,16 @@ export function ProfileScreen({ route, navigation }) {
   const [srriFourColourTone, setSrriFourColourTone] = useState(1);
   const [srriFiveColourTone, setSrriFiveColourTone] = useState(1);
   const [srriSixColourTone, setSrriSixColourTone] = useState(1);
+  const [esgOneColourTone, setEsgOneColourTone] = useState(1);
+  const [esgTwoColourTone, setEsgTwoColourTone] = useState(1);
+  const [esgThreeColourTone, setEsgThreeColourTone] = useState(1);
+  const [esgFourColourTone, setEsgFourColourTone] = useState(1);
+  const [symbol, setSymbol] = useState('');
 
   useEffect(() => {
     getAsyncStorage('investorProfile')
     .then((investorProfileFromStorage) => {
+      setInvestorProfile(investorProfileFromStorage);
       setInvestorProfile(investorProfileFromStorage);
       if (investorProfileFromStorage == 1) {
         setRiskOneColourTone(1);
@@ -42,38 +48,34 @@ export function ProfileScreen({ route, navigation }) {
         setRiskThreeColourTone(3);
         setRiskFourColourTone(3);
         setRiskFiveColourTone(3);
-        setInvestorProfile(1);
       } else if (investorProfileFromStorage == 2) {
         setRiskOneColourTone(2);
         setRiskTwoColourTone(1);
         setRiskThreeColourTone(2);
         setRiskFourColourTone(3);
         setRiskFiveColourTone(3);
-        setInvestorProfile(2);
       } else if (investorProfileFromStorage == 3) {
         setRiskOneColourTone(3);
         setRiskTwoColourTone(2);
         setRiskThreeColourTone(1);
         setRiskFourColourTone(2);
         setRiskFiveColourTone(3);
-        setInvestorProfile(3);
       } else if (investorProfileFromStorage == 4) { 
         setRiskOneColourTone(3);
         setRiskTwoColourTone(3);
         setRiskThreeColourTone(2);
         setRiskFourColourTone(1);
         setRiskFiveColourTone(2);
-        setInvestorProfile(4);
       } else if (investorProfileFromStorage != null) {
         setRiskOneColourTone(3);
         setRiskTwoColourTone(3);
         setRiskThreeColourTone(3);
         setRiskFourColourTone(2);
         setRiskFiveColourTone(1);
-        setInvestorProfile(5);
       }
       getAsyncStorage('srriProfile')
       .then((srriProfileFromStorage) => {
+        setSrriProfile(srriProfileFromStorage);
         if (srriProfileFromStorage == 0) {
           setSrriZeroColourTone(1);
           setSrriOneColourTone(2);
@@ -82,7 +84,6 @@ export function ProfileScreen({ route, navigation }) {
           setSrriFourColourTone(3);
           setSrriFiveColourTone(3);
           setSrriSixColourTone(3);
-          setSrriProfile(0);
         } else if (srriProfileFromStorage == 1) {
           setSrriZeroColourTone(2);
           setSrriOneColourTone(1);
@@ -91,7 +92,6 @@ export function ProfileScreen({ route, navigation }) {
           setSrriFourColourTone(3);
           setSrriFiveColourTone(3);
           setSrriSixColourTone(3);
-          setSrriProfile(1);
         } else if (srriProfileFromStorage == 2) {
           setSrriZeroColourTone(3);
           setSrriOneColourTone(2);
@@ -100,7 +100,6 @@ export function ProfileScreen({ route, navigation }) {
           setSrriFourColourTone(3);
           setSrriFiveColourTone(3);
           setSrriSixColourTone(3);
-          setSrriProfile(2);
         } else if (srriProfileFromStorage == 3) { 
           setSrriZeroColourTone(3);
           setSrriOneColourTone(3);
@@ -109,7 +108,6 @@ export function ProfileScreen({ route, navigation }) {
           setSrriFourColourTone(2);
           setSrriFiveColourTone(3);
           setSrriSixColourTone(3);
-          setSrriProfile(3);
         } else if (srriProfileFromStorage == 4) { 
           setSrriZeroColourTone(3);
           setSrriOneColourTone(3);
@@ -118,7 +116,6 @@ export function ProfileScreen({ route, navigation }) {
           setSrriFourColourTone(1);
           setSrriFiveColourTone(2);
           setSrriSixColourTone(3);
-          setSrriProfile(4);
         } else if (srriProfileFromStorage == 5) { 
           setSrriZeroColourTone(3);
           setSrriOneColourTone(3);
@@ -127,7 +124,6 @@ export function ProfileScreen({ route, navigation }) {
           setSrriFourColourTone(2);
           setSrriFiveColourTone(1);
           setSrriSixColourTone(2);
-          setSrriProfile(5);
         } else if (srriProfileFromStorage != null) { 
           setSrriZeroColourTone(3);
           setSrriOneColourTone(3);
@@ -136,28 +132,43 @@ export function ProfileScreen({ route, navigation }) {
           setSrriFourColourTone(3);
           setSrriFiveColourTone(2);
           setSrriSixColourTone(1);
-          setSrriProfile(6);
         }
-      });
-      getAsyncStorage('esgProfilePoints')
-      .then((esgProfilePointsFromStorage) => {
-        setEsgProfilePoints(esgProfilePointsFromStorage);
-        getAsyncStorage('esgProfileMeaning')
-        .then((esgProfileMeaningFromStorage) => {
-          setEsgProfileMeaning(esgProfileMeaningFromStorage);
+        getAsyncStorage('esgProfilePoints')
+        .then((esgProfilePointsFromStorage) => {
+          setEsgProfilePoints(esgProfilePointsFromStorage);
+          if (esgProfilePointsFromStorage == 1) {
+            setEsgOneColourTone(1);
+            setEsgTwoColourTone(2);
+            setEsgThreeColourTone(3);
+            setEsgFourColourTone(3);
+          } else if (esgProfilePointsFromStorage == 2) {
+            setEsgOneColourTone(2);
+            setEsgTwoColourTone(1);
+            setEsgThreeColourTone(2);
+            setEsgFourColourTone(3);
+          } else if (esgProfilePointsFromStorage == 3) {
+            setEsgOneColourTone(3);
+            setEsgTwoColourTone(2);
+            setEsgThreeColourTone(1);
+            setEsgFourColourTone(2);
+          } else if (investorProfileFromStorage != null) {
+            setEsgOneColourTone(3);
+            setEsgTwoColourTone(3);
+            setEsgThreeColourTone(3);
+            setEsgFourColourTone(2);
+          }
+          getAsyncStorage('esgProfileMeaning')
+          .then((esgProfileMeaningFromStorage) => {
+            setEsgProfileMeaning(esgProfileMeaningFromStorage);
+            getAsyncStorage('symbol')
+            .then((symbolFromStorage) => {
+              setSymbol(symbolFromStorage);
+            });
+          });
         });
       });
     }); 
   });
-
-  function getSymbolUrl() {
-    // if (investorProfile == 1) return require('resources/img/green_profile_triangle.png');
-    // else if (investorProfile == 2) return require('resources/img/blue_communication_square.png');
-    // else if (investorProfile == 3) return require('resources/img/gold_impact_circle.png');
-    // else if (investorProfile == 4) return require('resources/img/yellow_score_semicircle.png');
-    // else return require('resources/img/orange_risk_triangle.png');
-    return require('resources/img/orange_risk_triangle.png');
-  }
 
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
@@ -176,7 +187,7 @@ export function ProfileScreen({ route, navigation }) {
         {investorProfile != null && (
           <View style={styles.symbolPictureContainer}> 
             <Image
-              source={getSymbolUrl()}
+              source={symbol}
               style={styles.symbolPictureImg}
             />
           </View>
@@ -240,6 +251,12 @@ export function ProfileScreen({ route, navigation }) {
               <View style={styles.viewHeaderStyle}>
                 <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
                 <Text style={styles.textHeaderValueStyle}>{esgProfilePoints} - {esgProfileMeaning}</Text>
+              </View>
+              <View style={styles.profileColourBar}>
+                <View style={[styles.profileZeroBar, esgOneColourTone == 1 && styles.selected, esgOneColourTone == 2 && styles.nextToSelected, esgOneColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileOneSrriBar, esgTwoColourTone == 1 && styles.selected, esgTwoColourTone == 2 && styles.nextToSelected, esgTwoColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileTwoBar, esgThreeColourTone == 1 && styles.selected, esgThreeColourTone == 2 && styles.nextToSelected, esgThreeColourTone == 3 && styles.unselected]}/>
+                <View style={[styles.profileSixBar, esgFourColourTone == 1 && styles.selected, esgFourColourTone == 2 && styles.nextToSelected, esgFourColourTone == 3 && styles.unselected]}/>
               </View>
               <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
                 <Text style={styles.assessButtonText}>Reassess</Text>
