@@ -137,9 +137,12 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
     .then(_ => {
       setAsyncStorage('srriProfile', srriProfile)
       .then(_ => {
-        setAsyncStorage('symbol', symbol)
-        .then(_ => {
-          return;
+        getAsyncStorage('esgProfile')
+        .then((esgProfileFromStorage) => {
+          setSymbol(getSymbolUrl(investorProfile, esgProfileFromStorage))
+          .then(_ => {
+            return;
+          });
         });
       });
     });
