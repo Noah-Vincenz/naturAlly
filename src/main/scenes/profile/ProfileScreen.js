@@ -1,15 +1,13 @@
 import React, { useState, useEffect, useCallback, useReducer } from 'react';
 import { StyleSheet, Text, View, Image, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
-import { WHITE, SECONDARY, GREEN_TARGETS } from 'resources/styles/colours'
 import { GREY_LIGHT, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { getAsyncStorage } from 'src/util/StorageHelper';
-import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils';
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { BLUE_COMMUNICATION, DARK_BACKGROUND, GOLD_IMPACT, GREEN_PROFILE, GREY_DARK, GREY_EXTRA_DARK, GREY_EXTRA_DARK_2, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, ORANGE_RISK_NEXT_TO_SELECTED, ORANGE_RISK_UNSELECTED, RED_FINANCE, WHITE_DARK, YELLOW_SCORE } from '../../resources/styles/colours';
-import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative } from './util/RiskProfilingCalculation';
-import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import { Dimensions } from "react-native";
+import { getSymbolUrl } from './util/CalculationUtil'
+import { ProfileBar5, ProfileBar7 } from '../../model/ProfileBars';
 
 const screenWidth = Dimensions.get("window").width;
 
@@ -17,8 +15,7 @@ export function ProfileScreen({ route, navigation }) {
   // const { investorProfile } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
-  const [esgProfilePoints, setEsgProfilePoints] = useState(null);
-  const [esgProfileMeaning, setEsgProfileMeaning] = useState(null);
+  const [esgProfile, setEsgProfile] = useState(null);
   const [riskOneColourTone, setRiskOneColourTone] = useState(1);
   const [riskTwoColourTone, setRiskTwoColourTone] = useState(1);
   const [riskThreeColourTone, setRiskThreeColourTone] = useState(1);
@@ -31,11 +28,7 @@ export function ProfileScreen({ route, navigation }) {
   const [srriFourColourTone, setSrriFourColourTone] = useState(1);
   const [srriFiveColourTone, setSrriFiveColourTone] = useState(1);
   const [srriSixColourTone, setSrriSixColourTone] = useState(1);
-  const [esgOneColourTone, setEsgOneColourTone] = useState(1);
-  const [esgTwoColourTone, setEsgTwoColourTone] = useState(1);
-  const [esgThreeColourTone, setEsgThreeColourTone] = useState(1);
-  const [esgFourColourTone, setEsgFourColourTone] = useState(1);
-  const [symbol, setSymbol] = useState('');
+  const [symbol, setSymbol] = useState(null);
 
   useEffect(() => {
     getAsyncStorage('investorProfile')
@@ -133,38 +126,10 @@ export function ProfileScreen({ route, navigation }) {
           setSrriFiveColourTone(2);
           setSrriSixColourTone(1);
         }
-        getAsyncStorage('esgProfilePoints')
-        .then((esgProfilePointsFromStorage) => {
-          setEsgProfilePoints(esgProfilePointsFromStorage);
-          if (esgProfilePointsFromStorage == 1) {
-            setEsgOneColourTone(1);
-            setEsgTwoColourTone(2);
-            setEsgThreeColourTone(3);
-            setEsgFourColourTone(3);
-          } else if (esgProfilePointsFromStorage == 2) {
-            setEsgOneColourTone(2);
-            setEsgTwoColourTone(1);
-            setEsgThreeColourTone(2);
-            setEsgFourColourTone(3);
-          } else if (esgProfilePointsFromStorage == 3) {
-            setEsgOneColourTone(3);
-            setEsgTwoColourTone(2);
-            setEsgThreeColourTone(1);
-            setEsgFourColourTone(2);
-          } else if (investorProfileFromStorage != null) {
-            setEsgOneColourTone(3);
-            setEsgTwoColourTone(3);
-            setEsgThreeColourTone(3);
-            setEsgFourColourTone(2);
-          }
-          getAsyncStorage('esgProfileMeaning')
-          .then((esgProfileMeaningFromStorage) => {
-            setEsgProfileMeaning(esgProfileMeaningFromStorage);
-            getAsyncStorage('symbol')
-            .then((symbolFromStorage) => {
-              setSymbol(symbolFromStorage);
-            });
-          });
+        getAsyncStorage('esgProfile')
+        .then((esgProfileFromStorage) => {
+          setEsgProfile(esgProfileFromStorage);
+          setSymbol(getSymbolUrl(investorProfileFromStorage, esgProfileFromStorage));
         });
       });
     }); 
@@ -173,97 +138,95 @@ export function ProfileScreen({ route, navigation }) {
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
     <View style={styles.container}>
-      <View style={styles.topContainer}>
-        <TouchableOpacity style={styles.profilePictureContainer}> 
-          <Image
-            source={require('resources/img/profile-icon.png')}
-            style={styles.profilePictureImg}
-          />
-        </TouchableOpacity>
-        <View style={styles.nameContainer}>
-          <Text style={styles.name}>Max Mustermann</Text>
-          <Text style={styles.job}>Software Engineer</Text>
-        </View>
-        {investorProfile != null && (
-          <View style={styles.symbolPictureContainer}> 
-            <Image
-              source={symbol}
-              style={styles.symbolPictureImg}
-            />
+      {symbol == null ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
+        <View style={styles.container}>
+          <View style={styles.topContainer}>
+            <TouchableOpacity style={styles.profilePictureContainer}> 
+              <Image
+                source={require('resources/img/profile-icon.png')}
+                style={styles.profilePictureImg}
+              />
+            </TouchableOpacity>
+            <View style={styles.nameContainer}>
+              <Text style={styles.name}>Max Mustermann</Text>
+              <Text style={styles.job}>Software Engineer</Text>
+            </View>
+            {investorProfile != null && (
+              <View style={styles.symbolPictureContainer}> 
+                <Image
+                  source={symbol}
+                  style={styles.symbolPictureImg}
+                />
+              </View>
+            )}
           </View>
-        )}
-      </View>
-      <View style={styles.middleContainer}>
-          {investorProfile == null || srriProfile == null ? (
-            <View style={styles.profileSection}>
-              <View style={styles.viewHeaderStyle}>
-                <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
-              </View>
-              <View style={styles.viewHeaderStyle}>
-                <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
-              </View>
-              <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-                <Text style={styles.assessButtonText}>Assess</Text>
-              </TouchableOpacity>
-            </View>
-          ) : (
-            <View style={styles.profileSection}>
-              <View style={styles.viewHeaderStyle}>
-                <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
-              </View>
-              <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
-              <View style={styles.profileColourBar}>
-                <View style={[styles.profileOneRiskBar, riskOneColourTone == 1 && styles.selected, riskOneColourTone == 2 && styles.nextToSelected, riskOneColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileTwoBar, riskTwoColourTone == 1 && styles.selected, riskTwoColourTone == 2 && styles.nextToSelected, riskTwoColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileThreeBar, riskThreeColourTone == 1 && styles.selected, riskThreeColourTone == 2 && styles.nextToSelected, riskThreeColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileFourBar, riskFourColourTone == 1 && styles.selected, riskFourColourTone == 2 && styles.nextToSelected, riskFourColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileFiveRiskBar, riskFiveColourTone == 1 && styles.selected, riskFiveColourTone == 2 && styles.nextToSelected, riskFiveColourTone == 3 && styles.unselected]}/>
-              </View>
-              <View style={styles.viewHeaderStyle}>
-                <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
-                <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
-              </View>
-              <View style={styles.profileColourBar}>
-                <View style={[styles.profileZeroBar, srriZeroColourTone == 1 && styles.selected, srriZeroColourTone == 2 && styles.nextToSelected, srriZeroColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileOneSrriBar, srriOneColourTone == 1 && styles.selected, srriOneColourTone == 2 && styles.nextToSelected, srriOneColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileTwoBar, srriTwoColourTone == 1 && styles.selected, srriTwoColourTone == 2 && styles.nextToSelected, srriTwoColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileThreeBar, srriThreeColourTone == 1 && styles.selected, srriThreeColourTone == 2 && styles.nextToSelected, srriThreeColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileFourBar, srriFourColourTone == 1 && styles.selected, srriFourColourTone == 2 && styles.nextToSelected, srriFourColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileFiveSrriBar, srriFiveColourTone == 1 && styles.selected, srriFiveColourTone == 2 && styles.nextToSelected, srriFiveColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileSixBar, srriSixColourTone == 1 && styles.selected, srriSixColourTone == 2 && styles.nextToSelected, srriSixColourTone == 3 && styles.unselected]}/>
-              </View>
-              <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-                <Text style={styles.assessButtonText}>Reassess</Text>
-              </TouchableOpacity>
-            </View>
-          )}
-          {esgProfilePoints == null || esgProfileMeaning == null ? (
-            <View style={styles.profileSection}>
-              <View style={styles.viewHeaderStyle}>
-                <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
-              </View>
-              <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
-                <Text style={styles.assessButtonText}>Assess</Text>
-              </TouchableOpacity>
-            </View>
-          ) : (
-            <View style={styles.profileSection}>
-              <View style={styles.viewHeaderStyle}>
-                <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
-                <Text style={styles.textHeaderValueStyle}>{esgProfilePoints} - {esgProfileMeaning}</Text>
-              </View>
-              <View style={styles.profileColourBar}>
-                <View style={[styles.profileZeroBar, esgOneColourTone == 1 && styles.selected, esgOneColourTone == 2 && styles.nextToSelected, esgOneColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileOneSrriBar, esgTwoColourTone == 1 && styles.selected, esgTwoColourTone == 2 && styles.nextToSelected, esgTwoColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileTwoBar, esgThreeColourTone == 1 && styles.selected, esgThreeColourTone == 2 && styles.nextToSelected, esgThreeColourTone == 3 && styles.unselected]}/>
-                <View style={[styles.profileSixBar, esgFourColourTone == 1 && styles.selected, esgFourColourTone == 2 && styles.nextToSelected, esgFourColourTone == 3 && styles.unselected]}/>
-              </View>
-              <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
-                <Text style={styles.assessButtonText}>Reassess</Text>
-              </TouchableOpacity>
-            </View>
-          )}
-      </View>
+          <View style={styles.middleContainer}>
+              {investorProfile == null || srriProfile == null ? (
+                <View style={styles.profileSection}>
+                  <View style={styles.viewHeaderStyle}>
+                    <Text style={styles.textHeaderNameStyle}>Risiko Profil:</Text>
+                  </View>
+                  <View style={styles.viewHeaderStyle}>
+                    <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
+                  </View>
+                  <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+                    <Text style={styles.assessButtonText}>Errechne</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : (
+                <View style={styles.profileSection}>
+                  <View style={styles.viewHeaderStyle}>
+                    <Text style={styles.textHeaderNameStyle}>Risiko Profil:</Text>
+                  </View>
+                  <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
+                  <ProfileBar5
+                    oneColourTone={riskOneColourTone}
+                    twoColourTone={riskTwoColourTone}
+                    threeColourTone={riskThreeColourTone}
+                    fourColourTone={riskFourColourTone}
+                    fiveColourTone={riskFiveColourTone}
+                  ></ProfileBar5>
+                  <View style={styles.viewHeaderStyle}>
+                    <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
+                    <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
+                  </View>
+                  <ProfileBar7
+                    zeroColourTone={srriZeroColourTone}
+                    oneColourTone={srriOneColourTone}
+                    twoColourTone={srriTwoColourTone}
+                    threeColourTone={srriThreeColourTone}
+                    fourColourTone={srriFourColourTone}
+                    fiveColourTone={srriFiveColourTone}
+                    sixColourTone={srriSixColourTone}
+                  ></ProfileBar7>
+                  <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
+                    <Text style={styles.assessButtonText}>Reevaluieren</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+              {esgProfile == null ? (
+                <View style={styles.profileSection}>
+                  <View style={styles.viewHeaderStyle}>
+                    <Text style={styles.textHeaderNameStyle}>ESG Profil:</Text>
+                  </View>
+                  <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
+                    <Text style={styles.assessButtonText}>Errechne</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : (
+                <View style={styles.profileSection}>
+                  <View style={styles.viewHeaderStyle}>
+                    <Text style={styles.textHeaderNameStyle}>ESG Profil:</Text>
+                    <Text style={styles.textHeaderValueStyle}>{esgProfile}</Text>
+                  </View>
+                  <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
+                    <Text style={styles.assessButtonText}>Reevaluieren</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+          </View>
+        </View>
+      )}
     </View>
   );
 }

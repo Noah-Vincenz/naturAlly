@@ -31,7 +31,7 @@ export function EsgProfilingScreen({ navigation }) {
 
   const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
     let updatedState = list.map((it) =>
-    it.id === item.id
+      it.id === item.id
         ? { ...it, selected: true }
         : { ...it, selected: false }
     );
@@ -42,8 +42,11 @@ export function EsgProfilingScreen({ navigation }) {
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
   useEffect(() => {
-    console.log('done disabled?');
-    console.log(questionTwoPoints == null || questionFourPoints == null);
+    // ensure that points per question (number of selected options) are not set to 0 when the screen is reloaded but options are selected
+    // from previous load
+    setQuestionOnePoints(questionOneOptions.filter(option => option.selected).length);
+    setQuestionThreePoints(questionThreeOptions.filter(option => option.selected).length);
+
     setDoneDisabled(questionTwoPoints == null || questionFourPoints == null);
     if (questionTwoPoints != null && questionFourPoints != null) {
       setOverallPoints(questionOnePoints + questionTwoPoints + questionThreePoints + questionFourPoints);
