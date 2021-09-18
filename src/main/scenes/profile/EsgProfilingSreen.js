@@ -5,7 +5,8 @@ import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/style
 import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons';
 import { Table, Row, Rows } from 'react-native-table-component';
-import { questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions } from './util/EsgProfilingQuestionsData';
+import { weightingsDict, questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions } from './util/EsgProfilingQuestionsData';
+import { setAsyncStorage } from '../../util/StorageHelper';
 
 export function EsgProfilingScreen({ navigation }) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
@@ -19,6 +20,7 @@ export function EsgProfilingScreen({ navigation }) {
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [overallPoints, setOverallPoints] =  useState(0);
 
+  // ESG Kategorien Fragen
   const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
     if (item.selected) {
       item.selected = false;
@@ -104,14 +106,52 @@ export function EsgProfilingScreen({ navigation }) {
         </RadioButtonWithText>
       ))}
       <TouchableOpacity style={doneDisabled ? styles.doneButtonDisabled : styles.doneButtonEnabled} disabled={doneDisabled} onPress={() => {
+        var portfolioList = calculatePortfolio(overallPoints, questionOneOptionsList, questionThreeOptionsList);
         navigation.navigate('ESG Profiling Outcome', {
-          esgScore: overallPoints
-        })
+          esgScore: overallPoints,
+          portfolioList: portfolioList
+        });
       }}>
         <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>Done</Text>
       </TouchableOpacity>
     </ScrollView>
   );
+}
+
+const calculatePortfolio = (overallPoints, questionOneOptions, questionThreeOptions) => {
+  console.log('Calculating Portfolio');
+  console.log(overallPoints);
+  var countsDict = {};
+  questionOneOptions.concat(questionThreeOptions).forEach(option => {
+    if (option.selected) {
+      option.categories.forEach(category => {
+        if (countsDict[category] == null) {
+          countsDict[category] = 1;
+        } else {
+          countsDict[category] = countsDict[category] + 1;
+        }
+      });
+    }
+  });
+  var sumOfWeightings = 0;
+  console.log(countsDict);
+  for (const [key, value] of Object.entries(countsDict)) {
+    countsDict[key] = value * weightingsDict[key]; // replace count value with count * weighting 
+    sumOfWeightings = sumOfWeightings + countsDict[key]; // update sum
+  }
+  console.log(countsDict);
+  for (const [key] of Object.entries(countsDict)) {
+    countsDict[key] = countsDict[key] * 100 / sumOfWeightings; // replace count value with 100% amount 
+  }
+  console.log(countsDict);
+  var portfolioList = [];
+  for (const [key, value] of Object.entries(countsDict)) {
+    portfolioList.push({
+      "name": key,
+      "amount": value
+    });
+  }
+  return portfolioList;
 }
 
 const styles = StyleSheet.create({
