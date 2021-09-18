@@ -2,19 +2,23 @@ import React, { useMemo, useEffect, useState } from "react";
 import { View, Text, StyleSheet, Dimensions, ActivityIndicator } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { PieChart } from "react-native-chart-kit";
-import { WHITE, WHITE_DARK, GREY_EXTRA_LIGHT } from "../../resources/styles/colours";
-import { FONT_SIZE_STANDARD_SMALL } from "../../resources/styles/typography";
+import { WHITE, WHITE_DARK, GREY_EXTRA_LIGHT } from "../resources/styles/colours";
+import { FONT_SIZE_STANDARD_SMALL } from "../resources/styles/typography";
 
-export const CustomPieChart = ({ data, accessor, absolute }) => {
+export const CustomPieChart = ({ data, colours, accessor, absolute }) => {
     const [isLoading, setLoading] = useState(true);
 
-    const colours = [
+    const defaultColours = [
         '#EF8C9F', // RED_FINANCE_DARK
         '#84D4F4', // BLUE_COMMUNICATION_DARK
         '#fdb492', // ORANGE_RISK_DARK
         '#A7D4AD', // GREEN_PROFILE_DARK
         '#FBDB7A' // YELLOW_SCORE_DARK 
     ];
+    
+    if (colours == null) {
+        colours = defaultColours;
+    } 
 
     const percentages = useMemo(() => {
         // Get the total value of all dataitems
@@ -79,13 +83,13 @@ export const CustomPieChart = ({ data, accessor, absolute }) => {
 };
 
 const styles = StyleSheet.create({
-   legend: {
-      marginHorizontal: '3%',
-   },
-   legendItem: {
-      flexDirection: 'row',
-   },
-   legendItemValue: { 
-      fontSize: FONT_SIZE_STANDARD_SMALL
-   },
+    legend: {
+        marginHorizontal: '3%',
+    },
+    legendItem: {
+        flexDirection: 'row',
+    },
+    legendItemValue: { 
+        fontSize: FONT_SIZE_STANDARD_SMALL
+    },
 });
