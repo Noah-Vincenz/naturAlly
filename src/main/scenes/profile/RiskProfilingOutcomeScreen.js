@@ -5,7 +5,6 @@ import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } f
 import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative, isSrri0, isSrri1, isSrri2, isSrri3, isSrri4, isSrri5 } from './util/RiskProfilingCalculation';
 
-// TODO: calculate SRRI
 export function RiskProfilingOutcomeScreen({ route, navigation }) {
   const { timeHorizonScore, riskToleranceScore } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
