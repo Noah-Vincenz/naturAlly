@@ -4,59 +4,71 @@ import { BLUE_COMMUNICATION, BLUE_COMMUNICATION_DARK, DARK_BACKGROUND, GOLD_IMPA
 import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { getAsyncStorage, removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import { getSymbolUrl } from './util/CalculationUtil'
+import { CustomPieChart } from 'src/util/CustomPieChart.js'
+import { PortfolioCustomPieChart } from '../../util/PortfolioCustomPieChart';
+import { ScrollView } from 'react-native-gesture-handler';
 
-// TODO: calculate SRRI
 export function EsgProfilingOutcomeScreen({ route, navigation }) {
-  const { esgScore } = route.params;
+  const { esgScore, portfolioList } = route.params;
   const [esgProfileMeaning, setEsgProfileMeaning] = useState(null);
   const [symbol, setSymbol] = useState(null);
-  
-  console.log(`esgScore = ${esgScore}`);
-  
+  const [isLoading, setLoading] = useState(true);
+    
   useEffect(() => {
-    if (esgScore < 9) {
-      setEsgProfileMeaning("RENDITE");
-    }
-    else if (esgScore < 17) {
-      setEsgProfileMeaning("AUSSCHLUSS");
-    }
-    else if (esgScore < 25) {
-      setEsgProfileMeaning("ERFOLG");
-    }
-    else {
-      setEsgProfileMeaning("IMPACT");
-    }
-    setAsyncStorage('esgProfile', esgProfileMeaning)
+    setAsyncStorage('portfolioList', portfolioList)
     .then(_ => {
-      getAsyncStorage('investorProfile')
-      .then((investorProfileFromStorage) => {
-        setSymbol(getSymbolUrl(investorProfileFromStorage, esgProfileMeaning));
+      if (esgScore < 9) {
+        setEsgProfileMeaning("RENDITE");
+      }
+      else if (esgScore < 17) {
+        setEsgProfileMeaning("AUSSCHLUSS");
+      }
+      else if (esgScore < 25) {
+        setEsgProfileMeaning("ERFOLG");
+      }
+      else {
+        setEsgProfileMeaning("IMPACT");
+      }
+      setAsyncStorage('esgProfile', esgProfileMeaning)
+      .then(_ => {
+        getAsyncStorage('investorProfile')
+        .then((investorProfileFromStorage) => {
+          setSymbol(getSymbolUrl(investorProfileFromStorage, esgProfileMeaning));
+          setLoading(false);
+        });
       });
     });
   });
 
   const getDescription = (profile) => {
-    if (profile == 'RENDITE') return 'WOW, beeindruckend! 334 Punkte. Veränderung hat bei Dir höchste Priorität. Mit deinen Anlagen sorgst du für den grösstmöglichen Impact den du mit naturAlly beeinflussen kannst. Das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung hat bei dir den höchsten Stellenwert und Du legst besonders Wert auf die Sektoren BLI und BLUB. Ein beeindruckendes ESG-Profil, weiter so! Gemeinsam schaffen wir Veränderung!';
-    else if (profile == 'AUSSCHLUSS') return 'Überzeugend! 240 Punkte. Du leistest einen wichtigen Beitrag zur Veränderung. Grosser Impact und das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung haben bei dir einen hohen Stellenwert. Vor allem die Sektoren BLI und BLUB stechen nach der Befragung in deinem ESG-Profil hervor. Mach weiter so, zusammen schaffen wir Veränderung!';
-    else if (profile == 'ERFOLG') return 'Klasse! Du vertrittst Werte und setzt dich für das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung ein. Vor allem die Sektoren BLI und BLUB stechen nach deiner Befragung in deinem ESG-Profil hervor. Du bist Teil einer Bewegung in eine nachhaltige Zukunft.';
-    else return 'Willkommen! Du bist Teil einer Bewegung in eine nachhaltige Zukunft. Wir freuen uns sehr, dass Du dabei bist. Auch wenn Du relativ wenig Wert auf einzelne Werte setzt, bist du ein wichtiger Teil unserer Bewegung. Dein Geld ist Teil des Weges in eine nachhaltigere Zukunft.';
+    if (profile == 'RENDITE') return `WOW, beeindruckend! ${esgScore} Punkte. Veränderung hat bei Dir höchste Priorität. Mit deinen Anlagen sorgst du für den grösstmöglichen Impact den du mit naturAlly beeinflussen kannst. Das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung hat bei dir den höchsten Stellenwert und Du legst besonders Wert auf die Sektoren BLI und BLUB. Ein beeindruckendes ESG-Profil, weiter so! Gemeinsam schaffen wir Veränderung!`;
+    else if (profile == 'AUSSCHLUSS') return `Überzeugend! ${esgScore} Punkte. Du leistest einen wichtigen Beitrag zur Veränderung. Grosser Impact und das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung haben bei dir einen hohen Stellenwert. Vor allem die Sektoren BLI und BLUB stechen nach der Befragung in deinem ESG-Profil hervor. Mach weiter so, zusammen schaffen wir Veränderung!`;
+    else if (profile == 'ERFOLG') return `Klasse! Du vertrittst Werte und setzt dich für das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung ein. Vor allem die Sektoren BLI und BLUB stechen nach deiner Befragung in deinem ESG-Profil hervor. Du bist Teil einer Bewegung in eine nachhaltige Zukunft.`;
+    else return `Willkommen! Du bist Teil einer Bewegung in eine nachhaltige Zukunft. Wir freuen uns sehr, dass Du dabei bist. Auch wenn Du relativ wenig Wert auf einzelne Werte setzt, bist du ein wichtiger Teil unserer Bewegung. Dein Geld ist Teil des Weges in eine nachhaltigere Zukunft.`;
   }
 
   return (
     <View style={styles.container}>
-      {symbol == null ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
-        <View style={styles.outerView}>
-          <Text style={styles.textStyle}>Gratuliere! Du hast erfolgreich dein ESG Profil ausgerechnet:</Text>
-          <View style={styles.symbolPictureContainer}> 
-            <Image
-              source={symbol}
-              style={styles.symbolPictureImg}
-            />
+      {isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
+        <ScrollView contentContainerStyle={styles.scrollContainer}>
+          <View style={styles.outerView}>
+            <Text style={styles.textStyle}>Gratuliere! Du hast erfolgreich dein ESG Profil ausgerechnet:</Text>
+            <View style={styles.profileViewWithSymbolStyle}>
+              <View style={styles.profileViewStyle}>
+                <Text style={styles.textHeaderNameStyle}>ESG Profil:</Text>
+                <Text style={styles.textHeaderRiskProfileValueStyle}>{esgProfileMeaning}</Text>
+              </View>
+              <View style={styles.symbolPictureContainer}> 
+                <Image
+                  source={symbol}
+                  style={styles.symbolPictureImg}
+                />
+              </View>
+            </View>
+            <Text style={styles.textDescriptionStyle}>{getDescription(esgProfileMeaning)}</Text>
+            <PortfolioCustomPieChart data={portfolioList} accessor='amount' absolute={false} />
           </View>
-          <Text style={styles.textHeaderNameStyle}>ESG Profile:</Text>
-          <Text style={styles.textHeaderRiskProfileValueStyle}>{esgProfileMeaning}</Text>
-          <Text style={styles.textDescriptionStyle}>{getDescription(esgProfileMeaning)}</Text>
-        </View>
+        </ScrollView>
       )}
     </View>
   );
@@ -65,9 +77,10 @@ export function EsgProfilingOutcomeScreen({ route, navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    padding: '3%',
-    width: '100%'
+  },
+  scrollContainer: {
+    padding: '2%',
+    paddingBottom: '10%'
   },
   outerView: {
     width: '100%'
@@ -75,9 +88,17 @@ const styles = StyleSheet.create({
   activityIndicator: {
     marginTop: '5%'
   },
+  profileViewWithSymbolStyle: {
+    flexDirection: 'row',
+    marginTop: '4%',
+  },
+  profileViewStyle: {
+    flex: 2
+  },
   symbolPictureContainer: {
+    flex: 1,
     backgroundColor: 'transparent',
-    height: '20%',
+    height: '100%',
   },
   symbolPictureImg: {
     flex: 1,
@@ -100,15 +121,13 @@ const styles = StyleSheet.create({
   textHeaderRiskProfileValueStyle: {
     fontSize: FONT_SIZE_STANDARD_LARGE,
     color: GREY_MEDIUM,
-    marginBottom: '2%'
   },
   textStyle: {
-    paddingBottom: '2%',
     color: GREY_MEDIUM,
     fontSize: FONT_SIZE_STANDARD_SMALL
   },
   textDescriptionStyle: {
-    paddingVertical: '3%',
+    paddingTop: '2%',
     color: GREY_MEDIUM,
     fontSize: FONT_SIZE_STANDARD_SMALL,
     textAlign: 'justify'
