@@ -25,8 +25,8 @@ export function getSymbolUrl(investorProfile, esgProfile) {
         if (esgProfile == 'RENDITE') {
             return require('resources/img/formen/esg/parallelogramm-originalgold.png');
         } else if (esgProfile == 'AUSSCHLUSS') {
-            return esgProfile('resources/img/formen/esg/parallelogramm-originalgelb.png');
-        } else if (esgProfilePoints == 'ERFOLG') {
+            return require('resources/img/formen/esg/parallelogramm-originalgelb.png');
+        } else if (esgProfile == 'ERFOLG') {
             return require('resources/img/formen/esg/parallelogramm-originalblau.png');
         } else {
             return require('resources/img/formen/esg/parallelogramm-originalgruen.png');
