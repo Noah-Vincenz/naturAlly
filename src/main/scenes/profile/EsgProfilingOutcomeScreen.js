@@ -1,0 +1,135 @@
+import React, { useEffect, useState, useReducer } from 'react';
+import { StyleSheet, Text, View, ActivityIndicator, Image } from 'react-native';
+import { BLUE_COMMUNICATION, BLUE_COMMUNICATION_DARK, DARK_BACKGROUND, GOLD_IMPACT, GOLD_IMPACT_DARK, GREEN_PROFILE, GREEN_PROFILE_DARK, GREEN_TARGETS, GREEN_TARGETS_DARK, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, ORANGE_RISK_NEXT_TO_SELECTED, ORANGE_RISK_UNSELECTED, RED_FINANCE, YELLOW_SCORE, YELLOW_SCORE_DARK } from '../../resources/styles/colours';
+import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
+import { getAsyncStorage, removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { getSymbolUrl } from './util/CalculationUtil'
+import { CustomPieChart } from 'src/util/CustomPieChart.js'
+import { PortfolioCustomPieChart } from '../../util/PortfolioCustomPieChart';
+import { ScrollView } from 'react-native-gesture-handler';
+
+export function EsgProfilingOutcomeScreen({ route, navigation }) {
+  const { esgScore, portfolioList } = route.params;
+  const [esgProfileMeaning, setEsgProfileMeaning] = useState(null);
+  const [symbol, setSymbol] = useState(null);
+  const [isLoading, setLoading] = useState(true);
+    
+  useEffect(() => {
+    setAsyncStorage('portfolioList', portfolioList)
+    .then(_ => {
+      if (esgScore < 9) {
+        setEsgProfileMeaning("RENDITE");
+      }
+      else if (esgScore < 17) {
+        setEsgProfileMeaning("AUSSCHLUSS");
+      }
+      else if (esgScore < 25) {
+        setEsgProfileMeaning("ERFOLG");
+      }
+      else {
+        setEsgProfileMeaning("IMPACT");
+      }
+      setAsyncStorage('esgProfile', esgProfileMeaning)
+      .then(_ => {
+        getAsyncStorage('investorProfile')
+        .then((investorProfileFromStorage) => {
+          setSymbol(getSymbolUrl(investorProfileFromStorage, esgProfileMeaning));
+          setLoading(false);
+        });
+      });
+    });
+  });
+
+  const getDescription = (profile) => {
+    if (profile == 'RENDITE') return `WOW, beeindruckend! ${esgScore} Punkte. Veränderung hat bei Dir höchste Priorität. Mit deinen Anlagen sorgst du für den grösstmöglichen Impact den du mit naturAlly beeinflussen kannst. Das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung hat bei dir den höchsten Stellenwert und Du legst besonders Wert auf die Sektoren BLI und BLUB. Ein beeindruckendes ESG-Profil, weiter so! Gemeinsam schaffen wir Veränderung!`;
+    else if (profile == 'AUSSCHLUSS') return `Überzeugend! ${esgScore} Punkte. Du leistest einen wichtigen Beitrag zur Veränderung. Grosser Impact und das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung haben bei dir einen hohen Stellenwert. Vor allem die Sektoren BLI und BLUB stechen nach der Befragung in deinem ESG-Profil hervor. Mach weiter so, zusammen schaffen wir Veränderung!`;
+    else if (profile == 'ERFOLG') return `Klasse! Du vertrittst Werte und setzt dich für das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung ein. Vor allem die Sektoren BLI und BLUB stechen nach deiner Befragung in deinem ESG-Profil hervor. Du bist Teil einer Bewegung in eine nachhaltige Zukunft.`;
+    else return `Willkommen! Du bist Teil einer Bewegung in eine nachhaltige Zukunft. Wir freuen uns sehr, dass Du dabei bist. Auch wenn Du relativ wenig Wert auf einzelne Werte setzt, bist du ein wichtiger Teil unserer Bewegung. Dein Geld ist Teil des Weges in eine nachhaltigere Zukunft.`;
+  }
+
+  return (
+    <View style={styles.container}>
+      {isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
+        <ScrollView contentContainerStyle={styles.scrollContainer}>
+          <View style={styles.outerView}>
+            <Text style={styles.textStyle}>Gratuliere! Du hast erfolgreich dein ESG Profil ausgerechnet:</Text>
+            <View style={styles.profileViewWithSymbolStyle}>
+              <View style={styles.profileViewStyle}>
+                <Text style={styles.textHeaderNameStyle}>ESG Profil:</Text>
+                <Text style={styles.textHeaderRiskProfileValueStyle}>{esgProfileMeaning}</Text>
+              </View>
+              <View style={styles.symbolPictureContainer}> 
+                <Image
+                  source={symbol}
+                  style={styles.symbolPictureImg}
+                />
+              </View>
+            </View>
+            <Text style={styles.textDescriptionStyle}>{getDescription(esgProfileMeaning)}</Text>
+            <PortfolioCustomPieChart data={portfolioList} accessor='amount' absolute={false} />
+          </View>
+        </ScrollView>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  scrollContainer: {
+    padding: '2%',
+    paddingBottom: '10%'
+  },
+  outerView: {
+    width: '100%'
+  },
+  activityIndicator: {
+    marginTop: '5%'
+  },
+  profileViewWithSymbolStyle: {
+    flexDirection: 'row',
+    marginTop: '4%',
+  },
+  profileViewStyle: {
+    flex: 2
+  },
+  symbolPictureContainer: {
+    flex: 1,
+    backgroundColor: 'transparent',
+    height: '100%',
+  },
+  symbolPictureImg: {
+    flex: 1,
+    width: null,
+    height: null,
+    resizeMode: 'contain',
+  },
+  viewHeaderStyle: {
+    marginVertical: '3%',
+    flexDirection: 'row'
+  },
+  textHeaderNameStyle: {
+    fontSize: FONT_SIZE_STANDARD_LARGE
+  },
+  textHeaderValueStyle: {
+    marginLeft: '2%',
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: GREY_MEDIUM
+  },
+  textHeaderRiskProfileValueStyle: {
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: GREY_MEDIUM,
+  },
+  textStyle: {
+    color: GREY_MEDIUM,
+    fontSize: FONT_SIZE_STANDARD_SMALL
+  },
+  textDescriptionStyle: {
+    paddingTop: '2%',
+    color: GREY_MEDIUM,
+    fontSize: FONT_SIZE_STANDARD_SMALL,
+    textAlign: 'justify'
+  }
+});

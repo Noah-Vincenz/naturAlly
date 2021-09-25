@@ -61,6 +61,7 @@ export default App = () => {
     loadFonts();
     // Fetch the token from storage then navigate to our appropriate place
     // the loading screen will be unmounted and thrown away
+    /* TODO: uncomment once BanksAPI access is reenabled
     const bootstrapAsync = async () => {
       getAsyncStorage('managementToken')
       .then((managementAccessTokenFromStorage) => { 
@@ -92,6 +93,7 @@ export default App = () => {
       });
     };
     bootstrapAsync();
+    */
   }, []);
 
   const authContext = useMemo(() => ({
@@ -177,7 +179,8 @@ export default App = () => {
     <MyContext.Provider value={authContext}>
       <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator headerMode="none">
-          {state.isLoading || fontsLoading ? (
+          {/* TODO: uncomment once BanksAPI access is reenabled
+            {state.isLoading || fontsLoading ? (
             <Stack.Screen name="Splash Screen" component={SplashScreen} />
           ) : state.userToken == null || hasExpired(state.userToken.validTo) ? ( // No token found or token has expired, user is not signed in
             <Stack.Screen
@@ -190,9 +193,9 @@ export default App = () => {
                 animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
               }}
             />
-          ) : (
-            <Stack.Screen name="Main Tabs" component={MyDrawer}/> // User is signed in
-          )}
+          ) : ( // User is signed in */}
+            <Stack.Screen name="Main Tabs" component={MyDrawer}/>
+          {/* )} */}
         </Stack.Navigator>
       </NavigationContainer>
     </MyContext.Provider>

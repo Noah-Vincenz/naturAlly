@@ -6,7 +6,7 @@ import { BLUE_COMMUNICATION_DARK, GREEN_TARGETS, GREY_DARK, GREY_EXTRA_DARK, GRE
 import { getAsyncStorage } from '../../util/StorageHelper';
 import { getBankAccesses, queryTurnovers, queryCategorisedTurnovers } from '../../util/BanksApiUtils';
 import { validate } from 'uuid';
-import { CustomPieChart } from 'src/scenes/goals/CustomPieChart.js'
+import { CustomPieChart } from 'src/util/CustomPieChart.js'
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { formatAmount } from '../../util/HelperFunctions';
 
