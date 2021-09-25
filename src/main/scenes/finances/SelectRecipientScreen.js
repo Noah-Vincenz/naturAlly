@@ -3,33 +3,54 @@ import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, 
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from '../../util/StorageHelper';
-import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge, getCounterParties, getAccountByRouting } from '../../util/ObpApiUtils';
+import { queryTurnovers, base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge, getCounterParties, getAccountByRouting } from '../../util/BanksApiUtils';
 import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
 import { Icon } from 'react-native-elements';
-import { selectRecipientReducer, initialState } from 'src/scenes/finances/reducers/SelectRecipientReducer.js';
+import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 export function SelectRecipientScreen({ route, navigation }) {
     const { fromAccount, counterParty } = route.params;
-    const [state, dispatch] = useReducer(selectRecipientReducer, initialState);
+    const [counterParties, setCounterParties] = useState([]);
+    const [isLoading, setLoading] = useState(true);
 
     const retrieveCounterParties = () => {
-        getAsyncStorage('obpToken')
-        .then((token) => {
-            getCounterParties(fromAccount.bank_id, fromAccount.id, token)
-            .then((counterParties) => {
-                dispatch({ type: 'LOAD_COUNTERPARTIES', counterParties: counterParties })
+        // call getTransactions and then insert each transaction into map counterparty->count
+        // sort this by decreasing count so that most used counter party is displayed at top
+        getAsyncStorage('userToken')
+        .then((userAccess) => {
+            let counterPartiesMap = new Map()
+            queryTurnovers(fromAccount.bankAccessId, fromAccount.id, userAccess)
+            .then((transactionsReturned) => {
+                transactionsReturned.forEach(tx => {
+                    if (counterPartiesMap.has(tx.gegenkontoIban)) {
+                        const mapEntry = counterPartiesMap.get(tx.gegenkontoIban)
+                        counterPartiesMap.set(tx.gegenkontoIban, 
+                            {
+                                iban: mapEntry.iban,
+                                name: mapEntry.name,
+                                count: mapEntry.count + 1
+                            }
+                        )
+                    } else {
+                        counterPartiesMap.set(tx.gegenkontoIban, 
+                            {
+                                iban: tx.gegenkontoIban,
+                                name: tx.gegenkontoInhaber,
+                                count: 1  
+                            }
+                        )
+                    }
+                });
+                setCounterParties(Array.from(counterPartiesMap.values()).sort(compare));
+                setLoading(false);
             });
         });
     }
 
     useEffect(() => {
-        // Subscribe for the focus listener to refresh the array of accounts whenever the screen is loaded
-        const unsubscribe = navigation.addListener('focus', () => {
-            retrieveCounterParties()
-        });
-        return unsubscribe;
+        retrieveCounterParties()
     }, [navigation]);
 
     return (
@@ -42,16 +63,16 @@ export function SelectRecipientScreen({ route, navigation }) {
                 <Text style={styles.paySomeoneNewText}>Add new recipient</Text>
                 <View style={styles.paySomeoneNewIcon}>
                     <Icon
-                    name='chevron-right'
-                    color={GREY_DARK}
+                    name='keyboard-arrow-right'
+                    color={WHITE_DARK}
                     size={35}
                     />
                 </View>
             </TouchableOpacity>
-            {state.isLoading ? <ActivityIndicator/> : (
+            {isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
                 <FlatList 
                     style={styles.counterPartiesContainer}
-                    data={state.counterParties}
+                    data={counterParties}
                     keyExtractor={(item, index) => `list-item-${index}`}
                     renderItem={({item}) => 
                         <TouchableOpacity style={styles.counterPartyContainer} onPress={() => {
@@ -64,14 +85,10 @@ export function SelectRecipientScreen({ route, navigation }) {
                             });
                             }}>
                             <View style={styles.counterPartyContainerTop}>
-                                <Text style={styles.counterPartyContainerTopText}>{item.name} ({item.currency})</Text>
+                                <Text style={styles.counterPartyContainerTopText}>{item.name}</Text>
                             </View>
                             <View style={styles.counterPartyContainerMiddle}>
-                                <Text style={styles.counterPartyContainerMiddleText}>{item.description}</Text>
-                                <Text style={styles.counterPartyContainerMiddleText}>{item.other_account_routing_scheme} - {item.other_account_routing_address}</Text>
-                                {item.other_account_secondary_routing_scheme != undefined && item.other_account_secondary_routing_scheme != "" && (
-                                    <Text style={styles.counterPartyContainerMiddleText}>{item.other_account_secondary_routing_scheme} - {item.other_account_secondary_routing_address}</Text>
-                                )}
+                                <Text style={styles.counterPartyContainerMiddleText}>{item.iban}</Text>
                             </View>
                         </TouchableOpacity>
                     }
@@ -81,26 +98,34 @@ export function SelectRecipientScreen({ route, navigation }) {
     );
 };
 
+function compare(a, b) {
+    if (a.count > b.count){
+      return -1;
+    }
+    return 1;
+}
+
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: GREY_EXTRA_LIGHT,
         flex: 1,
         alignItems: 'center',
     },
+    activityIndicator: {
+        marginTop: '5%'
+    },
     paySomeoneNewContainer: {
-        backgroundColor: WHITE,
+        backgroundColor: GREY_EXTRA_DARK,
         alignSelf: 'center',
         width: '99.5%',
-        margin: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
-        borderTopWidth: 1.5,
+        marginTop: '1%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
         paddingVertical: '4%',
         paddingLeft: '2%',
         flexDirection: 'row'
     },
     paySomeoneNewText: {
-        color: GREY_DARK
     },
     paySomeoneNewIcon: {
         alignSelf: 'center',
@@ -108,31 +133,32 @@ const styles = StyleSheet.create({
         right: 0
     },
     counterPartiesContainer: {
-        width: '99.5%',
+        width: '100%',
     },
     counterPartyContainer: {
         alignSelf: 'center',
         width: '100%',
-        marginVertical: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
-        borderTopWidth: 1.5,
+        marginTop: '1%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
+        backgroundColor: GREY_EXTRA_DARK
     },
     counterPartyContainerTop: {
         flexDirection: 'row',
-        backgroundColor: WHITE,
-        padding: '2%',
+        paddingLeft: '2%',
+        paddingVertical: '1.5%'
     },
     counterPartyContainerMiddle: {
-        backgroundColor: WHITE,
         alignItems: 'flex-start',
-        padding: '1%',
+        paddingLeft: '2%',
+        paddingVertical: '1.5%'
     },
     counterPartyContainerTopText: {
-        color: GREY_DARK
+        color: GREY_LIGHT
     },
     counterPartyContainerMiddleText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_DARK
+        color: GREY_MEDIUM
     }
 });

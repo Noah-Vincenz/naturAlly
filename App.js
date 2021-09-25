@@ -3,26 +3,29 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { SignInScreen } from 'src/scenes/SignInScreen.js';
 import { SplashScreen } from 'src/scenes/SplashScreen.js';
-import { StyleSheet, View, Alert } from 'react-native';
+import { View, Alert } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { MyContext } from 'src/util/Context';
-import { ObpApiUtils } from 'src/util/ObpApiUtils.js';
-import { joinPath, base_url, login } from 'src/util/ObpApiUtils';
+import { Provider as StoreProvider } from 'react-redux'
+import { BanksApiUtils } from 'src/util/BanksApiUtils.js';
+import { joinPath, base_url, login } from 'src/util/BanksApiUtils';
 import { reducer, initialState } from 'src/reducer.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper.js'
 import { removeAsyncStorage } from 'src/util/StorageHelper';
 import { Screens } from 'src/scenes/Screens.js';
-import { ScreensTabNavigator } from './src/main/scenes/Screens';
-import { setCustomTextInput, setCustomText } from 'react-native-global-props';
+import { ScreensTabNavigator, MyDrawer } from './src/main/scenes/Screens';
+import { setCustomTextInput, setCustomText, setCustomTouchableOpacity, setCustomScrollView, setCustomActivityIndicator, setCustomView } from 'react-native-global-props';
 import * as Font from 'expo-font';
 import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/styles/typography';
+import { createUser, createManagementAccessToken, createUserAccessToken } from './src/main/util/BanksApiUtils';
+import { BLACK, DARK_BACKGROUND, NEON_TURQUOISE, GREEN_HOME_DARK, WHITE_DARK, GREY_DARK, GREEN_TARGETS_DARK, GREY_EXTRA_DARK, GREEN_HOME, GREEN_TARGETS, ORANGE_RISK, ORANGE_RISK_DARK } from './src/main/resources/styles/colours';
 
 const Stack = createStackNavigator();
+const moment = require('moment');
 
 export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [obpToken, setToken] = useState('');
   const consumerKey = process.env['CONSUMER_KEY'];
   const [fontsLoading, setFontsLoading] = useState(true);
 
@@ -34,67 +37,152 @@ export default App = () => {
           style: {
             fontFamily: 'Netto',
             fontSize: FONT_SIZE_STANDARD,
-            fontWeight: FONT_WEIGHT_REGULAR
+            fontWeight: FONT_WEIGHT_REGULAR,
+            color: WHITE_DARK
           }
         };
         setCustomText(customTextProps);
         setCustomTextInput(customTextProps);
+        const customButtonProps = {
+          style: {
+            backgroundColor: ORANGE_RISK
+          }
+        };
+        setCustomTouchableOpacity(customButtonProps);
+        const customActivityIndicatorProps = {
+          style: {
+            color: WHITE_DARK
+          }
+        };
+        setCustomActivityIndicator(customActivityIndicatorProps)
         setFontsLoading(false);
       });
     }
     loadFonts();
     // Fetch the token from storage then navigate to our appropriate place
     // the loading screen will be unmounted and thrown away
+    /* TODO: uncomment once BanksAPI access is reenabled
     const bootstrapAsync = async () => {
-      getAsyncStorage('obpToken')
-      .then((token) => { 
-        console.log(`token to restore: ${token}`); 
-        dispatch({ type: 'RESTORE_TOKEN', obpToken: token }); 
+      getAsyncStorage('managementToken')
+      .then((managementAccessTokenFromStorage) => { 
+        if (managementAccessTokenFromStorage == null || managementAccessTokenFromStorage == undefined) { // create new token on startup
+          createManagementAccessToken(consumerKey)
+          .then((newManagementAccessToken) => {
+            setAsyncStorage('managementToken', newManagementAccessToken)
+            dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken }); 
+          });
+        } else { // management access token exists in storage
+          if (hasExpired(managementAccessTokenFromStorage.validTo)) { // create new token on startup
+            createManagementAccessToken(consumerKey)
+            .then((newManagementAccessToken) => {
+              setAsyncStorage('managementToken', newManagementAccessToken)
+              dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken }); 
+            });
+          } else {
+            console.log('Found management access token that is still valid for more than 10 minutes');
+            dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: managementAccessTokenFromStorage }); 
+          }
+        }
+      }); 
+      getAsyncStorage('userToken')
+      .then((userTokenFromStorage) => { 
+        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+          console.log(`user token to restore: ${userTokenFromStorage.access_token} with validTo: ${userTokenFromStorage.validTo}`); 
+        }
+        dispatch({ type: 'RESTORE_USERTOKEN', userToken: userTokenFromStorage }); 
       });
     };
     bootstrapAsync();
+    */
   }, []);
 
   const authContext = useMemo(() => ({
       signIn: async data => {        
         console.log(`Login credentials submitted: ${data.username}, ${data.password}`)
-        // send username and password to server and get token
-        // persist token using `AsyncStorage`
-        login(data.username, data.password, consumerKey)
-        .then((json) => { 
-          if (json.token == null || json.token == undefined || json.token == '') {
+        // we can assume there is a valid management access token already (see useEffect above)
+        // and that there is no valid user token, otherwise user would have been directly forwarded to main screen
+        createUserAccessToken(data.username, data.password, consumerKey, dispatch)
+        .then((newUserAccessToken) => {
+          if (newUserAccessToken == null || newUserAccessToken == undefined) {
+            dispatch({ type: 'NOT_LOADING' }); 
             Alert.alert(
               "Authentication Error",
-              "User could not be logged in.\nPlease ensure username and password are correct.",
+              "User could not be logged in.\nPlease ensure username and password are correct or sign up.",
               [{ text: "OK" }],
               { cancelable: false }
             );
           } else {
-            setToken(json.token); 
-            setAsyncStorage('obpToken', json.token)
-            dispatch({ type: 'SIGN_IN', obpToken: json.token }); 
+            console.log(`Created new user access token ${newUserAccessToken.access_token}`);
+            setAsyncStorage('userToken', newUserAccessToken)
+            dispatch({ type: 'SIGN_IN_USER', userToken: newUserAccessToken }); 
           }
         })
-        .catch((error) => console.error(error))
+      },
+      signUp: async data => {
+        console.log(`Signup credentials submitted: ${data.username}, ${data.password}`);
+        // we can assume there is a valid management access token already (see useEffect above)
+        // check if user already exists so we do not recreate the user credentials
+        createUserAccessToken(data.username, data.password, consumerKey, dispatch)
+        .then((existingUserAccessToken) => {
+          if (existingUserAccessToken == null || existingUserAccessToken == undefined) { // user does not yet exist
+            getAsyncStorage('managementToken')
+            .then((managementAccessTokenFromStorage) => {
+              createUser(managementAccessTokenFromStorage, data.username, data.password)
+              .then(() => {
+                console.log('Created user.');
+                createUserAccessToken(consumerKey, data.username, data.password, dispatch)
+                .then((newUserAccessToken) => {
+                  console.log(`User logged in with ${newUserAccessToken.access_token}`);
+                  setAsyncStorage('userToken', newUserAccessToken);
+                  dispatch({ type: 'SIGN_IN_USER', userToken: newUserAccessToken }); 
+                });
+              });
+            });
+          } else { // user already exists
+            dispatch({ type: 'NOT_LOADING' }); 
+            Alert.alert(
+              "Authentication Error",
+              "User credentials already exist.\nPlease sign in.",
+              [{ text: "OK" }],
+              { cancelable: false }
+            );
+          }
+        });
       },
       signOut: () => {
-        removeAsyncStorage('obpToken')
-        .then((bool) => { console.log(`signed out: ${bool}`); dispatch({ type: 'SIGN_OUT' }) })
-      }, 
-      signUp: async data => {
-        dispatch({ type: 'SIGN_IN', obpToken: 'dummy-auth-token' });
-      },
+        removeAsyncStorage('managementToken')
+        .then((bool) => { console.log(`signed out management access: ${bool}`); dispatch({ type: 'SIGN_OUT_MANAGEMENT' }) })
+        removeAsyncStorage('userToken')
+        .then((bool) => { console.log(`signed out user access: ${bool}`); dispatch({ type: 'SIGN_OUT_USER' }) })
+      }
     }),
     []
   );
 
+  // once app is installed on phone, we want to enable users to be able to set dark / light mode from settings
+  // can then make use of useTheme and check if 'light' or 'dark'
+  // see: https://reactnavigation.org/docs/themes/
+  const MyDarkTheme = {
+    dark: true,
+    colors: {
+      primary: ORANGE_RISK, // header buttons
+      secondary: ORANGE_RISK, // header buttons
+      background: DARK_BACKGROUND,
+      card: GREY_EXTRA_DARK, // header and footer
+      text: WHITE_DARK,
+      border: GREY_EXTRA_DARK, // border of header and footer
+      notification: WHITE_DARK,
+    },
+  };
+
   return (
     <MyContext.Provider value={authContext}>
-      <NavigationContainer>
+      <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator headerMode="none">
-          {state.isLoading || fontsLoading ? (
+          {/* TODO: uncomment once BanksAPI access is reenabled
+            {state.isLoading || fontsLoading ? (
             <Stack.Screen name="Splash Screen" component={SplashScreen} />
-          ) : state.obpToken == null ? ( // No token found, user is not signed in
+          ) : state.userToken == null || hasExpired(state.userToken.validTo) ? ( // No token found or token has expired, user is not signed in
             <Stack.Screen
               name="Sign In"
               component={SignInScreen}
@@ -105,18 +193,33 @@ export default App = () => {
                 animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
               }}
             />
-          ) : (
-            <Stack.Screen name="Main Tabs" component={ScreensTabNavigator}/> // User is signed in
-          )}
+          ) : ( // User is signed in */}
+            <Stack.Screen name="Main Tabs" component={MyDrawer}/>
+          {/* )} */}
         </Stack.Navigator>
       </NavigationContainer>
     </MyContext.Provider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+function getCurrentDateTime() {
+  const options = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Berlin' };
+  const currentDtStr = new Date().toLocaleString('de-DE', options);
+  const arr = currentDtStr.split(', ');
+  const dArr = arr[0].split('.');
+  const day = dArr[0];
+  const month = dArr[1] - 1;
+  const year = dArr[2];
+  const tArr = arr[1].split(':');
+  const hour = tArr[0];
+  const minute = tArr[1];
+  const second = tArr[2];
+  return new Date(year, month, day, hour, minute, second);
+}
 
+function hasExpired(validTo) {
+  const expiryDt = new Date(moment(validTo, 'YYYY-MM-DD hh:mm:ss'));
+  const currentDt = getCurrentDateTime();
+  const TEN_MIN=10*60*1000;
+  return (expiryDt - currentDt) < TEN_MIN;
+}
