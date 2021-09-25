@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, Image, TouchableOpacity, ActivityIndicator, Fla
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { GREY_LIGHT, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { getAsyncStorage } from 'src/util/StorageHelper';
-import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
+import { FONT_SIZE_LARGE, FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { BLUE_COMMUNICATION, DARK_BACKGROUND, GOLD_IMPACT, GREEN_PROFILE, GREY_DARK, GREY_EXTRA_DARK, GREY_EXTRA_DARK_2, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, ORANGE_RISK_NEXT_TO_SELECTED, ORANGE_RISK_UNSELECTED, RED_FINANCE, WHITE_DARK, YELLOW_SCORE } from '../../resources/styles/colours';
 import { Dimensions } from "react-native";
 import { getSymbolUrl } from './util/CalculationUtil'
@@ -323,13 +323,13 @@ const styles = StyleSheet.create({
   assessButton: {
     alignSelf: 'center',
     borderRadius: 10,
-    width: '70%',
+    width: '60%',
     alignItems: 'center',
-    marginVertical: screenWidth * 0.04,
+    marginVertical: screenWidth * 0.05,
   },
   assessButtonText: {
     color: DARK_BACKGROUND,
-    fontSize: FONT_SIZE_HEADING
+    fontSize: FONT_SIZE_LARGE
   },
   viewHeaderStyle: {
     marginVertical: screenWidth * 0.01,
@@ -344,83 +344,5 @@ const styles = StyleSheet.create({
   textHeaderRiskProfileValueStyle: {
     color: GREY_MEDIUM,
     marginBottom: '2%'
-  },
-  profileColourBar: {
-    alignSelf: 'center',
-    flexDirection: 'row',
-    height: screenWidth * 0.08,
-    width: '80%'
-  },
-  profileZeroBar: {
-    flex: 1,
-    borderTopLeftRadius: 15,
-    borderBottomLeftRadius: 15,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND
-  },
-  profileOneRiskBar: {
-    flex: 1,
-    borderTopLeftRadius: 15,
-    borderBottomLeftRadius: 15,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND
-  },
-  profileOneSrriBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileTwoBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileThreeBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileFourBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileFiveRiskBar: {
-    flex: 1,
-    borderTopRightRadius: 15,
-    borderBottomRightRadius: 15,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileFiveSrriBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileSixBar: {
-    flex: 1,
-    borderTopRightRadius: 15,
-    borderBottomRightRadius: 15,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  selected: {
-    backgroundColor: ORANGE_RISK
-  },
-  nextToSelected: {
-    backgroundColor: ORANGE_RISK_NEXT_TO_SELECTED
-  },
-  unselected: {
-    backgroundColor: ORANGE_RISK_UNSELECTED
   }
 });
