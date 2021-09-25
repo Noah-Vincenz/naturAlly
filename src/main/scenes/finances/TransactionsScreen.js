@@ -3,25 +3,26 @@ import { ActivityIndicator, StyleSheet, SectionList, Text, TextInput, View, Touc
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from '../../util/StorageHelper';
-import { base_url, joinPath, getTransactions } from '../../util/ObpApiUtils';
+import { base_url, joinPath, getTransactions, queryTurnovers } from '../../util/BanksApiUtils';
 import { getLogoSourcePath, getRealBankName, getRealBankId } from '../../util/AccountUtils';
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
-import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, RED_STANDARD, GREEN_STANDARD } from '../../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, GREEN_DARK, RED_DARK, GREY_EXTRA_DARK, DARK_BACKGROUND } from '../../resources/styles/colours';
 import Moment from 'moment';
+import { formatAmount } from '../../util/HelperFunctions';
 
 export function TransactionsScreen({ route, navigation }) {
   const { fromAccount } = route.params;
   const [transactions, setTransactions] = useState([]);
   const [isLoading, setLoading] = useState(true);
-
+  
   useEffect(() => {
-    getAsyncStorage('obpToken')
-    .then((token) => {
-      getTransactions(fromAccount.bank_id, fromAccount.id, token)
+    getAsyncStorage('userToken')
+    .then((userAccess) => {
+      queryTurnovers(fromAccount.bankAccessId, fromAccount.id, userAccess)
       .then((transactionsReturned) => {
         const groupedTxs = transactionsReturned.reduce((transactionsReturned, elem) => {   
           const titles = transactionsReturned.map(item => item.title);
-          const elemDate = Moment(elem['details']['completed']).format('DD MMM YYYY').toString()
+          const elemDate = Moment(elem.buchungsdatum).format('DD MMM YYYY').toString(); 
           if (titles.includes(elemDate)) {
             transactionsReturned.filter(item => item.title == elemDate)[0].data.push(elem);
           } else {
@@ -41,7 +42,7 @@ export function TransactionsScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      {isLoading ? <ActivityIndicator/> : (
+      {isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
         <SectionList 
           style={styles.transactionsContainer}
           sections={transactions}
@@ -50,30 +51,27 @@ export function TransactionsScreen({ route, navigation }) {
             <View style={styles.headerContainer}>
               <Text style={[styles.dateHeader, styles.headerText]}>{title}</Text>
               <Text style={[styles.amountHeader, styles.headerText]}>Amount</Text>
-              <Text style={[styles.balanceHeader, styles.headerText]}>Balance</Text>
             </View>
           )}
           renderItem={({item}) => (
-            <View style={styles.detailsContainer}>
+            <TouchableOpacity style={styles.detailsContainer} onPress={() => {
+                navigation.navigate('Transaction Details', {
+                  transaction: item
+                });
+            }}>
               <Text style={[styles.descriptionDetail, styles.detailsText]}>
-                {item.other_account.holder.name === "" ? (
-                  item.details.description // internal transfer between accounts
-                ) : (
-                  item.other_account.holder.name // external transfer
-                )}
+                {item.gegenkontoInhaber}
               </Text>
-              <Text style={[
-                styles.detailsText,
-                item.details.value.amount > 0 ? styles.amountDetailGreen :  styles.amountDetailRed, 
-                ]}>
-                  {item.details.value.amount}{getCurrencySymbol(item.details.value.currency)}
-              </Text>
-              <Text style={[
-                styles.detailsText, 
-                item.details.new_balance.amount > 0 ? styles.amountDetailGreen :  styles.amountDetailRed, 
-                ]}>
-                  {item.details.new_balance.amount}{getCurrencySymbol(item.details.new_balance.currency)}</Text>
-            </View>
+              {item.betrag > 0 ? (
+                <Text style={[styles.detailsText, styles.amountDetailGreen]}>
+                +{formatAmount(item.betrag.toFixed(2))}€
+                </Text>
+              ) : (
+                <Text style={[styles.detailsText, styles.amountDetailRed]}>
+                {formatAmount(item.betrag.toFixed(2))}€
+                </Text>
+              )}
+            </TouchableOpacity>
           )}
         />
       )}
@@ -98,18 +96,24 @@ const styles = StyleSheet.create({
     container: {
       flex: 1,
       alignItems: 'center',
-      backgroundColor: GREY_EXTRA_LIGHT
+    },
+    activityIndicator: {
+      marginTop: '5%'
     },
     transactionsContainer: {
       width: '100%',
     },
     headerText: {
+      color: GREY_LIGHT,
+      fontSize: FONT_SIZE_SMALL
     },
     headerContainer: {
       flexDirection: 'row',
       width: '100%',
-      marginTop: '2%',
-      paddingHorizontal: '1%',
+      padding: '2%',
+      borderColor: GREY_DARK,
+      borderBottomWidth: 0.5,
+      backgroundColor: DARK_BACKGROUND
     },
     dateHeader: {
       flex: 1.3,
@@ -119,46 +123,30 @@ const styles = StyleSheet.create({
       flex: 1,
       textAlign: 'right',
     },
-    balanceHeader: {
-      flex: 1,
-      textAlign: 'right',
-    },
     detailsContainer: {
       flexDirection: 'row',
-      borderColor: GREY_MEDIUM,
-      borderWidth: 1,
-      borderTopWidth: 0.5,
+      borderColor: GREY_DARK,
       borderBottomWidth: 0.5,
-      backgroundColor: WHITE,
+      backgroundColor: GREY_EXTRA_DARK,
       padding: '1%',
       paddingVertical: '3%',
     },
     detailsText: {
-      color: GREY_DARK,
-      fontSize: FONT_SIZE_STANDARD_SMALL
+      color: GREY_MEDIUM,
+      fontSize: FONT_SIZE_SMALL
     },
     descriptionDetail: {
-      flex: 1.3,
+      flex: 2.5,
       textAlign: 'left',
     },
     amountDetailRed: {
       flex: 1,
       textAlign: 'right',
-      color: RED_STANDARD
+      color: RED_DARK
     },
     amountDetailGreen: {
       flex: 1,
       textAlign: 'right',
-      color: GREEN_STANDARD,
+      color: GREEN_DARK,
     },
-    balanceDetailRed: {
-      flex: 1,
-      textAlign: 'right',
-      color: RED_STANDARD
-    },
-    balanceDetailGreen: {
-      flex: 1,
-      textAlign: 'right',
-      color: GREEN_STANDARD
-    }
 });
