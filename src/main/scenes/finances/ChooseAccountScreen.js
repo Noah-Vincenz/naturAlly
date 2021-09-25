@@ -3,10 +3,11 @@ import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, 
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from '../../util/StorageHelper';
-import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge } from '../../util/ObpApiUtils';
+import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge } from '../../util/BanksApiUtils';
 import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
+import { GREY_EXTRA_DARK } from '../../resources/styles/colours';
 
 export function ChooseAccountScreen({ route, navigation }) {
     const { accountsList, fromAccount } = route.params;
@@ -28,15 +29,15 @@ export function ChooseAccountScreen({ route, navigation }) {
                         <View style={styles.accountContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(item.bank_id, false)}
+                                source={getLogoSourcePath(item.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{item.label} ({item.bank_id})</Text>
+                                <Text style={styles.accountContainerTopText}>{item.bezeichnung.trim()}</Text>
                             </View>
                         </View>
                         <View style={styles.accountContainerMiddle}>
-                            <Text style={styles.accountContainerMiddleText}>{item.account_type}</Text>
-                            <Text style={styles.accountContainerMiddleText}>{item.balance.amount} ({item.balance.currency})</Text>
+                            <Text style={styles.accountContainerMiddleText}>{item.kategorie}</Text>
+                            <Text style={styles.accountContainerMiddleText}>{item.saldo} ({item.waehrung})</Text>
                         </View>
                     </TouchableOpacity>
                 }
@@ -47,7 +48,6 @@ export function ChooseAccountScreen({ route, navigation }) {
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: GREY_EXTRA_LIGHT,
         flex: 1,
         alignItems: 'center',
     },
@@ -58,13 +58,10 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: '97%',
         marginVertical: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
-        borderTopWidth: 1.5,
+        backgroundColor: GREY_EXTRA_DARK
     },
     accountContainerTop: {
         flexDirection: 'row',
-        backgroundColor: WHITE,
         padding: '2%',
     },
     bankLogo: {
@@ -77,15 +74,13 @@ const styles = StyleSheet.create({
         flex: 10
     },
     accountContainerMiddle: {
-        backgroundColor: WHITE,
         alignItems: 'flex-start',
         padding: '1%',
     },
     accountContainerTopText: {
-        color: GREY_DARK
     },
     accountContainerMiddleText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_DARK
+        color: GREY_MEDIUM
     }
 });

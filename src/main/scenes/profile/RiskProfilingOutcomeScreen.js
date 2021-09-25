@@ -1,0 +1,259 @@
+import React, { useEffect, useState, useReducer } from 'react';
+import { StyleSheet, Text, View, ActivityIndicator, Image } from 'react-native';
+import { ProfileBar5 } from '../../model/ProfileBars';
+import { BLUE_COMMUNICATION, BLUE_COMMUNICATION_DARK, DARK_BACKGROUND, GOLD_IMPACT, GOLD_IMPACT_DARK, GREEN_PROFILE, GREEN_PROFILE_DARK, GREEN_TARGETS, GREEN_TARGETS_DARK, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, ORANGE_RISK_NEXT_TO_SELECTED, ORANGE_RISK_UNSELECTED, RED_FINANCE, YELLOW_SCORE, YELLOW_SCORE_DARK } from '../../resources/styles/colours';
+import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
+import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative, isSrri0, isSrri1, isSrri2, isSrri3, isSrri4, isSrri5 } from './util/RiskProfilingCalculation';
+
+export function RiskProfilingOutcomeScreen({ route, navigation }) {
+  const { timeHorizonScore, riskToleranceScore } = route.params;
+  const [investorProfile, setInvestorProfile] = useState(null);
+  const [srriProfile, setSrriProfile] = useState(null);
+  const [riskOneColourTone, setRiskOneColourTone] = useState(1);
+  const [riskTwoColourTone, setRiskTwoColourTone] = useState(1);
+  const [riskThreeColourTone, setRiskThreeColourTone] = useState(1);
+  const [riskFourColourTone, setRiskFourColourTone] = useState(1);
+  const [riskFiveColourTone, setRiskFiveColourTone] = useState(1);
+  const [srriZeroColourTone, setSrriZeroColourTone] = useState(1);
+  const [srriOneColourTone, setSrriOneColourTone] = useState(1);
+  const [srriTwoColourTone, setSrriTwoColourTone] = useState(1);
+  const [srriThreeColourTone, setSrriThreeColourTone] = useState(1);
+  const [srriFourColourTone, setSrriFourColourTone] = useState(1);
+  const [srriFiveColourTone, setSrriFiveColourTone] = useState(1);
+  const [srriSixColourTone, setSrriSixColourTone] = useState(1);
+  const [symbol, setSymbol] = useState(null);
+
+  console.log(`timeHorizonScore = ${timeHorizonScore}`);
+  console.log(`riskToleranceScore = ${riskToleranceScore}`);
+  
+  useEffect(() => {
+    if (isConservative(timeHorizonScore, riskToleranceScore)) {
+      setRiskOneColourTone(1);
+      setRiskTwoColourTone(2);
+      setRiskThreeColourTone(3);
+      setRiskFourColourTone(3);
+      setRiskFiveColourTone(3);
+      setInvestorProfile(1);
+      setSymbol(require('resources/img/formen/risiko/dreieck-originalorange.png'));
+    } else if (isModeratelyConservative(timeHorizonScore, riskToleranceScore)) {
+      setRiskOneColourTone(2);
+      setRiskTwoColourTone(1);
+      setRiskThreeColourTone(2);
+      setRiskFourColourTone(3);
+      setRiskFiveColourTone(3);
+      setInvestorProfile(2);
+      setSymbol(require('resources/img/formen/risiko/kreis-originalorange.png'));
+    } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
+      setRiskOneColourTone(3);
+      setRiskTwoColourTone(2);
+      setRiskThreeColourTone(1);
+      setRiskFourColourTone(2);
+      setRiskFiveColourTone(3);
+      setInvestorProfile(3);
+      setSymbol(require('resources/img/formen/risiko/parallelogramm-originalorange.png'));
+    } else if (isModeratelyAggressive(timeHorizonScore, riskToleranceScore)) { 
+      setRiskOneColourTone(3);
+      setRiskTwoColourTone(3);
+      setRiskThreeColourTone(2);
+      setRiskFourColourTone(1);
+      setRiskFiveColourTone(2);
+      setInvestorProfile(4);
+      setSymbol(require('resources/img/formen/risiko/quadrat-originalorange.png'));
+    } else { 
+      setRiskOneColourTone(3);
+      setRiskTwoColourTone(3);
+      setRiskThreeColourTone(3);
+      setRiskFourColourTone(2);
+      setRiskFiveColourTone(1);
+      setInvestorProfile(5);
+      setSymbol(require('resources/img/formen/risiko/rechtwinkel-dreieck-originalorange.png'));
+    }
+    if (isSrri0(timeHorizonScore, riskToleranceScore)) {
+      setSrriZeroColourTone(1);
+      setSrriOneColourTone(2);
+      setSrriTwoColourTone(3);
+      setSrriThreeColourTone(3);
+      setSrriFourColourTone(3);
+      setSrriFiveColourTone(3);
+      setSrriSixColourTone(3);
+      setSrriProfile(0);
+    } else if (isSrri1(timeHorizonScore, riskToleranceScore)) {
+      setSrriZeroColourTone(2);
+      setSrriOneColourTone(1);
+      setSrriTwoColourTone(2);
+      setSrriThreeColourTone(3);
+      setSrriFourColourTone(3);
+      setSrriFiveColourTone(3);
+      setSrriSixColourTone(3);
+      setSrriProfile(1);
+    } else if (isSrri2(timeHorizonScore, riskToleranceScore)) {
+      setSrriZeroColourTone(3);
+      setSrriOneColourTone(2);
+      setSrriTwoColourTone(1);
+      setSrriThreeColourTone(1);
+      setSrriFourColourTone(3);
+      setSrriFiveColourTone(3);
+      setSrriSixColourTone(3);
+      setSrriProfile(2);
+    } else if (isSrri3(timeHorizonScore, riskToleranceScore)) { 
+      setSrriZeroColourTone(3);
+      setSrriOneColourTone(3);
+      setSrriTwoColourTone(2);
+      setSrriThreeColourTone(1);
+      setSrriFourColourTone(2);
+      setSrriFiveColourTone(3);
+      setSrriSixColourTone(3);
+      setSrriProfile(3);
+    } else if (isSrri4(timeHorizonScore, riskToleranceScore)) { 
+      setSrriZeroColourTone(3);
+      setSrriOneColourTone(3);
+      setSrriTwoColourTone(3);
+      setSrriThreeColourTone(2);
+      setSrriFourColourTone(1);
+      setSrriFiveColourTone(2);
+      setSrriSixColourTone(3);
+      setSrriProfile(4);
+     } else if (isSrri5(timeHorizonScore, riskToleranceScore)) { 
+      setSrriZeroColourTone(3);
+      setSrriOneColourTone(3);
+      setSrriTwoColourTone(3);
+      setSrriThreeColourTone(3);
+      setSrriFourColourTone(2);
+      setSrriFiveColourTone(1);
+      setSrriSixColourTone(2);
+      setSrriProfile(5);
+    } else { 
+      setSrriZeroColourTone(3);
+      setSrriOneColourTone(3);
+      setSrriTwoColourTone(3);
+      setSrriThreeColourTone(3);
+      setSrriFourColourTone(3);
+      setSrriFiveColourTone(2);
+      setSrriSixColourTone(1);
+      setSrriProfile(6);
+    }
+    setAsyncStorage('investorProfile', investorProfile)
+    .then(_ => {
+      setAsyncStorage('srriProfile', srriProfile)
+      .then(_ => {
+        getAsyncStorage('esgProfile')
+        .then((esgProfileFromStorage) => {
+          setSymbol(getSymbolUrl(investorProfile, esgProfileFromStorage))
+          .then(_ => {
+            return;
+          });
+        });
+      });
+    });
+  });
+  
+  const getDescription = (profile) => {
+    if (profile == 1) return 'For investors who seek current income and stability and are less concerned about growth.';
+    else if (profile == 2) return 'For investors who seek current income and stability, with modest potential for increase in the value of their investments.';
+    else if (profile == 3) return 'For long-term investors who don’t need current income and want some growth potential. Likely to entail some fluctuations in value, but presents less volatility than the overall equity market.';
+    else if (profile == 4) return 'For long-term investors who want good growth potential and don’t need current income. Entails a fair amount of volatility, but not as much as a portfolio invested exclusively in equities.';
+    else return 'For long-term investors who want high growth potential and don’t need current income. May entail substantial year-to-year volatility in value in exchange for potentially high long-term returns.';
+  }
+
+  const getRiskProfileName = (number) => {
+    if (number == 1) return 'Conservative';
+    else if (number == 2) return 'Moderatively Conservative';
+    else if (number == 3) return 'Moderate';
+    else if (number == 4) return 'Moderately Aggressive';
+    else return 'Aggressive';
+  }
+
+  return (
+    <View style={styles.container}>
+      {investorProfile == null ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
+        <View style={styles.outerView}>
+          <Text style={styles.textStyle}>Congratulations! You have successfully assessed your risk profile:</Text>
+          <View style={styles.symbolPictureContainer}> 
+            <Image
+              source={symbol}
+              style={styles.symbolPictureImg}
+            />
+          </View>
+          <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
+          <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
+          <ProfileBar5
+            oneColourTone={riskOneColourTone}
+            twoColourTone={riskTwoColourTone}
+            threeColourTone={riskThreeColourTone}
+            fourColourTone={riskFourColourTone}
+            fiveColourTone={riskFiveColourTone}
+          ></ProfileBar5>
+          <Text style={styles.textDescriptionStyle}>{getDescription(investorProfile)}</Text>
+          <View style={styles.viewHeaderStyle}>
+            <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
+            <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
+          </View>
+          <ProfileBar7
+            zeroColourTone={srriZeroColourTone}
+            oneColourTone={srriOneColourTone}
+            twoColourTone={srriTwoColourTone}
+            threeColourTone={srriThreeColourTone}
+            fourColourTone={srriFourColourTone}
+            fiveColourTone={srriFiveColourTone}
+            sixColourTone={srriSixColourTone}
+          ></ProfileBar7>
+          <Text style={styles.textDescriptionStyle}>{getDescription(investorProfile)}</Text>
+        </View>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    padding: '3%',
+    width: '100%'
+  },
+  outerView: {
+    width: '100%'
+  },
+  activityIndicator: {
+    marginTop: '5%'
+  },
+  symbolPictureContainer: {
+    backgroundColor: 'transparent',
+    height: '20%',
+  },
+  symbolPictureImg: {
+    flex: 1,
+    width: null,
+    height: null,
+    resizeMode: 'contain',
+  },
+  viewHeaderStyle: {
+    marginVertical: '3%',
+    flexDirection: 'row'
+  },
+  textHeaderNameStyle: {
+    fontSize: FONT_SIZE_STANDARD_LARGE
+  },
+  textHeaderValueStyle: {
+    marginLeft: '2%',
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: GREY_MEDIUM
+  },
+  textHeaderRiskProfileValueStyle: {
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: GREY_MEDIUM,
+    marginBottom: '2%'
+  },
+  textStyle: {
+    paddingBottom: '2%',
+    color: GREY_MEDIUM,
+    fontSize: FONT_SIZE_STANDARD_SMALL
+  },
+  textDescriptionStyle: {
+    paddingVertical: '3%',
+    color: GREY_MEDIUM,
+    fontSize: FONT_SIZE_STANDARD_SMALL,
+    textAlign: 'justify'
+  }
+});

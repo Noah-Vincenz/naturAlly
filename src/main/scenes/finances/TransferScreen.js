@@ -1,21 +1,45 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, TextInput, ScrollView } from 'react-native';
+import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, Image, TextInput, ScrollView, Linking } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_SMALL } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from 'src/util/StorageHelper';
-import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge } from 'src/util/ObpApiUtils';
+import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge, triggerPayment } from 'src/util/BanksApiUtils';
 import { GREY_LIGHT, BLACK, GREY_MEDIUM, GREY_DARK, GREEN_TARGETS, WHITE, GREEN_SACRAMENTO, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
-import { RadioButton } from 'src/model/RadioButton.js';
+import { RadioButtonWithText } from 'src/model/RadioButtons.js';
 import Picker from '@gregfrench/react-native-wheel-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
+import { DARK_BACKGROUND, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 var PickerItem = Picker.Item;
 
+// for redirect
+const useMount = func => useEffect(() => func(), []);
+// for redirect also
+const useInitialURL = () => {
+    const [url, setUrl] = useState(null);
+    const [processing, setProcessing] = useState(true);
+  
+    useMount(() => {
+      const getUrlAsync = async () => {
+        // Get the deep link used to open the app
+        const initialUrl = await Linking.getInitialURL();
+        // The setTimeout is just for testing purpose
+        setTimeout(() => {
+          setUrl(initialUrl);
+          setProcessing(false);
+        }, 1000);
+      };
+      getUrlAsync();
+    });
+    return { url, processing };
+};
+
 export function TransferScreen({ route, navigation }) {
-    const { accountsList, fromAccount, toAccount } = route.params;
+    const { url: initialUrl, processing } = useInitialURL();
+    const { accountsList, fromAccount, url, toAccount } = route.params;
     const [amount, setAmount] = useState('');
     const [reference, setReference] = useState('');
     const [transferType, setTransferType] = useState('');
@@ -45,14 +69,32 @@ export function TransferScreen({ route, navigation }) {
     };
   
     const onRadioBtnClick = (item) => {
-        let updatedState = transferTypeList.map((it) =>
-        it.id === item.id
-            ? { ...it, selected: true }
-            : { ...it, selected: false }
-        );
-        setTransferTypeList(updatedState);
-        setTransferType(item.name);
+        if (item.name != "Standing Order") { // disable standing orders for Banks API
+            let updatedState = transferTypeList.map((it) =>
+            it.id === item.id
+                ? { ...it, selected: true }
+                : { ...it, selected: false }
+            );
+            setTransferTypeList(updatedState);
+            setTransferType(item.name);
+        }
     };
+
+    const pay = () => {
+        getAsyncStorage('userToken')
+        .then((userTokenFromStorage) => {
+          triggerPayment(userTokenFromStorage, url, toAccount.bezeichnung.trim(), reference, toAccount.iban, 'EUR', amount)
+          .then((response) => {
+            const location = response.headers.get('Location')
+            if (location == null) {
+              console.log('Could not create payment URL.')
+            } else {
+              const redirectURL = location + `&callbackUrl=${initialUrl}`
+              Linking.openURL(redirectURL);
+            }
+          });
+        });
+    }
 
     return (
         <View style={styles.container}>
@@ -62,20 +104,20 @@ export function TransferScreen({ route, navigation }) {
                         <View style={styles.accountContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(fromAccount.bank_id, false)}
+                                source={getLogoSourcePath(fromAccount.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{fromAccount.label} ({fromAccount.bank_id})</Text>
+                                <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung}</Text>
                             </View>
                         </View>
                         <View style={styles.accountContainerMiddle}>
-                            <Text style={styles.accountContainerMiddleText}>{fromAccount.account_type}</Text>
-                            <Text style={styles.accountContainerMiddleText}>{fromAccount.balance.amount} ({fromAccount.balance.currency})</Text>
+                            <Text style={styles.accountContainerMiddleText}>{fromAccount.kategorie}</Text>
+                            <Text style={styles.accountContainerMiddleText}>{fromAccount.saldo} ({fromAccount.waehrung})</Text>
                         </View>
                     </View>
                 </View>
                 {toAccount == null ? (
-                    <TouchableOpacity style={styles.accountContainer} onPress={() => {
+                    <TouchableOpacity style={styles.counterPartyContainerTopPrefilled} onPress={() => {
                         navigation.navigate('Choose account', {
                             accountsList: accountsList,
                             fromAccount: fromAccount
@@ -91,24 +133,24 @@ export function TransferScreen({ route, navigation }) {
                         </View>
                     </TouchableOpacity>
                 ) : (
-                    <TouchableOpacity style={styles.accountContainer} onPress={() => { 
+                    <TouchableOpacity style={styles.counterPartyContainer} onPress={() => { 
                         navigation.navigate('Choose account', {
                             accountsList: accountsList,
                             fromAccount: fromAccount
                         });
                         }}>
-                        <View style={styles.accountContainerTop}>
+                        <View style={styles.counterPartyContainerTop}>
                             <Image
                                 style={styles.bankLogo}
-                                source={getLogoSourcePath(toAccount.bank_id, false)}
+                                source={getLogoSourcePath(toAccount.kreditinstitut, false)}
                             />
                             <View style={styles.labelAndBankIdContainer}>
-                                <Text style={styles.accountContainerTopText}>{toAccount.label} ({toAccount.bank_id})</Text>
+                                <Text style={styles.counterPartyContainerTopText}>{toAccount.bezeichnung}</Text>
                             </View>
                         </View>
-                        <View style={styles.accountContainerMiddle}>
-                            <Text style={styles.accountContainerMiddleText}>{toAccount.account_type}</Text>
-                            <Text style={styles.accountContainerMiddleText}>{toAccount.balance.amount} ({toAccount.balance.currency})</Text>
+                        <View style={styles.counterPartyContainerMiddle}>
+                            <Text style={styles.counterPartyContainerMiddleText}>{toAccount.kategorie}</Text>
+                            <Text style={styles.counterPartyContainerMiddleText}>{toAccount.saldo} ({toAccount.waehrung})</Text>
                         </View>
                     </TouchableOpacity>
                 )}
@@ -117,6 +159,7 @@ export function TransferScreen({ route, navigation }) {
                     <TextInput style={styles.inputViewTextInput}
                         keyboardType = 'numeric'
                         placeholder = '0'
+                        placeholderTextColor={GREY_DARK}
                         value={amount}
                         onChangeText={setAmount}
                     />
@@ -125,19 +168,20 @@ export function TransferScreen({ route, navigation }) {
                     <Text style={styles.inputViewText}>Reference</Text>
                     <TextInput style={styles.inputViewTextInput}
                         placeholder = 'Reference'
+                        placeholderTextColor={GREY_DARK}
                         value={reference}
                         onChangeText={setReference}
                     />
                 </View>
                 <View style={styles.standingOrderContainer}>
                     {transferTypeList.map((item) => (
-                        <RadioButton
+                        <RadioButtonWithText
                             onPress={() => onRadioBtnClick(item)}
                             selected={item.selected}
                             key={item.id}
                         >
                         {item.name}
-                        </RadioButton>
+                        </RadioButtonWithText>
                     ))}
                     {transferType == 'Standing Order' && (
                         <View>
@@ -176,14 +220,17 @@ export function TransferScreen({ route, navigation }) {
                     )}
                 </View>
                 <TouchableOpacity style={amount > 0 && toAccount != undefined && reference != '' ? styles.doneButtonEnabled : styles.doneButtonDisabled} disabled={amount == 0 || toAccount == undefined || reference == ''} onPress={() => {
-                    transfer(fromAccount.bank_id, fromAccount.id, toAccount.bank_id, toAccount.id, amount, fromAccount.balance.currency, reference)
+                    // Banks API
+                    pay()
+                    // OpenBankProject API
+                    // transfer(fromAccount.bank_id, fromAccount.id, toAccount.bank_id, toAccount.id, amount, fromAccount.balance.currency, reference)
                     // apply timeout to show updated account balances - unless transfer is taking longer than expected
                     // we could add another API call here to check for the status of the transaction request
                     setTimeout(navigation.goBack,
                         250
                     );
                 }}>
-                    <Text style={styles.doneButtonText}>Done</Text>
+                    <Text style={amount > 0 && toAccount != undefined && reference != '' ? styles.doneButtonEnabledText : styles.doneButtonDisabledText}>Done</Text>
                 </TouchableOpacity>
             </ScrollView>
         </View>
@@ -191,7 +238,7 @@ export function TransferScreen({ route, navigation }) {
 };
 
 function transfer (fromBankId, fromAccountId, toBankId, toAccountId, amount, currency, description) {
-    getAsyncStorage('obpToken')
+    getAsyncStorage('managementToken')
     .then((token) => {
         getChallengeTypes(fromBankId, fromAccountId, token)
         .then((challengeTypes) => {
@@ -226,7 +273,6 @@ function transfer (fromBankId, fromAccountId, toBankId, toAccountId, amount, cur
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: GREY_EXTRA_LIGHT,
         flex: 1,
     },
     scrollContainer: {
@@ -235,12 +281,20 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     accountContainer: {
-        backgroundColor: WHITE,
+        backgroundColor: GREY_EXTRA_DARK,
         alignSelf: 'center',
         width: '97%',
-        marginBottom: '0.5%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
+        marginTop: '1%',
+        borderRadius: 5
+    },
+    counterPartyContainerTopPrefilled: {
+        backgroundColor: GREY_EXTRA_DARK,
+        alignSelf: 'center',
+        marginTop: '1%',
+        width: '100%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
     },
     accountContainerTop: {
         flexDirection: 'row',
@@ -250,55 +304,79 @@ const styles = StyleSheet.create({
         flex: 1,
         width: null,
         height: null,
-        resizeMode: 'contain'
+        resizeMode: 'contain',
+        marginRight: '1%'
     },
     labelAndBankIdContainer: {
         flex: 10
     },
     accountContainerMiddle: {
         alignItems: 'flex-start',
-        padding: '1%',
-        paddingBottom: '2%'
+        padding: '2%',
     },
     accountContainerTopText: {
-        color: GREY_DARK
     },
     accountContainerMiddleText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_DARK
+        color: GREY_MEDIUM
     },
+    counterPartyContainer: {
+        alignSelf: 'center',
+        width: '100%',
+        backgroundColor: GREY_EXTRA_DARK,
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
+        marginTop: '1%',
+        borderRadius: 5
+    },
+    counterPartyContainerTop: {
+        flexDirection: 'row',
+        padding: '2%',
+    },
+    counterPartyContainerMiddle: {
+        alignItems: 'flex-start',
+        padding: '2%',
+    },
+    counterPartyContainerTopText: {
+    },
+    counterPartyContainerMiddleText: {
+        fontSize: FONT_SIZE_SMALL,
+        color: GREY_MEDIUM
+    },
+
     amountContainer: {
         paddingVertical: '2%',
         alignSelf: 'center',
-        width: '97%',
-        backgroundColor: WHITE,
+        backgroundColor: GREY_EXTRA_DARK,
         alignItems: 'center',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
-        marginBottom: '0.5%',
+        width: '100%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
+        marginTop: '1%',
     },
     standingOrderContainer: {
         backgroundColor: WHITE,
         alignSelf: 'center',
-        width: '97%',
-        borderColor: GREY_MEDIUM,
-        borderWidth: 1,
+        width: '100%',
+        marginTop: '1%',
+        borderColor: GREY_DARK,
+        borderTopWidth: 0.5,
+        borderBottomWidth: 0.5,
     },
     inputView: {
         paddingTop: '2%',
         alignItems: 'center',
-        backgroundColor: GREY_MEDIUM
     },
     inputViewText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_MEDIUM,
         alignSelf: 'flex-start',
         paddingLeft: '2%',
     },
     inputViewTextInput: {
         width: '100%',
         fontSize: FONT_SIZE_STANDARD_LARGE,
-        color: GREY_DARK,
         alignSelf: 'flex-start',
         paddingLeft: '2%',
     },
@@ -306,27 +384,29 @@ const styles = StyleSheet.create({
         height: 140,
     },
     frequencyPickerItem: {
-        color: BLACK,
         height: '100%',
     },
     doneButtonEnabled: {
         alignSelf: 'center',
-        width: '85%',
+        width: '60%',
         padding: '1.5%',
-        backgroundColor: GREEN_TARGETS,
-        borderRadius: 20,
-        marginVertical: '1%'
+        borderRadius: 10,
+        marginVertical: '2%'
     },
     doneButtonDisabled: {
         alignSelf: 'center',
-        width: '85%',
+        width: '60%',
         padding: '1.5%',
-        backgroundColor: GREY_MEDIUM,
-        borderRadius: 20,
-        marginVertical: '1%'
+        backgroundColor: GREY_EXTRA_DARK,
+        borderRadius: 10,
+        marginVertical: '2%'
     },
-    doneButtonText: {
-        color: WHITE,
+    doneButtonEnabledText: {
+        textAlign: 'center',
+        fontSize: FONT_SIZE_HEADING,
+        color: DARK_BACKGROUND
+    },
+    doneButtonDisabledText: {
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING
     }

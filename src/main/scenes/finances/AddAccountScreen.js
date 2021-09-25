@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, FlatList, Text, TextInput, View, Touchab
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from '../../util/StorageHelper';
-import { base_url, getBanks, joinPath } from '../../util/ObpApiUtils';
+import { base_url, getBanks, joinPath } from '../../util/BanksApiUtils';
 import { getLogoSourcePath, getRealBankName } from '../../util/AccountUtils';
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
 import { BLACK, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT, GREEN_STANDARD } from '../../resources/styles/colours';
@@ -16,7 +16,7 @@ export function AddAccountScreen({ navigation }) {
   const columns = 2;
 
   useEffect(() => {
-    getAsyncStorage('obpToken')
+    getAsyncStorage('managementToken')
     .then((token) => {
       getBanks(token)
       .then((banks) => { 
@@ -82,7 +82,7 @@ export function AddAccountScreen({ navigation }) {
           value={search}
           placeholder="Search"
         />
-        {isLoading ? <ActivityIndicator/> : (
+        {isLoading ? <ActivityIndicator size='large'/> : (
             <FlatList 
               style={styles.accountsContainer}
               numColumns={columns}
