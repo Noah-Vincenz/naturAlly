@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useReducer } from 'react';
 import { StyleSheet, Text, View, ActivityIndicator, Image } from 'react-native';
+import { ProfileBar5 } from '../../model/ProfileBars';
 import { BLUE_COMMUNICATION, BLUE_COMMUNICATION_DARK, DARK_BACKGROUND, GOLD_IMPACT, GOLD_IMPACT_DARK, GREEN_PROFILE, GREEN_PROFILE_DARK, GREEN_TARGETS, GREEN_TARGETS_DARK, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, ORANGE_RISK_NEXT_TO_SELECTED, ORANGE_RISK_UNSELECTED, RED_FINANCE, YELLOW_SCORE, YELLOW_SCORE_DARK } from '../../resources/styles/colours';
 import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
@@ -176,27 +177,27 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
           </View>
           <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
           <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
-          <View style={styles.profileColourBar}>
-            <View style={[styles.profileOneRiskBar, riskOneColourTone == 1 && styles.selected, riskOneColourTone == 2 && styles.nextToSelected, riskOneColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileTwoBar, riskTwoColourTone == 1 && styles.selected, riskTwoColourTone == 2 && styles.nextToSelected, riskTwoColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileThreeBar, riskThreeColourTone == 1 && styles.selected, riskThreeColourTone == 2 && styles.nextToSelected, riskThreeColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileFourBar, riskFourColourTone == 1 && styles.selected, riskFourColourTone == 2 && styles.nextToSelected, riskFourColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileFiveRiskBar, riskFiveColourTone == 1 && styles.selected, riskFiveColourTone == 2 && styles.nextToSelected, riskFiveColourTone == 3 && styles.unselected]}/>
-          </View>
+          <ProfileBar5
+            oneColourTone={riskOneColourTone}
+            twoColourTone={riskTwoColourTone}
+            threeColourTone={riskThreeColourTone}
+            fourColourTone={riskFourColourTone}
+            fiveColourTone={riskFiveColourTone}
+          ></ProfileBar5>
           <Text style={styles.textDescriptionStyle}>{getDescription(investorProfile)}</Text>
           <View style={styles.viewHeaderStyle}>
             <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
             <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
           </View>
-          <View style={styles.profileColourBar}>
-            <View style={[styles.profileZeroBar, srriZeroColourTone == 1 && styles.selected, srriZeroColourTone == 2 && styles.nextToSelected, srriZeroColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileOneSrriBar, srriOneColourTone == 1 && styles.selected, srriOneColourTone == 2 && styles.nextToSelected, srriOneColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileTwoBar, srriTwoColourTone == 1 && styles.selected, srriTwoColourTone == 2 && styles.nextToSelected, srriTwoColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileThreeBar, srriThreeColourTone == 1 && styles.selected, srriThreeColourTone == 2 && styles.nextToSelected, srriThreeColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileFourBar, srriFourColourTone == 1 && styles.selected, srriFourColourTone == 2 && styles.nextToSelected, srriFourColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileFiveSrriBar, srriFiveColourTone == 1 && styles.selected, srriFiveColourTone == 2 && styles.nextToSelected, srriFiveColourTone == 3 && styles.unselected]}/>
-            <View style={[styles.profileSixBar, srriSixColourTone == 1 && styles.selected, srriSixColourTone == 2 && styles.nextToSelected, srriSixColourTone == 3 && styles.unselected]}/>
-          </View>
+          <ProfileBar7
+            zeroColourTone={srriZeroColourTone}
+            oneColourTone={srriOneColourTone}
+            twoColourTone={srriTwoColourTone}
+            threeColourTone={srriThreeColourTone}
+            fourColourTone={srriFourColourTone}
+            fiveColourTone={srriFiveColourTone}
+            sixColourTone={srriSixColourTone}
+          ></ProfileBar7>
           <Text style={styles.textDescriptionStyle}>{getDescription(investorProfile)}</Text>
         </View>
       )}
@@ -254,83 +255,5 @@ const styles = StyleSheet.create({
     color: GREY_MEDIUM,
     fontSize: FONT_SIZE_STANDARD_SMALL,
     textAlign: 'justify'
-  },
-  profileColourBar: {
-    alignSelf: 'center',
-    flexDirection: 'row',
-    height: '5%',
-    width: '80%'
-  },
-  profileZeroBar: {
-    flex: 1,
-    borderTopLeftRadius: 15,
-    borderBottomLeftRadius: 15,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND
-  },
-  profileOneRiskBar: {
-    flex: 1,
-    borderTopLeftRadius: 15,
-    borderBottomLeftRadius: 15,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND
-  },
-  profileOneSrriBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileTwoBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileThreeBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileFourBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileFiveRiskBar: {
-    flex: 1,
-    borderTopRightRadius: 15,
-    borderBottomRightRadius: 15,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileFiveSrriBar: {
-    flex: 1,
-    borderRightWidth: 1,
-    borderRightColor: DARK_BACKGROUND,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  profileSixBar: {
-    flex: 1,
-    borderTopRightRadius: 15,
-    borderBottomRightRadius: 15,
-    borderLeftWidth: 1,
-    borderLeftColor: DARK_BACKGROUND
-  },
-  selected: {
-    backgroundColor: ORANGE_RISK
-  },
-  nextToSelected: {
-    backgroundColor: ORANGE_RISK_NEXT_TO_SELECTED
-  },
-  unselected: {
-    backgroundColor: ORANGE_RISK_UNSELECTED
   }
 });

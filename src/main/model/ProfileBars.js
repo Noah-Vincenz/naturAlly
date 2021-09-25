@@ -36,8 +36,8 @@ const styles = StyleSheet.create({
     profileColourBar: {
         alignSelf: 'center',
         flexDirection: 'row',
-        height: screenWidth * 0.08,
-        width: '80%'
+        height: screenWidth * 0.065,
+        width: '70%'
     },
     profileZeroBar: {
         flex: 1,
