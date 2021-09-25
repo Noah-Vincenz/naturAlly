@@ -7,7 +7,7 @@ import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, init
 import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, GREEN_HOME_DARK, WHITE, BLACK, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
-import { RadioButton } from 'src/model/RadioButton.js';
+import { RadioButtonWithText } from 'src/model/RadioButtons.js';
 import Picker from '@gregfrench/react-native-wheel-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
@@ -166,13 +166,13 @@ export function PayScreen({ route, navigation }) {
                 </View>
                 <View style={styles.standingOrderContainer}>
                     {transferTypeList.map((item) => (
-                        <RadioButton
+                        <RadioButtonWithText
                             onPress={() => onRadioBtnClick(item)}
                             selected={item.selected}
                             key={item.id}
                         >
                         {item.name}
-                        </RadioButton>
+                        </RadioButtonWithText>
                     ))}
                     {transferType == 'Standing Order' && (
                         <View>
