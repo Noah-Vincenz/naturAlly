@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, FlatList, Text, View, TouchableOpacity, TouchableHighlight, Image, TextInput, Button } from 'react-native';
+import { Icon } from 'react-native-elements';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD, FONT_SIZE_SMALL } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from '../../util/StorageHelper';
-import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge, getCounterParties } from 'src/util/ObpApiUtils';
+import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge, getCounterParties } from 'src/util/BanksApiUtils';
 import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK } from 'resources/styles/colours';
 import { StackActions, useNavigation } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
-import { BLACK, GREEN_FOREST, GREEN_KELLY, GREEN_MINT, GREEN_TARGETS, GREEN_SACRAMENTO, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
+import { BLACK, GREEN_FOREST, GREEN_HOME_DARK, GREEN_MINT, GREEN_TARGETS, GREEN_SACRAMENTO, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import DropDownPicker from 'react-native-dropdown-picker';
-import { createCounterParty } from '../../util/ObpApiUtils';
+import { createCounterParty } from '../../util/BanksApiUtils';
+import { GREEN_DARK, GREY_EXTRA_DARK, ORANGE_RISK, GREY_EXTRA_DARK_2, NEON_TURQUOISE, WHITE_DARK, ORANGE_RISK_DARK, DARK_BACKGROUND } from '../../resources/styles/colours';
+import { FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 
 export function PaySomeoneNewScreen({ route, navigation }) {
     const { fromAccount } = route.params;
@@ -20,22 +23,13 @@ export function PaySomeoneNewScreen({ route, navigation }) {
     const [routingAddress, setRoutingAddress] = useState('');
 
     const onCreateButtonPressed = () => {
-        getAsyncStorage('obpToken')
-        .then((token) => {
-            /*
-            the below ensures that the call is made with an existing OBP account
-            using this account:
-            "email":"REDACTED_SANDBOX_EMAIL", "password":"REDACTED_SANDBOX_PWD", "bankid:"gh.29.us",
-            "routingScheme": "IBAN", "routingAddress":"US12 1234 5123 4516 7274 2013 377",
-            "accountid": "73a12430-136b-485d-934d-e51b0aa68de0", "currency": "USD", "amount": "7531.54" 
-            */
-            createCounterParty(fromAccount.bank_id, fromAccount.id, name, description, 'USD', 'IBAN', 'US12 1234 5123 4516 7274 2013 377', 'gh.29.us', token)
-            // apply timeout to show updated account balances - unless transaction is taking longer than expected
-            // we could add another API call here to check for the status of the transaction request
-            setTimeout(navigation.goBack,
-                250
-            );
-        })
+        navigation.navigate('Make a payment', { 
+            screen: 'Make a payment',
+            counterParty: {
+                name: name, 
+                iban: routingAddress
+            }
+        });
     }
 
     return (
@@ -43,34 +37,46 @@ export function PaySomeoneNewScreen({ route, navigation }) {
             <View style={styles.textInputView}>
                 <TextInput style={styles.textInput}
                     placeholder="Name"
+                    placeholderTextColor={GREY_DARK}
                     value={name}
                     onChangeText={setName}
                 />
             </View>
-            <View style={styles.textInputView}>
+            {/* <View style={styles.textInputView}>
                 <TextInput style={styles.textInput}
                     placeholder="Description"
                     value={description}
                     onChangeText={setDescription}
                 />
-            </View>
+            </View> */}
             <View style={styles.currencyContainer}>
                 <Text style={styles.currencyText}>Currency:</Text>
                 <DropDownPicker
                     items={[
                         {label: 'EUR - Euro', value: 'EUR', textStyle: styles.itemText},
-                        {label: 'CHF - Swiss franc', value: 'CHF', textStyle: styles.itemText},
-                        {label: 'GBP - British pound', value: 'GBP', textStyle: styles.itemText},
+                        {label: 'CHF - Swiss franc', value: 'CHF', disabled: true, textStyle: styles.itemText},
+                        {label: 'GBP - British pound', value: 'GBP', disabled: true, textStyle: styles.itemText},
                     ]}
-                    defaultValue={'EUR'}
-                    containerStyle={styles.currencyDropDown}
+                    style={styles.currencyDropDownStyle}
+                    dropDownStyle={styles.currencyDropDownDropDownStyle}
+                    containerStyle={styles.currencyDropDownContainerStyle}
                     itemStyle={styles.dropDownItem}
                     labelStyle={styles.dropDownLabel}
+                    defaultValue={'EUR'}
                     onChangeItem={item => setCurrency(item)}
+                    selectedLabelStyle={{ color: GREY_DARK, backgroundColor: 'transparent' }}
+                    activeLabelStyle={{ color: GREY_DARK }}   
+                    arrowColor={ORANGE_RISK}
                 />
             </View>
             <View style={styles.toggleGroup}>
-                {routingScheme == 'IBAN' ? (
+                <TouchableOpacity style={styles.toggleButtonPressed} onPress={() => { setRoutingScheme('IBAN') }}>
+                    <Text style={styles.toggleButtonTextPressed}>IBAN</Text>
+                </TouchableOpacity>  
+                <TouchableOpacity disabed={true} style={styles.toggleButtonNormal}>
+                    <Text style={styles.toggleButtonTextNormal}>Account Number</Text>
+                </TouchableOpacity>
+                {/* {routingScheme == 'IBAN' ? (
                     <TouchableOpacity style={styles.toggleButtonPressed} onPress={() => { setRoutingScheme('IBAN') }}>
                         <Text style={styles.toggleButtonTextPressed}>IBAN</Text>
                     </TouchableOpacity>   
@@ -87,21 +93,22 @@ export function PaySomeoneNewScreen({ route, navigation }) {
                     <TouchableOpacity style={styles.toggleButtonNormal} onPress={() => { setRoutingScheme('Account Number') }}>
                         <Text style={styles.toggleButtonTextNormal}>Account Number</Text>
                     </TouchableOpacity>  
-                )}          
+                )}           */}
             </View>
             <View style={styles.textInputView}>
                 <TextInput style={styles.textInput}
                     placeholder={routingScheme}
+                    placeholderTextColor={GREY_DARK}
                     value={routingAddress}
                     onChangeText={setRoutingAddress}
+                    autoCapitalize='characters'
                 />
             </View>
             <TouchableOpacity 
-                style={name != undefined && description != undefined && routingScheme != undefined && routingAddress != undefined ? styles.createButtonEnabled
-                    : styles.createButtonDisabled} 
-                disabled={name == undefined || description == undefined || routingScheme == undefined || routingAddress == undefined} 
+                style={name != '' && routingAddress != '' ? styles.createButtonEnabled : styles.createButtonDisabled} 
+                disabled={name == '' || routingAddress == ''} 
                 onPress={onCreateButtonPressed}>
-                <Text style={styles.createButtonText}>Create</Text>
+                <Text style={name != '' && routingAddress != '' ? styles.createButtonEnabledText : styles.createButtonDisabledText}>Create</Text>
             </TouchableOpacity>
         </View>
     );
@@ -109,7 +116,6 @@ export function PaySomeoneNewScreen({ route, navigation }) {
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: GREY_EXTRA_LIGHT,
         flex: 1,
         alignItems: 'center',
         paddingTop: '2%'
@@ -117,40 +123,50 @@ const styles = StyleSheet.create({
     textInputView: {
         borderRadius: 5,
         width: '95%',
-        backgroundColor: WHITE,
+        backgroundColor: GREY_EXTRA_DARK,
         height: 50,
         marginBottom: '2%',
         justifyContent: "center",
         padding: '2%'
     },
     textInput: {
-        color: GREY_DARK,
     },
     currencyContainer: {
         height: 70,
         width: '95%',
         marginBottom: '2%',
-        zIndex: 1
+        zIndex: 1,
     },
     currencyText: {
         fontSize: FONT_SIZE_SMALL,
-        color: GREY_DARK
+        color: GREY_LIGHT,
     },
-    currencyDropDown: {
+    currencyDropDownStyle: {
+        backgroundColor: GREY_EXTRA_DARK,
+        borderWidth: 0
+    },
+    currencyDropDownDropDownStyle: {
+        backgroundColor: GREY_MEDIUM,
+        borderWidth: 0
+    },
+    currencyDropDownContainerStyle: {
         height: 50,
+        color: GREY_MEDIUM,
+        borderWidth: 0
     },
     dropDownItem: {
         justifyContent: 'flex-start',
-    },
-    dropDownLabel: {
-        fontSize: FONT_SIZE_SMALL,
+        backgroundColor: GREY_MEDIUM,
         color: GREY_DARK
     },
+    dropDownLabel: {
+        fontSize: FONT_SIZE_STANDARD_SMALL,
+        backgroundColor: GREY_MEDIUM,
+        color: GREY_DARK,
+    },
     toggleGroup: {
-        backgroundColor: WHITE,
-        borderColor: GREEN_SACRAMENTO,
+        backgroundColor: GREY_MEDIUM,
         borderRadius: 15,
-        borderWidth: 0.5,
         height: 30,
         flexDirection: 'row',
         width: '95%',
@@ -159,43 +175,45 @@ const styles = StyleSheet.create({
     toggleButtonNormal: {
         flex: 1,
         justifyContent: 'center',
+        backgroundColor: 'transparent'
     },
     toggleButtonPressed: {
         flex: 1,
-        backgroundColor: GREEN_TARGETS,
-        borderColor: GREEN_SACRAMENTO,
+        borderColor: GREY_EXTRA_DARK,
         borderRadius: 15,
         borderWidth: 1,
         justifyContent: 'center',
     },
     toggleButtonTextNormal: {
         alignSelf: 'center',
-        fontSize: FONT_SIZE_SMALL,
+        fontSize: FONT_SIZE_STANDARD_SMALL,
         color: GREY_DARK
     },
     toggleButtonTextPressed: {
         alignSelf: 'center',
-        fontSize: FONT_SIZE_SMALL,
-        color: WHITE
+        fontSize: FONT_SIZE_STANDARD_SMALL,
+        color: DARK_BACKGROUND
     },
     createButtonEnabled: {
         alignSelf: 'center',
-        width: '85%',
+        width: '60%',
         padding: '1.5%',
-        backgroundColor: GREEN_TARGETS,
-        borderRadius: 20,
-        marginVertical: '1%'
+        borderRadius: 10,
     },
     createButtonDisabled: {
         alignSelf: 'center',
-        width: '85%',
+        width: '60%',
         padding: '1.5%',
-        backgroundColor: GREY_MEDIUM,
-        borderRadius: 20,
-        marginVertical: '1%'
+        backgroundColor: GREY_EXTRA_DARK,
+        borderRadius: 10,
     },
-    createButtonText: {
-        color: WHITE,
+    createButtonDisabledText: {
+        color: WHITE_DARK,
+        textAlign: 'center',
+        fontSize: FONT_SIZE_HEADING
+    },
+    createButtonEnabledText: {
+        color: DARK_BACKGROUND,
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING
     }
