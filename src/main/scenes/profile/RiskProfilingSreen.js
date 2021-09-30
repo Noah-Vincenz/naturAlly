@@ -185,7 +185,7 @@ export function RiskProfilingScreen({ navigation }) {
           riskToleranceScore: riskToleranceScore
         })
       }}>
-        <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>Done</Text>
+        <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>{t("Profile.DoneBTN")}</Text>
       </TouchableOpacity>
     </ScrollView>
   );
