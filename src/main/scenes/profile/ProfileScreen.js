@@ -9,7 +9,7 @@ import { Dimensions } from "react-native";
 import { getSymbolUrl } from './util/CalculationUtil'
 import { ProfileBar5, ProfileBar7 } from '../../model/ProfileBars';
 import { PortfolioCustomPieChart } from '../../util/PortfolioCustomPieChart';
-
+import { useTranslation } from 'react-i18next';
 const screenWidth = Dimensions.get("window").width;
 
 export function ProfileScreen({ route, navigation }) {
@@ -32,6 +32,7 @@ export function ProfileScreen({ route, navigation }) {
   const [symbol, setSymbol] = useState(null);
   const [portfolioList, setPortfolioList] = useState([]);
   const [isLoading, setLoading] = useState(true);
+  const { t } = useTranslation();
 
   useEffect(() => {
     getAsyncStorage('investorProfile')
@@ -175,19 +176,19 @@ export function ProfileScreen({ route, navigation }) {
                 {investorProfile == null || srriProfile == null ? (
                   <View style={styles.profileSection}>
                     <View style={styles.viewHeaderStyle}>
-                      <Text style={styles.textHeaderNameStyle}>Risiko Profil:</Text>
+                      <Text style={styles.textHeaderNameStyle}>{t("Profile.riskProfile")}</Text>
                     </View>
                     <View style={styles.viewHeaderStyle}>
-                      <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
+                      <Text style={styles.textHeaderNameStyle}>{t("Profile.sRRIprofile")}</Text>
                     </View>
                     <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-                      <Text style={styles.assessButtonText}>Bewerten</Text>
+                      <Text style={styles.assessButtonText}>{t("Profile.evalBTN")}</Text>
                     </TouchableOpacity>
                   </View>
                 ) : (
                   <View style={styles.profileSection}>
                     <View style={styles.viewHeaderStyle}>
-                      <Text style={styles.textHeaderNameStyle}>Risiko Profil:</Text>
+                      <Text style={styles.textHeaderNameStyle}>{t("Profile.riskProfile")}</Text>
                     </View>
                     <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
                     <ProfileBar5
@@ -198,7 +199,7 @@ export function ProfileScreen({ route, navigation }) {
                       fiveColourTone={riskFiveColourTone}
                     ></ProfileBar5>
                     <View style={styles.viewHeaderStyle}>
-                      <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
+                      <Text style={styles.textHeaderNameStyle}>{t("Profile.sRRIprofile")}</Text>
                       <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
                     </View>
                     <ProfileBar7
@@ -211,30 +212,30 @@ export function ProfileScreen({ route, navigation }) {
                       sixColourTone={srriSixColourTone}
                     ></ProfileBar7>
                     <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('Risk Profiling')}> 
-                      <Text style={styles.assessButtonText}>Neu bewerten</Text>
+                      <Text style={styles.assessButtonText}>{t("Profile.newEvalBTN")}</Text>
                     </TouchableOpacity>
                   </View>
                 )}
                 {esgProfile == null ? (
                   <View style={styles.profileSection}>
                     <View style={styles.viewHeaderStyle}>
-                      <Text style={styles.textHeaderNameStyle}>ESG Profil:</Text>
+                      <Text style={styles.textHeaderNameStyle}>{t("Profile.eSGprofile")}</Text>
                     </View>
                     <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
-                      <Text style={styles.assessButtonText}>Bewerten</Text>
+                      <Text style={styles.assessButtonText}>{t("Profile.evalBTN")}</Text>
                     </TouchableOpacity>
                   </View>
                 ) : (
                   <View style={styles.profileSection}>
                     <View style={styles.viewHeaderStyle}>
-                      <Text style={styles.textHeaderNameStyle}>ESG Profil:</Text>
-                      <Text style={styles.textHeaderValueStyle}>{esgProfile}</Text>
+                      <Text style={styles.textHeaderNameStyle}>{t("Profile.eSGprofile")}</Text>
+                      <Text style={styles.textHeaderValueStyle}>{t(`Profile.ESG.ESGProfileMeaning.${esgProfile}`)}</Text>
                     </View>
                     {portfolioList != null && portfolioList.length > 0 && (
                       <PortfolioCustomPieChart data={portfolioList} accessor='amount' absolute={false} />
                     )}
                     <TouchableOpacity style={styles.assessButton} onPress={() => navigation.navigate('ESG Profiling')}> 
-                      <Text style={styles.assessButtonText}>Neu bewerten</Text>
+                      <Text style={styles.assessButtonText}>{t("Profile.newEvalBTN")}</Text>
                     </TouchableOpacity>
                   </View>
                 )}
