@@ -30,6 +30,7 @@ import { ImpactScreen } from './impact/ImpactScreen';
 import { GoalsNavStack } from './goals/navigators/GoalsNavStack';
 import { DocsNavStack } from './docs/navigators/DocsNavStack';
 import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
+import { useTranslation } from 'react-i18next';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -68,6 +69,7 @@ export function ScreensTabNavigator() {
 
 export function MyDrawer() {
   const { signOut } = useContext(MyContext);
+  const { t } = useTranslation();
   return (
     <Drawer.Navigator 
       initialRouteName="Management" 
@@ -97,9 +99,9 @@ export function MyDrawer() {
     }}>
       <Drawer.Screen name="Profile" component={ProfileNavStack} options={{ 
         headerShown: false,
-        drawerLabel: 'Profile' 
+        drawerLabel: t("Drawer.Profile")
       }}/>
-      <Drawer.Screen name="Management" component={ScreensTabNavigator} options={{ drawerLabel: 'Management' }}/>
+      <Drawer.Screen name="Management" component={ScreensTabNavigator} options={{ drawerLabel: t("Drawer.Management") }}/>
     </Drawer.Navigator>
   );
 }
