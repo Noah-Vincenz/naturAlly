@@ -16,6 +16,7 @@ import Accordion from 'react-native-collapsible/Accordion';
 import { FONT_SIZE_STANDARD_LARGE } from '../../resources/styles/typography';
 import { DARK_BACKGROUND } from '../../resources/styles/colours';
 import { formatAmount } from '../../util/HelperFunctions';
+import { useTranslation } from "react-i18next";
 
 // need to find way to not use FlatList inside ScrollView (if possible)
 LogBox.ignoreLogs(['VirtualizedLists should never be nested inside plain ScrollViews with the same orientation - use another VirtualizedList-backed container instead.']);
@@ -46,6 +47,7 @@ export function AccountsScreen({ navigation }) {
   const [state, dispatch] = useReducer(accountsReducer, initialState);
   const { url: initialUrl, processing } = useInitialURL();
   const [activeSections, setActiveSections] = useState([]);
+  const { t } = useTranslation();
 
   // functions
   const onRefreshControlPulled = useCallback(() => {
@@ -296,7 +298,7 @@ export function AccountsScreen({ navigation }) {
         <TouchableOpacity style={styles.addAccountButton} onPress={() => 
           addAccount()
         }>
-          <Text style={styles.addAccountButtonText}>Add Account</Text>
+          <Text style={styles.addAccountButtonText}>{t("Finances.addBTN")}</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>
