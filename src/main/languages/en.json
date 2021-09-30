@@ -180,7 +180,8 @@
     "sRRIprofile": "SRRI:",
     "newEvalBTN": "Reevaluate",
     "evalBTN": "Evaluate",
-    "riskProfile": "Risk Profile:"
+    "riskProfile": "Risk Profile:",
+    "DoneBTN": "Evaluieren"
   },
   "Managment": {},
   "Watchlist": {},
