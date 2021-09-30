@@ -20,7 +20,7 @@ import * as Font from 'expo-font';
 import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/styles/typography';
 import { createUser, createManagementAccessToken, createUserAccessToken } from './src/main/util/BanksApiUtils';
 import { BLACK, DARK_BACKGROUND, NEON_TURQUOISE, GREEN_HOME_DARK, WHITE_DARK, GREY_DARK, GREEN_TARGETS_DARK, GREY_EXTRA_DARK, GREEN_HOME, GREEN_TARGETS, ORANGE_RISK, ORANGE_RISK_DARK } from './src/main/resources/styles/colours';
-
+import "./src/main/util/i18n.config";
 const Stack = createStackNavigator();
 const moment = require('moment');
 

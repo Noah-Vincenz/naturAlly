@@ -5,6 +5,7 @@ import { PieChart } from "react-native-chart-kit";
 import { WHITE, WHITE_DARK, GREY_EXTRA_LIGHT } from "../resources/styles/colours";
 import { FONT_SIZE_STANDARD_SMALL } from "../resources/styles/typography";
 import { categories } from '../scenes/profile/util/EsgProfilingQuestionsData';
+import { useTranslation } from "react-i18next";
 
 const defaultColours = {
     [categories.WOHLSTAND_GESUNDHEIT]: '#4d9f39', // GREEN TARGETS
@@ -20,6 +21,7 @@ const defaultColours = {
 
 export const PortfolioCustomPieChart = ({ data, colours, accessor, absolute }) => {
     const [isLoading, setLoading] = useState(true);
+    const { t } = useTranslation();
     
     if (colours == null) {
         colours = defaultColours;
@@ -78,7 +80,7 @@ export const PortfolioCustomPieChart = ({ data, colours, accessor, absolute }) =
                                     ? dataItem[accessor]
                                     : ` ${Math.round(percentages[dataItem.name])}%`}
                             </Text>
-                            <Text style={styles.legendItemValue}> {dataItem.name}</Text>
+                            <Text style={styles.legendItemValue}> {t(`Profile.ESG.ESGCategories.${dataItem.name}`)}</Text>
                         </View>
                         ))}
                     </View>

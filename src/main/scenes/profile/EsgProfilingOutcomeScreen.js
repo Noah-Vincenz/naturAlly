@@ -7,12 +7,14 @@ import { getSymbolUrl } from './util/CalculationUtil'
 import { CustomPieChart } from 'src/util/CustomPieChart.js'
 import { PortfolioCustomPieChart } from '../../util/PortfolioCustomPieChart';
 import { ScrollView } from 'react-native-gesture-handler';
+import { useTranslation } from 'react-i18next';
 
 export function EsgProfilingOutcomeScreen({ route, navigation }) {
   const { esgScore, portfolioList } = route.params;
   const [esgProfileMeaning, setEsgProfileMeaning] = useState(null);
   const [symbol, setSymbol] = useState(null);
   const [isLoading, setLoading] = useState(true);
+  const { t } = useTranslation();   
     
   useEffect(() => {
     setAsyncStorage('portfolioList', portfolioList)
@@ -41,10 +43,10 @@ export function EsgProfilingOutcomeScreen({ route, navigation }) {
   });
 
   const getDescription = (profile) => {
-    if (profile == 'RENDITE') return `WOW, beeindruckend! ${esgScore} Punkte. Veränderung hat bei Dir höchste Priorität. Mit deinen Anlagen sorgst du für den grösstmöglichen Impact den du mit naturAlly beeinflussen kannst. Das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung hat bei dir den höchsten Stellenwert und Du legst besonders Wert auf die Sektoren BLI und BLUB. Ein beeindruckendes ESG-Profil, weiter so! Gemeinsam schaffen wir Veränderung!`;
-    else if (profile == 'AUSSCHLUSS') return `Überzeugend! ${esgScore} Punkte. Du leistest einen wichtigen Beitrag zur Veränderung. Grosser Impact und das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung haben bei dir einen hohen Stellenwert. Vor allem die Sektoren BLI und BLUB stechen nach der Befragung in deinem ESG-Profil hervor. Mach weiter so, zusammen schaffen wir Veränderung!`;
-    else if (profile == 'ERFOLG') return `Klasse! Du vertrittst Werte und setzt dich für das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung ein. Vor allem die Sektoren BLI und BLUB stechen nach deiner Befragung in deinem ESG-Profil hervor. Du bist Teil einer Bewegung in eine nachhaltige Zukunft.`;
-    else return `Willkommen! Du bist Teil einer Bewegung in eine nachhaltige Zukunft. Wir freuen uns sehr, dass Du dabei bist. Auch wenn Du relativ wenig Wert auf einzelne Werte setzt, bist du ein wichtiger Teil unserer Bewegung. Dein Geld ist Teil des Weges in eine nachhaltigere Zukunft.`;
+    if (profile == 'RENDITE') return t("Profile.ESG.ESGout.rendite")//`WOW, beeindruckend! ${esgScore} Punkte. Veränderung hat bei Dir höchste Priorität. Mit deinen Anlagen sorgst du für den grösstmöglichen Impact den du mit naturAlly beeinflussen kannst. Das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung hat bei dir den höchsten Stellenwert und Du legst besonders Wert auf die Sektoren BLI und BLUB. Ein beeindruckendes ESG-Profil, weiter so! Gemeinsam schaffen wir Veränderung!`;
+    else if (profile == 'AUSSCHLUSS') return t("Profile.ESG.ESGout.ausschluss")//`Überzeugend! ${esgScore} Punkte. Du leistest einen wichtigen Beitrag zur Veränderung. Grosser Impact und das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung haben bei dir einen hohen Stellenwert. Vor allem die Sektoren BLI und BLUB stechen nach der Befragung in deinem ESG-Profil hervor. Mach weiter so, zusammen schaffen wir Veränderung!`;
+    else if (profile == 'ERFOLG') return t("Profile.ESG.ESGout.erfolg")//`Klasse! Du vertrittst Werte und setzt dich für das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung ein. Vor allem die Sektoren BLI und BLUB stechen nach deiner Befragung in deinem ESG-Profil hervor. Du bist Teil einer Bewegung in eine nachhaltige Zukunft.`;
+    else return t("Profile.ESG.ESGout.standard")//`Willkommen! Du bist Teil einer Bewegung in eine nachhaltige Zukunft. Wir freuen uns sehr, dass Du dabei bist. Auch wenn Du relativ wenig Wert auf einzelne Werte setzt, bist du ein wichtiger Teil unserer Bewegung. Dein Geld ist Teil des Weges in eine nachhaltigere Zukunft.`;
   }
 
   return (
@@ -52,11 +54,15 @@ export function EsgProfilingOutcomeScreen({ route, navigation }) {
       {isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
         <ScrollView contentContainerStyle={styles.scrollContainer}>
           <View style={styles.outerView}>
-            <Text style={styles.textStyle}>Gratuliere! Du hast erfolgreich dein ESG Profil ausgerechnet:</Text>
+            <Text style={styles.textStyle}>{t("Profile.ESG.ESGout.successMSG")}</Text>
             <View style={styles.profileViewWithSymbolStyle}>
               <View style={styles.profileViewStyle}>
-                <Text style={styles.textHeaderNameStyle}>ESG Profil:</Text>
-                <Text style={styles.textHeaderRiskProfileValueStyle}>{esgProfileMeaning}</Text>
+                <Text style={styles.textHeaderNameStyle}>{t("Profile.eSGprofile")}</Text>
+                <Text style={styles.textHeaderRiskProfileValueStyle}>{t(`Profile.ESG.ESGProfileMeaning.${esgProfileMeaning}`)}</Text>
+              </View>
+              <View style={styles.profileViewStyle}>
+                <Text style={styles.textHeaderNameStyle}>{t("Profile.ESG.ESGout.points")}</Text>
+                <Text style={styles.textHeaderRiskProfileValueStyle}>{esgScore}</Text>
               </View>
               <View style={styles.symbolPictureContainer}> 
                 <Image
