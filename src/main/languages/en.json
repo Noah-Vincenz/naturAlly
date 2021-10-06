@@ -188,5 +188,14 @@
   "Discover": {},
   "Groups": {},
   "Events": {},
-  "Copy People": {}
+  "Copy People": {},
+
+  "Login": {
+    "UsernamePlaceholder": "Username",
+    "PasswordPlaceholder": "Password",
+    "ForgotPassword": "Forgot Password",
+    "SignInBTN": "Sign In",
+    "SignUpBTN": "Sign Up",
+    "LoginError": ""
+  }
 }
