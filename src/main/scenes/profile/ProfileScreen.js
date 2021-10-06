@@ -248,11 +248,11 @@ export function ProfileScreen({ route, navigation }) {
 }
 
 const getRiskProfileName = (number) => {
-  if (number == 1) return 'Conservative';
-  else if (number == 2) return 'Moderatively Conservative';
-  else if (number == 3) return 'Moderate';
-  else if (number == 4) return 'Moderately Aggressive';
-  else return 'Aggressive';
+  if (number == 1) return t("Profile.SRRI.SRRIout.ProfileTypes.n1");
+  else if (number == 2) return t("Profile.SRRI.SRRIout.ProfileTypes.n2");
+  else if (number == 3) return t("Profile.SRRI.SRRIout.ProfileTypes.n3");
+  else if (number == 4) return t("Profile.SRRI.SRRIout.ProfileTypes.n4");
+  else return t("Profile.SRRI.SRRIout.ProfileTypes.n5");
 }
 
 const styles = StyleSheet.create({
