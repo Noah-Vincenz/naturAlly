@@ -82,7 +82,8 @@
           "n5": "Aggressiv"
         },
         "successMSG": "Glückwunsch! Sie haben ihr Risikoprofil erfolgreich erstellt:"
-      }
+      },
+      "LowScoreMSG": "Ein Wert von weniger als 3 deutet auf einen sehr kurzen Anlagezeitraum hin. Für einen so kurzen Zeithorizont wird ein relativ risikoarmes Portfolio aus 40 % kurzfristigen Anleihen oder Anleihefonds (durchschnittliche Laufzeit von fünf Jahren oder weniger) und 60 % Bargeldanlagen empfohlen, da Aktienanlagen kurzfristig deutlich volatiler sein können."
     },
     "ESG": {
       "header": "ESG Profil",
