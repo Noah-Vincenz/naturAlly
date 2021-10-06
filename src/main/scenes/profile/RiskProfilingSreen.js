@@ -119,11 +119,8 @@ export function RiskProfilingScreen({ navigation }) {
       ))}
       {riskToleranceDisabled && (
         <Text style={styles.noteText}>
-          A score of less than 3 indicates a very short investment time horizon. 
-          For such a short time horizon, a relatively low-risk portfolio of 40% short-term 
-          (average maturity of five years or less) bonds or bond funds and 60% cash investments is suggested, 
-          as stock investments may be significantly more volatile in the short term.
-        </Text>
+          {t("Profile.SRRI.LowScoreMSG")}
+          </Text>
       )}
       {riskToleranceDisabled == false && (
         <View>
