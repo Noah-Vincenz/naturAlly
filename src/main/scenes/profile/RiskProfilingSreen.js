@@ -91,7 +91,7 @@ export function RiskProfilingScreen({ navigation }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.questionText}>{t("Profile.SRRI.Question1.q")}</Text>
+      <Text style={styles.questionText}>{t("Profile.Risk.Question1.q")}</Text>
       {questionOneOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
@@ -101,10 +101,10 @@ export function RiskProfilingScreen({ navigation }) {
           selected={item.selected}
           key={item.id}
         >
-          {t(`Profile.SRRI.Question1.${item.name}`)}
+          {t(`Profile.Risk.Question1.${item.name}`)}
         </RadioButtonWithText>
       ))}
-      <Text style={styles.questionText}>{t("Profile.SRRI.Question2.q")}</Text>
+      <Text style={styles.questionText}>{t("Profile.Risk.Question2.q")}</Text>
       {questionTwoOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
@@ -114,17 +114,17 @@ export function RiskProfilingScreen({ navigation }) {
           selected={item.selected}
           key={item.id}
         >
-          {t(`Profile.SRRI.Question2.${item.name}`)}
+          {t(`Profile.Risk.Question2.${item.name}`)}
         </RadioButtonWithText>
       ))}
       {riskToleranceDisabled && (
         <Text style={styles.noteText}>
-          {t("Profile.SRRI.LowScoreMSG")}
+          {t("Profile.Risk.LowScoreMSG")}
           </Text>
       )}
       {riskToleranceDisabled == false && (
         <View>
-          <Text style={styles.questionText}>{t("Profile.SRRI.Question3.q")}</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question3.q")}</Text>
           {questionThreeOptionsList.map((item) => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item, questionThreeOptionsList, setQuestionThreeOptionsList, setQuestionThreePoints)}
@@ -132,10 +132,10 @@ export function RiskProfilingScreen({ navigation }) {
               key={item.id}
               disabled={riskToleranceDisabled == true}
             >
-              {t(`Profile.SRRI.Question3.${item.name}`)}
+              {t(`Profile.Risk.Question3.${item.name}`)}
             </RadioButtonWithText>
           ))}
-          <Text style={styles.questionText}>{t("Profile.SRRI.Question4.q")}</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question4.q")}</Text>
           {questionFourOptionsList.map((item) => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item, questionFourOptionsList, setQuestionFourOptionsList, setQuestionFourPoints)}
@@ -143,10 +143,10 @@ export function RiskProfilingScreen({ navigation }) {
               key={item.id}
               disabled={riskToleranceDisabled == true}
             >
-              {t(`Profile.SRRI.Question4.${item.name}`)}
+              {t(`Profile.Risk.Question4.${item.name}`)}
             </RadioButtonWithText>
           ))}
-          <Text style={styles.questionText}>{t("Profile.SRRI.Question5.q")}</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question5.q")}</Text>
           {questionFiveOptionsList.map((item) => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item, questionFiveOptionsList, setQuestionFiveOptionsList, setQuestionFivePoints)}
@@ -154,10 +154,10 @@ export function RiskProfilingScreen({ navigation }) {
               key={item.id}
               disabled={riskToleranceDisabled == true}
             >
-              {t(`Profile.SRRI.Question5.${item.name}`)}
+              {t(`Profile.Risk.Question5.${item.name}`)}
             </RadioButtonWithText>
           ))}
-          <Text style={styles.questionText}>{t("Profile.SRRI.Question6.q")}</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question6.q")}</Text>
           {questionSixOptionsList.map((item) => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item, questionSixOptionsList, setQuestionSixOptionsList, setQuestionSixPoints)}
@@ -165,11 +165,11 @@ export function RiskProfilingScreen({ navigation }) {
               key={item.id}
               disabled={riskToleranceDisabled == true}
             >
-              {t(`Profile.SRRI.Question6.${item.name}`)}
+              {t(`Profile.Risk.Question6.${item.name}`)}
             </RadioButtonWithText>
           ))}
-          <Text style={styles.questionText}>{t("Profile.SRRI.Question7.q")}</Text>
-          <Text style={styles.noteText}>{t("Profile.SRRI.Question7.note")}</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question7.q")}</Text>
+          <Text style={styles.noteText}>{t("Profile.Risk.Question7.note")}</Text>
           <Table borderStyle={styles.tableBorder}>
             <Row data={tableHead} flexArr={[1, 1.2, 1.2, 1.2]} style={styles.tableHead} textStyle={styles.tableHeadText}/>
             <Rows data={tableData} flexArr={[1, 1.2, 1.2, 1.2]} textStyle={styles.tableRowText}/>
