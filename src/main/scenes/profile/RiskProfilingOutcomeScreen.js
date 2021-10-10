@@ -151,26 +151,26 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   });
   
   const getDescription = (profile) => {
-    if (profile == 1) return t("Profile.SRRI.SRRIout.ProfileTypes.t1")//'For investors who seek current income and stability and are less concerned about growth.';
-    else if (profile == 2) return t("Profile.SRRI.SRRIout.ProfileTypes.t2")//'For investors who seek current income and stability, with modest potential for increase in the value of their investments.';
-    else if (profile == 3) return t("Profile.SRRI.SRRIout.ProfileTypes.t3")//'For long-term investors who don’t need current income and want some growth potential. Likely to entail some fluctuations in value, but presents less volatility than the overall equity market.';
-    else if (profile == 4) return t("Profile.SRRI.SRRIout.ProfileTypes.t4")//'For long-term investors who want good growth potential and don’t need current income. Entails a fair amount of volatility, but not as much as a portfolio invested exclusively in equities.';
-    else return t("Profile.SRRI.SRRIout.ProfileTypes.t5")//'For long-term investors who want high growth potential and don’t need current income. May entail substantial year-to-year volatility in value in exchange for potentially high long-term returns.';
+    if (profile == 1) return t("Profile.Risk.RiskOut.ProfileTypes.t1")//'For investors who seek current income and stability and are less concerned about growth.';
+    else if (profile == 2) return t("Profile.Risk.RiskOut.ProfileTypes.t2")//'For investors who seek current income and stability, with modest potential for increase in the value of their investments.';
+    else if (profile == 3) return t("Profile.Risk.RiskOut.ProfileTypes.t3")//'For long-term investors who don’t need current income and want some growth potential. Likely to entail some fluctuations in value, but presents less volatility than the overall equity market.';
+    else if (profile == 4) return t("Profile.Risk.RiskOut.ProfileTypes.t4")//'For long-term investors who want good growth potential and don’t need current income. Entails a fair amount of volatility, but not as much as a portfolio invested exclusively in equities.';
+    else return t("Profile.Risk.RiskOut.ProfileTypes.t5")//'For long-term investors who want high growth potential and don’t need current income. May entail substantial year-to-year volatility in value in exchange for potentially high long-term returns.';
   }
 
   const getRiskProfileName = (number) => {
-    if (number == 1) return t("Profile.SRRI.SRRIout.ProfileTypes.n1")//'Conservative';
-    else if (number == 2) return t("Profile.SRRI.SRRIout.ProfileTypes.n2")//'Moderatively Conservative';
-    else if (number == 3) return t("Profile.SRRI.SRRIout.ProfileTypes.n3")//'Moderate';
-    else if (number == 4) return t("Profile.SRRI.SRRIout.ProfileTypes.n4")//'Moderately Aggressive';
-    else return t("Profile.SRRI.SRRIout.ProfileTypes.n5")//'Aggressive';
+    if (number == 1) return t("Profile.Risk.RiskOut.ProfileTypes.n1")//'Conservative';
+    else if (number == 2) return t("Profile.Risk.RiskOut.ProfileTypes.n2")//'Moderatively Conservative';
+    else if (number == 3) return t("Profile.Risk.RiskOut.ProfileTypes.n3")//'Moderate';
+    else if (number == 4) return t("Profile.Risk.RiskOut.ProfileTypes.n4")//'Moderately Aggressive';
+    else return t("Profile.Risk.RiskOut.ProfileTypes.n5")//'Aggressive';
   }
 
   return (
     <View style={styles.container}>
       {investorProfile == null ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
         <View style={styles.outerView}>
-          <Text style={styles.textStyle}>{t("Profile.SRRI.SRRIout.successMSG")}</Text>
+          <Text style={styles.textStyle}>{t("Profile.Risk.RiskOut.successMSG")}</Text>
           <View style={styles.symbolPictureContainer}> 
             <Image
               source={symbol}
