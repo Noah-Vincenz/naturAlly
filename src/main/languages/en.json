@@ -1,7 +1,7 @@
 {
   "Home": {
     "header": "Home",
-    "post": "Tell your friends!",
+    "post": "Share with your Network!",
     "postBTN": "Share"
   },
   "Finances": {
@@ -12,21 +12,21 @@
   "Docs": {},
   "Drawer": {
     "Profile": "Profile",
-    "Management": "Home",
+    "Management": "Management",
     "Watchlist": "Watchlist",
-    "Discover": "Profile",
+    "Discover": "Discover",
     "Groups": "Groups",
     "Events": "Events",
     "Copy": "Copy People"
   },
   "Profile": {
-    "SRRI": {
+    "Risk": {
       "header": "Risk Profile",
 
       "Question1": {
         "q": "1. I plan to begin withdrawing money from my investments in:",
         "a1": "Less than 3 years",
-        "a2": "3-5 Jahre",
+        "a2": "3-5 years",
         "a3": "6–10 years",
         "a4": "11 years or more"
       },
@@ -67,7 +67,7 @@
         "q": "7. Review the chart below. We’ve outlined the most likely best-case and worst-case annual returns of five hypothetical investment plans. Which range of possible outcomes is most acceptable to you?",
         "note": "The figures are hypothetical and do not represent the performance of any particular investment."
       },
-      "SRRIout": {
+      "RiskOut": {
         "ProfileTypes": {
           "t1": "For investors who seek current income and stability and are less concerned about growth.",
           "t2": "For investors who seek current income and stability, with modest potential for increase in the value of their investments.",
@@ -89,32 +89,32 @@
       "header": "ESG Profile",
       "Question1": {
         "q": "1. Which of these goals are most important for you (max 5)",
-        "a1": "Sustainable economy & decent work",
+        "a1": "Sustainable economy & humane working conditions",
         "a2": "Health",
-        "a3": "Water quality & fish stocks",
-        "a4": "Conservation & Biodicersity",
+        "a3": "Water quality & fish population",
+        "a4": "Nature conservation & biodicersity",
         "a5": "Reduce poverty",
         "a6": "Clean drinking water & sanitary facilities",
         "a7": "Gender equality",
-        "a8": "education",
+        "a8": "Education",
         "a9": "Sustainable products",
         "a10": "Sustainable infrastructure & innovation",
         "a11": "Renewable energy",
-        "a12": "Sustainable Building",
+        "a12": "Sustainable construction",
         "a13": "Reduce hunger",
-        "a14": "Sustainable development",
+        "a14": "Sustainable technological advances",
         "a15": "Climate protection",
         "a16": "Peace & Rule of Law"
       },
 
       "Question2": {
-        "q": "2. Do you want to know, which activities and companies your money is invested in",
-        "a1": "Yes, thats a condition. Otherwise i would not invest in the Product.",
+        "q": "2. Do you want to know, what kind of activities and companies your money is invested in",
+        "a1": "Yes, this is a requirement for me, otherwise I would not invest in the product.",
         "a2": "Yes, I will take some time to read through it.",
-        "a3": "No, I won't have time for this."
+        "a3": "No, I won't have time to read through this."
       },
       "Question3": {
-        "q": "3. If you could exclude or restrict topics in your Investment, which of the following would you pick ? (max 7)",
+        "q": "3. If you could restrict or even exclude topics in your investment, which of the following would you choose? (max 7)",
         "a1": "Environmental controversies",
         "a2": "Coal",
         "a3": "Genetically modified organisms (GMOs)",
@@ -123,8 +123,8 @@
         "a6": "Pesticides & Biocides",
         "a7": "Nuclear energy",
         "a8": "Civil firearms",
-        "a9": "Human rights abuses in the supply chain",
-        "a10": "Violation of labor rights in the supply chain",
+        "a9": "Human rights abuse in the supply chain",
+        "a10": "Labour rights abuse in the supply chain",
         "a11": "Armaments",
         "a12": "Controversial weapons like cluster munitions",
         "a13": "Cannabis",
@@ -139,9 +139,9 @@
         "a22": "Violent video games",
         "a23": "Alcohol",
         "a24": "Tax avoidance strategies & identified violations",
-        "a25": "Non-disclosure of Executive Board salaries",
+        "a25": "Non-disclosure of executive board salaries",
         "a26": "Corruption controversies",
-        "a27": "No women on the Executive Board or Supervisory Board"
+        "a27": "No women on the executive board or supervisory board"
       },
       "Question4": {
         "q": "4. Which description do you feel most comfortable with? What comes closest to what you imagine?",
@@ -154,14 +154,14 @@
         "successMSG": "Congratulations! You successfully calculated your ESG Profile.",
 
         "points": "Points:",
-        "rendite": "WOW, impressive! Change is your top priority. With your investments, you ensure the greatest possible impact that you can influence with naturAlly. Achieving the 17 UN Sustainable Development Goals (SDGs) is a top priority for you, and you place particular emphasis on the BLI and BLUB sectors. An impressive ESG profile, keep it up! Together we create change!",
+        "rendite": "WOW, impressive! Change is your top priority. With your investments, you ensure the greatest possible impact that you could have with naturAlly. Achieving the 17 UN Sustainable Development Goals (SDGs) is a top priority to you, and you place particular emphasis on the BLI and BLUB sectors. An impressive ESG profile, keep it up! Together we create change!",
         "ausschluss": "Convincing! You make an important contribution to change. You place a high priority on high impact and achieving the 17 UN Sustainable Development Goals. The BLI and BLUB sectors in particular stand out in your ESG profile according to the survey. Keep up the good work, together we can create change!",
         "success": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
         "standard": "Welcome! You are part of a movement towards a more sustainable future. We are very happy that you are part of it. Even if you place relatively little value on individual assets, you are an important part of our movement. Your money is part of the path to a more sustainable future."
       },
       "ESGProfileMeaning": {
         "RENDITE": "YIELD",
-        "AUSSCHLUSS": "??????",
+        "AUSSCHLUSS": "EXCLUSION",
         "ERFOLG": "SUCCESS",
         "IMPACT": "IMPACT"
       },
@@ -174,7 +174,7 @@
         "Leadership & Sustainability": "Leadership & Sustainability",
         "Innovation & Technologie": "Innovation & Technology",
         "Energie & Wende": "Energy revolution",
-        "Rohstoffe & Resourcen": "Raw Materials & Resources",
+        "Rohstoffe & Resourcen": "Commodities & Resources",
         "Verantwortungsbewusstsein": "Sense of responsibility"
       }
     },
@@ -183,7 +183,7 @@
     "newEvalBTN": "Reevaluate",
     "evalBTN": "Evaluate",
     "riskProfile": "Risk Profile:",
-    "DoneBTN": "Evaluieren"
+    "DoneBTN": "Evaluate"
   },
   "Managment": {},
   "Watchlist": {},
