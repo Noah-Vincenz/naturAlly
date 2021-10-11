@@ -4,15 +4,14 @@
     [
       "module-resolver",
       {
-        "root": [
-          "./src/main"
-        ],
-      "alias": {
+        "root": ["./src/main"],
+        "alias": {
           "src": "./src/main",
           "resources": "./src/main/resources"
         }
-      } 
+      }
     ],
-    ["transform-inline-environment-variables"]
+    ["transform-inline-environment-variables"],
+    ["rewire"]
   ]
 }
