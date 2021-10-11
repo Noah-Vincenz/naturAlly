@@ -148,11 +148,11 @@ export function ProfileScreen({ route, navigation }) {
 
   const getRiskProfileName = (number) => {
   
-    if (number == 1) return t("Profile.SRRI.SRRIout.ProfileTypes.n1");
-    else if (number == 2) return t("Profile.SRRI.SRRIout.ProfileTypes.n2");
-    else if (number == 3) return t("Profile.SRRI.SRRIout.ProfileTypes.n3");
-    else if (number == 4) return t("Profile.SRRI.SRRIout.ProfileTypes.n4");
-    else return t("Profile.SRRI.SRRIout.ProfileTypes.n5");
+    if (number == 1) return t("Profile.Risk.RiskOut.ProfileTypes.n1");
+    else if (number == 2) return t("Profile.Risk.RiskOut.ProfileTypes.n2");
+    else if (number == 3) return t("Profile.Risk.RiskOut.ProfileTypes.n3");
+    else if (number == 4) return t("Profile.Risk.RiskOut.ProfileTypes.n4");
+    else return t("Profile.Risk.RiskOut.ProfileTypes.n5");
   }
 
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
