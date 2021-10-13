@@ -1,6 +1,6 @@
 import React from "react";
 import { render } from "@testing-library/react-native";
-import { ProfileScreen } from "../../scenes/profile/ProfileScreen";
+import { EsgProfilingScreen } from "../../scenes/profile/EsgProfilingSreen";
 import {
   weightingsDictTest,
   questionFourOptionsTest,
