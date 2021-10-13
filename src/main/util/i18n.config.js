@@ -1,25 +1,53 @@
 import i18n from "i18next";
+import { useState } from "react";
 import { initReactI18next } from "react-i18next";
 import { de } from "../languages/export";
 import { en } from "../languages/export";
+import { Platform, NativeModules, Dimensions } from "react-native";
+
+const detector = {
+  type: "languageDetector",
+  async: true,
+  init: function (services, detectorOptions, i18nextOptions) {},
+  detect: function (callback) {
+    const appLanguage =
+      Platform.OS === "ios"
+        ? NativeModules.SettingsManager.settings.AppleLocale ||
+          NativeModules.SettingsManager.settings.AppleLanguages[0]
+        : NativeModules.I18nManager.localeIdentifier;
+
+    console.log(appLanguage);
+    callback(appLanguage);
+  },
+  cacheUserLanguage: function (lng) {},
+};
 
 const resources = {
-  en: {
+  en_US: {
     translation: en,
   },
-  de: {
+  de_DE: {
     translation: de,
   },
 };
 
-i18n.use(initReactI18next).init({
-  resources,
-  fallbackLng: "en",
-  lng: "en",
+i18n
+  .use(initReactI18next)
+  .use(detector)
+  .init(
+    {
+      resources,
+      fallbackLng: "en_US",
 
-  interpolation: {
-    escapeValue: false,
-  },
-});
+      interpolation: {
+        escapeValue: false,
+      },
+      detection: true,
+    },
+    (err, t) => {
+      if (err) return console.log("something went wrong loading", err);
+      t("key");
+    }
+  );
 
 export default i18n;
