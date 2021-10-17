@@ -172,7 +172,7 @@ const calculatePortfolio = (overallPoints, questionOneOptions, questionThreeOpti
       "amount": value
     });
   }
-  console.log(portfolioList);
+  
   return portfolioList;
 }
 
