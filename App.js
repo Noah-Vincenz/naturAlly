@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { SignInScreen } from 'src/scenes/SignInScreen.js';
 import { SplashScreen } from 'src/scenes/SplashScreen.js';
-import { View, Alert } from 'react-native';
+import { View, Alert, Button } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { MyContext } from 'src/util/Context';
 import { Provider as StoreProvider } from 'react-redux'
@@ -21,6 +21,8 @@ import { FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from './src/main/resources/st
 import { createUser, createManagementAccessToken, createUserAccessToken } from './src/main/util/BanksApiUtils';
 import { BLACK, DARK_BACKGROUND, NEON_TURQUOISE, GREEN_HOME_DARK, WHITE_DARK, GREY_DARK, GREEN_TARGETS_DARK, GREY_EXTRA_DARK, GREEN_HOME, GREEN_TARGETS, ORANGE_RISK, ORANGE_RISK_DARK } from './src/main/resources/styles/colours';
 import "./src/main/util/i18n.config";
+import { authorize } from 'react-native-app-auth';
+
 const Stack = createStackNavigator();
 const moment = require('moment');
 
@@ -28,6 +30,15 @@ export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const consumerKey = process.env['CONSUMER_KEY'];
   const [fontsLoading, setFontsLoading] = useState(true);
+  const config = {
+    issuer: 'https://accounts.google.com',
+    clientId: '859146213876-qh1bhk3771r7rdq232q08ltb5qer18tp.apps.googleusercontent.com',
+    redirectUrl: 'com.jakobmay.naturally1:/app',
+    scopes: ['openid', 'profile'],
+  };
+  
+  
+  
 
   useEffect(() => {
     const loadFonts = async () => {
@@ -176,6 +187,20 @@ export default App = () => {
   };
 
   return (
+    
+    <Button
+    title="test Google"
+    onPress={()=>{
+      try {
+        const result = await authorize(config);
+        // result includes accessToken, accessTokenExpirationDate and refreshToken
+      } catch (error) {
+        console.log(error);
+      }
+    }}
+    />
+    
+    /*
     <MyContext.Provider value={authContext}>
       <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator headerMode="none">
@@ -193,14 +218,15 @@ export default App = () => {
                 animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
               }}
             />
-          ) : ( // User is signed in */}
+          ) : ( // User is signed in 
             <Stack.Screen name="Main Tabs" component={MyDrawer}/>
-          {/* )} */}
+           )} 
         </Stack.Navigator>
       </NavigationContainer>
     </MyContext.Provider>
-  );
+  );*/
 }
+
 
 function getCurrentDateTime() {
   const options = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Berlin' };
