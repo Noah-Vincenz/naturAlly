@@ -36,6 +36,7 @@ i18n
   .use(detector)
   .init(
     {
+      compatibilityJSON: "v3",
       resources,
       fallbackLng: "en_US",
 
