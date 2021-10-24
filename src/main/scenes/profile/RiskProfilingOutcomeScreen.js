@@ -1,10 +1,11 @@
 import React, { useEffect, useState, useReducer } from 'react';
 import { StyleSheet, Text, View, ActivityIndicator, Image } from 'react-native';
-import { ProfileBar5 } from '../../model/ProfileBars';
+import { ProfileBar5, ProfileBar7 } from '../../model/ProfileBars';
 import { BLUE_COMMUNICATION, BLUE_COMMUNICATION_DARK, DARK_BACKGROUND, GOLD_IMPACT, GOLD_IMPACT_DARK, GREEN_PROFILE, GREEN_PROFILE_DARK, GREEN_TARGETS, GREEN_TARGETS_DARK, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, ORANGE_RISK_NEXT_TO_SELECTED, ORANGE_RISK_UNSELECTED, RED_FINANCE, YELLOW_SCORE, YELLOW_SCORE_DARK } from '../../resources/styles/colours';
 import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative, isSrri0, isSrri1, isSrri2, isSrri3, isSrri4, isSrri5 } from './util/RiskProfilingCalculation';
+import { useTranslation } from 'react-i18next';
 
 export function RiskProfilingOutcomeScreen({ route, navigation }) {
   const { timeHorizonScore, riskToleranceScore } = route.params;
@@ -23,6 +24,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   const [srriFiveColourTone, setSrriFiveColourTone] = useState(1);
   const [srriSixColourTone, setSrriSixColourTone] = useState(1);
   const [symbol, setSymbol] = useState(null);
+  const { t } = useTranslation();
 
   console.log(`timeHorizonScore = ${timeHorizonScore}`);
   console.log(`riskToleranceScore = ${riskToleranceScore}`);
@@ -149,33 +151,33 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   });
   
   const getDescription = (profile) => {
-    if (profile == 1) return 'For investors who seek current income and stability and are less concerned about growth.';
-    else if (profile == 2) return 'For investors who seek current income and stability, with modest potential for increase in the value of their investments.';
-    else if (profile == 3) return 'For long-term investors who don’t need current income and want some growth potential. Likely to entail some fluctuations in value, but presents less volatility than the overall equity market.';
-    else if (profile == 4) return 'For long-term investors who want good growth potential and don’t need current income. Entails a fair amount of volatility, but not as much as a portfolio invested exclusively in equities.';
-    else return 'For long-term investors who want high growth potential and don’t need current income. May entail substantial year-to-year volatility in value in exchange for potentially high long-term returns.';
+    if (profile == 1) return t("Profile.Risk.RiskOut.ProfileTypes.t1")//'For investors who seek current income and stability and are less concerned about growth.';
+    else if (profile == 2) return t("Profile.Risk.RiskOut.ProfileTypes.t2")//'For investors who seek current income and stability, with modest potential for increase in the value of their investments.';
+    else if (profile == 3) return t("Profile.Risk.RiskOut.ProfileTypes.t3")//'For long-term investors who don’t need current income and want some growth potential. Likely to entail some fluctuations in value, but presents less volatility than the overall equity market.';
+    else if (profile == 4) return t("Profile.Risk.RiskOut.ProfileTypes.t4")//'For long-term investors who want good growth potential and don’t need current income. Entails a fair amount of volatility, but not as much as a portfolio invested exclusively in equities.';
+    else return t("Profile.Risk.RiskOut.ProfileTypes.t5")//'For long-term investors who want high growth potential and don’t need current income. May entail substantial year-to-year volatility in value in exchange for potentially high long-term returns.';
   }
 
   const getRiskProfileName = (number) => {
-    if (number == 1) return 'Conservative';
-    else if (number == 2) return 'Moderatively Conservative';
-    else if (number == 3) return 'Moderate';
-    else if (number == 4) return 'Moderately Aggressive';
-    else return 'Aggressive';
+    if (number == 1) return t("Profile.Risk.RiskOut.ProfileTypes.n1")//'Conservative';
+    else if (number == 2) return t("Profile.Risk.RiskOut.ProfileTypes.n2")//'Moderatively Conservative';
+    else if (number == 3) return t("Profile.Risk.RiskOut.ProfileTypes.n3")//'Moderate';
+    else if (number == 4) return t("Profile.Risk.RiskOut.ProfileTypes.n4")//'Moderately Aggressive';
+    else return t("Profile.Risk.RiskOut.ProfileTypes.n5")//'Aggressive';
   }
 
   return (
     <View style={styles.container}>
       {investorProfile == null ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
         <View style={styles.outerView}>
-          <Text style={styles.textStyle}>Congratulations! You have successfully assessed your risk profile:</Text>
+          <Text style={styles.textStyle}>{t("Profile.Risk.RiskOut.successMSG")}</Text>
           <View style={styles.symbolPictureContainer}> 
             <Image
               source={symbol}
               style={styles.symbolPictureImg}
             />
           </View>
-          <Text style={styles.textHeaderNameStyle}>Risk Profile:</Text>
+          <Text style={styles.textHeaderNameStyle}>{t("Profile.riskProfile")}</Text>
           <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
           <ProfileBar5
             oneColourTone={riskOneColourTone}
@@ -186,7 +188,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
           ></ProfileBar5>
           <Text style={styles.textDescriptionStyle}>{getDescription(investorProfile)}</Text>
           <View style={styles.viewHeaderStyle}>
-            <Text style={styles.textHeaderNameStyle}>SRRI:</Text>
+            <Text style={styles.textHeaderNameStyle}>{t("Profile.sRRIprofile")}</Text>
             <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
           </View>
           <ProfileBar7
