@@ -6,6 +6,7 @@ import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } f
 import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons';
 import { Table, Row, Rows } from 'react-native-table-component';
 import { questionFiveOptions, questionFourOptions, questionOneOptions, questionSevenOptions, questionSixOptions, questionThreeOptions, questionTwoOptions } from './util/RiskProfilingQuestionsData';
+import { useTranslation } from 'react-i18next';
 
 export function RiskProfilingScreen({ navigation }) {
   const [riskToleranceDisabled, setRiskToleranceDisabled] = useState(true);
@@ -26,6 +27,7 @@ export function RiskProfilingScreen({ navigation }) {
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [timeHorizonScore, setTimeHorizonScore] =  useState(null);
   const [riskToleranceScore, setRiskToleranceScore] =  useState(null);
+  const { t } = useTranslation();
   const tableHead = ['Selection', 'Average Annual Return', 'Best-case', 'Worst-case'];
   const tableData = [
     [<TableRadioButton
@@ -89,7 +91,7 @@ export function RiskProfilingScreen({ navigation }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.questionText}>1. I plan to begin withdrawing money from my investments in:</Text>
+      <Text style={styles.questionText}>{t("Profile.Risk.Question1.q")}</Text>
       {questionOneOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
@@ -99,10 +101,10 @@ export function RiskProfilingScreen({ navigation }) {
           selected={item.selected}
           key={item.id}
         >
-          {item.name}
+          {t(`Profile.Risk.Question1.${item.name}`)}
         </RadioButtonWithText>
       ))}
-      <Text style={styles.questionText}>2. Once I begin withdrawing funds from my investments, I plan to spend all of the funds in:</Text>
+      <Text style={styles.questionText}>{t("Profile.Risk.Question2.q")}</Text>
       {questionTwoOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
@@ -112,20 +114,17 @@ export function RiskProfilingScreen({ navigation }) {
           selected={item.selected}
           key={item.id}
         >
-          {item.name}
+          {t(`Profile.Risk.Question2.${item.name}`)}
         </RadioButtonWithText>
       ))}
       {riskToleranceDisabled && (
         <Text style={styles.noteText}>
-          A score of less than 3 indicates a very short investment time horizon. 
-          For such a short time horizon, a relatively low-risk portfolio of 40% short-term 
-          (average maturity of five years or less) bonds or bond funds and 60% cash investments is suggested, 
-          as stock investments may be significantly more volatile in the short term.
-        </Text>
+          {t("Profile.Risk.LowScoreMSG")}
+          </Text>
       )}
       {riskToleranceDisabled == false && (
         <View>
-          <Text style={styles.questionText}>3. I would describe my knowledge of investments as:</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question3.q")}</Text>
           {questionThreeOptionsList.map((item) => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item, questionThreeOptionsList, setQuestionThreeOptionsList, setQuestionThreePoints)}
@@ -133,10 +132,10 @@ export function RiskProfilingScreen({ navigation }) {
               key={item.id}
               disabled={riskToleranceDisabled == true}
             >
-              {item.name}
+              {t(`Profile.Risk.Question3.${item.name}`)}
             </RadioButtonWithText>
           ))}
-          <Text style={styles.questionText}>4. When I invest my money, I am:</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question4.q")}</Text>
           {questionFourOptionsList.map((item) => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item, questionFourOptionsList, setQuestionFourOptionsList, setQuestionFourPoints)}
@@ -144,10 +143,10 @@ export function RiskProfilingScreen({ navigation }) {
               key={item.id}
               disabled={riskToleranceDisabled == true}
             >
-              {item.name}
+              {t(`Profile.Risk.Question4.${item.name}`)}
             </RadioButtonWithText>
           ))}
-          <Text style={styles.questionText}>5. Select the investments you currently own:</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question5.q")}</Text>
           {questionFiveOptionsList.map((item) => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item, questionFiveOptionsList, setQuestionFiveOptionsList, setQuestionFivePoints)}
@@ -155,11 +154,10 @@ export function RiskProfilingScreen({ navigation }) {
               key={item.id}
               disabled={riskToleranceDisabled == true}
             >
-              {item.name}
+              {t(`Profile.Risk.Question5.${item.name}`)}
             </RadioButtonWithText>
           ))}
-          <Text style={styles.questionText}>6. Consider this scenario: Imagine that in the past three months, the overall
-stock market lost 25% of its value. An individual stock investment you own also lost 25% of its value. What would you do?</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question6.q")}</Text>
           {questionSixOptionsList.map((item) => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item, questionSixOptionsList, setQuestionSixOptionsList, setQuestionSixPoints)}
@@ -167,11 +165,11 @@ stock market lost 25% of its value. An individual stock investment you own also 
               key={item.id}
               disabled={riskToleranceDisabled == true}
             >
-              {item.name}
+              {t(`Profile.Risk.Question6.${item.name}`)}
             </RadioButtonWithText>
           ))}
-          <Text style={styles.questionText}>7. Review the chart below. We’ve outlined the most likely best-case and worst-case annual returns of five hypothetical investment plans. Which range of possible outcomes is most acceptable to you?</Text>
-          <Text style={styles.noteText}>The figures are hypothetical and do not represent the performance of any particular investment.</Text>
+          <Text style={styles.questionText}>{t("Profile.Risk.Question7.q")}</Text>
+          <Text style={styles.noteText}>{t("Profile.Risk.Question7.note")}</Text>
           <Table borderStyle={styles.tableBorder}>
             <Row data={tableHead} flexArr={[1, 1.2, 1.2, 1.2]} style={styles.tableHead} textStyle={styles.tableHeadText}/>
             <Rows data={tableData} flexArr={[1, 1.2, 1.2, 1.2]} textStyle={styles.tableRowText}/>
@@ -184,7 +182,7 @@ stock market lost 25% of its value. An individual stock investment you own also 
           riskToleranceScore: riskToleranceScore
         })
       }}>
-        <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>Done</Text>
+        <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>{t("Profile.DoneBTN")}</Text>
       </TouchableOpacity>
     </ScrollView>
   );

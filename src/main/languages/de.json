@@ -1,0 +1,204 @@
+{
+  "Home": {
+    "header": "Home",
+    "post": "Was willst du teilen?",
+    "postBTN": "Teilen"
+  },
+  "Finances": {
+    "addBTN": "Konto hinzufügen"
+  },
+  "Impact": {},
+  "Goals": {},
+  "Docs": {},
+  "Drawer": {
+    "Profile": "Profil",
+    "Management": "Management",
+    "Watchlist": "Watchlist",
+    "Discover": "Endecke",
+    "Groups": "Gruppen",
+    "Events": "Events",
+    "Copy": "Leute kopieren"
+  },
+  "Profile": {
+    "Risk": {
+      "header": "Risiko Profil",
+
+      "Question1": {
+        "q": "Ich plane anzufangen Geld von meinen Investitionen abzuheben in:",
+        "a1": "Weniger als 3 Jahren",
+        "a2": "3-5 Jahren",
+        "a3": "6-10 Jahren",
+        "a4": "11 Jahren oder mehr"
+      },
+      "Question2": {
+        "q": "2. Wenn ich beginne Geld aus meinen Investitionen zu verwenden, sollen diese mindestens halten für:",
+        "a1": "Weniger als 2 Jahre",
+        "a2": "2-5 Jahre",
+        "a3": "6-10 Jahre",
+        "a4": "11 Jahre oder mehr"
+      },
+      "Question3": {
+        "q": "3. Ich würde meine Investitions Erfahrung beschreiben als:",
+        "a1": "Keine",
+        "a2": "Wenig",
+        "a3": "Gut",
+        "a4": "Exzellent"
+      },
+      "Question4": {
+        "q": "4. Wenn ich mein Geld invesetiere, bin ich:",
+        "a1": "am meisten besorgt, dass mein Investment an Wert verliert.",
+        "a2": "gleich besorgt, das mein Investment an Wert gewinnt oder verliert",
+        "a3": "am meisten besorgt, dass mein Investment an Wert gewinnt"
+      },
+      "Question5": {
+        "q": "5. Mein Geld ist momentan investiert in:",
+        "a1": "Anleihen und/oder Rentenfonds ",
+        "a2": "Aktien und/oder Aktienfonds",
+        "a3": "Internationale Sicherheiten und/oder Internationale Fonds"
+      },
+      "Question6": {
+        "q": "6. Stell dir folgendes Szenario vor: In den letzten drei Monaten gab es einen Kursverlust des Aktienmarktes von 25%. Ein bestimmte von dir gehaltene Aktie hat auch 25% an Wert verloren. Was würdest du tun?",
+        "a1": "Alle meine Anteile verkaufen",
+        "a2": "Einen Teil meiner Anteile verkaufen",
+        "a3": "Nichts tun",
+        "a4": "Mehr Anteile kaufen"
+      },
+      "Question7": {
+        "q": "7. Betrachte die unten abgebildete Tabelle. Wir haben die wahrscheinlichsten best-case und worst-case jährlichen Renditen von fünf hypothetischen Investitionsplänen dargestellt. Welche ist die für dich am attraktivsten?",
+        "note": "Die Angaben sind rein hypothetisch und repräsentieren nicht die Performance eines bestimmten Investments"
+      },
+
+      "RiskOut": {
+        "ProfileTypes": {
+          "t1": "Für Anleger, die zeitnahe Erträge und Stabilität anstreben und weniger auf Wachstum bedacht sind.",
+          "t2": "Für Anleger, die ein zeitnahes Einkommen und Stabilität anstreben, mit einem moderaten Potenzial für Wertsteigerungen ihrer Anlagen.",
+          "t3": "Für langfristige Anleger, die keine zeitnahen Erträge benötigen und sich ein mäßiges Wachstumspotenzial wünschen. Wird wahrscheinlich einige Wertschwankungen mit sich bringen, ist aber weniger volatil als der gesamte Aktienmarkt.",
+          "t4": "Für langfristige Anleger, die ein gutes Wachstumspotenzial wünschen und keine zeitnahen Erträge benötigen. Bringt ein gewisses Maß an Volatilität mit sich, aber nicht so viel wie ein ausschließlich in Aktien investiertes Portfolio.",
+          "t5": "Für langfristige Anleger, die sich ein hohes Wachstumspotenzial wünschen und keine zeitnahen Erträge benötigen. Kann sowie jährliche Wertschwankung als auch potenziell hohe langfristige Erträge/Renditen mit sich bringen.",
+          "n1": "Konservativ",
+          "n2": "Eher konservativ",
+          "n3": "Moderat",
+          "n4": "Eher aggressiv",
+          "n5": "Aggressiv"
+        },
+        "successMSG": "Glückwunsch! Du hast dein Risikoprofil erfolgreich erstellt:"
+      },
+      "LowScoreMSG": "Ein Wert von weniger als 3 deutet auf einen sehr kurzen Anlagezeitraum hin. Für einen so kurzen Zeithorizont wird ein relativ risikoarmes Portfolio aus 40 % kurzfristigen Anleihen oder Anleihefonds (durchschnittliche Laufzeit von fünf Jahren oder weniger) und 60 % Bargeldanlagen empfohlen, da Aktienanlagen kurzfristig deutlich volatiler sein können."
+    },
+    "ESG": {
+      "header": "ESG Profil",
+      "Question1": {
+        "q": "1. Welche von diesen Zielen sind dir wichtig? (max. 5)",
+        "a1": "Nachhaltige Wirtschaft & menschenwürdige Arbeit",
+        "a2": "Gesundheit",
+        "a3": "Wasserqualität & Fischbestände",
+        "a4": "Naturschutz & Biodiversität",
+        "a5": "Armut reduzieren",
+        "a6": "Sauberes Trinkwasser & sanitäre Anlagen",
+        "a7": "Geschlechtergerechtigkeit",
+        "a8": "Bildung",
+        "a9": "Nachhaltige Produkte",
+        "a10": "Nachhaltige Infrastruktur & Innovation",
+        "a11": "Erneuerbare Energien",
+        "a12": "Nachhaltiges Bauen",
+        "a13": "Hunger reduzieren",
+        "a14": "Nachhaltige Entwicklung",
+        "a15": "Klimaschutz",
+        "a16": "Frieden & Rechtsstaatlichkeit"
+      },
+
+      "Question2": {
+        "q": "2. Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
+        "a1": "Ja, das ist Voraussetzung, sonst werde ich nicht in das Produkt investieren.",
+        "a2": "Ja, sehr gerne, ich werde mir die Zeit nehmen, das zu lesen.",
+        "a3": "Nein, ich werde keine Zeit haben, das zu lesen."
+      },
+      "Question3": {
+        "q": "3. Wenn Du Themen bei deiner Investition stark beschränken oder gar ausschließen könntest, welche würdest Du dann ausschließen? (max. 7)",
+        "a1": "Kontroverse bei Umweltschutz ",
+        "a2": "Kohle",
+        "a3": "Gentechnische veränderte Organismen (GMOs)",
+        "a4": "Ölförderung",
+        "a5": "Palmöl",
+        "a6": "Pestizide & Biozide",
+        "a7": "Kernenergie",
+        "a8": "Zivile Schusswaffen",
+        "a9": "Menschenrechtsverletzung in der Lieferkette",
+        "a10": "Arbeitnehmerrechtsverletzung in der Lieferkette",
+        "a11": "Rüstungsgüter",
+        "a12": "Kontroverse Waffen wie Streumunition",
+        "a13": "Cannabis",
+        "a14": "Forschung mit menschlichen Embryonen",
+        "a15": "Tabakwaren",
+        "a16": "Glücksspiel",
+        "a17": "Abtreibung",
+        "a18": "Pornografie",
+        "a19": "Verhütungsmittel",
+        "a20": "Tierversuche",
+        "a21": "Schweinefleisch basierende Produkte",
+        "a22": "Gewaltsame Videospiele",
+        "a23": "Alkohol",
+        "a24": "Steuervermeidungsstrategien & identifizierte Verstöße",
+        "a25": "Nicht-Offenlegung von Vorstandsgehältern",
+        "a26": "Korruption Kontroversen",
+        "a27": "Keine Frauen im Vorstand oder Aufsichtsrat"
+      },
+      "Question4": {
+        "q": "4. Bei welcher Beschreibung fühlst du dich am Besten aufgehoben? Was kommt dem, was du dir vorstellst, am nächsten?",
+        "a1": "Ich möchte, dass mein Geld so angelegt wird, dass es einen Beitrag zur Nachhaltigkeit leistet.",
+        "a2": "Ich möchte, dass mein Geld so angelegt wird, dass Nachhaltigkeitskriterien besonders berücksichtigt werden, weil ich glaube, dass man damit auch mehr Geld verdienen kann.",
+        "a3": "Ich möchte, dass mein Geld so angelegt wird, dass Aktivitäten ausgeschlossen werden, die nicht meinen Werten entsprechen.",
+        "a4": "Ich möchte, dass mein Geld so angelegt wird, dass die Profite aus dem Investment gesteigert werden."
+      },
+      "ESGout": {
+        "successMSG": "Gratuliere! Du hast erfolgreich dein ESG Profil ausgerechnet:",
+
+        "points": "Punkte:",
+        "rendite": "WOW, beeindruckend! Veränderung hat bei dir höchste Priorität. Mit deinen Anlagen sorgst du für den größtmöglichen Impact, den du mit naturAlly beeinflussen kannst. Das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung hat bei dir den höchsten Stellenwert und du legst besonders Wert auf die Sektoren BLI und BLUB. Ein beeindruckendes ESG-Profil, weiter so! Gemeinsam schaffen wir Veränderung!",
+        "ausschluss": "Überzeugend! Du leistest einen wichtigen Beitrag zur Veränderung. Großer Impact und das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung haben bei dir einen hohen Stellenwert. Vor allem die Sektoren BLI und BLUB stechen nach der Befragung in deinem ESG-Profil hervor. Mach weiter so, zusammen schaffen wir Veränderung!",
+        "erfolg": "Klasse! Du vertrittst Werte und setzt dich für das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung ein. Vor allem die Sektoren BLI und BLUB stechen nach deiner Befragung in deinem ESG-Profil hervor. Du bist Teil einer Bewegung in eine nachhaltige Zukunft.",
+        "standard": "Willkommen! Du bist Teil einer Bewegung in eine nachhaltige Zukunft. Wir freuen uns sehr, dass du dabei bist. Auch wenn Du relativ wenig Wert auf einzelne Werte setzt, bist du ein wichtiger Teil unserer Bewegung. Dein Geld ist Teil des Weges in eine nachhaltigere Zukunft."
+      },
+
+      "ESGProfileMeaning": {
+        "RENDITE": "RENDITE",
+        "AUSSCHLUSS": "AUSSCHLUSS",
+        "ERFOLG": "ERFOLG",
+        "IMPACT": "IMPACT"
+      },
+
+      "ESGCategories": {
+        "Wohlstand & Gesundheit": "Wohlstand & Gesundheit",
+        "Umwelt & Planet": "Umwelt & Planet",
+        "Wasser & Meer": "Wasser & Meer",
+        "Ernährung & Landwirtschaft": "Ernährung & Landwirtschaft",
+        "Leadership & Sustainability": "Leadership & Sustainability",
+        "Innovation & Technologie": "Innovation & Technologie",
+        "Energie & Wende": "Energiewende",
+        "Rohstoffe & Resourcen": "Rohstoffe & Ressourcen",
+        "Verantwortungsbewusstsein": "Verantwortungsbewusstsein"
+      }
+    },
+    "eSGprofile": "ESG Profil:",
+    "sRRIprofile": "SRRI:",
+    "newEvalBTN": "Neu bewerten",
+    "evalBTN": "Bewerten",
+    "riskProfile": "Risiko Profil:",
+    "DoneBTN": "Bewerten"
+  },
+  "Managment": {},
+  "Watchlist": {},
+  "Discover": {},
+  "Groups": {},
+  "Events": {},
+  "Copy People": {},
+
+  "Login": {
+    "UsernamePlaceholder": "Benutzername",
+    "PasswordPlaceholder": "Passwort",
+    "ForgotPassword": "Passwort vergessen",
+    "SignInBTN": "Log In",
+    "SignUpBTN": "Anmelden",
+    "LoginError": ""
+  }
+}

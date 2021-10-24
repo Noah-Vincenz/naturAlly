@@ -6,12 +6,13 @@ import { MyContext } from '../util/Context';
 import { BLACK, DARK_BACKGROUND_1, GREY_EXTRA_DARK, DARK_BACKGROUND_2, DARK_BACKGROUND_3, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, BLUE_MEDIUM, BLUE_DARK, GREEN_FOREST, GREY_EXTRA_LIGHT, WHITE_DARK, GREEN_HOME_DARK, DARK_BACKGROUND, ORANGE_RISK, ORANGE_RISK_DARK, GREEN_TARGETS_DARK } from '../resources/styles/colours';
 import { FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_LARGE, FONT_SIZE_LOGO, FONT_SIZE_SMALL, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
+import { useTranslation } from 'react-i18next';
 
 export function SignInScreen({ navigation }) {
     const [username, setUsername] = React.useState('');
     const [password, setPassword] = React.useState('');
-  
     const { signIn, signUp } = React.useContext(MyContext);
+    const { t } = useTranslation();
   
     return (
       <View style={styles.container}>
@@ -22,7 +23,7 @@ export function SignInScreen({ navigation }) {
           />
         </View>
         <TextInput style={styles.textInputView}
-          placeholder="Username"
+          placeholder={t("Login.UsernamePlaceholder")}
           placeholderTextColor={ORANGE_RISK_DARK}
           value={username}
           onChangeText={setUsername}
@@ -31,7 +32,7 @@ export function SignInScreen({ navigation }) {
         />
         <View style={styles.textInputView}>
           <TextInput style={[styles.textInput, styles.textInputPassword]}
-            placeholder="Password"
+            placeholder={t("Login.PasswordPlaceholder")}
             placeholderTextColor={ORANGE_RISK_DARK}
             value={password}
             onChangeText={setPassword}
@@ -40,14 +41,14 @@ export function SignInScreen({ navigation }) {
             autoCapitalize='none'
           />
           <TouchableOpacity style={styles.forgotButton}>
-            <Text style={styles.forgotButtonText}>Forgot Password</Text>
+            <Text style={styles.forgotButtonText}>{t("Login.ForgotPassword")}</Text>
           </TouchableOpacity>
         </View>
         <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
-          <Text style={username != '' && password != '' ? styles.signInButtonTextEnabled : styles.signInButtonTextDisabled}>Sign in</Text>
+          <Text style={username != '' && password != '' ? styles.signInButtonTextEnabled : styles.signInButtonTextDisabled}>{t("Login.SignInBTN")}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
-          <Text style={username != '' && password != '' ? styles.signUpButtonTextEnabled : styles.signUpButtonTextDisabled}>Sign up</Text>
+          <Text style={username != '' && password != '' ? styles.signUpButtonTextEnabled : styles.signUpButtonTextDisabled}>{t("Login.SignUpBTN")}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -88,14 +89,17 @@ const styles = StyleSheet.create({
     },
     textInputPassword: {
       fontSize: FONT_SIZE_STANDARD,
-      flex: 1.6
+      flex: 2.6
     },
     forgotButton: {
       flex: 1,
       alignSelf: 'center',
+      borderRadius: 25,
       backgroundColor: GREY_EXTRA_DARK
+
     },
     forgotButtonText: {
+      
       fontSize: FONT_SIZE_SMALL,
     },
     signInButtonTextEnabled: {
