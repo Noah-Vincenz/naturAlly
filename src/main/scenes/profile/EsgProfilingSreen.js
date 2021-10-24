@@ -7,6 +7,7 @@ import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons'
 import { Table, Row, Rows } from 'react-native-table-component';
 import { weightingsDict, questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions } from './util/EsgProfilingQuestionsData';
 import { setAsyncStorage } from '../../util/StorageHelper';
+import { useTranslation } from 'react-i18next';
 
 export function EsgProfilingScreen({ navigation }) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
@@ -19,6 +20,7 @@ export function EsgProfilingScreen({ navigation }) {
   const [questionFourOptionsList, setQuestionFourOptionsList] = useState(questionFourOptions);
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [overallPoints, setOverallPoints] =  useState(0);
+  const { t } = useTranslation();
 
   // ESG Kategorien Fragen
   const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
@@ -57,7 +59,7 @@ export function EsgProfilingScreen({ navigation }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.questionText}>1. Welche von diesen Zielen sind Dir wichtig? (max 5)</Text>
+      <Text style={styles.questionText}>{t("Profile.ESG.Question1.q")}</Text>
       {questionOneOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
@@ -66,10 +68,10 @@ export function EsgProfilingScreen({ navigation }) {
           selected={item.selected}
           key={item.id}
         >
-          {item.name}
+          {t(`Profile.ESG.Question1.${item.name}`)}
         </RadioButtonWithText>
       ))}
-      <Text style={styles.questionText}>2. Willst Du wissen, in welche Aktivitäten und Unternehmen Dein Geld investiert wird?</Text>
+      <Text style={styles.questionText}>{t("Profile.ESG.Question2.q")}</Text>
       {questionTwoOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
@@ -78,10 +80,10 @@ export function EsgProfilingScreen({ navigation }) {
           selected={item.selected}
           key={item.id}
         >
-          {item.name}
+          {t(`Profile.ESG.Question2.${item.name}`)}
         </RadioButtonWithText>
       ))}
-      <Text style={styles.questionText}>3. Wenn Du Themen bei Deiner Investition stark beschränken oder gar auschliessen könntest, welche würdest Du dann ausschliessen? (max 7)</Text>
+      <Text style={styles.questionText}>{t("Profile.ESG.Question3.q")}</Text>
       {questionThreeOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
@@ -90,10 +92,10 @@ export function EsgProfilingScreen({ navigation }) {
           selected={item.selected}
           key={item.id}
         >
-          {item.name}
+          {t(`Profile.ESG.Question3.${item.name}`)}
         </RadioButtonWithText>
       ))}
-      <Text style={styles.questionText}>4. Bei welcher Beschreibung fühlst Du Dich am Besten aufgehoben? Was kommt dem was Du Dir vorstellst am Nächsten?</Text>
+      <Text style={styles.questionText}>{t("Profile.ESG.Question4.q")}</Text>
       {questionFourOptionsList.map((item) => (
         <RadioButtonWithText
           onPress={() => {
@@ -102,7 +104,7 @@ export function EsgProfilingScreen({ navigation }) {
           selected={item.selected}
           key={item.id}
         >
-          {item.name}
+          {t(`Profile.ESG.Question4.${item.name}`)}
         </RadioButtonWithText>
       ))}
       <TouchableOpacity style={doneDisabled ? styles.doneButtonDisabled : styles.doneButtonEnabled} disabled={doneDisabled} onPress={() => {
