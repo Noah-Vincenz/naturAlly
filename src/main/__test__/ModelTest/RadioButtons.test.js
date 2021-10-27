@@ -70,6 +70,7 @@ test("test if onMultiSelectionRadioBtnClick works propaly", async () => {
   expect(setPoints).toHaveBeenCalled();
   expect(setPoints.mock.calls.length).toBe(1);
   expect(currentPoints).toBe(3);
+  expect(questionOneOptions[0].selected).toBe(true);
 
   await onMultiSelectionRadioBtnClick(
     questionOneOptions[0],
@@ -80,6 +81,7 @@ test("test if onMultiSelectionRadioBtnClick works propaly", async () => {
   expect(setPoints).toHaveBeenCalled();
   expect(setPoints.mock.calls.length).toBe(2);
   expect(currentPoints).toBe(2);
+  expect(questionOneOptions[0].selected).toBe(false);
 
   await onMultiSelectionRadioBtnClick(
     questionOneOptions[1],
@@ -90,6 +92,7 @@ test("test if onMultiSelectionRadioBtnClick works propaly", async () => {
   expect(setPoints).toHaveBeenCalled();
   expect(setPoints.mock.calls.length).toBe(3);
   expect(currentPoints).toBe(3);
+  expect(questionOneOptions[1].selected).toBe(true);
 
   await onMultiSelectionRadioBtnClick(
     questionOneOptions[2],
@@ -101,6 +104,8 @@ test("test if onMultiSelectionRadioBtnClick works propaly", async () => {
   expect(setPoints).toHaveBeenCalled();
   expect(setPoints.mock.calls.length).toBe(4);
   expect(currentPoints).toBe(4);
+  expect(questionOneOptions[1].selected).toBe(true);
+  expect(questionOneOptions[2].selected).toBe(true);
 
   await onMultiSelectionRadioBtnClick(
     questionOneOptions[3],
@@ -112,6 +117,9 @@ test("test if onMultiSelectionRadioBtnClick works propaly", async () => {
   expect(setPoints).toHaveBeenCalled();
   expect(setPoints.mock.calls.length).toBe(5);
   expect(currentPoints).toBe(5);
+  expect(questionOneOptions[3].selected).toBe(true);
+  expect(questionOneOptions[2].selected).toBe(true);
+  expect(questionOneOptions[1].selected).toBe(true);
 
   await onMultiSelectionRadioBtnClick(
     questionOneOptions[4],
@@ -123,6 +131,7 @@ test("test if onMultiSelectionRadioBtnClick works propaly", async () => {
   expect(setPoints).toHaveBeenCalled();
   expect(setPoints.mock.calls.length).toBe(5);
   expect(currentPoints).toBe(5);
+  expect(questionOneOptions[4].selected).toBe(false);
 });
 
 test("test if onSingleSelectionRadioBtnClick works propaly", async () => {
