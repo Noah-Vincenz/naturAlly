@@ -36,6 +36,7 @@ i18n
   .use(detector)
   .init(
     {
+      compatibilityJSON: "v3", //TODO: currently only supporting Json v3 otherwise intl issues with plurals maybe change it later to v4
       resources,
       fallbackLng: "en_US",
 
