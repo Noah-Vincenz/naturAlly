@@ -8,11 +8,13 @@ import { FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_LARGE, FONT_SIZ
 import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 import { useTranslation } from 'react-i18next';
 
+
 export function SignInScreen({ navigation }) {
     const [username, setUsername] = React.useState('');
     const [password, setPassword] = React.useState('');
-    const { signIn, signUp } = React.useContext(MyContext);
+    const { signIn, signUp,signInGoogle } = React.useContext(MyContext);
     const { t } = useTranslation();
+    
   
     return (
       <View style={styles.container}>
@@ -49,6 +51,11 @@ export function SignInScreen({ navigation }) {
         </TouchableOpacity>
         <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
           <Text style={username != '' && password != '' ? styles.signUpButtonTextEnabled : styles.signUpButtonTextDisabled}>{t("Login.SignUpBTN")}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.signUpButtonTextEnabled} onPress={() => {
+          signInGoogle()
+        }}>
+          <Text>Sign In with Google</Text>
         </TouchableOpacity>
       </View>
     );
