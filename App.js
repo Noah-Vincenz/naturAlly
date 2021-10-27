@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { SignInScreen } from 'src/scenes/SignInScreen.js';
 import { SplashScreen } from 'src/scenes/SplashScreen.js';
-import { View, Alert, Button } from 'react-native';
+import { View, Alert, Button,Text } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { MyContext } from 'src/util/Context';
 import { Provider as StoreProvider } from 'react-redux'
@@ -29,12 +29,16 @@ const moment = require('moment');
 export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const consumerKey = process.env['CONSUMER_KEY'];
-  const [fontsLoading, setFontsLoading] = useState(true);
+  const [fontsLoading, setFontsLoading] = useState(false);//TODO: currently default false -> splash screen not propaly working on android 
+  
+  
   const config = {
+    //TODO: currently using Jakobs private account for testing -> have to create a company Account 
+    //currently using google as OAuth2 Provider can be changed later 
     issuer: 'https://accounts.google.com',
-    clientId: '859146213876-qh1bhk3771r7rdq232q08ltb5qer18tp.apps.googleusercontent.com',
-    redirectUrl: 'com.jakobmay.naturally1:/app',
-    scopes: ['openid', 'profile'],
+    clientId: '859146213876-19qn1pb3n5u0f655h3tms8uttq8k9pn9.apps.googleusercontent.com',
+    redirectUrl: 'com.jakobmay.naturally1.auth:/App',
+    scopes: ['openid', 'profile', "email"],
   };
   
   
@@ -165,7 +169,33 @@ export default App = () => {
         .then((bool) => { console.log(`signed out management access: ${bool}`); dispatch({ type: 'SIGN_OUT_MANAGEMENT' }) })
         removeAsyncStorage('userToken')
         .then((bool) => { console.log(`signed out user access: ${bool}`); dispatch({ type: 'SIGN_OUT_USER' }) })
+      },
+      signInGoogle: async () => {
+
+        try {
+          //TODO: currently using the Google-API Access Token as accesstoken. Probably not a practical solution 
+          const result = await  authorize(config);
+          const googleAccessToken =result.accessToken
+          console.log(result)
+          // fetch the user Data from the Google API -> TODO: User has to be created in the Database and filled with the provided data 
+          fetch(`https://www.googleapis.com/oauth2/v1/userinfo?alt=json&access_token=${result.accessToken}`)
+          .then((response) => response.json())
+          .then((json) =>{
+            console.log(json)
+            setAsyncStorage('userToken', googleAccessToken)
+            dispatch({type: 'SIGN_IN_USER', userToken: googleAccessToken})
+          })
+          .catch((error) =>{
+            console.error(error);
+          })
+          
+
+          
+        } catch (error) {
+          console.log(error);
+        }
       }
+
     }),
     []
   );
@@ -187,46 +217,31 @@ export default App = () => {
   };
 
   return (
-    
-    <Button
-    title="test Google"
-    onPress={()=>{
-      try {
-        const result = await authorize(config);
-        // result includes accessToken, accessTokenExpirationDate and refreshToken
-      } catch (error) {
-        console.log(error);
-      }
-    }}
-    />
-    
-    /*
     <MyContext.Provider value={authContext}>
-      <NavigationContainer theme={MyDarkTheme}>
-        <Stack.Navigator headerMode="none">
-          {/* TODO: uncomment once BanksAPI access is reenabled
-            {state.isLoading || fontsLoading ? (
-            <Stack.Screen name="Splash Screen" component={SplashScreen} />
-          ) : state.userToken == null || hasExpired(state.userToken.validTo) ? ( // No token found or token has expired, user is not signed in
-            <Stack.Screen
-              name="Sign In"
-              component={SignInScreen}
-              options={{
-                title: '',
-                headerBackTitle: 'null',
-                headerBackTitleVisible: false,
-                animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
-              }}
-            />
-          ) : ( // User is signed in 
-            <Stack.Screen name="Main Tabs" component={MyDrawer}/>
-           )} 
-        </Stack.Navigator>
-      </NavigationContainer>
-    </MyContext.Provider>
-  );*/
-}
-
+    <NavigationContainer theme={MyDarkTheme}>
+      <Stack.Navigator headerMode="none">
+        { /*TODO: uncomment once BanksAPI access is reenabled*/}
+          {state.isLoading || fontsLoading ? (
+          <Stack.Screen name="Splash Screen" component={SplashScreen} />
+        ) : state.userToken == null /*|| hasExpired(state.userToken.validTo)*/ ? ( // No token found or token has expired, user is not signed in TODO: Token is expired not working right now
+          <Stack.Screen
+          name="Sign In"
+          component={SignInScreen}
+          options={{
+            title: '',
+            headerBackTitle: 'null',
+            headerBackTitleVisible: false,
+            animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
+          }}
+        />
+        ) : ( // User is signed in */}
+          <Stack.Screen name="Main Tabs" component={MyDrawer}/>
+        )}
+      </Stack.Navigator>
+    </NavigationContainer>
+  </MyContext.Provider>
+);
+        }
 
 function getCurrentDateTime() {
   const options = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Berlin' };
@@ -249,3 +264,4 @@ function hasExpired(validTo) {
   const TEN_MIN=10*60*1000;
   return (expiryDt - currentDt) < TEN_MIN;
 }
+
