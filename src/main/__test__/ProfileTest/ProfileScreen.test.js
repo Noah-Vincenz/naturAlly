@@ -12,7 +12,8 @@ const getRiskProfileName =
   expect(toJSON()).toMatchSnapshot();
 });*/
 
-test("returns the right Profile Name ", () => {
+test("returns the right Profile Name ", async () => {
+  const { findByText } = render(<ProfileScreen />);
   expect(await findByText("Risiko Profil:")).not.toBeNull();
   expect(getRiskProfileName(1)).toBe("Conservative");
   expect(getRiskProfileName(2)).toBe("Moderatively Conservative");
