@@ -29,7 +29,7 @@ const moment = require('moment');
 export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const consumerKey = process.env['CONSUMER_KEY'];
-  const [fontsLoading, setFontsLoading] = useState(false);//TODO: currently default false -> splash screen not propaly working on android 
+  const [fontsLoading, setFontsLoading] = useState(true);//TODO: currently default false -> splash screen not propaly working on android 
   
   
   const config = {
