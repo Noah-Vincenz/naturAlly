@@ -7,6 +7,8 @@ import { BLACK, DARK_BACKGROUND_1, GREY_EXTRA_DARK, DARK_BACKGROUND_2, DARK_BACK
 import { FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_LARGE, FONT_SIZE_LOGO, FONT_SIZE_SMALL, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 import { useTranslation } from 'react-i18next';
+import { Icon } from 'react-native-elements';
+import { color } from 'react-native-reanimated';
 
 
 export function SignInScreen({ navigation }) {
@@ -32,8 +34,9 @@ export function SignInScreen({ navigation }) {
           textContentType="oneTimeCode" // to hide password suggestion in keyboard
           autoCapitalize='none'
         />
-        <View style={styles.textInputView}>
-          <TextInput style={[styles.textInput, styles.textInputPassword]}
+        
+         
+          <TextInput style={styles.textInputView}
             placeholder={t("Login.PasswordPlaceholder")}
             placeholderTextColor={ORANGE_RISK_DARK}
             value={password}
@@ -42,21 +45,37 @@ export function SignInScreen({ navigation }) {
             textContentType="oneTimeCode" // to hide password suggestion in keyboard
             autoCapitalize='none'
           />
+         {/*
           <TouchableOpacity style={styles.forgotButton}>
             <Text style={styles.forgotButtonText}>{t("Login.ForgotPassword")}</Text>
           </TouchableOpacity>
+         */}
+        
+        <View style={styles.buttonView}>
+          <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
+            <Text style={username != '' && password != '' ? styles.signInButtonTextEnabled : styles.signInButtonTextDisabled}>{t("Login.SignInBTN")}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
+            <Text style={username != '' && password != '' ? styles.signUpButtonTextEnabled : styles.signUpButtonTextDisabled}>{t("Login.SignUpBTN")}</Text>
+          </TouchableOpacity>
+          <View style={{flexDirection: 'row', paddingHorizontal:30}}>
+            <View style={styles.lineView} />
+              <Text style={styles.lineText}>Or</Text>
+            <View style={styles.lineView} />
+          </View>
+          <TouchableOpacity style={styles.googleButton} onPress={() => {
+            signInGoogle()
+          }}>
+            <Icon
+              name="google"
+              color="#fff"
+              type="font-awesome"
+              size={45}
+              padding={4}
+            />
+
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
-          <Text style={username != '' && password != '' ? styles.signInButtonTextEnabled : styles.signInButtonTextDisabled}>{t("Login.SignInBTN")}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
-          <Text style={username != '' && password != '' ? styles.signUpButtonTextEnabled : styles.signUpButtonTextDisabled}>{t("Login.SignUpBTN")}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.signUpButtonTextEnabled} onPress={() => {
-          signInGoogle()
-        }}>
-          <Text>Sign In with Google</Text>
-        </TouchableOpacity>
       </View>
     );
 }
@@ -64,13 +83,14 @@ export function SignInScreen({ navigation }) {
 const styles = StyleSheet.create({
     container:{
       flex: 1,
-      alignItems: 'center',
+      alignItems: 'center',      
     },
     logoView: {
       width: '70%',
       height: '30%',
-      marginTop: '30%',
+      marginTop: '15%',
       marginBottom: '10%',
+      
     },
     logoImg: {
       flex: 1,
@@ -93,10 +113,13 @@ const styles = StyleSheet.create({
     textInput: {
       width: '100%',
       fontSize: FONT_SIZE_STANDARD,
+      textAlign: 'center'
+      
     },
     textInputPassword: {
       fontSize: FONT_SIZE_STANDARD,
-      flex: 2.6
+      flex: 2.6,
+      
     },
     forgotButton: {
       flex: 1,
@@ -111,24 +134,26 @@ const styles = StyleSheet.create({
     },
     signInButtonTextEnabled: {
       fontWeight: FONT_WEIGHT_BOLD,
-      fontSize: FONT_SIZE_LARGE,
+      fontSize: FONT_SIZE_STANDARD,
       textAlign: 'center',
       color: DARK_BACKGROUND
     },
     signInButtonTextDisabled: {
-      fontWeight: FONT_WEIGHT_BOLD,
-      fontSize: FONT_SIZE_LARGE,
+      //fontWeight: FONT_WEIGHT_BOLD,
+      fontSize: FONT_SIZE_STANDARD,
       textAlign: 'center'
     },
     signUpButtonTextEnabled: {
       textAlign: 'center',
+      fontSize: FONT_SIZE_STANDARD,
       color: DARK_BACKGROUND
     },
     signUpButtonTextDisabled: {
       textAlign: 'center',
+      fontSize: FONT_SIZE_STANDARD
     },
     signInButton: {
-      marginTop: '5%',
+      marginTop: '2%',
       marginBottom: '2%',
       textAlign: 'center',
       padding: '2%',
@@ -137,6 +162,7 @@ const styles = StyleSheet.create({
     },
     signUpButton: {
       textAlign: 'center',
+      marginBottom: '2%',
       padding: '2%',
       width: '50%',
       borderRadius: 30,
@@ -144,4 +170,25 @@ const styles = StyleSheet.create({
     buttonDisabled: {
       backgroundColor: GREY_EXTRA_DARK,
     },
+    googleButton:{
+      backgroundColor: GREY_EXTRA_DARK,
+      borderRadius: 10,
+      marginTop: '2%',
+    },
+    buttonView:{
+      alignItems: 'center'
+      
+    },
+    lineView:{
+      backgroundColor: GREY_EXTRA_DARK,
+      height: 1, 
+      flex: 1, 
+      alignSelf: 'center'
+    },
+    lineText:{
+      alignSelf:'center', 
+      paddingHorizontal:5, 
+      fontSize: FONT_SIZE_SMALL
+      ,color:GREY_EXTRA_DARK
+    }
   });
