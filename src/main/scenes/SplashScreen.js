@@ -6,7 +6,7 @@ import { BLACK } from '../resources/styles/colours';
 export function SplashScreen() {
     return (
         <View style={styles.activityIndicator}>
-            <ActivityIndicator size='large' />
+            <ActivityIndicator size='large' color={GREY_EXTRA_LIGHT} />
         </View>
     );
 }
