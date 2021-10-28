@@ -177,11 +177,12 @@ export default App = () => {
           const result = await  authorize(config);
           const googleAccessToken =result.accessToken
           console.log(result)
+          
           // fetch the user Data from the Google API -> TODO: User has to be created in the Database and filled with the provided data 
           fetch(`https://www.googleapis.com/oauth2/v1/userinfo?alt=json&access_token=${result.accessToken}`)
           .then((response) => response.json())
           .then((json) =>{
-            console.log(json)
+            console.log(`User ${json.name} signed in using his Google Account.`)
             setAsyncStorage('userToken', googleAccessToken)
             dispatch({type: 'SIGN_IN_USER', userToken: googleAccessToken})
           })
