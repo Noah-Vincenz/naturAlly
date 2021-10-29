@@ -14,6 +14,7 @@ import { color } from 'react-native-reanimated';
 export function SignInScreen({ navigation }) {
     const [username, setUsername] = React.useState('');
     const [password, setPassword] = React.useState('');
+    const [passwordVisibility,setPasswordVisibility] = React.useState(true)
     const { signIn, signUp,signInGoogle } = React.useContext(MyContext);
     const { t } = useTranslation();
     
@@ -26,25 +27,61 @@ export function SignInScreen({ navigation }) {
             style={styles.logoImg}
           />
         </View>
-        <TextInput style={styles.textInputView}
-          placeholder={t("Login.UsernamePlaceholder")}
-          placeholderTextColor={ORANGE_RISK_DARK}
-          value={username}
-          onChangeText={setUsername}
-          textContentType="oneTimeCode" // to hide password suggestion in keyboard
-          autoCapitalize='none'
-        />
         
+          <View style={styles.textInputView}>
+            <Icon
+              name="user"
+              color="#fff"
+              type="font-awesome"
+              size={20}
+              padding={4}
+            />
+            <TextInput style={styles.textInputField}
+              placeholder={t("Login.UsernamePlaceholder")}
+              placeholderTextColor={ORANGE_RISK_DARK}
+              value={username}
+              onChangeText={setUsername}
+              textContentType="oneTimeCode" // to hide password suggestion in keyboard
+              autoCapitalize='none'
+            />
          
-          <TextInput style={styles.textInputView}
-            placeholder={t("Login.PasswordPlaceholder")}
-            placeholderTextColor={ORANGE_RISK_DARK}
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            textContentType="oneTimeCode" // to hide password suggestion in keyboard
-            autoCapitalize='none'
-          />
+        </View>
+        
+         <View style={styles.textInputView}>
+            <Icon
+              name="lock"
+              color="#fff"
+              type="font-awesome"
+              size={20}
+              padding={4}
+            />
+            <TextInput style={styles.textInputField}
+              placeholder={t("Login.PasswordPlaceholder")}
+              placeholderTextColor={ORANGE_RISK_DARK}
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry={passwordVisibility}
+              textContentType="oneTimeCode" // to hide password suggestion in keyboard
+              autoCapitalize='none'
+            />
+            <TouchableOpacity onPressOut={()=>{setPasswordVisibility(true)}} onPressIn={()=>{setPasswordVisibility(false)}}>
+              <Icon
+                name="eye"
+                color="#fff"
+                type="font-awesome"
+                size={20}
+                padding={4}
+                backgroundColor={DARK_BACKGROUND}
+              />
+            </TouchableOpacity>
+          </View>
+          <View style={{ width: "85%",alignItems:'flex-end'}}>
+            <TouchableOpacity >
+              <Text style={{fontSize: FONT_SIZE_SMALL,color:ORANGE_RISK_DARK,backgroundColor:DARK_BACKGROUND}}>
+                Forgot Password
+              </Text>
+            </TouchableOpacity>
+          </View>
          {/*
           <TouchableOpacity style={styles.forgotButton}>
             <Text style={styles.forgotButtonText}>{t("Login.ForgotPassword")}</Text>
@@ -98,6 +135,18 @@ const styles = StyleSheet.create({
       height: null,
       resizeMode: 'contain',
     },
+    textInputView:{
+      width:"85%", 
+      alignItems: 'center',
+      flexDirection:'row',
+      
+      justifyContent:'flex-start',
+      //marginBottom:"2%",
+      borderRadius: 5,
+      borderBottomWidth: 1,
+      borderColor: GREY_DARK,
+    },
+    /*
     textInputView: {
       width: '85%',
       backgroundColor: GREY_EXTRA_DARK,
@@ -108,6 +157,17 @@ const styles = StyleSheet.create({
       marginBottom: '2%',
       justifyContent: 'flex-start',
       padding: '2%',
+      flexDirection: 'row',
+    },*/
+    textInputField: {
+      width: '85%',
+      marginTop:"1%",
+      height: 50,
+      
+      justifyContent: 'flex-start',
+      
+      
+      
       flexDirection: 'row',
     },
     textInput: {
@@ -133,22 +193,27 @@ const styles = StyleSheet.create({
       fontSize: FONT_SIZE_SMALL,
     },
     signInButtonTextEnabled: {
-      fontWeight: FONT_WEIGHT_BOLD,
+      paddingHorizontal: "10%",
+      //fontWeight: FONT_WEIGHT_BOLD,
       fontSize: FONT_SIZE_STANDARD,
       textAlign: 'center',
       color: DARK_BACKGROUND
     },
     signInButtonTextDisabled: {
+      paddingHorizontal: "10%",
       //fontWeight: FONT_WEIGHT_BOLD,
       fontSize: FONT_SIZE_STANDARD,
-      textAlign: 'center'
+      textAlign: 'center',
+      
     },
     signUpButtonTextEnabled: {
+      paddingHorizontal: "10%",
       textAlign: 'center',
       fontSize: FONT_SIZE_STANDARD,
       color: DARK_BACKGROUND
     },
     signUpButtonTextDisabled: {
+      paddingHorizontal: "10%",
       textAlign: 'center',
       fontSize: FONT_SIZE_STANDARD
     },
@@ -176,7 +241,8 @@ const styles = StyleSheet.create({
       marginTop: '2%',
     },
     buttonView:{
-      alignItems: 'center'
+      alignItems: 'center',
+      
       
     },
     lineView:{
