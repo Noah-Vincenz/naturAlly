@@ -22,6 +22,7 @@ import { createUser, createManagementAccessToken, createUserAccessToken } from '
 import { BLACK, DARK_BACKGROUND, NEON_TURQUOISE, GREEN_HOME_DARK, WHITE_DARK, GREY_DARK, GREEN_TARGETS_DARK, GREY_EXTRA_DARK, GREEN_HOME, GREEN_TARGETS, ORANGE_RISK, ORANGE_RISK_DARK } from './src/main/resources/styles/colours';
 import "./src/main/util/i18n.config";
 import { authorize } from 'react-native-app-auth';
+import { LandingNavStack } from './src/main/scenes/landing/LandingNavStack';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -225,7 +226,7 @@ export default App = () => {
           {state.isLoading || fontsLoading ? (
           <Stack.Screen name="Splash Screen" component={SplashScreen} />
         ) : state.userToken == null /*|| hasExpired(state.userToken.validTo)*/ ? ( // No token found or token has expired, user is not signed in TODO: Token is expired not working right now
-          <Stack.Screen
+         /* <Stack.Screen
           name="Sign In"
           component={SignInScreen}
           options={{
@@ -233,6 +234,15 @@ export default App = () => {
             headerBackTitle: 'null',
             headerBackTitleVisible: false,
             animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
+          }}
+        />*/
+        <Stack.Screen
+          name="LandingNavStack"
+          component={LandingNavStack}
+          options={{
+            title: '',
+            headerBackTitle: 'null',
+            headerBackTitleVisible: false,
           }}
         />
         ) : ( // User is signed in */}
