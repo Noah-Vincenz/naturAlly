@@ -78,15 +78,15 @@ export function ForgotPasswordScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <View style={styles.h1View}>
-        <Text style={styles.h1}>Forgot your Password?</Text>
-        <Text style={styles.h2}>No worries let's reset it.</Text>
+        <Text style={styles.h1}>{t("ForgotPassword.h1")}</Text>
+        <Text style={styles.h2}>{t("ForgotPassword.h2")}</Text>
       </View>
       {resetType === "Mail" ? (
         <View style={styles.textInputView}>
           <View style={styles.textInputBorder}>
             <TextInput
               style={styles.textInputField}
-              placeholder="Enter your Mail"
+              placeholder={t("ForgotPassword.MailPlaceholder")}
               placeholderTextColor={GREY_EXTRA_LIGHT}
               onChangeText={(text) => {
                 validateMail(text);
@@ -118,7 +118,7 @@ export function ForgotPasswordScreen({ navigation }) {
             {/*TODO: this should be updated automaticly if u start ur number with a different area code like +49 for german. And The default will allways be set to the detected language*/}
             <TextInput
               style={styles.textInputField}
-              placeholder="Enter your Phone number"
+              placeholder={t("ForgotPassword.PhonePlaceholder")}
               placeholderTextColor={GREY_EXTRA_LIGHT}
               onChangeText={(text) => {
                 validateNumber(text);
@@ -146,7 +146,7 @@ export function ForgotPasswordScreen({ navigation }) {
       )}
       <View style={styles.resetButtonView}>
         <TouchableOpacity style={styles.resetButtonContainer}>
-          <Text>Reset Password now</Text>
+          <Text>{t("ForgotPassword.ResetButton")}</Text>
         </TouchableOpacity>
       </View>
       <View
@@ -164,7 +164,9 @@ export function ForgotPasswordScreen({ navigation }) {
               setResetType("Phone");
             }}
           >
-            <Text style={styles.phoneResetText}>Reset via Phone</Text>
+            <Text style={styles.phoneResetText}>
+              {t("ForgotPassword.ViaPhone")}
+            </Text>
           </TouchableOpacity>
         </View>
       ) : (
@@ -175,7 +177,9 @@ export function ForgotPasswordScreen({ navigation }) {
               setResetType("Mail");
             }}
           >
-            <Text style={styles.phoneResetText}>Reset via Mail</Text>
+            <Text style={styles.phoneResetText}>
+              {t("ForgotPassword.ViaEmail")}
+            </Text>
           </TouchableOpacity>
         </View>
       )}
