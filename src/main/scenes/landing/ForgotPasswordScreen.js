@@ -1,0 +1,273 @@
+import React, { useState } from "react";
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  TextInput,
+  Image,
+  FlatList,
+} from "react-native";
+import {
+  FONT_WEIGHT_BOLD,
+  FONT_SIZE_HEADING,
+  FONT_WEIGHT_REGULAR,
+  FONT_SIZE_STANDARD,
+} from "resources/styles/typography";
+import {
+  GREEN_TARGETS,
+  GREY_LIGHT,
+  BLACK,
+  WHITE,
+  GREY_DARK,
+  GREY_MEDIUM,
+  GREY_EXTRA_LIGHT,
+} from "resources/styles/colours";
+import {
+  DARK_BACKGROUND,
+  GREEN_DARK,
+  GREY_EXTRA_DARK,
+  WHITE_DARK,
+} from "../../resources/styles/colours";
+import {
+  FONT_SIZE_LARGE,
+  FONT_SIZE_SMALL,
+  FONT_SIZE_STANDARD_LARGE,
+  FONT_SIZE_STANDARD_SMALL,
+} from "../../resources/styles/typography";
+import { useTranslation } from "react-i18next";
+import { Icon } from "react-native-elements";
+
+export function ForgotPasswordScreen({ navigation }) {
+  const { t } = useTranslation();
+  const [resetType, setResetType] = useState("Mail");
+  const [country, setCountry] = useState(t("Language"));
+  const [email, setEmail] = useState("");
+  const [number, setNumber] = useState("");
+  const [emailValid, setEmailValid] = useState(false);
+  const [numberValid, setNumberValid] = useState(false);
+
+  const validateMail = (mail) => {
+    let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;
+    if (reg.test(mail) === false) {
+      console.log("Email is Not Correct");
+      setEmailValid(false);
+      setEmail(mail);
+      return false;
+    } else {
+      setEmailValid(true);
+      setEmail(mail);
+      console.log("Email is Correct");
+    }
+  };
+  const validateNumber = (number) => {
+    let reg = /^[\d ()]+$/;
+    if (reg.test(number) === false) {
+      console.log("Phone Number is Not Correct");
+      setNumberValid(false);
+      setNumber(number);
+      return false;
+    } else {
+      setNumberValid(true);
+      setNumber(number);
+      console.log("Phone Number is Correct");
+      console.log(numberValid);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.h1View}>
+        <Text style={styles.h1}>Forgot your Password?</Text>
+        <Text style={styles.h2}>No worries let's reset it.</Text>
+      </View>
+      {resetType === "Mail" ? (
+        <View style={styles.textInputView}>
+          <View style={styles.textInputBorder}>
+            <TextInput
+              style={styles.textInputField}
+              placeholder="Enter your Mail"
+              placeholderTextColor={GREY_EXTRA_LIGHT}
+              onChangeText={(text) => {
+                validateMail(text);
+              }}
+            />
+            {emailValid ? (
+              <Icon
+                name="checkmark-outline"
+                color="green"
+                type="ionicon"
+                size={30}
+                padding={4}
+              />
+            ) : email != "" && emailValid === false ? (
+              <Icon
+                name="close-outline"
+                color="red"
+                type="ionicon"
+                size={30}
+                padding={4}
+              />
+            ) : null}
+          </View>
+        </View>
+      ) : (
+        <View style={styles.textInputView}>
+          <View style={styles.textInputBorder}>
+            <Text style={styles.country}>{country}</Text>
+            {/*TODO: this should be updated automaticly if u start ur number with a different area code like +49 for german. And The default will allways be set to the detected language*/}
+            <TextInput
+              style={styles.textInputField}
+              placeholder="Enter your Phone number"
+              placeholderTextColor={GREY_EXTRA_LIGHT}
+              onChangeText={(text) => {
+                validateNumber(text);
+              }}
+            />
+            {numberValid ? (
+              <Icon
+                name="checkmark-outline"
+                color="green"
+                type="ionicon"
+                size={30}
+                padding={4}
+              />
+            ) : number != "" && numberValid === false ? (
+              <Icon
+                name="close-outline"
+                color="red"
+                type="ionicon"
+                size={30}
+                padding={4}
+              />
+            ) : null}
+          </View>
+        </View>
+      )}
+      <View style={styles.resetButtonView}>
+        <TouchableOpacity style={styles.resetButtonContainer}>
+          <Text>Reset Password now</Text>
+        </TouchableOpacity>
+      </View>
+      <View
+        style={{ flexDirection: "row", paddingHorizontal: 30, marginTop: "2%" }}
+      >
+        <View style={styles.lineView} />
+        <Text style={styles.lineText}>Or</Text>
+        <View style={styles.lineView} />
+      </View>
+      {resetType == "Mail" ? (
+        <View>
+          <TouchableOpacity
+            style={styles.phoneResetView}
+            onPress={() => {
+              setResetType("Phone");
+            }}
+          >
+            <Text style={styles.phoneResetText}>Reset via Phone</Text>
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <View>
+          <TouchableOpacity
+            style={styles.phoneResetView}
+            onPress={() => {
+              setResetType("Mail");
+            }}
+          >
+            <Text style={styles.phoneResetText}>Reset via Mail</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+
+    justifyContent: "center",
+  },
+  h1: {
+    fontSize: FONT_SIZE_LARGE,
+    textAlign: "right",
+  },
+  h2: {
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    textAlign: "right",
+    marginTop: "2%",
+  },
+  h3: {
+    fontSize: FONT_SIZE_SMALL,
+    textAlign: "right",
+    marginTop: "2%",
+  },
+  h1View: {},
+
+  textInputView: { alignItems: "center", marginTop: "15%" },
+  textInputBorder: {
+    width: "85%",
+    alignItems: "center",
+    flexDirection: "row",
+
+    justifyContent: "flex-start",
+    //marginBottom:"2%",
+    borderRadius: 5,
+    borderBottomWidth: 1,
+    borderColor: GREY_DARK,
+  },
+
+  textInputField: {
+    width: "85%",
+
+    height: 50,
+  },
+  resetButtonView: {
+    marginTop: "5%",
+    alignItems: "center",
+  },
+  resetButtonContainer: {
+    marginTop: "2%",
+    marginBottom: "2%",
+    // textAlign: "center",
+    paddingHorizontal: "3%",
+    paddingVertical: "2%",
+
+    borderRadius: 30,
+  },
+  resetButtonText: {
+    //paddingHorizontal: "10%",
+    // textAlign: "center",
+    fontSize: FONT_SIZE_STANDARD,
+  },
+  lineView: {
+    backgroundColor: GREY_EXTRA_DARK,
+    height: 1,
+    flex: 1,
+    alignSelf: "center",
+  },
+  lineText: {
+    alignSelf: "center",
+    paddingHorizontal: 5,
+    fontSize: FONT_SIZE_SMALL,
+    color: GREY_EXTRA_DARK,
+  },
+  phoneResetView: {
+    alignItems: "center",
+    backgroundColor: DARK_BACKGROUND,
+    marginTop: "2%",
+  },
+  phoneResetText: {
+    backgroundColor: DARK_BACKGROUND,
+    fontSize: FONT_SIZE_SMALL,
+    color: GREY_DARK,
+  },
+  country: {
+    paddingBottom: "1%",
+    paddingRight: "1%",
+    borderRightWidth: 1,
+    borderColor: GREY_DARK,
+    color: GREY_DARK,
+  },
+});
