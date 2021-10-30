@@ -201,5 +201,15 @@
     "SignInBTN": "Log In",
     "SignUpBTN": "Anmelden",
     "LoginError": ""
+  },
+
+  "ForgotPassword": {
+    "h1": "Du hast dein Passwort vergessen?",
+    "h2": "Kein Problem wir Resetten es!",
+    "MailPlaceholder": "Gib deine Mail ein",
+    "PhonePlaceholder": "Gib deine Telefonnummer ein",
+    "ResetButton": "Password zurücksetzten",
+    "ViaPhone": "Reset mit Telefonnummer",
+    "ViaEmail": "Reset mit E-Mail"
   }
 }
