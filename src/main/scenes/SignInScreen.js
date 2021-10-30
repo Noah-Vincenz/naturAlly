@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
+import { Text, View, TextInput, TouchableOpacity, StyleSheet, Image, Modal } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
 import { WHITE, SECONDARY } from 'resources/styles/colours'
 import { MyContext } from '../util/Context';
@@ -11,15 +11,18 @@ import { Icon } from 'react-native-elements';
 import { color } from 'react-native-reanimated';
 
 
+
 export function SignInScreen({ navigation }) {
     const [username, setUsername] = React.useState('');
     const [password, setPassword] = React.useState('');
     const [passwordVisibility,setPasswordVisibility] = React.useState(true)
     const { signIn, signUp,signInGoogle } = React.useContext(MyContext);
+    
     const { t } = useTranslation();
     
   
     return (
+      
       <View style={styles.container}>
         <View style={styles.logoView}>
           <Image
@@ -76,9 +79,11 @@ export function SignInScreen({ navigation }) {
             </TouchableOpacity>
           </View>
           <View style={{ width: "85%",alignItems:'flex-end'}}>
-            <TouchableOpacity >
+            <TouchableOpacity onPress={()=>{
+              navigation.navigate("ForgotPasswordScreen")
+            }}>
               <Text style={{fontSize: FONT_SIZE_SMALL,color:ORANGE_RISK_DARK,backgroundColor:DARK_BACKGROUND}}>
-                Forgot Password
+                {t("Login.ForgotPassword")}
               </Text>
             </TouchableOpacity>
           </View>
@@ -114,6 +119,7 @@ export function SignInScreen({ navigation }) {
           </TouchableOpacity>
         </View>
       </View>
+      
     );
 }
 
