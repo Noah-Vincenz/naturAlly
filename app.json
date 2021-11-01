@@ -11,6 +11,9 @@
     ],
     "android": {
       "package": "com.jakobmay.naturally1"
+    },
+    "ios": {
+      "package": "com.jakobmay.naturally1"
     }
   }
 }
