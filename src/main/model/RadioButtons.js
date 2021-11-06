@@ -4,8 +4,11 @@ import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STA
 import { WHITE, GREY_DARK, GREY_EXTRA_LIGHT, GREY_LIGHT } from 'resources/styles/colours';
 import { GREEN_MINT, GREEN_TARGETS, GREEN_TARGETS_DARK, GREY_EXTRA_DARK, NEON_TURQUOISE, ORANGE_RISK, ORANGE_RISK_DARK } from '../resources/styles/colours';
 import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
+import { useSelector,useDispatch } from 'react-redux';
 
 export const RadioButtonWithText = ({ onPress, selected, children }) => {
+    const theme = useSelector((state) => state.ThemeReducer.theme)
+    const styles = getStyles(theme)
     return (
         <View style={styles.radioButtonContainer}>
             <TouchableOpacity onPress={onPress} style={styles.radioButton}>
@@ -19,6 +22,8 @@ export const RadioButtonWithText = ({ onPress, selected, children }) => {
 };
 
 export const TableRadioButton = ({ onPress, selected, children }) => {
+    const theme = useSelector((state) => state.ThemeReducer.theme)
+    const styles = getStyles(theme)
     return (
         <View style={styles.tableRadioButtonContainer}>
         <TouchableOpacity onPress={onPress} style={styles.radioButton}>
@@ -28,22 +33,24 @@ export const TableRadioButton = ({ onPress, selected, children }) => {
     );
 };
 
-const styles = StyleSheet.create({
+const getStyles =(theme)=> StyleSheet.create({
     radioButtonContainer: {
         width: '100%',
         flexDirection: 'row',
         alignItems: 'center',
         padding: '1%',
-        backgroundColor: GREY_EXTRA_DARK,
+        backgroundColor: theme.NORMAL_BUTTON_BACKGROUND_COLOR,
         marginVertical: -1
+        
+        
     },
     radioButton: {
         height: 30,
         width: 30,
-        backgroundColor: GREY_EXTRA_LIGHT,
+        backgroundColor: theme.RADIO_BUTTON_COLOR,
         borderRadius: 20,
         borderWidth: 1,
-        borderColor: GREY_EXTRA_LIGHT,
+        borderColor: theme.NORMAL_BUTTON_BORDER_COLOR,
         alignItems: "center",
         justifyContent: "center"
     },
@@ -57,9 +64,10 @@ const styles = StyleSheet.create({
         flex: 1, 
     },
     radioButtonText: {
-        backgroundColor: GREY_EXTRA_DARK,
+        backgroundColor: theme.NORMAL_BUTTON_BACKGROUND_COLOR,
         paddingLeft: '2.5%',
         fontSize: FONT_SIZE_STANDARD_SMALL,
+        color:theme.PRIMARY_TEXT_COLOR
     },
     tableRadioButtonContainer: {
         width: '100%',
