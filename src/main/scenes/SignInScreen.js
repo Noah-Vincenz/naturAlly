@@ -9,6 +9,10 @@ import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 import { useTranslation } from 'react-i18next';
 import { Icon } from 'react-native-elements';
 import { color } from 'react-native-reanimated';
+import { useSelector,useDispatch } from 'react-redux';
+import { switchTheme } from '../util/theme/ThemeAction';
+import { LightTheme,DarkTheme } from '../util/theme/Themes';
+
 
 
 
@@ -17,31 +21,40 @@ export function SignInScreen({ navigation }) {
     const [password, setPassword] = React.useState('');
     const [passwordVisibility,setPasswordVisibility] = React.useState(true)
     const { signIn, signUp,signInGoogle } = React.useContext(MyContext);
+    const theme = useSelector((state) => state.ThemeReducer.theme)
+    const dispatchTheme = useDispatch()
     
     const { t } = useTranslation();
+    const styles = getStyles(theme)
+
     
   
     return (
       
       <View style={styles.container}>
         <View style={styles.logoView}>
+          {theme.mode === "dark" ?
           <Image
             source={require('resources/img/naturAlly-logo-dark-text.png')}
             style={styles.logoImg}
-          />
+          />:
+          <Image
+            source={require('resources/img/naturAlly-logo-light-text.png')}
+            style={styles.logoImg}
+          />}
         </View>
         
           <View style={styles.textInputView}>
             <Icon
               name="user"
-              color="#fff"
+              color={theme.PRIMARY_TEXT_COLOR}
               type="font-awesome"
               size={20}
               padding={4}
             />
             <TextInput style={styles.textInputField}
               placeholder={t("Login.UsernamePlaceholder")}
-              placeholderTextColor={ORANGE_RISK_DARK}
+              placeholderTextColor={theme.PLACEHOLDER_COLOR}
               value={username}
               onChangeText={setUsername}
               textContentType="oneTimeCode" // to hide password suggestion in keyboard
@@ -53,14 +66,14 @@ export function SignInScreen({ navigation }) {
          <View style={styles.textInputView}>
             <Icon
               name="lock"
-              color="#fff"
+              color={theme.PRIMARY_TEXT_COLOR}
               type="font-awesome"
               size={20}
               padding={4}
             />
             <TextInput style={styles.textInputField}
               placeholder={t("Login.PasswordPlaceholder")}
-              placeholderTextColor={ORANGE_RISK_DARK}
+              placeholderTextColor={theme.PLACEHOLDER_COLOR}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={passwordVisibility}
@@ -70,11 +83,11 @@ export function SignInScreen({ navigation }) {
             <TouchableOpacity onPressOut={()=>{setPasswordVisibility(true)}} onPressIn={()=>{setPasswordVisibility(false)}}>
               <Icon
                 name="eye"
-                color="#fff"
+                color={theme.PRIMARY_TEXT_COLOR}
                 type="font-awesome"
                 size={20}
                 padding={4}
-                backgroundColor={DARK_BACKGROUND}
+                backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
               />
             </TouchableOpacity>
           </View>
@@ -82,7 +95,7 @@ export function SignInScreen({ navigation }) {
             <TouchableOpacity onPress={()=>{
               navigation.navigate("ForgotPasswordScreen")
             }}>
-              <Text style={{fontSize: FONT_SIZE_SMALL,color:ORANGE_RISK_DARK,backgroundColor:DARK_BACKGROUND}}>
+              <Text style={styles.forgotButtonText}>
                 {t("Login.ForgotPassword")}
               </Text>
             </TouchableOpacity>
@@ -94,7 +107,7 @@ export function SignInScreen({ navigation }) {
          */}
         
         <View style={styles.buttonView}>
-          <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
+          <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={()=>{dispatchTheme(theme.mode == "dark" ?switchTheme(LightTheme):switchTheme(DarkTheme)),console.log(theme)}}/*onPress={() => signIn({ username, password })}*/>
             <Text style={username != '' && password != '' ? styles.signInButtonTextEnabled : styles.signInButtonTextDisabled}>{t("Login.SignInBTN")}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
@@ -110,7 +123,7 @@ export function SignInScreen({ navigation }) {
           }}>
             <Icon
               name="google"
-              color="#fff"
+              color="#4285F4"
               type="font-awesome"
               size={45}
               padding={4}
@@ -123,7 +136,7 @@ export function SignInScreen({ navigation }) {
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles =(theme)=> StyleSheet.create({
     container:{
       flex: 1,
       alignItems: 'center',      
@@ -150,7 +163,7 @@ const styles = StyleSheet.create({
       //marginBottom:"2%",
       borderRadius: 5,
       borderBottomWidth: 1,
-      borderColor: GREY_DARK,
+      borderColor: theme.TEXT_INPUT_BORDER_COLOR,
     },
     /*
     textInputView: {
@@ -170,10 +183,8 @@ const styles = StyleSheet.create({
       marginTop:"1%",
       height: 50,
       
-      justifyContent: 'flex-start',
-      
-      
-      
+      justifyContent: 'flex-start',    
+      color:theme.PRIMARY_TEXT_COLOR,      
       flexDirection: 'row',
     },
     textInput: {
@@ -187,41 +198,37 @@ const styles = StyleSheet.create({
       flex: 2.6,
       
     },
-    forgotButton: {
-      flex: 1,
-      alignSelf: 'center',
-      borderRadius: 25,
-      backgroundColor: GREY_EXTRA_DARK
-
-    },
+  
     forgotButtonText: {
-      
       fontSize: FONT_SIZE_SMALL,
+      color:ORANGE_RISK_DARK,
+      backgroundColor:theme.PRIMARY_BACKGROUND_COLOR
     },
     signInButtonTextEnabled: {
       paddingHorizontal: "10%",
       //fontWeight: FONT_WEIGHT_BOLD,
       fontSize: FONT_SIZE_STANDARD,
       textAlign: 'center',
-      color: DARK_BACKGROUND
+      color: theme.BUTTON_TEXT_COLOR
     },
     signInButtonTextDisabled: {
       paddingHorizontal: "10%",
       //fontWeight: FONT_WEIGHT_BOLD,
       fontSize: FONT_SIZE_STANDARD,
       textAlign: 'center',
-      
+      color: theme.BUTTON_TEXT_COLOR
     },
     signUpButtonTextEnabled: {
       paddingHorizontal: "10%",
       textAlign: 'center',
       fontSize: FONT_SIZE_STANDARD,
-      color: DARK_BACKGROUND
+      color: theme.BUTTON_TEXT_COLOR
     },
     signUpButtonTextDisabled: {
       paddingHorizontal: "10%",
       textAlign: 'center',
-      fontSize: FONT_SIZE_STANDARD
+      fontSize: FONT_SIZE_STANDARD,
+      color: theme.BUTTON_TEXT_COLOR
     },
     signInButton: {
       marginTop: '2%',
@@ -239,10 +246,10 @@ const styles = StyleSheet.create({
       borderRadius: 30,
     },
     buttonDisabled: {
-      backgroundColor: GREY_EXTRA_DARK,
+      backgroundColor:theme.NORMAL_BUTTON_BACKGROUND_COLOR,
     },
     googleButton:{
-      backgroundColor: GREY_EXTRA_DARK,
+      backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
       borderRadius: 10,
       marginTop: '2%',
     },
@@ -252,7 +259,7 @@ const styles = StyleSheet.create({
       
     },
     lineView:{
-      backgroundColor: GREY_EXTRA_DARK,
+      backgroundColor: theme.TEXT_LOW_EMPHASIS,
       height: 1, 
       flex: 1, 
       alignSelf: 'center'
@@ -260,7 +267,7 @@ const styles = StyleSheet.create({
     lineText:{
       alignSelf:'center', 
       paddingHorizontal:5, 
-      fontSize: FONT_SIZE_SMALL
-      ,color:GREY_EXTRA_DARK
+      fontSize: FONT_SIZE_SMALL,
+      color:theme.TEXT_LOW_EMPHASIS
     }
   });

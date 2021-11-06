@@ -23,15 +23,23 @@ import { BLACK, DARK_BACKGROUND, NEON_TURQUOISE, GREEN_HOME_DARK, WHITE_DARK, GR
 import "./src/main/util/i18n.config";
 import { authorize } from 'react-native-app-auth';
 import { LandingNavStack } from './src/main/scenes/landing/LandingNavStack';
+import { Provider } from 'react-redux';
+import { createStore,applyMiddleware,combineReducers } from 'redux';
+import thunk from 'redux-thunk';
+import { ThemeReducer } from './src/main/util/reducer/ThemeReducer';
+import { useSelector,useDispatch } from 'react-redux';
+
+
 
 const Stack = createStackNavigator();
 const moment = require('moment');
+//const store = createStore(combineReducers({ThemeReducer}), applyMiddleware(thunk))
 
 export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const consumerKey = process.env['CONSUMER_KEY'];
   const [fontsLoading, setFontsLoading] = useState(true);//TODO: currently default false -> splash screen not propaly working on android 
-  
+  const theme = useSelector((state) => state.ThemeReducer.theme)
   
   const config = {
     //TODO: currently using Jakobs private account for testing -> have to create a company Account 
@@ -54,20 +62,20 @@ export default App = () => {
             fontFamily: 'Netto',
             fontSize: FONT_SIZE_STANDARD,
             fontWeight: FONT_WEIGHT_REGULAR,
-            color: WHITE_DARK
+            color: theme.PRIMARY_TEXT_COLOR
           }
         };
         setCustomText(customTextProps);
         setCustomTextInput(customTextProps);
         const customButtonProps = {
           style: {
-            backgroundColor: ORANGE_RISK
+            backgroundColor: theme.HIGH_BUTTON_BACKGROUND_COLOR
           }
         };
         setCustomTouchableOpacity(customButtonProps);
         const customActivityIndicatorProps = {
           style: {
-            color: WHITE_DARK
+            color: theme.PRIMARY_TEXT_COLOR
           }
         };
         setCustomActivityIndicator(customActivityIndicatorProps)
@@ -210,48 +218,50 @@ export default App = () => {
     colors: {
       primary: ORANGE_RISK, // header buttons
       secondary: ORANGE_RISK, // header buttons
-      background: DARK_BACKGROUND,
-      card: GREY_EXTRA_DARK, // header and footer
-      text: WHITE_DARK,
-      border: GREY_EXTRA_DARK, // border of header and footer
+      background: theme.PRIMARY_BACKGROUND_COLOR,
+      card: theme.HEADER_BACKGROUND_COLOR, // header and footer
+      text: theme.STANDART_TEXT_COLOR,
+      border: theme.HEADER_BORDER_COLOR, // border of header and footer
       notification: WHITE_DARK,
     },
   };
 
   return (
+    //<Provider store={store}>
     <MyContext.Provider value={authContext}>
-    <NavigationContainer theme={MyDarkTheme}>
-      <Stack.Navigator headerMode="none">
-        { /*TODO: uncomment once BanksAPI access is reenabled*/}
-          {state.isLoading || fontsLoading ? (
-          <Stack.Screen name="Splash Screen" component={SplashScreen} />
-        ) : state.userToken == null /*|| hasExpired(state.userToken.validTo)*/ ? ( // No token found or token has expired, user is not signed in TODO: Token is expired not working right now
-         /* <Stack.Screen
-          name="Sign In"
-          component={SignInScreen}
-          options={{
-            title: '',
-            headerBackTitle: 'null',
-            headerBackTitleVisible: false,
-            animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
-          }}
-        />*/
-        <Stack.Screen
-          name="LandingNavStack"
-          component={LandingNavStack}
-          options={{
-            title: '',
-            headerBackTitle: 'null',
-            headerBackTitleVisible: false,
-          }}
-        />
-        ) : ( // User is signed in */}
-          <Stack.Screen name="Main Tabs" component={MyDrawer}/>
-        )}
-      </Stack.Navigator>
-    </NavigationContainer>
-  </MyContext.Provider>
-);
+      <NavigationContainer theme={MyDarkTheme}>
+        <Stack.Navigator headerMode="none">
+          { /*TODO: uncomment once BanksAPI access is reenabled*/}
+            {state.isLoading || fontsLoading ? (
+            <Stack.Screen name="Splash Screen" component={SplashScreen} />
+          ) : state.userToken == null /*|| hasExpired(state.userToken.validTo)*/ ? ( // No token found or token has expired, user is not signed in TODO: Token is expired not working right now
+          /* <Stack.Screen
+            name="Sign In"
+            component={SignInScreen}
+            options={{
+              title: '',
+              headerBackTitle: 'null',
+              headerBackTitleVisible: false,
+              animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
+            }}
+          />*/
+          <Stack.Screen
+            name="LandingNavStack"
+            component={LandingNavStack}
+            options={{
+              title: '',
+              headerBackTitle: 'null',
+              headerBackTitleVisible: false,
+            }}
+          />
+          ) : ( // User is signed in */}
+            <Stack.Screen name="Main Tabs" component={MyDrawer}/>
+          )}
+        </Stack.Navigator>
+      </NavigationContainer>
+    </MyContext.Provider>
+    //</Provider>
+  );
         }
 
 function getCurrentDateTime() {
