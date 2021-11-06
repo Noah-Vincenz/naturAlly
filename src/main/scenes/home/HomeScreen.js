@@ -1,14 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useReducer} from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, TextInput, Image } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD } from 'resources/styles/typography';
 import { GREEN_TARGETS, GREY_LIGHT, BLACK, WHITE, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { GREEN_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 import { FONT_SIZE_STANDARD_LARGE } from '../../resources/styles/typography';
 import { useTranslation } from "react-i18next";
+import { reducer,initialState } from '../../util/reducer/ThemeReducer';
+import { useSelector,useDispatch } from 'react-redux';
+import { switchTheme } from '../../util/theme/ThemeAction';
+import { LightTheme,DarkTheme } from '../../util/theme/Themes';
 
 export function HomeScreen({ navigation }) {
   const [message, setMessage] = useState('');
   const { t } = useTranslation();
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const theme = useSelector((state) => state.ThemeReducer.theme)
+  const dispatchTheme = useDispatch()
+
+  const styles = getStyles(theme)
 
   return (
     <View style={styles.parentContainer}>
@@ -16,11 +25,11 @@ export function HomeScreen({ navigation }) {
         <View style={styles.postContainer}> 
           <TextInput style={styles.textInput}
             placeholder={t("Home.post")}
-            placeholderTextColor={GREY_DARK}
+            placeholderTextColor={theme.PLACEHOLDER_COLOR}
             value={message}
             onChangeText={setMessage}
           />
-          <TouchableOpacity style={styles.shareButton}>
+          <TouchableOpacity style={styles.shareButton} onPress={()=>{dispatchTheme(theme.mode == "dark" ?switchTheme(LightTheme):switchTheme(DarkTheme)),console.log(theme)}}>
             <Text style={styles.buttonText}>{t("Home.postBTN")}</Text>
           </TouchableOpacity>
         </View>
@@ -29,9 +38,10 @@ export function HomeScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme)=> StyleSheet.create({
   parentContainer:{
     flex: 1,
+    backgroundColor:theme.PRIMARY_BACKGROUND_COLOR
   },
   mainContainer:{
     flex: 1,
@@ -40,7 +50,7 @@ const styles = StyleSheet.create({
   postContainer:{
     borderRadius: 5,
     width: '95%',
-    backgroundColor: GREY_EXTRA_DARK,
+    backgroundColor:theme.TEXT_INPUT_BACKGROUND_COLOR,
     height: '25%',
     marginVertical: '2%',
     alignItems: 'center',
@@ -50,7 +60,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   shareButton: {
-    backgroundColor: GREY_EXTRA_DARK,
+    backgroundColor: theme.NORMAL_BUTTON_BACKGROUND_COLOR,
     borderRadius: 5,
     width: '100%',
     marginVertical: '1%',
@@ -63,10 +73,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    borderColor: GREY_DARK,
+    borderColor: theme.NORMAL_BUTTON_BORDER_COLOR,
     borderWidth: 0.5
   },
   buttonText: {
     textAlign: 'center',
+    color: theme.NORMAL_BUTTON_TEXT_COLOR
   },
 });
