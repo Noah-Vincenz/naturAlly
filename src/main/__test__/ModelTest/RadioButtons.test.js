@@ -55,7 +55,7 @@ test("test Table Radio Button", () => {
   expect(onPressMock.mock.calls.length).not.toBe(2);
 });
 
-test("test if onMultiSelectionRadioBtnClick works propaly", async () => {
+test("test if onMultiSelectionRadioBtnClick works properly", async () => {
   //SetPoints Mocks the the Funktionality of the useState Hooks
   const setPoints = jest.fn((points) => (currentPoints = points));
   var currentPoints = 2;
