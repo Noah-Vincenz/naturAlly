@@ -10,6 +10,7 @@ import { getSymbolUrl } from './util/CalculationUtil'
 import { ProfileBar5, ProfileBar7 } from '../../model/ProfileBars';
 import { PortfolioCustomPieChart } from '../../util/PortfolioCustomPieChart';
 import { useTranslation } from 'react-i18next';
+import { useSelector,useDispatch } from 'react-redux';
 const screenWidth = Dimensions.get("window").width;
 
 export function ProfileScreen({ route, navigation }) {
@@ -33,6 +34,8 @@ export function ProfileScreen({ route, navigation }) {
   const [portfolioList, setPortfolioList] = useState([]);
   const [isLoading, setLoading] = useState(true);
   const { t } = useTranslation();
+  const theme = useSelector((state) => state.ThemeReducer.theme)
+  const styles = getStyles(theme)
 
   useEffect(() => {
     getAsyncStorage('investorProfile')
@@ -256,7 +259,7 @@ export function ProfileScreen({ route, navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme)=>StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -269,8 +272,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     flexDirection: 'row',
     height: '10%',
-    backgroundColor: GREY_EXTRA_DARK,
-    borderColor: GREY_DARK,
+    
+    backgroundColor: theme.HEADER_BACKGROUND_COLOR,
+    borderColor: theme.HEADER_BORDER_COLOR,
     borderTopWidth: 1,
     borderBottomWidth: 1,
   },
@@ -293,10 +297,10 @@ const styles = StyleSheet.create({
     paddingLeft: '2%'
   },
   name: {
-    color: GREY_EXTRA_LIGHT
+    color: theme.PRIMARY_TEXT_COLOR
   },
   job: {
-    color: GREY_MEDIUM,
+    color: theme.TERTIARY_TEXT_COLOR,
     fontSize: FONT_SIZE_STANDARD_SMALL
   },
   symbolPictureContainer: {
@@ -312,13 +316,13 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   riskProfile: {
-    color: GREY_LIGHT,
+    color: theme.PRIMARY_TEXT_COLOR,
   },
   middleContainer: {
     padding: '2%',
   },
   profileSection: {
-    borderColor: GREY_DARK,
+    borderColor: theme.HEADER_BORDER_COLOR,
     borderBottomWidth: 1,
     paddingBottom: 0
   },
@@ -330,7 +334,7 @@ const styles = StyleSheet.create({
     marginVertical: screenWidth * 0.05,
   },
   assessButtonText: {
-    color: DARK_BACKGROUND,
+    color: theme.BUTTON_TEXT_COLOR,
     fontSize: FONT_SIZE_LARGE
   },
   viewHeaderStyle: {
@@ -338,13 +342,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   textHeaderNameStyle: {
+    color: theme.PRIMARY_TEXT_COLOR
   },
   textHeaderValueStyle: {
     marginLeft: '2%',
-    color: GREY_MEDIUM
+    color: theme.PRIMARY_TEXT_COLOR
   },
   textHeaderRiskProfileValueStyle: {
-    color: GREY_MEDIUM,
+    color: theme.PRIMARY_TEXT_COLOR,
     marginBottom: '2%'
   }
 });

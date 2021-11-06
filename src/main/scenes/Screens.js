@@ -30,7 +30,9 @@ import { ImpactScreen } from './impact/ImpactScreen';
 import { GoalsNavStack } from './goals/navigators/GoalsNavStack';
 import { DocsNavStack } from './docs/navigators/DocsNavStack';
 import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
+import { PreferenceNavStack } from './preferences/PreferenceNavStack';
 import { useTranslation } from 'react-i18next';
+import { useSelector,useDispatch } from 'react-redux';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -70,6 +72,7 @@ export function ScreensTabNavigator() {
 export function MyDrawer() {
   const { signOut } = useContext(MyContext);
   const { t } = useTranslation();
+  const theme = useSelector((state) => state.ThemeReducer.theme)
   return (
     <Drawer.Navigator 
       initialRouteName="Management" 
@@ -81,10 +84,17 @@ export function MyDrawer() {
         return (
           <DrawerContentScrollView {...props}>
             <View style={styles.logoView}>
+              {theme.mode ==="dark"?
               <Image
                 source={require('resources/img/naturAlly-logo-dark.png')}
                 style={styles.logoImg}
               />
+              :
+              <Image
+                source={require('resources/img/naturAlly-logo-light.png')}//TODO: Only the dark version of the Logo without text exists -> has to bechanged later!
+                style={styles.logoImg}
+              />
+        }
             </View>
             <DrawerItemList {...props} />
             <DrawerItem label="Watchlist"/>
@@ -102,6 +112,7 @@ export function MyDrawer() {
         drawerLabel: t("Drawer.Profile")
       }}/>
       <Drawer.Screen name="Management" component={ScreensTabNavigator} options={{ drawerLabel: t("Drawer.Management") }}/>
+      <Drawer.Screen name="Preferences" component={PreferenceNavStack}/>
     </Drawer.Navigator>
   );
 }
