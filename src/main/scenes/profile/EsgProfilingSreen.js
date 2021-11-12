@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useReducer } from 'react';
-import { StyleSheet, Text, View, ScrollView, Image, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, Image, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl, Alert } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
@@ -23,7 +23,7 @@ export function EsgProfilingScreen({ navigation }) {
   const { t } = useTranslation();
 
   // ESG Kategorien Fragen
-  const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
+   /*const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
     if (item.selected) {
       item.selected = false;
       setPoints(currentPoints - 1);
@@ -41,7 +41,7 @@ export function EsgProfilingScreen({ navigation }) {
     );
     setList(updatedState);
     setPoints(item.points);
-  };
+  };*/
 
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
@@ -120,6 +120,27 @@ export function EsgProfilingScreen({ navigation }) {
   );
 }
 
+ // ESG Kategorien Fragen
+ const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
+  if (item.selected) {
+    item.selected = false;
+    setPoints(currentPoints - 1);
+  } else if (currentPoints < maxPoints) {
+    item.selected = true;
+    setPoints(currentPoints + 1);
+  }
+};
+
+const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
+  let updatedState = list.map((it) =>
+    it.id === item.id
+      ? { ...it, selected: true }
+      : { ...it, selected: false }
+  );
+  setList(updatedState);
+  setPoints(item.points);
+};
+
 const calculatePortfolio = (overallPoints, questionOneOptions, questionThreeOptions) => {
   console.log('Calculating Portfolio');
   console.log(overallPoints);
@@ -153,6 +174,7 @@ const calculatePortfolio = (overallPoints, questionOneOptions, questionThreeOpti
       "amount": value
     });
   }
+  
   return portfolioList;
 }
 

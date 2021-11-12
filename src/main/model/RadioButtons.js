@@ -8,7 +8,7 @@ import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 export const RadioButtonWithText = ({ onPress, selected, children }) => {
     return (
         <View style={styles.radioButtonContainer}>
-            <TouchableOpacity onPress={onPress} style={styles.radioButton}>
+            <TouchableOpacity testID={"RadioButtonCircel"} onPress={onPress} style={styles.radioButton}>
                 {selected ? <View style={styles.radioButtonIcon} /> : null}
             </TouchableOpacity>
             <TouchableOpacity onPress={onPress} style={styles.radioButtonTextButton}>
@@ -21,7 +21,7 @@ export const RadioButtonWithText = ({ onPress, selected, children }) => {
 export const TableRadioButton = ({ onPress, selected, children }) => {
     return (
         <View style={styles.tableRadioButtonContainer}>
-        <TouchableOpacity onPress={onPress} style={styles.radioButton}>
+        <TouchableOpacity testID={"TableRadioButton"} onPress={onPress} style={styles.radioButton}>
             {selected ? <View style={styles.radioButtonIcon} /> : null}
         </TouchableOpacity>
         </View>
