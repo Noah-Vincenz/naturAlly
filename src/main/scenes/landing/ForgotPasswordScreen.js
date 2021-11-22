@@ -207,7 +207,7 @@ const getStyles = (theme)=>StyleSheet.create({
   h1: {
     fontSize: FONT_SIZE_LARGE,
     textAlign: "right",
-    color: theme.PRIMARY_TEXT_COLOR
+    color: theme.ORANGE
   },
   h2: {
     fontSize: FONT_SIZE_STANDARD_LARGE,
