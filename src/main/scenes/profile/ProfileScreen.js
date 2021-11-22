@@ -272,9 +272,8 @@ const getStyles = (theme)=>StyleSheet.create({
     justifyContent: 'center',
     flexDirection: 'row',
     height: '10%',
-    
-    backgroundColor: theme.HEADER_BACKGROUND_COLOR,
-    borderColor: theme.HEADER_BORDER_COLOR,
+    backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+    borderColor: theme.PRIMARY_BORDER_COLOR,
     borderTopWidth: 1,
     borderBottomWidth: 1,
   },
@@ -300,7 +299,7 @@ const getStyles = (theme)=>StyleSheet.create({
     color: theme.PRIMARY_TEXT_COLOR
   },
   job: {
-    color: theme.TERTIARY_TEXT_COLOR,
+    color: theme.SECONDARY_TEXT_COLOR,
     fontSize: FONT_SIZE_STANDARD_SMALL
   },
   symbolPictureContainer: {
@@ -322,7 +321,7 @@ const getStyles = (theme)=>StyleSheet.create({
     padding: '2%',
   },
   profileSection: {
-    borderColor: theme.HEADER_BORDER_COLOR,
+    borderColor: theme.PRIMARY_BORDER_COLOR,
     borderBottomWidth: 1,
     paddingBottom: 0
   },
@@ -332,6 +331,7 @@ const getStyles = (theme)=>StyleSheet.create({
     width: '60%',
     alignItems: 'center',
     marginVertical: screenWidth * 0.05,
+    backgroundColor:theme.PRIMARY_BUTTON_COLOR
   },
   assessButtonText: {
     color: theme.BUTTON_TEXT_COLOR,

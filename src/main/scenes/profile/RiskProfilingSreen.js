@@ -209,7 +209,7 @@ const getStyles =(theme)=> StyleSheet.create({
   },
   tableBorder: {
     borderWidth: 0.5, 
-    borderColor: theme.NORMAL_BUTTON_BORDER_COLOR
+    borderColor: theme.PRIMARY_BORDER_COLOR
   },
   tableHead: { 
   },
@@ -225,7 +225,7 @@ const getStyles =(theme)=> StyleSheet.create({
     color: theme.PRIMARY_TEXT_COLOR
   },
   radioButton: {
-    backgroundColor: theme.NORMAL_BUTTON_BACKGROUND_COLOR
+    backgroundColor: theme.SECONDARY_BACKGROUND_COLOR
   },
   doneButtonEnabled: {
     alignSelf: 'center',
@@ -238,7 +238,7 @@ const getStyles =(theme)=> StyleSheet.create({
     alignSelf: 'center',
     width: '60%',
     padding: '1.5%',
-    backgroundColor: theme.NORMAL_BUTTON_BACKGROUND_COLOR,
+    backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
     borderRadius: 10,
     marginVertical: '4%',
   },

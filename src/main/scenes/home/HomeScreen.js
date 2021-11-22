@@ -25,7 +25,7 @@ export function HomeScreen({ navigation }) {
         <View style={styles.postContainer}> 
           <TextInput style={styles.textInput}
             placeholder={t("Home.post")}
-            placeholderTextColor={theme.PLACEHOLDER_COLOR}
+            placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
             value={message}
             onChangeText={setMessage}
           />
@@ -50,7 +50,7 @@ const getStyles = (theme)=> StyleSheet.create({
   postContainer:{
     borderRadius: 5,
     width: '95%',
-    backgroundColor:theme.TEXT_INPUT_BACKGROUND_COLOR,
+    backgroundColor:theme.SECONDARY_BACKGROUND_COLOR,
     height: '25%',
     marginVertical: '2%',
     alignItems: 'center',
@@ -58,9 +58,10 @@ const getStyles = (theme)=> StyleSheet.create({
   },
   textInput: {
     width: '100%',
+    backgroundColor:theme.SECONDARY_BACKGROUND_COLOR
   },
   shareButton: {
-    backgroundColor: theme.NORMAL_BUTTON_BACKGROUND_COLOR,
+    backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
     borderRadius: 5,
     width: '100%',
     marginVertical: '1%',
@@ -73,11 +74,11 @@ const getStyles = (theme)=> StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    borderColor: theme.NORMAL_BUTTON_BORDER_COLOR,
+    borderColor: theme.PRIMARY_BORDER_COLOR,
     borderWidth: 0.5
   },
   buttonText: {
     textAlign: 'center',
-    color: theme.NORMAL_BUTTON_TEXT_COLOR
+    color: theme.PRIMARY_TEXT_COLOR
   },
 });
