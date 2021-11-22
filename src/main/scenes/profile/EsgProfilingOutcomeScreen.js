@@ -8,6 +8,7 @@ import { CustomPieChart } from 'src/util/CustomPieChart.js'
 import { PortfolioCustomPieChart } from '../../util/PortfolioCustomPieChart';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useTranslation } from 'react-i18next';
+import { useSelector,useDispatch } from 'react-redux';
 
 export function EsgProfilingOutcomeScreen({ route, navigation }) {
   const { esgScore, portfolioList } = route.params;
@@ -15,6 +16,8 @@ export function EsgProfilingOutcomeScreen({ route, navigation }) {
   const [symbol, setSymbol] = useState(null);
   const [isLoading, setLoading] = useState(true);
   const { t } = useTranslation();   
+  const theme = useSelector((state) => state.ThemeReducer.theme)
+  const styles = getStyles(theme)
     
   useEffect(() => {
     setAsyncStorage('portfolioList', portfolioList)
@@ -80,7 +83,7 @@ export function EsgProfilingOutcomeScreen({ route, navigation }) {
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles=(theme) => StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -117,24 +120,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   textHeaderNameStyle: {
-    fontSize: FONT_SIZE_STANDARD_LARGE
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: theme.PRIMARY_TEXT_COLOR
   },
   textHeaderValueStyle: {
     marginLeft: '2%',
     fontSize: FONT_SIZE_STANDARD_LARGE,
-    color: GREY_MEDIUM
+    color: theme.SECONDARY_TEXT_COLOR
   },
   textHeaderRiskProfileValueStyle: {
     fontSize: FONT_SIZE_STANDARD_LARGE,
-    color: GREY_MEDIUM,
+    color: theme.SECONDARY_TEXT_COLOR,
   },
   textStyle: {
-    color: GREY_MEDIUM,
+    color: theme.SECONDARY_TEXT_COLOR,
     fontSize: FONT_SIZE_STANDARD_SMALL
   },
   textDescriptionStyle: {
     paddingTop: '2%',
-    color: GREY_MEDIUM,
+    color: theme.SECONDARY_TEXT_COLOR,
     fontSize: FONT_SIZE_STANDARD_SMALL,
     textAlign: 'justify'
   }
