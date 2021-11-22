@@ -117,7 +117,7 @@ export function EsgProfilingScreen({ navigation }) {
           portfolioList: portfolioList
         });
       }}>
-        <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>Done</Text>
+        <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>{t("Profile.DoneBTN")}</Text>
       </TouchableOpacity>
     </ScrollView>
   );
@@ -176,7 +176,7 @@ const getStyles=(theme) => StyleSheet.create({
     color: theme.SECONDARY_TEXT_COLOR
   },
   radioButton: {
-    backgroundColor:  theme.NORMAL_BUTTON_BACKGROUND_COLOR
+    backgroundColor:  theme.PRIMARY_BUTTON_COLOR
   },
   doneButtonEnabled: {
     alignSelf: 'center',
@@ -184,13 +184,13 @@ const getStyles=(theme) => StyleSheet.create({
     padding: '1.5%',
     borderRadius: 10,
     marginVertical: '4%',
-    backgroundColor: theme.HIGH_BUTTON_BACKGROUND_COLOR
+    backgroundColor: theme.PRIMARY_BUTTON_COLOR
   },
   doneButtonDisabled: {
     alignSelf: 'center',
     width: '60%',
     padding: '1.5%',
-    backgroundColor: theme.NORMAL_BUTTON_BACKGROUND_COLOR,
+    backgroundColor: theme.SECONDARY_BUTTON_COLOR,
     borderRadius: 10,
     marginVertical: '4%',
   },
