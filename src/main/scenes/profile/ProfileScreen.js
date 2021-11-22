@@ -34,8 +34,8 @@ export function ProfileScreen({ route, navigation }) {
   const [portfolioList, setPortfolioList] = useState([]);
   const [isLoading, setLoading] = useState(true);
   const { t } = useTranslation();
-  const theme = useSelector((state) => state.ThemeReducer.theme)
-  const styles = getStyles(theme)
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
 
   useEffect(() => {
     getAsyncStorage('investorProfile')
