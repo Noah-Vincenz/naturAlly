@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     width: 40
   },
   tabIconImg: {
-    marginTop: '2%',
+    marginVertical: '5%',
     flex: 1,
     resizeMode: 'contain',
   }

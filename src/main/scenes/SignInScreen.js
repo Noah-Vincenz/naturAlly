@@ -54,7 +54,7 @@ export function SignInScreen({ navigation }) {
             />
             <TextInput style={styles.textInputField}
               placeholder={t("Login.UsernamePlaceholder")}
-              placeholderTextColor={theme.PLACEHOLDER_COLOR}
+              placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
               value={username}
               onChangeText={setUsername}
               textContentType="oneTimeCode" // to hide password suggestion in keyboard
@@ -73,7 +73,7 @@ export function SignInScreen({ navigation }) {
             />
             <TextInput style={styles.textInputField}
               placeholder={t("Login.PasswordPlaceholder")}
-              placeholderTextColor={theme.PLACEHOLDER_COLOR}
+              placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={passwordVisibility}
@@ -163,7 +163,7 @@ const getStyles =(theme)=> StyleSheet.create({
       //marginBottom:"2%",
       borderRadius: 5,
       borderBottomWidth: 1,
-      borderColor: theme.TEXT_INPUT_BORDER_COLOR,
+      borderColor: theme.PRIMARY_BORDER_COLOR,
     },
     /*
     textInputView: {
@@ -237,6 +237,7 @@ const getStyles =(theme)=> StyleSheet.create({
       padding: '2%',
       width: '50%',
       borderRadius: 30,
+      backgroundColor: theme.PRIMARY_BUTTON_COLOR
     },
     signUpButton: {
       textAlign: 'center',
@@ -244,9 +245,10 @@ const getStyles =(theme)=> StyleSheet.create({
       padding: '2%',
       width: '50%',
       borderRadius: 30,
+      backgroundColor: theme.PRIMARY_BUTTON_COLOR
     },
     buttonDisabled: {
-      backgroundColor:theme.NORMAL_BUTTON_BACKGROUND_COLOR,
+      backgroundColor:theme.SECONDARY_BUTTON_COLOR,
     },
     googleButton:{
       backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
@@ -259,7 +261,7 @@ const getStyles =(theme)=> StyleSheet.create({
       
     },
     lineView:{
-      backgroundColor: theme.TEXT_LOW_EMPHASIS,
+      backgroundColor: theme.PRIMARY_BORDER_COLOR,
       height: 1, 
       flex: 1, 
       alignSelf: 'center'
@@ -268,6 +270,6 @@ const getStyles =(theme)=> StyleSheet.create({
       alignSelf:'center', 
       paddingHorizontal:5, 
       fontSize: FONT_SIZE_SMALL,
-      color:theme.TEXT_LOW_EMPHASIS
+      color:theme.TERTIARY_TEXT_COLOR
     }
   });

@@ -39,7 +39,7 @@ const getStyles =(theme)=> StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         padding: '1%',
-        backgroundColor: theme.NORMAL_BUTTON_BACKGROUND_COLOR,
+        backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
         marginVertical: -1
         
         
@@ -47,10 +47,10 @@ const getStyles =(theme)=> StyleSheet.create({
     radioButton: {
         height: 30,
         width: 30,
-        backgroundColor: theme.RADIO_BUTTON_COLOR,
+        backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
         borderRadius: 20,
         borderWidth: 1,
-        borderColor: theme.NORMAL_BUTTON_BORDER_COLOR,
+        borderColor: theme.PRIMARY_BORDER_COLOR,
         alignItems: "center",
         justifyContent: "center"
     },
@@ -64,7 +64,7 @@ const getStyles =(theme)=> StyleSheet.create({
         flex: 1, 
     },
     radioButtonText: {
-        backgroundColor: theme.NORMAL_BUTTON_BACKGROUND_COLOR,
+        backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
         paddingLeft: '2.5%',
         fontSize: FONT_SIZE_STANDARD_SMALL,
         color:theme.PRIMARY_TEXT_COLOR

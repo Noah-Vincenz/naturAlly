@@ -219,9 +219,9 @@ export default App = () => {
       primary: ORANGE_RISK, // header buttons
       secondary: ORANGE_RISK, // header buttons
       background: theme.PRIMARY_BACKGROUND_COLOR,
-      card: theme.HEADER_BACKGROUND_COLOR, // header and footer
-      text: theme.STANDART_TEXT_COLOR,
-      border: theme.HEADER_BORDER_COLOR, // border of header and footer
+      card: theme.PRIMARY_BACKGROUND_COLOR, // header and footer
+      text: theme.PRIMARY_TEXT_COLOR,
+      border: theme.PRIMARY_BORDER_COLOR, // border of header and footer
       notification: WHITE_DARK,
     },
   };
