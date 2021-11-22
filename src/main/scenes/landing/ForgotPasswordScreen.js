@@ -37,6 +37,7 @@ import {
 } from "../../resources/styles/typography";
 import { useTranslation } from "react-i18next";
 import { Icon } from "react-native-elements";
+import { useSelector,useDispatch } from 'react-redux';
 
 export function ForgotPasswordScreen({ navigation }) {
   const { t } = useTranslation();
@@ -46,6 +47,8 @@ export function ForgotPasswordScreen({ navigation }) {
   const [number, setNumber] = useState("");
   const [emailValid, setEmailValid] = useState(false);
   const [numberValid, setNumberValid] = useState(false);
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
 
   const validateMail = (mail) => {
     let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;
@@ -87,7 +90,7 @@ export function ForgotPasswordScreen({ navigation }) {
             <TextInput
               style={styles.textInputField}
               placeholder={t("ForgotPassword.MailPlaceholder")}
-              placeholderTextColor={GREY_EXTRA_LIGHT}
+              placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
               onChangeText={(text) => {
                 validateMail(text);
               }}
@@ -119,7 +122,7 @@ export function ForgotPasswordScreen({ navigation }) {
             <TextInput
               style={styles.textInputField}
               placeholder={t("ForgotPassword.PhonePlaceholder")}
-              placeholderTextColor={GREY_EXTRA_LIGHT}
+              placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
               onChangeText={(text) => {
                 validateNumber(text);
               }}
@@ -145,9 +148,17 @@ export function ForgotPasswordScreen({ navigation }) {
         </View>
       )}
       <View style={styles.resetButtonView}>
-        <TouchableOpacity style={styles.resetButtonContainer}>
-          <Text>{t("ForgotPassword.ResetButton")}</Text>
+
+        {numberValid || emailValid ?
+        <TouchableOpacity style={styles.resetButtonContainer} >
+          <Text style={styles.buttonText}>{t("ForgotPassword.ResetButton")}</Text>
         </TouchableOpacity>
+        :
+        <TouchableOpacity style={styles.resetButtonContainerDisabled} disabled={true}>
+          <Text style={styles.buttonText}>{t("ForgotPassword.ResetButton")}</Text>
+        </TouchableOpacity>
+        
+}
       </View>
       <View
         style={{ flexDirection: "row", paddingHorizontal: 30, marginTop: "2%" }}
@@ -187,7 +198,7 @@ export function ForgotPasswordScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme)=>StyleSheet.create({
   container: {
     flex: 1,
 
@@ -196,11 +207,13 @@ const styles = StyleSheet.create({
   h1: {
     fontSize: FONT_SIZE_LARGE,
     textAlign: "right",
+    color: theme.PRIMARY_TEXT_COLOR
   },
   h2: {
     fontSize: FONT_SIZE_STANDARD_LARGE,
     textAlign: "right",
     marginTop: "2%",
+    color: theme.PRIMARY_TEXT_COLOR
   },
   h3: {
     fontSize: FONT_SIZE_SMALL,
@@ -219,12 +232,12 @@ const styles = StyleSheet.create({
     //marginBottom:"2%",
     borderRadius: 5,
     borderBottomWidth: 1,
-    borderColor: GREY_DARK,
+    borderColor: theme.PRIMARY_BORDER_COLOR,
   },
 
   textInputField: {
     width: "85%",
-
+    color: theme.PRIMARY_TEXT_COLOR,
     height: 50,
   },
   resetButtonView: {
@@ -232,21 +245,31 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   resetButtonContainer: {
-    marginTop: "2%",
+   marginTop: "2%",
     marginBottom: "2%",
     // textAlign: "center",
     paddingHorizontal: "3%",
     paddingVertical: "2%",
-
+    backgroundColor: theme.PRIMARY_BUTTON_COLOR,
+    borderRadius: 30,
+  },
+  resetButtonContainerDisabled: {
+   marginTop: "2%",
+    marginBottom: "2%",
+    // textAlign: "center",
+    paddingHorizontal: "3%",
+    paddingVertical: "2%",
+    backgroundColor: theme.SECONDARY_BUTTON_COLOR,
     borderRadius: 30,
   },
   resetButtonText: {
     //paddingHorizontal: "10%",
     // textAlign: "center",
     fontSize: FONT_SIZE_STANDARD,
+    color: theme.PRIMARY_TEXT_COLOR
   },
   lineView: {
-    backgroundColor: GREY_EXTRA_DARK,
+    backgroundColor: theme.PRIMARY_BORDER_COLOR,
     height: 1,
     flex: 1,
     alignSelf: "center",
@@ -255,23 +278,26 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     paddingHorizontal: 5,
     fontSize: FONT_SIZE_SMALL,
-    color: GREY_EXTRA_DARK,
+    color: theme.TERTIARY_TEXT_COLOR,
   },
   phoneResetView: {
     alignItems: "center",
-    backgroundColor: DARK_BACKGROUND,
+    backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
     marginTop: "2%",
   },
   phoneResetText: {
-    backgroundColor: DARK_BACKGROUND,
+    backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
     fontSize: FONT_SIZE_SMALL,
-    color: GREY_DARK,
+    color: theme.TERTIARY_TEXT_COLOR,
   },
   country: {
     paddingBottom: "1%",
     paddingRight: "1%",
     borderRightWidth: 1,
-    borderColor: GREY_DARK,
-    color: GREY_DARK,
+    borderColor: theme.TERTIARY_TEXT_COLOR,
+    color: theme.TERTIARY_TEXT_COLOR,
   },
+  buttonText:{
+    color:theme.BUTTON_TEXT_COLOR
+  }
 });
