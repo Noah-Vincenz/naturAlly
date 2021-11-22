@@ -16,6 +16,7 @@ export const DarkTheme = {
   mode: "dark",
   BLACK: BLACK,
   WHITE: WHITE,
+  ORANGE: ORANGE_RISK,
 
   PRIMARY_BACKGROUND_COLOR: DARK_BACKGROUND,
   SECONDARY_BACKGROUND_COLOR: GREY_EXTRA_DARK, //used for Header,Menus,
@@ -45,6 +46,7 @@ export const LightTheme = {
   mode: "light",
   BLACK: BLACK,
   WHITE: WHITE,
+  ORANGE: ORANGE_RISK,
  
   PRIMARY_BACKGROUND_COLOR: WHITE,//used for all Major Backgrounds
   SECONDARY_BACKGROUND_COLOR: GREY_LIGHT, //used for Header,Menus,
