@@ -107,7 +107,7 @@ export function SignInScreen({ navigation }) {
          */}
         
         <View style={styles.buttonView}>
-          <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={()=>{dispatchTheme(theme.mode == "dark" ?switchTheme(LightTheme):switchTheme(DarkTheme)),console.log(theme)}}/*onPress={() => signIn({ username, password })}*/>
+          <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
             <Text style={username != '' && password != '' ? styles.signInButtonTextEnabled : styles.signInButtonTextDisabled}>{t("Login.SignInBTN")}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
