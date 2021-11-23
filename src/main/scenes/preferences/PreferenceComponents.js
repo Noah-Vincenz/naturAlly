@@ -20,6 +20,9 @@ export const PreferenceItem = ({ item, onPress}) => {
   );
 };
 
+
+
+
 const getStyles=(theme) => StyleSheet.create({
   button: {
     backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,

@@ -204,24 +204,31 @@
   "ForgotPassword": {
     "h1": "You forgot your password?",
     "h2": "No worries let's reset it!",
-    "MailPlaceholder": "Enter your mail",
+    "MailPlaceholder": "Enter your E-Mail",
     "PhonePlaceholder": "Enter your phone number",
     "ResetButton": "Reset password now",
     "ViaPhone": "Reset via phone number",
     "ViaEmail": "Reset via E-Mail"
   },
-  "Preference":{
-    "Names":{
-      "Preference":"Preference",
-      "Notification":"Notification",
-      "Privacy":"Privacy",
-      "Security":"Security",
+  "Preference": {
+    "Main": {
+      "Search": "search"
+    },
+    "Names": {
+      "Preference": "Preference",
+      "Notification": "Notification",
+      "Privacy": "Privacy",
+      "Security": "Security",
       "Account": "Account",
       "Design": "Design"
     },
-    "Design":{
+    "Design": {
       "Dark": "Dark",
       "Light": "Light"
+    },
+    "Language": {
+      "DE": "Deutsch",
+      "EN": "English"
     }
   }
 }

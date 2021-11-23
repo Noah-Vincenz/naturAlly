@@ -206,24 +206,31 @@
   "ForgotPassword": {
     "h1": "Du hast dein Passwort vergessen?",
     "h2": "Kein Problem wir Resetten es!",
-    "MailPlaceholder": "Gib deine Mail ein",
+    "MailPlaceholder": "Gib deine E-Mail ein",
     "PhonePlaceholder": "Gib deine Telefonnummer ein",
     "ResetButton": "Password zurücksetzten",
-    "ViaPhone": "Reset mit Telefonnummer",
-    "ViaEmail": "Reset mit E-Mail"
+    "ViaPhone": "Reset via Telefonnummer",
+    "ViaEmail": "Reset via E-Mail"
   },
-  "Preference":{
-    "Names":{
-      "Preference":"Einstellungen",
-      "Notification":"Benachrichtigungen",
-      "Privacy":"Privatsphäre",
-      "Security":"Sicherheit",
+  "Preference": {
+    "Main": {
+      "Search": "suchen"
+    },
+    "Names": {
+      "Preference": "Einstellungen",
+      "Notification": "Benachrichtigungen",
+      "Privacy": "Privatsphäre",
+      "Security": "Sicherheit",
       "Account": "Profil",
       "Design": "Design"
     },
-    "Design":{
+    "Design": {
       "Dark": "Dunkel",
       "Light": "Hell'"
+    },
+    "Language": {
+      "DE": "Deutsch",
+      "EN": "English"
     }
   }
 }
