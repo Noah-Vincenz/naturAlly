@@ -209,5 +209,19 @@
     "ResetButton": "Reset password now",
     "ViaPhone": "Reset via phone number",
     "ViaEmail": "Reset via E-Mail"
+  },
+  "Preference":{
+    "Names":{
+      "Preference":"Preference",
+      "Notification":"Notification",
+      "Privacy":"Privacy",
+      "Security":"Security",
+      "Account": "Account",
+      "Design": "Design"
+    },
+    "Design":{
+      "Dark": "Dark",
+      "Light": "Light"
+    }
   }
 }

@@ -211,5 +211,19 @@
     "ResetButton": "Password zurücksetzten",
     "ViaPhone": "Reset mit Telefonnummer",
     "ViaEmail": "Reset mit E-Mail"
+  },
+  "Preference":{
+    "Names":{
+      "Preference":"Einstellungen",
+      "Notification":"Benachrichtigungen",
+      "Privacy":"Privatsphäre",
+      "Security":"Sicherheit",
+      "Account": "Profil",
+      "Design": "Design"
+    },
+    "Design":{
+      "Dark": "Dunkel",
+      "Light": "Hell'"
+    }
   }
 }
