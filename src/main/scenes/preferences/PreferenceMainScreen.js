@@ -76,7 +76,7 @@ export function PreferenceMainScreen({ navigation }) {
     <View style={styles.container}>
       <View style={styles.searchView}>
         <Icon style={styles.icon} size={20} type={"font-awesome-5"} name={"search"} solid={true} color={theme.PRIMARY_TEXT_COLOR}/>
-        <TextInput placeholder={"search"} placeholderTextColor={theme.TERTIARY_TEXT_COLOR} />
+        <TextInput placeholder={t("Preference.Main.Search")} placeholderTextColor={theme.TERTIARY_TEXT_COLOR} />
       </View>
       <View>
         <FlatList
