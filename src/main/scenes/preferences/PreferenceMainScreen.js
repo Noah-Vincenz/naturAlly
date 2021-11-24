@@ -90,7 +90,7 @@ export function PreferenceMainScreen({ navigation }) {
 
   const navigateToScreen=(item)=>{
    
-    item.parent === null ? navigation.navigate(item.pageName) : navigation.navigate(item.parent ,{},NavigationActions.navigate({routeName:item.pageName}))
+    item.parent === null ? navigation.navigate(item.pageName) : navigation.navigate(item.parent,{screen: item.pageName})
   }
   return (
   
