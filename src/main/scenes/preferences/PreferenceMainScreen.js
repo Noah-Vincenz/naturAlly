@@ -30,9 +30,11 @@ import {
 } from "../../resources/styles/colours";
 import { FONT_SIZE_STANDARD_LARGE } from "../../resources/styles/typography";
 import { useTranslation } from "react-i18next";
-import { PreferenceItem } from "./PreferenceComponents";
+import { PreferenceItem, PreferenceSearchItem } from "./PreferenceComponents";
 import { useSelector,useDispatch } from 'react-redux';
 import { Icon } from "react-native-elements/dist/icons/Icon";
+import {AllPreferenceData} from "./AllPreferenceData";
+
 
 const DATA = [
   {
@@ -72,12 +74,32 @@ export function PreferenceMainScreen({ navigation }) {
   const { t } = useTranslation();
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
+  const [search, setSearch] =useState("");
+  const [allData, setAllData] = useState(AllPreferenceData);
+  const [filteredPreference, setFilteredPreference]= useState(AllPreferenceData)
+
+  const searchUser = (text) =>{
+    console.log(text)
+    setSearch(text)
+    let filtered = allData.filter((it) =>
+      t(it.translation).toLowerCase().includes(text.toLowerCase())
+    )
+    setFilteredPreference(filtered)
+    console.log(filtered);
+  }
+
+  const navigateToScreen=(item)=>{
+   
+    item.parent === null ? navigation.navigate(item.pageName) : navigation.navigate(item.parent ,{},NavigationActions.navigate({routeName:item.pageName}))
+  }
   return (
+  
     <View style={styles.container}>
       <View style={styles.searchView}>
-        <Icon style={styles.icon} size={20} type={"font-awesome-5"} name={"search"} solid={true} color={theme.PRIMARY_TEXT_COLOR}/>
-        <TextInput placeholder={t("Preference.Main.Search")} placeholderTextColor={theme.TERTIARY_TEXT_COLOR} />
+        <Icon style={styles.icon} size={20} type={"font-awesome-5"} name={"search"} solid={true} color={theme.PRIMARY_TEXT_COLOR} />
+        <TextInput placeholder={t("Preference.Main.Search")} placeholderTextColor={theme.TERTIARY_TEXT_COLOR} value={search} onChangeText={(text) => searchUser(text)} />
       </View>
+      { search === "" ?
       <View>
         <FlatList
           data={DATA}
@@ -91,8 +113,22 @@ export function PreferenceMainScreen({ navigation }) {
           )}
         />
       </View>
+      :
+      <View>
+        <FlatList
+          data={filteredPreference}
+          renderItem={({ item }) => (
+            <PreferenceSearchItem item={item} onPress={() => navigateToScreen(item)}/>
+          )}
+        />
+      </View>
+
+}
     </View>
+    
   );
+
+    
 }
 
 const getStyles=(theme) => StyleSheet.create({
