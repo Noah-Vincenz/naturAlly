@@ -40,11 +40,13 @@ i18n
       compatibilityJSON: "v3", //TODO: currently only supporting Json v3 otherwise intl issues with plurals maybe change it later to v4
       resources,
       fallbackLng: "en_US",
+      
 
       interpolation: {
         escapeValue: false,
       },
       detection: true,
+      returnObjects: true
     },
     (err, t) => {
       if (err) return console.log("something went wrong loading", err);

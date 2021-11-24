@@ -20,6 +20,21 @@ export const PreferenceItem = ({ item, onPress}) => {
   );
 };
 
+export const PreferenceSearchItem = ({ item ,onPress}) => {
+  const theme = useSelector((state) => state.ThemeReducer.theme)
+  const styles = getStyles(theme)
+  const { t } = useTranslation();
+
+
+  return (
+    <View>
+      <TouchableOpacity style={styles.button} onPress={onPress}>
+        <Text style={styles.text}>{t(`Preference.Names.${item.translation}`)}</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
 
 
 

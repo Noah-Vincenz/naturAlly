@@ -29,7 +29,7 @@ export function HomeScreen({ navigation }) {
             value={message}
             onChangeText={setMessage}
           />
-          <TouchableOpacity style={styles.shareButton} >
+          <TouchableOpacity style={styles.shareButton} onPress={() => console.log(t("Preference"))} >
             <Text style={styles.buttonText}>{t("Home.postBTN")}</Text>
           </TouchableOpacity>
         </View>

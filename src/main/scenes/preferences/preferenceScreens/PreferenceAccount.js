@@ -59,6 +59,7 @@ export const PreferenceAccount = () => {
               onPress={() => {
                 onLanguageClick(item)
               }}
+              key={item.key}
             >
               <Text style={styles.text}>{t(`Preference.Language.${item.key}`)}</Text>
               {item.selected ? (
