@@ -31,118 +31,157 @@ import {
 import { FONT_SIZE_STANDARD_LARGE } from "../../resources/styles/typography";
 import { useTranslation } from "react-i18next";
 import { PreferenceItem, PreferenceSearchItem } from "./PreferenceComponents";
-import { useSelector,useDispatch } from 'react-redux';
+import { useSelector, useDispatch } from "react-redux";
 import { Icon } from "react-native-elements/dist/icons/Icon";
-import {AllPreferenceData} from "./AllPreferenceData";
-
+import { AllPreferenceData } from "./AllPreferenceData";
 
 const DATA = [
   {
     key: "1",
     title: "Notification",
     icon: "bell",
-    screen:"PreferenceNotification"
+    screen: "PreferenceNotification",
   },
   {
     key: "2",
     title: "Privacy",
     icon: "user-secret",
-    screen:"PreferencePrivacy"
+    screen: "PreferencePrivacy",
   },
   {
     key: "3",
     title: "Security",
     icon: "shield-alt",
-    screen:"PreferenceSecurity"
+    screen: "PreferenceSecurity",
   },
   {
     key: "4",
     title: "Account",
     icon: "user-alt",
-    screen:"PreferenceAccount"
+    screen: "PreferenceAccount",
   },
   {
     key: "5",
     title: "Design",
     icon: "swatchbook",
-    screen: "PreferenceDesign"
+    screen: "PreferenceDesign",
   },
 ];
 
 export function PreferenceMainScreen({ navigation }) {
   const [message, setMessage] = useState("");
   const { t } = useTranslation();
-  const theme = useSelector((state) => state.ThemeReducer.theme)
-  const styles = getStyles(theme)
-  const [search, setSearch] =useState("");
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  const [search, setSearch] = useState("");
   const [allData, setAllData] = useState(AllPreferenceData);
-  const [filteredPreference, setFilteredPreference]= useState(AllPreferenceData)
+  const [filteredPreference, setFilteredPreference] =
+    useState(AllPreferenceData);
 
-  const searchUser = (text) =>{
-    console.log(text)
-    setSearch(text)
+  const searchUser = (text) => {
+    console.log(text);
+
+    setSearch(text);
     let filtered = allData.filter((it) =>
       t(it.translation).toLowerCase().includes(text.toLowerCase())
-    )
-    setFilteredPreference(filtered)
-    console.log(filtered);
+    );
+
+    var arrayToSort = [];
+    allData.forEach((it) => {
+      var i = [];
+      if (t(it.translation).toLowerCase().includes(text.toLowerCase())) {
+        i.push(it) &&
+          i.push(t(it.translation).toLowerCase().indexOf(text.toLowerCase()));
+        arrayToSort.push(i);
+      }
+    });
+
+    gnomeSort(arrayToSort);
+    var sortedArray = [];
+    arrayToSort.forEach((it) => {
+      sortedArray.push(it[0]);
+    });
+    console.log(sortedArray);
+    setFilteredPreference(sortedArray);
+  };
+  function gnomeSort(arr) {
+    function moveBack(i) {
+      for (; i > 0 && arr[i - 1] > arr[i]; i--) {
+        var t = arr[i];
+        arr[i] = arr[i - 1];
+        arr[i - 1] = t;
+      }
+    }
+    for (var i = 1; i < arr.length; i++) {
+      if (arr[i - 1] > arr[i]) moveBack(i);
+    }
+    return arr;
   }
 
-  const navigateToScreen=(item)=>{
-   
-    item.parent === null ? navigation.navigate(item.pageName) : navigation.navigate(item.parent,{screen: item.pageName})
-  }
+  const navigateToScreen = (item) => {
+    item.parent === null
+      ? navigation.navigate(item.pageName)
+      : navigation.navigate(item.parent, { screen: item.pageName });
+  };
   return (
-  
     <View style={styles.container}>
       <View style={styles.searchView}>
-        <Icon style={styles.icon} size={20} type={"font-awesome-5"} name={"search"} solid={true} color={theme.PRIMARY_TEXT_COLOR} />
-        <TextInput placeholder={t("Preference.Main.Search")} placeholderTextColor={theme.TERTIARY_TEXT_COLOR} value={search} onChangeText={(text) => searchUser(text)} />
-      </View>
-      { search === "" ?
-      <View>
-        <FlatList
-          data={DATA}
-          renderItem={({ item }) => (
-            <PreferenceItem
-              item={item}
-              onPress={() => 
-                navigation.navigate(item.screen)
-              }
-            />
-          )}
+        <Icon
+          style={styles.icon}
+          size={20}
+          type={"font-awesome-5"}
+          name={"search"}
+          solid={true}
+          color={theme.PRIMARY_TEXT_COLOR}
+        />
+        <TextInput
+          placeholder={t("Preference.Main.Search")}
+          placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
+          value={search}
+          onChangeText={(text) => searchUser(text)}
         />
       </View>
-      :
-      <View>
-        <FlatList
-          data={filteredPreference}
-          renderItem={({ item }) => (
-            <PreferenceSearchItem item={item} onPress={() => navigateToScreen(item)}/>
-          )}
-        />
-      </View>
-
-}
+      {search === "" ? (
+        <View>
+          <FlatList
+            data={DATA}
+            renderItem={({ item }) => (
+              <PreferenceItem
+                item={item}
+                onPress={() => navigation.navigate(item.screen)}
+              />
+            )}
+          />
+        </View>
+      ) : (
+        <View>
+          <FlatList
+            data={filteredPreference}
+            renderItem={({ item }) => (
+              <PreferenceSearchItem
+                item={item}
+                onPress={() => navigateToScreen(item)}
+              />
+            )}
+          />
+        </View>
+      )}
     </View>
-    
   );
-
-    
 }
 
-const getStyles=(theme) => StyleSheet.create({
-  container: {
-    paddingHorizontal: "5%",
-    
-  },
-  searchView:{
-    borderBottomColor: theme.PRIMARY_BORDER_COLOR,
-    borderBottomWidth:1,
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  icon:{
-    marginRight:"5%"
-  }
-});
+const getStyles = (theme) =>
+  StyleSheet.create({
+    container: {
+      paddingHorizontal: "5%",
+    },
+    searchView: {
+      borderBottomColor: theme.PRIMARY_BORDER_COLOR,
+      borderBottomWidth: 1,
+      flexDirection: "row",
+      alignItems: "center",
+    },
+    icon: {
+      marginRight: "5%",
+    },
+  });
