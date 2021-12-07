@@ -13,10 +13,7 @@ import { LightTheme,DarkTheme } from '../../util/theme/Themes';
 export function HomeScreen({ navigation }) {
   const [message, setMessage] = useState('');
   const { t } = useTranslation();
-  const [state, dispatch] = useReducer(reducer, initialState);
   const theme = useSelector((state) => state.ThemeReducer.theme)
-  const dispatchTheme = useDispatch()
-
   const styles = getStyles(theme)
 
   return (
@@ -29,7 +26,7 @@ export function HomeScreen({ navigation }) {
             value={message}
             onChangeText={setMessage}
           />
-          <TouchableOpacity style={styles.shareButton} onPress={() => console.log(t("Preference"))} >
+          <TouchableOpacity style={styles.shareButton} >
             <Text style={styles.buttonText}>{t("Home.postBTN")}</Text>
           </TouchableOpacity>
         </View>
