@@ -3,6 +3,10 @@ import { useSelector, useDispatch } from "react-redux";
 import { StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 
+/**
+ * This Component is just a Demo Component that can be used to create new components easier 
+  */
+
 
 
 export const Name = () => {
