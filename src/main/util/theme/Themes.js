@@ -13,7 +13,7 @@ import {
 } from "../../resources/styles/colours";
 
 export const DarkTheme = {
-  mode: "dark",
+  mode: "Dark",
   BLACK: BLACK,
   WHITE: WHITE,
   ORANGE: ORANGE_RISK,
@@ -43,7 +43,7 @@ export const DarkTheme = {
   
 };
 export const LightTheme = {
-  mode: "light",
+  mode: "Light",
   BLACK: BLACK,
   WHITE: WHITE,
   ORANGE: ORANGE_RISK,
