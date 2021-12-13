@@ -33,7 +33,7 @@ export function SignInScreen({ navigation }) {
       
       <View style={styles.container}>
         <View style={styles.logoView}>
-          {theme.mode === "dark" ?
+          {theme.mode === "Dark" ?
           <Image
             source={require('resources/img/naturAlly-logo-dark-text.png')}
             style={styles.logoImg}

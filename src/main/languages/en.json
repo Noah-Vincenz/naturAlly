@@ -220,7 +220,8 @@
       "Privacy": "Privacy",
       "Security": "Security",
       "Account": "Account",
-      "Design": "Design"
+      "Design": "Design",
+      "Password": "Password"
     },
     "Design": {
       "Dark": "Dark Theme",
