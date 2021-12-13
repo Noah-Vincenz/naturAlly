@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 
 
-export const PreferenceSecurity = () => {
+export const PreferenceSecurityPassword = () => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const { t } = useTranslation();
@@ -13,7 +13,7 @@ export const PreferenceSecurity = () => {
 
   return (
   <Text>
-      Security Screen
+      Security Screen Password
   </Text>
   );
 };
