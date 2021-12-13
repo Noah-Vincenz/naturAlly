@@ -89,7 +89,7 @@ export function PreferenceMainScreen({ navigation }) {
     var arrayToSort = [];
     allData.forEach((it) => {
       var i = [];
-      if (t(it.translation).toLowerCase().includes(text.toLowerCase())) {
+      if (t(`Preference.Names.${it.translation}`).toLowerCase().includes(text.toLowerCase())) {
         i.push(it) &&
           i.push(t(it.translation).toLowerCase().indexOf(text.toLowerCase()));
         arrayToSort.push(i);
