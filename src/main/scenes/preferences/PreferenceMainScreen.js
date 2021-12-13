@@ -52,7 +52,7 @@ const DATA = [
     key: "3",
     title: "Security",
     icon: "shield-alt",
-    screen: "PreferenceSecurity",
+    screen: "PreferenceSecurityNavStack",
   },
   {
     key: "4",
@@ -120,7 +120,7 @@ export function PreferenceMainScreen({ navigation }) {
 
   const navigateToScreen = (item) => {
     item.parent === null
-      ? navigation.navigate(item.pageName)
+      ? navigation.push(item.pageName)
       : navigation.navigate(item.parent, { screen: item.pageName });
   };
   return (
@@ -148,7 +148,7 @@ export function PreferenceMainScreen({ navigation }) {
             renderItem={({ item }) => (
               <PreferenceItem
                 item={item}
-                onPress={() => navigation.navigate(item.screen)}
+                onPress={() => navigation.push(item.screen)}
               />
             )}
           />

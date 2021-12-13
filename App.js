@@ -83,6 +83,7 @@ export default App = () => {
       });
     }
     loadFonts();
+    console.log(theme.mode);
     // Fetch the token from storage then navigate to our appropriate place
     // the loading screen will be unmounted and thrown away
     /* TODO: uncomment once BanksAPI access is reenabled
