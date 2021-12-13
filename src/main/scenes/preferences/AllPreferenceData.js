@@ -22,7 +22,7 @@ export const AllPreferenceData=[
         key: "Security",
         translation: "Security",
         pageName: "PreferenceSecurity",
-        parent: null,
+        parent: "PreferenceSecurityNavStack",
     },
     {
         key: "Account",
@@ -30,4 +30,11 @@ export const AllPreferenceData=[
         pageName: "PreferenceAccount",
         parent: null
     },
+
+    {
+        key: "Password",
+        translation: "Password",
+        pageName: "PreferenceSecurityPassword",
+        parent: "PreferenceSecurityNavStack"
+    }
 ]
