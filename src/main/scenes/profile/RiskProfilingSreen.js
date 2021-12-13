@@ -232,7 +232,8 @@ const getStyles =(theme)=> StyleSheet.create({
     width: '60%',
     padding: '1.5%',
     borderRadius: 10,
-    marginVertical: '4%'
+    marginVertical: '4%',
+    backgroundColor: theme.PRIMARY_BUTTON_COLOR
   },
   doneButtonDisabled: {
     alignSelf: 'center',

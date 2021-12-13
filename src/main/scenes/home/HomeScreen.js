@@ -1,5 +1,5 @@
 import React, { useState, useReducer} from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, TextInput, Image } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, TextInput, Image, StatusBar } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STANDARD } from 'resources/styles/typography';
 import { GREEN_TARGETS, GREY_LIGHT, BLACK, WHITE, GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { GREEN_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
@@ -17,9 +17,11 @@ export function HomeScreen({ navigation }) {
   const styles = getStyles(theme)
 
   return (
+    
     <View style={styles.parentContainer}>
       <View style={styles.mainContainer}>
         <View style={styles.postContainer}> 
+        <StatusBar backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}/>
           <TextInput style={styles.textInput}
             placeholder={t("Home.post")}
             placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
@@ -78,4 +80,5 @@ const getStyles = (theme)=> StyleSheet.create({
     textAlign: 'center',
     color: theme.PRIMARY_TEXT_COLOR
   },
+ 
 });

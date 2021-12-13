@@ -271,7 +271,7 @@ const getStyles = (theme)=>StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
-    height: '10%',
+    //height: '10%',
     backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
     borderColor: theme.PRIMARY_BORDER_COLOR,
     borderTopWidth: 1,
