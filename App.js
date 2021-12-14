@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { SignInScreen } from 'src/scenes/SignInScreen.js';
 import { SplashScreen } from 'src/scenes/SplashScreen.js';
-import { View, Alert, Button,Text } from 'react-native';
+import { View, Alert, Button,Text,StatusBar } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { MyContext } from 'src/util/Context';
 import { Provider as StoreProvider } from 'react-redux'
@@ -28,6 +28,8 @@ import { createStore,applyMiddleware,combineReducers } from 'redux';
 import thunk from 'redux-thunk';
 import { ThemeReducer } from './src/main/util/reducer/ThemeReducer';
 import { useSelector,useDispatch } from 'react-redux';
+import { switchTheme } from './src/main/util/theme/ThemeAction';
+import { LightTheme,DarkTheme } from './src/main/util/theme/Themes';
 
 
 
@@ -40,6 +42,7 @@ export default App = () => {
   const consumerKey = process.env['CONSUMER_KEY'];
   const [fontsLoading, setFontsLoading] = useState(true);//TODO: currently default false -> splash screen not propaly working on android 
   const theme = useSelector((state) => state.ThemeReducer.theme)
+  const dispatchTheme = useDispatch();
   
   const config = {
     //TODO: currently using Jakobs private account for testing -> have to create a company Account 
@@ -83,6 +86,25 @@ export default App = () => {
       });
     }
     loadFonts();
+
+    const loadTheme = async()=>{
+      getAsyncStorage("themeMode").then((currentThemeMode) =>{
+        console.log(currentThemeMode + "kljdhk");
+        if(currentThemeMode === null || currentThemeMode === undefined){
+              setAsyncStorage("themeMode","Dark")
+              dispatchTheme(switchTheme(DarkTheme))
+            }else{
+              currentThemeMode ===  "Dark" 
+              ? dispatchTheme(switchTheme(DarkTheme)) 
+              : currentThemeMode === "Light" 
+              ? dispatchTheme(switchTheme(LightTheme)) 
+              : console.log("No such theme");
+            }  
+             
+          }
+      )}
+      loadTheme()
+  
     console.log(theme.mode);
     // Fetch the token from storage then navigate to our appropriate place
     // the loading screen will be unmounted and thrown away
@@ -230,6 +252,7 @@ export default App = () => {
   return (
     //<Provider store={store}>
     <MyContext.Provider value={authContext}>
+      <StatusBar backgroundColor={theme.PRIMARY_BACKGROUND_COLOR} barStyle={theme.mode === "Light"?"dark-content": "light-content"}/>
       <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator headerMode="none">
           { /*TODO: uncomment once BanksAPI access is reenabled*/}
