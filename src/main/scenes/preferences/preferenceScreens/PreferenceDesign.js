@@ -3,9 +3,10 @@ import { RadioButtonWithText } from "../../../model/RadioButtons";
 import { useSelector, useDispatch } from "react-redux";
 import { switchTheme } from "../../../util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "../../../util/theme/Themes";
-import { View, StyleSheet, TouchableOpacity,Text } from "react-native";
+import { View, StyleSheet, TouchableOpacity, Text } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Icon } from "react-native-elements/dist/icons/Icon";
+import { setAsyncStorage, getAsyncStorage } from "../../../util/StorageHelper";
 const THEMES = [
   {
     key: "Dark",
@@ -27,7 +28,7 @@ export const PreferenceDesign = () => {
   const [themes, setThemes] = useState(THEMES);
   const { t } = useTranslation();
 
-  const onChangeTheme = (item) => {
+  const onChangeTheme  = async(item) => {
     let updatedState = themes.map((it) =>
       it.key === item.key
         ? { ...it, selected: true }
@@ -35,57 +36,63 @@ export const PreferenceDesign = () => {
     );
     setThemes(updatedState);
     dispatchTheme(
-      item.key == "Dark" ? switchTheme(DarkTheme) : switchTheme(LightTheme)
-    ),
+      item.key == "Dark"
+        ? switchTheme(DarkTheme)
+        : switchTheme(LightTheme)
+    )
+    if(item.key === "Dark"){
+      setAsyncStorage("themeMode", "Dark")
+    }else{
+      setAsyncStorage("themeMode", "Light")
+    }
       console.log(theme);
   };
 
-  const onLoad =()=>{
+  const onLoad = () => {
     let updatedState = themes.map((it) =>
       it.key === theme.mode
         ? { ...it, selected: true }
         : { ...it, selected: false }
     );
     setThemes(updatedState);
-  }
+  };
   useEffect(() => {
-    onLoad()
+    onLoad();
+  }, []);
 
-  }, [])
-
-  return(
+  return (
     <View>
-      {themes.map((item)=>(
-         <TouchableOpacity
-         style={styles.button}
-         onPress={() => {
-          onChangeTheme(item)
-         }}
-         key={item.key}
-       >
-         <Text style={styles.text}>{t(`Preference.Design.${item.key}`)}</Text>
-         {item.selected ? (
-           <Icon
-             style={styles.icon}
-             name={"check-circle"}
-             size={22}
-             type={"font-awesome-5"}
-             color={theme.PRIMARY_BUTTON_COLOR}
-             solid={true}
-           />
-         ) : (
-           <Icon
-             style={styles.icon}
-             name={"circle"}
-             size={22}
-             type={"font-awesome-5"}
-             color={theme.PRIMARY_TEXT_COLOR}
-           />
-         )}
-       </TouchableOpacity>
+      {themes.map((item) => (
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => {
+            onChangeTheme(item);
+          }}
+          key={item.key}
+        >
+          <Text style={styles.text}>{t(`Preference.Design.${item.key}`)}</Text>
+          {item.selected ? (
+            <Icon
+              style={styles.icon}
+              name={"check-circle"}
+              size={22}
+              type={"font-awesome-5"}
+              color={theme.PRIMARY_BUTTON_COLOR}
+              solid={true}
+            />
+          ) : (
+            <Icon
+              style={styles.icon}
+              name={"circle"}
+              size={22}
+              type={"font-awesome-5"}
+              color={theme.PRIMARY_TEXT_COLOR}
+            />
+          )}
+        </TouchableOpacity>
       ))}
     </View>
-  )
+  );
 };
 
 const getStyles = (theme) =>
@@ -93,13 +100,13 @@ const getStyles = (theme) =>
     icon: {},
     button: {
       backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
-      marginTop:"5%",
+      marginTop: "5%",
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "space-between",
-      paddingHorizontal: "5%"
+      paddingHorizontal: "5%",
     },
-    text:{
-        color: theme.PRIMARY_TEXT_COLOR
-    }
+    text: {
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
   });

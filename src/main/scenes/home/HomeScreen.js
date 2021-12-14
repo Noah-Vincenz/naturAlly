@@ -21,7 +21,6 @@ export function HomeScreen({ navigation }) {
     <View style={styles.parentContainer}>
       <View style={styles.mainContainer}>
         <View style={styles.postContainer}> 
-        <StatusBar backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}/>
           <TextInput style={styles.textInput}
             placeholder={t("Home.post")}
             placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
