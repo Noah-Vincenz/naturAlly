@@ -35,14 +35,12 @@ export const PreferenceDesign = () => {
         : { ...it, selected: false }
     );
     setThemes(updatedState);
-    dispatchTheme(
-      item.key == "Dark"
-        ? switchTheme(DarkTheme)
-        : switchTheme(LightTheme)
-    )
+  
     if(item.key === "Dark"){
+      dispatchTheme(switchTheme(DarkTheme))
       setAsyncStorage("themeMode", "Dark")
-    }else{
+    }else if(item.key === "Light"){
+      dispatchTheme( switchTheme(LightTheme))
       setAsyncStorage("themeMode", "Light")
     }
       console.log(theme);
