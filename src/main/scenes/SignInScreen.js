@@ -257,7 +257,8 @@ const getStyles =(theme)=> StyleSheet.create({
     },
     buttonView:{
       alignItems: 'center',
-      
+      flex:1,    
+      justifyContent: 'space-evenly'
       
     },
     lineView:{
