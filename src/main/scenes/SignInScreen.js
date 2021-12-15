@@ -91,7 +91,7 @@ export function SignInScreen({ navigation }) {
               />
             </TouchableOpacity>
           </View>
-          <View style={{ width: "85%",alignItems:'flex-end'}}>
+          <View style={styles.forgotPasswordContainer}>
             <TouchableOpacity onPress={()=>{
               navigation.navigate("ForgotPasswordScreen")
             }}>
@@ -107,12 +107,14 @@ export function SignInScreen({ navigation }) {
          */}
         
         <View style={styles.buttonView}>
-          <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
-            <Text style={username != '' && password != '' ? styles.signInButtonTextEnabled : styles.signInButtonTextDisabled}>{t("Login.SignInBTN")}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
-            <Text style={username != '' && password != '' ? styles.signUpButtonTextEnabled : styles.signUpButtonTextDisabled}>{t("Login.SignUpBTN")}</Text>
-          </TouchableOpacity>
+          <View style={styles.buttonContainer}>
+            <TouchableOpacity style={username != '' && password != '' ? styles.signInButton : [styles.signInButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signIn({ username, password })}>
+              <Text style={username != '' && password != '' ? styles.signInButtonTextEnabled : styles.signInButtonTextDisabled}>{t("Login.SignInBTN")}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={username != '' && password != '' ? styles.signUpButton : [styles.signUpButton, styles.buttonDisabled]} disabled={username == '' || password == ''} onPress={() => signUp({ username, password })}>
+              <Text style={username != '' && password != '' ? styles.signUpButtonTextEnabled : styles.signUpButtonTextDisabled}>{t("Login.SignUpBTN")}</Text>
+            </TouchableOpacity>
+          </View>
           <View style={{flexDirection: 'row', paddingHorizontal:30}}>
             <View style={styles.lineView} />
               <Text style={styles.lineText}>Or</Text>
@@ -258,7 +260,8 @@ const getStyles =(theme)=> StyleSheet.create({
     buttonView:{
       alignItems: 'center',
       flex:1,    
-      justifyContent: 'space-evenly'
+      justifyContent: 'space-evenly',
+      
       
     },
     lineView:{
@@ -272,5 +275,14 @@ const getStyles =(theme)=> StyleSheet.create({
       paddingHorizontal:5, 
       fontSize: FONT_SIZE_SMALL,
       color:theme.TERTIARY_TEXT_COLOR
+    },
+    buttonContainer:{
+      alignItems: 'center',
+    },
+    forgotPasswordContainer:{
+      width: "85%",
+      alignItems:'flex-end', 
+      marginBottom:"10%"
+
     }
   });
