@@ -69,6 +69,6 @@ const styles = StyleSheet.create({
   },
   leftContainer: {
     justifyContent: "center",
-    backgroundColor: "red",
+    
   },
 });
