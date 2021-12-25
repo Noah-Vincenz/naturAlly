@@ -89,22 +89,28 @@ export function PreferenceMainScreen({ navigation }) {
     var arrayToSort = [];
     allData.forEach((it) => {
       var i = [];
-      if (t(`Preference.Names.${it.translation}`).toLowerCase().includes(text.toLowerCase())) {
+      if (
+        t(`Preference.Names.${it.translation}`)
+          .toLowerCase()
+          .includes(text.toLowerCase())
+      ) {
         i.push(it) &&
-          i.push(t(it.translation).toLowerCase().indexOf(text.toLowerCase()));
+          i.push(t(`Preference.Names.${it.translation}`).toLowerCase().indexOf(text.toLowerCase()));
         arrayToSort.push(i);
       }
     });
-
+    
     gnomeSort(arrayToSort);
+    //console.log(arrayToSort);
     var sortedArray = [];
     arrayToSort.forEach((it) => {
       sortedArray.push(it[0]);
     });
-    console.log(sortedArray);
+   // console.log(sortedArray);
     setFilteredPreference(sortedArray);
   };
   function gnomeSort(arr) {
+   // console.log(arr)
     function moveBack(i) {
       for (; i > 0 && arr[i - 1] > arr[i]; i--) {
         var t = arr[i];
@@ -115,6 +121,7 @@ export function PreferenceMainScreen({ navigation }) {
     for (var i = 1; i < arr.length; i++) {
       if (arr[i - 1] > arr[i]) moveBack(i);
     }
+    console.log(arr);
     return arr;
   }
 
@@ -183,5 +190,6 @@ const getStyles = (theme) =>
     },
     icon: {
       marginRight: "5%",
-    },
+    }
+    
   });
