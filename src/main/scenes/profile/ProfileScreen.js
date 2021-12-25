@@ -212,8 +212,8 @@ export function ProfileScreen({ route, navigation }) {
                     ></ProfileBar5>
                     <View style={styles.viewHeaderStyle}>
                       <Text style={styles.textHeaderNameStyle}>{t("Profile.sRRIprofile")}</Text>
-                      <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
                     </View>
+                    <Text style={styles.textHeaderRiskProfileValueStyle}>{srriProfile}</Text>
                     <ProfileBar7
                       zeroColourTone={srriZeroColourTone}
                       oneColourTone={srriOneColourTone}
