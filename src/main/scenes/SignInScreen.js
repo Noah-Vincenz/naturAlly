@@ -26,6 +26,7 @@ export function SignInScreen({ navigation }) {
     
     const { t } = useTranslation();
     const styles = getStyles(theme)
+    
 
     
   
@@ -222,13 +223,13 @@ const getStyles =(theme)=> StyleSheet.create({
     },
     signUpButtonTextEnabled: {
       paddingHorizontal: "10%",
-      textAlign: 'center',
+      //textAlign: 'center',
       fontSize: FONT_SIZE_STANDARD,
       color: theme.BUTTON_TEXT_COLOR
     },
     signUpButtonTextDisabled: {
       paddingHorizontal: "10%",
-      textAlign: 'center',
+      //textAlign: 'center',
       fontSize: FONT_SIZE_STANDARD,
       color: theme.BUTTON_TEXT_COLOR
     },
@@ -261,6 +262,7 @@ const getStyles =(theme)=> StyleSheet.create({
       alignItems: 'center',
       flex:1,    
       justifyContent: 'space-evenly',
+      marginBottom: "2%"
       
       
     },
