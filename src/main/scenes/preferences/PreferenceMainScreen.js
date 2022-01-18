@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   StyleSheet,
   Text,
@@ -77,7 +77,9 @@ export function PreferenceMainScreen({ navigation }) {
   const [allData, setAllData] = useState(AllPreferenceData);
   const [filteredPreference, setFilteredPreference] =
     useState(AllPreferenceData);
-
+  useEffect(() => {
+    console.log("laoded");
+  }, [])
   const searchUser = (text) => {
     console.log(text);
 
@@ -99,7 +101,7 @@ export function PreferenceMainScreen({ navigation }) {
         arrayToSort.push(i);
       }
     });
-    
+   
     gnomeSort(arrayToSort);
     //console.log(arrayToSort);
     var sortedArray = [];
@@ -142,6 +144,7 @@ export function PreferenceMainScreen({ navigation }) {
           color={theme.PRIMARY_TEXT_COLOR}
         />
         <TextInput
+          style={styles.textInput}
           placeholder={t("Preference.Main.Search")}
           placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
           value={search}
@@ -190,6 +193,9 @@ const getStyles = (theme) =>
     },
     icon: {
       marginRight: "5%",
+    },
+    textInput :{
+      color: theme.PRIMARY_TEXT_COLOR
     }
     
   });

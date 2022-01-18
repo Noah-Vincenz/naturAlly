@@ -220,7 +220,9 @@ const getStyles = (theme)=>StyleSheet.create({
     textAlign: "right",
     marginTop: "2%",
   },
-  h1View: {},
+  h1View: {
+    paddingRight: "3%"
+  },
 
   textInputView: { alignItems: "center", marginTop: "15%" },
   textInputBorder: {
