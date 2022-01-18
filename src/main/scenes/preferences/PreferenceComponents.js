@@ -10,7 +10,7 @@ export const PreferenceItem = ({ item, onPress }) => {
   const styles = getStyles(theme);
   const { t } = useTranslation();
   return (
-    <View>
+    <View style={styles.itemContainer}>
       <TouchableOpacity style={styles.button} onPress={onPress}>
         <Icon
           style={styles.icon}
@@ -32,7 +32,7 @@ export const PreferenceSearchItem = ({ item, onPress }) => {
   const { t } = useTranslation();
 
   return (
-    <View>
+    <View style={styles.itemContainer}>
       <TouchableOpacity style={styles.button} onPress={onPress}>
         <Text style={styles.text}>
           {t(`Preference.Names.${item.translation}`)}
@@ -55,5 +55,9 @@ const getStyles = (theme) =>
     },
     text: {
       color: theme.PRIMARY_TEXT_COLOR,
+      fontSize: 15
     },
+    itemContainer:{
+      marginTop: "2%"
+    }
   });
