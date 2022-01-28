@@ -53,7 +53,8 @@
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "web": "expo web",
-    "eject": "expo eject"
+    "eject": "expo eject",
+    "test" : "jest"
   },
   "private": true,
   "name": "naturAlly-1",
