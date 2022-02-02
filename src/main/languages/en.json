@@ -6,11 +6,18 @@
     "postBTN": "Share"
   },
   "Finances": {
+    "header": "Finances",
     "addBTN": "Add Account"
   },
-  "Impact": {},
-  "Goals": {},
-  "Docs": {},
+  "Impact": {
+    "header": "Has to be added" 
+  },
+  "Goals": {
+    "header": "Has to be added" 
+  },
+  "Docs": {
+    "header": "Has to be added" 
+  },
   "Drawer": {
     "Profile": "Profile",
     "Management": "Management",
