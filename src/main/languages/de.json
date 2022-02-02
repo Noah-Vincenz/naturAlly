@@ -6,11 +6,18 @@
     "postBTN": "Teilen"
   },
   "Finances": {
+    "header": "Finanzen",
     "addBTN": "Konto hinzufügen"
   },
-  "Impact": {},
-  "Goals": {},
-  "Docs": {},
+  "Impact": {
+    "header": "Has to be added" 
+  },
+  "Goals": {
+    "header": "Has to be added" 
+  },
+  "Docs": {
+    "header": "Has to be added" 
+  },
   "Drawer": {
     "Profile": "Profil",
     "Management": "Management",
