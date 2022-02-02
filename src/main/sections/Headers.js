@@ -1,12 +1,15 @@
 import React, { useContext } from "react";
 import { MyContext } from "../util/Context";
-import { StyleSheet, Image, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Image, TouchableOpacity, View, Text } from "react-native";
 import IOSIcon from "react-native-vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
 import { ORANGE_RISK } from "../resources/styles/colours";
 import { Icon } from "react-native-elements";
+import { useSelector,useDispatch } from 'react-redux';
 
 export const LeftHeader = () => {
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
   const navigation = useNavigation();
   return (
     <TouchableOpacity
@@ -26,6 +29,8 @@ export const LeftHeader = () => {
 };
 
 export const RightHeader = () => {
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
   return (
     <TouchableOpacity style={styles.button}>
       <Image
@@ -37,6 +42,8 @@ export const RightHeader = () => {
 };
 
 export const LeftHeaderBackOnly = () => {
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
   const navigation = useNavigation();
   return (
     <View style={styles.leftContainer}>
@@ -54,14 +61,29 @@ export const LeftHeaderBackOnly = () => {
   );
 };
 
-const styles = StyleSheet.create({
+
+export const MiddleHeader =(param)=>{
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  return(
+    <View style={styles.header} >
+      <Text style={styles.middleHeaderText}>
+          {param.name}
+      </Text>
+    </View>
+  )
+}
+
+const getStyles = (theme) => StyleSheet.create({
   button: {
     paddingHorizontal: "10%",
     flex: 1,
     resizeMode: "contain",
     backgroundColor: "transparent",
+    alignItems: "center",
 
     justifyContent: "center",
+    
   },
   buttonImg: {
     width: 42,
@@ -71,4 +93,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     
   },
+  header:{
+    flex:1,
+    alignItems:"center"
+  },
+  middleHeaderText:{
+    color: theme.PRIMARY_TEXT_COLOR
+  }
 });
