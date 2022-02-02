@@ -72,7 +72,7 @@ export default App = () => {
         setCustomTextInput(customTextProps);
         const customButtonProps = {
           style: {
-            backgroundColor: theme.HIGH_BUTTON_BACKGROUND_COLOR
+            backgroundColor: theme.PRIMARY_BUTTON_COLOR
           }
         };
         setCustomTouchableOpacity(customButtonProps);
@@ -89,7 +89,7 @@ export default App = () => {
 
     const loadTheme = async()=>{
       getAsyncStorage("themeMode").then((currentThemeMode) =>{
-        console.log(currentThemeMode + "kljdhk");
+        console.log("The current Theme is: " + currentThemeMode);
         if(currentThemeMode === null || currentThemeMode === undefined){
               setAsyncStorage("themeMode","Dark")
               dispatchTheme(switchTheme(DarkTheme))
@@ -105,7 +105,7 @@ export default App = () => {
       )}
       loadTheme()
   
-    console.log(theme.mode);
+   
     // Fetch the token from storage then navigate to our appropriate place
     // the loading screen will be unmounted and thrown away
     /* TODO: uncomment once BanksAPI access is reenabled
@@ -276,6 +276,7 @@ export default App = () => {
               title: '',
               headerBackTitle: 'null',
               headerBackTitleVisible: false,
+              
             }}
           />
           ) : ( // User is signed in */}
