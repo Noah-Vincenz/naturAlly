@@ -55,7 +55,7 @@ export const LeftHeaderBackOnly = () => {
         name="ios-menu"
         size={30}
       /> */}
-        <Icon name="keyboard-arrow-left" color={ORANGE_RISK} size={35} />
+        <Icon name="keyboard-arrow-left" color={theme.PRIMARY_BUTTON_COLOR} size={35} />
       </TouchableOpacity>
     </View>
   );
