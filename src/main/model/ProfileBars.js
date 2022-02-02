@@ -108,7 +108,7 @@ const getStyles =(theme)=> StyleSheet.create({
         borderLeftColor: theme.PRIMARY_BACKGROUND_COLOR
     },
     selected: {
-        backgroundColor: ORANGE_RISK
+        backgroundColor: theme.ORANGE
     },
     nextToSelected: {
         backgroundColor: ORANGE_RISK_NEXT_TO_SELECTED
