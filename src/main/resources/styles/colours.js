@@ -43,7 +43,7 @@ export const NEON_TURQUOISE = '#03DAC5' // used for header buttons
 export const WHITE_DARK = '#F7F7F7' // highest emphasis text items
 // grey
 export const GREY_EXTRA_LIGHT = '#f3f3f3' // high emphasis text items
-export const GREY_LIGHT = '#e6e6e6' // medium emphasis text items
+export const GREY_LIGHT = '#F7F7F7' // medium emphasis text items
 export const GREY_MEDIUM = '#c4c4c4' // medium low emphasis text items
 export const GREY_DARK = '#4f4f4f' // low emphasis text items
 export const GREY_EXTRA_DARK = '#404040' // lowest emphasis text items -- disabled
