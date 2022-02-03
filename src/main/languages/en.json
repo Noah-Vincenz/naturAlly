@@ -10,13 +10,13 @@
     "addBTN": "Add Account"
   },
   "Impact": {
-    "header": "Has to be added" 
+    "header": "Has to be added"
   },
   "Goals": {
-    "header": "Has to be added" 
+    "header": "Has to be added"
   },
   "Docs": {
-    "header": "Has to be added" 
+    "header": "Has to be added"
   },
   "Drawer": {
     "Profile": "Profile",
@@ -28,6 +28,7 @@
     "Copy": "Copy People"
   },
   "Profile": {
+    "header": "Your Profile",
     "Risk": {
       "header": "Risk Profile",
 
@@ -238,5 +239,12 @@
       "DE": "Deutsch",
       "EN": "English"
     }
+  },
+
+  "Header": {
+    "ESG Profiling": "ESG Profiling",
+    "ESG Profiling Outcome": "Your ESG Profile",
+    "Risk Profiling": "Risk Profiling",
+    "Risk Profiling Outcome": "Your Risk Profile"
   }
 }
