@@ -137,9 +137,11 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0.0"
+
         manifestPlaceholders = [
             appAuthRedirectScheme: 'com.jakobmay.naturally1.auth' //TODO: currently using Jakobs private scheme has to be changed to company Scheme 
         ]
+
     }
     splits {
         abi {
