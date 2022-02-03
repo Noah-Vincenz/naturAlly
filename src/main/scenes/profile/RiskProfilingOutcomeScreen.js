@@ -6,7 +6,7 @@ import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } f
 import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative, isSrri0, isSrri1, isSrri2, isSrri3, isSrri4, isSrri5 } from './util/RiskProfilingCalculation';
 import { useTranslation } from 'react-i18next';
-
+import { useSelector,useDispatch } from 'react-redux';
 export function RiskProfilingOutcomeScreen({ route, navigation }) {
   const { timeHorizonScore, riskToleranceScore } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
@@ -25,6 +25,8 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   const [srriSixColourTone, setSrriSixColourTone] = useState(1);
   const [symbol, setSymbol] = useState(null);
   const { t } = useTranslation();
+  const theme = useSelector((state) => state.ThemeReducer.theme)
+  const styles = getStyles(theme)
 
   console.log(`timeHorizonScore = ${timeHorizonScore}`);
   console.log(`riskToleranceScore = ${riskToleranceScore}`);
@@ -207,7 +209,7 @@ export function RiskProfilingOutcomeScreen({ route, navigation }) {
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles=(theme) => StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
@@ -235,26 +237,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   textHeaderNameStyle: {
-    fontSize: FONT_SIZE_STANDARD_LARGE
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: theme.PRIMARY_TEXT_COLOR
   },
   textHeaderValueStyle: {
     marginLeft: '2%',
     fontSize: FONT_SIZE_STANDARD_LARGE,
-    color: GREY_MEDIUM
+    color: theme.PRIMARY_TEXT_COLOR
   },
   textHeaderRiskProfileValueStyle: {
     fontSize: FONT_SIZE_STANDARD_LARGE,
-    color: GREY_MEDIUM,
+    color: theme.PRIMARY_TEXT_COLOR,
     marginBottom: '2%'
   },
   textStyle: {
     paddingBottom: '2%',
-    color: GREY_MEDIUM,
+    color: theme.PRIMARY_TEXT_COLOR,
     fontSize: FONT_SIZE_STANDARD_SMALL
   },
   textDescriptionStyle: {
     paddingVertical: '3%',
-    color: GREY_MEDIUM,
+    color: theme.PRIMARY_TEXT_COLOR,
     fontSize: FONT_SIZE_STANDARD_SMALL,
     textAlign: 'justify'
   }

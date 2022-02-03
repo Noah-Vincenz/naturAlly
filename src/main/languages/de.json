@@ -28,6 +28,7 @@
     "Copy": "Leute kopieren"
   },
   "Profile": {
+    "header": "Dein Profil",
     "Risk": {
       "header": "Risiko Profil",
 
@@ -240,5 +241,11 @@
       "DE": "Deutsch",
       "EN": "English"
     }
+  },
+  "Header": {
+    "ESG Profiling": "ESG Profilierung",
+    "ESG Profiling Outcome": "Dein ESG Profil",
+    "Risk Profiling": "Risiko Profilierung",
+    "Risk Profiling Outcome": "Dein Risiko Profil"
   }
 }
