@@ -224,12 +224,12 @@
       "Search": "suchen"
     },
     "Names": {
-      "Preference": "Einstellungen",
-      "Notification": "Benachrichtigungen",
-      "Privacy": "Privatsphäre",
-      "Security": "Sicherheit",
-      "Account": "Profil",
-      "Design": "Design",
+      "Main": "Einstellungen",
+      "PreferenceNotification": "Benachrichtigungen",
+      "PreferencePrivacy": "Privatsphäre",
+      "PreferenceSecurityNavStack": "Sicherheit",
+      "PreferenceAccount": "Profil",
+      "PreferenceDesign": "Design",
       "Password": "Passwort"
     },
     "Design": {

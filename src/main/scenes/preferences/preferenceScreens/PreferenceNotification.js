@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 
 
-export const PreferenceNotification = () => {
+export const PreferenceNotification = ({route}) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const { t } = useTranslation();
@@ -13,7 +13,7 @@ export const PreferenceNotification = () => {
 
   return (
       <Text>
-          Notification Screen
+          {route.name}
       </Text> 
   );
 };

@@ -38,31 +38,31 @@ import { AllPreferenceData } from "./AllPreferenceData";
 const DATA = [
   {
     key: "1",
-    title: "Notification",
+    title: "PreferenceNotification",
     icon: "bell",
     screen: "PreferenceNotification",
   },
   {
     key: "2",
-    title: "Privacy",
+    title: "PreferencePrivacy",
     icon: "user-secret",
     screen: "PreferencePrivacy",
   },
   {
     key: "3",
-    title: "Security",
+    title: "PreferenceSecurityNavStack",
     icon: "shield-alt",
     screen: "PreferenceSecurityNavStack",
   },
   {
     key: "4",
-    title: "Account",
+    title: "PreferenceAccount",
     icon: "user-alt",
     screen: "PreferenceAccount",
   },
   {
     key: "5",
-    title: "Design",
+    title: "PreferenceDesign",
     icon: "swatchbook",
     screen: "PreferenceDesign",
   },

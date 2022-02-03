@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { MyContext } from "../util/Context";
 import { StyleSheet, Image, TouchableOpacity, View, Text } from "react-native";
 import IOSIcon from "react-native-vector-icons/Ionicons";
-import { useNavigation } from "@react-navigation/native";
+import { StackActions, useNavigation } from "@react-navigation/native";
 import { ORANGE_RISK } from "../resources/styles/colours";
 import { Icon } from "react-native-elements";
 import { useSelector,useDispatch } from 'react-redux';
@@ -74,6 +74,21 @@ export const MiddleHeader =(param)=>{
   )
 }
 
+export const BackHeader = ({navigation})=>{
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  const popAction = StackActions.pop(1);
+  return(
+    <View>
+      <TouchableOpacity onPress={() => navigation.dispatch(StackActions.push("Main"))}>
+        <Text>
+          TEST
+        </Text>
+      </TouchableOpacity>
+    </View>
+  )
+}
+
 const getStyles = (theme) => StyleSheet.create({
   button: {
     paddingHorizontal: "10%",
@@ -95,7 +110,9 @@ const getStyles = (theme) => StyleSheet.create({
   },
   header:{
     flex:1,
-    alignItems:"center"
+    alignItems:"center",
+    justifyContent: "center"
+    
   },
   middleHeaderText:{
     color: theme.PRIMARY_TEXT_COLOR
