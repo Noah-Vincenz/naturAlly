@@ -222,12 +222,12 @@
       "Search": "search"
     },
     "Names": {
-      "Preference": "Preference",
-      "Notification": "Notification",
-      "Privacy": "Privacy",
-      "Security": "Security",
-      "Account": "Account",
-      "Design": "Design",
+      "Main": "Preferences",
+      "PreferenceNotification": "Notification",
+      "PreferencePrivacy": "Privacy",
+      "PreferenceSecurityNavStack": "Security",
+      "PreferenceAccount": "Account",
+      "PreferenceDesign": "Design",
       "Password": "Password"
     },
     "Design": {

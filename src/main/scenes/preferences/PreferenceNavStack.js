@@ -10,6 +10,9 @@ import {PreferenceNotification} from "./preferenceScreens/PreferenceNotification
 import {PreferencePrivacy} from "./preferenceScreens/PreferencePrivacy"
 import { useTranslation } from "react-i18next";
 import { LeftHeaderPop } from "../../sections/Headers";
+import { MiddleHeader, BackHeader} from "../../sections/Headers";
+import { Button } from "react-native";
+
 
 const PreferenceStack = createStackNavigator();
 
@@ -17,13 +20,29 @@ const PreferenceStack = createStackNavigator();
 export const PreferenceNavStack = () => {
   const { t } = useTranslation();
   return (
-    <PreferenceStack.Navigator initialRouteName="Main" screenOptions={{headerLeft:null}} >
-      <PreferenceStack.Screen name="Main" component={PreferenceMainScreen} options={{headerTitle: t("Preference.Names.Preference"),}} />
-      <PreferenceStack.Screen name="PreferenceDesign" component={PreferenceDesign} options={{headerTitle: t("Preference.Names.Design"), headerLeftContainerStyle:{alignItems: "center"}}} />
-      <PreferenceStack.Screen name="PreferenceNotification" component={PreferenceNotification} options={{headerTitle: t("Preference.Names.Notification")}} />
-      <PreferenceStack.Screen name="PreferencePrivacy" component={PreferencePrivacy} options={{headerTitle: t("Preference.Names.Privacy")}} />
-      <PreferenceStack.Screen name="PreferenceAccount" component={PreferenceAccount} options={{headerTitle: t("Preference.Names.Account")}} />
-      <PreferenceStack.Screen name="PreferenceSecurityNavStack" component={PreferenceSecurityNavStack} options={{headerTitle: t("Preference.Names.Security")}} />
+    <PreferenceStack.Navigator initialRouteName="Main"  screenOptions={({route})=>({
+      headerTitleAlign:"center",
+      
+      headerTitle: () => <MiddleHeader name={t(`Preference.Names.${route.name}`)} />,
+      headerTitleStyle: {
+        fontSize: FONT_SIZE_STANDARD_LARGE,
+        
+      },
+      headerStyle: {
+        elevation: 0,
+        shadowOpacity: 0,
+        
+      },
+      
+      
+      
+    })} >
+      <PreferenceStack.Screen name="Main" component={PreferenceMainScreen}/>
+      <PreferenceStack.Screen name="PreferenceDesign" component={PreferenceDesign} />
+      <PreferenceStack.Screen name="PreferenceNotification" component={PreferenceNotification}/>
+      <PreferenceStack.Screen name="PreferencePrivacy" component={PreferencePrivacy} />
+      <PreferenceStack.Screen name="PreferenceAccount" component={PreferenceAccount}/>
+      <PreferenceStack.Screen name="PreferenceSecurityNavStack" component={PreferenceSecurityNavStack}/>
     </PreferenceStack.Navigator>
   );
 };
