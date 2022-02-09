@@ -33,8 +33,10 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
+
         <data android:scheme="com.naturally"/>
         <data android:scheme="com.naturally.auth"/><!-- TODO: currently using the scheme of Jakob has to be changed later to company-->
+
       </intent-filter>
     </activity>
     <activity android:name="com.facebook.react.devsupport.DevSettingsActivity"/>
