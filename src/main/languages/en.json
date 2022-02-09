@@ -212,11 +212,11 @@
   "ForgotPassword": {
     "h1": "You forgot your password?",
     "h2": "No worries let's reset it!",
-    "MailPlaceholder": "Enter your E-Mail",
+    "MailPlaceholder": "Enter your email",
     "PhonePlaceholder": "Enter your phone number",
     "ResetButton": "Reset password now",
     "ViaPhone": "Reset via phone number",
-    "ViaEmail": "Reset via E-Mail"
+    "ViaEmail": "Reset via email"
   },
   "Preference": {
     "Main": {

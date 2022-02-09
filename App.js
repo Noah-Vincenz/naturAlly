@@ -40,7 +40,8 @@ const moment = require('moment');
 export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const consumerKey = process.env['CONSUMER_KEY'];
-  const [fontsLoading, setFontsLoading] = useState(true);//TODO: currently default false -> splash screen not propaly working on android 
+  const [fontsLoading, setFontsLoading] = useState(true);
+  const [themeLoading, setThemeLoading] = useState(true); 
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const dispatchTheme = useDispatch();
   
@@ -49,7 +50,7 @@ export default App = () => {
     //currently using google as OAuth2 Provider can be changed later 
     issuer: 'https://accounts.google.com',
     clientId: '859146213876-19qn1pb3n5u0f655h3tms8uttq8k9pn9.apps.googleusercontent.com',
-    redirectUrl: 'com.jakobmay.naturally1.auth:/App',
+    redirectUrl: 'com.naturally.auth:/App',
     scopes: ['openid', 'profile', "email"],
   };
   
@@ -83,29 +84,45 @@ export default App = () => {
         };
         setCustomActivityIndicator(customActivityIndicatorProps)
         setFontsLoading(false);
+        dispatch({ type: 'NOT_LOADING' });    
       });
+     
     }
-    loadFonts();
-
+    
     const loadTheme = async()=>{
-      getAsyncStorage("themeMode").then((currentThemeMode) =>{
+      
+      getAsyncStorage("themeMode")
+      .then((currentThemeMode) =>{
         console.log("The current Theme is: " + currentThemeMode);
-        if(currentThemeMode === null || currentThemeMode === undefined){
-              setAsyncStorage("themeMode","Dark")
-              dispatchTheme(switchTheme(DarkTheme))
-            }else{
-              currentThemeMode ===  "Dark" 
-              ? dispatchTheme(switchTheme(DarkTheme)) 
-              : currentThemeMode === "Light" 
-              ? dispatchTheme(switchTheme(LightTheme)) 
-              : console.log("No such theme");
-            }  
-             
+        if(currentThemeMode ===  "Dark" ){
+           dispatchTheme(switchTheme(DarkTheme))
+           setThemeLoading(false)
+           dispatch({ type: 'NOT_LOADING' });     
+        }else if(currentThemeMode === "Light"){
+           dispatchTheme(switchTheme(LightTheme))
+           setThemeLoading(false)
+           dispatch({ type: 'NOT_LOADING' });     
+        }else{
+          setAsyncStorage("themeMode","Dark")
+          dispatchTheme(switchTheme(DarkTheme))
+          setThemeLoading(false)
+          dispatch({ type: 'NOT_LOADING' });    
           }
-      )}
-      loadTheme()
-  
-   
+        }          
+      );
+      
+      }
+
+     
+      loadFonts();
+      loadTheme();
+           
+     
+    
+    
+      
+
+     
     // Fetch the token from storage then navigate to our appropriate place
     // the loading screen will be unmounted and thrown away
     /* TODO: uncomment once BanksAPI access is reenabled
@@ -249,6 +266,8 @@ export default App = () => {
     },
   };
 
+  
+
   return (
     //<Provider store={store}>
     <MyContext.Provider value={authContext}>
@@ -256,7 +275,7 @@ export default App = () => {
       <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator headerMode="none">
           { /*TODO: uncomment once BanksAPI access is reenabled*/}
-            {state.isLoading || fontsLoading ? (
+            {state.isLoading || fontsLoading || themeLoading ? (
             <Stack.Screen name="Splash Screen" component={SplashScreen} />
           ) : state.userToken == null /*|| hasExpired(state.userToken.validTo)*/ ? ( // No token found or token has expired, user is not signed in TODO: Token is expired not working right now
           /* <Stack.Screen

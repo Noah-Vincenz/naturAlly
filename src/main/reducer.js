@@ -44,8 +44,7 @@ export const reducer = (prevState, action) => {
 };
 
 export const initialState = {
-  //TODO: isLoding for simplicity atm false -> in the end this has to be true from the beginning so it can be changed to false when everything is loaded propaly
-    isLoading: false,
+    isLoading: true,
     isSignout: false,
     managementToken: null,
     userToken: null
