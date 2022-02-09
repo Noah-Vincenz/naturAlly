@@ -79,11 +79,11 @@
 
       "RiskOut": {
         "ProfileTypes": {
-          "t1": "Für Anleger, die stetige Erträge und Stabilität anstreben und weniger auf Wachstum bedacht sind.",
-          "t2": "Für Anleger, die ein laufendes Einkommen und Stabilität anstreben, mit einem moderaten Potenzial für Wertsteigerungen ihrer Anlagen.",
-          "t3": "Für langfristige Anleger, die keine laufenden Erträge benötigen und sich ein mäßiges Wachstumspotenzial wünschen. Wird wahrscheinlich einige Wertschwankungen mit sich bringen, ist aber weniger volatil als der gesamte Aktienmarkt.",
-          "t4": "Für langfristige Anleger, die ein gutes Wachstumspotenzial wünschen und keine laufenden Erträge benötigen. Bringt ein gewisses Maß an Volatilität mit sich, aber nicht so viel wie ein ausschließlich in Aktien investiertes Portfolio.",
-          "t5": "Für langfristige Anleger, die sich ein hohes Wachstumspotenzial wünschen und keine laufenden Erträge benötigen. Kann sowie jährliche Wertschwankung als auch potenziell hohe langfristige Erträge/Renditen mit sich bringen.",
+          "t1": "Für Anleger, die zeitnahe Erträge und Stabilität anstreben und weniger auf Wachstum bedacht sind.",
+          "t2": "Für Anleger, die ein zeitnahes Einkommen und Stabilität anstreben, mit einem moderaten Potenzial für Wertsteigerungen ihrer Anlagen.",
+          "t3": "Für langfristige Anleger, die keine zeitnahen Erträge benötigen und sich ein mäßiges Wachstumspotenzial wünschen. Wird wahrscheinlich einige Wertschwankungen mit sich bringen, ist aber weniger volatil als der gesamte Aktienmarkt.",
+          "t4": "Für langfristige Anleger, die ein gutes Wachstumspotenzial wünschen und keine zeitnahen Erträge benötigen. Bringt ein gewisses Maß an Volatilität mit sich, aber nicht so viel wie ein ausschließlich in Aktien investiertes Portfolio.",
+          "t5": "Für langfristige Anleger, die sich ein hohes Wachstumspotenzial wünschen und keine zeitnahen Erträge benötigen. Kann sowie jährliche Wertschwankung als auch potenziell hohe langfristige Erträge/Renditen mit sich bringen.",
           "n1": "Konservativ",
           "n2": "Eher konservativ",
           "n3": "Moderat",
@@ -103,17 +103,18 @@
         "a3": "Wasserqualität & Fischbestände",
         "a4": "Naturschutz & Biodiversität",
         "a5": "Armut reduzieren",
-        "a6": "Sauberes Trinkwasser & sanitäre Anlagen",
-        "a7": "Geschlechtergerechtigkeit",
-        "a8": "Bildung",
-        "a9": "Nachhaltige Produkte",
-        "a10": "Nachhaltige Infrastruktur & Innovation",
-        "a11": "Erneuerbare Energien",
-        "a12": "Nachhaltiges Bauen",
-        "a13": "Hunger reduzieren",
-        "a14": "Nachhaltige Entwicklung",
-        "a15": "Klimaschutz",
-        "a16": "Frieden & Rechtsstaatlichkeit"
+        "a6": "Ungleichheit reduzieren",
+        "a7": "Sauberes Trinkwasser & sanitäre Anlagen",
+        "a8": "Geschlechtergerechtigkeit",
+        "a9": "Bildung",
+        "a10": "Nachhaltige Produkte",
+        "a11": "Nachhaltige Infrastruktur & Innovation",
+        "a12": "Erneuerbare Energien",
+        "a13": "Nachhaltiges Bauen",
+        "a14": "Hunger reduzieren",
+        "a15": "Nachhaltige Entwicklung",
+        "a16": "Klimaschutz",
+        "a17": "Frieden & Rechtsstaatlichkeit"
       },
 
       "Question2": {
