@@ -11,7 +11,7 @@ export const RadioButtonWithText = ({ onPress, selected, children }) => {
     const styles = getStyles(theme)
     return (
         <View style={styles.radioButtonContainer}>
-            <TouchableOpacity onPress={onPress} style={styles.radioButton}>
+            <TouchableOpacity testID={"RadioButtonCircel"} onPress={onPress} style={styles.radioButton}>
                 {selected ? <View style={styles.radioButtonIcon} /> : null}
             </TouchableOpacity>
             <TouchableOpacity onPress={onPress} style={styles.radioButtonTextButton}>
@@ -26,7 +26,7 @@ export const TableRadioButton = ({ onPress, selected, children }) => {
     const styles = getStyles(theme)
     return (
         <View style={styles.tableRadioButtonContainer}>
-        <TouchableOpacity onPress={onPress} style={styles.radioButton}>
+        <TouchableOpacity testID={"TableRadioButton"} onPress={onPress} style={styles.radioButton}>
             {selected ? <View style={styles.radioButtonIcon} /> : null}
         </TouchableOpacity>
         </View>
