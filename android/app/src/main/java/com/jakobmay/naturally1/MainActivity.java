@@ -1,4 +1,4 @@
-package com.jakobmay.naturally1;
+package com.naturally;
 import android.content.res.Configuration;
 import android.content.Intent;
 
