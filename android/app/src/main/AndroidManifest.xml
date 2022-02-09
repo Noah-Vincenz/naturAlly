@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.jakobmay.naturally1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.naturally">
   <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
@@ -33,8 +33,8 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="com.jakobmay.naturally1"/>
-        <data android:scheme="com.jakobmay.naturally1.auth"/><!-- TODO: currently using the scheme of Jakob has to be changed later to company-->
+        <data android:scheme="com.naturally"/>
+        <data android:scheme="com.naturally.auth"/><!-- TODO: currently using the scheme of Jakob has to be changed later to company-->
       </intent-filter>
     </activity>
     <activity android:name="com.facebook.react.devsupport.DevSettingsActivity"/>
