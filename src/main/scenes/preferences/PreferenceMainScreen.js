@@ -41,30 +41,35 @@ const DATA = [
     title: "PreferenceNotification",
     icon: "bell",
     screen: "PreferenceNotification",
+    translation: "Notification"
   },
   {
     key: "2",
     title: "PreferencePrivacy",
     icon: "user-secret",
     screen: "PreferencePrivacy",
+    translation: "Privacy"
   },
   {
     key: "3",
     title: "PreferenceSecurityNavStack",
     icon: "shield-alt",
     screen: "PreferenceSecurityNavStack",
+    translation: "Security"
   },
   {
     key: "4",
-    title: "PreferenceAccount",
+    title: "PreferenceProfile",
     icon: "user-alt",
-    screen: "PreferenceAccount",
+    screen: "PreferenceProfile",
+    translation: "Profile"
   },
   {
     key: "5",
     title: "PreferenceDesign",
     icon: "swatchbook",
     screen: "PreferenceDesign",
+    translation: "Design"
   },
 ];
 
@@ -78,32 +83,30 @@ export function PreferenceMainScreen({ navigation }) {
   const [filteredPreference, setFilteredPreference] =
     useState(AllPreferenceData);
   useEffect(() => {
-    console.log("laoded");
+    console.log("loaded");
   }, [])
   const searchUser = (text) => {
     console.log(text);
 
     setSearch(text);
-    let filtered = allData.filter((it) =>
-      t(it.translation).toLowerCase().includes(text.toLowerCase())
-    );
 
     var arrayToSort = [];
     allData.forEach((it) => {
-      var i = [];
+      var itemPositionTuple = [];
       if (
         t(`Preference.Names.${it.translation}`)
           .toLowerCase()
           .includes(text.toLowerCase())
       ) {
-        i.push(it) &&
-          i.push(t(`Preference.Names.${it.translation}`).toLowerCase().indexOf(text.toLowerCase()));
-        arrayToSort.push(i);
+        itemPositionTuple.push(it) &&
+          itemPositionTuple.push(t(`Preference.Names.${it.translation}`).toLowerCase().indexOf(text.toLowerCase()));
+        arrayToSort.push(itemPositionTuple);
       }
     });
    
-    gnomeSort(arrayToSort);
-    //console.log(arrayToSort);
+ 
+    arrayToSort.sort(function(a,b){ return a[1]-b[1]})
+    console.log(arrayToSort);
     var sortedArray = [];
     arrayToSort.forEach((it) => {
       sortedArray.push(it[0]);
@@ -111,21 +114,7 @@ export function PreferenceMainScreen({ navigation }) {
    // console.log(sortedArray);
     setFilteredPreference(sortedArray);
   };
-  function gnomeSort(arr) {
-   // console.log(arr)
-    function moveBack(i) {
-      for (; i > 0 && arr[i - 1] > arr[i]; i--) {
-        var t = arr[i];
-        arr[i] = arr[i - 1];
-        arr[i - 1] = t;
-      }
-    }
-    for (var i = 1; i < arr.length; i++) {
-      if (arr[i - 1] > arr[i]) moveBack(i);
-    }
-    console.log(arr);
-    return arr;
-  }
+  
 
   const navigateToScreen = (item) => {
     item.parent === null

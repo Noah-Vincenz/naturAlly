@@ -20,7 +20,7 @@ export const PreferenceItem = ({ item, onPress }) => {
           solid={true}
           color={theme.PRIMARY_TEXT_COLOR}
         />
-        <Text style={styles.text}>{t(`Preference.Names.${item.title}`)}</Text>
+        <Text style={styles.text}>{t(`Preference.Names.${item.translation}`)}</Text>
       </TouchableOpacity>
     </View>
   );
