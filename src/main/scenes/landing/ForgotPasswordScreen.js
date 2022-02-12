@@ -53,27 +53,27 @@ export function ForgotPasswordScreen({ navigation }) {
   const validateMail = (mail) => {
     let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;
     if (reg.test(mail) === false) {
-      console.log("Email is Not Correct");
+      console.log("Your email address is not valid");
       setEmailValid(false);
       setEmail(mail);
       return false;
     } else {
       setEmailValid(true);
       setEmail(mail);
-      console.log("Email is Correct");
+      console.log("Email address is valid");
     }
   };
   const validateNumber = (number) => {
     let reg = /^[\d ()]+$/;
     if (reg.test(number) === false) {
-      console.log("Phone Number is Not Correct");
+      console.log("Phone number is invalid");
       setNumberValid(false);
       setNumber(number);
       return false;
     } else {
       setNumberValid(true);
       setNumber(number);
-      console.log("Phone Number is Correct");
+      console.log("Phone number is valid");
       console.log(numberValid);
     }
   };

@@ -23,7 +23,7 @@ export const PreferenceNavStack = () => {
     <PreferenceStack.Navigator initialRouteName="Main"  screenOptions={({route})=>({
       headerTitleAlign:"center",
       
-      headerTitle: () => <MiddleHeader name={t(`Preference.Names.${route.name}`)} />,
+      headerTitle: () => <MiddleHeader name={t(`Header.${route.name}`)} />,
       headerTitleStyle: {
         fontSize: FONT_SIZE_STANDARD_LARGE,
         
@@ -37,11 +37,11 @@ export const PreferenceNavStack = () => {
       
       
     })} >
-      <PreferenceStack.Screen name="Main" component={PreferenceMainScreen}/>
+      <PreferenceStack.Screen name="PreferenceMain" component={PreferenceMainScreen}/>
       <PreferenceStack.Screen name="PreferenceDesign" component={PreferenceDesign} />
       <PreferenceStack.Screen name="PreferenceNotification" component={PreferenceNotification}/>
       <PreferenceStack.Screen name="PreferencePrivacy" component={PreferencePrivacy} />
-      <PreferenceStack.Screen name="PreferenceAccount" component={PreferenceAccount}/>
+      <PreferenceStack.Screen name="PreferenceProfile" component={PreferenceAccount}/>
       <PreferenceStack.Screen name="PreferenceSecurityNavStack" component={PreferenceSecurityNavStack}/>
     </PreferenceStack.Navigator>
   );

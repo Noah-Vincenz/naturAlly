@@ -10,6 +10,7 @@ const DATA = [
     title: "Password",
     icon: "key",
     screen: "PreferenceSecurityPassword",
+    translation:"Password"
   }
 ]
 

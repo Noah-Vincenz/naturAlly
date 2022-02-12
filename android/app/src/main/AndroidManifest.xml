@@ -35,7 +35,7 @@
         <category android:name="android.intent.category.BROWSABLE"/>
 
         <data android:scheme="com.naturally"/>
-        <data android:scheme="com.naturally.auth"/><!-- TODO: currently using the scheme of Jakob has to be changed later to company-->
+        <data android:scheme="com.naturally.auth"/>
 
       </intent-filter>
     </activity>

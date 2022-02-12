@@ -225,11 +225,11 @@
     },
     "Names": {
       "Main": "Preferences",
-      "PreferenceNotification": "Notification",
-      "PreferencePrivacy": "Privacy",
-      "PreferenceSecurityNavStack": "Security",
-      "PreferenceAccount": "Account",
-      "PreferenceDesign": "Design",
+      "Notification": "Notification",
+      "Privacy": "Privacy",
+      "Security": "Security",
+      "Profile": "Profile",
+      "Design": "Design",
       "Password": "Password"
     },
     "Design": {
@@ -246,6 +246,12 @@
     "ESG Profiling": "ESG Profiling",
     "ESG Profiling Outcome": "Your ESG Profile",
     "Risk Profiling": "Risk Profiling",
-    "Risk Profiling Outcome": "Your Risk Profile"
+    "Risk Profiling Outcome": "Your Risk Profile",
+    "PreferenceMain": "Preferences",
+    "PreferenceNotification": "Notification",
+    "PreferencePrivacy": "Privacy",
+    "PreferenceSecurityNavStack": "Security",
+    "PreferenceProfile": "Profile",
+    "PreferenceDesign": "Design"
   }
 }
