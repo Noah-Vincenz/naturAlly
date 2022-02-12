@@ -139,7 +139,7 @@ android {
         versionName "1.0.0"
 
         manifestPlaceholders = [
-            appAuthRedirectScheme: 'com.naturally.auth' //TODO: currently using Jakobs private scheme has to be changed to company Scheme 
+            appAuthRedirectScheme: 'com.naturally.auth' 
         ]
 
     }

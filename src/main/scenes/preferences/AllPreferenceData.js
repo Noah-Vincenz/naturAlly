@@ -26,8 +26,8 @@ export const AllPreferenceData=[
     },
     {
         key: "Account",
-        translation: "Account",
-        pageName: "PreferenceAccount",
+        translation: "Profile",
+        pageName: "PreferenceProfile",
         parent: null
     },
 

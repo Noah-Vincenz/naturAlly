@@ -39,13 +39,13 @@ export const FinancesNavStack = ({route}) => {
       <FinancesStack.Screen
         name="Finances"
         component={AccountsScreen}
-        options={{
+       /* options={{
           style: {
             backgroundColor: "#CE4418",
             paddingBottom: 3,
           },
           
-        }}
+        }}*/
       />
       <FinancesStack.Screen
         name="Add Account"
