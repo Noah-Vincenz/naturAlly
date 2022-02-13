@@ -22,7 +22,7 @@ export const LandingNavStack = () => {
         />
         
       <LandingStack.Screen
-          name="ForgotPasswordScreen"
+          name="Forgot Password"
           component={ForgotPasswordScreen}
           options={{
             title: '',

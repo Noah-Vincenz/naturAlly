@@ -1,6 +1,6 @@
 import i18n from "i18next";
 import { useState } from "react";
-import { initReactI18next  } from "react-i18next";
+import { initReactI18next } from "react-i18next";
 import { de } from "../languages/export";
 import { en } from "../languages/export";
 import { Platform, NativeModules, Dimensions } from "react-native";
@@ -23,7 +23,7 @@ const detector = {
 };
 
 const resources = {
-  en_US: {
+  en_GB: {
     translation: en,
   },
   de_DE: {
@@ -37,18 +37,16 @@ i18n
   .use(detector)
   .init(
     {
-
       compatibilityJSON: "v3", //TODO: currently only supporting Json v3 otherwise intl issues with plurals maybe change it later to v4
 
       resources,
-      fallbackLng: "en_US",
-      
+      fallbackLng: "en_GB",
 
       interpolation: {
         escapeValue: false,
       },
       detection: true,
-      returnObjects: true
+      returnObjects: true,
     },
     (err, t) => {
       if (err) return console.log("something went wrong loading", err);
