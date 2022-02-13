@@ -94,7 +94,7 @@ export function SignInScreen({ navigation }) {
           </View>
           <View style={styles.forgotPasswordContainer}>
             <TouchableOpacity onPress={()=>{
-              navigation.navigate("ForgotPasswordScreen")
+              navigation.navigate("Forgot Password")
             }}>
               <Text style={styles.forgotButtonText}>
                 {t("Login.ForgotPassword")}
