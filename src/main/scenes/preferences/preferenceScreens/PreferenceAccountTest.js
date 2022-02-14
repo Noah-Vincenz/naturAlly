@@ -8,7 +8,7 @@ import { Icon } from "react-native-elements/dist/icons/Icon";
 /*
 Preference scenes are not final -> mostly just demo -> Perference strukture will be planed out later
 */
-const LANGUAGE = [
+const LANGUAGES = [
   {
     key: "DE",
     language: "de_DE",
@@ -28,7 +28,7 @@ export const PreferenceAccountTest = () => {
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
   };
-  const [languages, updateLanguages] = useState(LANGUAGE);
+  const [languages, updateLanguages] = useState(LANGUAGES);
   const onLanguageClick = (language) => {
     let updatedState = languages.map((it) =>
       it.key === language.key
