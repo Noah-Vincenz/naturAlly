@@ -5,6 +5,9 @@ import { useTranslation } from "react-i18next";
 import i18n from "../../../util/i18n.config";
 import { Icon } from "react-native-elements/dist/icons/Icon";
 
+/*
+Preference scenes are not final -> mostly just demo -> Perference strukture will be planed out later
+*/
 const LANGUAGE = [
   {
     key: "DE",
@@ -18,7 +21,7 @@ const LANGUAGE = [
   },
 ];
 
-export const PreferenceAccount = () => {
+export const PreferenceAccountTest = () => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const { t } = useTranslation();

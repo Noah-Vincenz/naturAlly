@@ -7,6 +7,10 @@ import { View, StyleSheet, TouchableOpacity, Text } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Icon } from "react-native-elements/dist/icons/Icon";
 import { setAsyncStorage, getAsyncStorage } from "../../../util/StorageHelper";
+
+/*
+Preference scenes are not final -> mostly just demo -> Perference strukture will be planed out later
+*/
 const THEMES = [
   {
     key: "Dark",
@@ -21,29 +25,29 @@ const THEMES = [
   },
 ];
 
-export const PreferenceDesign = () => {
+export const PreferenceDesignTest = () => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const dispatchTheme = useDispatch();
   const styles = getStyles(theme);
   const [themes, setThemes] = useState(THEMES);
   const { t } = useTranslation();
 
-  const onChangeTheme  = async(item) => {
+  const onChangeTheme = async (item) => {
     let updatedState = themes.map((it) =>
       it.key === item.key
         ? { ...it, selected: true }
         : { ...it, selected: false }
     );
     setThemes(updatedState);
-  
-    if(item.key === "Dark"){
-      dispatchTheme(switchTheme(DarkTheme))
-      setAsyncStorage("themeMode", "Dark")
-    }else if(item.key === "Light"){
-      dispatchTheme( switchTheme(LightTheme))
-      setAsyncStorage("themeMode", "Light")
+
+    if (item.key === "Dark") {
+      dispatchTheme(switchTheme(DarkTheme));
+      setAsyncStorage("themeMode", "Dark");
+    } else if (item.key === "Light") {
+      dispatchTheme(switchTheme(LightTheme));
+      setAsyncStorage("themeMode", "Light");
     }
-      console.log(theme);
+    console.log(theme);
   };
 
   const onLoad = () => {

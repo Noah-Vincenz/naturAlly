@@ -10,13 +10,13 @@
     "addBTN": "Konto hinzufügen"
   },
   "Impact": {
-    "header": "Has to be added" 
+    "header": "Has to be added"
   },
   "Goals": {
-    "header": "Has to be added" 
+    "header": "Has to be added"
   },
   "Docs": {
-    "header": "Has to be added" 
+    "header": "Has to be added"
   },
   "Drawer": {
     "Profile": "Profil",
@@ -249,11 +249,10 @@
     "Risk Profiling": "Risiko Profilierung",
     "Risk Profiling Outcome": "Dein Risiko Profil",
     "PreferenceMain": "Einstellungen",
-    "PreferenceNotification": "Benachrichtigungen",
-    "PreferencePrivacy": "Privatsphäre",
-    "PreferenceSecurityNavStack": "Sicherheit",
+    "PreferenceNotificationTest": "Benachrichtigungen",
+    "PreferencePrivacyTest": "Privatsphäre",
+    "PreferenceSecurityTestNavStack": "Sicherheit",
     "PreferenceProfile": "Profil",
-    "PreferenceDesign": "Design"
-    
+    "PreferenceDesignTest": "Design"
   }
 }
