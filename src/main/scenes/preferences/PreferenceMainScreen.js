@@ -35,41 +35,44 @@ import { useSelector, useDispatch } from "react-redux";
 import { Icon } from "react-native-elements/dist/icons/Icon";
 import { AllPreferenceData } from "./AllPreferenceData";
 
+/*
+Preference scenes are not final -> mostly just demo -> Perference strukture will be planed out later
+*/
 const DATA = [
   {
     key: "1",
-    title: "PreferenceNotification",
+    title: "PreferenceNotificationTest",
     icon: "bell",
-    screen: "PreferenceNotification",
-    translation: "Notification"
+    screen: "PreferenceNotificationTest",
+    translation: "Notification",
   },
   {
     key: "2",
-    title: "PreferencePrivacy",
+    title: "PreferencePrivacyTest",
     icon: "user-secret",
-    screen: "PreferencePrivacy",
-    translation: "Privacy"
+    screen: "PreferencePrivacyTest",
+    translation: "Privacy",
   },
   {
     key: "3",
-    title: "PreferenceSecurityNavStack",
+    title: "PreferenceSecurityTestNavStack",
     icon: "shield-alt",
-    screen: "PreferenceSecurityNavStack",
-    translation: "Security"
+    screen: "PreferenceSecurityTestNavStack",
+    translation: "Security",
   },
   {
     key: "4",
     title: "PreferenceProfile",
     icon: "user-alt",
     screen: "PreferenceProfile",
-    translation: "Profile"
+    translation: "Profile",
   },
   {
     key: "5",
-    title: "PreferenceDesign",
+    title: "PreferenceDesignTest",
     icon: "swatchbook",
-    screen: "PreferenceDesign",
-    translation: "Design"
+    screen: "PreferenceDesignTest",
+    translation: "Design",
   },
 ];
 
@@ -84,7 +87,7 @@ export function PreferenceMainScreen({ navigation }) {
     useState(AllPreferenceData);
   useEffect(() => {
     console.log("loaded");
-  }, [])
+  }, []);
   const searchUser = (text) => {
     console.log(text);
 
@@ -99,22 +102,26 @@ export function PreferenceMainScreen({ navigation }) {
           .includes(text.toLowerCase())
       ) {
         itemPositionTuple.push(it) &&
-          itemPositionTuple.push(t(`Preference.Names.${it.translation}`).toLowerCase().indexOf(text.toLowerCase()));
+          itemPositionTuple.push(
+            t(`Preference.Names.${it.translation}`)
+              .toLowerCase()
+              .indexOf(text.toLowerCase())
+          );
         arrayToSort.push(itemPositionTuple);
       }
     });
-   
- 
-    arrayToSort.sort(function(a,b){ return a[1]-b[1]})
+
+    arrayToSort.sort(function (a, b) {
+      return a[1] - b[1];
+    });
     console.log(arrayToSort);
     var sortedArray = [];
     arrayToSort.forEach((it) => {
       sortedArray.push(it[0]);
     });
-   // console.log(sortedArray);
+    // console.log(sortedArray);
     setFilteredPreference(sortedArray);
   };
-  
 
   const navigateToScreen = (item) => {
     item.parent === null
@@ -183,8 +190,7 @@ const getStyles = (theme) =>
     icon: {
       marginRight: "5%",
     },
-    textInput :{
-      color: theme.PRIMARY_TEXT_COLOR
-    }
-    
+    textInput: {
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
   });

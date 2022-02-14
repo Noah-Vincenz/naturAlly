@@ -248,10 +248,10 @@
     "Risk Profiling": "Risk Profiling",
     "Risk Profiling Outcome": "Your Risk Profile",
     "PreferenceMain": "Preferences",
-    "PreferenceNotification": "Notification",
-    "PreferencePrivacy": "Privacy",
-    "PreferenceSecurityNavStack": "Security",
+    "PreferenceNotificationTest": "Notification",
+    "PreferencePrivacyTest": "Privacy",
+    "PreferenceSecurityTestNavStack": "Security",
     "PreferenceProfile": "Profile",
-    "PreferenceDesign": "Design"
+    "PreferenceDesignTest": "Design"
   }
 }
