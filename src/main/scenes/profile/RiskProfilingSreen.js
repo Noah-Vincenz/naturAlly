@@ -7,6 +7,7 @@ import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons'
 import { Table, Row, Rows } from 'react-native-table-component';
 import { questionFiveOptions, questionFourOptions, questionOneOptions, questionSevenOptions, questionSixOptions, questionThreeOptions, questionTwoOptions } from './util/RiskProfilingQuestionsData';
 import { useTranslation } from 'react-i18next';
+import { useSelector,useDispatch } from 'react-redux';
 
 export function RiskProfilingScreen({ navigation }) {
   const [riskToleranceDisabled, setRiskToleranceDisabled] = useState(true);
@@ -28,6 +29,8 @@ export function RiskProfilingScreen({ navigation }) {
   const [timeHorizonScore, setTimeHorizonScore] =  useState(null);
   const [riskToleranceScore, setRiskToleranceScore] =  useState(null);
   const { t } = useTranslation();
+  const theme = useSelector((state) => state.ThemeReducer.theme)
+  const styles = getStyles(theme)
   const tableHead = ['Selection', 'Average Annual Return', 'Best-case', 'Worst-case'];
   const tableData = [
     [<TableRadioButton
@@ -188,7 +191,7 @@ export function RiskProfilingScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles =(theme)=> StyleSheet.create({
   container: {
     padding: '2%',
     paddingTop: 0
@@ -196,53 +199,58 @@ const styles = StyleSheet.create({
   questionText: {
     fontSize: FONT_SIZE_STANDARD_SMALL,
     marginTop: '4%',
-    marginBottom: '2%'
+    marginBottom: '2%',
+    color: theme.PRIMARY_TEXT_COLOR
   },
   noteText: {
     fontSize: FONT_SIZE_STANDARD_SMALL,
     marginBottom: '2%',
-    color: GREY_DARK
+    color: theme.SECONDARY_TEXT_COLOR
   },
   tableBorder: {
     borderWidth: 0.5, 
-    borderColor: GREY_DARK
+    borderColor: theme.PRIMARY_BORDER_COLOR
   },
   tableHead: { 
   },
   tableHeadText: {
     fontSize: FONT_SIZE_STANDARD_SMALL,
     alignSelf: 'center',
-    margin: '2%'
+    margin: '2%',
+    color: theme.PRIMARY_TEXT_COLOR
   },
   tableRowText: {
     fontSize: FONT_SIZE_SMALL,
-    alignSelf: 'center'
+    alignSelf: 'center',
+    color: theme.PRIMARY_TEXT_COLOR
   },
   radioButton: {
-    backgroundColor: GREY_EXTRA_DARK
+    backgroundColor: theme.SECONDARY_BACKGROUND_COLOR
   },
   doneButtonEnabled: {
     alignSelf: 'center',
     width: '60%',
     padding: '1.5%',
     borderRadius: 10,
-    marginVertical: '4%'
+    marginVertical: '4%',
+    backgroundColor: theme.PRIMARY_BUTTON_COLOR
   },
   doneButtonDisabled: {
     alignSelf: 'center',
     width: '60%',
     padding: '1.5%',
-    backgroundColor: GREY_EXTRA_DARK,
+    backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
     borderRadius: 10,
     marginVertical: '4%',
   },
   doneButtonEnabledText: {
     textAlign: 'center',
     fontSize: FONT_SIZE_HEADING,
-    color: DARK_BACKGROUND
+    color: theme.BUTTON_TEXT_COLOR
   },
   doneButtonDisabledText: {
     textAlign: 'center',
-    fontSize: FONT_SIZE_HEADING
+    fontSize: FONT_SIZE_HEADING,
+    color: theme.BUTTON_TEXT_COLOR
   }
 });

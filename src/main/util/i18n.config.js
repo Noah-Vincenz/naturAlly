@@ -23,7 +23,7 @@ const detector = {
 };
 
 const resources = {
-  en_US: {
+  en_GB: {
     translation: en,
   },
   de_DE: {
@@ -32,18 +32,21 @@ const resources = {
 };
 
 i18n
+
   .use(initReactI18next)
   .use(detector)
   .init(
     {
-      compatibilityJSON: "v3",
+      compatibilityJSON: "v3", //TODO: currently only supporting Json v3 otherwise intl issues with plurals maybe change it later to v4
+
       resources,
-      fallbackLng: "en_US",
+      fallbackLng: "en_GB",
 
       interpolation: {
         escapeValue: false,
       },
       detection: true,
+      returnObjects: true,
     },
     (err, t) => {
       if (err) return console.log("something went wrong loading", err);
