@@ -2,7 +2,7 @@ import React from "react";
 import { Provider } from "react-redux";
 import { createStore, applyMiddleware, combineReducers } from "redux";
 import thunk from "redux-thunk";
-import { ThemeReducer } from "./src/main/util/reducer/ThemeReducer";
+import { ThemeReducer } from "./src/main/util/theme/ThemeReducer";
 
 import App from "./App";
 
