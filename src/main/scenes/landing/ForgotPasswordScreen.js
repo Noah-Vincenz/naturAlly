@@ -49,7 +49,9 @@ export function ForgotPasswordScreen({ navigation }) {
   const [numberValid, setNumberValid] = useState(false);
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-
+  const resetTypePhone = "Phone";
+  const resetTypeMail = "Mail";
+  
   const validateMail = (mail) => {
     let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;
     if (reg.test(mail) === false) {
@@ -84,7 +86,7 @@ export function ForgotPasswordScreen({ navigation }) {
         <Text style={styles.h1}>{t("ForgotPassword.h1")}</Text>
         <Text style={styles.h2}>{t("ForgotPassword.h2")}</Text>
       </View>
-      {resetType === "Mail" ? (
+      {resetType === resetTypeMail ? (
         <View style={styles.textInputView}>
           <View style={styles.textInputBorder}>
             <TextInput
@@ -167,12 +169,12 @@ export function ForgotPasswordScreen({ navigation }) {
         <Text style={styles.lineText}>Or</Text>
         <View style={styles.lineView} />
       </View>
-      {resetType == "Mail" ? (
+      {resetType == resetTypeMail ? (
         <View>
           <TouchableOpacity
             style={styles.phoneResetView}
             onPress={() => {
-              setResetType("Phone");
+              setResetType(resetTypePhone);
             }}
           >
             <Text style={styles.phoneResetText}>
@@ -185,7 +187,7 @@ export function ForgotPasswordScreen({ navigation }) {
           <TouchableOpacity
             style={styles.phoneResetView}
             onPress={() => {
-              setResetType("Mail");
+              setResetType(resetTypeMail);
             }}
           >
             <Text style={styles.phoneResetText}>

@@ -14,8 +14,11 @@ import {
   PRIMARY_ORANGE_LIGHT
 } from "../../resources/styles/colours";
 
+const DARK = "Dark"
+const LIGHT = "Light"
+
 export const DarkTheme = {
-  mode: "Dark",
+  mode: DARK,
   BLACK: BLACK,
   WHITE: WHITE,
   ORANGE:PRIMARY_ORANGE_DARK,
@@ -56,7 +59,7 @@ export const DarkTheme = {
   
 };
 export const LightTheme = {
-  mode: "Light",
+  mode: LIGHT,
   BLACK: BLACK,
   WHITE: WHITE,
   ORANGE: PRIMARY_ORANGE_LIGHT,

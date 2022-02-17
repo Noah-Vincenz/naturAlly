@@ -1,5 +1,5 @@
-import { DarkTheme, LightTheme } from "../theme/Themes";
-import { SWITCH_THEME } from "../theme/ThemeAction";
+import { DarkTheme, LightTheme } from "./Themes";
+import { SWITCH_THEME } from "./ThemeAction";
 
 export const ThemeReducer = (state = initialState, action) => {
   switch (action.type) {
