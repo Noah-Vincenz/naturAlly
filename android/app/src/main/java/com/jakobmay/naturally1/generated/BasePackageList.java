@@ -1,4 +1,4 @@
-package com.jakobmay.naturally1.generated;
+package com.naturally.generated;
 
 import java.util.Arrays;
 import java.util.List;

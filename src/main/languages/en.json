@@ -1,15 +1,23 @@
 {
+  "Language": "EN",
   "Home": {
     "header": "Home",
     "post": "Share with your Network!",
     "postBTN": "Share"
   },
   "Finances": {
+    "header": "Finances",
     "addBTN": "Add Account"
   },
-  "Impact": {},
-  "Goals": {},
-  "Docs": {},
+  "Impact": {
+    "header": "Has to be added"
+  },
+  "Goals": {
+    "header": "Has to be added"
+  },
+  "Docs": {
+    "header": "Has to be added"
+  },
   "Drawer": {
     "Profile": "Profile",
     "Management": "Management",
@@ -20,6 +28,7 @@
     "Copy": "Copy People"
   },
   "Profile": {
+    "header": "Your Profile",
     "Risk": {
       "header": "Risk Profile",
 
@@ -157,7 +166,7 @@
         "points": "Points:",
         "rendite": "WOW, impressive! Change is your top priority. With your investments, you ensure the greatest possible impact that you could have with naturAlly. Achieving the 17 UN Sustainable Development Goals (SDGs) is a top priority to you, and you place particular emphasis on the BLI and BLUB sectors. An impressive ESG profile, keep it up! Together we create change!",
         "ausschluss": "Convincing! You make an important contribution to change. You place a high priority on high impact and achieving the 17 UN Sustainable Development Goals. The BLI and BLUB sectors in particularly stand out in your ESG profile according to the survey. Keep up the good work, together we can create change!",
-        "success": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
+        "erfolg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
         "standard": "Welcome! You are part of a movement towards a more sustainable future. We are very happy that you are part of it. Even if you place relatively little value on individual assets, you are an important part of our movement. Your money is part of the path to a more sustainable future."
       },
       "ESGProfileMeaning": {
@@ -200,5 +209,49 @@
     "SignInBTN": "Sign In",
     "SignUpBTN": "Sign Up",
     "LoginError": ""
+  },
+  "ForgotPassword": {
+    "h1": "You forgot your password?",
+    "h2": "No worries let's reset it!",
+    "MailPlaceholder": "Enter your email",
+    "PhonePlaceholder": "Enter your phone number",
+    "ResetButton": "Reset password now",
+    "ViaPhone": "Reset via phone number",
+    "ViaEmail": "Reset via email"
+  },
+  "Preference": {
+    "Main": {
+      "Search": "search"
+    },
+    "Names": {
+      "Main": "Preferences",
+      "Notification": "Notification",
+      "Privacy": "Privacy",
+      "Security": "Security",
+      "Profile": "Profile",
+      "Design": "Design",
+      "Password": "Password"
+    },
+    "Design": {
+      "Dark": "Dark Theme",
+      "Light": "Light Theme"
+    },
+    "Language": {
+      "DE": "Deutsch",
+      "EN": "English"
+    }
+  },
+
+  "Header": {
+    "ESG Profiling": "ESG Profiling",
+    "ESG Profiling Outcome": "Your ESG Profile",
+    "Risk Profiling": "Risk Profiling",
+    "Risk Profiling Outcome": "Your Risk Profile",
+    "PreferenceMain": "Preferences",
+    "PreferenceNotificationTest": "Notification",
+    "PreferencePrivacyTest": "Privacy",
+    "PreferenceSecurityTestNavStack": "Security",
+    "PreferenceProfile": "Profile",
+    "PreferenceDesignTest": "Design"
   }
 }
