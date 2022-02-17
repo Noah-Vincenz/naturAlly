@@ -6,22 +6,25 @@ import { WHITE, WHITE_DARK, GREY_EXTRA_LIGHT } from "../resources/styles/colours
 import { FONT_SIZE_STANDARD_SMALL } from "../resources/styles/typography";
 import { categories } from '../scenes/profile/util/EsgProfilingQuestionsData';
 import { useTranslation } from "react-i18next";
+import { useSelector,useDispatch } from 'react-redux';
 
-const defaultColours = {
-    [categories.WOHLSTAND_GESUNDHEIT]: '#4d9f39', // GREEN TARGETS
-    [categories.UMWELT_PLANET]: '#397a41', // GREEN PROFILE
-    [categories.WASSER_MEER]: '#0d8ac9', // BLUE COMMUNICATION
-    [categories.ERNAEHRUNG_LANDWIRTSCHAFT]: '#1a486a', // BLUE DOCUMENTS
-    [categories.LEADERSHIP_SUSTAINABILITY]: '#a01641', // RED FINANCE
-    [categories.INNOVATION_TECHNOLOGIE]: '#fe6925', // ORANGE RISK
-    [categories.ENERGIE_WENDE]: '#f9c100', // YELLOW SCORE
-    [categories.ROHSTOFFE_RESOURCEN]: '#c18d28', // GOLD IMPACT
-    [categories.VERANTWORTUNGSBEWUSSTSEIN]: '#105c4f' // GREEN_HOME
-  };
 
 export const PortfolioCustomPieChart = ({ data, colours, accessor, absolute }) => {
     const [isLoading, setLoading] = useState(true);
     const { t } = useTranslation();
+    const theme = useSelector((state) => state.ThemeReducer.theme)
+    const styles = getStyles(theme)
+    const defaultColours = {
+        [categories.WOHLSTAND_GESUNDHEIT]: theme.PRIMARY_GREEN, // GREEN TARGETS
+        [categories.UMWELT_PLANET]: theme.SECONDERY_GREEN, // GREEN PROFILE
+        [categories.WASSER_MEER]: theme.PRIMARY_BLUE, // BLUE COMMUNICATION
+        [categories.ERNAEHRUNG_LANDWIRTSCHAFT]: theme.SECONDARY_BLUE, // BLUE DOCUMENTS
+        [categories.LEADERSHIP_SUSTAINABILITY]: theme.PRIMARY_RED, // RED FINANCE
+        [categories.INNOVATION_TECHNOLOGIE]: theme.ORANGE, // ORANGE RISK
+        [categories.ENERGIE_WENDE]: theme.PRIMARY_YELLOW, // YELLOW SCORE
+        [categories.ROHSTOFFE_RESOURCEN]: theme.SECONDARY_YELLOW, // GOLD IMPACT
+        [categories.VERANTWORTUNGSBEWUSSTSEIN]: theme.TERTIARY_GREEN // GREEN_HOME
+      };
     
     if (colours == null) {
         colours = defaultColours;
@@ -90,7 +93,7 @@ export const PortfolioCustomPieChart = ({ data, colours, accessor, absolute }) =
     );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (theme)=> StyleSheet.create({
     mainContainer: {
         alignSelf: 'center'
     },
@@ -101,6 +104,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
     },
     legendItemValue: { 
+        color: theme.PRIMARY_TEXT_COLOR,
         fontSize: FONT_SIZE_STANDARD_SMALL
     },
 });

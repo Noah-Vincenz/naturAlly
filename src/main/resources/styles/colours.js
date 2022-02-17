@@ -1,6 +1,7 @@
 export const BLACK = '#000000'
 export const WHITE = '#FFFFFF'
-
+export const PRIMARY_ORANGE_DARK = "#FF7035";
+export const PRIMARY_ORANGE_LIGHT = "#CA3F00";
 // DARK MODE
 // our home color background - from dark to light
 // export const DARK_BACKGROUND_0 = '#003329' // GREEN_HOME_DARK ish w 900
@@ -42,9 +43,9 @@ export const NEON_TURQUOISE = '#03DAC5' // used for header buttons
 export const WHITE_DARK = '#F7F7F7' // highest emphasis text items
 // grey
 export const GREY_EXTRA_LIGHT = '#f3f3f3' // high emphasis text items
-export const GREY_LIGHT = '#e6e6e6' // medium emphasis text items
-export const GREY_MEDIUM = '#cacaca' // medium low emphasis text items
-export const GREY_DARK = '#8a8a8a' // low emphasis text items
+export const GREY_LIGHT = '#F7F7F7' // medium emphasis text items
+export const GREY_MEDIUM = '#c4c4c4' // medium low emphasis text items
+export const GREY_DARK = '#4f4f4f' // low emphasis text items
 export const GREY_EXTRA_DARK = '#404040' // lowest emphasis text items -- disabled
 // export const GREY_EXTRA_DARK_1 = '#272727' // = DARK_BACKGROUND
 export const GREY_EXTRA_DARK_2 = '#121212' // almost black
