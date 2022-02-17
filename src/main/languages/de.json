@@ -1,15 +1,23 @@
 {
+  "Language": "DE",
   "Home": {
     "header": "Home",
     "post": "Was willst du teilen?",
     "postBTN": "Teilen"
   },
   "Finances": {
+    "header": "Finanzen",
     "addBTN": "Konto hinzufügen"
   },
-  "Impact": {},
-  "Goals": {},
-  "Docs": {},
+  "Impact": {
+    "header": "Has to be added"
+  },
+  "Goals": {
+    "header": "Has to be added"
+  },
+  "Docs": {
+    "header": "Has to be added"
+  },
   "Drawer": {
     "Profile": "Profil",
     "Management": "Management",
@@ -20,6 +28,7 @@
     "Copy": "Leute kopieren"
   },
   "Profile": {
+    "header": "Dein Profil",
     "Risk": {
       "header": "Risiko Profil",
 
@@ -201,5 +210,49 @@
     "SignInBTN": "Log In",
     "SignUpBTN": "Anmelden",
     "LoginError": ""
+  },
+
+  "ForgotPassword": {
+    "h1": "Du hast dein Passwort vergessen?",
+    "h2": "Kein Problem wir Resetten es!",
+    "MailPlaceholder": "Gib deine E-Mail ein",
+    "PhonePlaceholder": "Gib deine Telefonnummer ein",
+    "ResetButton": "Password zurücksetzten",
+    "ViaPhone": "Reset via Telefonnummer",
+    "ViaEmail": "Reset via E-Mail"
+  },
+  "Preference": {
+    "Main": {
+      "Search": "suchen"
+    },
+    "Names": {
+      "Main": "Einstellungen",
+      "Notification": "Benachrichtigungen",
+      "Privacy": "Privatsphäre",
+      "Security": "Sicherheit",
+      "Profile": "Profil",
+      "Design": "Design",
+      "Password": "Passwort"
+    },
+    "Design": {
+      "Dark": "Dunkel Thema",
+      "Light": "Helles Thema"
+    },
+    "Language": {
+      "DE": "Deutsch",
+      "EN": "English"
+    }
+  },
+  "Header": {
+    "ESG Profiling": "ESG Profilierung",
+    "ESG Profiling Outcome": "Dein ESG Profil",
+    "Risk Profiling": "Risiko Profilierung",
+    "Risk Profiling Outcome": "Dein Risiko Profil",
+    "PreferenceMain": "Einstellungen",
+    "PreferenceNotificationTest": "Benachrichtigungen",
+    "PreferencePrivacyTest": "Privatsphäre",
+    "PreferenceSecurityTestNavStack": "Sicherheit",
+    "PreferenceProfile": "Profil",
+    "PreferenceDesignTest": "Design"
   }
 }

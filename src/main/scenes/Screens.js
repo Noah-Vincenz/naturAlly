@@ -30,7 +30,9 @@ import { ImpactScreen } from './impact/ImpactScreen';
 import { GoalsNavStack } from './goals/navigators/GoalsNavStack';
 import { DocsNavStack } from './docs/navigators/DocsNavStack';
 import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
+import { PreferenceNavStack } from './preferences/PreferenceNavStack';
 import { useTranslation } from 'react-i18next';
+import { useSelector,useDispatch } from 'react-redux';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -39,6 +41,7 @@ const Drawer = createDrawerNavigator();
 export function ScreensTabNavigator() {
   return (
     <Tab.Navigator initialRouteName='Home'
+      
       screenOptions={({ route }) => ({
         tabBarLabel:() => {return null},
         tabBarIcon: ({ focused, color, size }) => {
@@ -56,6 +59,8 @@ export function ScreensTabNavigator() {
           }
           return <Image source={iconName} style={styles.tabIconImg}/>;
         },
+        
+      
       })}
     >
       <Tab.Screen name="Home" component={HomeNavStack}/>
@@ -70,8 +75,10 @@ export function ScreensTabNavigator() {
 export function MyDrawer() {
   const { signOut } = useContext(MyContext);
   const { t } = useTranslation();
+  const theme = useSelector((state) => state.ThemeReducer.theme)
   return (
     <Drawer.Navigator 
+    
       initialRouteName="Management" 
       // openByDefault
       // drawerType={'back'} // or 'permanent' -- back pushes outer contents to side
@@ -81,13 +88,20 @@ export function MyDrawer() {
         return (
           <DrawerContentScrollView {...props}>
             <View style={styles.logoView}>
+              {theme.mode ==="dark"?
               <Image
                 source={require('resources/img/naturAlly-logo-dark.png')}
                 style={styles.logoImg}
               />
+              :
+              <Image
+                source={require('resources/img/naturAlly-logo-light.png')}
+                style={styles.logoImg}
+              />
+        }
             </View>
             <DrawerItemList {...props} />
-            <DrawerItem label="Watchlist"/>
+            <DrawerItem label="Watchlist" />
             <DrawerItem label="Discover"/>
             <DrawerItem label="Groups"/>
             <DrawerItem label="Events"/>
@@ -100,8 +114,10 @@ export function MyDrawer() {
       <Drawer.Screen name="Profile" component={ProfileNavStack} options={{ 
         headerShown: false,
         drawerLabel: t("Drawer.Profile")
+        
       }}/>
       <Drawer.Screen name="Management" component={ScreensTabNavigator} options={{ drawerLabel: t("Drawer.Management") }}/>
+      <Drawer.Screen name="Preferences" component={PreferenceNavStack}/>
     </Drawer.Navigator>
   );
 }
@@ -122,7 +138,7 @@ const styles = StyleSheet.create({
     width: 40
   },
   tabIconImg: {
-    marginTop: '2%',
+    marginVertical: '5%',
     flex: 1,
     resizeMode: 'contain',
   }
