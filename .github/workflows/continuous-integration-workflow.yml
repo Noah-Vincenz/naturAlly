@@ -1,5 +1,9 @@
 name: Continuous Integration
-on: [push]                      # Will make the workflow run every time you push to any branch
+on: 
+  push:
+    branches: main # Will make the workflow run every time you push to main branch
+  pull_request:
+    branches: main # Will make the workflow run every time you make a PR to main branch
 
 jobs:
   build:
@@ -7,3 +11,10 @@ jobs:
     runs-on: ubuntu-latest      # Sets the build environment a machine with the latest Ubuntu installed
     steps:
     - uses: actions/checkout@v2 # Adds a step to checkout the repository code
+    
+    - name: Hello world before       # Name of step
+      run: echo 'Hello world before' # Command to run
+    - name: Install Node Dependencies
+      run: npm install
+    - name: Hello world after      # Name of step
+      run: echo 'Hello world after' # Command to run
