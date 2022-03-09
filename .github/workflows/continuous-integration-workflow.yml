@@ -12,9 +12,11 @@ jobs:
     steps:
     - uses: actions/checkout@v2 # Adds a step to checkout the repository code
     
-    - name: Hello world before       # Name of step
-      run: echo 'Hello world before' # Command to run
+    - name: Hello world before       
+      run: echo 'Hello world before' 
     - name: Install Node Dependencies
       run: npm install
-    - name: Hello world after      # Name of step
-      run: echo 'Hello world after' # Command to run
+    - name: Hello world after      
+      run: echo 'Hello world after'
+    - name: Run Tests
+      run: npm test
