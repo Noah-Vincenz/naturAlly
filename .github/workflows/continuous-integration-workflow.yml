@@ -5,6 +5,9 @@ on:
   pull_request:
     branches: main # Will make the workflow run every time you make a PR to main branch
 
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
 jobs:
   build:
     name: Build and test
@@ -20,3 +23,7 @@ jobs:
       run: echo 'Hello world after'
     - name: Run Tests
       run: npm test
+    - name: Hello world final      
+      run: 
+        echo Hello world
+        echo finally
