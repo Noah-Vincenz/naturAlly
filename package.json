@@ -1,0 +1,60 @@
+{
+  "name": "naturally",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "start": "react-native start",
+    "test": "jest",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "latest",
+    "@react-native-community/datetimepicker": "latest",
+    "@react-native-community/masked-view": "latest",
+    "@react-navigation/bottom-tabs": "^6.2.0",
+    "@react-navigation/drawer": "^5.12.5",
+    "@react-navigation/native": "^5.9.2",
+    "@react-navigation/stack": "^5.14.1",
+    "axios": "latest",
+    "i18next": "latest",
+    "moment": "latest",
+    "react": "17.0.2",
+    "react-dom": "latest",
+    "react-i18next": "latest",
+    "react-native": "^0.67.3",
+    "react-native-chart-kit": "latest",
+    "react-native-collapsible": "latest",
+    "react-native-dropdown-picker": "latest",
+    "react-native-elements": "latest",
+    "react-native-gesture-handler": "^2.3.2",
+    "react-native-global-props": "latest",
+    "react-native-reanimated": "^2.3.0",
+    "react-native-safe-area-context": "latest",
+    "react-native-screens": "latest",
+    "react-native-svg": "latest",
+    "react-native-table-component": "latest",
+    "react-native-web": "latest",
+    "react-redux": "latest",
+    "redux": "latest",
+    "redux-thunk": "latest",
+    "uuid": "^8.3.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.9",
+    "@babel/runtime": "^7.12.5",
+    "@react-native-community/eslint-config": "^2.0.0",
+    "babel-jest": "^26.6.3",
+    "babel-plugin-module-resolver": "latest",
+    "babel-plugin-transform-class-properties": "latest",
+    "babel-plugin-transform-inline-environment-variables": "latest",
+    "eslint": "7.14.0",
+    "jest": "^26.6.3",
+    "metro-react-native-babel-preset": "^0.66.2",
+    "react-test-renderer": "17.0.2"
+  },
+  "jest": {
+    "preset": "react-native"
+  }
+}
