@@ -65,7 +65,7 @@ const moment = require("moment");
 export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const consumerKey = process.env["CONSUMER_KEY"];
-  const [fontsLoading, setFontsLoading] = useState(false);
+  const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed 
   const [themeLoading, setThemeLoading] = useState(true);
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const dispatchTheme = useDispatch();
@@ -102,7 +102,11 @@ export default App = () => {
           dispatch({ type: "NOT_LOADING" });
         }
       );
-    };*/
+    };
+    
+    TODO: needs to be changes to smth else than expo
+    
+    */
 
     const loadTheme = async () => {
       getAsyncStorage("themeMode").then((currentThemeMode) => {

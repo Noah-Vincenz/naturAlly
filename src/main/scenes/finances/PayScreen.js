@@ -8,7 +8,7 @@ import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK, GREEN_HOME_DARK, WHITE, BLACK, GREY
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { RadioButtonWithText } from 'src/model/RadioButtons.js';
-//import Picker from '@gregfrench/react-native-wheel-picker';
+//import Picker from '@gregfrench/react-native-wheel-picker'; TODO: Dont use deprecated -> find smth else
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
 import { DARK_BACKGROUND, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
@@ -192,7 +192,9 @@ export function PayScreen({ route, navigation }) {
                                         <PickerItem label={value} value={i} key={i}/>
                                     ))}
                                 </Picker>
-                                    )*/}
+                                    )  
+                                    TODO: Dont use deprecated -> find smth else
+                                    */}
                             <TouchableOpacity onPress={() => {updateShowDatePicker()}}>
                                 <Text style={styles.inputViewText}>Date of first payment</Text>
                                 <Text style={styles.inputViewTextInput}>{Moment(date).format('DD MMM YYYY')}</Text>
