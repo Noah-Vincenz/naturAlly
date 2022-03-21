@@ -298,7 +298,7 @@ export default App = () => {
         barStyle={theme.mode === "Light" ? "dark-content" : "light-content"}
       />
       <NavigationContainer theme={MyDarkTheme}>
-        <Stack.Navigator headerMode="none">
+        <Stack.Navigator screenOptions={{headerShown: false}}>
           {/*TODO: uncomment once BanksAPI access is reenabled*/}
           {state.isLoading || fontsLoading || themeLoading ? (
             <Stack.Screen name="Splash Screen" component={SplashScreen} />

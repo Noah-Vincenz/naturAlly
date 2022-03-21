@@ -9,7 +9,7 @@ const LandingStack = createStackNavigator();
 // Home Screens
 export const LandingNavStack = () => {
   return (
-    <LandingStack.Navigator initialRouteName="Sign In" headerMode={null}>
+    <LandingStack.Navigator initialRouteName="Sign In" screenOptions={{headerShown: false}}>
       <LandingStack.Screen
           name="Sign In"
           component={SignInScreen}
