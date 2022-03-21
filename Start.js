@@ -18,7 +18,7 @@ const store = createStore(
   applyMiddleware(thunk)
 );
 
-export default Test = () => {
+export default Start = () => {
   return (
     <Provider store={store}>
       <App/>
