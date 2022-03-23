@@ -12,6 +12,5 @@
       }
     ],
     ["transform-inline-environment-variables"],
-    ["rewire"]
   ]
 }

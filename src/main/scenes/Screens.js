@@ -43,6 +43,7 @@ export function ScreensTabNavigator() {
     <Tab.Navigator initialRouteName='Home'
       
       screenOptions={({ route }) => ({
+        headerShown:false,
         tabBarLabel:() => {return null},
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
