@@ -1,18 +1,18 @@
 import React, { useEffect, useState, useMemo, useReducer } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import { SignInScreen } from "src/scenes/SignInScreen.js";
-import { SplashScreen } from "src/scenes/SplashScreen.js";
+import { SignInScreen } from "./src/scenes/SignInScreen.js";
+import { SplashScreen } from "./src/main/scenes/SplashScreen.js";
 import { View, Alert, Button, Text, StatusBar } from "react-native";
-import { State } from "react-native-gesture-handler";
-import { MyContext } from "src/util/Context";
-import { Provider as StoreProvider } from "react-redux";
-import { BanksApiUtils } from "src/util/BanksApiUtils.js";
-import { joinPath, base_url, login } from "src/util/BanksApiUtils";
-import { reducer, initialState } from "src/reducer.js";
+import { MyContext } from "./src/main/util/Context";
+
+import { BanksApiUtils } from "./src/util/BanksApiUtils.js";
+import { joinPath, base_url, login } from "./src/util/BanksApiUtils";
+import { reducer, initialState } from "./src/main/reducer.js";
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getAsyncStorage, setAsyncStorage } from "src/util/StorageHelper.js";
-import { removeAsyncStorage } from "src/util/StorageHelper";
+import { getAsyncStorage, setAsyncStorage } from "./src/main/util/StorageHelper.js";
+import { removeAsyncStorage } from "./src/main/util/StorageHelper";
 import { Screens } from "src/scenes/Screens.js";
 import { ScreensTabNavigator, MyDrawer } from "./src/main/scenes/Screens";
 import {
@@ -23,7 +23,7 @@ import {
   setCustomActivityIndicator,
   setCustomView,
 } from "react-native-global-props";
-import * as Font from "expo-font";
+
 import {
   FONT_SIZE_STANDARD,
   FONT_WEIGHT_REGULAR,
@@ -48,40 +48,32 @@ import {
   ORANGE_RISK_DARK,
 } from "./src/main/resources/styles/colours";
 import "./src/main/util/i18n.config";
-import { authorize } from "react-native-app-auth";
+
 import { LandingNavStack } from "./src/main/scenes/landing/LandingNavStack";
-import { Provider } from "react-redux";
-import { createStore, applyMiddleware, combineReducers } from "redux";
-import thunk from "redux-thunk";
+
 import { ThemeReducer } from "./src/main/util/theme/ThemeReducer";
 import { useSelector, useDispatch } from "react-redux";
 import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
 
+
+
+
 const Stack = createStackNavigator();
 const moment = require("moment");
-//const store = createStore(combineReducers({ThemeReducer}), applyMiddleware(thunk))
 
 export default App = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const consumerKey = process.env["CONSUMER_KEY"];
-  const [fontsLoading, setFontsLoading] = useState(true);
+  const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed 
   const [themeLoading, setThemeLoading] = useState(true);
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const dispatchTheme = useDispatch();
 
-  const config = {
-    //TODO: currently using Jakobs private account for testing -> have to create a company Account
-    //currently using google as OAuth2 Provider can be changed later
-    issuer: "https://accounts.google.com",
-    clientId:
-      "859146213876-19qn1pb3n5u0f655h3tms8uttq8k9pn9.apps.googleusercontent.com",
-    redirectUrl: "com.naturally.auth:/App",
-    scopes: ["openid", "profile", "email"],
-  };
+ 
 
   useEffect(() => {
-    const loadFonts = async () => {
+    /*const loadFonts = async () => {
       Font.loadAsync({ Netto: require("./assets/fonts/nettoPro.ttf") }).then(
         () => {
           const customTextProps = {
@@ -111,6 +103,10 @@ export default App = () => {
         }
       );
     };
+    
+    TODO: needs to be changes to smth else than expo
+    
+    */
 
     const loadTheme = async () => {
       getAsyncStorage("themeMode").then((currentThemeMode) => {
@@ -132,7 +128,7 @@ export default App = () => {
       });
     };
 
-    loadFonts();
+   // loadFonts();
     loadTheme();
 
     // Fetch the token from storage then navigate to our appropriate place
@@ -270,27 +266,11 @@ export default App = () => {
       },
       signInGoogle: async () => {
         try {
-          //TODO: currently using the Google-API Access Token as accesstoken. Probably not a practical solution
-          const result = await authorize(config);
-          const googleAccessToken = result.accessToken;
-          console.log(result);
-
-          // fetch the user Data from the Google API -> TODO: User has to be created in the Database and filled with the provided data
-          fetch(
-            `https://www.googleapis.com/oauth2/v1/userinfo?alt=json&access_token=${result.accessToken}`
-          )
-            .then((response) => response.json())
-            .then((json) => {
-              console.log(
-                `User ${json.name} signed in using his Google Account.`
-              );
-              setAsyncStorage("userToken", googleAccessToken);
-              dispatch({ type: "SIGN_IN_USER", userToken: googleAccessToken });
-            })
-            .catch((error) => {
-              console.error(error);
-            });
-        } catch (error) {
+         
+              setAsyncStorage("userToken", "googleAccessToken");
+              dispatch({ type: "SIGN_IN_USER", userToken: "googleAccessToken" });
+            }
+         catch (error) {
           console.log(error);
         }
       },
@@ -315,14 +295,14 @@ export default App = () => {
   };
 
   return (
-    //<Provider store={store}>
+    
     <MyContext.Provider value={authContext}>
       <StatusBar
         backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
         barStyle={theme.mode === "Light" ? "dark-content" : "light-content"}
       />
       <NavigationContainer theme={MyDarkTheme}>
-        <Stack.Navigator headerMode="none">
+        <Stack.Navigator screenOptions={{headerShown: false}}>
           {/*TODO: uncomment once BanksAPI access is reenabled*/}
           {state.isLoading || fontsLoading || themeLoading ? (
             <Stack.Screen name="Splash Screen" component={SplashScreen} />
@@ -354,7 +334,7 @@ export default App = () => {
         </Stack.Navigator>
       </NavigationContainer>
     </MyContext.Provider>
-    //</Provider>
+    
   );
 };
 

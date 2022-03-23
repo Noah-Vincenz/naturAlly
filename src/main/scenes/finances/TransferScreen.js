@@ -8,7 +8,7 @@ import { GREY_LIGHT, BLACK, GREY_MEDIUM, GREY_DARK, GREEN_TARGETS, WHITE, GREEN_
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
 import { RadioButtonWithText } from 'src/model/RadioButtons.js';
-import Picker from '@gregfrench/react-native-wheel-picker';
+
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
 import { DARK_BACKGROUND, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
@@ -189,7 +189,7 @@ export function TransferScreen({ route, navigation }) {
                                 <Text style={styles.inputViewText}>Frequency</Text>
                                 <Text style={styles.inputViewTextInput}>{frequencyList[frequency]}</Text>
                             </TouchableOpacity>
-                            {showFrequencyPicker && (
+                            {/*showFrequencyPicker && (
                                 <Picker style={styles.frequencyPicker}
                                     lineColor="#000000" //to set top and bottom line color (Without gradients)
                                     lineGradientColorFrom="#008000" //to set top and bottom starting gradient line color
@@ -201,7 +201,7 @@ export function TransferScreen({ route, navigation }) {
                                         <PickerItem label={value} value={i} key={i}/>
                                     ))}
                                 </Picker>
-                            )}
+                                    )*/}
                             <TouchableOpacity onPress={() => {updateShowDatePicker()}}>
                                 <Text style={styles.inputViewText}>Date of first payment</Text>
                                 <Text style={styles.inputViewTextInput}>{Moment(date).format('DD MMM YYYY')}</Text>
