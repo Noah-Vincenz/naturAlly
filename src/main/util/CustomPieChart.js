@@ -1,6 +1,6 @@
 import React, { useMemo, useEffect, useState } from "react";
 import { View, Text, StyleSheet, Dimensions, ActivityIndicator } from "react-native";
-import { FontAwesome } from "@expo/vector-icons";
+//import { FontAwesome } from "@expo/vector-icons";
 import { PieChart } from "react-native-chart-kit";
 import { WHITE, WHITE_DARK, GREY_EXTRA_LIGHT } from "../resources/styles/colours";
 import { FONT_SIZE_STANDARD_SMALL } from "../resources/styles/typography";
@@ -66,7 +66,7 @@ export const CustomPieChart = ({ data, colours, accessor, absolute }) => {
                     <View style={styles.legend}>
                         {sortedData.map((dataItem) => (
                         <View style={styles.legendItem} key={dataItem.name}>
-                            <FontAwesome name="circle" size={24} color={dataItem.color} />
+                           {/* <FontAwesome name="circle" size={24} color={dataItem.color} />*/}
                             <Text style={styles.legendItemValue}>
                                 {absolute
                                     ? dataItem[accessor]

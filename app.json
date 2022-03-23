@@ -1,18 +1,4 @@
 {
-  "expo": {
-    "name": "naturAlly",
-    "slug": "naturally-1",
-    "version": "1.0.0",
-    "sdkVersion": "40.0.0",
-
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
-
-    "android": {
-      "package": "com.naturally"
-    }
-  }
+  "name": "naturally",
+  "displayName": "naturally"
 }

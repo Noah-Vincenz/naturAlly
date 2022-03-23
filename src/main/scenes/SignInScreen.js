@@ -8,7 +8,6 @@ import { FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_LARGE, FONT_SIZ
 import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 import { useTranslation } from 'react-i18next';
 import { Icon } from 'react-native-elements';
-import { color } from 'react-native-reanimated';
 import { useSelector,useDispatch } from 'react-redux';
 import { switchTheme } from '../util/theme/ThemeAction';
 import { LightTheme,DarkTheme } from '../util/theme/Themes';

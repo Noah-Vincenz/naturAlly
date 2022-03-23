@@ -1,18 +1,9 @@
-import { registerRootComponent } from 'expo';
+/**
+ * @format
+ */
+ import 'react-native-gesture-handler'
+import { AppRegistry } from 'react-native';
+import Start from './Start';
+import {name as appName} from './app.json';
 
-
-
-
-import Test from './test';
-
-
-// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
-// It also ensures that whether you load the app in the Expo client or in a native build,
-// the environment is set up appropriately
-
-registerRootComponent(Test);
-
-
-
-
-
+AppRegistry.registerComponent(appName, () => Start);
