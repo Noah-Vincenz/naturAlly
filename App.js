@@ -71,7 +71,7 @@ export default App = () => {
   const dispatchTheme = useDispatch();
 
  
-
+//
   useEffect(() => {
     /*const loadFonts = async () => {
       Font.loadAsync({ Netto: require("./assets/fonts/nettoPro.ttf") }).then(
