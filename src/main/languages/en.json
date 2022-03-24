@@ -74,6 +74,10 @@
       },
       "Question7": {
         "q": "7. Review the chart below. We’ve outlined the most likely best-case and worst-case annual returns of five hypothetical investment plans. Which range of possible outcomes is most acceptable to you?",
+        "s1": "Selection",
+        "s2": "Annual result",
+        "s3": "Best year",
+        "s4": "Worst year",        
         "note": "The figures are hypothetical and do not represent the performance of any particular investment."
       },
       "RiskOut": {
