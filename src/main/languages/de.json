@@ -102,7 +102,7 @@
     "ESG": {
       "header": "ESG Profil",
       "Question1": {
-        "q": "1. Welche von diesen Zielen sind dir wichtig? (max. 5)",
+        "q": "Welche von diesen Zielen sind dir wichtig? (max. 5)",
         "a1": "Nachhaltige Wirtschaft & menschenwürdige Arbeit",
         "a2": "Gesundheit",
         "a3": "Wasserqualität & Fischbestände",
@@ -123,13 +123,13 @@
       },
 
       "Question2": {
-        "q": "2. Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
+        "q": "Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
         "a1": "Ja, das ist Voraussetzung, sonst werde ich nicht in das Produkt investieren.",
         "a2": "Ja, sehr gerne, ich werde mir die Zeit nehmen, das zu lesen.",
         "a3": "Nein, ich werde keine Zeit haben, das zu lesen."
       },
       "Question3": {
-        "q": "3. Wenn Du Themen bei deiner Investition stark beschränken oder gar ausschließen könntest, welche würdest Du dann ausschließen? (max. 7)",
+        "q": "Wenn Du Themen bei deiner Investition stark beschränken oder gar ausschließen könntest, welche würdest Du dann ausschließen? (max. 7)",
         "a1": "Kontroverse bei Umweltschutz ",
         "a2": "Kohle",
         "a3": "Gentechnische veränderte Organismen (GMOs)",
@@ -159,7 +159,7 @@
         "a27": "Keine Frauen im Vorstand oder Aufsichtsrat"
       },
       "Question4": {
-        "q": "4. Bei welcher Beschreibung fühlst du dich am Besten aufgehoben? Was kommt dem, was du dir vorstellst, am nächsten?",
+        "q": "Bei welcher Beschreibung fühlst du dich am Besten aufgehoben? Was kommt dem, was du dir vorstellst, am nächsten?",
         "a1": "Ich möchte, dass mein Geld so angelegt wird, dass es einen Beitrag zur Nachhaltigkeit leistet.",
         "a2": "Ich möchte, dass mein Geld so angelegt wird, dass Nachhaltigkeitskriterien besonders berücksichtigt werden, weil ich glaube, dass man damit auch mehr Geld verdienen kann.",
         "a3": "Ich möchte, dass mein Geld so angelegt wird, dass Aktivitäten ausgeschlossen werden, die nicht meinen Werten entsprechen.",
