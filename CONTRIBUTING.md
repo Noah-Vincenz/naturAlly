@@ -47,8 +47,8 @@ for example `feature/APP-26-github-workflow` for a feature or `bugfix/APP-27-fix
 
 for example `APP-26: Added github workflow.`
 
-4. Open a Pull Request (PR)
-Do not forget to link PR to issue if you are solving one.
+4. Open a Pull Request (PR) using the same naming convention as the commit message naming convention mentioned in 4.
+Do not forget to link PR to an issue if you are solving one.
 
 5. Do not forget to self-review to speed up the review process:zap:.
 
