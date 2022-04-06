@@ -4,6 +4,7 @@ import { styles } from "./style";
 import Header from "../../components/Header";
 
 const Home = ({navigation}) => {
+  console.log("hhhhhhhhhh",navigation)
   return (
     <View style={styles.SafeArea}>
       <View style={styles.HeaderContainer}>
