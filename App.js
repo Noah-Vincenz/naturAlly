@@ -7,6 +7,7 @@ import {
 import Splash from './screens/Splash';
 import Login from './screens/Login';
 import Register from './screens/Register';
+import VerificationCode from './screens/VerificationCode';
 
 
 // import {
@@ -35,10 +36,11 @@ const Stack = createStackNavigator();
 const App = () => {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Splash">
+      <Stack.Navigator initialRouteName="Login">
         <Stack.Screen name="Splash" component={Splash}  options={{ headerShown: false }}/>
         <Stack.Screen name="Login" component={Login}  options={{ headerShown: false }}/>
         <Stack.Screen name="Register" component={Register}  options={{ headerShown: false }}/>
+        <Stack.Screen name="VerificationCode" component={VerificationCode}  options={{ headerShown: false }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
