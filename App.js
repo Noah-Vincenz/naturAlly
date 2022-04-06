@@ -12,6 +12,8 @@ import ColorSelection from './screens/ColorSelection';
 import Home from './screens/Home';
 import DrawerNavigation from "./navigations/DrawerNavigation";
 
+import VenusProfile from './screens/Venus/VenusProfile';
+
 
 // import {
 //   FONT_SIZE_STANDARD,
@@ -46,6 +48,8 @@ const App = () => {
         <Stack.Screen name="VerificationCode" component={VerificationCode}  options={{ headerShown: false }}/>
         <Stack.Screen name="ColorSelection" component={ColorSelection}  options={{ headerShown: false }}/>
         <Stack.Screen name="DrawerNavigation" component={DrawerNavigation}  options={{ headerShown: false }}/>
+    
+        <Stack.Screen name="VenusProfile" component={VenusProfile}  options={{ headerShown: false }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
