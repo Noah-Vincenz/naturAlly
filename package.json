@@ -10,7 +10,9 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@freakycoder/react-native-text-area": "^0.1.5",
     "@react-native-async-storage/async-storage": "latest",
+    "@react-native-community/checkbox": "^0.5.12",
     "@react-native-community/datetimepicker": "latest",
     "@react-native-community/masked-view": "latest",
     "@react-navigation/bottom-tabs": "^6.2.0",
@@ -30,9 +32,12 @@
     "react-native-elements": "latest",
     "react-native-gesture-handler": "^2.3.2",
     "react-native-global-props": "latest",
+    "react-native-linear-gradient": "^2.5.6",
+    "react-native-paper": "^4.12.0",
     "react-native-reanimated": "^2.3.0",
     "react-native-safe-area-context": "latest",
     "react-native-screens": "latest",
+    "react-native-smooth-pincode-input": "^1.0.9",
     "react-native-svg": "latest",
     "react-native-table-component": "latest",
     "react-native-web": "latest",
