@@ -14,6 +14,7 @@ import DrawerNavigation from "./navigations/DrawerNavigation";
 
 import VenusProfile from './screens/Venus/VenusProfile';
 import RiskSRRI from './screens/Venus/RiskSRRI';
+import QuestAns from './screens/Venus/QuestAns';
 
 
 // import {
@@ -42,7 +43,7 @@ const Stack = createStackNavigator();
 const App = () => {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="RiskSRRI">
+      <Stack.Navigator initialRouteName="QuestAns">
         <Stack.Screen name="Splash" component={Splash}  options={{ headerShown: false }}/>
         <Stack.Screen name="Login" component={Login}  options={{ headerShown: false }}/>
         <Stack.Screen name="Register" component={Register}  options={{ headerShown: false }}/>
@@ -52,6 +53,7 @@ const App = () => {
     
         <Stack.Screen name="VenusProfile" component={VenusProfile}  options={{ headerShown: false }}/>
         <Stack.Screen name="RiskSRRI" component={RiskSRRI}  options={{ headerShown: false }}/>
+        <Stack.Screen name="QuestAns" component={QuestAns}  options={{ headerShown: false }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
