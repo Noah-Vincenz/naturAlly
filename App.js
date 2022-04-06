@@ -8,6 +8,7 @@ import Splash from './screens/Splash';
 import Login from './screens/Login';
 import Register from './screens/Register';
 import VerificationCode from './screens/VerificationCode';
+import ColorSelection from './screens/ColorSelection';
 
 
 // import {
@@ -41,6 +42,7 @@ const App = () => {
         <Stack.Screen name="Login" component={Login}  options={{ headerShown: false }}/>
         <Stack.Screen name="Register" component={Register}  options={{ headerShown: false }}/>
         <Stack.Screen name="VerificationCode" component={VerificationCode}  options={{ headerShown: false }}/>
+        <Stack.Screen name="ColorSelection" component={ColorSelection}  options={{ headerShown: false }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
