@@ -20,6 +20,7 @@ export const styles = StyleSheet.create({
     borderColor: "grey",
     color: "#FF7035",
     fontFamily: "nettoPro",
+    paddingRight:50
   },
   imageLogo: {
     width: 105,
