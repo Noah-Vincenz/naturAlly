@@ -29,9 +29,32 @@
   },
   "Profile": {
     "header": "Dein Profil",
+    "sustainabilityProfile": "Nachhaltigkeitsprofil",
+    "dateOfBirth": "Datum der Geburt",
+    "status": "Status",
+    "collectedStarText": "Gesammelte Sterne :",
+    "collectMoreStarText": "Mehr Sterne sammeln",
+    "friends": "Freunde",
+    "yourSustainabilityInvestmentsText": "Ihre Investitionen in die Nachhaltigkeit",
+    "esgText": "ESG",
+    "riskText": "Risk",
+    "OptimiseProfile": {
+      "header": "Wenn Sie die Beiträge der naturAlly AG auf Ihren sozialen Medien teilen, erhalten Sie mehr Sterne.",
+      "successfulRecommendationText": "Erfolgreiche Empfehlungen führen zu weiteren Sternen.",
+      "benefitFromAttractiveText": "Profitieren Sie von attraktiven und günstigen Angeboten durch viele Sterne.",
+      "strengthenText": "Stärken Sie Ihre Gemeinschaft -->",
+      "optimisingYourProfileText": "Die Optimierung Ihres Profils wird Ihnen nicht nur helfen, optimale Ergebnisse zu erzielen, sondern auch Ihr Sternekonto zu füllen.",
+      "completeProfileBTN": "Vervollständigen Sie Ihr Profil",
+      "shareText": "Teilen naturAlly",
+      "recommendText": "Naturgemäß empfehlen"
+    },
     "Risk": {
       "header": "Risiko Profil",
-
+      "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
+      "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
+      "backBTN": "Zurück",
+      "saveBTN": "Speichern Sie",
+      "nextBTN": "Weiter",
       "Question1": {
         "q": "Ich plane über meine Anlage zu verfügen in:",
         "a1": "Weniger als 3 Jahren",
@@ -101,6 +124,11 @@
     },
     "ESG": {
       "header": "ESG Profil",
+      "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
+      "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
+      "backBTN": "Zurück",
+      "saveBTN": "Speichern Sie",
+      "nextBTN": "Weiter",
       "Question1": {
         "q": "Welche von diesen Zielen sind dir wichtig? (max. 5)",
         "a1": "Nachhaltige Wirtschaft & menschenwürdige Arbeit",

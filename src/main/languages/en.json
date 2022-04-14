@@ -29,9 +29,32 @@
   },
   "Profile": {
     "header": "Your Profile",
+    "sustainabilityProfile": "Sustainability Profile",
+    "dateOfBirth": "Date of birth",
+    "status": "Status",
+    "collectedStarText": "Collected Stars :",
+    "collectMoreStarText": "Collect More Stars",
+    "friends": "Friends",
+    "esgText": "ESG",
+    "riskText": "Risk",
+    "yourSustainabilityInvestmentsText": "Your Sustainability Investments",
+    "OptimiseProfile": {
+      "header": "Your Sharing of naturAlly AG Posts on your social media will earn you more stars.",
+      "successfulRecommendationText": "Successful recommendations result in further stars.",
+      "benefitFromAttractiveText": "Benefit from attractive and cheaper offers through many stars.",
+      "strengthenText": "Strengthen your community -->",
+      "optimisingYourProfileText": "Optimising your profile will not only help you achieve optimal results, but also fill your star account.",
+      "completeProfileBTN": "Complete Your Profile",
+      "shareText": "Share naturAlly",
+      "recommendText": "Recommend naturAlly"
+    },
     "Risk": {
       "header": "Risk Profile",
-
+      "completeYourProfileText": "Complete your profile and participate",
+      "educationKnowledgeExperienceText": "Education, Knowledge & Experience",
+      "backBTN": "Back",
+      "saveBTN": "Save",
+      "nextBTN": "Next",
       "Question1": {
         "q": "I plan to begin withdrawing money from my investments in:",
         "a1": "Less than 3 years",
@@ -100,6 +123,11 @@
     },
     "ESG": {
       "header": "ESG Profile",
+      "completeYourProfileText": "Complete your profile and participate",
+      "educationKnowledgeExperienceText": "Education, Knowledge & Experience",
+      "backBTN": "Back",
+      "saveBTN": "Save",
+      "nextBTN": "Next",
       "Question1": {
         "q": "Which of these goals are most important for you (max 5)",
         "a1": "Sustainable economy & humane working conditions",
