@@ -3,16 +3,19 @@ import {
   View,
   Image,
   Text,
-  StyleSheet,
   TextInput,
-  Dimensions,
   Platform,
-  Touchable,
   TouchableOpacity,
 } from "react-native";
 import { styles } from "./style";
-const WIDTH = Dimensions.get("window").width;
-const HEIGHT = Dimensions.get("window").height;
+
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from "react-native-responsive-screen";
+import { FONT_SIZE_EXTRA_SMALL } from "../../resources/styles/typography";
+import { GREY_DARK, PRIMARY_ORANGE_DARK } from "../../resources/styles/colours";
+import { FONT_FAMILY_NETTO_PRO } from "../../resources/styles/fontFamily";
 
 const InputField = ({
   style,
@@ -22,7 +25,9 @@ const InputField = ({
   onChangeText,
   labelText,
   activeIcon,
-  inActiveIcon
+  inActiveIcon,
+  secureTextEntry,
+  onIconPress,
 }) => {
   const [focusInput, setFocusInput] = useState(false);
   const [blurInput, setBlurInput] = useState(true);
@@ -31,29 +36,27 @@ const InputField = ({
     setBlurInput(false);
   };
   const handleBlur = () => {
-    console.log("ppp");
     setFocusInput(false);
     setBlurInput(true);
   };
 
   const labelTextStyleOne = {
     position: "absolute",
-    left: WIDTH * 0.01,
+    left: wp("1%"),
     top: value || focusInput ? 0 : 25,
-    height: 30,
-    fontSize: 14,
-    color: "#4F4F4F",
-    marginBottom: 10,
-    fontFamily: "nettoPro",
+    height: hp("3%"),
+    fontSize: FONT_SIZE_EXTRA_SMALL,
+    color: GREY_DARK,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
   };
   const labelTextStyleTwo = {
     position: "relative",
-    left: WIDTH * 0.005,
+    left: wp("0.5%"),
     top: value || focusInput ? 10 : 28,
-    height: 30,
-    fontSize: 14,
-    color: "#4F4F4F",
-    fontFamily: "nettoPro",
+    height: hp("3%"),
+    fontSize: FONT_SIZE_EXTRA_SMALL,
+    color: GREY_DARK,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
   };
 
   return (
@@ -70,27 +73,29 @@ const InputField = ({
           <View style={{ marginTop: 6 }}></View>
         </>
       ) : null}
-     
       <TextInput
         placeholderTextColor={placeholderTextColor}
         style={[
           style,
           focusInput || value
-            ? { borderBottomColor: "#FF7035" }
-            : { borderBottomColor: "#4F4F4F" },
+            ? { borderBottomColor: PRIMARY_ORANGE_DARK }
+            : { borderBottomColor: GREY_DARK },
         ]}
         onFocus={handleFocus}
         onBlur={handleBlur}
         onChangeText={onChangeText}
         placeholder={placeholder}
+        secureTextEntry={secureTextEntry}
       />
-      <TouchableOpacity>
-        {focusInput || value ? (
+      {focusInput || value ? (
+        <TouchableOpacity onPress={onIconPress ? onIconPress : null}>
           <Image source={activeIcon} style={styles.ActiveIcon} />
-        ) : (
+        </TouchableOpacity>
+      ) : (
+        <TouchableOpacity>
           <Image source={inActiveIcon} style={styles.ActiveIcon} />
-        )}
-      </TouchableOpacity>
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

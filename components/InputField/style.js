@@ -1,12 +1,13 @@
 import { StyleSheet } from "react-native";
+import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export const styles = StyleSheet.create({
     InputContainer: {},
     ActiveIcon:{
-        width:24,
-        height:24,
+        width:wp('6%'),
+        height:wp('6%'),
         position:'absolute',
-        top:-33,
-        left:320,
+        top:-hp('3.8%'),
+        left:wp('82%'),
     }
 });
