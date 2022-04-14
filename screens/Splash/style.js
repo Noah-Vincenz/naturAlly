@@ -1,35 +1,37 @@
 import { StyleSheet } from "react-native";
+import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { 
+  FONT_SIZE_LARGE,
+  FONT_SIZE_SMALL 
+} from "../../resources/styles/typography";
+
+import { FONT_FAMILY_NETTO_PRO } from "../../resources/styles/fontFamily";
 
 export const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "black",
   },
   image: {
-    width: 180,
-    height: 180,
+    width: wp('50%'),
+    height: wp('50%'),
     alignSelf: "center",
     position: "relative",
   },
   imageContainer: {
-    backgroundColor: "black",
-    marginTop: 150,
+    marginTop: hp('20%'),
   },
   textContainer: {
-    backgroundColor: "black",
     position: "relative",
   },
   textnaturally: {
-    fontSize: 38,
-    color: "white",
+    fontSize: FONT_SIZE_LARGE,
     textAlign: "center",
-    fontFamily: "nettoPro",
-    marginTop: 20,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+    marginTop: wp('5%'),
   },
   textnaturallysecond: {
-    fontSize: 18,
-    color: "white",
+    fontSize: FONT_SIZE_SMALL,
     textAlign: "center",
-    fontFamily: "nettoPro",
+    fontFamily: FONT_FAMILY_NETTO_PRO,
   },
 });

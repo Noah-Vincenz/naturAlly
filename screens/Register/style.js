@@ -1,60 +1,68 @@
 import { StyleSheet } from "react-native";
+import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { 
+  FONT_SIZE_SMALL,
+  FONT_SIZE_EXTRA_SMALL 
+} from "../../resources/styles/typography";
+import { 
+  GREY_DARK,
+  PRIMARY_ORANGE_DARK 
+} from "../../resources/styles/colours";
+import { FONT_FAMILY_NETTO_PRO } from "../../resources/styles/fontFamily";
 
 export const styles = StyleSheet.create({
   safeArea: {
-    backgroundColor: "black",
-    flex: 1,
+    flex: 1
   },
   LogoImageContainer: {},
-  fogotPassContainer: {
-    marginTop: 20,
-  },
   forgotPassText: {
     textAlign: "right",
-    fontSize: 16,
-    color: "#4F4F4F",
-    fontFamily: "nettoPro",
+    fontSize: FONT_SIZE_SMALL,
+    color: GREY_DARK,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
   },
   inputStyle: {
     borderBottomWidth: 0.6,
     borderColor: "grey",
-    color: "#FF7035",
-    fontFamily: "nettoPro",
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+    paddingRight:wp('20%'),
+    paddingBottom:3
   },
   imageLogo: {
-    width: 105,
-    height: 105,
+    width: wp('25%'),
+    height: wp('25%'),
     alignSelf: "center",
-    marginTop: 50,
+    marginTop: hp('5%'),
   },
   formContainer: {
-    width: "90%",
+    width: wp('90%'),
     alignSelf: "center",
-    marginTop: 30,
+    marginTop: hp('4%'),
   },
   inputLabelText: {
-    fontSize: 14,
-    color: "#4F4F4F",
+    fontSize: FONT_SIZE_EXTRA_SMALL,
+    color: GREY_DARK,
   },
   inputFieldContainer: {
-    marginTop: 5,
+    marginTop: hp('1%'),
   },
   separator: {
-    marginTop: 20,
+    marginTop: hp('10%'),
   },
   IconBtn:{
-    width:70,
+    width:wp('20%'),
+    height:wp('20%'),
     alignSelf:'center',
-    marginTop:30
+    marginTop:hp('5%')
   },
   BottomLinkContainer:{
-    marginTop:20,
+    marginTop:hp('4%'),
     alignSelf:'center'
   },
   BottomLinkText:{
-     color:'#4F4F4F',
-     textAlign:'center',
-     fontFamily: "nettoPro",
-     fontSize:16
+    color: GREY_DARK,
+    textAlign:'center',
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+    fontSize: FONT_SIZE_SMALL
   }
 });
