@@ -1,80 +1,77 @@
 import { StyleSheet } from "react-native";
+import { 
+  FONT_SIZE_EXTRA_SMALL_1, 
+  FONT_SIZE_STANDARD,
+  FONT_SIZE_STANDARD_SMALL
+} from "../../resources/styles/typography";
+import { 
+  WHITE_DARK,
+  GREY_MEDIUM,
+  GREY_DARK,
+  BLACK
+} from "../../resources/styles/colours";
+import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { FONT_FAMILY_NETTO_PRO } from "../../resources/styles/fontFamily";
 
 export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: "black",
+    backgroundColor: BLACK,
     flex: 1,
   },
   headerContainer: {
-    marginTop: 30,
+    marginTop: hp('3%'),
   },
   logoImage: {
-    width: 120,
-    height: 120,
+    width: wp('28%'),
+    height: wp('28%'),
     alignSelf: "center",
     position: "relative",
-    top: 20,
+    top: hp('4%'),
   },
-  imagepopupbackground: {
-    width: 335,
-    height: 311,
-    alignSelf: "center",
-    zIndex: -1,
-    marginTop: 30,
-  },
+  
   headingTextContainer: {
-    marginTop: 50,
+    marginTop: hp('6%'),
   },
   innerContainer: {
-    width: 335,
-    height: 311,
+    width: wp('90%'),
+    height: hp('50%'),
     alignSelf: "center",
     zIndex: -1,
-    marginTop: -40,
+    marginTop: -hp('3%'),
   },
   headingText: {
-    paddingLeft: 40,
-    fontSize: 26,
-    color: "white",
-    fontFamily: "nettoPro",
-    marginTop: 10,
+    paddingLeft: wp('10%'),
+    fontSize: FONT_SIZE_STANDARD,
+    color: WHITE_DARK,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+    marginTop: hp('1%'),
   },
   paragraphContainer: {
-    paddingLeft: 40,
-    paddingRight: 30,
-    marginTop: 10,
+    paddingLeft: wp('10%'),
+    paddingRight: wp('10%'),
+    marginTop: hp('1%'),
   },
   paragraphText: {
-    fontSize: 13,
-    color: "white",
-    fontFamily: "nettoPro",
-    color: "#C4C4C4",
+    fontSize: FONT_SIZE_EXTRA_SMALL_1,
+    color: WHITE_DARK,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+    color: GREY_MEDIUM,
     opacity: 0.6,
   },
   BottomContainer: {
     alignSelf: "center",
-    marginTop: 100,
+    marginTop: hp('9%'),
   },
   bottomImageLogo: {
-    width: 68,
-    height: 68,
+    width: wp('16%'),
+    height: wp('16%'),
+    alignSelf:'center'
   },
   loadingText: {
     textAlign: "center",
-    fontSize: 20,
-    fontFamily: "nettoPro",
-    color: "#4F4F4F",
-    marginTop: 10,
-  },
-  inputFielsContainer: {
-    width: "90%",
-    alignSelf: "center",
-    marginTop: 60,
-  },
-  inputStyle: {
-    borderBottomWidth: 0.6,
-    borderColor: "grey",
-    color: "#FF7035",
-    fontFamily: "nettoPro",
+    fontSize: FONT_SIZE_STANDARD_SMALL,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+    color: GREY_DARK,
+    marginTop: hp('1%'),
   },
 });

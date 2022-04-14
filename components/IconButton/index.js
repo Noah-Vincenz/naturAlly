@@ -1,24 +1,24 @@
 import React, { useState } from "react";
 import {
-  View,
   Image,
   Dimensions,
-  Platform,
-  StyleSheet
+  TouchableOpacity
 } from "react-native";
 import { styles } from "./style";
 
-const WIDTH = Dimensions.get("window").width;
-const HEIGHT = Dimensions.get("window").height;
-
-const IconButton = () => {
+const IconButton = ({
+  btnIconPress
+}) => {
   return (
-    <View style={styles.ButtonContainer}>
+    <TouchableOpacity 
+      style={styles.ButtonContainer} 
+      onPress={btnIconPress?btnIconPress:()=>console.log("hello")}
+    >
       <Image 
-        source={require("../../assets/images/nxtBtnIcon.png")}
+        source={require("../../assets/images/next_btn_icon.png")}
         style={styles.imageIcon}
       />
-    </View>
+    </TouchableOpacity>
   );
 };
 

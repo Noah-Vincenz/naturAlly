@@ -3,17 +3,13 @@ import {
   View,
   Image,
   Dimensions,
-  Platform,
-  StyleSheet,
   Text,
-  TouchableOpacity,
   ImageBackground,
 } from "react-native";
 import { styles } from "./style";
 import Header from "../Header";
-const WIDTH = Dimensions.get("window").width;
-const HEIGHT = Dimensions.get("window").height;
-import InputField from "../InputField";
+import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+
 
 const PlanetLoadingPopup = ({ navText, paragraphText, headText, logoImg }) => {
   const [postCode, setPostCode] = useState("");
@@ -25,9 +21,9 @@ const PlanetLoadingPopup = ({ navText, paragraphText, headText, logoImg }) => {
       <Image source={logoImg} style={styles.logoImage} />
       <View style={styles.innerContainer}>
         <ImageBackground
-          source={require("../../assets/images/popuptextbackground.png")}
+          source={require("../../assets/images/popup_text_background.png")}
           resizeMode="cover"
-          style={{ flex: 1, height: 367, width: 334 }}
+          style={{ flex: 1, height: hp('50%'), width: wp('90%'),alignSelf:'center' }}
         >
           <View style={styles.headingTextContainer}>
             <Text style={styles.headingText}>{headText}</Text>
@@ -37,20 +33,9 @@ const PlanetLoadingPopup = ({ navText, paragraphText, headText, logoImg }) => {
           </View>
         </ImageBackground>
       </View>
-      {/* <View style={styles.inputFielsContainer}>
-        <InputField
-          style={styles.inputStyle}
-          placeholderTextColor="#4F4F4F"
-          placeholder="Postcode"
-          value={postCode}
-          onChangeText={(val) => setPostCode(val)}
-          activeIcon={require("../../assets/images/postcodeActive.png")}
-          inActiveIcon={require("../../assets/images/postcodeInactive.png")}
-        />
-      </View> */}
       <View style={styles.BottomContainer}>
         <Image
-          source={require("../../assets/images/headerLogo2.png")}
+          source={require("../../assets/images/header_logo2.png")}
           style={styles.bottomImageLogo}
         />
         <Text style={styles.loadingText}>Loading...</Text>

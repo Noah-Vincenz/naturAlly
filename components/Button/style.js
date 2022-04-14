@@ -1,11 +1,15 @@
 import { StyleSheet } from "react-native";
+import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { 
+  BORDER_RADIUS_1 
+} from "../../resources/styles/typography";
 
 export const styles = StyleSheet.create({
   ButtonContainer: {},
   buttonInnerContainer: {
-    height: 56,
+    height: hp('8%'),
     justifyContent: "center",
-    borderRadius: 10,
+    borderRadius: BORDER_RADIUS_1,
   },
   buttonText: {
     textAlign: "center",

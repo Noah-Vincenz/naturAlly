@@ -1,4 +1,11 @@
 import { StyleSheet } from "react-native";
+import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { 
+  FONT_SIZE_STANDARD_SMALL 
+} from "../../resources/styles/typography";
+import { 
+  WHITE_DARK
+} from "../../resources/styles/colours";
 
 export const styles = StyleSheet.create({
     HeaderContainer: {
@@ -8,22 +15,22 @@ export const styles = StyleSheet.create({
         flexDirection:'row',
     },
     imageIcon:{
-        width:46,
-        height:46,
-        marginLeft:20
+        width:wp('12%'),
+        height:wp('12%'),
+        marginLeft:wp('5%')
     },
     imageContainer:{
       justifyContent:'center',
-      width:'30%',
+      width:wp("30%"),
     },
     headingTextContainer:{
       justifyContent:'center',
-      width:'70%'
+      width:wp("70%")
     },
     headingText:{
-      color:'white',
-      marginLeft:40,
-      fontSize:20,
+      color:WHITE_DARK,
+      marginLeft:wp('12%'),
+      fontSize:FONT_SIZE_STANDARD_SMALL,
       fontFamily:'nettoPro'
     }
 });

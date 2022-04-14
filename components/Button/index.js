@@ -1,17 +1,10 @@
 import React, { useState } from "react";
 import {
   View,
-  Image,
-  Dimensions,
-  Platform,
-  StyleSheet,
   Text,
   TouchableOpacity,
 } from "react-native";
 import { styles } from "./style";
-
-const WIDTH = Dimensions.get("window").width;
-const HEIGHT = Dimensions.get("window").height;
 
 const Button = ({
   backgroundColor,

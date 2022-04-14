@@ -1,22 +1,40 @@
 import React, { useState } from "react";
-import { SafeAreaView, Text, Image, View } from "react-native";
+import { SafeAreaView, Text, Image, View, ImageBackground } from "react-native";
 import { styles } from "./style";
+import { connect } from "react-redux";
+import {
+  PRIMARY_ORANGE_DARK,
+  BLACK,
+  WHITE_DARK,
+} from "../../resources/styles/colours";
 
-const Splash = ({ navigation }) => {
+const Splash = ({ navigation, theme }) => {
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea,{ backgroundColor: theme.PRIMARY_BACKGROUND_COLOR }]}>
+      <ImageBackground
+        source={require("../../assets/images/splash_background_one.png")}
+        resizeMode="cover"
+        style={{ flex: 1 }}
+      >
       <View style={styles.imageContainer}>
         <Image
-          source={require("../../assets/images/splashLogo.png")}
+          source={require("../../assets/images/header_logo2.png")}
           style={styles.image}
         />
       </View>
       <View style={styles.textContainer}>
-        <Text style={styles.textnaturally}>natureAlly</Text>
-        <Text style={styles.textnaturallysecond}>Aktiengesellschaft</Text>
+        <Text style={[styles.textnaturally,{color:theme.PRIMARY_TEXT_COLOR}]}>natureAlly</Text>
+        <Text style={[styles.textnaturallysecond,{color:theme.PRIMARY_TEXT_COLOR}]}>Aktiengesellschaft</Text>
       </View>
+      </ImageBackground>
     </SafeAreaView>
   );
 };
 
-export default Splash;
+const MapStateToProps = (state) => {
+  return {
+    theme: state.theme,
+  };
+};
+
+export default connect(MapStateToProps)(Splash);

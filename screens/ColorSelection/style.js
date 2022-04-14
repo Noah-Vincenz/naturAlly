@@ -1,79 +1,94 @@
 import { StyleSheet } from "react-native";
+import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { 
+  FONT_SIZE_SMALL,
+  FONT_SIZE_EXTRA_SMALL 
+} from "../../resources/styles/typography";
+import { 
+  WHITE_DARK,
+  GREY_MEDIUM,
+  GREY_DARK,
+  PRIMARY_ORANGE_DARK,
+  BLACK
+} from "../../resources/styles/colours";
+import { FONT_FAMILY_NETTO_PRO } from "../../resources/styles/fontFamily";
+
 
 export const styles = StyleSheet.create({
   safeArea: {
-    backgroundColor: "black",
+    backgroundColor: BLACK,
     flex: 1,
   },
   headerContainer: {
-    marginTop: 30,
+    marginTop: hp('3%'),
   },
   logoImageContainer: {
-    marginTop: 50,
+    marginTop: hp('5%'),
     alignSelf: "center",
   },
   imageLogo: {
-    width: 198,
-    height: 198,
+    width: wp('50%'),
+    height: wp('50%')
   },
   calenderInputContainer: {
-    width: "90%",
+    width: wp('90%'),
     alignSelf: "center",
-    marginTop: 40,
+    marginTop: hp('4%'),
   },
   inputStyle: {
     borderBottomWidth: 0.6,
-    borderColor: "grey",
-    color: "#FF7035",
-    fontFamily: "nettoPro",
+    borderColor: GREY_DARK,
+    color: PRIMARY_ORANGE_DARK,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+    paddingBottom:3
   },
   inputParagraphContainer: {
-    width: "90%",
+    width: wp('90%'),
     alignSelf: "center",
-    marginTop: 10,
+    marginTop: hp('1%'),
   },
   inputParagraphText: {
-    color: "#C4C4C4",
+    color: GREY_MEDIUM,
     opacity: 0.6,
-    fontSize: 14,
+    fontSize: FONT_SIZE_EXTRA_SMALL,
   },
   ColorSelectionContainer: {
-    width: "90%",
+    width: wp('90%'),
     alignSelf: "center",
-    marginTop: 30,
+    marginTop: hp('3%'),
   },
   ColorSelectionText: {
-    color: "white",
-    fontSize: 16,
-    fontFamily: "nettoPro",
+    color: WHITE_DARK,
+    fontSize: FONT_SIZE_SMALL,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
   },
   ColorSelectionParagraphContainer: {
-    width: "90%",
+    width: wp('90%'),
     alignSelf: "center",
-    marginTop: 10,
+    marginTop: hp('1%'),
   },
   ColorSelectionParagraphText: {
-    color: "#C4C4C4",
+    color: GREY_MEDIUM,
     opacity: 0.6,
-    fontSize: 16,
-    fontFamily: "nettoPro",
+    fontSize: FONT_SIZE_SMALL,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
   },
   colorContainer: {
-    width: "90%",
+    width: wp('90%'),
     alignSelf: "center",
     flexDirection: "row",
-    marginTop: 20,
+    marginTop: hp('2%'),
   },
   colorImage: {
-    width: 34,
-    height: 34,
+    width: wp('8%'),
+    height: wp('8%'),
   },
   colorImageContainer: {
-    paddingRight: 10,
+    paddingRight: wp('3%'),
   },
   buttonContainer: {
-    width: "90%",
+    width: wp('90%'),
     alignSelf: "center",
-    marginTop: 20,
+    marginTop: hp('3%'),
   },
 });

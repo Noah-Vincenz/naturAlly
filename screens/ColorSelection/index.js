@@ -1,23 +1,25 @@
 import React, { useState } from "react";
-import { SafeAreaView, Text, Image, View } from "react-native";
+import { SafeAreaView, Text, Image, View, TouchableOpacity } from "react-native";
 import { styles } from "./style";
 import Header from "../../components/Header";
 import InputField from "../../components/InputField";
 import Button from "../../components/Button";
-import PlanetLoadingPopup from "../../components/PlanetLoadingPopup";
+import { 
+  FONT_SIZE_SMALL,
+} from "../../resources/styles/typography";
+import { 
+  WHITE_DARK,
+  GREY_DARK,
+  PRIMARY_ORANGE_DARK,
+} from "../../resources/styles/colours";
+import { FONT_FAMILY_NETTO_PRO } from "../../resources/styles/fontFamily";
 
 const ColorSelection = ({ navigation }) => {
   const [dataTime, setDateTime] = useState("");
-  const [Loading,setLoading] = useState(false);
 
   const handleSubmit = ()=>{
-    // setLoading(false)
-    // setTimeout(()=>{
-    //   setLoading(true)
-    //   console.log("H")
-    // },3000)
+   
   }
-
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.headerContainer}>
@@ -25,19 +27,19 @@ const ColorSelection = ({ navigation }) => {
       </View>
       <View style={styles.logoImageContainer}>
         <Image
-          source={require("../../assets/images/splashLogo.png")}
+          source={require("../../assets/images/splash_logo.png")}
           style={styles.imageLogo}
         />
       </View>
       <View style={styles.calenderInputContainer}>
         <InputField
           style={styles.inputStyle}
-          placeholderTextColor="#4F4F4F"
+          placeholderTextColor={GREY_DARK}
           placeholder="Date of birth"
           value={dataTime}
           onChangeText={(val) => setDateTime(val)}
-          activeIcon={require("../../assets/images/DateActive.png")}
-          inActiveIcon={require("../../assets/images/DateInactive.png")}
+          activeIcon={require("../../assets/images/date_active.png")}
+          inActiveIcon={require("../../assets/images/date_inactive.png")}
         />
       </View>
       <View style={styles.inputParagraphContainer}>
@@ -58,47 +60,47 @@ const ColorSelection = ({ navigation }) => {
           </Text>
         </View>
         <View style={styles.colorContainer}>
-          <View style={styles.colorImageContainer}>
+          <TouchableOpacity style={styles.colorImageContainer}>
             <Image
-              source={require("../../assets/images/orangeInactive.png")}
+              source={require("../../assets/images/orange_inactive.png")}
               style={styles.colorImage}
             />
-          </View>
-          <View style={styles.colorImageContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.colorImageContainer}>
             <Image
-              source={require("../../assets/images/greenInactive.png")}
+              source={require("../../assets/images/green_inactive.png")}
               style={styles.colorImage}
             />
-          </View>
-          <View style={styles.colorImageContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.colorImageContainer}>
             <Image
-              source={require("../../assets/images/blueInactive.png")}
+              source={require("../../assets/images/blue_inactive.png")}
               style={styles.colorImage}
             />
-          </View>
-          <View style={styles.colorImageContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.colorImageContainer}>
             <Image
-              source={require("../../assets/images/pinkInactive.png")}
+              source={require("../../assets/images/pink_inactive.png")}
               style={styles.colorImage}
             />
-          </View>
-          <View style={styles.colorImageContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.colorImageContainer}>
             <Image
-              source={require("../../assets/images/yellowInactive.png")}
+              source={require("../../assets/images/yellow_inactive.png")}
               style={styles.colorImage}
             />
-          </View>
+          </TouchableOpacity>
         </View>
         <View style={styles.buttonContainer}>
           <Button
-            backgroundColor="#FF7035"
+            backgroundColor={PRIMARY_ORANGE_DARK}
             btnTitle="SUBMIT"
             navigation={navigation}
             // onPressData={() => navigation.navigate("DrawerNavigation")}
             onPressData={handleSubmit}
-            btnTextColor="white"
-            fontSize={16}
-            fontFamily="nettoPro"
+            btnTextColor={WHITE_DARK}
+            fontSize={FONT_SIZE_SMALL}
+            fontFamily={FONT_FAMILY_NETTO_PRO}
           />
         </View>
       </View>
@@ -154,7 +156,7 @@ export default ColorSelection;
 //       </View>
 //       <View style={styles.logoImageContainer}>
 //         <Image
-//           source={require("../../assets/images/splashLogo.png")}
+//           source={require("../../assets/images/splash_logo.png")}
 //           style={styles.imageLogo}
 //         />
 //       </View>
