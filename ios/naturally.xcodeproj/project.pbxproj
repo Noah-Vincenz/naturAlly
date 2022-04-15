@@ -14,6 +14,7 @@
 		1D58FD42BC903E76CFDC0A36 /* libPods-naturally-naturallyTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 992C6E37FFFA60CD14051B48 /* libPods-naturally-naturallyTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		BE15D07EB09178BD53BA40CF /* libPods-naturally.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 514EA9D4A7DBEBFE7BFD1836 /* libPods-naturally.a */; };
+		17DB7A1DD91747E9989F0692 /* nettoPro.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EBD4DFA5C5D4D92BE736728 /* nettoPro.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,6 +45,7 @@
 		992C6E37FFFA60CD14051B48 /* libPods-naturally-naturallyTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-naturally-naturallyTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A7C4B45016DBBFAB8BBEEFD6 /* Pods-naturally.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-naturally.debug.xcconfig"; path = "Target Support Files/Pods-naturally/Pods-naturally.debug.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		5EBD4DFA5C5D4D92BE736728 /* nettoPro.ttf */ = {isa = PBXFileReference; name = "nettoPro.ttf"; path = "../assets/fonts/nettoPro.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -122,6 +124,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				893C286D5E61EA6465917ED0 /* Pods */,
+				D8DF90C9C6B4478F8A94F899 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -148,6 +151,15 @@
 			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		D8DF90C9C6B4478F8A94F899 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				5EBD4DFA5C5D4D92BE736728 /* nettoPro.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -245,6 +257,7 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				17DB7A1DD91747E9989F0692 /* nettoPro.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
