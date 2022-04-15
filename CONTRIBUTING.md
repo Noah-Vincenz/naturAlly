@@ -17,6 +17,10 @@ To get an overview of the project, read the [README](README.md). Here are some r
 
 ## Getting started
 
+### Requirements
+
+Make sure you sign your commits as this is a requirement for the repository. See https://docs.github.com/en/enterprise-server@3.1/authentication/managing-commit-signature-verification/signing-commits to set this up.
+
 ### Issues
 
 #### Create a new issue
