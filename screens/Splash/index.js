@@ -2,7 +2,11 @@ import React, { useState } from "react";
 import { SafeAreaView, Text, Image, View, ImageBackground } from "react-native";
 import { styles } from "./style";
 import { connect } from "react-redux";
-
+import {
+  PRIMARY_ORANGE_DARK,
+  BLACK,
+  WHITE_DARK,
+} from "../../resources/styles/colours";
 
 const Splash = ({ navigation, theme }) => {
   return (

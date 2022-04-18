@@ -5,6 +5,8 @@ import {
   View,
   Image,
   TouchableOpacity,
+  ImageBackground,
+  ScrollView
 } from "react-native";
 import Toast, { DURATION } from "react-native-easy-toast";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -87,6 +89,12 @@ const Register = ({ navigation,theme }) => {
   return (
     <>
       <SafeAreaView style={[styles.safeArea,{backgroundColor:theme.PRIMARY_BACKGROUND_COLOR}]}>
+      <ImageBackground
+        source={require("../../assets/images/splash_background_two.png")}
+        resizeMode="cover"
+        style={{ flex: 1 }}
+      >
+        <ScrollView>
         <View style={styles.LogoImageContainer}>
         {theme.mode === "Dark" ? (
             <Image
@@ -181,6 +189,8 @@ const Register = ({ navigation,theme }) => {
           }}
           style={{ backgroundColor: BLACK }}
         />
+        </ScrollView>
+        </ImageBackground>
       </SafeAreaView>
     </>
   );

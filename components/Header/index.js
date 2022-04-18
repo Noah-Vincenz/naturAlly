@@ -20,7 +20,7 @@ const Header = ({ textData, drawerMethod, showLogo, showBackIcon }) => {
           onPress={drawerMethod ? drawerMethod : () => console.log("heeeeeee")}
         >
           {showBackIcon ? (
-            <TouchableOpacity style={{ width: 61 }}>
+            <TouchableOpacity>
               <Image
                 source={require("../../assets/images/back_icon.png")}
                 style={{
@@ -39,6 +39,15 @@ const Header = ({ textData, drawerMethod, showLogo, showBackIcon }) => {
         <View style={styles.headingTextContainer}>
           <Text style={styles.headingText}>{textData}</Text>
         </View>
+        <TouchableOpacity style={styles.lastIconContainer}>
+          <Image 
+            source={require("../../assets/images/header_last_icon.png")}
+            style={{
+              width:wp('12%'),
+              height:wp('12%'),
+            }}
+          />
+        </TouchableOpacity>
       </View>
     </View>
   );

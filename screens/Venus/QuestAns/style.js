@@ -18,6 +18,8 @@ export const styles = StyleSheet.create({
   },
   headerContainer: {
     marginTop: hp('3%'),
+    width:wp('90%'),
+    alignSelf:'center'
   },
   headingTextContainer:{
     width:wp('90%'),
@@ -85,5 +87,9 @@ export const styles = StyleSheet.create({
   },
   buttonInnerContainer:{
     width: wp('43%')
+  },
+  cardCheckboxContainer:{
+    width:wp('90%'),
+    alignSelf:'center',
   }
 });

@@ -9,28 +9,29 @@ import {
 
 export const styles = StyleSheet.create({
     HeaderContainer: {
-       
+      
     },
     HeaderInnerContainer:{
-        flexDirection:'row',
+      flexDirection:'row',
+      justifyContent:'space-between',
+      
     },
     imageIcon:{
         width:wp('12%'),
         height:wp('12%'),
-        marginLeft:wp('5%')
     },
     imageContainer:{
       justifyContent:'center',
-      width:wp("30%"),
     },
     headingTextContainer:{
       justifyContent:'center',
-      width:wp("70%")
     },
     headingText:{
       color:WHITE_DARK,
-      marginLeft:wp('12%'),
       fontSize:FONT_SIZE_STANDARD_SMALL,
       fontFamily:'nettoPro'
+    },
+    lastIconContainer:{
+      justifyContent:'center'
     }
 });

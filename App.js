@@ -14,6 +14,9 @@ import DrawerNavigation from "./navigations/DrawerNavigation";
 import VenusProfile from './screens/Venus/VenusProfile';
 import RiskSRRI from './screens/Venus/RiskSRRI';
 import QuestAns from './screens/Venus/QuestAns';
+import CompleteRiskProfile from './screens/Venus/CompleteRiskProfile';
+
+import Goals from "./screens/Mars/Goals";
 
 
 
@@ -32,6 +35,8 @@ const App = () => {
         <Stack.Screen name="VenusProfile" component={VenusProfile}  options={{ headerShown: false }}/>
         <Stack.Screen name="RiskSRRI" component={RiskSRRI}  options={{ headerShown: false }}/>
         <Stack.Screen name="QuestAns" component={QuestAns}  options={{ headerShown: false }}/>
+        <Stack.Screen name="Goals" component={Goals}  options={{ headerShown: false }}/>
+        <Stack.Screen name="CompleteRiskProfile" component={CompleteRiskProfile}  options={{ headerShown: false }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
