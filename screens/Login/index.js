@@ -145,7 +145,7 @@ const Login = (props) => {
           </View>
           <TouchableOpacity
             style={styles.BottomLinkContainer}
-            onPress={() => props.navigation.navigate("Splash")}
+            onPress={() => props.navigation.navigate("Register")}
           >
             <Text style={styles.BottomLinkText}>
               Don't have an account?{" "}

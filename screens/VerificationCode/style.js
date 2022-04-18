@@ -5,15 +5,12 @@ import {
   FONT_SIZE_STANDARD_SMALL
 } from "../../resources/styles/typography";
 import { 
-  WHITE_DARK,
-  GREY_MEDIUM,
   GREY_DARK
 } from "../../resources/styles/colours";
 import { FONT_FAMILY_NETTO_PRO } from "../../resources/styles/fontFamily";
 
 export const styles = StyleSheet.create({
   safeArea: {
-    backgroundColor: "black",
     flex: 1,
   },
   LogoImageContainer: {},
@@ -26,7 +23,6 @@ export const styles = StyleSheet.create({
   HeadingText: {
     fontSize: FONT_SIZE_STANDARD_SMALL,
     fontFamily: FONT_FAMILY_NETTO_PRO,
-    color: WHITE_DARK,
     marginTop: hp('8%'),
     textAlign: "center",
   },
@@ -38,7 +34,6 @@ export const styles = StyleSheet.create({
   paragraphText: {
     fontSize: FONT_SIZE_SMALL,
     fontFamily: FONT_FAMILY_NETTO_PRO,
-    color: GREY_MEDIUM,
     opacity: 0.6,
     textAlign: "center",
   },
@@ -52,14 +47,14 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   bottomLinkText: {
-    color: GREY_DARK,
     textAlign: "center",
     fontFamily: FONT_FAMILY_NETTO_PRO,
+    opacity: 0.9,
   },
   IconBtn:{
     width:wp('20%'),
     height:wp('20%'),
     alignSelf:'center',
-    marginTop:hp('5%')
+    marginTop:hp('5%'),
   },
 });
