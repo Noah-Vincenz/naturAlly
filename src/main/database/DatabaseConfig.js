@@ -6,42 +6,12 @@ export const CATEGORIES_SCHEMA = 'CategoriesSchema';
 export const RISK_PROFILE_ANSWERS_SCHEMA = 'RiskProfileAnswersSchema';
 export const ESG_PROFILE_ANSWERS_SCHEMA = 'ESGProfileAnswersSchema';
 
-export const QuestionsSchema = {
-  name: QUESTIONS_SCHEMA,
-  properties: {
-    id: 'int',
-    question: 'string?',
-  },
-  primaryKey: 'id',
-};
-
-export const OptionsSchema = {
-  name: OPTIONS_SCHEMA,
-  properties: {
-    id: 'int',
-    questionId: 'int',
-    option: 'string?',
-    categoryId: 'int',
-    points: 'int',
-  },
-  primaryKey: 'id',
-};
-
-export const CategoriesSchema = {
-  name: CATEGORIES_SCHEMA,
-  properties: {
-    id: 'int',
-    categoryTitle: 'string?',
-    categoryPoints: 'int?',
-  },
-  primaryKey: 'id',
-};
-
-export const RiskProfileAnswerSchema = {
+class RiskProfileAnswerSchema extends Realm.Object {}
+RiskProfileAnswerSchema = {
   name: RISK_PROFILE_ANSWERS_SCHEMA,
   properties: {
     id: 'int',
-    questionNumber: 'int',
+    questionNumber: 'int?',
     optionId: 'int?',
     optionName: 'string?',
     points: 'int?',
@@ -49,122 +19,127 @@ export const RiskProfileAnswerSchema = {
   primaryKey: 'id',
 };
 
-export const ESGProfileAnswerSchema = {
+class ESGProfileAnswerSchema extends Realm.Object {}
+ESGProfileAnswerSchema = {
   name: ESG_PROFILE_ANSWERS_SCHEMA,
   properties: {
     id: 'int',
-    questionNumber: 'int',
-    answer: 'string?',
-    answerId: 'string?',
+    questionNumber: 'int?',
+    optionId: 'int?',
+    optionName: 'string?',
+    points: 'int?',
   },
   primaryKey: 'id',
 };
 
-const databaseOptions = {
-  path: 'Naturally.realm',
-  schema: [
-    QuestionsSchema,
-    OptionsSchema,
-    CategoriesSchema,
-    RiskProfileAnswerSchema,
-    ESGProfileAnswerSchema,
-  ],
-  schemaVersion: 0, //optional
+// Create realm
+let realm = new Realm({
+  schema: [RiskProfileAnswerSchema, ESGProfileAnswerSchema],
+  schemaVersion: 4,
+});
+
+// Add a Risk Profile Answers using parameters
+let insertRiskProfileAnswer = data => {
+  realm.write(() => {
+    const res = realm.create(
+      RISK_PROFILE_ANSWERS_SCHEMA,
+      {
+        id: data.id,
+        questionNumber: data.questionNumber,
+        optionId: data.optionId,
+        optionName: data.optionName,
+        points: data.points,
+      },
+      Realm.UpdateMode.Modified,
+    );
+    return res;
+  });
 };
 
-//functions for Insert question
-export const insertQuestion = newQuestion =>
-  new Promise((resolve, reject) => {
-    Realm.open(databaseOptions)
-      .then(realm => {
-        realm.write(() => {
-          realm.create(QUESTIONS_SCHEMA, newQuestion);
+// Return all Risk Profile Answers
+let getAllRiskProfileAnswer = () => {
+  return realm.objects(RISK_PROFILE_ANSWERS_SCHEMA);
+};
 
-          resolve(newQuestion);
-        });
-      })
-      .catch(error => reject(error));
+// Add a ESG Profile Answers using parameters
+let insertESGProfileAnswer = data => {
+  realm.write(() => {
+    const res = realm.create(
+      ESG_PROFILE_ANSWERS_SCHEMA,
+      {
+        id: data.id,
+        questionNumber: data.questionNumber,
+        optionId: data.optionId,
+        optionName: data.optionName,
+        points: data.points,
+      },
+      Realm.UpdateMode.Modified,
+    );
+    return res;
   });
+};
 
-export const insertNewRiskProfileAnswer = newRiskProfileAnswer =>
-  new Promise((resolve, reject) => {
-    Realm.open(databaseOptions)
-      .then(realm => {
-        realm.write(() => {
-          console.log('Inside');
-          realm.create(RISK_PROFILE_ANSWERS_SCHEMA, newRiskProfileAnswer);
-          console.log('Inside', newRiskProfileAnswer);
-          resolve(newRiskProfileAnswer);
-        });
-      })
-      .catch(error => reject(error));
-  });
-export const updateNewRiskProfileAnswer = newRiskProfileAnswer =>
-  new Promise((resolve, reject) => {
-    Realm.open(databaseOptions)
-      .then(realm => {
-        realm.write(() => {
-          console.log('Inside');
-          realm.create(
-            RISK_PROFILE_ANSWERS_SCHEMA,
-            newRiskProfileAnswer,
-            Realm.UpdateMode.Modified,
-          );
-          console.log('Inside', newRiskProfileAnswer);
-          resolve(newRiskProfileAnswer);
-        });
-      })
-      .catch(error => reject(error));
-  });
+// Return all ESG Profile Answers
+let getAllESGProfileAnswer = () => {
+  return realm.objects(ESG_PROFILE_ANSWERS_SCHEMA);
+};
 
-export const fetchAllRiskProfileAnswer = () =>
-  new Promise((resolve, reject) => {
-    Realm.open(databaseOptions)
-      .then(realm => {
-        realm.write(() => {
-          let riskProfileAnswers = realm.objects(RISK_PROFILE_ANSWERS_SCHEMA);
-          resolve(riskProfileAnswers);
-        });
-      })
-      .catch(error => reject(error));
-  });
+// Delete ESG Profile Answer
+let deleteESGProfileAnswer = (questionNumber, optionId) => {
+  console.log('INSIDE DELETE');
+  realm.write(() => {
+    // let result = realm.delete(esgAnswer);
+    // console.log(result);
 
-export const fetchRiskProfileAnswerFromQuestionId = questionId =>
-  new Promise((resolve, reject) => {
-    Realm.open(databaseOptions)
-      .then(realm => {
-        realm.write(() => {
-          let riskProfileAnswers = realm.objects(RISK_PROFILE_ANSWERS_SCHEMA);
-          let riskProfileAnswerFromQuestionId = riskProfileAnswers.filtered(
-            `questionNumber == ${questionId}`,
-          );
-          resolve(riskProfileAnswerFromQuestionId);
-        });
-      })
-      .catch(error => reject(error));
+    const esgAnswers = realm
+      .objects(ESG_PROFILE_ANSWERS_SCHEMA)
+      .filtered(
+        "questionNumber = '" +
+          questionNumber +
+          "' && optionId = '" +
+          optionId +
+          "'",
+      );
+    console.log('@@deleteArray', esgAnswers.length);
+    // Delete the collection from the realm.
+    realm.delete(esgAnswers);
   });
+};
 
-export const deleteAllVehicleVOR = () =>
-  new Promise((resolve, reject) => {
-    Realm.open(databaseOptions)
-      .then(realm => {
-        realm.write(() => {
-          let allVehicleVorLists = realm.objects(VOR_SCHEMA);
-          realm.delete(allVehicleVorLists);
-          resolve();
-        });
-      })
-      .catch(error => reject(error));
-  });
+let fetchESGAnswerFromQuestionAndId = (questionNumber, optionId) => {
+  const answers = realm.objects(ESG_PROFILE_ANSWERS_SCHEMA);
+  // const filterString = `questionNumber == ${questionNumber} && optionId == ${optionId}`;
 
-export const queryAllVehicleVORLists = () =>
-  new Promise((resolve, reject) => {
-    Realm.open(databaseOptions)
-      .then(realm => {
-        let allVehicleVorLists = realm.objects(VOR_SCHEMA);
-        resolve(allVehicleVorLists);
-      })
-      .catch(error => {
-        reject(error);
-      });
-  });
+  const filteredAnswers = answers.filtered(
+    "questionNumber = '" +
+      questionNumber +
+      "' && optionId = '" +
+      optionId +
+      "'",
+  );
+  console.log(filteredAnswers);
+  return filteredAnswers;
+};
+
+let fetchESGAnswerFromQuestionNumber = questionNumber => {
+  const answers = realm.objects(ESG_PROFILE_ANSWERS_SCHEMA);
+  // const filterString = `questionNumber == ${questionNumber}`;
+  const filteredAnswers = answers.filtered(
+    "questionNumber = '" + questionNumber + "'",
+  );
+  console.log(filteredAnswers);
+  return filteredAnswers;
+};
+
+export default realm;
+
+// Export other functions so other files can access it
+export {
+  getAllRiskProfileAnswer,
+  insertRiskProfileAnswer,
+  insertESGProfileAnswer,
+  getAllESGProfileAnswer,
+  deleteESGProfileAnswer,
+  fetchESGAnswerFromQuestionAndId,
+  fetchESGAnswerFromQuestionNumber,
+};

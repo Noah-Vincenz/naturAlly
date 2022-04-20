@@ -10,9 +10,8 @@ import StepIndicator from 'react-native-step-indicator';
 import {Row, Rows, Table} from 'react-native-table-component';
 import {useSelector} from 'react-redux';
 import {
-  fetchAllRiskProfileAnswer,
-  insertNewRiskProfileAnswer,
-  updateNewRiskProfileAnswer,
+  getAllRiskProfileAnswer,
+  insertRiskProfileAnswer,
 } from '../../database/DatabaseConfig';
 import {
   RadioButtonWithTextNew,
@@ -185,51 +184,79 @@ export function RiskProfileNewScreen({route, navigation}) {
   };
   const flatListRef = useRef();
   const listArray = [1, 2, 3, 4, 5, 6, 7];
+  const [allAnswers, setAllAnswers] = useState(getAllRiskProfileAnswer());
 
   const setupInsertData = ({questionId, item}) => {
-    var riskAnswerObject = {
+    const riskAnswerObject = {
       id: questionId,
       questionNumber: questionId,
       optionId: item.id,
       optionName: item.name,
       points: item.points,
     };
-
-    console.log('@@Click', riskAnswerObject);
-
-    callInsertData(riskAnswerObject);
-  };
-  const callInsertData = riskAnswerObject => {
     try {
-      insertNewRiskProfileAnswer(riskAnswerObject)
-        .then(() => {
-          console.log('Success insert');
-        })
-        .catch(error => {
-          console.error(`add Error ${error}`);
-          callUpdateData(riskAnswerObject);
-        });
+      insertRiskProfileAnswer(riskAnswerObject);
     } catch (error) {
       console.error(`${error}`);
     }
   };
-  const callUpdateData = riskAnswerObject => {
-    updateNewRiskProfileAnswer(riskAnswerObject)
-      .then(() => {
-        console.log('Success Update');
-      })
-      .catch(error => {
-        console.error(`add Error ${error}`);
-      });
+
+  const callFetchSavedAnswers = async () => {
+    let data = getAllRiskProfileAnswer();
+    setAllAnswers(data);
+    setUpAnswersOfAllQuestions();
   };
-  const callFetchSavedAnswers = () => {
-    fetchAllRiskProfileAnswer()
-      .then(riskSavedAnswers => {
-        console.log('Success Fetch', riskSavedAnswers);
-      })
-      .catch(error => {
-        console.error(`fetch Error ${error}`);
-      });
+
+  const setUpAnswersOfAllQuestions = () => {
+    for (let i = 0; i < allAnswers.length; i++) {
+      const element = allAnswers[i];
+      checkAndUpdateDataOfRadioList(element);
+    }
+  };
+
+  const checkAndUpdateDataOfRadioList = element => {
+    if (element.questionNumber === 1) {
+      let updateStateOne = updateOptionsState(questionOneOptionsList, element);
+      setQuestionOneOptionsList(updateStateOne);
+      setQuestionOnePoints(element.points);
+    } else if (element.questionNumber === 2) {
+      let updateStateTwo = updateOptionsState(questionTwoOptionsList, element);
+      setQuestionTwoOptionsList(updateStateTwo);
+      setQuestionTwoPoints(element.points);
+    } else if (element.questionNumber === 3) {
+      let updateStateThree = updateOptionsState(
+        questionThreeOptionsList,
+        element,
+      );
+      setQuestionThreeOptionsList(updateStateThree);
+      setQuestionThreePoints(element.points);
+    } else if (element.questionNumber === 4) {
+      let updateStateFour = updateOptionsState(
+        questionFourOptionsList,
+        element,
+      );
+      setQuestionFourOptionsList(updateStateFour);
+      setQuestionFourPoints(element.points);
+    } else if (element.questionNumber === 5) {
+      let updateStateFive = updateOptionsState(
+        questionFiveOptionsList,
+        element,
+      );
+      setQuestionFiveOptionsList(updateStateFive);
+      setQuestionFivePoints(element.points);
+    } else if (element.questionNumber === 6) {
+      let updateStateSix = updateOptionsState(questionSixOptionsList, element);
+      setQuestionSixOptionsList(updateStateSix);
+      setQuestionSixPoints(element.points);
+    }
+  };
+
+  const updateOptionsState = (optionList, element) => {
+    return optionList.map(it =>
+      it.id === element.optionId
+        ? {...it, selected: true}
+        : {...it, selected: false},
+    );
   };
 
   const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
@@ -243,7 +270,7 @@ export function RiskProfileNewScreen({route, navigation}) {
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
   useEffect(() => {
-    // callFetchSavedAnswers();
+    callFetchSavedAnswers();
     setDoneDisabled(
       questionOnePoints == null ||
         questionTwoPoints == null ||
@@ -272,6 +299,7 @@ export function RiskProfileNewScreen({route, navigation}) {
           questionSevenPoints,
       );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     questionOnePoints,
     questionTwoPoints,
@@ -327,7 +355,7 @@ export function RiskProfileNewScreen({route, navigation}) {
                 setQuestionOnePoints,
                 1,
               );
-              // setupInsertData({questionId: 1, item: item});
+              setupInsertData({questionId: 1, item: item});
               updateRiskToleranceDisabled(item.points, questionTwoPoints);
             }}
             selected={item.selected}
@@ -346,7 +374,7 @@ export function RiskProfileNewScreen({route, navigation}) {
                 setQuestionTwoPoints,
                 2,
               );
-              // setupInsertData({questionId: 2, item: item});
+              setupInsertData({questionId: 2, item: item});
               updateRiskToleranceDisabled(item.points, questionOnePoints);
             }}
             selected={item.selected}
@@ -365,7 +393,7 @@ export function RiskProfileNewScreen({route, navigation}) {
                 setQuestionThreePoints,
                 3,
               );
-              // setupInsertData({questionId: 3, item: item});
+              setupInsertData({questionId: 3, item: item});
             }}
             selected={item.selected}
             key={item.id}
@@ -384,7 +412,7 @@ export function RiskProfileNewScreen({route, navigation}) {
                 setQuestionFourPoints,
                 4,
               );
-              // setupInsertData({questionId: 4, item: item});
+              setupInsertData({questionId: 4, item: item});
             }}
             selected={item.selected}
             key={item.id}
@@ -403,7 +431,7 @@ export function RiskProfileNewScreen({route, navigation}) {
                 setQuestionFivePoints,
                 5,
               );
-              // setupInsertData({questionId: 5, item: item});
+              setupInsertData({questionId: 5, item: item});
             }}
             selected={item.selected}
             key={item.id}
@@ -422,7 +450,7 @@ export function RiskProfileNewScreen({route, navigation}) {
                 setQuestionSixPoints,
                 6,
               );
-              // setupInsertData({questionId: 6, item: item});
+              setupInsertData({questionId: 6, item: item});
             }}
             selected={item.selected}
             key={item.id}
