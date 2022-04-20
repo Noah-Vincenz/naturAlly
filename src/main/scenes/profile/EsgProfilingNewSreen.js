@@ -15,6 +15,13 @@ import {
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
 import {useSelector} from 'react-redux';
+import {
+  deleteESGProfileAnswer,
+  fetchESGAnswerFromQuestionAndId,
+  fetchESGAnswerFromQuestionNumber,
+  getAllESGProfileAnswer,
+  insertESGProfileAnswer,
+} from '../../database/DatabaseConfig';
 import {RadioButtonWithTextNew} from '../../model/RadioButtons';
 import {
   FONT_SIZE_SMALL,
@@ -73,6 +80,11 @@ export function EsgProfilingNewScreen({navigation}) {
     currentStepLabelColor: theme.PRIMARY_BUTTON_COLOR,
   };
   const flatListRef = useRef();
+  const [allAnswers, setAllAnswers] = useState(getAllESGProfileAnswer());
+
+  useEffect(() => {
+    callFetchSavedAnswers();
+  }, []);
 
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
@@ -102,21 +114,229 @@ export function EsgProfilingNewScreen({navigation}) {
     questionFourPoints,
   ]);
 
+  const callFetchSavedAnswers = async () => {
+    let data = getAllESGProfileAnswer();
+    setAllAnswers(data);
+    setUpAnswersOfAllQuestions();
+  };
+
+  const setUpAnswersOfAllQuestions = () => {
+    for (let i = 0; i < allAnswers.length; i++) {
+      const element = allAnswers[i];
+      checkAndUpdateDataOfRadioList(element);
+    }
+    checkAndUpdateDataOfMultiSelectRadioList();
+  };
+
+  const checkAndUpdateDataOfMultiSelectRadioList = () => {
+    let updateStateOne = updateMultiSelect(questionOneOptionsList, 1);
+    setQuestionOneOptionsList(updateStateOne);
+    let updateStateThree = updateMultiSelect(questionThreeOptionsList, 3);
+    setQuestionOneOptionsList(updateStateThree);
+  };
+
+  const checkAndUpdateDataOfRadioList = element => {
+    if (element.questionNumber === 2) {
+      let updateStateTwo = updateOptionsState(questionTwoOptionsList, element);
+      setQuestionTwoOptionsList(updateStateTwo);
+      setQuestionTwoPoints(element.points);
+    } else if (element.questionNumber === 4) {
+      let updateStateFour = updateOptionsState(
+        questionFourOptionsList,
+        element,
+      );
+      setQuestionFourOptionsList(updateStateFour);
+      setQuestionFourPoints(element.points);
+    }
+  };
+
+  const setupInsertData = ({questionId, item}) => {
+    const riskAnswerObject = {
+      id: generateUpcomingId(),
+      questionNumber: questionId,
+      optionId: item.id,
+      optionName: item.name,
+      points: item.points,
+    };
+
+    try {
+      insertESGProfileAnswer(riskAnswerObject);
+    } catch (error) {
+      console.error(`${error}`);
+    }
+  };
+
+  const updateMultiSelect = (optionList, questionId) => {
+    let answersList = fetchESGAnswerFromQuestionNumber(questionId);
+    let returnList = [];
+    if (answersList.length > 0) {
+      for (let i = 0; i < optionList.length; i++) {
+        const element = optionList[i];
+        if (checkIfDataIsTrue(answersList, element)) {
+          element.selected = true;
+        }
+        returnList.push(element);
+      }
+    } else {
+      returnList = optionList;
+    }
+    if (questionId === 1) {
+      let finalPoints = 0;
+      if (questionOnePoints < 5) {
+        finalPoints = questionOnePoints + 1;
+      }
+      setQuestionOnePoints(finalPoints);
+    }
+
+    return returnList;
+  };
+
+  const checkIfDataIsTrue = (returnList, answerItem) => {
+    for (let j = 0; j < returnList.length; j++) {
+      const elementIn = returnList[j];
+      if (elementIn.optionId === answerItem.id) {
+        return true;
+      }
+    }
+    return false;
+  };
+  const updateOptionsState = (optionList, element) => {
+    return optionList.map(it =>
+      it.id === element.optionId
+        ? {...it, selected: true}
+        : {...it, selected: false},
+    );
+  };
+
+  const generateUpcomingId = () => {
+    let data = getAllESGProfileAnswer();
+    if (data.length === 0) {
+      return 1;
+    } else {
+      let tempData = data[data.length - 1];
+      let newId = tempData.id + 1;
+      return newId;
+    }
+  };
+
+  const updateMultiSelectListStates = (item, optionList) => {
+    let returnList = [];
+    for (let i = 0; i < optionList.length; i++) {
+      const element = optionList[i];
+      if (element.id === item.id) {
+        if (item.selected) {
+          element.selected = false;
+        } else {
+          element.selected = true;
+        }
+      }
+      returnList.push(element);
+    }
+    return returnList;
+  };
+
+  // ESG Kategorien Fragen
+  const onMultiSelectionRadioBtnClick = (
+    item,
+    setPoints,
+    currentPoints,
+    maxPoints,
+    optionList,
+    setOptionList,
+    questionId,
+  ) => {
+    if (item.selected) {
+      item.selected = false;
+      setPoints(currentPoints - 1);
+      setupInsertDataForMultiSelect({
+        questionId: questionId,
+        item: item,
+        selected: false,
+      });
+    } else if (currentPoints < maxPoints) {
+      item.selected = true;
+      setPoints(currentPoints + 1);
+      setupInsertDataForMultiSelect({
+        questionId: questionId,
+        item: item,
+        selected: true,
+      });
+    }
+
+    let updatedOptionList = updateMultiSelectListStates(item, optionList);
+    setOptionList(updatedOptionList);
+  };
+
+  const setupInsertDataForMultiSelect = ({questionId, item, selected}) => {
+    const riskAnswerObject = {
+      id: generateUpcomingId(),
+      questionNumber: questionId,
+      optionId: item.id,
+      optionName: item.name,
+      points: 1,
+    };
+
+    if (!selected) {
+      console.log('@@inMultiSelectSelected');
+      deleteESGProfileAnswer(questionId, item.id);
+      // let answerList = fetchESGAnswerFromQuestionAndId(questionId, item.id);
+      // console.log('@@inMulti', answerList.length);
+      // answerList.map(esgAnswer => deleteESGProfileAnswer(esgAnswer));
+    } else {
+      console.log('@@inMultiSelectUnSelected');
+      insertESGProfileAnswer(riskAnswerObject);
+    }
+  };
+
+  const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
+    let updatedState = list.map(it =>
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    );
+    setList(updatedState);
+    setPoints(item.points);
+  };
+
+  const calculatePortfolio = overallPoints => {
+    var countsDict = {};
+    questionOneOptions.concat(questionThreeOptions).forEach(option => {
+      if (option.selected) {
+        option.categories.forEach(category => {
+          if (countsDict[category] == null) {
+            countsDict[category] = 1;
+          } else {
+            countsDict[category] = countsDict[category] + 1;
+          }
+        });
+      }
+    });
+    var sumOfWeightings = 0;
+    console.log(countsDict);
+    for (const [key, value] of Object.entries(countsDict)) {
+      countsDict[key] = value * weightingsDict[key]; // replace count value with count * weighting
+      sumOfWeightings = sumOfWeightings + countsDict[key]; // update sum
+    }
+    console.log(countsDict);
+    for (const [key] of Object.entries(countsDict)) {
+      countsDict[key] = (countsDict[key] * 100) / sumOfWeightings; // replace count value with 100% amount
+    }
+    console.log(countsDict);
+    var portfolioList = [];
+    for (const [key, value] of Object.entries(countsDict)) {
+      portfolioList.push({
+        name: key,
+        amount: value,
+      });
+    }
+
+    return portfolioList;
+  };
+
   const renderItem = ({item}) => {
     return (
       <View style={styles.questionsContainer}>
         {renderTitle(item)}
         <ScrollView>
-          <View style={styles.modalContainer}>
-            {item === 7 ? (
-              <Text style={[styles.questionTextStyle]}>
-                {t('Profile.Risk.Question7.note')}
-              </Text>
-            ) : (
-              <View />
-            )}
-            {renderOptionsList(item)}
-          </View>
+          <View style={styles.modalContainer}>{renderOptionsList(item)}</View>
         </ScrollView>
       </View>
     );
@@ -133,6 +353,9 @@ export function EsgProfilingNewScreen({navigation}) {
                 setQuestionOnePoints,
                 questionOnePoints,
                 5,
+                questionOneOptionsList,
+                setQuestionOneOptionsList,
+                1,
               );
             }}
             selected={item.selected}
@@ -151,6 +374,7 @@ export function EsgProfilingNewScreen({navigation}) {
                 setQuestionTwoOptionsList,
                 setQuestionTwoPoints,
               );
+              setupInsertData({questionId: 2, item: item});
             }}
             selected={item.selected}
             key={item.id}>
@@ -161,12 +385,29 @@ export function EsgProfilingNewScreen({navigation}) {
         return questionThreeOptionsList.map(item => (
           <RadioButtonWithTextNew
             onPress={() => {
+              // onMultiSelectionRadioBtnClick(
+              //   item,
+              //   setQuestionThreePoints,
+              //   questionThreePoints,
+              //   7,
+              //   questionThreeOptionsList,
+              //   setQuestionThreeOptionsList,
+              // );
               onMultiSelectionRadioBtnClick(
                 item,
                 setQuestionThreePoints,
                 questionThreePoints,
                 7,
+                questionThreeOptionsList,
+                setQuestionThreeOptionsList,
+                3,
               );
+              // setupInsertData({
+              //   questionId: 3,
+              //   item: item,
+              //   maxPoint: 7,
+              //   currentPoint: questionThreePoints,
+              // });
             }}
             selected={item.selected}
             key={item.id}>
@@ -183,6 +424,7 @@ export function EsgProfilingNewScreen({navigation}) {
                 setQuestionFourOptionsList,
                 setQuestionFourPoints,
               );
+              setupInsertData({questionId: 4, item: item});
             }}
             selected={item.selected}
             key={item.id}>
@@ -324,65 +566,6 @@ export function EsgProfilingNewScreen({navigation}) {
     // </TouchableOpacity>
   );
 }
-
-// ESG Kategorien Fragen
-const onMultiSelectionRadioBtnClick = (
-  item,
-  setPoints,
-  currentPoints,
-  maxPoints,
-) => {
-  if (item.selected) {
-    item.selected = false;
-    setPoints(currentPoints - 1);
-  } else if (currentPoints < maxPoints) {
-    item.selected = true;
-    setPoints(currentPoints + 1);
-  }
-};
-
-const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
-  let updatedState = list.map(it =>
-    it.id === item.id ? {...it, selected: true} : {...it, selected: false},
-  );
-  setList(updatedState);
-  setPoints(item.points);
-};
-
-const calculatePortfolio = overallPoints => {
-  var countsDict = {};
-  questionOneOptions.concat(questionThreeOptions).forEach(option => {
-    if (option.selected) {
-      option.categories.forEach(category => {
-        if (countsDict[category] == null) {
-          countsDict[category] = 1;
-        } else {
-          countsDict[category] = countsDict[category] + 1;
-        }
-      });
-    }
-  });
-  var sumOfWeightings = 0;
-  console.log(countsDict);
-  for (const [key, value] of Object.entries(countsDict)) {
-    countsDict[key] = value * weightingsDict[key]; // replace count value with count * weighting
-    sumOfWeightings = sumOfWeightings + countsDict[key]; // update sum
-  }
-  console.log(countsDict);
-  for (const [key] of Object.entries(countsDict)) {
-    countsDict[key] = (countsDict[key] * 100) / sumOfWeightings; // replace count value with 100% amount
-  }
-  console.log(countsDict);
-  var portfolioList = [];
-  for (const [key, value] of Object.entries(countsDict)) {
-    portfolioList.push({
-      name: key,
-      amount: value,
-    });
-  }
-
-  return portfolioList;
-};
 
 const getStyles = theme =>
   StyleSheet.create({
