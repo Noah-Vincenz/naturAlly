@@ -86,48 +86,35 @@ let getAllESGProfileAnswer = () => {
 
 // Delete ESG Profile Answer
 let deleteESGProfileAnswer = (questionNumber, optionId) => {
-  console.log('INSIDE DELETE');
   realm.write(() => {
-    // let result = realm.delete(esgAnswer);
-    // console.log(result);
-
-    const esgAnswers = realm
-      .objects(ESG_PROFILE_ANSWERS_SCHEMA)
-      .filtered(
-        "questionNumber = '" +
-          questionNumber +
-          "' && optionId = '" +
-          optionId +
-          "'",
-      );
-    console.log('@@deleteArray', esgAnswers.length);
-    // Delete the collection from the realm.
-    realm.delete(esgAnswers);
+    const answers = realm.objects(ESG_PROFILE_ANSWERS_SCHEMA);
+    const filteredQuestion = answers.filtered(
+      "questionNumber == '" + questionNumber + "'",
+    );
+    const filteredAnswers = filteredQuestion.filtered(
+      " optionId == '" + optionId + "'",
+    );
+    realm.delete(filteredAnswers);
   });
 };
 
 let fetchESGAnswerFromQuestionAndId = (questionNumber, optionId) => {
   const answers = realm.objects(ESG_PROFILE_ANSWERS_SCHEMA);
-  // const filterString = `questionNumber == ${questionNumber} && optionId == ${optionId}`;
-
   const filteredAnswers = answers.filtered(
-    "questionNumber = '" +
+    "questionNumber == '" +
       questionNumber +
-      "' && optionId = '" +
+      "' && optionId == '" +
       optionId +
       "'",
   );
-  console.log(filteredAnswers);
   return filteredAnswers;
 };
 
 let fetchESGAnswerFromQuestionNumber = questionNumber => {
   const answers = realm.objects(ESG_PROFILE_ANSWERS_SCHEMA);
-  // const filterString = `questionNumber == ${questionNumber}`;
   const filteredAnswers = answers.filtered(
     "questionNumber = '" + questionNumber + "'",
   );
-  console.log(filteredAnswers);
   return filteredAnswers;
 };
 

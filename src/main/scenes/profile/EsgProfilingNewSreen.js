@@ -82,13 +82,10 @@ export function EsgProfilingNewScreen({navigation}) {
   const flatListRef = useRef();
   const [allAnswers, setAllAnswers] = useState(getAllESGProfileAnswer());
 
-  useEffect(() => {
-    callFetchSavedAnswers();
-  }, []);
-
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
   useEffect(() => {
+    callFetchSavedAnswers();
     // ensure that points per question (number of selected options) are not set to 0 when the screen is reloaded but options are selected
     // from previous load
     setQuestionOnePoints(
@@ -116,6 +113,7 @@ export function EsgProfilingNewScreen({navigation}) {
 
   const callFetchSavedAnswers = async () => {
     let data = getAllESGProfileAnswer();
+    console.log('@@MainList', data.length);
     setAllAnswers(data);
     setUpAnswersOfAllQuestions();
   };
@@ -132,7 +130,7 @@ export function EsgProfilingNewScreen({navigation}) {
     let updateStateOne = updateMultiSelect(questionOneOptionsList, 1);
     setQuestionOneOptionsList(updateStateOne);
     let updateStateThree = updateMultiSelect(questionThreeOptionsList, 3);
-    setQuestionOneOptionsList(updateStateThree);
+    setQuestionThreeOptionsList(updateStateThree);
   };
 
   const checkAndUpdateDataOfRadioList = element => {
@@ -168,17 +166,24 @@ export function EsgProfilingNewScreen({navigation}) {
 
   const updateMultiSelect = (optionList, questionId) => {
     let answersList = fetchESGAnswerFromQuestionNumber(questionId);
+
     let returnList = [];
     if (answersList.length > 0) {
       for (let i = 0; i < optionList.length; i++) {
         const element = optionList[i];
         if (checkIfDataIsTrue(answersList, element)) {
           element.selected = true;
+        } else {
+          element.selected = false;
         }
         returnList.push(element);
       }
     } else {
-      returnList = optionList;
+      for (let i = 0; i < optionList.length; i++) {
+        const element = optionList[i];
+        element.selected = false;
+        returnList.push(element);
+      }
     }
     if (questionId === 1) {
       let finalPoints = 0;
@@ -186,6 +191,12 @@ export function EsgProfilingNewScreen({navigation}) {
         finalPoints = questionOnePoints + 1;
       }
       setQuestionOnePoints(finalPoints);
+    } else if (questionId === 3) {
+      let finalPoints = 0;
+      if (questionThreePoints < 5) {
+        finalPoints = questionThreePoints + 1;
+      }
+      setQuestionThreePoints(finalPoints);
     }
 
     return returnList;
@@ -253,6 +264,8 @@ export function EsgProfilingNewScreen({navigation}) {
         item: item,
         selected: false,
       });
+      let updatedOptionList = updateMultiSelectListStates(item, optionList);
+      setOptionList(updatedOptionList);
     } else if (currentPoints < maxPoints) {
       item.selected = true;
       setPoints(currentPoints + 1);
@@ -261,10 +274,9 @@ export function EsgProfilingNewScreen({navigation}) {
         item: item,
         selected: true,
       });
+      let updatedOptionList = updateMultiSelectListStates(item, optionList);
+      setOptionList(updatedOptionList);
     }
-
-    let updatedOptionList = updateMultiSelectListStates(item, optionList);
-    setOptionList(updatedOptionList);
   };
 
   const setupInsertDataForMultiSelect = ({questionId, item, selected}) => {
@@ -277,11 +289,8 @@ export function EsgProfilingNewScreen({navigation}) {
     };
 
     if (!selected) {
-      console.log('@@inMultiSelectSelected');
+      console.log('@@inMultiSelectSelected Delete');
       deleteESGProfileAnswer(questionId, item.id);
-      // let answerList = fetchESGAnswerFromQuestionAndId(questionId, item.id);
-      // console.log('@@inMulti', answerList.length);
-      // answerList.map(esgAnswer => deleteESGProfileAnswer(esgAnswer));
     } else {
       console.log('@@inMultiSelectUnSelected');
       insertESGProfileAnswer(riskAnswerObject);
@@ -347,6 +356,7 @@ export function EsgProfilingNewScreen({navigation}) {
       case 1:
         return questionOneOptionsList.map(item => (
           <RadioButtonWithTextNew
+            id={`${optionsItem}${item.id}`}
             onPress={() => {
               onMultiSelectionRadioBtnClick(
                 item,
@@ -367,6 +377,7 @@ export function EsgProfilingNewScreen({navigation}) {
       case 2:
         return questionTwoOptionsList.map(item => (
           <RadioButtonWithTextNew
+            id={`${optionsItem}${item.id}`}
             onPress={() => {
               onSingleSelectionRadioBtnClick(
                 item,
@@ -384,6 +395,7 @@ export function EsgProfilingNewScreen({navigation}) {
       case 3:
         return questionThreeOptionsList.map(item => (
           <RadioButtonWithTextNew
+            id={`${optionsItem}${item.id}`}
             onPress={() => {
               // onMultiSelectionRadioBtnClick(
               //   item,
@@ -417,6 +429,7 @@ export function EsgProfilingNewScreen({navigation}) {
       case 4:
         return questionFourOptionsList.map(item => (
           <RadioButtonWithTextNew
+            id={`${optionsItem}${item.id}`}
             onPress={() => {
               onSingleSelectionRadioBtnClick(
                 item,
