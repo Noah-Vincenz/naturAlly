@@ -19,3 +19,4 @@ export const FONT_SIZE_EXTRA_SMALL_3 = 10;
 export const BORDER_RADIUS_1 = 10;
 export const BORDER_RADIUS_2 = 12;
 export const BORDER_RADIUS_3 = 20;
+export const BORDER_RADIUS_4 = 48

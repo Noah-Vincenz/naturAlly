@@ -24,7 +24,6 @@ import { heightPercentageToDP as hp } from "react-native-responsive-screen";
 import { DarkTheme, LightTheme } from "../../utils/theme/Themes";
 
 const Login = (props) => {
-  console.log("====>", props.theme);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [closePassword, setClosePassword] = useState(true);

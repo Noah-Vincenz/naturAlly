@@ -28,6 +28,7 @@ const InputField = ({
   inActiveIcon,
   secureTextEntry,
   onIconPress,
+  onFocusdata
 }) => {
   const [focusInput, setFocusInput] = useState(false);
   const [blurInput, setBlurInput] = useState(true);
@@ -51,7 +52,7 @@ const InputField = ({
   };
   const labelTextStyleTwo = {
     position: "relative",
-    left: wp("0.5%"),
+    left: wp("1%"),
     top: value || focusInput ? 10 : 28,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,

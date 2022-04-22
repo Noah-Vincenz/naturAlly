@@ -3,6 +3,7 @@ import {
   Text,
   View,
   TouchableOpacity,
+  SafeAreaView
 } from "react-native";
 import { styles } from "./style";
 import Header from "../../../components/Header";
@@ -73,8 +74,7 @@ function VenusProfile({ navigation }) {
           btnTextColor={GREY_EXTRA_DARK_1}
           fontSize={FONT_SIZE_SMALL}
           fontFamily={FONT_FAMILY_NETTO_PRO}
-          // onPressData={() => navigation.navigate("DrawerNavigation")}
-          //onPressData={handleSubmit}
+          onPressData={() => navigation.navigate("RiskSRRI")}
         />
       </View>
       <View style={styles.completeRiskBtnContainer}>
@@ -85,6 +85,7 @@ function VenusProfile({ navigation }) {
           btnTextColor={WHITE_DARK}
           fontSize={FONT_SIZE_SMALL}
           fontFamily={FONT_FAMILY_NETTO_PRO}
+          onPressData={()=>navigation.navigate('CompleteRiskProfile')}
         />
       </View>
     </View>

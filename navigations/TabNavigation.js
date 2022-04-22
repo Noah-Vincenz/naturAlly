@@ -1,9 +1,5 @@
 import React from "react";
-import {
-  Image,
-  StyleSheet,
-  Platform,
-} from "react-native";
+import { Image, StyleSheet, Platform, Text, View } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import {
   HomeStackNavigator,
@@ -12,12 +8,25 @@ import {
   ImpactStackNavigator,
   ZieleStackNavigator,
 } from "./StackNavigator";
-import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import { GREY_EXTRA_DARK_1 } from "../resources/styles/colours";
-
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from "react-native-responsive-screen";
+import {
+  GREY_EXTRA_DARK_1,
+  PRIMARY_ORANGE_DARK,
+  GREY_DARK,
+  PINK,
+  YELLOW,
+  BLUE_MEDIUM,
+  GREEN_MEDIUM
+} from "../resources/styles/colours";
+import {
+  FONT_SIZE_SMALL,
+} from "../resources/styles/typography";
+import { FONT_FAMILY_NETTO_PRO } from "../resources/styles/fontFamily";
 
 const Tab = createBottomTabNavigator();
-
 
 export const BottomTabNavigation = ({ navigation }) => {
   return (
@@ -26,7 +35,7 @@ export const BottomTabNavigation = ({ navigation }) => {
       screenOptions={{
         tabBarStyle: {
           backgroundColor: GREY_EXTRA_DARK_1,
-          height: Platform.OS === "ios" ? 90 : 80,
+          height: Platform.OS === "ios" ? hp("15%") : hp("10%"),
         },
       }}
     >
@@ -34,15 +43,42 @@ export const BottomTabNavigation = ({ navigation }) => {
         name="HomeTabScreen"
         options={{
           headerShown: false,
-          tabBarLabel: () => {
-            return null;
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: PRIMARY_ORANGE_DARK }
+                        : { color: GREY_DARK },
+                    ],
+                  ]}
+                >
+                  Home
+                </Text>
+                <Text
+                  style={[
+                    styles.labelTextDot,
+                    [
+                      focused
+                        ? { color: PRIMARY_ORANGE_DARK }
+                        : { color: GREY_EXTRA_DARK_1 },
+                    ],
+                  ]}
+                >
+                  .
+                </Text>
+              </View>
+            );
           },
           tabBarIcon: ({ color, focused }) =>
             focused ? (
               <Image
                 source={require("../assets/images/home_active.png")}
                 color={color}
-                style={styles.ACTIVE_ICON_IMG}
+                style={styles.ICON_IMG}
               />
             ) : (
               <Image
@@ -59,15 +95,42 @@ export const BottomTabNavigation = ({ navigation }) => {
         name="KontenTabScreen"
         options={{
           headerShown: false,
-          tabBarLabel: () => {
-            return null;
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: GREEN_MEDIUM }
+                        : { color: GREY_DARK },
+                    ],
+                  ]}
+                >
+                  Konten
+                </Text>
+                <Text
+                  style={[
+                    styles.labelTextDot,
+                    [
+                      focused
+                        ? { color: GREEN_MEDIUM }
+                        : { color: GREY_EXTRA_DARK_1 },
+                    ],
+                  ]}
+                >
+                  .
+                </Text>
+              </View>
+            );
           },
           tabBarIcon: ({ color, focused }) =>
             focused ? (
               <Image
                 source={require("../assets/images/konten_active.png")}
                 color={color}
-                style={styles.ACTIVE_ICON_IMG}
+                style={styles.ICON_IMG}
               />
             ) : (
               <Image
@@ -84,15 +147,42 @@ export const BottomTabNavigation = ({ navigation }) => {
         name="RiskTabScreen"
         options={{
           headerShown: false,
-          tabBarLabel: () => {
-            return null;
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: YELLOW }
+                        : { color: GREY_DARK },
+                    ],
+                  ]}
+                >
+                  Risk
+                </Text>
+                <Text
+                  style={[
+                    styles.labelTextDot,
+                    [
+                      focused
+                        ? { color: YELLOW }
+                        : { color: GREY_EXTRA_DARK_1 },
+                    ],
+                  ]}
+                >
+                  .
+                </Text>
+              </View>
+            );
           },
           tabBarIcon: ({ color, focused }) =>
             focused ? (
               <Image
                 source={require("../assets/images/risk_active.png")}
                 color={color}
-                style={styles.ACTIVE_ICON_IMG}
+                style={styles.ICON_IMG}
               />
             ) : (
               <Image
@@ -109,15 +199,42 @@ export const BottomTabNavigation = ({ navigation }) => {
         name="ImpactTabScreen"
         options={{
           headerShown: false,
-          tabBarLabel: () => {
-            return null;
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: BLUE_MEDIUM }
+                        : { color: GREY_DARK },
+                    ],
+                  ]}
+                >
+                  Impact
+                </Text>
+                <Text
+                  style={[
+                    styles.labelTextDot,
+                    [
+                      focused
+                        ? { color: BLUE_MEDIUM }
+                        : { color: GREY_EXTRA_DARK_1 },
+                    ],
+                  ]}
+                >
+                  .
+                </Text>
+              </View>
+            );
           },
           tabBarIcon: ({ color, focused }) =>
             focused ? (
               <Image
                 source={require("../assets/images/impact_active.png")}
                 color={color}
-                style={styles.ACTIVE_ICON_IMG}
+                style={styles.ICON_IMG}
               />
             ) : (
               <Image
@@ -134,15 +251,42 @@ export const BottomTabNavigation = ({ navigation }) => {
         name="ZieleTabScreen"
         options={{
           headerShown: false,
-          tabBarLabel: () => {
-            return null;
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: PINK }
+                        : { color: GREY_DARK },
+                    ],
+                  ]}
+                >
+                  Ziele
+                </Text>
+                <Text
+                  style={[
+                    styles.labelTextDot,
+                    [
+                      focused
+                        ? { color: PINK }
+                        : { color: GREY_EXTRA_DARK_1 },
+                    ],
+                  ]}
+                >
+                  .
+                </Text>
+              </View>
+            );
           },
           tabBarIcon: ({ color, focused }) =>
             focused ? (
               <Image
                 source={require("../assets/images/ziele_active.png")}
                 color={color}
-                style={styles.ACTIVE_ICON_IMG}
+                style={styles.ICON_IMG}
               />
             ) : (
               <Image
@@ -160,11 +304,17 @@ export const BottomTabNavigation = ({ navigation }) => {
 
 const styles = StyleSheet.create({
   ICON_IMG: {
-    width: wp('10%'),
-    height: wp('10%')
+    width: wp("10%"),
+    height: wp("10%"),
   },
-  ACTIVE_ICON_IMG: {
-    width: wp('12%'),
-    height: wp('12%')
+  labelText: {
+    position: "relative",
+    top: -hp("0.8%"),
+    fontFamily:FONT_FAMILY_NETTO_PRO
+  },
+  labelTextDot: {
+    textAlign: "center",
+    fontSize: FONT_SIZE_SMALL,
+    fontWeight:'bold'
   },
 });

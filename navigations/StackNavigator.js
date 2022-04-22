@@ -3,10 +3,19 @@ import { Dimensions, Platform } from "react-native";
 import { createStackNavigator } from "@react-navigation/stack";
 
 import Home from "../screens/Home";
+
 import Konten from "../screens/Konten";
-import Risk from "../screens/Risk";
+
+import VenusProfile from "../screens/Venus/VenusProfile";
+import CompleteRiskProfile from "../screens/Venus/CompleteRiskProfile";
+import RiskSRRI from '../screens/Venus/RiskSRRI';
+import QuestAns from "../screens/Venus/QuestAns";
+
 import Impact from "../screens/Impact";
-import Ziele from "../screens/Ziele";
+
+import Goals from "../screens/Mars/Goals";
+import SummaryGoals from "../screens/Mars/SummaryGoals"
+
 import { BLACK, WHITE_DARK } from "../resources/styles/colours";
 
 const WIDTH = Dimensions.get("window").width;
@@ -55,19 +64,44 @@ export const KontenStackNavigator = () => {
   );
 };
 
+
+
 export const RiskStackNavigator = () => {
   return (
     <Stack.Navigator screenOptions={screenOptionStyle} initialRouteName="Risk">
       <Stack.Screen
-        name="Risk"
-        component={Risk}
+        name="VenusProfile"
+        component={VenusProfile}
         options={{
           headerShown: false,
         }}
       />
+       <Stack.Screen 
+         name="CompleteRiskProfile" 
+         component={CompleteRiskProfile}  
+         options={{ 
+           headerShown: false 
+         }}
+       />
+       <Stack.Screen 
+          name="RiskSRRI" 
+          component={RiskSRRI}  
+          options={{ 
+            headerShown: false 
+          }}
+        />
+      <Stack.Screen 
+          name="QuestAns" 
+          component={QuestAns}  
+          options={{ 
+            headerShown: false 
+          }}
+        />
     </Stack.Navigator>
   );
 };
+
+
 
 export const ImpactStackNavigator = () => {
   return (
@@ -86,14 +120,24 @@ export const ImpactStackNavigator = () => {
   );
 };
 
+
+
+
 export const ZieleStackNavigator = () => {
   return (
     <Stack.Navigator screenOptions={screenOptionStyle} initialRouteName="Ziele">
       <Stack.Screen
-        name="Ziele"
-        component={Ziele}
+        name="Goals"
+        component={Goals}
         options={{
           headerShown: false,
+        }}
+      />
+      <Stack.Screen 
+        name="SummaryGoals" 
+        component={SummaryGoals}  
+        options={{ 
+          headerShown: false 
         }}
       />
     </Stack.Navigator>

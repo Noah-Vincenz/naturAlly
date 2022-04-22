@@ -16,6 +16,15 @@ export const DARK_2 = "#262626"
 export const DARK_3 = "#1a1a1a";
 export const WHITE = '#FFFFFF';
 
+export const PINK = "#EA718B";
+
+
+export const GREY_SHADE_1 = "#343333";
+export const GREY_SHADE_2 = "#272626";
+export const GREY_SHADE_3 = "#1a1919";
+
+export const GREEN_MEDIUM = '#68AA6D';
+export const BLUE_MEDIUM = '#5EBAFC';
 // export const BLACK = '#000000'
 // export const WHITE = '#FFFFFF'
 // export const PRIMARY_ORANGE_DARK = "#FF7035";

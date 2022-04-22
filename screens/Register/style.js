@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Platform } from "react-native";
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import { 
   FONT_SIZE_SMALL,
@@ -26,7 +26,8 @@ export const styles = StyleSheet.create({
     borderColor: "grey",
     fontFamily: FONT_FAMILY_NETTO_PRO,
     paddingRight:wp('20%'),
-    paddingBottom:3
+    paddingLeft:Platform.OS === 'ios' ? wp('1%'): 0,
+    paddingBottom:Platform.OS === 'ios' ? 5 : 3
   },
   imageLogo: {
     width: wp('25%'),

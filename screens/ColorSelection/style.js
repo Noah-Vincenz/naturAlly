@@ -1,8 +1,9 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import { 
   FONT_SIZE_SMALL,
-  FONT_SIZE_EXTRA_SMALL 
+  FONT_SIZE_EXTRA_SMALL,
+  BORDER_RADIUS_1 
 } from "../../resources/styles/typography";
 import { 
   WHITE_DARK,
@@ -21,6 +22,8 @@ export const styles = StyleSheet.create({
   },
   headerContainer: {
     marginTop: hp('3%'),
+    width:wp('90%'),
+    alignSelf:'center'
   },
   logoImageContainer: {
     marginTop: hp('5%'),
@@ -31,16 +34,18 @@ export const styles = StyleSheet.create({
     height: wp('50%')
   },
   calenderInputContainer: {
-    width: wp('90%'),
-    alignSelf: "center",
-    marginTop: hp('4%'),
+      width:wp('90%'),
+      alignSelf:'center',
+      marginTop:hp('4%')
   },
   inputStyle: {
     borderBottomWidth: 0.6,
     borderColor: GREY_DARK,
     color: PRIMARY_ORANGE_DARK,
     fontFamily: FONT_FAMILY_NETTO_PRO,
-    paddingBottom:3
+    paddingRight:wp('20%'),
+    paddingLeft:Platform.OS === 'ios' ? wp('1%'): 0,
+    paddingBottom:Platform.OS === 'ios' ? 5 : 3
   },
   inputParagraphContainer: {
     width: wp('90%'),
@@ -91,4 +96,24 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: hp('3%'),
   },
+  postcodeInputContainer:{
+    marginTop: hp('2%'),
+    width: wp('90%'),
+    alignSelf: "center",
+  },
+  calenderContainer:{
+    width:wp('95%'),
+    paddingBottom:10,
+    paddingTop:10,
+    alignSelf:'center',
+    backgroundColor: GREY_DARK,
+  },
+  calenderInputContainer1:{
+     borderBottomWidth:0.6,
+     flexDirection:'row',
+     justifyContent:'space-between',
+     paddingRight:wp('2%'),
+     paddingLeft:wp('0.7%'),
+     height:Platform.OS === 'ios' ? hp('3%'):hp('5%')
+  }
 });

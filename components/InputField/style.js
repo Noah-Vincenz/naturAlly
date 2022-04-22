@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Platform } from "react-native";
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 
 export const styles = StyleSheet.create({
@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
         width:wp('6%'),
         height:wp('6%'),
         position:'absolute',
-        top:-hp('3.8%'),
+        top: Platform.OS === 'ios'? -hp('3.1%'):-hp('3.8%'),
         left:wp('82%'),
     }
 });

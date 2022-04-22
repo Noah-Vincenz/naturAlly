@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet,Platform } from "react-native";
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import { 
   BORDER_RADIUS_3
@@ -13,7 +13,9 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   headerContainer: {
-    marginTop: hp('3%'),
+    marginTop: Platform.OS === 'ios'? hp('8%') : hp('3%') ,
+    width:wp('90%'),
+    alignSelf:'center'
   },
   textContainer: {
     width: wp('90%'),

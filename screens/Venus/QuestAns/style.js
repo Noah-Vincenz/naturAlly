@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet,marginTop } from "react-native";
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import { 
   FONT_SIZE_SMALL,
@@ -17,7 +17,9 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   headerContainer: {
-    marginTop: hp('3%'),
+    marginTop: Platform.OS === 'ios'? hp('8%') : hp('3%') ,
+    width:wp('90%'),
+    alignSelf:'center'
   },
   headingTextContainer:{
     width:wp('90%'),
@@ -85,5 +87,9 @@ export const styles = StyleSheet.create({
   },
   buttonInnerContainer:{
     width: wp('43%')
+  },
+  cardCheckboxContainer:{
+    width:wp('90%'),
+    alignSelf:'center',
   }
 });

@@ -13,13 +13,19 @@ const Button = ({
   btnTextColor,
   fontSize,
   fontFamily,
+  borderWidth,
+  borderColor
 }) => {
   return (
     <View style={styles.ButtonContainer}>
       <TouchableOpacity
         style={[
           styles.buttonInnerContainer,
-          { backgroundColor: backgroundColor },
+          { 
+            backgroundColor: backgroundColor,
+            borderWidth:borderWidth,
+            borderColor:borderColor 
+          },
         ]}
         onPress={onPressData}
       >

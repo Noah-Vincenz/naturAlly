@@ -20,7 +20,9 @@ export const styles = StyleSheet.create({
        backgroundColor: BLACK
     },
     HeaderContainer:{
-      marginTop:hp('3%')
+      marginTop: Platform.OS === 'ios'? hp('8%') : hp('3%') ,
+      width:wp('90%'),
+      alignSelf:'center'  
     },
     TextAreaContainer:{
       marginTop:hp('3%'),

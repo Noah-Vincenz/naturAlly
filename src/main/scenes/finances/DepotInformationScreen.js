@@ -1,0 +1,118 @@
+import React from 'react';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
+import { Icon } from 'react-native-elements';
+import { FONT_SIZE_SMALL } from 'resources/styles/typography';
+import { getLogoSourcePath } from '../../util/AccountUtils';
+import { GREY_DARK, GREY_MEDIUM, GREY_EXTRA_LIGHT, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { formatAmount } from '../../util/HelperFunctions';
+
+export function DepotInformationScreen({ route, navigation }) {
+  const { fromAccount } = route.params;
+  return (
+    <View style={styles.container}>
+      <View style={styles.accountContainer}>
+        <View style={styles.accountContainerTop}>
+          <Image
+          style={styles.bankLogo}
+          source={getLogoSourcePath(fromAccount.kreditinstitut, false)}
+          />
+          <View style={styles.labelAndBankIdContainer}>
+            <Text style={styles.accountContainerTopText}>{fromAccount.bezeichnung.trim()}</Text>
+          </View>
+        </View>
+        <View style={styles.accountContainerMiddle}>
+          <Text style={styles.accountContainerMiddleText}>{fromAccount.kategorie}</Text>
+          <Text style={styles.accountContainerMiddleText}>{formatAmount(fromAccount.saldo)} ({fromAccount.waehrung})</Text>
+        </View>
+      </View>
+      <TouchableOpacity style={styles.buttonContainer} onPress={() => { 
+        navigation.navigate('Portfolio', { 
+          screen: 'Portfolio', // this needs to be specifically stated to allow passing of params into nested navigator
+          params: {
+            bankAccessId: fromAccount.bankAccessId,
+            id: fromAccount.id
+          }
+        })
+      }}>
+        <Text style={styles.buttonText}>Portfolio</Text>
+        <View style={styles.buttonIcon}>
+            <Icon
+              name='keyboard-arrow-right'
+              color={WHITE_DARK}
+              size={35}
+            />
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      alignItems: 'center',
+    },
+    accountsContainer: {
+      width: '100%',
+    },
+    accountContainer: {
+      alignSelf: 'center',
+      width: '97%',
+      marginVertical: '1%',
+      backgroundColor: GREY_EXTRA_DARK,
+      borderRadius: 5
+    },
+    accountContainerTop: {
+      flexDirection: 'row',
+      padding: '2%',
+    },
+    bankLogo: {
+      flex: 1,
+      width: null,
+      height: null,
+      resizeMode: 'contain',
+      marginRight: '1%'
+    },
+    labelAndBankIdContainer: {
+      flex: 10
+    },
+    schemesContainer: {
+      alignItems: 'flex-start',
+      padding: '1%',
+      marginBottom: '2%'
+    },
+    schemesContainerText: {
+      fontSize: FONT_SIZE_SMALL,
+      color: GREY_MEDIUM
+    },
+    accountContainerMiddle: {
+      alignItems: 'flex-start',
+      padding: '1%',
+    },
+    accountContainerTopText: {
+      color: GREY_EXTRA_LIGHT
+    },
+    accountContainerMiddleText: {
+      fontSize: FONT_SIZE_SMALL,
+      color: GREY_MEDIUM
+    },
+    buttonContainer: {
+      backgroundColor: GREY_EXTRA_DARK,
+      alignSelf: 'center',
+      width: '100%',
+      margin: '0.5%',
+      borderColor: GREY_DARK,
+      borderBottomWidth: 0.5,
+      borderTopWidth: 0.5,
+      paddingVertical: '4%',
+      paddingLeft: '2%',
+      flexDirection: 'row'
+    },
+    buttonText: {
+    },
+    buttonIcon: {
+      alignSelf: 'center',
+      position: 'absolute',
+      right: 0
+    },
+});

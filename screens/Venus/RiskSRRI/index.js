@@ -27,6 +27,9 @@ import {
   YELLOW,
   YELLOW_1,
   YELLOW_2,
+  GREY_SHADE_1,
+  GREY_SHADE_2,
+  GREY_SHADE_3,
 } from "../../../resources/styles/colours";
 import { FONT_FAMILY_NETTO_PRO } from "../../../resources/styles/fontFamily";
 
@@ -49,7 +52,7 @@ function RiskSRRI({ navigation }) {
       </View>
       <View style={styles.textContainer}>
         <Text
-          style={{ color: "#C4C4C4", fontFamily: {FONT_FAMILY_NETTO_PRO}, opacity: 0.6 }}
+          style={{ color:GREY_MEDIUM, fontFamily: FONT_FAMILY_NETTO_PRO, opacity: 0.6 }}
         >
           1. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
           porta tincidunt mi, ut bibendum orci. Aliquam porttitor, ex ut mattis
@@ -67,12 +70,12 @@ function RiskSRRI({ navigation }) {
         }}
       >
         <LinearGradient
-          colors={["#343333", "#272626", "#272626", "#1a1919"]}
+          colors={[GREY_SHADE_1, GREY_SHADE_2, GREY_SHADE_2, GREY_SHADE_3]}
           style={{
             position: "relative",
-            borderTopRightRadius: 30,
-            borderTopLeftRadius: 30,
-            paddingBottom: 200,
+            borderTopRightRadius: wp('6%'),
+            borderTopLeftRadius: wp('6%'),
+            paddingBottom:hp('20%') ,
             position: "absolute",
             bottom: 0,
             width: wp('100%'),
@@ -93,7 +96,7 @@ function RiskSRRI({ navigation }) {
                 <Text
                   style={{
                     color: WHITE_DARK,
-                    fontFamily: {FONT_FAMILY_NETTO_PRO},
+                    fontFamily: FONT_FAMILY_NETTO_PRO,
                     fontSize: FONT_SIZE_SMALL,
                   }}
                 >
@@ -107,7 +110,7 @@ function RiskSRRI({ navigation }) {
                 style={{
                   color: WHITE_DARK,
                   fontSize: FONT_SIZE_SMALL,
-                  fontFamily: {FONT_FAMILY_NETTO_PRO},
+                  fontFamily: FONT_FAMILY_NETTO_PRO,
                   marginLeft:wp('1%')
                 }}
               >
@@ -120,7 +123,7 @@ function RiskSRRI({ navigation }) {
                   style={{
                     fontSize: FONT_SIZE_EXTRA_SMALL,
                     color: GREY_MEDIUM,
-                    fontFamily: {FONT_FAMILY_NETTO_PRO},
+                    fontFamily: FONT_FAMILY_NETTO_PRO,
                   }}
                 >
                   4- Conservative
@@ -132,7 +135,7 @@ function RiskSRRI({ navigation }) {
                     //marginRight: 20,
                     fontSize: FONT_SIZE_EXTRA_SMALL,
                     color:YELLOW,
-                    fontFamily: {FONT_FAMILY_NETTO_PRO},
+                    fontFamily:FONT_FAMILY_NETTO_PRO,
                   }}
                 >
                   4 out of 7 SRRI
@@ -163,7 +166,7 @@ function RiskSRRI({ navigation }) {
               <Text
                 style={{
                   fontSize: FONT_SIZE_EXTRA_SMALL,
-                  fontFamily: {FONT_FAMILY_NETTO_PRO},
+                  fontFamily: FONT_FAMILY_NETTO_PRO,
                   color: GREY_MEDIUM,
                 }}
               >
