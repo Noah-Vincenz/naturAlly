@@ -33,47 +33,51 @@
       "header": "Risk Profile",
 
       "Question1": {
-        "q": "1. I plan to begin withdrawing money from my investments in:",
+        "q": "I plan to begin withdrawing money from my investments in:",
         "a1": "Less than 3 years",
         "a2": "3-5 years",
         "a3": "6–10 years",
         "a4": "11 years or more"
       },
       "Question2": {
-        "q": "2. Once I begin withdrawing funds from my investments, I plan to spend all of the funds in:",
+        "q": "Once I begin withdrawing funds from my investments, I plan to spend all of the funds in:",
         "a1": "Less than 2 years",
         "a2": "2–5 years",
         "a3": "6–10 years",
         "a4": "11 years or more"
       },
       "Question3": {
-        "q": "3. I would describe my knowledge of investments as:",
+        "q": "I would describe my knowledge of investments as:",
         "a1": "None",
         "a2": "Limited",
         "a3": "Good",
         "a4": "Extensive"
       },
       "Question4": {
-        "q": "4. When I invest my money, I am:",
+        "q": "When I invest my money, I am:",
         "a1": "Most concerned about my investment losing value",
         "a2": "Equally concerned about my investment losing or gaining value",
         "a3": "Most concerned about my investment gaining value"
       },
       "Question5": {
-        "q": "5. Select the investments you currently own:",
+        "q": "Select the investments you currently own:",
         "a1": "Bonds and/or bond funds",
         "a2": "Stocks and/or stock funds",
         "a3": "International securities and/ or international funds"
       },
       "Question6": {
-        "q": "6. Consider this scenario: Imagine that in the past three months, the overall stock market lost 25% of its value. An individual stock investment you own also lost 25% of its value. What would you do?",
+        "q": "Consider this scenario: Imagine that in the past three months, the overall stock market lost 25% of its value. An individual stock investment you own also lost 25% of its value. What would you do?",
         "a1": "Sell all of my shares",
         "a2": "Sell some of my shares",
         "a3": "Do nothing",
         "a4": "Buy more shares"
       },
       "Question7": {
-        "q": "7. Review the chart below. We’ve outlined the most likely best-case and worst-case annual returns of five hypothetical investment plans. Which range of possible outcomes is most acceptable to you?",
+        "q": "Review the chart below. We’ve outlined the most likely best-case and worst-case annual returns of five hypothetical investment plans. Which range of possible outcomes is most acceptable to you?",
+        "s1": "Selection",
+        "s2": "Annual result",
+        "s3": "Best year",
+        "s4": "Worst year",        
         "note": "The figures are hypothetical and do not represent the performance of any particular investment."
       },
       "RiskOut": {
@@ -97,7 +101,7 @@
     "ESG": {
       "header": "ESG Profile",
       "Question1": {
-        "q": "1. Which of these goals are most important for you (max 5)",
+        "q": "Which of these goals are most important for you (max 5)",
         "a1": "Sustainable economy & humane working conditions",
         "a2": "Health",
         "a3": "Water quality & fish population",
@@ -118,13 +122,13 @@
       },
 
       "Question2": {
-        "q": "2. Do you want to know, what kind of activities and companies your money is invested in",
+        "q": "Do you want to know, what kind of activities and companies your money is invested in",
         "a1": "Yes, this is a requirement for me, otherwise I would not invest in the product.",
         "a2": "Yes, I will take some time to read through it.",
         "a3": "No, I won't have time to read through this."
       },
       "Question3": {
-        "q": "3. If you could restrict or even exclude topics in your investment, which of the following would you choose? (max 7)",
+        "q": "If you could restrict or even exclude topics in your investment, which of the following would you choose? (max 7)",
         "a1": "Environmental controversies",
         "a2": "Coal",
         "a3": "Genetically modified organisms (GMOs)",
@@ -154,7 +158,7 @@
         "a27": "No women on the executive/supervisory board"
       },
       "Question4": {
-        "q": "4. Which description do you feel most comfortable with? What comes closest to what you imagine?",
+        "q": "Which description do you feel most comfortable with? What comes closest to what you imagine?",
         "a1": "I want my money to be invested in a way that contributes to sustainability.",
         "a2": "I would like my money to be invested in such a way that sustainability criteria are particularly taken into account, because I believe that you can also earn more money that way.",
         "a3": "I want my money to be invested in a way that excludes activities that are not in line with my values.",
