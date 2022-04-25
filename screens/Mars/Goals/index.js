@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Text, View } from "react-native";
+import { Text, View, ScrollView } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { styles } from "./style";
 import Header from "../../../components/Header";
@@ -32,6 +32,7 @@ function Goals({ navigation }) {
 
   return (
     <View style={styles.safeArea}>
+      <ScrollView>
       <View style={styles.headerContainer}>
         <Header textData="Goals" showLogo={true} />
       </View>
@@ -129,6 +130,7 @@ function Goals({ navigation }) {
            onPressData={()=>navigation.navigate('SummaryGoals')}
         />
       </View>
+      </ScrollView>
     </View>
   );
 }

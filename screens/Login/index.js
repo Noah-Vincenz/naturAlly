@@ -152,7 +152,7 @@ const Login = (props) => {
             </Text>
           </TouchableOpacity>
 
-          <View style={{ alignSelf: "center", marginTop: hp("3%") }}>
+          {/* <View style={{ alignSelf: "center", marginTop: hp("3%") }}>
             {props.theme.isEnabled ? (
               <TouchableOpacity
                 style={{ backgroundColor: BLACK, alignSelf: "center" }}
@@ -168,7 +168,7 @@ const Login = (props) => {
                 <Text>dark theme</Text>
               </TouchableOpacity>
             )}
-          </View>
+          </View> */}
         </ScrollView>
       </ImageBackground>
       <Toast

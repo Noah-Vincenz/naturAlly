@@ -1,10 +1,12 @@
 export const WHITE_DARK = '#F7F7F7'; // highest emphasis text items
 export const GREY_MEDIUM = '#C4C4C4';
 export const GREY_MEDIUM_1 = "#373737"
+export const GREY_MEDIUM_2 = '#303030'
 export const GREY_DARK = '#4F4F4F';
 export const PRIMARY_ORANGE_DARK = "#FF7035";
 export const PRIMARY_ORANGE_LIGHT = "#CA3F00";
 export const BLACK = '#000000';
+export const BLACK_SHADE_1 = '#141414'
 export const GREY_EXTRA_DARK = '#404040';
 export const GREY_EXTRA_DARK_1 = '#272727'
 export const YELLOW = '#FFF34E';
@@ -23,7 +25,9 @@ export const GREY_SHADE_1 = "#343333";
 export const GREY_SHADE_2 = "#272626";
 export const GREY_SHADE_3 = "#1a1919";
 
+
 export const GREEN_MEDIUM = '#68AA6D';
+
 export const BLUE_MEDIUM = '#5EBAFC';
 // export const BLACK = '#000000'
 // export const WHITE = '#FFFFFF'

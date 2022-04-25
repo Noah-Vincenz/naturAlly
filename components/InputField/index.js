@@ -28,7 +28,8 @@ const InputField = ({
   inActiveIcon,
   secureTextEntry,
   onIconPress,
-  onFocusdata
+  onFocusdata,
+  borderColorProp,
 }) => {
   const [focusInput, setFocusInput] = useState(false);
   const [blurInput, setBlurInput] = useState(true);
@@ -79,7 +80,9 @@ const InputField = ({
         style={[
           style,
           focusInput || value
-            ? { borderBottomColor: PRIMARY_ORANGE_DARK }
+            ? borderColorProp
+              ? { borderBottomColor: borderColorProp }
+              : { borderBottomColor: PRIMARY_ORANGE_DARK }
             : { borderBottomColor: GREY_DARK },
         ]}
         onFocus={handleFocus}
