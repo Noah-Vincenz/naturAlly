@@ -31,7 +31,7 @@ export function RiskProfilingScreen({ navigation }) {
   const { t } = useTranslation();
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
-  const tableHead = [t("Profile.Risk.Question7.s1"), t("Profile.Risk.Question7.s2"), t("Profile.Risk.Question7.s3"), t("Profile.Risk.Question7.s4")];
+  const tableHead = ['Selection', 'Average Annual Return', 'Best-case', 'Worst-case'];
   const tableData = [
     [<TableRadioButton
       onPress={() => onRadioBtnClick(questionSevenOptionsList[0], questionSevenOptionsList, setQuestionSevenOptionsList, setQuestionSevenPoints)}
@@ -174,7 +174,7 @@ export function RiskProfilingScreen({ navigation }) {
           <Text style={styles.questionText}>{t("Profile.Risk.Question7.q")}</Text>
           <Text style={styles.noteText}>{t("Profile.Risk.Question7.note")}</Text>
           <Table borderStyle={styles.tableBorder}>
-            <Row  data={tableHead} flexArr={[1, 1.2, 1.2, 1.2]} style={styles.tableHead} textStyle={styles.tableHeadText}/>
+            <Row data={tableHead} flexArr={[1, 1.2, 1.2, 1.2]} style={styles.tableHead} textStyle={styles.tableHeadText}/>
             <Rows data={tableData} flexArr={[1, 1.2, 1.2, 1.2]} textStyle={styles.tableRowText}/>
           </Table>
         </View>
@@ -217,8 +217,7 @@ const getStyles =(theme)=> StyleSheet.create({
     fontSize: FONT_SIZE_STANDARD_SMALL,
     alignSelf: 'center',
     margin: '2%',
-    color: theme.PRIMARY_TEXT_COLOR,
-    
+    color: theme.PRIMARY_TEXT_COLOR
   },
   tableRowText: {
     fontSize: FONT_SIZE_SMALL,
