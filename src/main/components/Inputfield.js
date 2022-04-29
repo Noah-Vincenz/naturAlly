@@ -6,18 +6,22 @@ import {
   TextInput,
   Platform,
   TouchableOpacity,
+  StyleSheet
 } from "react-native";
-import { styles } from "./style";
-
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from "react-native-responsive-screen";
-import { FONT_SIZE_EXTRA_SMALL } from "../../resources/styles/typography";
-import { GREY_DARK, PRIMARY_ORANGE_DARK } from "../../resources/styles/colours";
-import { FONT_FAMILY_NETTO_PRO } from "../../resources/styles/fontFamily";
+import { FONT_SIZE_EXTRA_SMALL } from "../resources/styles/typography.js";
+import { GREY_DARK, PRIMARY_ORANGE_DARK } from "../resources/styles/colours.js";
+import { FONT_FAMILY_NETTO_PRO } from "../resources/styles/fontfamily.js";
 
-const InputField = ({
+import { useSelector,useDispatch } from 'react-redux';
+import { switchTheme } from '../util/theme/ThemeAction';
+import { LightTheme,DarkTheme } from '../util/theme/Themes';
+
+
+const Inputfield = ({
   style,
   placeholderTextColor,
   placeholder,
@@ -31,6 +35,8 @@ const InputField = ({
   onFocusdata,
   borderColorProp,
 }) => {
+    const theme = useSelector((state) => state.ThemeReducer.theme)
+    const dispatchTheme = useDispatch()
   const [focusInput, setFocusInput] = useState(false);
   const [blurInput, setBlurInput] = useState(true);
   const handleFocus = () => {
@@ -48,7 +54,7 @@ const InputField = ({
     top: value || focusInput ? 0 : 25,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
-    color: GREY_DARK,
+    color: theme.TERTIARY_TEXT_COLOR,
     fontFamily: FONT_FAMILY_NETTO_PRO,
   };
   const labelTextStyleTwo = {
@@ -57,7 +63,7 @@ const InputField = ({
     top: value || focusInput ? 10 : 28,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
-    color: GREY_DARK,
+    color: theme.TERTIARY_TEXT_COLOR,
     fontFamily: FONT_FAMILY_NETTO_PRO,
   };
 
@@ -104,4 +110,17 @@ const InputField = ({
   );
 };
 
-export default InputField;
+export default Inputfield;
+
+
+
+const styles = StyleSheet.create({
+    InputContainer: {},
+    ActiveIcon:{
+        width:wp('6%'),
+        height:wp('6%'),
+        position:'absolute',
+        top: Platform.OS === 'ios'? -hp('3.1%'):-hp('3.8%'),
+        left:wp('82%'),
+    }
+});

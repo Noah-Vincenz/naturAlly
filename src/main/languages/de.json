@@ -33,47 +33,52 @@
       "header": "Risiko Profil",
 
       "Question1": {
-        "q": "Ich plane anzufangen Geld von meinen Investitionen abzuheben in:",
+        "q": "Ich plane über meine Anlage zu verfügen in:",
         "a1": "Weniger als 3 Jahren",
         "a2": "3-5 Jahren",
         "a3": "6-10 Jahren",
         "a4": "11 Jahren oder mehr"
       },
       "Question2": {
-        "q": "2. Wenn ich beginne Geld aus meinen Investitionen zu verwenden, sollen diese mindestens halten für:",
+        "q": "Wenn ich beginne Geld aus meiner Anlage zu verwenden, soll diese mindestens halten für:",
         "a1": "Weniger als 2 Jahre",
         "a2": "2-5 Jahre",
         "a3": "6-10 Jahre",
         "a4": "11 Jahre oder mehr"
       },
       "Question3": {
-        "q": "3. Ich würde meine Investitions Erfahrung beschreiben als:",
+        "q": "Ich würde meine Anlage-Erfahrung beschreiben als:",
         "a1": "Keine",
         "a2": "Wenig",
         "a3": "Gut",
         "a4": "Exzellent"
       },
       "Question4": {
-        "q": "4. Wenn ich mein Geld invesetiere, bin ich:",
+        "q": "Wenn ich mein Geld investiere, bin ich:",
         "a1": "am meisten besorgt, dass mein Investment an Wert verliert.",
-        "a2": "gleich besorgt, das mein Investment an Wert gewinnt oder verliert",
+        "a2": "gleich besorgt, ob mein Investment an Wert gewinnt oder verliert",
         "a3": "am meisten besorgt, dass mein Investment an Wert gewinnt"
       },
       "Question5": {
-        "q": "5. Mein Geld ist momentan investiert in:",
+        "q": "Mein Geld ist momentan überwiegend investiert in:",
         "a1": "Anleihen und/oder Rentenfonds ",
         "a2": "Aktien und/oder Aktienfonds",
         "a3": "Internationale Sicherheiten und/oder Internationale Fonds"
       },
       "Question6": {
-        "q": "6. Stell dir folgendes Szenario vor: In den letzten drei Monaten gab es einen Kursverlust des Aktienmarktes von 25%. Ein bestimmte von dir gehaltene Aktie hat auch 25% an Wert verloren. Was würdest du tun?",
+        "q": "Stell dir folgendes Szenario vor: In den letzten drei Monaten gab es einen Kursverlust des Aktienmarktes von 25%. Eine bestimmte von dir gehaltene Aktie hat auch 25% an Wert verloren. Was würdest du tun?",
         "a1": "Alle meine Anteile verkaufen",
         "a2": "Einen Teil meiner Anteile verkaufen",
         "a3": "Nichts tun",
         "a4": "Mehr Anteile kaufen"
       },
       "Question7": {
-        "q": "7. Betrachte die unten abgebildete Tabelle. Wir haben die wahrscheinlichsten best-case und worst-case jährlichen Renditen von fünf hypothetischen Investitionsplänen dargestellt. Welche ist die für dich am attraktivsten?",
+        "q": "Betrachte die unten abgebildete Tabelle. Wir haben die wahrscheinlichsten bestenfalls und schlechtestenfalls jährlichen Renditen von fünf hypothetischen Investitionsplänen dargestellt. Welche ist die für dich am attraktivsten?",
+        "s1": "Auswahl",
+        "s2": "Jahresergebnis",
+        "s3": "Bestes Jahr",
+        "s4": "Schlechtestes Jahr",
+        
         "note": "Die Angaben sind rein hypothetisch und repräsentieren nicht die Performance eines bestimmten Investments"
       },
 
@@ -90,14 +95,14 @@
           "n4": "Eher aggressiv",
           "n5": "Aggressiv"
         },
-        "successMSG": "Glückwunsch! Du hast dein Risikoprofil erfolgreich erstellt:"
+        "successMSG": "Glückwunsch! Du hast dein Risikoprofil erfolgreich evaluiert:"
       },
-      "LowScoreMSG": "Ein Wert von weniger als 3 deutet auf einen sehr kurzen Anlagezeitraum hin. Für einen so kurzen Zeithorizont wird ein relativ risikoarmes Portfolio aus 40 % kurzfristigen Anleihen oder Anleihefonds (durchschnittliche Laufzeit von fünf Jahren oder weniger) und 60 % Bargeldanlagen empfohlen, da Aktienanlagen kurzfristig deutlich volatiler sein können."
+      "LowScoreMSG": "Eine Punktzahl von weniger als 3 deutet auf einen sehr kurzen Anlagehorizont hin. Für einen so kurzen Zeithorizont wird ein relativ risikoarmes Portfolio aus 40 % kurzfristigen (durchschnittliche Laufzeit von fünf Jahren oder weniger) Anleihen oder Anleihefonds und 60 % Bargeldanlagen empfohlen, da Aktienanlagen kurzfristig deutlich volatiler sein können."
     },
     "ESG": {
       "header": "ESG Profil",
       "Question1": {
-        "q": "1. Welche von diesen Zielen sind dir wichtig? (max. 5)",
+        "q": "Welche von diesen Zielen sind dir wichtig? (max. 5)",
         "a1": "Nachhaltige Wirtschaft & menschenwürdige Arbeit",
         "a2": "Gesundheit",
         "a3": "Wasserqualität & Fischbestände",
@@ -118,13 +123,13 @@
       },
 
       "Question2": {
-        "q": "2. Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
+        "q": "Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
         "a1": "Ja, das ist Voraussetzung, sonst werde ich nicht in das Produkt investieren.",
         "a2": "Ja, sehr gerne, ich werde mir die Zeit nehmen, das zu lesen.",
         "a3": "Nein, ich werde keine Zeit haben, das zu lesen."
       },
       "Question3": {
-        "q": "3. Wenn Du Themen bei deiner Investition stark beschränken oder gar ausschließen könntest, welche würdest Du dann ausschließen? (max. 7)",
+        "q": "Wenn Du Themen bei deiner Investition stark beschränken oder gar ausschließen könntest, welche würdest Du dann ausschließen? (max. 7)",
         "a1": "Kontroverse bei Umweltschutz ",
         "a2": "Kohle",
         "a3": "Gentechnische veränderte Organismen (GMOs)",
@@ -154,7 +159,7 @@
         "a27": "Keine Frauen im Vorstand oder Aufsichtsrat"
       },
       "Question4": {
-        "q": "4. Bei welcher Beschreibung fühlst du dich am Besten aufgehoben? Was kommt dem, was du dir vorstellst, am nächsten?",
+        "q": "Bei welcher Beschreibung fühlst du dich am Besten aufgehoben? Was kommt dem, was du dir vorstellst, am nächsten?",
         "a1": "Ich möchte, dass mein Geld so angelegt wird, dass es einen Beitrag zur Nachhaltigkeit leistet.",
         "a2": "Ich möchte, dass mein Geld so angelegt wird, dass Nachhaltigkeitskriterien besonders berücksichtigt werden, weil ich glaube, dass man damit auch mehr Geld verdienen kann.",
         "a3": "Ich möchte, dass mein Geld so angelegt wird, dass Aktivitäten ausgeschlossen werden, die nicht meinen Werten entsprechen.",
@@ -204,12 +209,17 @@
   "Copy People": {},
 
   "Login": {
+    "HeadingTextPrimary":"Welcome back!",
+    "HeadingTextSecondry":"Please sign in your account",
     "UsernamePlaceholder": "Benutzername",
+    "EmailPlaceholder":"Email",
     "PasswordPlaceholder": "Passwort",
-    "ForgotPassword": "Passwort vergessen",
+    "ForgotPassword": "Passwort vergessen?",
     "SignInBTN": "Log In",
     "SignUpBTN": "Anmelden",
-    "LoginError": ""
+    "LoginError": "",
+    "BottomLink":"Don't have an account?",
+    "BottomActiveLink":"Sign up"
   },
 
   "ForgotPassword": {
@@ -253,6 +263,6 @@
     "PreferencePrivacyTest": "Privatsphäre",
     "PreferenceSecurityTestNavStack": "Sicherheit",
     "PreferenceProfile": "Profil",
-    "PreferenceDesignTest": "Design"
+    "PreferenceDesignTest": "Design sign"
   }
 }
