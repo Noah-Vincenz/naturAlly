@@ -1,7 +1,7 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { LeftHeader, RightHeader } from 'sections/Headers.js'
-import { SignInScreen } from '../SignInScreen';
+import { SignIn } from '../SignIn';
 import { ForgotPasswordScreen } from './ForgotPasswordScreen';
 
 const LandingStack = createStackNavigator();
@@ -12,7 +12,7 @@ export const LandingNavStack = () => {
     <LandingStack.Navigator initialRouteName="Sign In" screenOptions={{headerShown: false}}>
       <LandingStack.Screen
           name="Sign In"
-          component={SignInScreen}
+          component={SignIn}
           options={{
             title: '',
             headerBackTitle: 'null',

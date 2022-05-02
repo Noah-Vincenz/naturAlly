@@ -209,8 +209,8 @@
   "Copy People": {},
 
   "Login": {
-    "HeadingTextPrimary":"Welcome back!",
-    "HeadingTextSecondry":"Please sign in your account",
+    "HeadingTextPrimary":"Willkommen zurück!",
+    "HeadingTextSecondry":"Bitte log dich ein",
     "UsernamePlaceholder": "Benutzername",
     "EmailPlaceholder":"Email",
     "PasswordPlaceholder": "Passwort",
@@ -218,8 +218,8 @@
     "SignInBTN": "Log In",
     "SignUpBTN": "Anmelden",
     "LoginError": "",
-    "BottomLink":"Don't have an account?",
-    "BottomActiveLink":"Sign up"
+    "BottomLink":"Du hast noch keinen Account?",
+    "BottomActiveLink":"Registrieren"
   },
 
   "ForgotPassword": {

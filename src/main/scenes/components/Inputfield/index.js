@@ -6,20 +6,17 @@ import {
   TextInput,
   Platform,
   TouchableOpacity,
-  StyleSheet
+  StyleSheet,
 } from "react-native";
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from "react-native-responsive-screen";
-import { FONT_SIZE_EXTRA_SMALL } from "../resources/styles/typography.js";
-import { GREY_DARK, PRIMARY_ORANGE_DARK } from "../resources/styles/colours.js";
-import { FONT_FAMILY_NETTO_PRO } from "../resources/styles/fontfamily.js";
+import { FONT_SIZE_EXTRA_SMALL } from "resources/styles/typography.js";
+import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily.js";
 
-import { useSelector,useDispatch } from 'react-redux';
-import { switchTheme } from '../util/theme/ThemeAction';
-import { LightTheme,DarkTheme } from '../util/theme/Themes';
-
+import { useSelector, useDispatch } from "react-redux";
+import { styles } from "./style";
 
 const Inputfield = ({
   style,
@@ -35,8 +32,8 @@ const Inputfield = ({
   onFocusdata,
   borderColorProp,
 }) => {
-    const theme = useSelector((state) => state.ThemeReducer.theme)
-    const dispatchTheme = useDispatch()
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const dispatchTheme = useDispatch();
   const [focusInput, setFocusInput] = useState(false);
   const [blurInput, setBlurInput] = useState(true);
   const handleFocus = () => {
@@ -68,7 +65,7 @@ const Inputfield = ({
   };
 
   return (
-    <View style={styles.InputContainer}>
+    <View style={styles.inputContainer}>
       {labelText ? (
         <>
           <Text
@@ -88,8 +85,8 @@ const Inputfield = ({
           focusInput || value
             ? borderColorProp
               ? { borderBottomColor: borderColorProp }
-              : { borderBottomColor: PRIMARY_ORANGE_DARK }
-            : { borderBottomColor: GREY_DARK },
+              : { borderBottomColor: theme.ORANGE }
+            : { borderBottomColor: theme.TERTIARY_TEXT_COLOR },
         ]}
         onFocus={handleFocus}
         onBlur={handleBlur}
@@ -99,11 +96,11 @@ const Inputfield = ({
       />
       {focusInput || value ? (
         <TouchableOpacity onPress={onIconPress ? onIconPress : null}>
-          <Image source={activeIcon} style={styles.ActiveIcon} />
+          <Image source={activeIcon} style={styles.icon} />
         </TouchableOpacity>
       ) : (
         <TouchableOpacity>
-          <Image source={inActiveIcon} style={styles.ActiveIcon} />
+          <Image source={inActiveIcon} style={styles.icon} />
         </TouchableOpacity>
       )}
     </View>
@@ -111,16 +108,3 @@ const Inputfield = ({
 };
 
 export default Inputfield;
-
-
-
-const styles = StyleSheet.create({
-    InputContainer: {},
-    ActiveIcon:{
-        width:wp('6%'),
-        height:wp('6%'),
-        position:'absolute',
-        top: Platform.OS === 'ios'? -hp('3.1%'):-hp('3.8%'),
-        left:wp('82%'),
-    }
-});

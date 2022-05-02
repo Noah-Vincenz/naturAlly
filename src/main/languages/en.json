@@ -208,7 +208,7 @@
 
   "Login": {
     "HeadingTextPrimary":"Welcome back!",
-    "HeadingTextSecondry":"Please sign in your account",
+    "HeadingTextSecondry":"Please sign into your account",
     "UsernamePlaceholder": "Username",
     "EmailPlaceholder":"Email",
     "PasswordPlaceholder": "Password",
