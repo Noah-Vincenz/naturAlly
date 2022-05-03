@@ -6,6 +6,7 @@ import {
   Dimensions,
   FlatList,
   Image,
+  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
@@ -18,12 +19,8 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import {useSelector} from 'react-redux';
-import {
-  BALTIC_SEA,
-  EBONY,
-  GRANITE_GRAY,
-  MONTANA,
-} from '../../resources/styles/colours';
+import {MyAppBar} from '../../components/MyAppBar';
+import {BALTIC_SEA, EBONY} from '../../resources/styles/colours';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_12,
@@ -32,9 +29,7 @@ import {
 import {getAsyncStorage} from '../../util/StorageHelper';
 import {getSymbolUrl} from './util/CalculationUtil';
 
-const screenWidth = Dimensions.get('window').width;
-
-export function ProfileScreen({route, navigation}) {
+export function ProfileScreen({navigation}) {
   // const { investorProfile } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
@@ -63,25 +58,25 @@ export function ProfileScreen({route, navigation}) {
     {
       id: 1,
       userName: 'Gregory Lewis',
-      counter: {esg: 2, risk: 5},
+      counter: {sustainability: 2, risk: 5},
       avtartUrl: 'https://randomuser.me/api/portraits/men/99.jpg',
     },
     {
       id: 6,
       userName: 'Sue Nelson',
-      counter: {esg: 0, risk: 7},
+      counter: {sustainability: 1, risk: 7},
       avtartUrl: 'https://randomuser.me/api/portraits/women/0.jpg',
     },
     {
       id: 2,
       userName: 'Dylan Long',
-      counter: {esg: 2, risk: 3},
+      counter: {sustainability: 2, risk: 3},
       avtartUrl: 'https://randomuser.me/api/portraits/men/91.jpg',
     },
     {
       id: 3,
       userName: 'Veronica Jennings',
-      counter: {esg: 1, risk: 0},
+      counter: {sustainability: 1, risk: 2},
       avtartUrl: 'https://randomuser.me/api/portraits/men/56.jpg',
     },
   ]);
@@ -109,25 +104,25 @@ export function ProfileScreen({route, navigation}) {
     getAsyncStorage('investorProfile').then(investorProfileFromStorage => {
       setInvestorProfile(investorProfileFromStorage);
       setInvestorProfile(investorProfileFromStorage);
-      if (investorProfileFromStorage == 1) {
+      if (investorProfileFromStorage === 1) {
         setRiskOneColourTone(1);
         setRiskTwoColourTone(2);
         setRiskThreeColourTone(3);
         setRiskFourColourTone(3);
         setRiskFiveColourTone(3);
-      } else if (investorProfileFromStorage == 2) {
+      } else if (investorProfileFromStorage === 2) {
         setRiskOneColourTone(2);
         setRiskTwoColourTone(1);
         setRiskThreeColourTone(2);
         setRiskFourColourTone(3);
         setRiskFiveColourTone(3);
-      } else if (investorProfileFromStorage == 3) {
+      } else if (investorProfileFromStorage === 3) {
         setRiskOneColourTone(3);
         setRiskTwoColourTone(2);
         setRiskThreeColourTone(1);
         setRiskFourColourTone(2);
         setRiskFiveColourTone(3);
-      } else if (investorProfileFromStorage == 4) {
+      } else if (investorProfileFromStorage === 4) {
         setRiskOneColourTone(3);
         setRiskTwoColourTone(3);
         setRiskThreeColourTone(2);
@@ -142,7 +137,7 @@ export function ProfileScreen({route, navigation}) {
       }
       getAsyncStorage('srriProfile').then(srriProfileFromStorage => {
         setSrriProfile(srriProfileFromStorage);
-        if (srriProfileFromStorage == 0) {
+        if (srriProfileFromStorage === 0) {
           setSrriZeroColourTone(1);
           setSrriOneColourTone(2);
           setSrriTwoColourTone(3);
@@ -150,7 +145,7 @@ export function ProfileScreen({route, navigation}) {
           setSrriFourColourTone(3);
           setSrriFiveColourTone(3);
           setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage == 1) {
+        } else if (srriProfileFromStorage === 1) {
           setSrriZeroColourTone(2);
           setSrriOneColourTone(1);
           setSrriTwoColourTone(2);
@@ -158,7 +153,7 @@ export function ProfileScreen({route, navigation}) {
           setSrriFourColourTone(3);
           setSrriFiveColourTone(3);
           setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage == 2) {
+        } else if (srriProfileFromStorage === 2) {
           setSrriZeroColourTone(3);
           setSrriOneColourTone(2);
           setSrriTwoColourTone(1);
@@ -166,7 +161,7 @@ export function ProfileScreen({route, navigation}) {
           setSrriFourColourTone(3);
           setSrriFiveColourTone(3);
           setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage == 3) {
+        } else if (srriProfileFromStorage === 3) {
           setSrriZeroColourTone(3);
           setSrriOneColourTone(3);
           setSrriTwoColourTone(2);
@@ -174,7 +169,7 @@ export function ProfileScreen({route, navigation}) {
           setSrriFourColourTone(2);
           setSrriFiveColourTone(3);
           setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage == 4) {
+        } else if (srriProfileFromStorage === 4) {
           setSrriZeroColourTone(3);
           setSrriOneColourTone(3);
           setSrriTwoColourTone(3);
@@ -182,7 +177,7 @@ export function ProfileScreen({route, navigation}) {
           setSrriFourColourTone(1);
           setSrriFiveColourTone(2);
           setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage == 5) {
+        } else if (srriProfileFromStorage === 5) {
           setSrriZeroColourTone(3);
           setSrriOneColourTone(3);
           setSrriTwoColourTone(3);
@@ -215,216 +210,228 @@ export function ProfileScreen({route, navigation}) {
     });
   });
 
-  const getRiskProfileName = number => {
-    if (number == 1) return t('Profile.Risk.RiskOut.ProfileTypes.n1');
-    else if (number == 2) return t('Profile.Risk.RiskOut.ProfileTypes.n2');
-    else if (number == 3) return t('Profile.Risk.RiskOut.ProfileTypes.n3');
-    else if (number == 4) return t('Profile.Risk.RiskOut.ProfileTypes.n4');
-    else return t('Profile.Risk.RiskOut.ProfileTypes.n5');
-  };
-
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
-    <View style={styles.container}>
-      {isLoading ? (
-        <ActivityIndicator size="large" style={styles.activityIndicator} />
-      ) : (
-        <ScrollView contentContainerStyle={styles.scrollContainer}>
-          <View style={styles.container}>
-            <View style={styles.profileTopMainContainerView}>
-              <LinearGradient
-                style={styles.topContainer}
-                colors={[GRANITE_GRAY, MONTANA]}>
-                <TouchableOpacity style={styles.avtartIconViewStyle}>
-                  <Image
-                    source={{
-                      uri: 'https://www.gravatar.com/avatar/205e460b479e2e5b48aec07710c08d50',
-                    }}
-                    style={styles.profilePictureImg}
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.counterMainViewStyle}
-                  // onPress={() => navigation.navigate('Risk Profiling')}>
-                  onPress={() => navigation.navigate('Risk New Profiling')}>
-                  {/* onPress={() => navigation.navigate('CompleteProfileQueAnsScreen')}> */}
-                  <Text style={styles.whiteTextStyle}>
-                    {t('Profile.Risk.header')}
-                  </Text>
-                  <View style={styles.roundDotViewStyle}>
-                    <LinearGradient
-                      style={styles.linearGradientContainer}
-                      angle={180}
-                      colors={[BALTIC_SEA, EBONY]}>
-                      <Text
-                        style={[
-                          styles.countTextStyle,
-                          {
-                            position: 'absolute',
-                            alignSelf: 'center',
-                            top: 2,
-                          },
-                        ]}>
-                        {riskProfileScore}
-                      </Text>
-                    </LinearGradient>
+    <SafeAreaView style={{flex: 1}}>
+      <View style={styles.container}>
+        {isLoading ? (
+          <ActivityIndicator size="large" style={styles.activityIndicator} />
+        ) : (
+          <ScrollView contentContainerStyle={styles.scrollContainer}>
+            <View style={styles.container}>
+              <MyAppBar
+                imageLeftStyle={{marginLeft: wp('2%')}}
+                titleName={'Profile'}
+                leftImage={require('../../resources/img/ic-logo-1.png')}
+                onLeftImagePress={() => navigation.goBack()}
+                rightFirstImage={require('../../resources/img/ic-chat.png')}
+              />
+              <View style={styles.profileTopMainContainerView}>
+                <View style={styles.topContainer}>
+                  <TouchableOpacity style={styles.avatarIconViewStyle}>
+                    <Image
+                      source={{
+                        uri: 'https://www.gravatar.com/avatar/205e460b479e2e5b48aec07710c08d50',
+                      }}
+                      style={styles.profilePictureImg}
+                    />
+                  </TouchableOpacity>
+                  <View
+                    style={styles.counterMainViewStyle}
+                    // onPress={() => navigation.navigate('Risk Profiling')}>
+                    // onPress={() => navigation.navigate('Risk New Profiling')}
+                  >
+                    {/* onPress={() => navigation.navigate('CompleteProfileQueAnsScreen')}> */}
+                    <Text style={styles.whiteTextStyle}>
+                      {t('Profile.Risk.header')}
+                    </Text>
+                    <View style={styles.roundDotViewStyle}>
+                      <LinearGradient
+                        style={styles.linearGradientContainer}
+                        angle={180}
+                        colors={[BALTIC_SEA, EBONY]}>
+                        <Text
+                          style={[
+                            styles.countTextStyle,
+                            {
+                              position: 'absolute',
+                              alignSelf: 'center',
+                              top: 2,
+                            },
+                          ]}>
+                          {riskProfileScore}
+                        </Text>
+                      </LinearGradient>
+                    </View>
                   </View>
-                </TouchableOpacity>
 
-                <TouchableOpacity
-                  style={styles.counterMainViewStyle}
-                  // onPress={() => navigation.navigate('CompleteProfileQueAnsScreen')}>
-                  // onPress={() => navigation.navigate('ESG Profiling')}>
-                  onPress={() => navigation.navigate('ESG New Profiling')}>
-                  <Text style={styles.whiteTextStyle}>
-                    {t('Profile.sustainabilityProfile')}
-                  </Text>
+                  <View
+                    style={styles.counterMainViewStyle}
+                    // onPress={() => navigation.navigate('CompleteProfileQueAnsScreen')}>
+                    // onPress={() => navigation.navigate('ESG Profiling')}>
+                    // onPress={() => navigation.navigate('ESG New Profiling')}
+                  >
+                    <Text style={styles.whiteTextStyle}>
+                      {t('Profile.sustainabilityProfile')}
+                    </Text>
 
-                  <View style={styles.roundDotViewStyle}>
-                    <LinearGradient
-                      style={styles.linearGradientContainer}
-                      angle={180}
-                      colors={[BALTIC_SEA, EBONY]}>
-                      <Text
-                        style={[
-                          styles.countTextStyle,
-                          {
-                            position: 'absolute',
-                            alignSelf: 'center',
-                            top: 2,
-                          },
-                        ]}>
-                        {esgProfileScore}
-                      </Text>
-                    </LinearGradient>
+                    <View style={styles.roundDotViewStyle}>
+                      <LinearGradient
+                        style={styles.linearGradientContainer}
+                        angle={180}
+                        colors={[BALTIC_SEA, EBONY]}>
+                        <Text
+                          style={[
+                            styles.countTextStyle,
+                            {
+                              position: 'absolute',
+                              alignSelf: 'center',
+                              top: 2,
+                            },
+                          ]}>
+                          {esgProfileScore}
+                        </Text>
+                      </LinearGradient>
+                    </View>
                   </View>
-                </TouchableOpacity>
-              </LinearGradient>
-              <View style={styles.secondViewContainer}>
-                <View style={styles.secondViewStyle}>
-                  <Text style={styles.whiteTextStyle}>
-                    {t('Profile.dateOfBirth')}
-                  </Text>
-                  <Text style={styles.orangeTextStyle}>21-12-1998</Text>
                 </View>
-                <View style={styles.secondViewStyle}>
-                  <Text style={styles.whiteTextStyle}>
-                    {t('Profile.status')}
-                  </Text>
-                  <Text style={styles.orangeTextStyle}>Sun</Text>
+                <View style={styles.secondViewContainer}>
+                  <View style={styles.secondViewStyle}>
+                    <Text style={styles.whiteTextStyle}>
+                      {t('Profile.dateOfBirth')}
+                    </Text>
+                    <Text style={styles.orangeTextStyle}>21-12-1998</Text>
+                  </View>
+                  <View style={styles.secondViewStyle}>
+                    <Text style={styles.whiteTextStyle}>
+                      {t('Profile.status')}
+                    </Text>
+                    <Text style={styles.orangeTextStyle}>Sun</Text>
+                  </View>
                 </View>
               </View>
-            </View>
-            <View>
               <Image
                 source={require('resources/img/profile-planets.png')}
                 style={styles.planetPictureImg}
               />
-            </View>
 
-            <View style={styles.profileTopSecondContainerView}>
-              <View style={styles.starViewStyle}>
-                <Text style={styles.starTextStyle}>
-                  {t('Profile.collectedStarText')}
-                  <Text style={styles.starTotalStyle}>{` 255*`}</Text>
-                </Text>
+              <View style={styles.profileTopSecondContainerView}>
+                <View style={styles.starViewStyle}>
+                  <Text style={styles.starTextStyle}>
+                    {t('Profile.collectedStarText')}
+                    <Text style={styles.starTotalStyle}>{` 255*`}</Text>
+                  </Text>
+                </View>
+
+                <TouchableOpacity
+                  style={styles.buttonViewStyle}
+                  // onPress={() => navigation.navigate('ESG Profiling')}>
+                  onPress={() => navigation.navigate('OptimiseProfileScreen')}>
+                  <Text style={styles.buttonTextStyle}>
+                    {t('Profile.collectMoreStarText')}
+                  </Text>
+                </TouchableOpacity>
               </View>
+              <View style={styles.friendListContainer}>
+                <Text style={styles.friendHintStyle}>
+                  {t('Profile.friends')}
+                </Text>
+                <FlatList
+                  contentContainerStyle={styles.flatListStyle}
+                  horizontal={true}
+                  showsHorizontalScrollIndicator={false}
+                  data={friendsList}
+                  renderItem={({item}) => (
+                    <View style={styles.flatListContainer}>
+                      <View style={styles.itemViewStyle}>
+                        <LinearGradient
+                          style={styles.linearGradientContainer}
+                          colors={[BALTIC_SEA, EBONY]}>
+                          <View style={styles.avtartItemIconViewStyle}>
+                            <Image
+                              source={{
+                                uri: item.avtartUrl,
+                              }}
+                              style={styles.profilePictureImg}
+                            />
+                          </View>
+                          <View style={styles.flatListSubContainer}>
+                            <View style={styles.esgViewContainer}>
+                              <View style={styles.roundDotViewStyle}>
+                                <LinearGradient
+                                  style={styles.linearGradientContainer}
+                                  colors={[BALTIC_SEA, EBONY]}>
+                                  <Text
+                                    style={[
+                                      styles.countTextStyle,
+                                      {
+                                        position: 'absolute',
+                                        alignSelf: 'center',
+                                        top: 2,
+                                      },
+                                    ]}>
+                                    {item.counter.sustainability}
+                                  </Text>
+                                </LinearGradient>
+                              </View>
+                              <Text style={styles.esgHintStyle}>
+                                {t('Profile.esgText')}
+                              </Text>
+                            </View>
 
+                            <View style={styles.esgViewContainer}>
+                              <View style={styles.roundDotViewStyle}>
+                                <LinearGradient
+                                  style={styles.linearGradientContainer}
+                                  colors={[BALTIC_SEA, EBONY]}>
+                                  <Text
+                                    style={[
+                                      styles.countTextStyle,
+                                      {
+                                        position: 'absolute',
+                                        alignSelf: 'center',
+                                        top: 2,
+                                      },
+                                    ]}>
+                                    {item.counter.sustainability}
+                                  </Text>
+                                </LinearGradient>
+                              </View>
+                              <Text style={styles.esgHintStyle}>
+                                {t('Profile.riskText')}
+                              </Text>
+                            </View>
+                          </View>
+                        </LinearGradient>
+                      </View>
+                      <Text style={styles.userNameStyle}>{item.userName}</Text>
+                    </View>
+                  )}
+                />
+              </View>
               <TouchableOpacity
-                style={styles.buttonViewStyle}
-                // onPress={() => navigation.navigate('ESG Profiling')}>
-                onPress={() => navigation.navigate('OptimiseProfileScreen')}>
-                <Text style={styles.buttonTextStyle}>
-                  {t('Profile.collectMoreStarText')}
+                style={styles.investmentButtonViewStyle}
+                onPress={() =>
+                  navigation.navigate('CompleteProfileQueAnsScreen')
+                }>
+                <Text style={styles.investmentButtonTextStyle}>
+                  {t('Profile.OptimiseProfile.completeProfileBTN')}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.investmentButtonViewStyle}
+                onPress={() =>
+                  console.log('On Press Your Sustainability Investments')
+                }>
+                <Text style={styles.investmentButtonTextStyle}>
+                  {t('Profile.yourSustainabilityInvestmentsText')}
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={styles.friendListContainer}>
-              <Text style={styles.friendHintStyle}>{t('Profile.friends')}</Text>
-              <FlatList
-                contentContainerStyle={styles.flatListStyle}
-                horizontal={true}
-                showsHorizontalScrollIndicator={false}
-                data={friendsList}
-                renderItem={({item, index}) => (
-                  <View style={styles.flatListContainer}>
-                    <View style={styles.itemViewStyle}>
-                      <LinearGradient
-                        style={styles.linearGradientContainer}
-                        colors={[BALTIC_SEA, EBONY]}>
-                        <View style={styles.avtartItemIconViewStyle}>
-                          <Image
-                            source={{
-                              uri: item.avtartUrl,
-                            }}
-                            style={styles.profilePictureImg}
-                          />
-                        </View>
-                        <View style={styles.flatListSubContainer}>
-                          <View style={styles.esgViewContainer}>
-                            <View style={styles.roundDotViewStyle}>
-                              <LinearGradient
-                                style={styles.linearGradientContainer}
-                                colors={[BALTIC_SEA, EBONY]}>
-                                <Text
-                                  style={[
-                                    styles.countTextStyle,
-                                    {
-                                      position: 'absolute',
-                                      alignSelf: 'center',
-                                      top: 2,
-                                    },
-                                  ]}>
-                                  {item.counter.esg}
-                                </Text>
-                              </LinearGradient>
-                            </View>
-                            <Text style={styles.esgHintStyle}>
-                              {t('Profile.esgText')}
-                            </Text>
-                          </View>
-
-                          <View style={styles.esgViewContainer}>
-                            <View style={styles.roundDotViewStyle}>
-                              <LinearGradient
-                                style={styles.linearGradientContainer}
-                                colors={[BALTIC_SEA, EBONY]}>
-                                <Text
-                                  style={[
-                                    styles.countTextStyle,
-                                    {
-                                      position: 'absolute',
-                                      alignSelf: 'center',
-                                      top: 2,
-                                    },
-                                  ]}>
-                                  {item.counter.esg}
-                                </Text>
-                              </LinearGradient>
-                            </View>
-                            <Text style={styles.esgHintStyle}>
-                              {t('Profile.riskText')}
-                            </Text>
-                          </View>
-                        </View>
-                      </LinearGradient>
-                    </View>
-                    <Text style={styles.userNameStyle}>{item.userName}</Text>
-                  </View>
-                )}
-              />
-            </View>
-            <TouchableOpacity
-              style={styles.inventsmentBbuttonViewStyle}
-              onPress={() => navigation.navigate('ESG Profiling')}>
-              <Text style={styles.inventsmentButtonTextStyle}>
-                {t('Profile.yourSustainabilityInvestmentsText')}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </ScrollView>
-      )}
-    </View>
+          </ScrollView>
+        )}
+      </View>
+    </SafeAreaView>
   );
 }
 
@@ -452,8 +459,9 @@ const getStyles = theme =>
       resizeMode: 'contain',
     },
     planetPictureImg: {
-      flex: 1,
+      width: wp('100%'),
       resizeMode: 'contain',
+      height: hp('24%'),
     },
 
     buttonViewStyle: {
@@ -479,7 +487,7 @@ const getStyles = theme =>
       borderWidth: wp('0.4%'),
       overflow: 'hidden',
     },
-    avtartIconViewStyle: {
+    avatarIconViewStyle: {
       borderRadius: 10,
       borderWidth: wp('0.3%'),
       borderColor: theme.WHITE,
@@ -516,7 +524,7 @@ const getStyles = theme =>
       borderColor: theme.PRIMARY_BORDER_COLOR,
       borderRadius: 15,
       borderWidth: wp('0.3%'),
-      marginVertical: hp('1.4%'),
+      marginBottom: hp('1.4%'),
       padding: wp('3%'),
     },
     starViewStyle: {
@@ -541,7 +549,7 @@ const getStyles = theme =>
       alignItems: 'center',
     },
     esgHintStyle: {
-      color: theme.TERTIARY_TEXT_COLOR,
+      color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_12,
       marginVertical: hp('0.5%'),
     },
@@ -569,16 +577,16 @@ const getStyles = theme =>
       overflow: 'hidden',
       marginVertical: hp('1%'),
     },
-    inventsmentBbuttonViewStyle: {
+    investmentButtonViewStyle: {
       width: wp('93%'),
       alignSelf: 'center',
       borderRadius: 8,
       alignItems: 'center',
       backgroundColor: theme.PRIMARY_BUTTON_COLOR,
       padding: wp('3.5%'),
-      marginVertical: hp('6%'),
+      marginVertical: hp('1.5%'),
     },
-    inventsmentButtonTextStyle: {
+    investmentButtonTextStyle: {
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',

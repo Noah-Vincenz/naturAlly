@@ -1,33 +1,11 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
+import {StyleSheet, View} from 'react-native';
 import {
-  ActivityIndicator,
-  StyleSheet,
-  FlatList,
-  Text,
-  View,
-  TouchableOpacity,
-  Image,
-  TextInput,
-} from 'react-native';
-import {
-  BLUE_COMMUNICATION,
-  DARK_BACKGROUND,
-  GOLD_IMPACT,
-  GREEN_PROFILE,
-  GREY_DARK,
-  GREY_EXTRA_DARK,
-  GREY_EXTRA_DARK_2,
-  GREY_MEDIUM,
-  ORANGE_RISK,
-  ORANGE_RISK_DARK,
   ORANGE_RISK_NEXT_TO_SELECTED,
   ORANGE_RISK_UNSELECTED,
-  RED_FINANCE,
-  WHITE_DARK,
-  YELLOW_SCORE,
 } from 'resources/styles/colours';
 import {Dimensions} from 'react-native';
-import {useSelector, useDispatch} from 'react-redux';
+import {useSelector} from 'react-redux';
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -46,41 +24,41 @@ export const ProfileBar5 = ({
       <View
         style={[
           styles.profileOneRiskBar,
-          oneColourTone == 1 && styles.selected,
-          oneColourTone == 2 && styles.nextToSelected,
-          oneColourTone == 3 && styles.unselected,
+          oneColourTone === 1 && styles.selected,
+          oneColourTone === 2 && styles.nextToSelected,
+          oneColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileTwoBar,
-          twoColourTone == 1 && styles.selected,
-          twoColourTone == 2 && styles.nextToSelected,
-          twoColourTone == 3 && styles.unselected,
+          twoColourTone === 1 && styles.selected,
+          twoColourTone === 2 && styles.nextToSelected,
+          twoColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileThreeBar,
-          threeColourTone == 1 && styles.selected,
-          threeColourTone == 2 && styles.nextToSelected,
-          threeColourTone == 3 && styles.unselected,
+          threeColourTone === 1 && styles.selected,
+          threeColourTone === 2 && styles.nextToSelected,
+          threeColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileFourBar,
-          fourColourTone == 1 && styles.selected,
-          fourColourTone == 2 && styles.nextToSelected,
-          fourColourTone == 3 && styles.unselected,
+          fourColourTone === 1 && styles.selected,
+          fourColourTone === 2 && styles.nextToSelected,
+          fourColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileFiveRiskBar,
-          fiveColourTone == 1 && styles.selected,
-          fiveColourTone == 2 && styles.nextToSelected,
-          fiveColourTone == 3 && styles.unselected,
+          fiveColourTone === 1 && styles.selected,
+          fiveColourTone === 2 && styles.nextToSelected,
+          fiveColourTone === 3 && styles.unselected,
         ]}
       />
     </View>
@@ -103,57 +81,57 @@ export const ProfileBar7 = ({
       <View
         style={[
           styles.profileZeroBar,
-          zeroColourTone == 1 && styles.selected,
-          zeroColourTone == 2 && styles.nextToSelected,
-          zeroColourTone == 3 && styles.unselected,
+          zeroColourTone === 1 && styles.selected,
+          zeroColourTone === 2 && styles.nextToSelected,
+          zeroColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileOneSrriBar,
-          oneColourTone == 1 && styles.selected,
-          oneColourTone == 2 && styles.nextToSelected,
-          oneColourTone == 3 && styles.unselected,
+          oneColourTone === 1 && styles.selected,
+          oneColourTone === 2 && styles.nextToSelected,
+          oneColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileTwoBar,
-          twoColourTone == 1 && styles.selected,
-          twoColourTone == 2 && styles.nextToSelected,
-          twoColourTone == 3 && styles.unselected,
+          twoColourTone === 1 && styles.selected,
+          twoColourTone === 2 && styles.nextToSelected,
+          twoColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileThreeBar,
-          threeColourTone == 1 && styles.selected,
-          threeColourTone == 2 && styles.nextToSelected,
-          threeColourTone == 3 && styles.unselected,
+          threeColourTone === 1 && styles.selected,
+          threeColourTone === 2 && styles.nextToSelected,
+          threeColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileFourBar,
-          fourColourTone == 1 && styles.selected,
-          fourColourTone == 2 && styles.nextToSelected,
-          fourColourTone == 3 && styles.unselected,
+          fourColourTone === 1 && styles.selected,
+          fourColourTone === 2 && styles.nextToSelected,
+          fourColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileFiveSrriBar,
-          fiveColourTone == 1 && styles.selected,
-          fiveColourTone == 2 && styles.nextToSelected,
-          fiveColourTone == 3 && styles.unselected,
+          fiveColourTone === 1 && styles.selected,
+          fiveColourTone === 2 && styles.nextToSelected,
+          fiveColourTone === 3 && styles.unselected,
         ]}
       />
       <View
         style={[
           styles.profileSixBar,
-          sixColourTone == 1 && styles.selected,
-          sixColourTone == 2 && styles.nextToSelected,
-          sixColourTone == 3 && styles.unselected,
+          sixColourTone === 1 && styles.selected,
+          sixColourTone === 2 && styles.nextToSelected,
+          sixColourTone === 3 && styles.unselected,
         ]}
       />
     </View>
