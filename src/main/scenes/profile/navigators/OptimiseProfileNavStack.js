@@ -21,64 +21,16 @@ export const OptimiseProfileNavStack = ({navigation}) => {
     <EsgProfileStack.Navigator
       mode="modal"
       initialRouteName="Profile"
-      screenOptions={({route}) => ({
-        headerTitleAlign: 'center',
-        headerTitle: () => <MiddleHeader name={'naturAlly'} />,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_SMALL,
-        },
-        headerLeft: LeftHeaderBackOnly,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_LARGE,
-        },
-        headerStyle: {
-          elevation: 0,
-          shadowOpacity: 0,
-        },
-      })}>
+      options={{headerShown: false}}>
       <EsgProfileStack.Screen
         name="OptimiseProfileScreen"
         component={OptimiseProfileScreen}
-        options={{
-          headerLeft: () => (
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={() => {
-                navigation.navigate('Profile', {
-                  screen: 'Profile', // this needs to be specifically stated to allow passing of params into nested navigator
-                });
-              }}>
-              <Icon
-                name="keyboard-arrow-left"
-                style={styles.closeIcon}
-                color={ORANGE_RISK}
-                size={35}
-              />
-            </TouchableOpacity>
-          ),
-        }}
+        options={{headerShown: false}}
       />
       <EsgProfileStack.Screen
         name="CompleteProfileQueAnsScreen"
         component={CompleteProfileQueAnsScreen}
-        options={{
-          headerLeft: () => (
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={() => {
-                navigation.navigate('OptimiseProfileScreen', {
-                  screen: 'OptimiseProfileScreen', // this needs to be specifically stated to allow passing of params into nested navigator
-                });
-              }}>
-              <Icon
-                name="keyboard-arrow-left"
-                style={styles.closeIcon}
-                color={ORANGE_RISK}
-                size={35}
-              />
-            </TouchableOpacity>
-          ),
-        }}
+        options={{headerShown: false}}
       />
     </EsgProfileStack.Navigator>
   );

@@ -28,9 +28,6 @@ export const GREEN_HOME_DARK = '#7EC3BB'; // standard color
 // non dark CI colors
 export const GREEN_TARGETS = '#4d9f39';
 export const GREEN_PROFILE = '#397a41';
-export const BLUE_COMMUNICATION = '#0d8ac9';
-export const BLUE_DOCUMENTS = '#1a486a';
-export const RED_FINANCE = '#a01641';
 export const ORANGE_RISK = '#fe6925';
 export const ORANGE_RISK_NEXT_TO_SELECTED = '#fe9d72';
 export const ORANGE_RISK_UNSELECTED = '#ffd8c0';
@@ -74,3 +71,4 @@ export const EBONY = '#2B2E33';
 export const EBONY_CLAY = '#323539';
 export const SWAMP = '#262727';
 export const GRAY_5 = '#0D0D0D';
+export const STEPPER_GRAY = '#AAAAAA';

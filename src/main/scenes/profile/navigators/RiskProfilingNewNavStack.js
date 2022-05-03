@@ -9,7 +9,7 @@ import {
   FONT_SIZE_STANDARD_SMALL,
 } from '../../../resources/styles/typography.js';
 import {MiddleHeader} from '../../../sections/Headers.js';
-import {RiskProfileNewScreen} from '../RiskProfileNewScreen.js';
+import {RiskProfilingScreen} from '../RiskProfilingScreen.js';
 import {RiskProfilingOutcomeScreen} from '../RiskProfilingOutcomeScreen.js';
 
 const RiskProfileStack = createStackNavigator();
@@ -54,7 +54,7 @@ export const RiskProfilingNewNavStack = ({navigation}) => {
       })}>
       <RiskProfileStack.Screen
         name="Risk New Profiling"
-        component={RiskProfileNewScreen}
+        component={RiskProfilingScreen}
       />
       <RiskProfileStack.Screen
         name="Risk Profiling Outcome"

@@ -3,6 +3,7 @@ import Realm from 'realm';
 export const QUESTIONS_SCHEMA = 'QuestionsSchema';
 export const OPTIONS_SCHEMA = 'OptionsSchema';
 export const CATEGORIES_SCHEMA = 'CategoriesSchema';
+export const PROFILE_ANSWERS_SCHEMA = 'ProfileAnswersSchema';
 export const RISK_PROFILE_ANSWERS_SCHEMA = 'RiskProfileAnswersSchema';
 export const ESG_PROFILE_ANSWERS_SCHEMA = 'ESGProfileAnswersSchema';
 
@@ -32,9 +33,26 @@ ESGProfileAnswerSchema = {
   primaryKey: 'id',
 };
 
+class ProfileAnswerSchema extends Realm.Object {}
+ProfileAnswerSchema = {
+  name: PROFILE_ANSWERS_SCHEMA,
+  properties: {
+    id: 'int',
+    questionNumber: 'int?',
+    optionId: 'int?',
+    optionName: 'string?',
+    points: 'int?',
+  },
+  primaryKey: 'id',
+};
+
 // Create realm
 let realm = new Realm({
-  schema: [RiskProfileAnswerSchema, ESGProfileAnswerSchema],
+  schema: [
+    RiskProfileAnswerSchema,
+    ESGProfileAnswerSchema,
+    ProfileAnswerSchema,
+  ],
   schemaVersion: 4,
 });
 
@@ -118,6 +136,29 @@ let fetchESGAnswerFromQuestionNumber = questionNumber => {
   return filteredAnswers;
 };
 
+// Add a Profile Answers using parameters
+let insertProfileAnswer = data => {
+  realm.write(() => {
+    const res = realm.create(
+      PROFILE_ANSWERS_SCHEMA,
+      {
+        id: data.id,
+        questionNumber: data.questionNumber,
+        optionId: data.optionId,
+        optionName: data.optionName,
+        points: data.points,
+      },
+      Realm.UpdateMode.Modified,
+    );
+    return res;
+  });
+};
+
+// Return all Risk Profile Answers
+let getAllProfileAnswer = () => {
+  return realm.objects(PROFILE_ANSWERS_SCHEMA);
+};
+
 export default realm;
 
 // Export other functions so other files can access it
@@ -129,4 +170,6 @@ export {
   deleteESGProfileAnswer,
   fetchESGAnswerFromQuestionAndId,
   fetchESGAnswerFromQuestionNumber,
+  insertProfileAnswer,
+  getAllProfileAnswer,
 };

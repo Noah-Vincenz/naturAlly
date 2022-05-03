@@ -9,7 +9,7 @@ import {
   FONT_SIZE_STANDARD_SMALL,
 } from '../../../resources/styles/typography.js';
 import {MiddleHeader} from '../../../sections/Headers.js';
-import {EsgProfilingNewScreen} from '../EsgProfilingNewSreen.js';
+import {EsgProfilingScreen} from '../EsgProfilingScreen.js';
 import {EsgProfilingOutcomeScreen} from '../EsgProfilingOutcomeScreen.js';
 
 const EsgProfileStack = createStackNavigator();
@@ -24,9 +24,6 @@ export const EsgProfilingNewNavStack = ({navigation}) => {
       screenOptions={({route}) => ({
         headerTitleAlign: 'center',
         headerTitle: () => <MiddleHeader name={t(`Header.ESG Profiling`)} />,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_SMALL,
-        },
         headerLeft: () => (
           <TouchableOpacity
             style={styles.backButton}
@@ -53,7 +50,7 @@ export const EsgProfilingNewNavStack = ({navigation}) => {
       })}>
       <EsgProfileStack.Screen
         name="ESG New Profiling"
-        component={EsgProfilingNewScreen}
+        component={EsgProfilingScreen}
       />
       <EsgProfileStack.Screen
         name="ESG Profiling Outcome"

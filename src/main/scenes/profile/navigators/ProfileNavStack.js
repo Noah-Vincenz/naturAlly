@@ -26,17 +26,7 @@ export const ProfileNavStack = ({navigation}) => {
       <ProfileStack.Screen
         name="Profile"
         component={ProfileScreen}
-        options={({route}) => ({
-          headerTitleAlign: 'center',
-          headerTitle: () => <MiddleHeader name={t(`${route.name}.header`)} />,
-          headerTitleStyle: {
-            fontSize: FONT_SIZE_STANDARD_SMALL,
-          },
-          headerLeft: LeftHeaderBackOnly,
-          headerTitleStyle: {
-            fontSize: FONT_SIZE_STANDARD_LARGE,
-          },
-        })}
+        options={{headerShown: false}}
       />
 
       <ProfileStack.Screen
@@ -69,35 +59,8 @@ export const ProfileNavStack = ({navigation}) => {
       <ProfileStack.Screen
         name="CompleteProfileQueAnsScreen"
         component={CompleteProfileQueAnsScreen}
-        options={{
-          headerLeft: () => (
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={() => {
-                navigation.navigate('Profile', {
-                  screen: 'Profile', // this needs to be specifically stated to allow passing of params into nested navigator
-                });
-              }}>
-              <Icon
-                name="keyboard-arrow-left"
-                style={styles.closeIcon}
-                color={ORANGE_RISK}
-                size={35}
-              />
-            </TouchableOpacity>
-          ),
-        }}
+        options={{headerShown: false}}
       />
     </ProfileStack.Navigator>
   );
 };
-const styles = StyleSheet.create({
-  backButton: {
-    height: '100%',
-    justifyContent: 'center',
-    backgroundColor: 'transparent',
-  },
-  closeIcon: {
-    paddingLeft: '15%',
-  },
-});

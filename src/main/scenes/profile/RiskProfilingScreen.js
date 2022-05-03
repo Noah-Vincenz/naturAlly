@@ -1,0 +1,714 @@
+import React, {useEffect, useRef, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Icon} from 'react-native-elements';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import StepIndicator from 'react-native-step-indicator';
+import {Row, Rows, Table} from 'react-native-table-component';
+import {useSelector} from 'react-redux';
+import {
+  getAllRiskProfileAnswer,
+  insertRiskProfileAnswer,
+} from '../../database/DatabaseConfig';
+import {
+  RadioButtonWithTextNew,
+  TableRadioButton,
+} from '../../model/RadioButtons';
+import {
+  FONT_SIZE_SMALL,
+  FONT_SIZE_SMALL_12,
+  FONT_SIZE_SMALL_15,
+} from '../../resources/styles/typography';
+import {
+  questionFiveOptions,
+  questionFourOptions,
+  questionOneOptions,
+  questionSevenOptions,
+  questionSixOptions,
+  questionThreeOptions,
+  questionTwoOptions,
+} from './util/RiskProfilingQuestionsData';
+import {
+  WHITE,
+  STEPPER_GRAY,
+  PRIMARY_ORANGE_DARK,
+} from 'resources/styles/colours';
+
+// create a component
+export function RiskProfilingScreen({route, navigation}) {
+  const [riskToleranceDisabled, setRiskToleranceDisabled] = useState(true);
+  const [questionOnePoints, setQuestionOnePoints] = useState(null);
+  const [questionOneOptionsList, setQuestionOneOptionsList] =
+    useState(questionOneOptions);
+  const [questionTwoPoints, setQuestionTwoPoints] = useState(null);
+  const [questionTwoOptionsList, setQuestionTwoOptionsList] =
+    useState(questionTwoOptions);
+  const [questionThreePoints, setQuestionThreePoints] = useState(null);
+  const [questionThreeOptionsList, setQuestionThreeOptionsList] =
+    useState(questionThreeOptions);
+  const [questionFourPoints, setQuestionFourPoints] = useState(null);
+  const [questionFourOptionsList, setQuestionFourOptionsList] =
+    useState(questionFourOptions);
+  const [questionFivePoints, setQuestionFivePoints] = useState(null);
+  const [questionFiveOptionsList, setQuestionFiveOptionsList] =
+    useState(questionFiveOptions);
+  const [questionSixPoints, setQuestionSixPoints] = useState(null);
+  const [questionSixOptionsList, setQuestionSixOptionsList] =
+    useState(questionSixOptions);
+  const [questionSevenPoints, setQuestionSevenPoints] = useState(null);
+  const [questionSevenOptionsList, setQuestionSevenOptionsList] =
+    useState(questionSevenOptions);
+  const [doneDisabled, setDoneDisabled] = useState(true);
+  const [timeHorizonScore, setTimeHorizonScore] = useState(null);
+  const [riskToleranceScore, setRiskToleranceScore] = useState(null);
+  const {t} = useTranslation();
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  const tableHead = [
+    'Selection',
+    'Average Annual Return',
+    'Best-case',
+    'Worst-case',
+  ];
+  const tableData = [
+    [
+      <TableRadioButton
+        onPress={() =>
+          onRadioBtnClick(
+            questionSevenOptionsList[0],
+            questionSevenOptionsList,
+            setQuestionSevenOptionsList,
+            setQuestionSevenPoints,
+          )
+        }
+        selected={questionSevenOptionsList[0].selected}
+        key={questionSevenOptionsList[0].id}
+      />,
+      '7.2%',
+      '16.3%',
+      '-5.6%',
+    ],
+    [
+      <TableRadioButton
+        onPress={() =>
+          onRadioBtnClick(
+            questionSevenOptionsList[1],
+            questionSevenOptionsList,
+            setQuestionSevenOptionsList,
+            setQuestionSevenPoints,
+          )
+        }
+        selected={questionSevenOptionsList[1].selected}
+        key={questionSevenOptionsList[1].id}
+      />,
+      '9.0%',
+      '25.0%',
+      '-12.1%',
+    ],
+    [
+      <TableRadioButton
+        onPress={() =>
+          onRadioBtnClick(
+            questionSevenOptionsList[2],
+            questionSevenOptionsList,
+            setQuestionSevenOptionsList,
+            setQuestionSevenPoints,
+          )
+        }
+        selected={questionSevenOptionsList[2].selected}
+        key={questionSevenOptionsList[2].id}
+      />,
+      '10.4%',
+      '33.6%',
+      '-18.2%',
+    ],
+    [
+      <TableRadioButton
+        onPress={() =>
+          onRadioBtnClick(
+            questionSevenOptionsList[3],
+            questionSevenOptionsList,
+            setQuestionSevenOptionsList,
+            setQuestionSevenPoints,
+          )
+        }
+        selected={questionSevenOptionsList[3].selected}
+        key={questionSevenOptionsList[3].id}
+      />,
+      '11.7%',
+      '42.8%',
+      '-24.0%',
+    ],
+    [
+      <TableRadioButton
+        onPress={() =>
+          onRadioBtnClick(
+            questionSevenOptionsList[4],
+            questionSevenOptionsList,
+            setQuestionSevenOptionsList,
+            setQuestionSevenPoints,
+          )
+        }
+        selected={questionSevenOptionsList[4].selected}
+        key={questionSevenOptionsList[4].id}
+        style={styles.radioButton}
+      />,
+      '12.5%',
+      '50.0%',
+      '-28.2%',
+    ],
+  ];
+
+  const [stepperCurrentIndex, setStepperCurrentIndex] = useState(0);
+  const customStyles = {
+    stepIndicatorSize: 20,
+    currentStepIndicatorSize: 20,
+    separatorStrokeWidth: 2,
+    currentStepStrokeWidth: 2,
+    stepStrokeCurrentColor: theme.PRIMARY_BUTTON_COLOR,
+    stepStrokeWidth: 2,
+    separatorStrokeFinishedWidth: 4,
+    stepStrokeFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    stepStrokeUnFinishedColor: STEPPER_GRAY,
+    separatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    separatorUnFinishedColor: STEPPER_GRAY,
+    stepIndicatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    stepIndicatorUnFinishedColor: WHITE,
+    stepIndicatorCurrentColor: WHITE,
+    stepIndicatorLabelFontSize: 13,
+    currentStepIndicatorLabelFontSize: 15,
+    stepIndicatorLabelCurrentColor: 'aqua',
+    stepIndicatorLabelFinishedColor: WHITE,
+    stepIndicatorLabelUnFinishedColor: STEPPER_GRAY,
+    labelColor: theme.PRIMARY_BACKGROUND_COLOR,
+    labelSize: 12,
+    currentStepLabelColor: theme.PRIMARY_BUTTON_COLOR,
+  };
+  const flatListRef = useRef();
+  const listArray = [1, 2, 3, 4, 5, 6, 7];
+  const [allAnswers, setAllAnswers] = useState(getAllRiskProfileAnswer());
+
+  const setupInsertData = ({questionId, item}) => {
+    const riskAnswerObject = {
+      id: questionId,
+      questionNumber: questionId,
+      optionId: item.id,
+      optionName: item.name,
+      points: item.points,
+    };
+    try {
+      insertRiskProfileAnswer(riskAnswerObject);
+    } catch (error) {
+      console.error(`${error}`);
+    }
+  };
+
+  const callFetchSavedAnswers = async () => {
+    let data = getAllRiskProfileAnswer();
+    if (data) {
+      setAllAnswers(data);
+      setUpAnswersOfAllQuestions();
+    }
+  };
+
+  const setUpAnswersOfAllQuestions = () => {
+    for (let i = 0; i < allAnswers.length; i++) {
+      const element = allAnswers[i];
+      checkAndUpdateDataOfRadioList(element);
+    }
+  };
+
+  const checkAndUpdateDataOfRadioList = element => {
+    if (element.questionNumber === 1) {
+      let updateStateOne = updateOptionsState(questionOneOptionsList, element);
+      setQuestionOneOptionsList(updateStateOne);
+      setQuestionOnePoints(element.points);
+    } else if (element.questionNumber === 2) {
+      let updateStateTwo = updateOptionsState(questionTwoOptionsList, element);
+      setQuestionTwoOptionsList(updateStateTwo);
+      setQuestionTwoPoints(element.points);
+    } else if (element.questionNumber === 3) {
+      let updateStateThree = updateOptionsState(
+        questionThreeOptionsList,
+        element,
+      );
+      setQuestionThreeOptionsList(updateStateThree);
+      setQuestionThreePoints(element.points);
+    } else if (element.questionNumber === 4) {
+      let updateStateFour = updateOptionsState(
+        questionFourOptionsList,
+        element,
+      );
+      setQuestionFourOptionsList(updateStateFour);
+      setQuestionFourPoints(element.points);
+    } else if (element.questionNumber === 5) {
+      let updateStateFive = updateOptionsState(
+        questionFiveOptionsList,
+        element,
+      );
+      setQuestionFiveOptionsList(updateStateFive);
+      setQuestionFivePoints(element.points);
+    } else if (element.questionNumber === 6) {
+      let updateStateSix = updateOptionsState(questionSixOptionsList, element);
+      setQuestionSixOptionsList(updateStateSix);
+      setQuestionSixPoints(element.points);
+    }
+  };
+
+  const updateOptionsState = (optionList, element) => {
+    return optionList.map(it =>
+      it.id === element.optionId
+        ? {...it, selected: true}
+        : {...it, selected: false},
+    );
+  };
+
+  const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
+    let updatedState = list.map(it =>
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    );
+    setList(updatedState);
+    setPoints(item.points);
+  };
+
+  // updating state is done asynchronously
+  // this function gets triggered whenever one of the dependencies in the square brackets gets changed
+  useEffect(() => {
+    callFetchSavedAnswers();
+    setDoneDisabled(
+      questionOnePoints == null ||
+        questionTwoPoints == null ||
+        questionThreePoints == null ||
+        questionFourPoints == null ||
+        questionFivePoints == null ||
+        questionSixPoints == null ||
+        questionSevenPoints == null,
+    );
+
+    if (questionOnePoints != null && questionTwoPoints != null) {
+      setTimeHorizonScore(questionOnePoints + questionTwoPoints);
+    }
+    if (
+      questionThreePoints != null &&
+      questionFourPoints != null &&
+      questionFivePoints != null &&
+      questionSixPoints != null &&
+      questionSevenPoints != null
+    ) {
+      setRiskToleranceScore(
+        questionThreePoints +
+          questionFourPoints +
+          questionFivePoints +
+          questionSixPoints +
+          questionSevenPoints,
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    questionOnePoints,
+    questionTwoPoints,
+    questionThreePoints,
+    questionFourPoints,
+    questionFivePoints,
+    questionSixPoints,
+    questionSevenPoints,
+  ]);
+
+  const updateRiskToleranceDisabled = (updatedPoints, otherPoints) => {
+    if (
+      updatedPoints != null &&
+      otherPoints != null &&
+      updatedPoints + otherPoints > 2
+    ) {
+      setRiskToleranceDisabled(false);
+    } else {
+      setRiskToleranceDisabled(true);
+    }
+  };
+
+  const renderItem = ({item}) => {
+    return (
+      <View style={styles.questionsContainer}>
+        {/* <Text style={styles.questionTextStyle}>{item.title}</Text> */}
+        {renderTitle(item)}
+
+        <View style={styles.modalContainer}>
+          {item === 7 ? (
+            <Text style={[styles.questionTextStyle]}>
+              {t('Profile.Risk.Question7.note')}
+            </Text>
+          ) : (
+            <View />
+          )}
+          {renderOptionsList(item)}
+        </View>
+      </View>
+    );
+  };
+
+  const renderOptionsList = optionItem => {
+    switch (optionItem) {
+      case 1:
+        return questionOneOptionsList.map(item => (
+          <RadioButtonWithTextNew
+            onPress={() => {
+              onRadioBtnClick(
+                item,
+                questionOneOptionsList,
+                setQuestionOneOptionsList,
+                setQuestionOnePoints,
+                1,
+              );
+              setupInsertData({questionId: 1, item: item});
+              updateRiskToleranceDisabled(item.points, questionTwoPoints);
+            }}
+            selected={item.selected}
+            key={item.id}>
+            {t(`Profile.Risk.Question1.${item.name}`)}
+          </RadioButtonWithTextNew>
+        ));
+      case 2:
+        return questionTwoOptionsList.map(item => (
+          <RadioButtonWithTextNew
+            onPress={() => {
+              onRadioBtnClick(
+                item,
+                questionTwoOptionsList,
+                setQuestionTwoOptionsList,
+                setQuestionTwoPoints,
+                2,
+              );
+              setupInsertData({questionId: 2, item: item});
+              updateRiskToleranceDisabled(item.points, questionOnePoints);
+            }}
+            selected={item.selected}
+            key={item.id}>
+            {t(`Profile.Risk.Question2.${item.name}`)}
+          </RadioButtonWithTextNew>
+        ));
+      case 3:
+        return questionThreeOptionsList.map(item => (
+          <RadioButtonWithTextNew
+            onPress={() => {
+              onRadioBtnClick(
+                item,
+                questionThreeOptionsList,
+                setQuestionThreeOptionsList,
+                setQuestionThreePoints,
+                3,
+              );
+              setupInsertData({questionId: 3, item: item});
+            }}
+            selected={item.selected}
+            key={item.id}
+            disabled={riskToleranceDisabled === true}>
+            {t(`Profile.Risk.Question3.${item.name}`)}
+          </RadioButtonWithTextNew>
+        ));
+      case 4:
+        return questionFourOptionsList.map(item => (
+          <RadioButtonWithTextNew
+            onPress={() => {
+              onRadioBtnClick(
+                item,
+                questionFourOptionsList,
+                setQuestionFourOptionsList,
+                setQuestionFourPoints,
+                4,
+              );
+              setupInsertData({questionId: 4, item: item});
+            }}
+            selected={item.selected}
+            key={item.id}
+            disabled={riskToleranceDisabled === true}>
+            {t(`Profile.Risk.Question4.${item.name}`)}
+          </RadioButtonWithTextNew>
+        ));
+      case 5:
+        return questionFiveOptionsList.map(item => (
+          <RadioButtonWithTextNew
+            onPress={() => {
+              onRadioBtnClick(
+                item,
+                questionFiveOptionsList,
+                setQuestionFiveOptionsList,
+                setQuestionFivePoints,
+                5,
+              );
+              setupInsertData({questionId: 5, item: item});
+            }}
+            selected={item.selected}
+            key={item.id}
+            disabled={riskToleranceDisabled === true}>
+            {t(`Profile.Risk.Question5.${item.name}`)}
+          </RadioButtonWithTextNew>
+        ));
+      case 6:
+        return questionSixOptionsList.map(item => (
+          <RadioButtonWithTextNew
+            onPress={() => {
+              onRadioBtnClick(
+                item,
+                questionSixOptionsList,
+                setQuestionSixOptionsList,
+                setQuestionSixPoints,
+                6,
+              );
+              setupInsertData({questionId: 6, item: item});
+            }}
+            selected={item.selected}
+            key={item.id}
+            disabled={riskToleranceDisabled === true}>
+            {t(`Profile.Risk.Question6.${item.name}`)}
+          </RadioButtonWithTextNew>
+        ));
+      case 7:
+        return (
+          <Table borderStyle={styles.tableBorder}>
+            <Row
+              data={tableHead}
+              flexArr={[1, 1.2, 1.2, 1.2]}
+              onPress={() => console.log('Clickable')}
+              style={styles.tableHead}
+              textStyle={styles.tableHeadText}
+            />
+            <Rows
+              data={tableData}
+              flexArr={[1, 1.2, 1.2, 1.2]}
+              textStyle={styles.tableRowText}
+            />
+          </Table>
+        );
+
+      default:
+        return <View />;
+    }
+  };
+  const renderTitle = item => {
+    const key = `Profile.Risk.Question${item}.q`;
+
+    return <Text style={styles.questionTextStyle}>{t(key)}</Text>;
+  };
+
+  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
+    if (changed && changed.length > 0) {
+      setStepperCurrentIndex(changed[0].index);
+    }
+  });
+
+  const viewabilityConfig = {
+    viewAreaCoveragePercentThreshold: 50,
+    waitForInteraction: false,
+  };
+
+  const scrollFlatListToPosition = position => {
+    setStepperCurrentIndex(position);
+    if (flatListRef.current) {
+      flatListRef.current.scrollToIndex({animated: true, index: position});
+    }
+  };
+
+  const getStepIndicatorIconConfig = ({position, stepStatus}) => {
+    const iconConfig = {
+      name: 'done',
+      color: stepStatus === 'finished' ? WHITE : PRIMARY_ORANGE_DARK,
+      size: 15,
+    };
+
+    return iconConfig;
+  };
+
+  const renderStepIndicator = (params: any) => (
+    <Icon {...getStepIndicatorIconConfig(params)} />
+  );
+  return (
+    <View style={styles.container}>
+      <View>
+        <View style={styles.subContainer}>
+          <Text style={styles.whiteTextStyle}>
+            {t('Profile.Risk.completeYourProfileText')}
+          </Text>
+          <Text style={styles.subHeaderTextStyle}>
+            {t('Profile.Risk.educationKnowledgeExperienceText')}
+          </Text>
+          <View style={styles.stepperContainer}>
+            <StepIndicator
+              customStyles={customStyles}
+              // labels={labels}
+              renderStepIndicator={renderStepIndicator}
+              currentPosition={stepperCurrentIndex}
+              direction="horizontal"
+              stepCount={listArray.length}
+            />
+          </View>
+        </View>
+
+        <FlatList
+          ref={flatListRef}
+          style={styles.flatListStyle}
+          persistentScrollbar={true}
+          onViewableItemsChanged={onViewableItemsChanged.current}
+          viewabilityConfig={viewabilityConfig}
+          horizontal={true}
+          scrollEventThrottle={0}
+          scrollEnabled={false}
+          pagingEnabled={true}
+          data={listArray}
+          renderItem={renderItem}
+        />
+        {riskToleranceDisabled && (
+          <Text style={styles.noteText}>{t('Profile.Risk.LowScoreMSG')}</Text>
+        )}
+
+        <View style={styles.buttonContainer}>
+          {stepperCurrentIndex === 0 ? (
+            <View
+              style={[
+                styles.nextButtonViewStyle,
+                {backgroundColor: 'translucent'},
+              ]}
+            />
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                scrollFlatListToPosition(stepperCurrentIndex - 1);
+              }}
+              style={[
+                styles.nextButtonViewStyle,
+                {backgroundColor: theme.SECONDARY_TEXT_COLOR},
+              ]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.Risk.backBTN')}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {stepperCurrentIndex === listArray.length - 1 ? (
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('Risk Profiling Outcome', {
+                  timeHorizonScore: timeHorizonScore,
+                  riskToleranceScore: riskToleranceScore,
+                })
+              }
+              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.Risk.saveBTN')}
+              </Text>
+            </TouchableOpacity>
+          ) : stepperCurrentIndex === 1 && riskToleranceDisabled ? (
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('Risk Profiling Outcome', {
+                  timeHorizonScore: timeHorizonScore,
+                  riskToleranceScore: riskToleranceScore,
+                })
+              }
+              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.Risk.saveBTN')}
+              </Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                scrollFlatListToPosition(stepperCurrentIndex + 1);
+              }}
+              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.Risk.nextBTN')}
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const getStyles = theme =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+    },
+
+    noteText: {
+      fontSize: FONT_SIZE_SMALL_12,
+      marginBottom: hp('1%'),
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    tableBorder: {
+      borderWidth: wp('0.3%'),
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+    },
+    tableHead: {},
+    tableHeadText: {
+      fontSize: FONT_SIZE_SMALL_15,
+      alignSelf: 'center',
+      margin: wp('2%'),
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    tableRowText: {
+      fontSize: FONT_SIZE_SMALL,
+      alignSelf: 'center',
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    radioButton: {
+      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+    },
+
+    subContainer: {
+      padding: wp('3.5%'),
+    },
+    whiteTextStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL,
+      marginVertical: hp('0.5%'),
+    },
+    subHeaderTextStyle: {
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    modalContainer: {
+      borderRadius: 10,
+      borderColor: theme.SECONDARY_TEXT_COLOR,
+      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      padding: wp('1%'),
+    },
+    nextButtonViewStyle: {
+      flex: 1,
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.PRIMARY_BUTTON_COLOR,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
+    },
+    nextButtonTextStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      textTransform: 'uppercase',
+    },
+
+    questionTextStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      marginVertical: hp('0.8%'),
+      padding: wp('1.5%'),
+    },
+    buttonContainer: {
+      flexDirection: 'row',
+      width: wp('95%'),
+      alignSelf: 'center',
+    },
+    flatListStyle: {
+      marginHorizontal: wp('2%'),
+    },
+    stepperContainer: {
+      marginVertical: hp('1.8%'),
+      width: wp('95%'),
+    },
+    questionsContainer: {
+      width: wp('96%'),
+    },
+  });

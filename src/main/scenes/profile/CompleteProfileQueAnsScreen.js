@@ -1,381 +1,549 @@
-//import liraries
-import React, { useCallback, useRef, useState } from 'react';
-import { FlatList, Image, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {
+  FlatList,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import {Icon} from 'react-native-elements';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import Carousel from 'react-native-snap-carousel';
 import StepIndicator from 'react-native-step-indicator';
-import { useSelector } from 'react-redux';
+import {Row, Rows, Table} from 'react-native-table-component';
+import {useSelector} from 'react-redux';
+import {
+  getAllProfileAnswer,
+  insertProfileAnswer,
+  insertRiskProfileAnswer,
+} from '../../database/DatabaseConfig';
+import {
+  RadioButtonWithTextNew,
+  TableRadioButton,
+} from '../../model/RadioButtons';
 import {
   FONT_SIZE_SMALL,
+  FONT_SIZE_SMALL_12,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
+import {
+  questionFiveOptions,
+  questionFourOptions,
+  questionOneOptions,
+  questionThreeOptions,
+  questionTwoOptions,
+} from './util/CompletProfileQuestionsData';
+import {
+  WHITE,
+  STEPPER_GRAY,
+  PRIMARY_ORANGE_DARK,
+} from 'resources/styles/colours';
+import {MyAppBar} from '../../components/MyAppBar';
 
 // create a component
-export function CompleteProfileQueAnsScreen({ route, navigation }) {
+export function CompleteProfileQueAnsScreen({route, navigation}) {
+  const [questionOnePoints, setQuestionOnePoints] = useState(null);
+  const [questionOneOptionsList, setQuestionOneOptionsList] =
+    useState(questionOneOptions);
+  const [questionTwoPoints, setQuestionTwoPoints] = useState(null);
+  const [questionTwoOptionsList, setQuestionTwoOptionsList] =
+    useState(questionTwoOptions);
+  const [questionThreePoints, setQuestionThreePoints] = useState(null);
+  const [questionThreeOptionsList, setQuestionThreeOptionsList] =
+    useState(questionThreeOptions);
+  const [questionFourPoints, setQuestionFourPoints] = useState(null);
+  const [questionFourOptionsList, setQuestionFourOptionsList] =
+    useState(questionFourOptions);
+  const [questionFivePoints, setQuestionFivePoints] = useState(null);
+  const [questionFiveOptionsList, setQuestionFiveOptionsList] =
+    useState(questionFiveOptions);
+  const [doneDisabled, setDoneDisabled] = useState(true);
+  const [timeHorizonScore, setTimeHorizonScore] = useState(null);
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
-  const sliderWidth = wp('93%');
-  const itemWidth = wp('93%');
   const styles = getStyles(theme);
-  const [stepperCurrentIndex, setSteperCurrentIndex] = useState(0);
+  const tableHead = [
+    'Selection',
+    'Average Annual Return',
+    'Best-case',
+    'Worst-case',
+  ];
 
-  const [completeProfileArrayList, setCompleteProfileArrayList] = useState([
-    {
-      id: 1,
-      title: '1. Education qualification',
-      question: 'What is your Education qualification?',
-      options: [
-        {
-          id: 1,
-          name: 'No degree',
-          isSelected: true,
-        },
-        {
-          id: 2,
-          name: 'School-leaving qualification / University entrance qualification',
-          isSelected: false,
-        },
-        {
-          id: 3,
-          name: 'Study',
-          isSelected: false,
-        },
-        {
-          id: 4,
-          name: 'Promotion',
-          isSelected: false,
-        },
-      ],
-    },
-    {
-      id: 2,
-      title: '2. Professional Experience',
-      question: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit?',
-      options: [
-        {
-          id: 1,
-          name: 'No degree',
-          isSelected: true,
-        },
-        {
-          id: 2,
-          name: 'School-leaving qualification / University entrance qualification',
-          isSelected: false,
-        },
-        {
-          id: 3,
-          name: 'Study',
-          isSelected: false,
-        },
-        {
-          id: 4,
-          name: 'Promotion',
-          isSelected: false,
-        },
-      ],
-    },
-
-    {
-      id: 3,
-      title: '3. Education qualification',
-      question: 'What is your Education qualification?',
-      options: [
-        {
-          id: 1,
-          name: 'No degree',
-          isSelected: true,
-        },
-        {
-          id: 2,
-          name: 'School-leaving qualification / University entrance qualification',
-          isSelected: false,
-        },
-        {
-          id: 3,
-          name: 'Study',
-          isSelected: false,
-        },
-        {
-          id: 4,
-          name: 'Promotion',
-          isSelected: false,
-        },
-      ],
-    },
-    // {
-    //   id: 4,
-    //   title: 'Education qualification',
-    //   question: 'What is your Education qualification?',
-    //   options: [
-    //     {
-    //       id: 1,
-    //       name: 'No degree',
-    //       isSelected: true,
-    //     },
-    //     {
-    //       id: 2,
-    //       name: 'School-leaving qualification / University entrance qualification',
-    //       isSelected: false,
-    //     },
-    //     {
-    //       id: 3,
-    //       name: 'Study',
-    //       isSelected: false,
-    //     },
-    //     {
-    //       id: 4,
-    //       name: 'Promotion',
-    //       isSelected: false,
-    //     },
-    //   ],
-    // },
-    // {
-    //   id: 5,
-    //   title: 'Education qualification',
-    //   question: 'What is your Education qualification?',
-    //   options: [
-    //     {
-    //       id: 1,
-    //       name: 'No degree',
-    //       isSelected: true,
-    //     },
-    //     {
-    //       id: 2,
-    //       name: 'School-leaving qualification / University entrance qualification',
-    //       isSelected: false,
-    //     },
-    //     {
-    //       id: 3,
-    //       name: 'Study',
-    //       isSelected: false,
-    //     },
-    //     {
-    //       id: 4,
-    //       name: 'Promotion',
-    //       isSelected: false,
-    //     },
-    //   ],
-    // },
-  ]);
-
+  const [stepperCurrentIndex, setStepperCurrentIndex] = useState(0);
   const customStyles = {
-    stepIndicatorSize: 25,
-    currentStepIndicatorSize: 35,
+    stepIndicatorSize: 20,
+    currentStepIndicatorSize: 20,
     separatorStrokeWidth: 2,
     currentStepStrokeWidth: 2,
     stepStrokeCurrentColor: theme.PRIMARY_BUTTON_COLOR,
     stepStrokeWidth: 2,
     separatorStrokeFinishedWidth: 4,
     stepStrokeFinishedColor: theme.PRIMARY_BUTTON_COLOR,
-    stepStrokeUnFinishedColor: '#aaaaaa',
+    stepStrokeUnFinishedColor: STEPPER_GRAY,
     separatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
-    separatorUnFinishedColor: '#aaaaaa',
+    separatorUnFinishedColor: STEPPER_GRAY,
     stepIndicatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
-    stepIndicatorUnFinishedColor: '#ffffff',
-    stepIndicatorCurrentColor: '#ffffff',
+    stepIndicatorUnFinishedColor: WHITE,
+    stepIndicatorCurrentColor: WHITE,
     stepIndicatorLabelFontSize: 13,
     currentStepIndicatorLabelFontSize: 15,
     stepIndicatorLabelCurrentColor: 'aqua',
-    stepIndicatorLabelFinishedColor: '#ffffff',
-    stepIndicatorLabelUnFinishedColor: '#aaaaaa',
+    stepIndicatorLabelFinishedColor: WHITE,
+    stepIndicatorLabelUnFinishedColor: STEPPER_GRAY,
     labelColor: theme.PRIMARY_BACKGROUND_COLOR,
     labelSize: 12,
     currentStepLabelColor: theme.PRIMARY_BUTTON_COLOR,
   };
-
   const flatListRef = useRef();
+  const listArray = [1, 2, 3, 4, 5];
+  const question4Array = [1, 2, 3, 4, 5];
+  const question5Array = [1, 2, 3, 4, 5];
+  const [allAnswers, setAllAnswers] = useState(getAllProfileAnswer());
 
-  const setclickableItem = (itemList, subItem) => {
-
-    var tempList = itemList;
-
-    var get = tempList.find(item => {
-      if (item.id == subItem.id) {
-        // return item;
-        subItem.isSelected = true;
-      } else {
-        subItem.isSelected = false;
-      }
-    });
-
+  const setupInsertData = ({questionId, item}) => {
+    const profileAnswerObject = {
+      id: questionId,
+      questionNumber: questionId,
+      optionId: item.id,
+      optionName: item.name,
+      points: item.points,
+    };
+    try {
+      insertProfileAnswer(profileAnswerObject);
+    } catch (error) {
+      console.error(`${error}`);
+    }
   };
 
-  // const onPressSelectedItem = item => {
-  // var tempOrderList = orderDetailList;
-  //
-  // for (let i = 1; i <= tempOrderList.length; i++) {
-  // if (i == item.id) {
-  // item.isSelected = !item.isSelected;
-  // }
-  // }
-  //
-  // setOrderDetailList([...tempOrderList]);
-  // };
+  const callFetchSavedAnswers = async () => {
+    let data = getAllProfileAnswer();
+    if (data) {
+      setAllAnswers(data);
+      setUpAnswersOfAllQuestions();
+    }
+  };
 
+  const setUpAnswersOfAllQuestions = () => {
+    for (let i = 0; i < allAnswers.length; i++) {
+      const element = allAnswers[i];
+      checkAndUpdateDataOfRadioList(element);
+    }
+  };
 
-  const renderItem = ({ item }) => {
+  const checkAndUpdateDataOfRadioList = element => {
+    if (element.questionNumber === 1) {
+      let updateStateOne = updateOptionsState(questionOneOptionsList, element);
+      setQuestionOneOptionsList(updateStateOne);
+      setQuestionOnePoints(element.points);
+    } else if (element.questionNumber === 2) {
+      let updateStateTwo = updateOptionsState(questionTwoOptionsList, element);
+      setQuestionTwoOptionsList(updateStateTwo);
+      setQuestionTwoPoints(element.points);
+    } else if (element.questionNumber === 3) {
+      let updateStateThree = updateOptionsState(
+        questionThreeOptionsList,
+        element,
+      );
+      setQuestionThreeOptionsList(updateStateThree);
+      setQuestionThreePoints(element.points);
+    } else if (element.questionNumber === 4) {
+      let updateStateFour = updateOptionsState(
+        questionFourOptionsList,
+        element,
+      );
+      setQuestionFourOptionsList(updateStateFour);
+      setQuestionFourPoints(element.points);
+    } else if (element.questionNumber === 5) {
+      let updateStateFive = updateOptionsState(
+        questionFiveOptionsList,
+        element,
+      );
+      setQuestionFiveOptionsList(updateStateFive);
+      setQuestionFivePoints(element.points);
+    }
+  };
+
+  const updateOptionsState = (optionList, element) => {
+    return optionList.map(it =>
+      it.id === element.optionId
+        ? {...it, selected: true}
+        : {...it, selected: false},
+    );
+  };
+
+  const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
+    let updatedState = list.map(it =>
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    );
+    setList(updatedState);
+    setPoints(item.points);
+  };
+
+  // updating state is done asynchronously
+  // this function gets triggered whenever one of the dependencies in the square brackets gets changed
+  useEffect(() => {
+    callFetchSavedAnswers();
+    setDoneDisabled(
+      questionOnePoints == null ||
+        questionTwoPoints == null ||
+        questionThreePoints == null ||
+        questionFourPoints == null ||
+        questionFivePoints == null,
+    );
+
+    if (questionOnePoints != null && questionTwoPoints != null) {
+      setTimeHorizonScore(questionOnePoints + questionTwoPoints);
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    questionOnePoints,
+    questionTwoPoints,
+    questionThreePoints,
+    questionFourPoints,
+    questionFivePoints,
+  ]);
+
+  const setFlatListOfQuestions = item => {
+    if (item === 4) {
+      return question4Array.map(
+        subItem => (
+          console.log('@DATA=>', subItem),
+          (
+            <View>
+              <Text style={styles.questionTextStyle}>
+                {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
+              </Text>
+
+              {questionFourOptionsList[subItem - 1] === undefined ? (
+                <View />
+              ) : (
+                questionFourOptionsList[subItem - 1].map(optionItem => (
+                  <RadioButtonWithTextNew
+                    onPress={() => {
+                      onRadioBtnClick(
+                        optionItem,
+                        questionFourOptionsList[subItem - 1],
+                        setQuestionFourOptionsList,
+                        setQuestionOnePoints,
+                        1,
+                      );
+                      setupInsertData({questionId: 1, item: optionItem});
+                    }}
+                    selected={item.selected}
+                    key={optionItem.id}>
+                    {t(
+                      `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
+                    )}
+                  </RadioButtonWithTextNew>
+                ))
+              )}
+            </View>
+          )
+        ),
+      );
+    } else {
+      return <View />;
+    }
+  };
+
+  const renderItem = ({item}) => {
     return (
-      <View
-        style={{
-          width: wp('96%'),
-          height: hp('40%'),
-        }}>
-        <Text style={styles.questionTextStyle}>{item.title}</Text>
-        <View style={styles.modalContainer}>
-          <Text style={[styles.questionTextStyle, { height: hp('6%') }]}>
-            {item.question}
-          </Text>
+      <View style={styles.questionsContainer}>
+        {/* <Text style={styles.questionTextStyle}>{item.title}</Text> */}
+        {renderTitle(item)}
 
-          {item.options.map(subItem => {
-
-            return (
-              <View style={styles.selectionContainer}>
-                <TouchableOpacity
-                  onPress={() => setclickableItem(item.options, subItem)}>
-                  <Image
-                    source={
-                      subItem.isSelected === true
-                        ? require('../../resources/img/ic_radio_checked.png')
-                        : require('../../resources/img/ic_radio_unchecked.png')
-                    }
-                    style={styles.radioIconStyle}
-                  />
-                </TouchableOpacity>
-
-                <Text style={styles.selectionTextStyle}>{subItem.name}</Text>
-              </View>
-            );
-          })}
-        </View>
+        <View style={styles.modalContainer}>{renderOptionsList(item)}</View>
+        {/* {item === 4 || item === 5 ? setFlatListOfQuestions(item) : <View />} */}
       </View>
     );
   };
 
-  const onViewableItemsChanged = useRef(({ viewableItems, changed }) => {
-    if (changed && changed.length > 0) {
-      setSteperCurrentIndex(changed[0].index);
+  const renderOptionsList = optionItem => {
+    switch (optionItem) {
+      case 1:
+        return questionOneOptionsList.map(item => (
+          <RadioButtonWithTextNew
+            onPress={() => {
+              onRadioBtnClick(
+                item,
+                questionOneOptionsList,
+                setQuestionOneOptionsList,
+                setQuestionOnePoints,
+                1,
+              );
+              setupInsertData({questionId: 1, item: item});
+            }}
+            selected={item.selected}
+            key={item.id}>
+            {t(`Profile.CompleteProfile.Question1.${item.name}`)}
+          </RadioButtonWithTextNew>
+        ));
+      case 2:
+        return questionTwoOptionsList.map(item => (
+          <RadioButtonWithTextNew
+            onPress={() => {
+              onRadioBtnClick(
+                item,
+                questionTwoOptionsList,
+                setQuestionTwoOptionsList,
+                setQuestionTwoPoints,
+                2,
+              );
+              setupInsertData({questionId: 2, item: item});
+            }}
+            selected={item.selected}
+            key={item.id}>
+            {t(`Profile.CompleteProfile.Question2.${item.name}`)}
+          </RadioButtonWithTextNew>
+        ));
+      case 3:
+        return questionThreeOptionsList.map(item => (
+          <RadioButtonWithTextNew
+            onPress={() => {
+              onRadioBtnClick(
+                item,
+                questionThreeOptionsList,
+                setQuestionThreeOptionsList,
+                setQuestionThreePoints,
+                3,
+              );
+              setupInsertData({questionId: 3, item: item});
+            }}
+            selected={item.selected}
+            key={item.id}>
+            {t(`Profile.CompleteProfile.Question3.${item.name}`)}
+          </RadioButtonWithTextNew>
+        ));
+      case 4:
+        return <View />;
+      case 5:
+        return <View />;
+
+      default:
+        return <View />;
     }
-  })
+  };
+  const renderTitle = item => {
+    if (item === 4 || item === 5) {
+      return <View />;
+    } else {
+      const key = `Profile.CompleteProfile.Question${item}.q`;
+
+      return <Text style={styles.questionTextStyle}>{t(key)}</Text>;
+    }
+  };
+
+  const setUpSubTitle = index => {
+    switch (index) {
+      case 0:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t('Profile.CompleteProfile.education_qualification')}
+          </Text>
+        );
+      case 1:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t('Profile.CompleteProfile.professional_experience')}
+          </Text>
+        );
+      case 2:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t('Profile.CompleteProfile.experience_with_investment_services')}
+          </Text>
+        );
+      case 3:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t(
+              'Profile.CompleteProfile.experience_knowledge_with_securities_investments',
+            )}
+          </Text>
+        );
+      case 4:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t(
+              'Profile.CompleteProfile.experience_knowledge_with_securities_investments',
+            )}
+          </Text>
+        );
+
+      default:
+        return <View />;
+    }
+  };
+  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
+    if (changed && changed.length > 0) {
+      setStepperCurrentIndex(changed[0].index);
+    }
+  });
 
   const viewabilityConfig = {
     viewAreaCoveragePercentThreshold: 50,
     waitForInteraction: false,
   };
 
-  const scrollFlatlistToPostion = (position) => {
-    setSteperCurrentIndex(position)
+  const scrollFlatListToPosition = position => {
+    setStepperCurrentIndex(position);
     if (flatListRef.current) {
-      flatListRef.current.scrollToIndex({ animated: true, index: position });
+      flatListRef.current.scrollToIndex({animated: true, index: position});
     }
-  }
+  };
+
+  const getStepIndicatorIconConfig = ({position, stepStatus}) => {
+    const iconConfig = {
+      name: 'done',
+      color: stepStatus === 'finished' ? WHITE : PRIMARY_ORANGE_DARK,
+      size: 15,
+    };
+
+    return iconConfig;
+  };
+
+  const renderStepIndicator = (params: any) => (
+    <Icon {...getStepIndicatorIconConfig(params)} />
+  );
 
   return (
-    <View style={styles.container}>
-      <View >
-        <View style={styles.subContainer}>
-          <Text style={styles.whiteTextStyle}>
-            Complete your profile and participate
-          </Text>
-          <Text style={styles.subHeaderTextStyle}>
-            {`Education, Knowledge & Experience`}
-          </Text>
-          <View
-            style={{
-              width: '100%',
-              marginVertical: 15,
-            }}>
-            <StepIndicator
-              customStyles={customStyles}
-              // labels={labels}
-              currentPosition={stepperCurrentIndex}
-              direction="horizontal"
-              stepCount={completeProfileArrayList.length}
-            />
-          </View>
-        </View>
-
-
-        <FlatList
-          ref={flatListRef}
-          style={{
-            marginHorizontal: wp('2%')
-          }}
-          persistentScrollbar={true}
-          onViewableItemsChanged={onViewableItemsChanged.current}
-          viewabilityConfig={viewabilityConfig}
-          horizontal={true}
-          scrollEventThrottle={0}
-          pagingEnabled={true}
-          data={completeProfileArrayList}
-          renderItem={renderItem}
+    <SafeAreaView style={{flex: 1}}>
+      <View style={styles.container}>
+        <MyAppBar
+          imageLeftStyle={{width: wp('12%')}}
+          titleName={'naturAlly'}
+          leftImage={require('../../resources/img/ic-back.png')}
+          onLeftImagePress={() => navigation.goBack()}
+          rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
+        <View>
+          <View style={styles.subContainer}>
+            <Text style={styles.whiteTextStyle}>
+              {t('Profile.CompleteProfile.complete_your_profile')}
+            </Text>
+            {setUpSubTitle(stepperCurrentIndex)}
+            <View style={styles.stepperContainer}>
+              <StepIndicator
+                customStyles={customStyles}
+                // labels={labels}
+                renderStepIndicator={renderStepIndicator}
+                currentPosition={stepperCurrentIndex}
+                direction="horizontal"
+                stepCount={listArray.length}
+              />
+            </View>
+          </View>
 
-        {/* <View
-          style={{
-            width: wp('95%'),
-            height: hp('38%'),
-          }}>
-          <Carousel
-            data={completeProfileArrayList}
-            sliderWidth={sliderWidth}
-            itemWidth={itemWidth}
-            onSnapToItem={item => changeItem(item)}
+          <FlatList
+            ref={flatListRef}
+            style={styles.flatListStyle}
+            contentContainerStyle={{flexGrow: 1}}
+            persistentScrollbar={true}
+            onViewableItemsChanged={onViewableItemsChanged.current}
+            viewabilityConfig={viewabilityConfig}
+            horizontal={true}
+            scrollEventThrottle={0}
+            scrollEnabled={false}
+            pagingEnabled={true}
+            data={listArray}
             renderItem={renderItem}
           />
-        </View> */}
 
-        <View style={{ flexDirection: 'row', width: '100%' }}>
-          {stepperCurrentIndex === 0 ? <View
-            style={[
-              styles.nextButtonViewStyle,
-              { backgroundColor: 'translucent' },
-            ]}>
-          </View> : <TouchableOpacity
-            onPress={() => {
-              scrollFlatlistToPostion(stepperCurrentIndex - 1)
-            }}
-            style={[
-              styles.nextButtonViewStyle,
-              { backgroundColor: theme.SECONDARY_TEXT_COLOR },
-            ]}>
-            <Text style={styles.nextButtonTextStyle}>Back</Text>
-          </TouchableOpacity>}
-          {stepperCurrentIndex === completeProfileArrayList.length - 1 ?
-            <TouchableOpacity
-              style={[styles.nextButtonViewStyle, { marginLeft: 10 }]}>
-              <Text style={styles.nextButtonTextStyle}>Save</Text>
-            </TouchableOpacity> :
-            <TouchableOpacity
-              onPress={() => {
-                scrollFlatlistToPostion(stepperCurrentIndex + 1)
-              }}
-              style={[styles.nextButtonViewStyle, { marginLeft: 10 }]}>
-              <Text style={styles.nextButtonTextStyle}>Next</Text>
-            </TouchableOpacity>
-          }
-
+          <View style={styles.buttonContainer}>
+            {stepperCurrentIndex === 0 ? (
+              <View
+                style={[
+                  styles.nextButtonViewStyle,
+                  {backgroundColor: 'translucent'},
+                ]}
+              />
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex - 1);
+                }}
+                style={[
+                  styles.nextButtonViewStyle,
+                  {backgroundColor: theme.SECONDARY_TEXT_COLOR},
+                ]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.Risk.backBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            {stepperCurrentIndex === listArray.length - 1 ? (
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate('Risk Profiling Outcome', {
+                    timeHorizonScore: timeHorizonScore,
+                  })
+                }
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.Risk.saveBTN')}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex + 1);
+                }}
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.Risk.nextBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
-// define your styles
 const getStyles = theme =>
   StyleSheet.create({
     container: {
       flex: 1,
     },
+
+    noteText: {
+      fontSize: FONT_SIZE_SMALL_12,
+      marginBottom: hp('1%'),
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    tableBorder: {
+      borderWidth: wp('0.3%'),
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+    },
+    tableHead: {},
+    tableHeadText: {
+      fontSize: FONT_SIZE_SMALL_15,
+      alignSelf: 'center',
+      margin: wp('2%'),
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    tableRowText: {
+      fontSize: FONT_SIZE_SMALL,
+      alignSelf: 'center',
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    radioButton: {
+      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+    },
+
     subContainer: {
-      padding: '3.5%',
+      padding: wp('3.5%'),
     },
     whiteTextStyle: {
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL,
-      //   fontWeight: '500',
-      marginVertical: '1%',
+      marginVertical: hp('0.5%'),
     },
     subHeaderTextStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
@@ -383,58 +551,42 @@ const getStyles = theme =>
     modalContainer: {
       borderRadius: 10,
       borderColor: theme.SECONDARY_TEXT_COLOR,
-      height: hp('35%'),
       backgroundColor: theme.PRIMARY_BORDER_COLOR,
-      padding: 5,
+      padding: wp('1%'),
     },
     nextButtonViewStyle: {
       flex: 1,
-      //   alignSelf: 'flex-end',
       borderRadius: 8,
       alignItems: 'center',
       backgroundColor: theme.PRIMARY_BUTTON_COLOR,
-      padding: '3.5%',
-      marginVertical: 15,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
     },
     nextButtonTextStyle: {
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
     },
-    selectionContainer: {
-      flexDirection: 'row',
-      padding: 5,
-    },
-    radioIconStyle: {
-      width: 40,
-      height: 40,
-    },
-    selectionTextStyle: {
-      color: theme.WHITE,
-      marginHorizontal: 10,
-      alignSelf: 'center',
-    },
+
     questionTextStyle: {
       color: theme.WHITE,
-      fontSize: FONT_SIZE_SMALL,
-      marginVertical: 4,
-      padding: 5,
-
-      // height: '10%',
-      // flex: 1,
+      fontSize: FONT_SIZE_SMALL_15,
+      marginVertical: hp('0.8%'),
+      padding: wp('1.5%'),
     },
-    modalSubContainer: {
+    buttonContainer: {
+      flexDirection: 'row',
+      width: wp('95%'),
       alignSelf: 'center',
-      alignItems: 'center',
-      justifyContent: 'center',
-      height: 190,
-      width: wp('100%'),
-      borderTopRightRadius: 20,
-      borderTopLeftRadius: 20,
-      paddingTop: 10,
     },
-    viewPagerTextStyle: {
-      width: wp('100%'),
-      textAlign: 'center',
+    flatListStyle: {
+      marginHorizontal: wp('2%'),
+    },
+    stepperContainer: {
+      marginVertical: hp('1.8%'),
+      width: wp('95%'),
+    },
+    questionsContainer: {
+      width: wp('96%'),
     },
   });

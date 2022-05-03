@@ -148,7 +148,6 @@
         "a16": "Climate protection",
         "a17": "Peace & Rule of Law"
       },
-
       "Question2": {
         "q": "Do you want to know, what kind of activities and companies your money is invested in",
         "a1": "Yes, this is a requirement for me, otherwise I would not invest in the product.",
@@ -218,6 +217,102 @@
         "Energie & Wende": "Energy revolution",
         "Rohstoffe & Resourcen": "Commodities & Resources",
         "Verantwortungsbewusstsein": "Sense of responsibility"
+      }
+    },
+    "CommunityScreenText":{
+      "share_naturAlly":"Share naturAlly",
+      "recommend_naturAlly":"Recommend naturAlly"
+    },
+    "CompleteProfile":{
+      "complete_your_profile":"Complete your profile",
+      "education_knowledge_and_experience":"Education, Knowledge & Experience",
+      "education_qualification":"Education Qualification",
+      "professional_experience":"Professional Experience",
+      "experience_with_investment_services":"Experience with investment services",
+      "experience_knowledge_with_securities_investments":"Experience & knowledge with securities investments",
+      "Question1": {
+        "q": "What is your educational qualification?",
+        "a1": "No degree",
+        "a2": "School-leaving qualification / University entrance qualification",
+        "a3": "University Degree",
+        "a4": "Postgraduate Degree"
+      },
+      "Question2": {
+        "q": "What is your professional experience?",
+        "a1": "I have not yet gained any professional experience with financial services",
+        "a2": "I have already gained some experience with financial services in my professional life",
+        "a3": "I have already gained extensive professional experience in financial services"
+      },
+      "Question3": {
+        "q": "I have already used the following investment services: ",
+        "a1": "Advisory-free securities purchases and/or sales ",
+        "a2": "Investment advice ",
+        "a3": "Asset management"
+      },
+      "Question41": {
+        "q": "Fund of funds",
+        "a1": "Never",
+        "a2": "Rarely",
+        "a3": "Occasional",
+        "a4": "Regular"
+      },
+      "Question42": {
+        "q": "Pension funds",
+        "a1": "Never",
+        "a2": "Rarely",
+        "a3": "Occasional",
+        "a4": "Regular"
+      },
+      "Question43": {
+        "q": "Equity funds",
+        "a1": "Never",
+        "a2": "Rarely",
+        "a3": "Occasional",
+        "a4": "Regular"
+      },
+      "Question44": {
+        "q": "Certificates",
+        "a1": "Never",
+        "a2": "Rarely",
+        "a3": "Occasional",
+        "a4": "Regular"
+      },
+      "Question45": {
+        "q": "ETFs",
+        "a1": "Never",
+        "a2": "Rarely",
+        "a3": "Occasional",
+        "a4": "Regular"
+      },
+      "Question51": {
+        "q": "Fund of funds",
+        "a1": "Yes",
+        "a2": "No",
+        "a3": "Few"
+      },
+      "Question52": {
+        "q": "Pension funds",
+        "a1": "Yes",
+        "a2": "No",
+        "a3": "Few"
+      },
+      "Question53": {
+        "q": "Equity funds",
+        "a1": "Yes",
+        "a2": "No",
+        "a3": "Few"
+      },
+      "Question54": {
+        "q": "Certificates",
+        "a1": "Yes",
+        "a2": "No",
+        "a3": "Few"
+      },
+      "Question55": {
+        "q": "ETFs",
+        "a1": "Yes",
+        "a2": "No",
+        "a3": "Few"
       }
     },
     "eSGprofile": "ESG Profile:",

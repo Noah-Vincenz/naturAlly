@@ -2,13 +2,22 @@
 import Clipboard from '@react-native-community/clipboard';
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {
+  Image,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import {useSelector} from 'react-redux';
+import {BottomSheet} from '../../components/BottomSheet';
+import {MyAppBar} from '../../components/MyAppBar';
 import {EBONY_CLAY, GRAY_5, SWAMP} from '../../resources/styles/colours';
 import {
   FONT_SIZE_SMALL,
@@ -23,115 +32,127 @@ export function OptimiseProfileScreen({route, navigation}) {
   const [isShareModalVisible, setShareModalVisible] = useState(false);
   const [socialText, setSocialText] = useState(0);
   let [shareUrl, setShareURL] = useState(
-    'https://www.natureally.app/profilename',
+    'https://www.naturally.app/profilename',
   );
 
   return (
-    <View style={styles.container}>
-      <View style={styles.subContainer}>
-        <Text style={styles.whiteTextStyle}>
-          {t('Profile.OptimiseProfile.header')}
-        </Text>
-        <Text style={styles.whiteTextStyle}>
-          {t('Profile.OptimiseProfile.successfulRecommendationText')}
-        </Text>
-        <Text style={styles.whiteTextStyle}>
-          {t('Profile.OptimiseProfile.benefitFromAttractiveText')}
-        </Text>
-        <TouchableOpacity
-          style={styles.communityTextStyle}
-          onPress={() => setShareModalVisible(!isShareModalVisible)}>
-          <Text style={styles.orangeTextStyle}>
-            {t('Profile.OptimiseProfile.strengthenText')}
+    <SafeAreaView style={{flex: 1}}>
+      <View style={styles.container}>
+        <MyAppBar
+          imageLeftStyle={{width: wp('12%')}}
+          titleName={'naturAlly'}
+          leftImage={require('../../resources/img/ic-back.png')}
+          onLeftImagePress={() => navigation.goBack()}
+          rightFirstImage={require('../../resources/img/ic-chat.png')}
+        />
+        <View style={styles.subContainer}>
+          <Text style={styles.whiteTextStyle}>
+            {t('Profile.OptimiseProfile.header')}
           </Text>
-        </TouchableOpacity>
-        <View style={styles.optimiseTextContainer}>
-          <Text style={styles.optimiseProfileTextStyle}>
-            {t('Profile.OptimiseProfile.optimisingYourProfileText')}
+          <Text style={styles.whiteTextStyle}>
+            {t('Profile.OptimiseProfile.successfulRecommendationText')}
           </Text>
+          <Text style={styles.whiteTextStyle}>
+            {t('Profile.OptimiseProfile.benefitFromAttractiveText')}
+          </Text>
+          <TouchableOpacity
+            style={styles.communityTextStyle}
+            onPress={() => setShareModalVisible(!isShareModalVisible)}>
+            <Text style={styles.orangeTextStyle}>
+              {t('Profile.OptimiseProfile.strengthenText')}
+            </Text>
+          </TouchableOpacity>
+
+          <View style={styles.optimiseTextContainer}>
+            <Text style={styles.optimiseProfileTextStyle}>
+              {t('Profile.OptimiseProfile.optimisingYourProfileText')}
+            </Text>
+          </View>
+          <TouchableOpacity
+            style={styles.completeProfileButtonViewStyle}
+            onPress={() => navigation.navigate('CompleteProfileQueAnsScreen')}>
+            <Text style={styles.completeProfileButtonTextStyle}>
+              {t('Profile.OptimiseProfile.completeProfileBTN')}
+            </Text>
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity
-          style={styles.completeProfileButtonViewStyle}
-          onPress={() => navigation.navigate('CompleteProfileQueAnsScreen')}>
-          <Text style={styles.completeProfileButtonTextStyle}>
-            {t('Profile.OptimiseProfile.completeProfileBTN')}
-          </Text>
-        </TouchableOpacity>
+        <BottomSheet
+          show={isShareModalVisible}
+          onOuterClick={() => setShareModalVisible(false)}>
+          <LinearGradient
+            colors={[EBONY_CLAY, SWAMP, GRAY_5]}
+            style={styles.modalView}>
+            <Text style={styles.shareTextStyle}>
+              {t('Profile.OptimiseProfile.shareText')}
+            </Text>
+            <View style={styles.socialContainer}>
+              <TouchableOpacity onPress={() => setSocialText(0)}>
+                <Image
+                  source={
+                    socialText === 0
+                      ? require('resources/img/facebook-1.png')
+                      : require('resources/img/facebook.png')
+                  }
+                  style={styles.radioIconStyle}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => setSocialText(1)}>
+                <Image
+                  source={
+                    socialText === 1
+                      ? require('resources/img/twitter.png')
+                      : require('resources/img/twitter-1.png')
+                  }
+                  style={styles.radioIconStyle}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => setSocialText(2)}>
+                <Image
+                  source={
+                    socialText === 2
+                      ? require('resources/img/linkedin-1.png')
+                      : require('resources/img/linkedin.png')
+                  }
+                  style={styles.radioIconStyle}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => setSocialText(3)}>
+                <Image
+                  source={
+                    socialText === 3
+                      ? require('resources/img/instagram-1.png')
+                      : require('resources/img/instagram.png')
+                  }
+                  style={styles.radioIconStyle}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => setSocialText(4)}>
+                <Image
+                  source={
+                    socialText === 4
+                      ? require('resources/img/pinterest-1.png')
+                      : require('resources/img/pinterest.png')
+                  }
+                  style={styles.radioIconStyle}
+                />
+              </TouchableOpacity>
+            </View>
+            <Text style={[styles.shareTextStyle, {marginVertical: hp('1%')}]}>
+              {t('Profile.OptimiseProfile.recommendText')}
+            </Text>
+            <View style={styles.copyLinkContainer}>
+              <Text style={styles.copyLinkTextStyle}>{shareUrl}</Text>
+              <TouchableOpacity onPress={() => Clipboard.setString(shareUrl)}>
+                <Image
+                  source={require('resources/img/copy.png')}
+                  style={styles.copyIconStyle}
+                />
+              </TouchableOpacity>
+            </View>
+          </LinearGradient>
+        </BottomSheet>
       </View>
-      {isShareModalVisible && (
-        <LinearGradient
-          colors={[EBONY_CLAY, SWAMP, GRAY_5]}
-          style={styles.modalView}>
-          <Text style={styles.shareTextStyle}>
-            {t('Profile.OptimiseProfile.shareText')}
-          </Text>
-          <View style={styles.socialContainer}>
-            <TouchableOpacity onPress={() => setSocialText(0)}>
-              <Image
-                source={
-                  socialText === 0
-                    ? require('../../resources/img/facebook-1.png')
-                    : require('../../resources/img/facebook.png')
-                }
-                style={styles.radioIconStyle}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => setSocialText(1)}>
-              <Image
-                source={
-                  socialText === 1
-                    ? require('../../resources/img/twitter.png')
-                    : require('../../resources/img/twitter-1.png')
-                }
-                style={styles.radioIconStyle}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => setSocialText(2)}>
-              <Image
-                source={
-                  socialText === 2
-                    ? require('../../resources/img/linkedin-1.png')
-                    : require('../../resources/img/linkedin.png')
-                }
-                style={styles.radioIconStyle}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => setSocialText(3)}>
-              <Image
-                source={
-                  socialText === 3
-                    ? require('../../resources/img/instagram-1.png')
-                    : require('../../resources/img/instagram.png')
-                }
-                style={styles.radioIconStyle}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => setSocialText(4)}>
-              <Image
-                source={
-                  socialText === 4
-                    ? require('../../resources/img/pinterest-1.png')
-                    : require('../../resources/img/pinterest.png')
-                }
-                style={styles.radioIconStyle}
-              />
-            </TouchableOpacity>
-          </View>
-          <Text style={[styles.shareTextStyle, {marginVertical: hp('1%')}]}>
-            {t('Profile.OptimiseProfile.recommendText')}
-          </Text>
-          <View style={styles.copyLinkContainer}>
-            <Text style={styles.copyLinkTextStyle}>{shareUrl}</Text>
-            <TouchableOpacity onPress={() => Clipboard.setString(shareUrl)}>
-              <Image
-                source={require('../../resources/img/copy.png')}
-                style={styles.copyIconStyle}
-              />
-            </TouchableOpacity>
-          </View>
-        </LinearGradient>
-      )}
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -141,17 +162,15 @@ const getStyles = theme =>
     container: {
       flex: 1,
     },
-
     subContainer: {
       padding: wp('3.5%'),
     },
-
     communityTextStyle: {
-      width: wp('60%'),
       paddingVertical: hp('1%'),
       marginVertical: hp('3%'),
       borderBottomWidth: wp('0.3%'),
       borderBottomColor: theme.PRIMARY_BUTTON_COLOR,
+      alignSelf: 'flex-start',
     },
     whiteTextStyle: {
       color: theme.WHITE,
