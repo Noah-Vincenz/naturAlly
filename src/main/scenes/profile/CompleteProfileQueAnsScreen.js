@@ -7,6 +7,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  ScrollView,
 } from 'react-native';
 import {Icon} from 'react-native-elements';
 import {
@@ -151,22 +152,34 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
       setQuestionThreeOptionsList(updateStateThree);
       setQuestionThreePoints(element.points);
     } else if (element.questionNumber === 4) {
-      let updateStateFour = updateOptionsState(
+      let index = lastDigit(element.questionNumber);
+      let updateStateFour = updateMultipleOptionsState(
         questionFourOptionsList,
         element,
+        index - 1,
       );
       setQuestionFourOptionsList(updateStateFour);
-      setQuestionFourPoints(element.points);
     } else if (element.questionNumber === 5) {
       let updateStateFive = updateOptionsState(
         questionFiveOptionsList,
         element,
       );
       setQuestionFiveOptionsList(updateStateFive);
-      setQuestionFivePoints(element.points);
     }
   };
+  function lastDigit(n) {
+    // return the last digit
+    return n % 10;
+  }
 
+  const updateMultipleOptionsState = (list, item, index) => {
+    console.log(item, list[index], index);
+    let updatedState = list[index].map(it =>
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    );
+    list[index] = updatedState;
+    return list;
+  };
   const updateOptionsState = (optionList, element) => {
     return optionList.map(it =>
       it.id === element.optionId
@@ -175,12 +188,21 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     );
   };
 
-  const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
+  const onRadioBtnClick = (item, list, setList, setPoints) => {
     let updatedState = list.map(it =>
       it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     setList(updatedState);
     setPoints(item.points);
+  };
+
+  const onMultipleListRadioBtnClick = (item, list, setList, index) => {
+    console.log(item, list[index], index);
+    let updatedState = list[index].map(it =>
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    );
+    list[index] = updatedState;
+    setList(list);
   };
 
   // updating state is done asynchronously
@@ -210,42 +232,75 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
   const setFlatListOfQuestions = item => {
     if (item === 4) {
-      return question4Array.map(
-        subItem => (
-          console.log('@DATA=>', subItem),
-          (
-            <View>
-              <Text style={styles.questionTextStyle}>
-                {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
-              </Text>
+      return question4Array.map(subItem => (
+        <View>
+          <Text style={styles.questionTextStyle}>
+            {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
+          </Text>
 
-              {questionFourOptionsList[subItem - 1] === undefined ? (
-                <View />
-              ) : (
-                questionFourOptionsList[subItem - 1].map(optionItem => (
-                  <RadioButtonWithTextNew
-                    onPress={() => {
-                      onRadioBtnClick(
-                        optionItem,
-                        questionFourOptionsList[subItem - 1],
-                        setQuestionFourOptionsList,
-                        setQuestionOnePoints,
-                        1,
-                      );
-                      setupInsertData({questionId: 1, item: optionItem});
-                    }}
-                    selected={item.selected}
-                    key={optionItem.id}>
-                    {t(
-                      `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
-                    )}
-                  </RadioButtonWithTextNew>
-                ))
-              )}
+          {questionFourOptionsList[subItem - 1] === undefined ? (
+            <View />
+          ) : (
+            <View style={styles.modalContainer}>
+              {questionFourOptionsList[subItem - 1].map(optionItem => (
+                <RadioButtonWithTextNew
+                  onPress={() => {
+                    onMultipleListRadioBtnClick(
+                      optionItem,
+                      questionFourOptionsList,
+                      setQuestionFourOptionsList,
+                      subItem - 1,
+                    );
+                    let qID = `${item}${subItem}`;
+                    let intQId = parseInt(qID);
+                    setupInsertData({questionId: intQId, item: optionItem});
+                  }}
+                  selected={optionItem.selected}
+                  key={optionItem.id}>
+                  {t(
+                    `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
+                  )}
+                </RadioButtonWithTextNew>
+              ))}
             </View>
-          )
-        ),
-      );
+          )}
+        </View>
+      ));
+    } else if (item === 5) {
+      return question5Array.map(subItem => (
+        <View>
+          <Text style={styles.questionTextStyle}>
+            {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
+          </Text>
+
+          {questionFiveOptionsList[subItem - 1] === undefined ? (
+            <View />
+          ) : (
+            <View style={styles.modalContainer}>
+              {questionFiveOptionsList[subItem - 1].map(optionItem => (
+                <RadioButtonWithTextNew
+                  onPress={() => {
+                    onMultipleListRadioBtnClick(
+                      optionItem,
+                      questionFiveOptionsList,
+                      setQuestionFiveOptionsList,
+                      subItem - 1,
+                    );
+                    let qID = `${item}${subItem}`;
+                    let intQId = parseInt(qID);
+                    setupInsertData({questionId: intQId, item: optionItem});
+                  }}
+                  selected={optionItem.selected}
+                  key={optionItem.id}>
+                  {t(
+                    `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
+                  )}
+                </RadioButtonWithTextNew>
+              ))}
+            </View>
+          )}
+        </View>
+      ));
     } else {
       return <View />;
     }
@@ -253,13 +308,20 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
   const renderItem = ({item}) => {
     return (
-      <View style={styles.questionsContainer}>
-        {/* <Text style={styles.questionTextStyle}>{item.title}</Text> */}
-        {renderTitle(item)}
-
-        <View style={styles.modalContainer}>{renderOptionsList(item)}</View>
-        {/* {item === 4 || item === 5 ? setFlatListOfQuestions(item) : <View />} */}
-      </View>
+      <ScrollView>
+        <View style={styles.questionsContainer}>
+          {item === 4 || item === 5 ? (
+            setFlatListOfQuestions(item)
+          ) : (
+            <>
+              {renderTitle(item)}
+              <View style={styles.modalContainer}>
+                {renderOptionsList(item)}
+              </View>
+            </>
+          )}
+        </View>
+      </ScrollView>
     );
   };
 
@@ -274,7 +336,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                 questionOneOptionsList,
                 setQuestionOneOptionsList,
                 setQuestionOnePoints,
-                1,
               );
               setupInsertData({questionId: 1, item: item});
             }}
@@ -292,7 +353,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                 questionTwoOptionsList,
                 setQuestionTwoOptionsList,
                 setQuestionTwoPoints,
-                2,
               );
               setupInsertData({questionId: 2, item: item});
             }}
@@ -310,7 +370,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                 questionThreeOptionsList,
                 setQuestionThreeOptionsList,
                 setQuestionThreePoints,
-                3,
               );
               setupInsertData({questionId: 3, item: item});
             }}
@@ -442,13 +501,11 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           <FlatList
             ref={flatListRef}
             style={styles.flatListStyle}
-            contentContainerStyle={{flexGrow: 1}}
             persistentScrollbar={true}
             onViewableItemsChanged={onViewableItemsChanged.current}
             viewabilityConfig={viewabilityConfig}
             horizontal={true}
             scrollEventThrottle={0}
-            scrollEnabled={false}
             pagingEnabled={true}
             data={listArray}
             renderItem={renderItem}
@@ -581,6 +638,7 @@ const getStyles = theme =>
     },
     flatListStyle: {
       marginHorizontal: wp('2%'),
+      height: hp('65%'),
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),
