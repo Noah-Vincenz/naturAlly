@@ -207,12 +207,17 @@
   "Copy People": {},
 
   "Login": {
+    "HeadingTextPrimary":"Welcome back!",
+    "HeadingTextSecondry":"Please sign into your account",
     "UsernamePlaceholder": "Username",
+    "EmailPlaceholder":"Email",
     "PasswordPlaceholder": "Password",
-    "ForgotPassword": "Forgot Password",
+    "ForgotPassword": "Forgot Password?",
     "SignInBTN": "Sign In",
     "SignUpBTN": "Sign Up",
-    "LoginError": ""
+    "LoginError": "",
+    "BottomLink":"Don't have an account?",
+    "BottomActiveLink":"Sign up"
   },
   "ForgotPassword": {
     "h1": "You forgot your password?",

@@ -31,6 +31,7 @@
     "react-native-gesture-handler": "^2.3.2",
     "react-native-global-props": "latest",
     "react-native-reanimated": "^2.3.0",
+    "react-native-responsive-screen": "^1.4.2",
     "react-native-safe-area-context": "latest",
     "react-native-screens": "latest",
     "react-native-svg": "latest",

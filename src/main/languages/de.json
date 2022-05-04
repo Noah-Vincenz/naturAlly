@@ -209,12 +209,17 @@
   "Copy People": {},
 
   "Login": {
+    "HeadingTextPrimary":"Willkommen zurück!",
+    "HeadingTextSecondry":"Bitte log dich ein",
     "UsernamePlaceholder": "Benutzername",
+    "EmailPlaceholder":"Email",
     "PasswordPlaceholder": "Passwort",
-    "ForgotPassword": "Passwort vergessen",
+    "ForgotPassword": "Passwort vergessen?",
     "SignInBTN": "Log In",
     "SignUpBTN": "Anmelden",
-    "LoginError": ""
+    "LoginError": "",
+    "BottomLink":"Du hast noch keinen Account?",
+    "BottomActiveLink":"Registrieren"
   },
 
   "ForgotPassword": {
