@@ -229,7 +229,8 @@
       "education_qualification":"Education Qualification",
       "professional_experience":"Professional Experience",
       "experience_with_investment_services":"Experience with investment services",
-      "experience_knowledge_with_securities_investments":"Experience & knowledge with securities investments",
+      "experience_with_securities_investments":"Experience with securities investments",
+      "knowledge_with_securities_investments":"Knowledge with securities investments",
       "Question1": {
         "q": "What is your educational qualification?",
         "a1": "No degree",

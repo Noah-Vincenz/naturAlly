@@ -72,3 +72,5 @@ export const EBONY_CLAY = '#323539';
 export const SWAMP = '#262727';
 export const GRAY_5 = '#0D0D0D';
 export const STEPPER_GRAY = '#AAAAAA';
+export const LIGHT_BLACK = '#2D2C2C';
+export const GRAY_BLACK = '#303030';
