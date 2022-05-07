@@ -196,13 +196,20 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     setPoints(item.points);
   };
 
-  const onMultipleListRadioBtnClick = (item, list, setList, index) => {
+  const onMultipleListRadioBtnClick = (
+    item,
+    list,
+    setList,
+    setPoints,
+    index,
+  ) => {
     console.log(item, list[index], index);
     let updatedState = list[index].map(it =>
       it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     list[index] = updatedState;
     setList(list);
+    setPoints(item.id);
   };
 
   // updating state is done asynchronously
@@ -233,7 +240,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const setFlatListOfQuestions = item => {
     if (item === 4) {
       return question4Array.map(subItem => (
-        <View>
+        <View key={subItem}>
           <Text style={styles.questionTextStyle}>
             {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
           </Text>
@@ -242,25 +249,30 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             <View />
           ) : (
             <View style={styles.modalContainer}>
-              {questionFourOptionsList[subItem - 1].map(optionItem => (
-                <RadioButtonWithTextNew
-                  onPress={() => {
-                    onMultipleListRadioBtnClick(
-                      optionItem,
-                      questionFourOptionsList,
-                      setQuestionFourOptionsList,
-                      subItem - 1,
-                    );
-                    let qID = `${item}${subItem}`;
-                    let intQId = parseInt(qID);
-                    setupInsertData({questionId: intQId, item: optionItem});
-                  }}
-                  selected={optionItem.selected}
-                  key={optionItem.id}>
-                  {t(
-                    `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
-                  )}
-                </RadioButtonWithTextNew>
+              {questionFourOptionsList[subItem - 1].map((optionItem, index) => (
+                <View>
+                  {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+
+                  <RadioButtonWithTextNew
+                    onPress={() => {
+                      onMultipleListRadioBtnClick(
+                        optionItem,
+                        questionFourOptionsList,
+                        setQuestionFourOptionsList,
+                        setQuestionFourPoints,
+                        subItem - 1,
+                      );
+                      let qID = `${item}${subItem}`;
+                      let intQId = parseInt(qID);
+                      setupInsertData({questionId: intQId, item: optionItem});
+                    }}
+                    selected={optionItem.selected}
+                    key={optionItem.id}>
+                    {t(
+                      `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
+                    )}
+                  </RadioButtonWithTextNew>
+                </View>
               ))}
             </View>
           )}
@@ -268,7 +280,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
       ));
     } else if (item === 5) {
       return question5Array.map(subItem => (
-        <View>
+        <View key={subItem}>
           <Text style={styles.questionTextStyle}>
             {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
           </Text>
@@ -277,25 +289,30 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             <View />
           ) : (
             <View style={styles.modalContainer}>
-              {questionFiveOptionsList[subItem - 1].map(optionItem => (
-                <RadioButtonWithTextNew
-                  onPress={() => {
-                    onMultipleListRadioBtnClick(
-                      optionItem,
-                      questionFiveOptionsList,
-                      setQuestionFiveOptionsList,
-                      subItem - 1,
-                    );
-                    let qID = `${item}${subItem}`;
-                    let intQId = parseInt(qID);
-                    setupInsertData({questionId: intQId, item: optionItem});
-                  }}
-                  selected={optionItem.selected}
-                  key={optionItem.id}>
-                  {t(
-                    `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
-                  )}
-                </RadioButtonWithTextNew>
+              {questionFiveOptionsList[subItem - 1].map((optionItem, index) => (
+                <View>
+                  {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+
+                  <RadioButtonWithTextNew
+                    onPress={() => {
+                      onMultipleListRadioBtnClick(
+                        optionItem,
+                        questionFiveOptionsList,
+                        setQuestionFiveOptionsList,
+                        setQuestionFivePoints,
+                        subItem - 1,
+                      );
+                      let qID = `${item}${subItem}`;
+                      let intQId = parseInt(qID);
+                      setupInsertData({questionId: intQId, item: optionItem});
+                    }}
+                    selected={optionItem.selected}
+                    key={optionItem.id}>
+                    {t(
+                      `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
+                    )}
+                  </RadioButtonWithTextNew>
+                </View>
               ))}
             </View>
           )}
@@ -328,55 +345,66 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const renderOptionsList = optionItem => {
     switch (optionItem) {
       case 1:
-        return questionOneOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            onPress={() => {
-              onRadioBtnClick(
-                item,
-                questionOneOptionsList,
-                setQuestionOneOptionsList,
-                setQuestionOnePoints,
-              );
-              setupInsertData({questionId: 1, item: item});
-            }}
-            selected={item.selected}
-            key={item.id}>
-            {t(`Profile.CompleteProfile.Question1.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionOneOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionOneOptionsList,
+                  setQuestionOneOptionsList,
+                  setQuestionOnePoints,
+                );
+                setupInsertData({questionId: 1, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.CompleteProfile.Question1.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 2:
-        return questionTwoOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            onPress={() => {
-              onRadioBtnClick(
-                item,
-                questionTwoOptionsList,
-                setQuestionTwoOptionsList,
-                setQuestionTwoPoints,
-              );
-              setupInsertData({questionId: 2, item: item});
-            }}
-            selected={item.selected}
-            key={item.id}>
-            {t(`Profile.CompleteProfile.Question2.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionTwoOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionTwoOptionsList,
+                  setQuestionTwoOptionsList,
+                  setQuestionTwoPoints,
+                );
+                setupInsertData({questionId: 2, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.CompleteProfile.Question2.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 3:
-        return questionThreeOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            onPress={() => {
-              onRadioBtnClick(
-                item,
-                questionThreeOptionsList,
-                setQuestionThreeOptionsList,
-                setQuestionThreePoints,
-              );
-              setupInsertData({questionId: 3, item: item});
-            }}
-            selected={item.selected}
-            key={item.id}>
-            {t(`Profile.CompleteProfile.Question3.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionThreeOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionThreeOptionsList,
+                  setQuestionThreeOptionsList,
+                  setQuestionThreePoints,
+                );
+                setupInsertData({questionId: 3, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.CompleteProfile.Question3.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 4:
         return <View />;
@@ -421,16 +449,14 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
         return (
           <Text style={styles.subHeaderTextStyle}>
             {t(
-              'Profile.CompleteProfile.experience_knowledge_with_securities_investments',
+              'Profile.CompleteProfile.experience_with_securities_investments',
             )}
           </Text>
         );
       case 4:
         return (
           <Text style={styles.subHeaderTextStyle}>
-            {t(
-              'Profile.CompleteProfile.experience_knowledge_with_securities_investments',
-            )}
+            {t('Profile.CompleteProfile.knowledge_with_securities_investments')}
           </Text>
         );
 
@@ -459,7 +485,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'done',
-      color: stepStatus === 'finished' ? WHITE : PRIMARY_ORANGE_DARK,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
       size: 15,
     };
 
@@ -524,10 +550,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                 onPress={() => {
                   scrollFlatListToPosition(stepperCurrentIndex - 1);
                 }}
-                style={[
-                  styles.nextButtonViewStyle,
-                  {backgroundColor: theme.SECONDARY_TEXT_COLOR},
-                ]}>
+                style={styles.backButtonViewStyle}>
                 <Text style={styles.nextButtonTextStyle}>
                   {t('Profile.Risk.backBTN')}
                 </Text>
@@ -535,11 +558,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             )}
             {stepperCurrentIndex === listArray.length - 1 ? (
               <TouchableOpacity
-                onPress={() =>
-                  navigation.navigate('Risk Profiling Outcome', {
-                    timeHorizonScore: timeHorizonScore,
-                  })
-                }
+                onPress={() => navigation.goBack()}
                 style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                 <Text style={styles.nextButtonTextStyle}>
                   {t('Profile.Risk.saveBTN')}
@@ -608,8 +627,16 @@ const getStyles = theme =>
     modalContainer: {
       borderRadius: 10,
       borderColor: theme.SECONDARY_TEXT_COLOR,
-      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       padding: wp('1%'),
+    },
+    backButtonViewStyle: {
+      flex: 1,
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.LIGHT_BUTTON_COLOR,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
     },
     nextButtonViewStyle: {
       flex: 1,
@@ -646,5 +673,11 @@ const getStyles = theme =>
     },
     questionsContainer: {
       width: wp('96%'),
+    },
+    lineStyle: {
+      alignSelf: 'center',
+      height: 2,
+      width: '96%',
+      backgroundColor: theme.RADIO_BUTTON_LINE_COLOR,
     },
   });

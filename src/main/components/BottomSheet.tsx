@@ -7,8 +7,10 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
+import {useSelector} from 'react-redux';
 
 const DEFAULT_HEIGHT = 250
+
 
 function useAnimatedBottom(show: boolean, height: number = DEFAULT_HEIGHT) {
   const animatedValue = React.useRef(new Animated.Value(0))
@@ -52,9 +54,12 @@ export function BottomSheet({
   height = DEFAULT_HEIGHT,
   onOuterClick,
 }: Props) {
+  const theme = useSelector((state: theme)  => state.ThemeReducer.theme)
+  const styles = getStyles(theme)
   const { height: screenHeight } = useWindowDimensions()
 
   const bottom = useAnimatedBottom(show, height)
+  
 
   return (
     <>
@@ -73,18 +78,19 @@ export function BottomSheet({
   )
 }
 
-const styles = StyleSheet.create({
-  outerOverlay: {
-    position: 'absolute',
-    width: '100%',
-    zIndex: 1,
-    backgroundColor:"#000000",
-    opacity: 0.3
-  },
-  bottomSheet: {
-    position: 'absolute',
-    width: '100%',
-    zIndex: 1,
-    borderRadius: 16,
-  },
-})
+const getStyles = theme =>
+  StyleSheet.create({
+    outerOverlay: {
+      position: 'absolute',
+      width: '100%',
+      zIndex: 1,
+      backgroundColor:theme.BLACK,
+      opacity: 0.3
+    },
+    bottomSheet: {
+      position: 'absolute',
+      width: '100%',
+      zIndex: 1,
+      borderRadius: 16,
+    },
+  });
