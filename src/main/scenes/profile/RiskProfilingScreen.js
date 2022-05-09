@@ -1,6 +1,13 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {
+  FlatList,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {Icon} from 'react-native-elements';
 import {
   heightPercentageToDP as hp,
@@ -36,6 +43,7 @@ import {
   STEPPER_GRAY,
   PRIMARY_ORANGE_DARK,
 } from 'resources/styles/colours';
+import {MyAppBar} from '../../components/MyAppBar';
 
 // create a component
 export function RiskProfilingScreen({route, navigation}) {
@@ -167,15 +175,15 @@ export function RiskProfilingScreen({route, navigation}) {
     stepIndicatorSize: 20,
     currentStepIndicatorSize: 20,
     separatorStrokeWidth: 2,
-    currentStepStrokeWidth: 2,
-    stepStrokeCurrentColor: theme.PRIMARY_BUTTON_COLOR,
-    stepStrokeWidth: 2,
+    currentStepStrokeWidth: 4,
+    stepStrokeCurrentColor: theme.PRIMARY_YELLOW,
+    stepStrokeWidth: 4,
     separatorStrokeFinishedWidth: 4,
-    stepStrokeFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    stepStrokeFinishedColor: theme.PRIMARY_YELLOW,
     stepStrokeUnFinishedColor: STEPPER_GRAY,
-    separatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    separatorFinishedColor: theme.PRIMARY_YELLOW,
     separatorUnFinishedColor: STEPPER_GRAY,
-    stepIndicatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    stepIndicatorFinishedColor: theme.PRIMARY_YELLOW,
     stepIndicatorUnFinishedColor: WHITE,
     stepIndicatorCurrentColor: WHITE,
     stepIndicatorLabelFontSize: 13,
@@ -185,7 +193,7 @@ export function RiskProfilingScreen({route, navigation}) {
     stepIndicatorLabelUnFinishedColor: STEPPER_GRAY,
     labelColor: theme.PRIMARY_BACKGROUND_COLOR,
     labelSize: 12,
-    currentStepLabelColor: theme.PRIMARY_BUTTON_COLOR,
+    currentStepLabelColor: theme.PRIMARY_YELLOW,
   };
   const flatListRef = useRef();
   const listArray = [1, 2, 3, 4, 5, 6, 7];
@@ -352,118 +360,136 @@ export function RiskProfilingScreen({route, navigation}) {
   const renderOptionsList = optionItem => {
     switch (optionItem) {
       case 1:
-        return questionOneOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            onPress={() => {
-              onRadioBtnClick(
-                item,
-                questionOneOptionsList,
-                setQuestionOneOptionsList,
-                setQuestionOnePoints,
-                1,
-              );
-              setupInsertData({questionId: 1, item: item});
-              updateRiskToleranceDisabled(item.points, questionTwoPoints);
-            }}
-            selected={item.selected}
-            key={item.id}>
-            {t(`Profile.Risk.Question1.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionOneOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionOneOptionsList,
+                  setQuestionOneOptionsList,
+                  setQuestionOnePoints,
+                  1,
+                );
+                setupInsertData({questionId: 1, item: item});
+                updateRiskToleranceDisabled(item.points, questionTwoPoints);
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.Risk.Question1.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 2:
-        return questionTwoOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            onPress={() => {
-              onRadioBtnClick(
-                item,
-                questionTwoOptionsList,
-                setQuestionTwoOptionsList,
-                setQuestionTwoPoints,
-                2,
-              );
-              setupInsertData({questionId: 2, item: item});
-              updateRiskToleranceDisabled(item.points, questionOnePoints);
-            }}
-            selected={item.selected}
-            key={item.id}>
-            {t(`Profile.Risk.Question2.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionTwoOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionTwoOptionsList,
+                  setQuestionTwoOptionsList,
+                  setQuestionTwoPoints,
+                  2,
+                );
+                setupInsertData({questionId: 2, item: item});
+                updateRiskToleranceDisabled(item.points, questionOnePoints);
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.Risk.Question2.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 3:
-        return questionThreeOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            onPress={() => {
-              onRadioBtnClick(
-                item,
-                questionThreeOptionsList,
-                setQuestionThreeOptionsList,
-                setQuestionThreePoints,
-                3,
-              );
-              setupInsertData({questionId: 3, item: item});
-            }}
-            selected={item.selected}
-            key={item.id}
-            disabled={riskToleranceDisabled === true}>
-            {t(`Profile.Risk.Question3.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionThreeOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionThreeOptionsList,
+                  setQuestionThreeOptionsList,
+                  setQuestionThreePoints,
+                  3,
+                );
+                setupInsertData({questionId: 3, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}
+              disabled={riskToleranceDisabled === true}>
+              {t(`Profile.Risk.Question3.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 4:
-        return questionFourOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            onPress={() => {
-              onRadioBtnClick(
-                item,
-                questionFourOptionsList,
-                setQuestionFourOptionsList,
-                setQuestionFourPoints,
-                4,
-              );
-              setupInsertData({questionId: 4, item: item});
-            }}
-            selected={item.selected}
-            key={item.id}
-            disabled={riskToleranceDisabled === true}>
-            {t(`Profile.Risk.Question4.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionFourOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionFourOptionsList,
+                  setQuestionFourOptionsList,
+                  setQuestionFourPoints,
+                  4,
+                );
+                setupInsertData({questionId: 4, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}
+              disabled={riskToleranceDisabled === true}>
+              {t(`Profile.Risk.Question4.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 5:
-        return questionFiveOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            onPress={() => {
-              onRadioBtnClick(
-                item,
-                questionFiveOptionsList,
-                setQuestionFiveOptionsList,
-                setQuestionFivePoints,
-                5,
-              );
-              setupInsertData({questionId: 5, item: item});
-            }}
-            selected={item.selected}
-            key={item.id}
-            disabled={riskToleranceDisabled === true}>
-            {t(`Profile.Risk.Question5.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionFiveOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionFiveOptionsList,
+                  setQuestionFiveOptionsList,
+                  setQuestionFivePoints,
+                  5,
+                );
+                setupInsertData({questionId: 5, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}
+              disabled={riskToleranceDisabled === true}>
+              {t(`Profile.Risk.Question5.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 6:
-        return questionSixOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            onPress={() => {
-              onRadioBtnClick(
-                item,
-                questionSixOptionsList,
-                setQuestionSixOptionsList,
-                setQuestionSixPoints,
-                6,
-              );
-              setupInsertData({questionId: 6, item: item});
-            }}
-            selected={item.selected}
-            key={item.id}
-            disabled={riskToleranceDisabled === true}>
-            {t(`Profile.Risk.Question6.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionSixOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionSixOptionsList,
+                  setQuestionSixOptionsList,
+                  setQuestionSixPoints,
+                  6,
+                );
+                setupInsertData({questionId: 6, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}
+              disabled={riskToleranceDisabled === true}>
+              {t(`Profile.Risk.Question6.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 7:
         return (
@@ -514,8 +540,8 @@ export function RiskProfilingScreen({route, navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'done',
-      color: stepStatus === 'finished' ? WHITE : PRIMARY_ORANGE_DARK,
-      size: 15,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.PRIMARY_YELLOW,
+      size: stepStatus === 'finished' || stepStatus === 'current' ? 8 : 0,
     };
 
     return iconConfig;
@@ -525,106 +551,112 @@ export function RiskProfilingScreen({route, navigation}) {
     <Icon {...getStepIndicatorIconConfig(params)} />
   );
   return (
-    <View style={styles.container}>
-      <View>
-        <View style={styles.subContainer}>
-          <Text style={styles.whiteTextStyle}>
-            {t('Profile.Risk.completeYourProfileText')}
-          </Text>
-          <Text style={styles.subHeaderTextStyle}>
-            {t('Profile.Risk.educationKnowledgeExperienceText')}
-          </Text>
-          <View style={styles.stepperContainer}>
-            <StepIndicator
-              customStyles={customStyles}
-              // labels={labels}
-              renderStepIndicator={renderStepIndicator}
-              currentPosition={stepperCurrentIndex}
-              direction="horizontal"
-              stepCount={listArray.length}
-            />
+    <SafeAreaView style={{flex: 1}}>
+      <View style={styles.container}>
+        <MyAppBar
+          imageLeftStyle={{width: wp('12%')}}
+          titleName={'Risk'}
+          leftImage={require('../../resources/img/ic-back.png')}
+          onLeftImagePress={() => navigation.goBack()}
+          rightFirstImage={require('../../resources/img/ic-chat.png')}
+        />
+        <View>
+          <View style={styles.subContainer}>
+            <Text style={styles.whiteTextStyle}>
+              {t('Profile.Risk.completeYourProfileText')}
+            </Text>
+            <Text style={styles.subHeaderTextStyle}>
+              {t('Profile.Risk.educationKnowledgeExperienceText')}
+            </Text>
+            <View style={styles.stepperContainer}>
+              <StepIndicator
+                customStyles={customStyles}
+                // labels={labels}
+                renderStepIndicator={renderStepIndicator}
+                currentPosition={stepperCurrentIndex}
+                direction="horizontal"
+                stepCount={listArray.length}
+              />
+            </View>
+          </View>
+
+          <FlatList
+            ref={flatListRef}
+            style={styles.flatListStyle}
+            persistentScrollbar={true}
+            onViewableItemsChanged={onViewableItemsChanged.current}
+            viewabilityConfig={viewabilityConfig}
+            horizontal={true}
+            scrollEventThrottle={0}
+            scrollEnabled={false}
+            pagingEnabled={true}
+            data={listArray}
+            renderItem={renderItem}
+          />
+          {riskToleranceDisabled && (
+            <Text style={styles.noteText}>{t('Profile.Risk.LowScoreMSG')}</Text>
+          )}
+
+          <View style={styles.buttonContainer}>
+            {stepperCurrentIndex === 0 ? (
+              <View
+                style={[
+                  styles.nextButtonViewStyle,
+                  {backgroundColor: 'translucent'},
+                ]}
+              />
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex - 1);
+                }}
+                style={styles.backButtonViewStyle}>
+                <Text style={styles.backButtonTextStyle}>
+                  {t('Profile.Risk.backBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            {stepperCurrentIndex === listArray.length - 1 ? (
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate('Risk Profiling Outcome', {
+                    timeHorizonScore: timeHorizonScore,
+                    riskToleranceScore: riskToleranceScore,
+                  })
+                }
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.Risk.saveBTN')}
+                </Text>
+              </TouchableOpacity>
+            ) : stepperCurrentIndex === 1 && riskToleranceDisabled ? (
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate('Risk Profiling Outcome', {
+                    timeHorizonScore: timeHorizonScore,
+                    riskToleranceScore: riskToleranceScore,
+                  })
+                }
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.Risk.saveBTN')}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex + 1);
+                }}
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.Risk.nextBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
         </View>
-
-        <FlatList
-          ref={flatListRef}
-          style={styles.flatListStyle}
-          persistentScrollbar={true}
-          onViewableItemsChanged={onViewableItemsChanged.current}
-          viewabilityConfig={viewabilityConfig}
-          horizontal={true}
-          scrollEventThrottle={0}
-          scrollEnabled={false}
-          pagingEnabled={true}
-          data={listArray}
-          renderItem={renderItem}
-        />
-        {riskToleranceDisabled && (
-          <Text style={styles.noteText}>{t('Profile.Risk.LowScoreMSG')}</Text>
-        )}
-
-        <View style={styles.buttonContainer}>
-          {stepperCurrentIndex === 0 ? (
-            <View
-              style={[
-                styles.nextButtonViewStyle,
-                {backgroundColor: 'translucent'},
-              ]}
-            />
-          ) : (
-            <TouchableOpacity
-              onPress={() => {
-                scrollFlatListToPosition(stepperCurrentIndex - 1);
-              }}
-              style={[
-                styles.nextButtonViewStyle,
-                {backgroundColor: theme.SECONDARY_TEXT_COLOR},
-              ]}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.Risk.backBTN')}
-              </Text>
-            </TouchableOpacity>
-          )}
-          {stepperCurrentIndex === listArray.length - 1 ? (
-            <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('Risk Profiling Outcome', {
-                  timeHorizonScore: timeHorizonScore,
-                  riskToleranceScore: riskToleranceScore,
-                })
-              }
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.Risk.saveBTN')}
-              </Text>
-            </TouchableOpacity>
-          ) : stepperCurrentIndex === 1 && riskToleranceDisabled ? (
-            <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('Risk Profiling Outcome', {
-                  timeHorizonScore: timeHorizonScore,
-                  riskToleranceScore: riskToleranceScore,
-                })
-              }
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.Risk.saveBTN')}
-              </Text>
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity
-              onPress={() => {
-                scrollFlatListToPosition(stepperCurrentIndex + 1);
-              }}
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.Risk.nextBTN')}
-              </Text>
-            </TouchableOpacity>
-          )}
-        </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -673,19 +705,38 @@ const getStyles = theme =>
     modalContainer: {
       borderRadius: 10,
       borderColor: theme.SECONDARY_TEXT_COLOR,
-      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       padding: wp('1%'),
+    },
+    backButtonViewStyle: {
+      flex: 1,
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.LIGHT_BUTTON_COLOR,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
+    },
+    lineStyle: {
+      alignSelf: 'center',
+      height: 2,
+      width: '96%',
+      backgroundColor: theme.RADIO_BUTTON_LINE_COLOR,
     },
     nextButtonViewStyle: {
       flex: 1,
       borderRadius: 8,
       alignItems: 'center',
-      backgroundColor: theme.PRIMARY_BUTTON_COLOR,
+      backgroundColor: theme.PRIMARY_YELLOW,
       padding: wp('3.5%'),
       marginVertical: hp('1.8%'),
     },
-    nextButtonTextStyle: {
+    backButtonTextStyle: {
       color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      textTransform: 'uppercase',
+    },
+    nextButtonTextStyle: {
+      color: theme.BLACK,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
     },

@@ -533,6 +533,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             horizontal={true}
             scrollEventThrottle={0}
             pagingEnabled={true}
+            scrollEnabled={false}
             data={listArray}
             renderItem={renderItem}
           />

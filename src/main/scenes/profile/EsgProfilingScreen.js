@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {
   FlatList,
+  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
@@ -31,6 +32,7 @@ import {
   weightingsDict,
 } from './util/EsgProfilingQuestionsData';
 import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
+import {MyAppBar} from '../../components/MyAppBar';
 
 export function EsgProfilingScreen({navigation}) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
@@ -56,15 +58,15 @@ export function EsgProfilingScreen({navigation}) {
     stepIndicatorSize: 20,
     currentStepIndicatorSize: 20,
     separatorStrokeWidth: 2,
-    currentStepStrokeWidth: 2,
-    stepStrokeCurrentColor: theme.PRIMARY_BUTTON_COLOR,
-    stepStrokeWidth: 2,
+    currentStepStrokeWidth: 4,
+    stepStrokeCurrentColor: theme.PRIMARY_BLUE,
+    stepStrokeWidth: 4,
     separatorStrokeFinishedWidth: 4,
-    stepStrokeFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    stepStrokeFinishedColor: theme.PRIMARY_BLUE,
     stepStrokeUnFinishedColor: STEPPER_GRAY,
-    separatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    separatorFinishedColor: theme.PRIMARY_BLUE,
     separatorUnFinishedColor: STEPPER_GRAY,
-    stepIndicatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    stepIndicatorFinishedColor: theme.PRIMARY_BLUE,
     stepIndicatorUnFinishedColor: WHITE,
     stepIndicatorCurrentColor: WHITE,
     stepIndicatorLabelFontSize: 13,
@@ -74,7 +76,7 @@ export function EsgProfilingScreen({navigation}) {
     stepIndicatorLabelUnFinishedColor: STEPPER_GRAY,
     labelColor: theme.PRIMARY_BACKGROUND_COLOR,
     labelSize: 12,
-    currentStepLabelColor: theme.PRIMARY_BUTTON_COLOR,
+    currentStepLabelColor: theme.PRIMARY_BLUE,
   };
   const flatListRef = useRef();
   const [allAnswers, setAllAnswers] = useState(getAllESGProfileAnswer());
@@ -351,95 +353,107 @@ export function EsgProfilingScreen({navigation}) {
   const renderOptionsList = optionsItem => {
     switch (optionsItem) {
       case 1:
-        return questionOneOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            id={`${optionsItem}${item.id}`}
-            onPress={() => {
-              onMultiSelectionRadioBtnClick(
-                item,
-                setQuestionOnePoints,
-                questionOnePoints,
-                5,
-                questionOneOptionsList,
-                setQuestionOneOptionsList,
-                1,
-              );
-            }}
-            selected={item.selected}
-            key={item.id}>
-            {t(`Profile.ESG.Question1.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionOneOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              id={`${optionsItem}${item.id}`}
+              onPress={() => {
+                onMultiSelectionRadioBtnClick(
+                  item,
+                  setQuestionOnePoints,
+                  questionOnePoints,
+                  5,
+                  questionOneOptionsList,
+                  setQuestionOneOptionsList,
+                  1,
+                );
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.ESG.Question1.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
 
       case 2:
-        return questionTwoOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            id={`${optionsItem}${item.id}`}
-            onPress={() => {
-              onSingleSelectionRadioBtnClick(
-                item,
-                questionTwoOptionsList,
-                setQuestionTwoOptionsList,
-                setQuestionTwoPoints,
-              );
-              setupInsertData({questionId: 2, item: item});
-            }}
-            selected={item.selected}
-            key={item.id}>
-            {t(`Profile.ESG.Question2.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionTwoOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              id={`${optionsItem}${item.id}`}
+              onPress={() => {
+                onSingleSelectionRadioBtnClick(
+                  item,
+                  questionTwoOptionsList,
+                  setQuestionTwoOptionsList,
+                  setQuestionTwoPoints,
+                );
+                setupInsertData({questionId: 2, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.ESG.Question2.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 3:
-        return questionThreeOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            id={`${optionsItem}${item.id}`}
-            onPress={() => {
-              // onMultiSelectionRadioBtnClick(
-              //   item,
-              //   setQuestionThreePoints,
-              //   questionThreePoints,
-              //   7,
-              //   questionThreeOptionsList,
-              //   setQuestionThreeOptionsList,
-              // );
-              onMultiSelectionRadioBtnClick(
-                item,
-                setQuestionThreePoints,
-                questionThreePoints,
-                7,
-                questionThreeOptionsList,
-                setQuestionThreeOptionsList,
-                3,
-              );
-              // setupInsertData({
-              //   questionId: 3,
-              //   item: item,
-              //   maxPoint: 7,
-              //   currentPoint: questionThreePoints,
-              // });
-            }}
-            selected={item.selected}
-            key={item.id}>
-            {t(`Profile.ESG.Question3.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionThreeOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              id={`${optionsItem}${item.id}`}
+              onPress={() => {
+                // onMultiSelectionRadioBtnClick(
+                //   item,
+                //   setQuestionThreePoints,
+                //   questionThreePoints,
+                //   7,
+                //   questionThreeOptionsList,
+                //   setQuestionThreeOptionsList,
+                // );
+                onMultiSelectionRadioBtnClick(
+                  item,
+                  setQuestionThreePoints,
+                  questionThreePoints,
+                  7,
+                  questionThreeOptionsList,
+                  setQuestionThreeOptionsList,
+                  3,
+                );
+                // setupInsertData({
+                //   questionId: 3,
+                //   item: item,
+                //   maxPoint: 7,
+                //   currentPoint: questionThreePoints,
+                // });
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.ESG.Question3.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
       case 4:
-        return questionFourOptionsList.map(item => (
-          <RadioButtonWithTextNew
-            id={`${optionsItem}${item.id}`}
-            onPress={() => {
-              onSingleSelectionRadioBtnClick(
-                item,
-                questionFourOptionsList,
-                setQuestionFourOptionsList,
-                setQuestionFourPoints,
-              );
-              setupInsertData({questionId: 4, item: item});
-            }}
-            selected={item.selected}
-            key={item.id}>
-            {t(`Profile.ESG.Question4.${item.name}`)}
-          </RadioButtonWithTextNew>
+        return questionFourOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              id={`${optionsItem}${item.id}`}
+              onPress={() => {
+                onSingleSelectionRadioBtnClick(
+                  item,
+                  questionFourOptionsList,
+                  setQuestionFourOptionsList,
+                  setQuestionFourPoints,
+                );
+                setupInsertData({questionId: 4, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.ESG.Question4.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
         ));
 
       default:
@@ -473,8 +487,8 @@ export function EsgProfilingScreen({navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'done',
-      color: stepStatus === 'finished' ? '#ffffff' : '#fe7013',
-      size: 15,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.PRIMARY_BLUE,
+      size: stepStatus === 'finished' || stepStatus === 'current' ? 8 : 0,
     };
 
     return iconConfig;
@@ -485,92 +499,98 @@ export function EsgProfilingScreen({navigation}) {
   );
 
   return (
-    <View style={styles.container}>
-      <View>
-        <View style={styles.subContainer}>
-          <Text style={styles.whiteTextStyle}>
-            {t('Profile.ESG.completeYourProfileText')}
-          </Text>
-          <Text style={styles.subHeaderTextStyle}>
-            {t('Profile.ESG.educationKnowledgeExperienceText')}
-          </Text>
-          <View style={styles.stepperContainer}>
-            <StepIndicator
-              customStyles={customStyles}
-              // labels={labels}
-              renderStepIndicator={renderStepIndicator}
-              currentPosition={stepperCurrentIndex}
-              direction="horizontal"
-              stepCount={listArray.length}
+    <SafeAreaView style={{flex: 1}}>
+      <View style={styles.container}>
+        <MyAppBar
+          imageLeftStyle={{width: wp('12%')}}
+          titleName={'Impact'}
+          leftImage={require('../../resources/img/ic-back.png')}
+          onLeftImagePress={() => navigation.goBack()}
+          rightFirstImage={require('../../resources/img/ic-chat.png')}
+        />
+        <View>
+          <View style={styles.subContainer}>
+            <Text style={styles.whiteTextStyle}>
+              {t('Profile.ESG.completeYourProfileText')}
+            </Text>
+            <Text style={styles.subHeaderTextStyle}>
+              {t('Profile.ESG.educationKnowledgeExperienceText')}
+            </Text>
+            <View style={styles.stepperContainer}>
+              <StepIndicator
+                customStyles={customStyles}
+                // labels={labels}
+                renderStepIndicator={renderStepIndicator}
+                currentPosition={stepperCurrentIndex}
+                direction="horizontal"
+                stepCount={listArray.length}
+              />
+            </View>
+          </View>
+
+          <View style={styles.flatListContainer}>
+            <FlatList
+              ref={flatListRef}
+              style={styles.flatListStyle}
+              persistentScrollbar={true}
+              onViewableItemsChanged={onViewableItemsChanged.current}
+              viewabilityConfig={viewabilityConfig}
+              horizontal={true}
+              scrollEventThrottle={0}
+              pagingEnabled={true}
+              scrollEnabled={false}
+              data={listArray}
+              renderItem={renderItem}
             />
           </View>
-        </View>
-
-        <View style={styles.flatListContainer}>
-          <FlatList
-            ref={flatListRef}
-            style={styles.flatListStyle}
-            persistentScrollbar={true}
-            onViewableItemsChanged={onViewableItemsChanged.current}
-            viewabilityConfig={viewabilityConfig}
-            horizontal={true}
-            scrollEventThrottle={0}
-            pagingEnabled={true}
-            data={listArray}
-            renderItem={renderItem}
-          />
-        </View>
-        <View style={styles.buttonContainer}>
-          {stepperCurrentIndex === 0 ? (
-            <View
-              style={[
-                styles.nextButtonViewStyle,
-                {backgroundColor: 'translucent'},
-              ]}
-            />
-          ) : (
-            <TouchableOpacity
-              onPress={() => {
-                scrollFlatListToPosition(stepperCurrentIndex - 1);
-              }}
-              style={[
-                styles.nextButtonViewStyle,
-                {backgroundColor: theme.SECONDARY_TEXT_COLOR},
-              ]}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.ESG.backBTN')}
-              </Text>
-            </TouchableOpacity>
-          )}
-          {stepperCurrentIndex === listArray.length - 1 ? (
-            <TouchableOpacity
-              onPress={() => {
-                var portfolioList = calculatePortfolio(overallPoints);
-                navigation.navigate('ESG Profiling Outcome', {
-                  esgScore: overallPoints,
-                  portfolioList: portfolioList,
-                });
-              }}
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.ESG.saveBTN')}
-              </Text>
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity
-              onPress={() => {
-                scrollFlatListToPosition(stepperCurrentIndex + 1);
-              }}
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.ESG.nextBTN')}
-              </Text>
-            </TouchableOpacity>
-          )}
+          <View style={styles.buttonContainer}>
+            {stepperCurrentIndex === 0 ? (
+              <View
+                style={[
+                  styles.nextButtonViewStyle,
+                  {backgroundColor: 'translucent'},
+                ]}
+              />
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex - 1);
+                }}
+                style={styles.backButtonViewStyle}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.ESG.backBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            {stepperCurrentIndex === listArray.length - 1 ? (
+              <TouchableOpacity
+                onPress={() => {
+                  var portfolioList = calculatePortfolio(overallPoints);
+                  navigation.navigate('ESG Profiling Outcome', {
+                    esgScore: overallPoints,
+                    portfolioList: portfolioList,
+                  });
+                }}
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.ESG.saveBTN')}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex + 1);
+                }}
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.ESG.nextBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
         </View>
       </View>
-    </View>
-
+    </SafeAreaView>
     // <TouchableOpacity style={doneDisabled ? styles.doneButtonDisabled : styles.doneButtonEnabled} disabled={doneDisabled} onPress={() =>}>
     //   <Text style={doneDisabled ? styles.doneButtonDisabledText : styles.doneButtonEnabledText}>{t("Profile.DoneBTN")}</Text>
     // </TouchableOpacity>
@@ -601,14 +621,28 @@ const getStyles = theme =>
     modalContainer: {
       borderRadius: 10,
       borderColor: theme.SECONDARY_TEXT_COLOR,
-      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       padding: wp('1%'),
+    },
+    backButtonViewStyle: {
+      flex: 1,
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.LIGHT_BUTTON_COLOR,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
+    },
+    lineStyle: {
+      alignSelf: 'center',
+      height: 2,
+      width: '96%',
+      backgroundColor: theme.RADIO_BUTTON_LINE_COLOR,
     },
     nextButtonViewStyle: {
       flex: 1,
       borderRadius: 8,
       alignItems: 'center',
-      backgroundColor: theme.PRIMARY_BUTTON_COLOR,
+      backgroundColor: theme.PRIMARY_BLUE,
       padding: wp('3.5%'),
       marginVertical: hp('1.8%'),
     },
