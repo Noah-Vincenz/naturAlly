@@ -21,36 +21,11 @@ export const EsgProfilingNewNavStack = ({navigation}) => {
     <EsgProfileStack.Navigator
       mode="modal"
       initialRouteName="ESG New Profiling"
-      screenOptions={({route}) => ({
-        headerTitleAlign: 'center',
-        headerTitle: () => <MiddleHeader name={t(`Header.ESG Profiling`)} />,
-        headerLeft: () => (
-          <TouchableOpacity
-            style={styles.backButton}
-            onPress={() => {
-              navigation.navigate('Profile', {
-                screen: 'Profile', // this needs to be specifically stated to allow passing of params into nested navigator
-              });
-            }}>
-            <Icon
-              name="keyboard-arrow-left"
-              style={styles.closeIcon}
-              color={ORANGE_RISK}
-              size={35}
-            />
-          </TouchableOpacity>
-        ),
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_LARGE,
-        },
-        headerStyle: {
-          elevation: 0,
-          shadowOpacity: 0,
-        },
-      })}>
+      options={{headerShown: false}}>
       <EsgProfileStack.Screen
         name="ESG New Profiling"
         component={EsgProfilingScreen}
+        options={{headerShown: false}}
       />
       <EsgProfileStack.Screen
         name="ESG Profiling Outcome"

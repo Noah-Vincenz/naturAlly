@@ -21,24 +21,11 @@ export const EsgProfilingNavStack = ({navigation}) => {
     <EsgProfileStack.Navigator
       mode="modal"
       initialRouteName="ESG Profiling"
-      screenOptions={({route}) => ({
-        headerTitleAlign: 'center',
-        headerTitle: () => <MiddleHeader name={t(`Header.${route.name}`)} />,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_SMALL,
-        },
-        headerLeft: LeftHeaderBackOnly,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_LARGE,
-        },
-        headerStyle: {
-          elevation: 0,
-          shadowOpacity: 0,
-        },
-      })}>
+      options={{headerShown: false}}>
       <EsgProfileStack.Screen
         name="ESG Profiling"
         component={EsgProfilingScreen}
+        options={{headerShown: false}}
       />
       <EsgProfileStack.Screen
         name="ESG Profiling Outcome"

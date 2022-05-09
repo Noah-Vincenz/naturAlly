@@ -23,24 +23,11 @@ export const RiskProfilingNavStack = ({navigation}) => {
     <RiskProfileStack.Navigator
       mode="modal"
       initialRouteName="Risk Profiling"
-      screenOptions={({route}) => ({
-        headerTitleAlign: 'center',
-        headerTitle: () => <MiddleHeader name={t(`Header.${route.name}`)} />,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_SMALL,
-        },
-        headerLeft: LeftHeaderBackOnly,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_LARGE,
-        },
-        headerStyle: {
-          elevation: 0,
-          shadowOpacity: 0,
-        },
-      })}>
+      options={{headerShown: false}}>
       <RiskProfileStack.Screen
         name="Risk Profiling"
         component={RiskProfilingScreen}
+        options={{headerShown: false}}
       />
       <RiskProfileStack.Screen
         name="Risk Profiling Outcome"
