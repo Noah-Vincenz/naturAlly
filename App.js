@@ -55,8 +55,9 @@ import { useSelector, useDispatch } from "react-redux";
 import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
 
-
-LogBox.ignoreAllLogs()
+LogBox.ignoreLogs([
+  "[react-native-gesture-handler] Seems like you\'re using an old API with gesture components, check out new Gestures system!",
+]);
 
 const Stack = createStackNavigator();
 const moment = require("moment");

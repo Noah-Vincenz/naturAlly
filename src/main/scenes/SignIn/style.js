@@ -32,7 +32,7 @@ export const getStyles = (theme) =>
       paddingRight: wp("20%"),
       paddingLeft: Platform.OS === "ios" ? wp("1%") : 0,
       paddingBottom: Platform.OS === "ios" ? 5 : 3,
-      color: theme.PRIMARY_TEXT_COLOR,
+      color: theme.ORANGE,
     },
     imageLogo: {
       width: wp("25%"),

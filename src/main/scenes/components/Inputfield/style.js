@@ -11,6 +11,6 @@ export const styles = StyleSheet.create({
     height: wp("6%"),
     position: "absolute",
     top: Platform.OS === "ios" ? -hp("3.1%") : -hp("3.8%"),
-    left: wp("82%"),
+    left: wp("83.5%"),
   },
 });

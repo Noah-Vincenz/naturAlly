@@ -47,7 +47,7 @@ const Inputfield = ({
 
   const labelTextStyleOne = {
     position: "absolute",
-    left: wp("1%"),
+    //left: wp("0.6%"),
     top: value || focusInput ? 0 : 25,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -56,7 +56,7 @@ const Inputfield = ({
   };
   const labelTextStyleTwo = {
     position: "relative",
-    left: wp("1%"),
+    left: wp("0.9%"),
     top: value || focusInput ? 10 : 28,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
