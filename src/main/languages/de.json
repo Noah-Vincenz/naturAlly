@@ -13,7 +13,104 @@
     "header": "Has to be added"
   },
   "Goals": {
-    "header": "Has to be added"
+    "header": "Goals",
+    "Safe": "Safe",
+    "Property": "Eigentum",
+    "Pension": "Rente",
+    "noActiveGoals": "Keine aktiven Ziele",
+    "initialExplanationNoGoals": "Liebe(r) Nutzer(in), du hast noch keine aktiven Ziele erstellt. Verfasse hier deine ersten Ziele um mit diesen für mehr finanzielle Sicherheit deiner Zukunft zu sorgen.",
+    "yourActiveGoals": "Deine aktiven Ziele",
+    "initialExplanationGoals": "Ally, basierend auf deinen Angaben, sind deine aktuellen Ziele und Pläne definiert. Bevor du sie bearbeitest oder bestätigst, schaue sie dir erst einmal in Ruhe an. Klicke auf das jeweilige Ziel, um dir deine Empfehlungen erklären zu lassen. Um dein Geld nachhaltig und zukunfts-sicher anzulegen, nimmst du 3 Wege: ",
+    "initialExplanationGoalsPart1": "Der Safe, Geldwert für mehr Liquidität",
+    "initialExplanationGoalsPart2": "Das Eigentum, Sachwert für deinen Lebens-standard",
+    "initialExplanationGoalsPart3": "Die Rente, Produktivwert für deine Zukunfts-vorsorge",
+    "initialExplanationGoalsFinalRemarks": "Lege dann deine Persönlichen Ziele fest, vergrößere deinen Impact und sorge für die finanzielle Sicherheit deiner Zukunft.",
+    "secureFuture": "Sichere Zukunft:",
+    "safe": "Safe",
+    "property": "Eigentum",
+    "pension": "Rente",
+    "boat": "Boot",
+    "house": "Haus",
+    "goalAmountExplanation": "Berechnet ist die Summe, die zum Renteneintritt erforderlich ist, um bei einer Rendite von 5% lebenslang (ohne Kapitalverzehr) die zuvor ausgewiesene Rente zu erwirtschaften.",
+    "pensionAmountPredictionExplanation": "Berechnet sind 15% des Nettoeinkommens. Davon ausgegangen, dass 85% des letzten Nettoeinkommens ausreichend sind und 70% des letzten Einkommens durch gesetzliche Rentenversicherung und Personalvorsorge entstehen",
+    "propertyPensionExplanation": "Nettomietertrag berechnet mit 3% p.a.",
+    "propertyMeasureExplanation": "Du solltest nicht mehr als 50% des Einkommens für Wohnen (Zins & Tilgung – derzeit mit 6% berechnet) ausgeben.",
+    "capitalExplanation": "Du solltest 20% Eigenkapital zum Erwerb zur Verfügung haben.",
+    "srri1_2AlertExplanation": "Dein SAFE ist dein Sicherheits-Netz mit 3 Monatseinkommen als liquide, verfügbare Reserven. Evtl. Verbindlichkeiten wie Kreditkartensalden oder Überziehungen solltest du ausgleichen, denn da diese Zinsen kosten, sorgen sie für Verringerung deines Vermögens und könnten es aufzerren. Die Empfehlung erfolgt auch so, weil du auf liquides Vermögen wenig/keine Zinsen erhältst oder gar Strafzinsen zahlst. Daher sollte dort nur der absolute Notfallteil liegen.",
+    "srri3AlertExplanation": "Planbare Vermögenswerte dienen dazu alle mittelfristigen Pläne oder Ziele zu erfüllen. Das betrifft den Zeitraum der nächsten 5 Jahre. Sie bilden auch die Brücke vom SAFE zum Übergang dein Vermögen individuell optimiert mit deinem Risikoprofil und natürlich deinen Nachhaltigkeits-Profil zu vermehren.",
+    "portfolioAlertExplanation": "Dein DEPOT ist dein PRODUKTIVVERMÖGEN. Im Gegensatz zu Geldvermögen kannst du Inflation ausgleichen, Wachstum erzielen und damit dein Vermögen erhöhen. Da aber bei höheren Chancen auch höhere Risiken entstehen, ist es wichtig dein persönliches Risikoprofil zu ermitteln. Damit du entspannt mit Schwankungen und Krisen umgehen kannst. Da es dir wichtig ist was mit deinem Geld geschieht, wo es für dich arbeitet und was es bewirkt, wird außerdem dein persönliches Nachhaltigkeitsprofil berücksichtigt.",
+    "ourRecommendationHeaderSafe": "Unsere Empfehlung deiner Anlagen für deinen Safe",
+    "liquid": "Liquide",
+    "plannable": "Planbar",
+    "mySecurityInMoneyValues": "Meine Sicherheit in GELDWERTEN",
+    "portfolio": "DEPOT",
+    "myOpportunitiesWithProductiveValues": "Meine Chancen mit PRODUKTIVWERTEN",
+    "personalRiskProfile": "Persönliches Risikoprofil",
+    "personalSustainabilityProfile": "Persönliches Nachhaltigkeitsprofil",
+    "distributionRecommendation": "Dies ist eine Empfehlung für die Verteilung deiner Geldwerte & Produktivwerte. Auf Wunsch bieten wir dir einen Coach und eine detaillierte Vermögensplanung.",
+    "changeRecommendationWarningText": "Achtung, du bist dabei deine von uns empfohlenen Sicherheiten zu verändern und die Aufteilung der Anlagen selbst fest zu legen. Dies ist möglich aber widerspricht unserer Empfehlung und du gefährdest somit womöglich deine finanzielle Sicherheit.",
+    "changesModalText": "Haben sich deine Angaben zu deinen Einkünften, Vermögen, oder Verbindlichkeiten verändert?",
+    "safeExplanationModalText": "Dein Sicherheits-Netz. Hier geht es um liquides Vermögen, das du für den Fall bereit haben solltest, dass „etwas dazwischen kommt“. Du weisst schon: Nachzahlung für Energieverbrauch, Reparatur deines E Bikes, defekte Waschmaschine, Jahresurlaub oder Skiausflug, oder eine Belohnung die einfach mal fällig war",
+    "propertyExplanationModalText": "Eigentum ist ein Ziel für die Mitte deines Berufslebens. Auch wenn du kein eigenes Haus haben möchtest, ist dieses Ziel unbedingt erstrebenswert. Neben Geldwerten sollte man Vermögen auch in Sachwerten sammeln. Wenn du Eigentum nicht selber nutzt, kannst du es vermieten und damit sichere Einnahmen generieren. Außerdem gewinnst du mit steigender Inflation zurück, was du bei Geldwerten verlierst.",
+    "pensionExplanationModalText": "Klar, ist noch lange hin. Aber je früher du beginnst, desto weniger wird es dich dann kosten, wenn du es möglicherweise am meisten brauchst. Du kannst heute bereits sicherstellen, dass später, wenn du es benötigst, ausreichend Vermögen zur Verfügung steht, um deinen vorherigen Lebensstandard aufrecht zu erhalten. Das erreichst du am besten, indem du hier in Produktivwerte investierst. So machst du alles richtig, weil du dein Geld streust.",
+    "Status": {
+      "propertyCapitalExplanation": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
+      "otherCapitalExplanation": "Hier gehört alles hinein, was du vorher anderen Guthaben nicht zuordnen konntest",
+      "propertyFinancingExplanation": "Meist gibt es ein oder mehrere Darlehen, die zur Finanzierung der Immobilie dienten. Durch deine Angaben kannst du hier vielleicht deine Kosten reduzieren.",
+      "otherLiabilitiesExplanation": "Hier gehört alles hinein, was du vorher anderen Verbindlichkeiten nicht zuordnen konntest",
+      "singleFamilyHome": "Einfamilienhaus",
+      "multipleFamilyHome": "Mehrfamilienhaus",
+      "condominium": "Eigentumswohnung",
+      "holidayHome": "Ferienhaus",
+      "realEstate": "Immobilie",
+      "other": "Sonstiges",
+      "artCarpetsGold": "Kunst/Teppiche/Gold",
+      "oldTimer": "Old Timer",
+      "otherLiquidLiabilities": "Sonstige liquide Verbindlichkeiten",
+      "placeHolderDescription": "Bezeichnung",
+      "addAnotherElement": "Ein weiteres Element hinzufügen",
+      "removeElement": "Element entfernen",
+      "srri1_2Explanation": "Deine Konten sind bereits enthalten, weil du unsere Banking App freigegeben hast oder du kannst es selbst eintragen: Girokonten, Sparbücher & Festgelder und auch deine kurzfristigen Verbindlichkeiten wie Überziehungskredite, Kreditkarten oder kurzfristige Hilfen von Freunden.",
+      "srri3Explanation": "Deine Anleihen oder Anleihefonds bzw. Rentenfonds ein oder auch andere Fonds oder Wertpapiere soweit du weißt, dass sie zur Klasse SRRI 3 gehören, trägst du bitte hier ein",
+      "srri3_7Explanation": "Hier trage nun alle Anlageformen ein, die deinem individuellen Risikoprofil entsprechen. Du hast noch kein Risikoprofil, hier kommst du zum Profil (Link)",
+      "cash": "Bargeld",
+      "currentAccount": "Girokonto",
+      "fixedTermDeposits": "Festgelder",
+      "creditCard": "Kreditkarte",
+      "overdraft": "Überziehung",
+      "personalLoans": "Privatdarlehen",
+      "moneyMarketFunds": "Geldmarktfonds",
+      "shortTermBondFunds": "Kurzl. Anleihefonds",
+      "otherMaxSrri2": "Sonstiges (max SRRI 2)",
+      "bonds": "Anleihen",
+      "bondOrPensionFunds": "Anleihen-/Rentenfonds",
+      "otherMaxSrri3": "Sonstiges (max SRRI 3)",
+      "mixedFunds": "Mischfonds",
+      "equityFunds": "Aktienfonds",
+      "otherFunds": "Sonstige Fonds",
+      "otherMaxSrri4": "Sonstiges (max SRRI 4)",
+      "monthlyNetIncome": "Monatliches Nettoeinkommen",
+      "liquidAssets": "Liquide Anlagen (SRRI 1-2)",
+      "plannableAssets": "Planbare Anlagen (SRRI 3)",
+      "individualAssets": "Individuelle Anlagen (SRRI 3-7)",
+      "realEstateAssets": "Immobilien Vermögen",
+      "otherAssets": "Sonstiges Vermögen",
+      "realEstateFinancing": "Immobilien Finanzierung",
+      "otherLiabilities": "Sonstige Verbindlichkeiten",
+      "goalDate": "Ziel Datum",
+      "daysUntilGoal": "Tage zum Ziel",
+      "goalAmount": "Ziel Betrag",
+      "pensionPredictionMonthly": "Voraussichtliche Rente (monatlich)",
+      "requiredCapital": "Erforderliches Eigenkapital",
+      "dailySavingsRate": "Tägliche Sparrate",
+      "monthlySavingsRate": "Monatliche Sparrate",
+      "maxDaysUntilGoal": "Maximum Tage zum Ziel",
+      "maxGoalAmount": "Maximum Ziel Betrag",
+      "maxPensionPredictionMonthly": "Maximum Voraussichtliche Rente (monatlich)",
+      "maxRequiredCapital": "Maximum Erforderliches Eigenkapital",
+      "maxDailySavingsRate": "Maximum Tägliche Sparrate",
+      "maxMonthlySavingsRate": "Maximum Monatliche Sparrate"
+    }
   },
   "Docs": {
     "header": "Has to be added"
@@ -33,47 +130,52 @@
       "header": "Risiko Profil",
 
       "Question1": {
-        "q": "Ich plane anzufangen Geld von meinen Investitionen abzuheben in:",
+        "q": "Ich plane über meine Anlage zu verfügen in:",
         "a1": "Weniger als 3 Jahren",
         "a2": "3-5 Jahren",
         "a3": "6-10 Jahren",
         "a4": "11 Jahren oder mehr"
       },
       "Question2": {
-        "q": "2. Wenn ich beginne Geld aus meinen Investitionen zu verwenden, sollen diese mindestens halten für:",
+        "q": "Wenn ich beginne Geld aus meiner Anlage zu verwenden, soll diese mindestens halten für:",
         "a1": "Weniger als 2 Jahre",
         "a2": "2-5 Jahre",
         "a3": "6-10 Jahre",
         "a4": "11 Jahre oder mehr"
       },
       "Question3": {
-        "q": "3. Ich würde meine Investitions Erfahrung beschreiben als:",
+        "q": "Ich würde meine Anlage-Erfahrung beschreiben als:",
         "a1": "Keine",
         "a2": "Wenig",
         "a3": "Gut",
         "a4": "Exzellent"
       },
       "Question4": {
-        "q": "4. Wenn ich mein Geld invesetiere, bin ich:",
+        "q": "Wenn ich mein Geld investiere, bin ich:",
         "a1": "am meisten besorgt, dass mein Investment an Wert verliert.",
-        "a2": "gleich besorgt, das mein Investment an Wert gewinnt oder verliert",
+        "a2": "gleich besorgt, ob mein Investment an Wert gewinnt oder verliert",
         "a3": "am meisten besorgt, dass mein Investment an Wert gewinnt"
       },
       "Question5": {
-        "q": "5. Mein Geld ist momentan investiert in:",
-        "a1": "Anleihen und/oder Rentenfonds ",
+        "q": "Mein Geld ist momentan überwiegend investiert in:",
+        "a1": "Anleihen und/oder Rentenfonds",
         "a2": "Aktien und/oder Aktienfonds",
         "a3": "Internationale Sicherheiten und/oder Internationale Fonds"
       },
       "Question6": {
-        "q": "6. Stell dir folgendes Szenario vor: In den letzten drei Monaten gab es einen Kursverlust des Aktienmarktes von 25%. Ein bestimmte von dir gehaltene Aktie hat auch 25% an Wert verloren. Was würdest du tun?",
+        "q": "Stell dir folgendes Szenario vor: In den letzten drei Monaten gab es einen Kursverlust des Aktienmarktes von 25%. Eine bestimmte von dir gehaltene Aktie hat auch 25% an Wert verloren. Was würdest du tun?",
         "a1": "Alle meine Anteile verkaufen",
         "a2": "Einen Teil meiner Anteile verkaufen",
         "a3": "Nichts tun",
         "a4": "Mehr Anteile kaufen"
       },
       "Question7": {
-        "q": "7. Betrachte die unten abgebildete Tabelle. Wir haben die wahrscheinlichsten best-case und worst-case jährlichen Renditen von fünf hypothetischen Investitionsplänen dargestellt. Welche ist die für dich am attraktivsten?",
+        "q": "Betrachte die unten abgebildete Tabelle. Wir haben die wahrscheinlichsten bestenfalls und schlechtestenfalls jährlichen Renditen von fünf hypothetischen Investitionsplänen dargestellt. Welche ist die für dich am attraktivsten?",
+        "s1": "Auswahl",
+        "s2": "Jahresergebnis",
+        "s3": "Bestes Jahr",
+        "s4": "Schlechtestes Jahr",
+        
         "note": "Die Angaben sind rein hypothetisch und repräsentieren nicht die Performance eines bestimmten Investments"
       },
 
@@ -90,14 +192,14 @@
           "n4": "Eher aggressiv",
           "n5": "Aggressiv"
         },
-        "successMSG": "Glückwunsch! Du hast dein Risikoprofil erfolgreich erstellt:"
+        "successMSG": "Glückwunsch! Du hast dein Risikoprofil erfolgreich evaluiert:"
       },
-      "LowScoreMSG": "Ein Wert von weniger als 3 deutet auf einen sehr kurzen Anlagezeitraum hin. Für einen so kurzen Zeithorizont wird ein relativ risikoarmes Portfolio aus 40 % kurzfristigen Anleihen oder Anleihefonds (durchschnittliche Laufzeit von fünf Jahren oder weniger) und 60 % Bargeldanlagen empfohlen, da Aktienanlagen kurzfristig deutlich volatiler sein können."
+      "LowScoreMSG": "Eine Punktzahl von weniger als 3 deutet auf einen sehr kurzen Anlagehorizont hin. Für einen so kurzen Zeithorizont wird ein relativ risikoarmes Portfolio aus 40 % kurzfristigen (durchschnittliche Laufzeit von fünf Jahren oder weniger) Anleihen oder Anleihefonds und 60 % Bargeldanlagen empfohlen, da Aktienanlagen kurzfristig deutlich volatiler sein können."
     },
     "ESG": {
       "header": "ESG Profil",
       "Question1": {
-        "q": "1. Welche von diesen Zielen sind dir wichtig? (max. 5)",
+        "q": "Welche von diesen Zielen sind dir wichtig? (max. 5)",
         "a1": "Nachhaltige Wirtschaft & menschenwürdige Arbeit",
         "a2": "Gesundheit",
         "a3": "Wasserqualität & Fischbestände",
@@ -118,13 +220,13 @@
       },
 
       "Question2": {
-        "q": "2. Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
+        "q": "Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
         "a1": "Ja, das ist Voraussetzung, sonst werde ich nicht in das Produkt investieren.",
         "a2": "Ja, sehr gerne, ich werde mir die Zeit nehmen, das zu lesen.",
         "a3": "Nein, ich werde keine Zeit haben, das zu lesen."
       },
       "Question3": {
-        "q": "3. Wenn Du Themen bei deiner Investition stark beschränken oder gar ausschließen könntest, welche würdest Du dann ausschließen? (max. 7)",
+        "q": "Wenn Du Themen bei deiner Investition stark beschränken oder gar ausschließen könntest, welche würdest Du dann ausschließen? (max. 7)",
         "a1": "Kontroverse bei Umweltschutz ",
         "a2": "Kohle",
         "a3": "Gentechnische veränderte Organismen (GMOs)",
@@ -154,7 +256,7 @@
         "a27": "Keine Frauen im Vorstand oder Aufsichtsrat"
       },
       "Question4": {
-        "q": "4. Bei welcher Beschreibung fühlst du dich am Besten aufgehoben? Was kommt dem, was du dir vorstellst, am nächsten?",
+        "q": "Bei welcher Beschreibung fühlst du dich am Besten aufgehoben? Was kommt dem, was du dir vorstellst, am nächsten?",
         "a1": "Ich möchte, dass mein Geld so angelegt wird, dass es einen Beitrag zur Nachhaltigkeit leistet.",
         "a2": "Ich möchte, dass mein Geld so angelegt wird, dass Nachhaltigkeitskriterien besonders berücksichtigt werden, weil ich glaube, dass man damit auch mehr Geld verdienen kann.",
         "a3": "Ich möchte, dass mein Geld so angelegt wird, dass Aktivitäten ausgeschlossen werden, die nicht meinen Werten entsprechen.",
@@ -253,6 +355,8 @@
     "PreferencePrivacyTest": "Privatsphäre",
     "PreferenceSecurityTestNavStack": "Sicherheit",
     "PreferenceProfile": "Profil",
-    "PreferenceDesignTest": "Design"
-  }
+    "PreferenceDesignTest": "Design sign"
+  },
+  "done": "Fertig",
+  "continue": "Weiter"
 }

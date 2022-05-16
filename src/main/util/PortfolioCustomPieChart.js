@@ -16,14 +16,14 @@ export const PortfolioCustomPieChart = ({ data, colours, accessor, absolute }) =
     const styles = getStyles(theme)
     const defaultColours = {
         [categories.WOHLSTAND_GESUNDHEIT]: theme.PRIMARY_GREEN, // GREEN TARGETS
-        [categories.UMWELT_PLANET]: theme.SECONDERY_GREEN, // GREEN PROFILE
-        [categories.WASSER_MEER]: theme.PRIMARY_BLUE, // BLUE COMMUNICATION
-        [categories.ERNAEHRUNG_LANDWIRTSCHAFT]: theme.SECONDARY_BLUE, // BLUE DOCUMENTS
-        [categories.LEADERSHIP_SUSTAINABILITY]: theme.PRIMARY_RED, // RED FINANCE
+        [categories.UMWELT_PLANET]: theme.GREEN_MERCURY, // GREEN PROFILE
+        [categories.WASSER_MEER]: theme.BLUE_EARTH, // BLUE COMMUNICATION
+        [categories.ERNAEHRUNG_LANDWIRTSCHAFT]: theme.BLUE_NEPTUNE, // BLUE DOCUMENTS
+        [categories.LEADERSHIP_SUSTAINABILITY]: theme.RED_MARS, // RED FINANCE
         [categories.INNOVATION_TECHNOLOGIE]: theme.ORANGE, // ORANGE RISK
-        [categories.ENERGIE_WENDE]: theme.PRIMARY_YELLOW, // YELLOW SCORE
-        [categories.ROHSTOFFE_RESOURCEN]: theme.SECONDARY_YELLOW, // GOLD IMPACT
-        [categories.VERANTWORTUNGSBEWUSSTSEIN]: theme.TERTIARY_GREEN // GREEN_HOME
+        [categories.ENERGIE_WENDE]: theme.YELLOW_VENUS, // YELLOW SCORE
+        [categories.ROHSTOFFE_RESOURCEN]: theme.YELLOW_SATURN, // GOLD IMPACT
+        [categories.VERANTWORTUNGSBEWUSSTSEIN]: theme.GREEN_URANUS // GREEN_HOME
       };
     
     if (colours == null) {
