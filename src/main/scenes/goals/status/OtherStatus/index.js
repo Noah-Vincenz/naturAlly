@@ -324,7 +324,7 @@ export function OtherStatus({ navigation, route }) {
               });
             });
           }}>
-            <Text style={styles.continueButtonText}>Weiter</Text>
+            <Text style={styles.continueButtonText}>{t("continue")}</Text>
           </TouchableOpacity>
         </View>
       )}

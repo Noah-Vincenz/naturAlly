@@ -358,7 +358,7 @@ export function SrriStatus({ navigation, route }) {
               srriData: sections
             });
           }}>
-            <Text style={styles.continueButtonText}>Weiter</Text>
+            <Text style={styles.continueButtonText}>{t("continue")}</Text>
           </TouchableOpacity>
         </View>
       )}
