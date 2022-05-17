@@ -1,35 +1,34 @@
 import { setAsyncStorage } from 'src/util/StorageHelper';
 import { useTranslation } from 'react-i18next';
-const { t } = useTranslation();
 
 export const srriEnum = {
-    MONTHLY_NET_INCOME: t("Goals.Status.monthlyNetIncome"),
-	ASSETS_SRRI_1_2: t("Goals.Status.liquidAssets"),
-	ASSETS_SRRI_3: t("Goals.Status.plannableAssets"),
-    ASSETS_SRRI_3_7: t("Goals.Status.individualAssets")
+    MONTHLY_NET_INCOME: 'MONTHLY_NET_INCOME',
+	ASSETS_SRRI_1_2: 'ASSETS_SRRI_1_2',
+	ASSETS_SRRI_3: 'ASSETS_SRRI_3',
+    ASSETS_SRRI_3_7: 'ASSETS_SRRI_3_7'
 }
 
 export const otherStatusEnum = {
-	REAL_ESTATE_ASSETS: t("Goals.Status.realEstateAssets"),
-	OTHER_ASSETS: t("Goals.Status.otherAssets"),
-	REAL_ESTATE_FINANCING: t("Goals.Status.realEstateFinancing"),
-    OTHER_LIABILITIES: t("Goals.Status.otherLiabilities")
+	REAL_ESTATE_ASSETS: 'REAL_ESTATE_ASSETS',
+	OTHER_ASSETS: 'OTHER_ASSETS',
+	REAL_ESTATE_FINANCING: 'REAL_ESTATE_FINANCING',
+    OTHER_LIABILITIES: 'OTHER_LIABILITIES'
 }
 
 export const propertyPensionEnum = {
-    GOAL_DATE: t("Goals.Status.goalDate"),
-	DAYS_UNTIL_GOAL: t("Goals.Status.daysUntilGoal"),
-	GOAL_AMOUNT: t("Goals.Status.goalAmount"),
-	PENSION_PREDICTION: t("Goals.Status.pensionPredictionMonthly"),
-    CAPITAL_REQUIRED: t("Goals.Status.requiredCapital"),
-    SAVINGS_RATE_DAILY: t("Goals.Status.dailySavingsRate"),
-    SAVINGS_RATE_MONTHLY: t("Goals.Status.monthlySavingsRate"),
-    MAX_DAYS_UNTIL_GOAL: t("Goals.Status.maxDaysUntilGoal"),
-	MAX_GOAL_AMOUNT: t("Goals.Status.maxGoalAmount"),
-	MAX_PENSION_PREDICTION: t("Goals.Status.maxPensionPredictionMonthly"),
-    MAX_CAPITAL_REQUIRED: t("Goals.Status.maxRequiredCapital"),
-    MAX_SAVINGS_RATE_DAILY: t("Goals.Status.maxDailySavingsRate"),
-    MAX_SAVINGS_RATE_MONTHLY: t("Goals.Status.maxMonthlySavingsRate")
+    GOAL_DATE: 'GOAL_DATE',
+	DAYS_UNTIL_GOAL: 'DAYS_UNTIL_GOAL',
+	GOAL_AMOUNT: 'GOAL_AMOUNT',
+	PENSION_PREDICTION: 'PENSION_PREDICTION',
+    CAPITAL_REQUIRED: 'CAPITAL_REQUIRED',
+    SAVINGS_RATE_DAILY: 'SAVINGS_RATE_DAILY',
+    SAVINGS_RATE_MONTHLY: 'SAVINGS_RATE_MONTHLY',
+    MAX_DAYS_UNTIL_GOAL: 'MAX_DAYS_UNTIL_GOAL',
+	MAX_GOAL_AMOUNT: 'MAX_GOAL_AMOUNT',
+	MAX_PENSION_PREDICTION: 'MAX_PENSION_PREDICTION',
+    MAX_CAPITAL_REQUIRED: 'MAX_CAPITAL_REQUIRED',
+    MAX_SAVINGS_RATE_DAILY: 'MAX_SAVINGS_RATE_DAILY',
+    MAX_SAVINGS_RATE_MONTHLY: 'MAX_SAVINGS_RATE_MONTHLY'
 }
 
 export const calculateGoalSuggestions = (netIncome, currentSrriData, currentOtherStatusData) => {
@@ -115,9 +114,9 @@ const calculateSrri3 = (goalDateProperty, goalDatePension) => {
 };
   
 const calculateSrri3_7 = (currentSrriData, newSrri1_2, newSrri3) => {
-    const currentSrri1_2 = currentSrriData.filter(it => it.title == srriEnum.ASSETS_SRRI_1_2)[0].overallValue;
-    const currentSrri3 = currentSrriData.filter(it => it.title == srriEnum.ASSETS_SRRI_3)[0].overallValue;
-    const currentSrri3_7 = currentSrriData.filter(it => it.title == srriEnum.ASSETS_SRRI_3_7)[0].overallValue;
+    const currentSrri1_2 = currentSrriData.filter(it => it.type == srriEnum.ASSETS_SRRI_1_2)[0].overallValue;
+    const currentSrri3 = currentSrriData.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0].overallValue;
+    const currentSrri3_7 = currentSrriData.filter(it => it.type == srriEnum.ASSETS_SRRI_3_7)[0].overallValue;
     return currentSrri1_2 + currentSrri3 + currentSrri3_7 - newSrri1_2 - newSrri3;
 }
 

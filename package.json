@@ -29,7 +29,7 @@
     "react-native-collapsible": "latest",
     "react-native-dropdown-picker": "latest",
     "react-native-elements": "^3.4.2",
-    "react-native-gesture-handler": "^2.3.2",
+    "react-native-gesture-handler": "^2.4.2",
     "react-native-global-props": "latest",
     "react-native-modalbox": "^2.0.2",
     "react-native-reanimated": "^2.3.0",

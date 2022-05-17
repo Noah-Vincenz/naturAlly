@@ -89,27 +89,33 @@
       "equityFunds": "Equity Funds",
       "otherFunds": "Other Funds",
       "otherMaxSrri4": "Other (max SRRI 4)",
-      "monthlyNetIncome": "Monthly Net Income",
-      "liquidAssets": "Liquid Assets (SRRI 1-2)",
-      "plannableAssets": "Plannable Assets (SRRI 3)",
-      "individualAssets": "Individual Assets (SRRI 3-7)",
-      "realEstateAssets": "Real Estate Assets",
-      "otherAssets": "Other Assets",
-      "realEstateFinancing": "Real estate financing",
-      "otherLiabilities": "Other Liabilities",
-      "goalDate": "Goal Date",
-      "daysUntilGoal": "Days until goal",
-      "goalAmount": "Goal Amount",
-      "pensionPredictionMonthly": "Pension Prediction (monthly)",
-      "requiredCapital": "Required Capital",
-      "dailySavingsRate": "Daily savings rate",
-      "monthlySavingsRate": "Monthly savings rate",
-      "maxDaysUntilGoal": "Maximum days until goal",
-      "maxGoalAmount": "Maximum goal amount",
-      "maxPensionPredictionMonthly": "Maximum pension prediction (monthly)",
-      "maxRequiredCapital": "Maximum required capital",
-      "maxDailySavingsRate": "Maximum daily savings rate",
-      "maxMonthlySavingsRate": "Maximum monthly savings rate"
+      "srriEnum": {
+        "monthlyNetIncome": "Monthly Net Income",
+        "liquidAssets": "Liquid Assets (SRRI 1-2)",
+        "plannableAssets": "Plannable Assets (SRRI 3)",
+        "individualAssets": "Individual Assets (SRRI 3-7)"
+      },
+      "otherStatusEnum": {
+        "realEstateAssets": "Real Estate Assets",
+        "otherAssets": "Other Assets",
+        "realEstateFinancing": "Real estate financing",
+        "otherLiabilities": "Other Liabilities"
+      },
+      "propertyPensionEnum": {
+        "goalDate": "Goal Date",
+        "daysUntilGoal": "Days until goal",
+        "goalAmount": "Goal Amount",
+        "pensionPredictionMonthly": "Pension Prediction (monthly)",
+        "requiredCapital": "Required Capital",
+        "dailySavingsRate": "Daily savings rate",
+        "monthlySavingsRate": "Monthly savings rate",
+        "maxDaysUntilGoal": "Maximum days until goal",
+        "maxGoalAmount": "Maximum goal amount",
+        "maxPensionPredictionMonthly": "Maximum pension prediction (monthly)",
+        "maxRequiredCapital": "Maximum required capital",
+        "maxDailySavingsRate": "Maximum daily savings rate",
+        "maxMonthlySavingsRate": "Maximum monthly savings rate"
+      }
     }
   },
   "Docs": {

@@ -89,27 +89,33 @@
       "equityFunds": "Aktienfonds",
       "otherFunds": "Sonstige Fonds",
       "otherMaxSrri4": "Sonstiges (max SRRI 4)",
-      "monthlyNetIncome": "Monatliches Nettoeinkommen",
-      "liquidAssets": "Liquide Anlagen (SRRI 1-2)",
-      "plannableAssets": "Planbare Anlagen (SRRI 3)",
-      "individualAssets": "Individuelle Anlagen (SRRI 3-7)",
-      "realEstateAssets": "Immobilien Vermögen",
-      "otherAssets": "Sonstiges Vermögen",
-      "realEstateFinancing": "Immobilien Finanzierung",
-      "otherLiabilities": "Sonstige Verbindlichkeiten",
-      "goalDate": "Ziel Datum",
-      "daysUntilGoal": "Tage zum Ziel",
-      "goalAmount": "Ziel Betrag",
-      "pensionPredictionMonthly": "Voraussichtliche Rente (monatlich)",
-      "requiredCapital": "Erforderliches Eigenkapital",
-      "dailySavingsRate": "Tägliche Sparrate",
-      "monthlySavingsRate": "Monatliche Sparrate",
-      "maxDaysUntilGoal": "Maximum Tage zum Ziel",
-      "maxGoalAmount": "Maximum Ziel Betrag",
-      "maxPensionPredictionMonthly": "Maximum Voraussichtliche Rente (monatlich)",
-      "maxRequiredCapital": "Maximum Erforderliches Eigenkapital",
-      "maxDailySavingsRate": "Maximum Tägliche Sparrate",
-      "maxMonthlySavingsRate": "Maximum Monatliche Sparrate"
+      "srriEnum": {
+        "monthlyNetIncome": "Monatliches Nettoeinkommen",
+        "liquidAssets": "Liquide Anlagen (SRRI 1-2)",
+        "plannableAssets": "Planbare Anlagen (SRRI 3)",
+        "individualAssets": "Individuelle Anlagen (SRRI 3-7)"
+      },
+      "otherStatusEnum": {
+        "realEstateAssets": "Immobilien Vermögen",
+        "otherAssets": "Sonstiges Vermögen",
+        "realEstateFinancing": "Immobilien Finanzierung",
+        "otherLiabilities": "Sonstige Verbindlichkeiten"
+      },
+      "propertyPensionEnum": {
+        "goalDate": "Ziel Datum",
+        "daysUntilGoal": "Tage zum Ziel",
+        "goalAmount": "Ziel Betrag",
+        "pensionPredictionMonthly": "Voraussichtliche Rente (monatlich)",
+        "requiredCapital": "Erforderliches Eigenkapital",
+        "dailySavingsRate": "Tägliche Sparrate",
+        "monthlySavingsRate": "Monatliche Sparrate",
+        "maxDaysUntilGoal": "Maximum Tage zum Ziel",
+        "maxGoalAmount": "Maximum Ziel Betrag",
+        "maxPensionPredictionMonthly": "Maximum Voraussichtliche Rente (monatlich)",
+        "maxRequiredCapital": "Maximum Erforderliches Eigenkapital",
+        "maxDailySavingsRate": "Maximum Tägliche Sparrate",
+        "maxMonthlySavingsRate": "Maximum Monatliche Sparrate"
+      }
     }
   },
   "Docs": {
