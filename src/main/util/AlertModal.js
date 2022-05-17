@@ -38,7 +38,7 @@ export const TwoButtonChangeRecommendationAlertModalFocus = ({modalAlertEnabled,
   const { t } = useTranslation();
   return (
       <Modal style={[styles.modal, styles.large]} position={"center"} isOpen={modalAlertEnabled} isDisabled={!modalAlertEnabled} onClosed={() => setModalAlertEnabled(false)}>
-          <Text style={styles.modalText}>{t("changeRecommendationWarningText")}</Text>
+          <Text style={styles.modalText}>{t("Goals.changeRecommendationWarningText")}</Text>
           <View style={styles.modalButtonsView}>
               <TouchableOpacity style={styles.modalButtonLeft} onPress={() => {
                   setModalAlertEnabled(false);
@@ -67,7 +67,7 @@ export const TwoButtonChangeRecommendationAlertModalDateTimePicker = ({modalAler
         isOpen={modalAlertEnabled} 
         isDisabled={!modalAlertEnabled} 
         onClosed={() => setModalAlertEnabled(false)}>
-          <Text style={styles.modalText}>{t("changeRecommendationWarningText")}</Text>
+          <Text style={styles.modalText}>{t("Goals.changeRecommendationWarningText")}</Text>
           <View style={styles.modalButtonsView}>
               <TouchableOpacity style={styles.modalButtonLeft} onPress={() => {
                   setModalAlertEnabled(false);
@@ -100,7 +100,7 @@ export const TwoButtonChangeRecommendationAlertModalSlider = ({modalAlertEnabled
         isOpen={modalAlertEnabled} 
         isDisabled={!modalAlertEnabled} 
         onClosed={() => setModalAlertEnabled(false)}>
-          <Text style={styles.modalText}>{t("changeRecommendationWarningText")}</Text>
+          <Text style={styles.modalText}>{t("Goals.changeRecommendationWarningText")}</Text>
           <View style={styles.modalButtonsView}>
               <TouchableOpacity style={styles.modalButtonLeft} onPress={() => {
                   setModalAlertEnabled(false);
