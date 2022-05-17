@@ -26,28 +26,32 @@ export function OtherStatus({ navigation, route }) {
   const [activeSections, setActiveSections] = useState([]);
   const [sections, setSections] = useState([
     {
-      title: otherStatusEnum.REAL_ESTATE_ASSETS,
+      title: t("Goals.Status.otherStatusEnum.realEstateAssets"),
+      type: otherStatusEnum.REAL_ESTATE_ASSETS,
       'index': 0,
       explanation: t("Goals.Status.propertyCapitalExplanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: []
     },
     {
-      title: otherStatusEnum.OTHER_ASSETS,
+      title: t("Goals.Status.otherStatusEnum.otherAssets"),
+      type: otherStatusEnum.OTHER_ASSETS,
       'index': 1,
       explanation: t("Goals.Status.otherCapitalExplanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: []
     },
     {
-      title: otherStatusEnum.REAL_ESTATE_FINANCING,
+      title: t("Goals.Status.otherStatusEnum.realEstateFinancing"),
+      type: otherStatusEnum.REAL_ESTATE_FINANCING,
       'index': 2,
       explanation: t("Goals.Status.propertyFinancingExplanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: []
     },
     {
-      title: otherStatusEnum.OTHER_LIABILITIES,
+      title: t("Goals.Status.otherStatusEnum.otherLiabilities"),
+      type: otherStatusEnum.OTHER_LIABILITIES,
       'index': 4,
       explanation: t("Goals.Status.otherLiabilitiesExplanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)

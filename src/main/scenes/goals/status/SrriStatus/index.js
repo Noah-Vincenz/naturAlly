@@ -7,11 +7,11 @@ import { FlatList, TextInput } from 'react-native-gesture-handler';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
-import { srriEnum } from '../../util/GoalsCalculationUtil';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { useSelector } from 'react-redux';
 import { getStyles } from "./styles";
 import { useTranslation } from 'react-i18next';
+import { srriEnum } from '../../util/GoalsCalculationUtil';
 
 const getValueTextInputChange = (numberAsText) => {
   let numberWithoutCommas = numberAsText.replaceAll(",", "").replaceAll(".", "");
@@ -28,25 +28,28 @@ export function SrriStatus({ navigation, route }) {
   const [activeSections, setActiveSections] = useState([false, false, false, false]);
   const [sections, setSections] = useState([
     {
-      title: srriEnum.MONTHLY_NET_INCOME,
+      title: t("Goals.Status.srriEnum.monthlyNetIncome"),
       'index': 0
     },
     {
-      title: srriEnum.ASSETS_SRRI_1_2,
+      title: t("Goals.Status.srriEnum.liquidAssets"),
+      type: srriEnum.ASSETS_SRRI_1_2,
       'index': 1,
       explanation: t("Goals.Status.srri1_2Explanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: []
     },
     {
-      title: srriEnum.ASSETS_SRRI_3,
+      title: t("Goals.Status.srriEnum.plannableAssets"),
+      type: srriEnum.ASSETS_SRRI_3,
       'index': 2,
       explanation: t("Goals.Status.srri3Explanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: []
     },
     {
-      title: srriEnum.ASSETS_SRRI_3_7,
+      title: t("Goals.Status.srriEnum.individualAssets"),
+      type: srriEnum.ASSETS_SRRI_3_7,
       'index': 3,
       explanation: t("Goals.Status.srri3_7Explanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
