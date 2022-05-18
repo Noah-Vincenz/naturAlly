@@ -16,7 +16,7 @@ import {
   GRAY_BLACK,
   IMPACT_BLUE,
   RISK_YELLOW,
-} from '../../resources/styles/colours';
+} from 'resources/styles/colours';
 
 const DARK = 'Dark';
 const LIGHT = 'Light';
@@ -39,6 +39,7 @@ export const DarkTheme = {
   PRIMARY_TEXT_COLOR: WHITE_DARK, //used for all normal Texts,
   SECONDARY_TEXT_COLOR: GREY_MEDIUM, //used for less importend text like Remarks,
   TERTIARY_TEXT_COLOR: GREY_DARK, //used for Placeholders, Buttons
+  TERTIARY_BUTTON_COLOR: GREY_MEDIUM, //used for Placeholders, Buttons
 
   PRIMARY_BUTTON_COLOR: PRIMARY_ORANGE_DARK, //used for Button Background color
   SECONDARY_BUTTON_COLOR: GREY_DARK, //used for disabled Buttons
@@ -78,7 +79,7 @@ export const LightTheme = {
   PRIMARY_TEXT_COLOR: DARK_BACKGROUND, //used for all normal Texts,
   SECONDARY_TEXT_COLOR: GREY_DARK, //used for less importend text like Remarks,
   TERTIARY_TEXT_COLOR: GREY_MEDIUM, //used for Placeholders, Buttons
-
+  TERTIARY_BUTTON_COLOR: GREY_DARK,
   PRIMARY_BUTTON_COLOR: PRIMARY_ORANGE_LIGHT, //used for Button Background color
   SECONDARY_BUTTON_COLOR: GREY_DARK, //used for disabled Buttons
 
