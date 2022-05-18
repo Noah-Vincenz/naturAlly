@@ -11,7 +11,7 @@ export function ChangesModal({navigation, modalAlertEnabled, setModalAlertEnable
             modalAlertEnabled={modalAlertEnabled} 
             setModalAlertEnabled={setModalAlertEnabled} 
             modalAlertNextScreen={modalAlertNextScreen}
-            modalAlertIntermediaryScreen={'Status'}
+            modalAlertIntermediaryScreen={t("Goals.Screens.Status")}
         />
     );
 }
@@ -24,7 +24,7 @@ export function SafeExplanationModalAlertLetsGo({navigation, modalAlertEnabled, 
             modalText={t("Goals.safeExplanationModalText")} 
             modalAlertEnabled={modalAlertEnabled} 
             setModalAlertEnabled={setModalAlertEnabled} 
-            modalAlertNextScreen={'Safe'}
+            modalAlertNextScreen={t("Goals.Screens.Safe")}
         />
     );
 }
@@ -37,7 +37,7 @@ export function PropertyExplanationModalAlertLetsGo({navigation, modalAlertEnabl
             modalText={t("Goals.propertyExplanationModalText")} 
             modalAlertEnabled={modalAlertEnabled} 
             setModalAlertEnabled={setModalAlertEnabled} 
-            modalAlertNextScreen={'Eigentum'}
+            modalAlertNextScreen={t("Goals.Screens.Property")}
         />
     );
 }
@@ -50,7 +50,7 @@ export function PensionExplanationModalAlertLetsGo({navigation, modalAlertEnable
             modalText={t("Goals.pensionExplanationModalText")} 
             modalAlertEnabled={modalAlertEnabled} 
             setModalAlertEnabled={setModalAlertEnabled} 
-            modalAlertNextScreen={'Rente'}
+            modalAlertNextScreen={t("Goals.Screens.Pension")}
         />
     );
 }

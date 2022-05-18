@@ -13,10 +13,15 @@
     "header": "Has to be added"
   },
   "Goals": {
-    "header": "Goals",
-    "Safe": "Safe",
-    "Property": "Eigentum",
-    "Pension": "Rente",
+    "header": "Ziele",
+    "Screens": {
+      "Goals": "Ziele",
+      "Status": "Status",
+      "StatusContinued": "Status (Erweitert)",
+      "Safe": "Safe",
+      "Property": "Eigentum",
+      "Pension": "Rente"
+    },
     "noActiveGoals": "Keine aktiven Ziele",
     "initialExplanationNoGoals": "Liebe(r) Nutzer(in), du hast noch keine aktiven Ziele erstellt. Verfasse hier deine ersten Ziele um mit diesen für mehr finanzielle Sicherheit deiner Zukunft zu sorgen.",
     "yourActiveGoals": "Deine aktiven Ziele",
@@ -53,6 +58,10 @@
     "safeExplanationModalText": "Dein Sicherheits-Netz. Hier geht es um liquides Vermögen, das du für den Fall bereit haben solltest, dass „etwas dazwischen kommt“. Du weisst schon: Nachzahlung für Energieverbrauch, Reparatur deines E Bikes, defekte Waschmaschine, Jahresurlaub oder Skiausflug, oder eine Belohnung die einfach mal fällig war",
     "propertyExplanationModalText": "Eigentum ist ein Ziel für die Mitte deines Berufslebens. Auch wenn du kein eigenes Haus haben möchtest, ist dieses Ziel unbedingt erstrebenswert. Neben Geldwerten sollte man Vermögen auch in Sachwerten sammeln. Wenn du Eigentum nicht selber nutzt, kannst du es vermieten und damit sichere Einnahmen generieren. Außerdem gewinnst du mit steigender Inflation zurück, was du bei Geldwerten verlierst.",
     "pensionExplanationModalText": "Klar, ist noch lange hin. Aber je früher du beginnst, desto weniger wird es dich dann kosten, wenn du es möglicherweise am meisten brauchst. Du kannst heute bereits sicherstellen, dass später, wenn du es benötigst, ausreichend Vermögen zur Verfügung steht, um deinen vorherigen Lebensstandard aufrecht zu erhalten. Das erreichst du am besten, indem du hier in Produktivwerte investierst. So machst du alles richtig, weil du dein Geld streust.",
+    "realEstatePensionPrediction": "Voraussichtliche Immorente (monatlich)",
+    "realEstateMeasure": "Mass Immobilie",
+    "equity": "Eigenkapital",
+    "pensionStart": "Rentenbeginn",
     "Status": {
       "propertyCapitalExplanation": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
       "otherCapitalExplanation": "Hier gehört alles hinein, was du vorher anderen Guthaben nicht zuordnen konntest",

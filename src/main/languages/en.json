@@ -14,9 +14,14 @@
   },
   "Goals": {
     "header": "Goals",
-    "Safe": "Safe",
-    "Property": "Property",
-    "Pension": "Pension",
+    "Screens": {
+      "Goals": "Goals",
+      "Status": "Status",
+      "StatusContinued": "Status (Continued)",
+      "Safe": "Safe",
+      "Property": "Property",
+      "Pension": "Pension"
+    },
     "noActiveGoals": "No active goals",
     "initialExplanationNoGoals": "Dear user, you have not created any goals yet. Create your first goals here in order to achieve greater financial security for your future.",
     "yourActiveGoals": "Your active goals",
@@ -42,7 +47,7 @@
     "ourRecommendationHeaderSafe": "Our recommendation of your assets for your safe",
     "liquid": "Liquid",
     "plannable": "Plannable",
-    "mySecurityInMoneyValues": "Meine Security in MONEY VALUES",
+    "mySecurityInMoneyValues": "My Security in MONEY VALUES",
     "portfolio": "PORTFOLIO",
     "myOpportunitiesWithProductiveValues": "My Opportunities With PRODUCTIVE VALUES",
     "personalRiskProfile": "Personal Risk Profile",
@@ -53,6 +58,10 @@
     "safeExplanationModalText": "Your safety net. This is about liquid assets that you should have ready in case \"something comes up\". You know: back payment for energy consumption, repair of your e-bike, broken washing machine, annual holiday or skiing trip, or a reward that was simply due.",
     "propertyExplanationModalText": "Ownership is a goal for halfway through your professional life. Even if you do not want to own a house, this goal is definitely worth striving for. In addition to monetary assets, you should also accumulate tangible assets. If you do not use property yourself, you can rent it out and thus generate secure income. In addition, as inflation rises, you gain back what you lose with monetary assets.",
     "pensionExplanationModalText": "Sure, it's still a long way to go. But the earlier you start, the less it will cost you when you might need it most. You can ensure today that when you need it later, you will have enough assets to maintain your previous standard of living. The best way to do this is to invest in productive values here. This way you spread your money effectively.",
+    "realEstatePensionPrediction": "Real Estate Pension Prediction (monthly)",
+    "realEstateMeasure": "Real Estate Measure",
+    "equity": "Equity",
+    "pensionStart": "Pension Start",
     "Status": {
       "propertyCapitalExplanation": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
       "otherCapitalExplanation": "Everything that you could not allocate to other credits before belongs here",

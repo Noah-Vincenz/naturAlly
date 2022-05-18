@@ -11,10 +11,12 @@ import { TwoButtonChangeRecommendationAlertModalDateTimePicker, TwoButtonChangeR
 import { GoalAmountExplanationModalAlertOK, PensionAmountPredictionExplanationModalAlertOK } from '../PensionRecommendationScreenModalAlert';
 import { useSelector } from 'react-redux';
 import { getStyles } from "./styles";
+import { useTranslation } from 'react-i18next';
 
 const moment = require('moment');
 
 export function PensionRecommendation({ route, navigation }) {
+  const { t } = useTranslation();
   const [isLoading, setLoading] = useState(true);
   // for states
   const [goalDate, setGoalDate] = useState(null); // TODO: get from DB
@@ -92,7 +94,7 @@ export function PensionRecommendation({ route, navigation }) {
         <View style={styles.mainContainer}>
           <View style={styles.sliderView}>
             <View style={styles.goalDateView}>
-              <Text style={styles.textHeader}>Rentenbeginn</Text>
+              <Text style={styles.textHeader}>{t("Goals.pensionStart")}</Text>
               <Text style={styles.goalDateText}>{goalDate}</Text>
             </View>
             <DateTimePicker
@@ -127,7 +129,7 @@ export function PensionRecommendation({ route, navigation }) {
               setEditingRecommendationSliderAlertEnabled(true);
             }
           }}>
-            <Text style={styles.textHeader}>Tage zum Ziel</Text>
+            <Text style={styles.textHeader}>{t("Goals.Status.propertyPensionEnum.daysUntilGoal")}</Text>
               <Slider
                 disabled={!sliderOneEnabled}
                 value={daysUntilGoal}
@@ -157,7 +159,7 @@ export function PensionRecommendation({ route, navigation }) {
               setEditingRecommendationSliderAlertEnabled(true);
             }
           }}>
-            <Text style={styles.textHeader}>Tägliche Sparrate</Text>
+            <Text style={styles.textHeader}>{t("Goals.Status.propertyPensionEnum.dailySavingsRate")}</Text>
             <Slider
               disabled={!sliderTwoEnabled}
               value={savingsRateDaily}
@@ -187,7 +189,7 @@ export function PensionRecommendation({ route, navigation }) {
               setEditingRecommendationSliderAlertEnabled(true);
             }
           }}>
-            <Text style={styles.textHeader}>Monatliche Sparrate</Text>
+            <Text style={styles.textHeader}>{t("Goals.Status.propertyPensionEnum.monthlySavingsRate")}</Text>
             <Slider
               disabled={!sliderThreeEnabled}
               value={savingsRateMonthly}
@@ -218,7 +220,7 @@ export function PensionRecommendation({ route, navigation }) {
             }
           }}>
             <View style={styles.anlageTitleView}>
-              <Text style={styles.textHeader}>Voraussichtliche Rente (monatlich)</Text>
+              <Text style={styles.textHeader}>{t("Goals.Status.propertyPensionEnum.pensionPredictionMonthly")}</Text>
               <TouchableOpacity style={styles.infoButton} onPress={() => {
                 setGoalAmountExplanationModalAlertEnabled(true);
               }}>
@@ -288,10 +290,10 @@ export function PensionRecommendation({ route, navigation }) {
           </TouchableOpacity>
           <View style={styles.continueButtonView}>
             <TouchableOpacity style={styles.continueButton} onPress={() => {
-              navigation.navigate('Goals', {
+              navigation.navigate(t("Goals.Screens.Goals"), {
               });
             }}>
-              <Text style={styles.continueButtonText}>Fertig</Text>
+              <Text style={styles.continueButtonText}>{t("done")}</Text>
             </TouchableOpacity>
           </View>
           {editingRecommendationAlertEnabled && (

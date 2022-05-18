@@ -139,7 +139,7 @@ export function Goals({ navigation }) {
                       if (state.srriRecommendations == null) {
                         setSafeExplanationModalAlertEnabled(true);
                       } else {
-                        setChangesModalAlertNextScreen('Safe');
+                        setChangesModalAlertNextScreen(t("Goals.Screens.Safe"));
                         setChangesModalAlertEnabled(true);
                       }
                     }}>
@@ -159,7 +159,7 @@ export function Goals({ navigation }) {
                       if (state.srriRecommendations == null) {
                         setPropertyExplanationModalAlertEnabled(true);
                       } else {
-                        setChangesModalAlertNextScreen('Eigentum');
+                        setChangesModalAlertNextScreen(t("Goals.Screens.Property"));
                         setChangesModalAlertEnabled(true);
                       }
                     }}>
@@ -179,7 +179,7 @@ export function Goals({ navigation }) {
                       if (state.srriRecommendations == null) {
                         setPensionExplanationModalAlertEnabled(true);
                       } else {
-                        setChangesModalAlertNextScreen('Rente');
+                        setChangesModalAlertNextScreen(t("Goals.Screens.Pension"));
                         setChangesModalAlertEnabled(true);
                       }
                     }}>
