@@ -167,7 +167,7 @@ export function SafeRecommendation({ navigation }) {
           </View>
           <View style={styles.continueButtonView}>
             <TouchableOpacity style={styles.continueButton} onPress={() => {
-              navigation.navigate('Goals', {
+              navigation.navigate(t("Goals.Screens.Goals"), {
               });
             }}>
               <Text style={styles.continueButtonText}>{t("done")}</Text>

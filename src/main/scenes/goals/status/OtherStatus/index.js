@@ -77,7 +77,7 @@ export function OtherStatus({ navigation, route }) {
       {label: t("Goals.Status.other"), value: t("Goals.Status.other"), textStyle: styles.unselectedDropDownItemText}
     ],
     [
-      {label: 'Sonstige liquide Verbindlichkeiten', value: 'Sonstige liquide Verbindlichkeiten', textStyle: styles.unselectedDropDownItemText}
+      {label: t("Goals.Status.otherLiquidLiabilities"), value: t("Goals.Status.otherLiquidLiabilities"), textStyle: styles.unselectedDropDownItemText}
     ]
   ]);
 
