@@ -101,10 +101,8 @@
         "s2": "Jahresergebnis",
         "s3": "Bestes Jahr",
         "s4": "Schlechtestes Jahr",
-        
         "note": "Die Angaben sind rein hypothetisch und repräsentieren nicht die Performance eines bestimmten Investments"
       },
-
       "RiskOut": {
         "ProfileTypes": {
           "t1": "Für Anleger, die zeitnahe Erträge und Stabilität anstreben und weniger auf Wachstum bedacht sind.",
@@ -149,7 +147,6 @@
         "a16": "Klimaschutz",
         "a17": "Frieden & Rechtsstaatlichkeit"
       },
-
       "Question2": {
         "q": "Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
         "a1": "Ja, das ist Voraussetzung, sonst werde ich nicht in das Produkt investieren.",
@@ -195,21 +192,18 @@
       },
       "ESGout": {
         "successMSG": "Gratuliere! Du hast erfolgreich dein ESG Profil ausgerechnet:",
-
         "points": "Punkte:",
         "rendite": "WOW, beeindruckend! Veränderung hat bei dir höchste Priorität. Mit deinen Anlagen sorgst du für den größtmöglichen Impact, den du mit naturAlly beeinflussen kannst. Das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung hat bei dir den höchsten Stellenwert und du legst besonders Wert auf die Sektoren BLI und BLUB. Ein beeindruckendes ESG-Profil, weiter so! Gemeinsam schaffen wir Veränderung!",
         "ausschluss": "Überzeugend! Du leistest einen wichtigen Beitrag zur Veränderung. Großer Impact und das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung haben bei dir einen hohen Stellenwert. Vor allem die Sektoren BLI und BLUB stechen nach der Befragung in deinem ESG-Profil hervor. Mach weiter so, zusammen schaffen wir Veränderung!",
         "erfolg": "Klasse! Du vertrittst Werte und setzt dich für das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung ein. Vor allem die Sektoren BLI und BLUB stechen nach deiner Befragung in deinem ESG-Profil hervor. Du bist Teil einer Bewegung in eine nachhaltige Zukunft.",
         "standard": "Willkommen! Du bist Teil einer Bewegung in eine nachhaltige Zukunft. Wir freuen uns sehr, dass du dabei bist. Auch wenn Du relativ wenig Wert auf einzelne Werte setzt, bist du ein wichtiger Teil unserer Bewegung. Dein Geld ist Teil des Weges in eine nachhaltigere Zukunft."
       },
-
       "ESGProfileMeaning": {
         "RENDITE": "RENDITE",
         "AUSSCHLUSS": "AUSSCHLUSS",
         "ERFOLG": "ERFOLG",
         "IMPACT": "IMPACT"
       },
-
       "ESGCategories": {
         "Wohlstand & Gesundheit": "Wohlstand & Gesundheit",
         "Umwelt & Planet": "Umwelt & Planet",
@@ -222,101 +216,101 @@
         "Verantwortungsbewusstsein": "Verantwortungsbewusstsein"
       }
     },
-    "CommunityScreenText":{
-      "share_naturAlly":"NaturAlly teilen",
-      "recommend_naturAlly":"NaturAlly empfehlen"
+    "CommunityScreenText": {
+      "share_naturAlly": "NaturAlly teilen",
+      "recommend_naturAlly": "NaturAlly empfehlen"
     },
-    "CompleteProfile":{
-      "complete_your_profile":"Vervollständigen Sie Ihr Profil und nehmen Sie teil",
-      "education_knowledge_and_experience":"Bildung, Wissen & Erfahrung",
-      "education_qualification":"Education Qualification",
-      "professional_experience":"Professional Experience",
-      "experience_with_investment_services":"Experience with investment services",
-      "experience_with_securities_investments":"Experience with securities investments",
-      "knowledge_with_securities_investments":"Knowledge with securities investments",
+    "CompleteProfile": {
+      "complete_your_profile": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
+      "education_knowledge_and_experience": "Bildung, Wissen & Erfahrung",
+      "education_qualification": "Bildungsabschluss",
+      "professional_experience": "Berufserfahrung",
+      "experience_with_investment_services": "Erfahrung mit Wertpapierdienstleistungen",
+      "experience_with_securities_investments": "Erfahrung mit Wertpapieranlagen",
+      "knowledge_with_securities_investments": "Kenntnisse mit Wertpapieranlagen",
       "Question1": {
-        "q": "What is your educational qualification?",
-        "a1": "No degree",
-        "a2": "School-leaving qualification / University entrance qualification",
-        "a3": "University Degree",
+        "q": "Was ist Ihr Bildungsabschluss?",
+        "a1": "Kein Abschluss",
+        "a2": "Schulabschluss/Hochschulreife",
+        "a3": "Hochschulabschluss",
         "a4": "Postgraduate Degree"
       },
       "Question2": {
-        "q": "What is your professional experience?",
-        "a1": "I have not yet gained any professional experience with financial services",
-        "a2": "I have already gained some experience with financial services in my professional life",
-        "a3": "I have already gained extensive professional experience in financial services"
+        "q": "Welche Berufserfahrung haben Sie?",
+        "a1": "Ich habe noch keine Berufserfahrung mit Finanzdienstleistungen gesammelt",
+        "a2": "Ich habe in meinem Berufsleben bereits einige Erfahrungen mit Finanzdienstleistungen gesammelt",
+        "a3": "Ich habe bereits umfangreiche Berufserfahrung im Bereich Finanzdienstleistungen gesammelt"
       },
       "Question3": {
-        "q": "I have already used the following investment services: ",
-        "a1": "Advisory-free securities purchases and/or sales ",
-        "a2": "Investment advice ",
-        "a3": "Asset management"
+        "q": "Ich habe bereits die folgenden Wertpapierdienstleistungen in Anspruch genommen: ",
+        "a1": "Beratungsfreie Wertpapierkäufe und/oder -verkäufe",
+        "a2": "Anlageberatung",
+        "a3": "Vermögensverwaltung"
       },
       "Question41": {
-        "q": "Fund of funds",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "q": "Dachfonds",
+        "a1": "Nie",
+        "a2": "Selten",
+        "a3": "Gelegentlich",
+        "a4": "Regelmäßig"
       },
       "Question42": {
-        "q": "Pension funds",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "q": "Pensionsfonds",
+        "a1": "Nie",
+        "a2": "Selten",
+        "a3": "Gelegentlich",
+        "a4": "Regelmäßig"
       },
       "Question43": {
-        "q": "Equity funds",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "q": "Aktienfonds",
+        "a1": "Nie",
+        "a2": "Selten",
+        "a3": "Gelegentlich",
+        "a4": "Regelmäßig"
       },
       "Question44": {
-        "q": "Certificates",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "q": "Bescheinigungen",
+        "a1": "Nie",
+        "a2": "Selten",
+        "a3": "Gelegentlich",
+        "a4": "Regelmäßig"
       },
       "Question45": {
         "q": "ETFs",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "a1": "Nie",
+        "a2": "Selten",
+        "a3": "Gelegentlich",
+        "a4": "Regelmäßig"
       },
       "Question51": {
-        "q": "Fund of funds",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "q": "Dachfonds",
+        "a1": "Ja",
+        "a2": "Nein",
+        "a3": "Wenig"
       },
       "Question52": {
-        "q": "Pension funds",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "q": "Pensionsfonds",
+        "a1": "Ja",
+        "a2": "Nein",
+        "a3": "Wenig"
       },
       "Question53": {
-        "q": "Equity funds",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "q": "Aktienfonds",
+        "a1": "Ja",
+        "a2": "Nein",
+        "a3": "Wenig"
       },
       "Question54": {
-        "q": "Certificates",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "q": "Bescheinigungen",
+        "a1": "Ja",
+        "a2": "Nein",
+        "a3": "Wenig"
       },
       "Question55": {
         "q": "ETFs",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "a1": "Ja",
+        "a2": "Nein",
+        "a3": "Wenig"
       }
     },
     "eSGprofile": "ESG Profil:",
@@ -332,7 +326,6 @@
   "Groups": {},
   "Events": {},
   "Copy People": {},
-
   "Login": {
     "UsernamePlaceholder": "Benutzername",
     "PasswordPlaceholder": "Passwort",
@@ -341,7 +334,6 @@
     "SignUpBTN": "Anmelden",
     "LoginError": ""
   },
-
   "ForgotPassword": {
     "h1": "Du hast dein Passwort vergessen?",
     "h2": "Kein Problem wir Resetten es!",
