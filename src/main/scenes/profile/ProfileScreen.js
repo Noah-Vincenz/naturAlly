@@ -48,8 +48,8 @@ export function ProfileScreen({navigation}) {
   const [srriSixColourTone, setSrriSixColourTone] = useState(1);
   const [symbol, setSymbol] = useState(null);
   const [portfolioList, setPortfolioList] = useState([]);
-  const [riskProfileScore, setRiskProfileScore] = useState('0');
-  const [esgProfileScore, setEsgProfileScore] = useState('0');
+  const [riskProfileScore, setRiskProfileScore] = useState('-');
+  const [esgProfileScore, setEsgProfileScore] = useState('-');
   const [isLoading, setLoading] = useState(true);
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -84,16 +84,16 @@ export function ProfileScreen({navigation}) {
   useEffect(() => {
     getAsyncStorage('riskProfilingScore').then(riskScore => {
       console.log('Get Risk Score', riskScore);
-      if (riskScore === null) {
-        setRiskProfileScore('0');
+      if (riskScore === null || riskScore === 'null') {
+        setRiskProfileScore('-');
       } else {
         setRiskProfileScore(`${riskScore}`);
       }
     });
     AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
       console.log('Get Esg Score', esgScore);
-      if (esgScore === null) {
-        setEsgProfileScore('0');
+      if (esgScore === null || esgScore === 'null') {
+        setEsgProfileScore('-');
       } else {
         setEsgProfileScore(`${esgScore}`);
       }
