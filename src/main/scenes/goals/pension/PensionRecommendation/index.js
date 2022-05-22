@@ -257,7 +257,7 @@ export function PensionRecommendation({ route, navigation }) {
             }
           }}>
             <View style={styles.anlageTitleView}>
-              <Text style={styles.textHeader}>Voraussichtlicher Rentenwert</Text>
+              <Text style={styles.textHeader}>{t("pensionValuePrediction")}</Text>
               <TouchableOpacity style={styles.infoButton} onPress={() => {
                 setPensionAmountPredictionExplanationModalAlertEnabled(true);
               }}>
