@@ -11,6 +11,6 @@
         }
       }
     ],
-    ["transform-inline-environment-variables"],
+    ["transform-inline-environment-variables"]
   ]
 }
