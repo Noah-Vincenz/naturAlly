@@ -54,7 +54,6 @@ export function SignIn(props) {
       });
     }  
  };
-
   return (
     <SafeAreaView style={styles.safeArea}>
       <ImageBackground
@@ -116,7 +115,7 @@ export function SignIn(props) {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignIn}>
-              <Image
+              <Image 
                 source={require("resources/img/next-btn-icon.png")}
                 style={styles.imageIcon}
               />
