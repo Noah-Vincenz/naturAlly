@@ -198,7 +198,7 @@ export function Goals({ navigation }) {
               </View>
               {state.personalGoals != null && (
                 <View style={styles.bottomZieleView}>
-                  <Text>Zusatzziele:</Text>
+                  <Text>{t("Goals.additionalGoals")}:</Text>
                   <View style={styles.pieChartContainer}>
                     <Text>{t("Goals.boat")}</Text>
                   </View>
