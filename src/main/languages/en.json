@@ -22,6 +22,7 @@
       "Property": "Property",
       "Pension": "Pension"
     },
+    "additionalGoals": "Additional Goals",
     "noActiveGoals": "No active goals",
     "initialExplanationNoGoals": "Dear user, you have not created any goals yet. Create your first goals here in order to achieve greater financial security for your future.",
     "yourActiveGoals": "Your active goals",

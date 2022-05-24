@@ -22,6 +22,7 @@
       "Property": "Eigentum",
       "Pension": "Rente"
     },
+    "additionalGoals": "Zusatzziele",
     "noActiveGoals": "Keine aktiven Ziele",
     "initialExplanationNoGoals": "Liebe(r) Nutzer(in), du hast noch keine aktiven Ziele erstellt. Verfasse hier deine ersten Ziele um mit diesen für mehr finanzielle Sicherheit deiner Zukunft zu sorgen.",
     "yourActiveGoals": "Deine aktiven Ziele",
