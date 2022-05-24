@@ -1,24 +1,58 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { FONT_SIZE_STANDARD_LARGE } from '../../../resources/styles/typography';
+import { FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_LARGE } from '../../../resources/styles/typography';
 import { LeftHeader, RightHeader } from '../../../sections/Headers';
-import { GoalsScreen } from 'src/scenes/goals/GoalsScreen.js'
-import { AddCategoryScreen } from 'src/scenes/goals/AddCategoryScreen.js'
+import { PensionRecommendation } from '../pension/PensionRecommendation';
+import { PropertyRecommendation } from '../property/PropertyRecommendation';
+import { SafeRecommendation } from '../safe/SafeRecommendation';
+import { OtherStatus } from '../status/OtherStatus';
+import { SrriStatus } from '../status/SrriStatus';
+import { Goals } from '../Goals';
+import { useTranslation } from 'react-i18next';
 
 const GoalsStack = createStackNavigator();
 
-// Goals Screens
 export const GoalsNavStack = () => {
+  const { t } = useTranslation();
   return (
-    <GoalsStack.Navigator initialRouteName="Goals">
-      <GoalsStack.Screen name="Goals" component={GoalsScreen} options={{
+    <GoalsStack.Navigator initialRouteName={t("Goals.Screens.Goals")}>
+      <GoalsStack.Screen name={t("Goals.Screens.Goals")} component={Goals} options={{
         headerLeft: LeftHeader,
         headerRight: RightHeader,
         headerTitleStyle: {
           fontSize: FONT_SIZE_STANDARD_LARGE
         }
       }}/>
-      <GoalsStack.Screen name="Add Category" component={AddCategoryScreen}/>
+      <GoalsStack.Screen name={t("Goals.Screens.Status")} component={SrriStatus} options={{
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD_LARGE
+        }
+      }}/>
+      <GoalsStack.Screen name={t("Goals.Screens.StatusContinued")} component={OtherStatus} options={{
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD
+        }
+      }}/>
+      <GoalsStack.Screen name={t("Goals.Screens.Safe")} component={SafeRecommendation} options={{
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD
+        }
+      }}/>
+      <GoalsStack.Screen name={t("Goals.Screens.Property")} component={PropertyRecommendation} options={{
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD
+        }
+      }}/>
+      <GoalsStack.Screen name={t("Goals.Screens.Pension")} component={PensionRecommendation} options={{
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD
+        }
+      }}/>
     </GoalsStack.Navigator>
   );
 }

@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View, Button, Image, TouchableOpacity } from 'react-native';
-import { Icon } from 'react-native-elements'
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -16,12 +15,10 @@ import { DocsScreen } from './docs/DocsScreen';
 import { LeftHeader, RightHeader } from 'sections/Headers.js'
 import { AccountsScreen } from './finances/AccountsScreen';
 import { MyContext } from '../util/Context';
-import { Ionicons } from '@expo/vector-icons';
 import { FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
 import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
 import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, NEON_TURQUOISE, ORANGE_RISK, ORANGE_RISK_DARK, WHITE, WHITE_DARK } from '../resources/styles/colours';
 import { createDrawerNavigator, DrawerContentScrollView, DrawerItemList, DrawerItem } from '@react-navigation/drawer';
-import IOSIcon from "react-native-vector-icons/Ionicons";
 import { ProfileScreen } from './profile/ProfileScreen';
 import { HomeNavStack } from './home/HomeNavStack';
 import { FinancesNavStack } from './finances/navigators/FinancesNavStack';
