@@ -22,13 +22,16 @@ Login                      |  View accounts            |  Add account           
 
 ## 🚀 How to use
 
-- Install packages with `yarn` or `npm install`.
+- Install packages with `yarn install` or `npm install` in the root directory of the project.
+- Then to clean the project execute the following
+  * Android: `cd android` followed by `./gradlew clean` followed by `./gradlew build` followed by `cd ..`
+  * iOS: `cd ios` followed by `pod install` followed by `cd ..`
+- Start the local bundler with `yarn start` or `npm start --reset-cache`
+- Open a new terminal and run the following to start up the app in an emulator
+  * Android: `yarn android` or `npm run android`
+  * iOS: `yarn ios` or `npm run ios`
+
   - If you have native iOS code run `npx pod-install`
-- Run `npm start --reset-cache`. This will start the bundler.
-- Open the project in a React runtime to try it:
-  - iOS: [Client iOS](https://itunes.apple.com/app/apple-store/id982107779)
-  - Android: [Client Android](https://play.google.com/store/apps/details?id=host.exp.exponent&referrer=blankexample)
-  - Web: Any web browser
 
 ## 📝 Notes
 

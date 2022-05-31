@@ -59,14 +59,14 @@ export function EsgProfilingScreen({navigation}) {
     currentStepIndicatorSize: 20,
     separatorStrokeWidth: 2,
     currentStepStrokeWidth: 4,
-    stepStrokeCurrentColor: theme.PRIMARY_BLUE,
+    stepStrokeCurrentColor: theme.BLUE_EARTH,
     stepStrokeWidth: 4,
     separatorStrokeFinishedWidth: 4,
-    stepStrokeFinishedColor: theme.PRIMARY_BLUE,
+    stepStrokeFinishedColor: theme.BLUE_EARTH,
     stepStrokeUnFinishedColor: STEPPER_GRAY,
-    separatorFinishedColor: theme.PRIMARY_BLUE,
+    separatorFinishedColor: theme.BLUE_EARTH,
     separatorUnFinishedColor: STEPPER_GRAY,
-    stepIndicatorFinishedColor: theme.PRIMARY_BLUE,
+    stepIndicatorFinishedColor: theme.BLUE_EARTH,
     stepIndicatorUnFinishedColor: WHITE,
     stepIndicatorCurrentColor: WHITE,
     stepIndicatorLabelFontSize: 13,
@@ -76,7 +76,7 @@ export function EsgProfilingScreen({navigation}) {
     stepIndicatorLabelUnFinishedColor: STEPPER_GRAY,
     labelColor: theme.PRIMARY_BACKGROUND_COLOR,
     labelSize: 12,
-    currentStepLabelColor: theme.PRIMARY_BLUE,
+    currentStepLabelColor: theme.BLUE_EARTH,
   };
   const flatListRef = useRef();
   const [allAnswers, setAllAnswers] = useState(getAllESGProfileAnswer());
@@ -487,7 +487,7 @@ export function EsgProfilingScreen({navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'done',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.PRIMARY_BLUE,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.BLUE_EARTH,
       size: stepStatus === 'finished' || stepStatus === 'current' ? 8 : 0,
     };
 
@@ -642,7 +642,7 @@ const getStyles = theme =>
       flex: 1,
       borderRadius: 8,
       alignItems: 'center',
-      backgroundColor: theme.PRIMARY_BLUE,
+      backgroundColor: theme.BLUE_EARTH,
       padding: wp('3.5%'),
       marginVertical: hp('1.8%'),
     },
