@@ -176,14 +176,14 @@ export function RiskProfilingScreen({route, navigation}) {
     currentStepIndicatorSize: 20,
     separatorStrokeWidth: 2,
     currentStepStrokeWidth: 4,
-    stepStrokeCurrentColor: theme.PRIMARY_YELLOW,
+    stepStrokeCurrentColor: theme.YELLOW_VENUS,
     stepStrokeWidth: 4,
     separatorStrokeFinishedWidth: 4,
-    stepStrokeFinishedColor: theme.PRIMARY_YELLOW,
+    stepStrokeFinishedColor: theme.YELLOW_VENUS,
     stepStrokeUnFinishedColor: STEPPER_GRAY,
-    separatorFinishedColor: theme.PRIMARY_YELLOW,
+    separatorFinishedColor: theme.YELLOW_VENUS,
     separatorUnFinishedColor: STEPPER_GRAY,
-    stepIndicatorFinishedColor: theme.PRIMARY_YELLOW,
+    stepIndicatorFinishedColor: theme.YELLOW_VENUS,
     stepIndicatorUnFinishedColor: WHITE,
     stepIndicatorCurrentColor: WHITE,
     stepIndicatorLabelFontSize: 13,
@@ -193,7 +193,7 @@ export function RiskProfilingScreen({route, navigation}) {
     stepIndicatorLabelUnFinishedColor: STEPPER_GRAY,
     labelColor: theme.PRIMARY_BACKGROUND_COLOR,
     labelSize: 12,
-    currentStepLabelColor: theme.PRIMARY_YELLOW,
+    currentStepLabelColor: theme.YELLOW_VENUS,
   };
   const flatListRef = useRef();
   const listArray = [1, 2, 3, 4, 5, 6, 7];
@@ -540,7 +540,7 @@ export function RiskProfilingScreen({route, navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'done',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.PRIMARY_YELLOW,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.YELLOW_VENUS,
       size: stepStatus === 'finished' || stepStatus === 'current' ? 8 : 0,
     };
 
@@ -726,7 +726,7 @@ const getStyles = theme =>
       flex: 1,
       borderRadius: 8,
       alignItems: 'center',
-      backgroundColor: theme.PRIMARY_YELLOW,
+      backgroundColor: theme.YELLOW_VENUS,
       padding: wp('3.5%'),
       marginVertical: hp('1.8%'),
     },

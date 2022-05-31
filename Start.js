@@ -4,6 +4,9 @@ import {applyMiddleware, combineReducers, createStore} from 'redux';
 import thunk from 'redux-thunk';
 import App from './App';
 import {ThemeReducer} from './src/main/util/theme/ThemeReducer';
+import Icon from 'react-native-vector-icons/dist/FontAwesome';
+
+Icon.loadFont();
 
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in the Expo client or in a native build,
