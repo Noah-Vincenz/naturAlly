@@ -1,0 +1,684 @@
+import React, {useEffect, useRef, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {
+  FlatList,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  ScrollView,
+} from 'react-native';
+import Icon from 'react-native-vector-icons/dist/FontAwesome';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import StepIndicator from 'react-native-step-indicator';
+import {Row, Rows, Table} from 'react-native-table-component';
+import {useSelector} from 'react-redux';
+import {
+  getAllProfileAnswer,
+  insertProfileAnswer,
+  insertRiskProfileAnswer,
+} from '../../database/DatabaseConfig';
+import {
+  RadioButtonWithTextNew,
+  TableRadioButton,
+} from '../../model/RadioButtons';
+import {
+  FONT_SIZE_SMALL,
+  FONT_SIZE_SMALL_12,
+  FONT_SIZE_SMALL_15,
+} from '../../resources/styles/typography';
+import {
+  questionFiveOptions,
+  questionFourOptions,
+  questionOneOptions,
+  questionThreeOptions,
+  questionTwoOptions,
+} from './util/CompletProfileQuestionsData';
+import {
+  WHITE,
+  STEPPER_GRAY,
+  PRIMARY_ORANGE_DARK,
+} from 'resources/styles/colours';
+import {MyAppBar} from '../../components/MyAppBar';
+
+// create a component
+export function CompleteProfileQueAnsScreen({route, navigation}) {
+  const [questionOnePoints, setQuestionOnePoints] = useState(null);
+  const [questionOneOptionsList, setQuestionOneOptionsList] =
+    useState(questionOneOptions);
+  const [questionTwoPoints, setQuestionTwoPoints] = useState(null);
+  const [questionTwoOptionsList, setQuestionTwoOptionsList] =
+    useState(questionTwoOptions);
+  const [questionThreePoints, setQuestionThreePoints] = useState(null);
+  const [questionThreeOptionsList, setQuestionThreeOptionsList] =
+    useState(questionThreeOptions);
+  const [questionFourPoints, setQuestionFourPoints] = useState(null);
+  const [questionFourOptionsList, setQuestionFourOptionsList] =
+    useState(questionFourOptions);
+  const [questionFivePoints, setQuestionFivePoints] = useState(null);
+  const [questionFiveOptionsList, setQuestionFiveOptionsList] =
+    useState(questionFiveOptions);
+  const [doneDisabled, setDoneDisabled] = useState(true);
+  const [timeHorizonScore, setTimeHorizonScore] = useState(null);
+  const {t} = useTranslation();
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  const tableHead = [
+    'Selection',
+    'Average Annual Return',
+    'Best-case',
+    'Worst-case',
+  ];
+
+  const [stepperCurrentIndex, setStepperCurrentIndex] = useState(0);
+  const customStyles = {
+    stepIndicatorSize: 20,
+    currentStepIndicatorSize: 20,
+    separatorStrokeWidth: 2,
+    currentStepStrokeWidth: 2,
+    stepStrokeCurrentColor: theme.PRIMARY_BUTTON_COLOR,
+    stepStrokeWidth: 2,
+    separatorStrokeFinishedWidth: 4,
+    stepStrokeFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    stepStrokeUnFinishedColor: STEPPER_GRAY,
+    separatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    separatorUnFinishedColor: STEPPER_GRAY,
+    stepIndicatorFinishedColor: theme.PRIMARY_BUTTON_COLOR,
+    stepIndicatorUnFinishedColor: WHITE,
+    stepIndicatorCurrentColor: WHITE,
+    stepIndicatorLabelFontSize: 13,
+    currentStepIndicatorLabelFontSize: 15,
+    stepIndicatorLabelCurrentColor: 'aqua',
+    stepIndicatorLabelFinishedColor: WHITE,
+    stepIndicatorLabelUnFinishedColor: STEPPER_GRAY,
+    labelColor: theme.PRIMARY_BACKGROUND_COLOR,
+    labelSize: 12,
+    currentStepLabelColor: theme.PRIMARY_BUTTON_COLOR,
+  };
+  const flatListRef = useRef();
+  const listArray = [1, 2, 3, 4, 5];
+  const question4Array = [1, 2, 3, 4, 5];
+  const question5Array = [1, 2, 3, 4, 5];
+  const [allAnswers, setAllAnswers] = useState(getAllProfileAnswer());
+
+  const setupInsertData = ({questionId, item}) => {
+    const profileAnswerObject = {
+      id: questionId,
+      questionNumber: questionId,
+      optionId: item.id,
+      optionName: item.name,
+      points: item.points,
+    };
+    try {
+      insertProfileAnswer(profileAnswerObject);
+    } catch (error) {
+      console.error(`${error}`);
+    }
+  };
+
+  const callFetchSavedAnswers = async () => {
+    let data = getAllProfileAnswer();
+    if (data) {
+      setAllAnswers(data);
+      setUpAnswersOfAllQuestions();
+    }
+  };
+
+  const setUpAnswersOfAllQuestions = () => {
+    for (let i = 0; i < allAnswers.length; i++) {
+      const element = allAnswers[i];
+      checkAndUpdateDataOfRadioList(element);
+    }
+  };
+
+  const checkAndUpdateDataOfRadioList = element => {
+    if (element.questionNumber === 1) {
+      let updateStateOne = updateOptionsState(questionOneOptionsList, element);
+      setQuestionOneOptionsList(updateStateOne);
+      setQuestionOnePoints(element.points);
+    } else if (element.questionNumber === 2) {
+      let updateStateTwo = updateOptionsState(questionTwoOptionsList, element);
+      setQuestionTwoOptionsList(updateStateTwo);
+      setQuestionTwoPoints(element.points);
+    } else if (element.questionNumber === 3) {
+      let updateStateThree = updateOptionsState(
+        questionThreeOptionsList,
+        element,
+      );
+      setQuestionThreeOptionsList(updateStateThree);
+      setQuestionThreePoints(element.points);
+    } else if (element.questionNumber === 4) {
+      let index = lastDigit(element.questionNumber);
+      let updateStateFour = updateMultipleOptionsState(
+        questionFourOptionsList,
+        element,
+        index - 1,
+      );
+      setQuestionFourOptionsList(updateStateFour);
+    } else if (element.questionNumber === 5) {
+      let updateStateFive = updateOptionsState(
+        questionFiveOptionsList,
+        element,
+      );
+      setQuestionFiveOptionsList(updateStateFive);
+    }
+  };
+  function lastDigit(n) {
+    // return the last digit
+    return n % 10;
+  }
+
+  const updateMultipleOptionsState = (list, item, index) => {
+    console.log(item, list[index], index);
+    let updatedState = list[index].map(it =>
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    );
+    list[index] = updatedState;
+    return list;
+  };
+  const updateOptionsState = (optionList, element) => {
+    return optionList.map(it =>
+      it.id === element.optionId
+        ? {...it, selected: true}
+        : {...it, selected: false},
+    );
+  };
+
+  const onRadioBtnClick = (item, list, setList, setPoints) => {
+    let updatedState = list.map(it =>
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    );
+    setList(updatedState);
+    setPoints(item.points);
+  };
+
+  const onMultipleListRadioBtnClick = (
+    item,
+    list,
+    setList,
+    setPoints,
+    index,
+  ) => {
+    console.log(item, list[index], index);
+    let updatedState = list[index].map(it =>
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    );
+    list[index] = updatedState;
+    setList(list);
+    setPoints(item.id);
+  };
+
+  // updating state is done asynchronously
+  // this function gets triggered whenever one of the dependencies in the square brackets gets changed
+  useEffect(() => {
+    callFetchSavedAnswers();
+    setDoneDisabled(
+      questionOnePoints == null ||
+        questionTwoPoints == null ||
+        questionThreePoints == null ||
+        questionFourPoints == null ||
+        questionFivePoints == null,
+    );
+
+    if (questionOnePoints != null && questionTwoPoints != null) {
+      setTimeHorizonScore(questionOnePoints + questionTwoPoints);
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    questionOnePoints,
+    questionTwoPoints,
+    questionThreePoints,
+    questionFourPoints,
+    questionFivePoints,
+  ]);
+
+  const setFlatListOfQuestions = item => {
+    if (item === 4) {
+      return question4Array.map(subItem => (
+        <View key={subItem}>
+          <Text style={styles.questionTextStyle}>
+            {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
+          </Text>
+
+          {questionFourOptionsList[subItem - 1] === undefined ? (
+            <View />
+          ) : (
+            <View style={styles.modalContainer}>
+              {questionFourOptionsList[subItem - 1].map((optionItem, index) => (
+                <View>
+                  {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+
+                  <RadioButtonWithTextNew
+                    onPress={() => {
+                      onMultipleListRadioBtnClick(
+                        optionItem,
+                        questionFourOptionsList,
+                        setQuestionFourOptionsList,
+                        setQuestionFourPoints,
+                        subItem - 1,
+                      );
+                      let qID = `${item}${subItem}`;
+                      let intQId = parseInt(qID);
+                      setupInsertData({questionId: intQId, item: optionItem});
+                    }}
+                    selected={optionItem.selected}
+                    key={optionItem.id}>
+                    {t(
+                      `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
+                    )}
+                  </RadioButtonWithTextNew>
+                </View>
+              ))}
+            </View>
+          )}
+        </View>
+      ));
+    } else if (item === 5) {
+      return question5Array.map(subItem => (
+        <View key={subItem}>
+          <Text style={styles.questionTextStyle}>
+            {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
+          </Text>
+
+          {questionFiveOptionsList[subItem - 1] === undefined ? (
+            <View />
+          ) : (
+            <View style={styles.modalContainer}>
+              {questionFiveOptionsList[subItem - 1].map((optionItem, index) => (
+                <View>
+                  {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+
+                  <RadioButtonWithTextNew
+                    onPress={() => {
+                      onMultipleListRadioBtnClick(
+                        optionItem,
+                        questionFiveOptionsList,
+                        setQuestionFiveOptionsList,
+                        setQuestionFivePoints,
+                        subItem - 1,
+                      );
+                      let qID = `${item}${subItem}`;
+                      let intQId = parseInt(qID);
+                      setupInsertData({questionId: intQId, item: optionItem});
+                    }}
+                    selected={optionItem.selected}
+                    key={optionItem.id}>
+                    {t(
+                      `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
+                    )}
+                  </RadioButtonWithTextNew>
+                </View>
+              ))}
+            </View>
+          )}
+        </View>
+      ));
+    } else {
+      return <View />;
+    }
+  };
+
+  const renderItem = ({item}) => {
+    return (
+      <ScrollView>
+        <View style={styles.questionsContainer}>
+          {item === 4 || item === 5 ? (
+            setFlatListOfQuestions(item)
+          ) : (
+            <>
+              {renderTitle(item)}
+              <View style={styles.modalContainer}>
+                {renderOptionsList(item)}
+              </View>
+            </>
+          )}
+        </View>
+      </ScrollView>
+    );
+  };
+
+  const renderOptionsList = optionItem => {
+    switch (optionItem) {
+      case 1:
+        return questionOneOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionOneOptionsList,
+                  setQuestionOneOptionsList,
+                  setQuestionOnePoints,
+                );
+                setupInsertData({questionId: 1, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.CompleteProfile.Question1.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
+        ));
+      case 2:
+        return questionTwoOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionTwoOptionsList,
+                  setQuestionTwoOptionsList,
+                  setQuestionTwoPoints,
+                );
+                setupInsertData({questionId: 2, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.CompleteProfile.Question2.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
+        ));
+      case 3:
+        return questionThreeOptionsList.map((item, index) => (
+          <View>
+            {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
+
+            <RadioButtonWithTextNew
+              onPress={() => {
+                onRadioBtnClick(
+                  item,
+                  questionThreeOptionsList,
+                  setQuestionThreeOptionsList,
+                  setQuestionThreePoints,
+                );
+                setupInsertData({questionId: 3, item: item});
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.CompleteProfile.Question3.${item.name}`)}
+            </RadioButtonWithTextNew>
+          </View>
+        ));
+      case 4:
+        return <View />;
+      case 5:
+        return <View />;
+
+      default:
+        return <View />;
+    }
+  };
+  const renderTitle = item => {
+    if (item === 4 || item === 5) {
+      return <View />;
+    } else {
+      const key = `Profile.CompleteProfile.Question${item}.q`;
+
+      return <Text style={styles.questionTextStyle}>{t(key)}</Text>;
+    }
+  };
+
+  const setUpSubTitle = index => {
+    switch (index) {
+      case 0:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t('Profile.CompleteProfile.education_qualification')}
+          </Text>
+        );
+      case 1:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t('Profile.CompleteProfile.professional_experience')}
+          </Text>
+        );
+      case 2:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t('Profile.CompleteProfile.experience_with_investment_services')}
+          </Text>
+        );
+      case 3:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t(
+              'Profile.CompleteProfile.experience_with_securities_investments',
+            )}
+          </Text>
+        );
+      case 4:
+        return (
+          <Text style={styles.subHeaderTextStyle}>
+            {t('Profile.CompleteProfile.knowledge_with_securities_investments')}
+          </Text>
+        );
+
+      default:
+        return <View />;
+    }
+  };
+  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
+    if (changed && changed.length > 0) {
+      setStepperCurrentIndex(changed[0].index);
+    }
+  });
+
+  const viewabilityConfig = {
+    viewAreaCoveragePercentThreshold: 50,
+    waitForInteraction: false,
+  };
+
+  const scrollFlatListToPosition = position => {
+    setStepperCurrentIndex(position);
+    if (flatListRef.current) {
+      flatListRef.current.scrollToIndex({animated: true, index: position});
+    }
+  };
+
+  const getStepIndicatorIconConfig = ({position, stepStatus}) => {
+    const iconConfig = {
+      name: 'done',
+      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      size: 15,
+    };
+
+    return iconConfig;
+  };
+
+  const renderStepIndicator = (params: any) => (
+    <Icon {...getStepIndicatorIconConfig(params)} />
+  );
+
+  return (
+    <SafeAreaView style={{flex: 1}}>
+      <View style={styles.container}>
+        <MyAppBar
+          imageLeftStyle={{width: wp('12%')}}
+          titleName={'naturAlly'}
+          leftImage={require('../../resources/img/ic-back.png')}
+          onLeftImagePress={() => navigation.goBack()}
+          rightFirstImage={require('../../resources/img/ic-chat.png')}
+        />
+        <View>
+          <View style={styles.subContainer}>
+            <Text style={styles.whiteTextStyle}>
+              {t('Profile.CompleteProfile.complete_your_profile')}
+            </Text>
+            {setUpSubTitle(stepperCurrentIndex)}
+            <View style={styles.stepperContainer}>
+              <StepIndicator
+                customStyles={customStyles}
+                // labels={labels}
+                renderStepIndicator={renderStepIndicator}
+                currentPosition={stepperCurrentIndex}
+                direction="horizontal"
+                stepCount={listArray.length}
+              />
+            </View>
+          </View>
+
+          <FlatList
+            ref={flatListRef}
+            style={styles.flatListStyle}
+            persistentScrollbar={true}
+            onViewableItemsChanged={onViewableItemsChanged.current}
+            viewabilityConfig={viewabilityConfig}
+            horizontal={true}
+            scrollEventThrottle={0}
+            pagingEnabled={true}
+            scrollEnabled={false}
+            data={listArray}
+            renderItem={renderItem}
+          />
+
+          <View style={styles.buttonContainer}>
+            {stepperCurrentIndex === 0 ? (
+              <View
+                style={[
+                  styles.nextButtonViewStyle,
+                  {backgroundColor: 'translucent'},
+                ]}
+              />
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex - 1);
+                }}
+                style={styles.backButtonViewStyle}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.Risk.backBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            {stepperCurrentIndex === listArray.length - 1 ? (
+              <TouchableOpacity
+                onPress={() => navigation.goBack()}
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.Risk.saveBTN')}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex + 1);
+                }}
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.Risk.nextBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const getStyles = theme =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+    },
+
+    noteText: {
+      fontSize: FONT_SIZE_SMALL_12,
+      marginBottom: hp('1%'),
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    tableBorder: {
+      borderWidth: wp('0.3%'),
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+    },
+    tableHead: {},
+    tableHeadText: {
+      fontSize: FONT_SIZE_SMALL_15,
+      alignSelf: 'center',
+      margin: wp('2%'),
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    tableRowText: {
+      fontSize: FONT_SIZE_SMALL,
+      alignSelf: 'center',
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    radioButton: {
+      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+    },
+
+    subContainer: {
+      padding: wp('3.5%'),
+    },
+    whiteTextStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL,
+      marginVertical: hp('0.5%'),
+    },
+    subHeaderTextStyle: {
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    modalContainer: {
+      borderRadius: 10,
+      borderColor: theme.SECONDARY_TEXT_COLOR,
+      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
+      padding: wp('1%'),
+    },
+    backButtonViewStyle: {
+      flex: 1,
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.LIGHT_BUTTON_COLOR,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
+    },
+    nextButtonViewStyle: {
+      flex: 1,
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.PRIMARY_BUTTON_COLOR,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
+    },
+    nextButtonTextStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      textTransform: 'uppercase',
+    },
+
+    questionTextStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      marginVertical: hp('0.8%'),
+      padding: wp('1.5%'),
+    },
+    buttonContainer: {
+      flexDirection: 'row',
+      width: wp('95%'),
+      alignSelf: 'center',
+    },
+    flatListStyle: {
+      marginHorizontal: wp('2%'),
+      height: hp('65%'),
+    },
+    stepperContainer: {
+      marginVertical: hp('1.8%'),
+      width: wp('95%'),
+    },
+    questionsContainer: {
+      width: wp('96%'),
+    },
+    lineStyle: {
+      alignSelf: 'center',
+      height: 2,
+      width: '96%',
+      backgroundColor: theme.RADIO_BUTTON_LINE_COLOR,
+    },
+  });

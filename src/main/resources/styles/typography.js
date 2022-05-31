@@ -1,4 +1,6 @@
-// font weight 
+import { normalize } from '../../util/StyleFont';
+
+// font weight
 export const FONT_WEIGHT_REGULAR = '400';
 export const FONT_WEIGHT_BOLD = '700';
 
@@ -10,3 +12,7 @@ export const FONT_SIZE_STANDARD_LARGE = 30;
 export const FONT_SIZE_STANDARD = 25;
 export const FONT_SIZE_STANDARD_SMALL = 20;
 export const FONT_SIZE_SMALL = 17;
+export const FONT_SIZE_SMALL_15 = 15;
+export const FONT_SIZE_SMALL_13 = 13;
+export const FONT_SIZE_SMALL_12 = 12;
+export const FONT_SIZE_SMALL_10 = 10;
