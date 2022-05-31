@@ -2,7 +2,7 @@ import {createStackNavigator} from '@react-navigation/stack';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
 import {StyleSheet, TouchableOpacity} from 'react-native';
-import {Icon} from 'react-native-elements';
+import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {ORANGE_RISK} from '../../../resources/styles/colours.js';
 import {
   FONT_SIZE_STANDARD_LARGE,

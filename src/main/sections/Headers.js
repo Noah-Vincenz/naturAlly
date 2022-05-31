@@ -1,7 +1,7 @@
 import {StackActions, useNavigation} from '@react-navigation/native';
 import React from 'react';
 import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {Icon} from 'react-native-elements';
+import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {useSelector} from 'react-redux';
 
 export const LeftHeader = () => {

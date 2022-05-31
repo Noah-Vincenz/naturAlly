@@ -1,15 +1,9 @@
 import React from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
 import {StyleSheet, TouchableOpacity} from 'react-native';
-import {ProfileScreen} from '../ProfileScreen.js';
 import {RiskProfilingScreen} from '../RiskProfilingScreen.js';
-import {
-  FONT_SIZE_STANDARD_LARGE,
-  FONT_SIZE_STANDARD_SMALL,
-} from '../../../resources/styles/typography.js';
-import {LeftHeaderBackOnly, MiddleHeader} from '../../../sections/Headers.js';
 import {RiskProfilingOutcomeScreen} from '../RiskProfilingOutcomeScreen.js';
-import {Icon} from 'react-native-elements';
+import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {ORANGE_RISK} from '../../../resources/styles/colours.js';
 import {useTranslation} from 'react-i18next';
 
