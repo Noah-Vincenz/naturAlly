@@ -15,7 +15,7 @@ export const PortfolioCustomPieChart = ({ data, colours, accessor, absolute }) =
     const theme = useSelector((state) => state.ThemeReducer.theme)
     const styles = getStyles(theme)
     const defaultColours = {
-        [categories.WOHLSTAND_GESUNDHEIT]: theme.PRIMARY_GREEN, // GREEN TARGETS
+        [categories.WOHLSTAND_GESUNDHEIT]: theme.GREEN_MERCURY, // GREEN TARGETS
         [categories.UMWELT_PLANET]: theme.GREEN_MERCURY, // GREEN PROFILE
         [categories.WASSER_MEER]: theme.BLUE_EARTH, // BLUE COMMUNICATION
         [categories.ERNAEHRUNG_LANDWIRTSCHAFT]: theme.BLUE_NEPTUNE, // BLUE DOCUMENTS
