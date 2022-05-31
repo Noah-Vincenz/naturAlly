@@ -42,7 +42,7 @@ import {
 } from 'resources/styles/typography';
 import {FONT_SIZE_STANDARD_SMALL} from '../resources/styles/typography';
 import {useTranslation} from 'react-i18next';
-import {Icon} from 'react-native-elements';
+import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {useSelector, useDispatch} from 'react-redux';
 import {switchTheme} from '../util/theme/ThemeAction';
 import {LightTheme, DarkTheme} from '../util/theme/Themes';

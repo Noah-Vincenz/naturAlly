@@ -1,14 +1,6 @@
 import {createStackNavigator} from '@react-navigation/stack';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
-import {StyleSheet, TouchableOpacity} from 'react-native';
-import {Icon} from 'react-native-elements';
-import {ORANGE_RISK} from '../../../resources/styles/colours.js';
-import {
-  FONT_SIZE_STANDARD_LARGE,
-  FONT_SIZE_STANDARD_SMALL,
-} from '../../../resources/styles/typography.js';
-import {LeftHeaderBackOnly, MiddleHeader} from '../../../sections/Headers.js';
 import {CompleteProfileQueAnsScreen} from '../CompleteProfileQueAnsScreen.js';
 import {ProfileScreen} from '../ProfileScreen.js';
 import {EsgProfilingNavStack} from './EsgProfilingNavStack.js';
