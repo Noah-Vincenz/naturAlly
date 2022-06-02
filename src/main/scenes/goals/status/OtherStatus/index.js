@@ -281,7 +281,7 @@ export function OtherStatus({ navigation, route }) {
                       sectionsCopy[section.index].overallValue = content.map(it => it.value).reduce((x, y) => x + y, 0);
                       setSections(sectionsCopy);
                     }}>
-                      <Text style={styles.removeAssetButtonText}>{t("Goals.Status.removeElement")}</Text>
+                      <Text style={styles.removeAssetButtonText}>{'REMOVE ELEMENT'}</Text>
                     </TouchableOpacity>
                 </View>
               </View>

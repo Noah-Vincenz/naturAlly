@@ -75,8 +75,7 @@ export const getStyles = (theme) => StyleSheet.create({
     sectionContent: {
     },
     statusView: {
-      backgroundColor:'#262626',
-      opacity:0.6,
+      backgroundColor:'#141414',
       paddingBottom:hp('2%')
     },
     selectedLabelStyle: {
@@ -163,16 +162,19 @@ export const getStyles = (theme) => StyleSheet.create({
     },
     addAssetButton: {
       width: '94%',
-      backgroundColor: theme.TERTIARY_TEXT_COLOR,
+      backgroundColor: PINK,
       padding: '3%',
       alignSelf:'center',
-      marginTop:hp('1%')
+      marginTop:hp('1%'),
+      borderRadius:wp('2%'),
+      height:hp('8%'),
+      justifyContent:'center'
     },
     addAssetButtonText: {
       alignSelf: 'center',
       fontSize: FONT_SIZE_SMALL,
-      color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO, 
     },
     assetBodyView: {
       borderColor: '#595959',
@@ -208,7 +210,7 @@ export const getStyles = (theme) => StyleSheet.create({
     removeAssetButtonText: {
       textAlign: 'center',
       fontSize: FONT_SIZE_SMALL,
-      color: theme.SECONDARY_TEXT_COLOR,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       
     },
