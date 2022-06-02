@@ -1,9 +1,8 @@
 import React, { useEffect, useState, useMemo, useReducer } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import { SignInScreen } from "./src/scenes/SignInScreen.js";
-import { SplashScreen } from "./src/main/scenes/SplashScreen.js";
-import { View, Alert, Button, Text, StatusBar } from "react-native";
+import { Splash } from "./src/main/scenes/Splash";
+import { View, Alert, Button, Text, StatusBar, LogBox } from "react-native";
 import { MyContext } from "./src/main/util/Context";
 
 import { BanksApiUtils } from "./src/util/BanksApiUtils.js";
@@ -57,7 +56,7 @@ import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
 
 
-
+LogBox.ignoreAllLogs()
 
 const Stack = createStackNavigator();
 const moment = require("moment");
@@ -303,21 +302,9 @@ export default App = () => {
       />
       <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator screenOptions={{headerShown: false}}>
-          {/*TODO: uncomment once BanksAPI access is reenabled*/}
-          {state.isLoading || fontsLoading || themeLoading ? (
-            <Stack.Screen name="Splash Screen" component={SplashScreen} />
-          ) : state.userToken ==
-            null /*|| hasExpired(state.userToken.validTo)*/ ? ( // No token found or token has expired, user is not signed in TODO: Token is expired not working right now
-            /* <Stack.Screen
-            name="Sign In"
-            component={SignInScreen}
-            options={{
-              title: '',
-              headerBackTitle: 'null',
-              headerBackTitleVisible: false,
-              animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
-            }}
-          />*/
+         {/* {state.isLoading || fontsLoading || themeLoading ? (
+            <Stack.Screen name="Splash Screen" component={Splash} />
+          ) : state.userToken == null  ? ( 
             <Stack.Screen
               name="LandingNavStack"
               component={LandingNavStack}
@@ -327,10 +314,9 @@ export default App = () => {
                 headerBackTitleVisible: false,
               }}
             />
-          ) : (
-            // User is signed in */}
+          ) : ( */}
             <Stack.Screen name="Main Tabs" component={MyDrawer} />
-          )}
+          {/* )}  */}
         </Stack.Navigator>
       </NavigationContainer>
     </MyContext.Provider>

@@ -1,28 +1,14 @@
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
-import {ActivityIndicator, Image, StyleSheet, Text, View} from 'react-native';
-import {useSelector} from 'react-redux';
-import {ProfileBar5, ProfileBar7} from '../../model/ProfileBars';
-import {
-  FONT_SIZE_STANDARD_LARGE,
-  FONT_SIZE_STANDARD_SMALL,
-} from '../../resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {getSymbolUrl} from './util/CalculationUtil';
-import {
-  isConservative,
-  isModerate,
-  isModeratelyAggressive,
-  isModeratelyConservative,
-  isSrri0,
-  isSrri1,
-  isSrri2,
-  isSrri3,
-  isSrri4,
-  isSrri5,
-} from './util/RiskProfilingCalculation';
-export function RiskProfilingOutcomeScreen({route, navigation}) {
-  const {timeHorizonScore, riskToleranceScore} = route.params;
+import React, { useEffect, useState, useReducer } from 'react';
+import { StyleSheet, Text, View, ActivityIndicator, Image } from 'react-native';
+import { ProfileBar5, ProfileBar7 } from '../../model/ProfileBars';
+import { BLUE_COMMUNICATION, BLUE_COMMUNICATION_DARK, DARK_BACKGROUND, GOLD_IMPACT, GOLD_IMPACT_DARK, GREEN_PROFILE, GREEN_PROFILE_DARK, GREEN_TARGETS, GREEN_TARGETS_DARK, GREY_MEDIUM, ORANGE_RISK, ORANGE_RISK_DARK, ORANGE_RISK_NEXT_TO_SELECTED, ORANGE_RISK_UNSELECTED, RED_FINANCE, YELLOW_SCORE, YELLOW_SCORE_DARK } from '../../resources/styles/colours';
+import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
+import { removeAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { isConservative, isModerate, isModeratelyAggressive, isModeratelyConservative, isSrri0, isSrri1, isSrri2, isSrri3, isSrri4, isSrri5 } from './util/RiskProfilingCalculation';
+import { useTranslation } from 'react-i18next';
+import { useSelector,useDispatch } from 'react-redux';
+export function RiskProfilingOutcomeScreen({ route, navigation }) {
+  const { timeHorizonScore, riskToleranceScore } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
   const [riskOneColourTone, setRiskOneColourTone] = useState(1);
@@ -38,15 +24,14 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
   const [srriFiveColourTone, setSrriFiveColourTone] = useState(1);
   const [srriSixColourTone, setSrriSixColourTone] = useState(1);
   const [symbol, setSymbol] = useState(null);
-  const {t} = useTranslation();
-  const theme = useSelector(state => state.ThemeReducer.theme);
-  const styles = getStyles(theme);
+  const { t } = useTranslation();
+  const theme = useSelector((state) => state.ThemeReducer.theme)
+  const styles = getStyles(theme)
 
   console.log(`timeHorizonScore = ${timeHorizonScore}`);
   console.log(`riskToleranceScore = ${riskToleranceScore}`);
-
+  
   useEffect(() => {
-    setAsyncStorage('riskProfilingScore', timeHorizonScore + '');
     if (isConservative(timeHorizonScore, riskToleranceScore)) {
       setRiskOneColourTone(1);
       setRiskTwoColourTone(2);
@@ -54,9 +39,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setRiskFourColourTone(3);
       setRiskFiveColourTone(3);
       setInvestorProfile(1);
-      setSymbol(
-        require('resources/img/formen/risiko/dreieck-originalorange.png'),
-      );
+      setSymbol(require('resources/img/formen/risiko/dreieck-originalorange.png'));
     } else if (isModeratelyConservative(timeHorizonScore, riskToleranceScore)) {
       setRiskOneColourTone(2);
       setRiskTwoColourTone(1);
@@ -64,9 +47,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setRiskFourColourTone(3);
       setRiskFiveColourTone(3);
       setInvestorProfile(2);
-      setSymbol(
-        require('resources/img/formen/risiko/kreis-originalorange.png'),
-      );
+      setSymbol(require('resources/img/formen/risiko/kreis-originalorange.png'));
     } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
       setRiskOneColourTone(3);
       setRiskTwoColourTone(2);
@@ -74,29 +55,23 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setRiskFourColourTone(2);
       setRiskFiveColourTone(3);
       setInvestorProfile(3);
-      setSymbol(
-        require('resources/img/formen/risiko/parallelogramm-originalorange.png'),
-      );
-    } else if (isModeratelyAggressive(timeHorizonScore, riskToleranceScore)) {
+      setSymbol(require('resources/img/formen/risiko/parallelogramm-originalorange.png'));
+    } else if (isModeratelyAggressive(timeHorizonScore, riskToleranceScore)) { 
       setRiskOneColourTone(3);
       setRiskTwoColourTone(3);
       setRiskThreeColourTone(2);
       setRiskFourColourTone(1);
       setRiskFiveColourTone(2);
       setInvestorProfile(4);
-      setSymbol(
-        require('resources/img/formen/risiko/quadrat-originalorange.png'),
-      );
-    } else {
+      setSymbol(require('resources/img/formen/risiko/quadrat-originalorange.png'));
+    } else { 
       setRiskOneColourTone(3);
       setRiskTwoColourTone(3);
       setRiskThreeColourTone(3);
       setRiskFourColourTone(2);
       setRiskFiveColourTone(1);
       setInvestorProfile(5);
-      setSymbol(
-        require('resources/img/formen/risiko/rechtwinkel-dreieck-originalorange.png'),
-      );
+      setSymbol(require('resources/img/formen/risiko/rechtwinkel-dreieck-originalorange.png'));
     }
     if (isSrri0(timeHorizonScore, riskToleranceScore)) {
       setSrriZeroColourTone(1);
@@ -125,7 +100,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setSrriFiveColourTone(3);
       setSrriSixColourTone(3);
       setSrriProfile(2);
-    } else if (isSrri3(timeHorizonScore, riskToleranceScore)) {
+    } else if (isSrri3(timeHorizonScore, riskToleranceScore)) { 
       setSrriZeroColourTone(3);
       setSrriOneColourTone(3);
       setSrriTwoColourTone(2);
@@ -134,7 +109,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setSrriFiveColourTone(3);
       setSrriSixColourTone(3);
       setSrriProfile(3);
-    } else if (isSrri4(timeHorizonScore, riskToleranceScore)) {
+    } else if (isSrri4(timeHorizonScore, riskToleranceScore)) { 
       setSrriZeroColourTone(3);
       setSrriOneColourTone(3);
       setSrriTwoColourTone(3);
@@ -143,7 +118,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setSrriFiveColourTone(2);
       setSrriSixColourTone(3);
       setSrriProfile(4);
-    } else if (isSrri5(timeHorizonScore, riskToleranceScore)) {
+     } else if (isSrri5(timeHorizonScore, riskToleranceScore)) { 
       setSrriZeroColourTone(3);
       setSrriOneColourTone(3);
       setSrriTwoColourTone(3);
@@ -152,7 +127,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setSrriFiveColourTone(1);
       setSrriSixColourTone(2);
       setSrriProfile(5);
-    } else {
+    } else { 
       setSrriZeroColourTone(3);
       setSrriOneColourTone(3);
       setSrriTwoColourTone(3);
@@ -162,76 +137,60 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setSrriSixColourTone(1);
       setSrriProfile(6);
     }
-    console.log('@@investorProfile', investorProfile);
-    setAsyncStorage('investorProfile', investorProfile).then(_ => {
-      console.log('@@srriProfile', srriProfile);
-      setAsyncStorage('srriProfile', srriProfile).then(_ => {
-        getAsyncStorage('esgProfile').then(esgProfileFromStorage => {
-          setSymbol(getSymbolUrl(investorProfile, esgProfileFromStorage)).then(
-            _ => {
-              return;
-            },
-          );
+    setAsyncStorage('investorProfile', investorProfile)
+    .then(_ => {
+      setAsyncStorage('srriProfile', srriProfile)
+      .then(_ => {
+        getAsyncStorage('esgProfile')
+        .then((esgProfileFromStorage) => {
+          setSymbol(getSymbolUrl(investorProfile, esgProfileFromStorage))
+          .then(_ => {
+            return;
+          });
         });
       });
     });
-  }, [timeHorizonScore, riskToleranceScore, investorProfile, srriProfile]);
+  });
+  
+  const getDescription = (profile) => {
+    if (profile == 1) return t("Profile.Risk.RiskOut.ProfileTypes.t1")//'For investors who seek current income and stability and are less concerned about growth.';
+    else if (profile == 2) return t("Profile.Risk.RiskOut.ProfileTypes.t2")//'For investors who seek current income and stability, with modest potential for increase in the value of their investments.';
+    else if (profile == 3) return t("Profile.Risk.RiskOut.ProfileTypes.t3")//'For long-term investors who don’t need current income and want some growth potential. Likely to entail some fluctuations in value, but presents less volatility than the overall equity market.';
+    else if (profile == 4) return t("Profile.Risk.RiskOut.ProfileTypes.t4")//'For long-term investors who want good growth potential and don’t need current income. Entails a fair amount of volatility, but not as much as a portfolio invested exclusively in equities.';
+    else return t("Profile.Risk.RiskOut.ProfileTypes.t5")//'For long-term investors who want high growth potential and don’t need current income. May entail substantial year-to-year volatility in value in exchange for potentially high long-term returns.';
+  }
 
-  const getDescription = profile => {
-    if (profile == 1) return t('Profile.Risk.RiskOut.ProfileTypes.t1');
-    //'For investors who seek current income and stability and are less concerned about growth.';
-    else if (profile == 2) return t('Profile.Risk.RiskOut.ProfileTypes.t2');
-    //'For investors who seek current income and stability, with modest potential for increase in the value of their investments.';
-    else if (profile == 3) return t('Profile.Risk.RiskOut.ProfileTypes.t3');
-    //'For long-term investors who don’t need current income and want some growth potential. Likely to entail some fluctuations in value, but presents less volatility than the overall equity market.';
-    else if (profile == 4) return t('Profile.Risk.RiskOut.ProfileTypes.t4');
-    //'For long-term investors who want good growth potential and don’t need current income. Entails a fair amount of volatility, but not as much as a portfolio invested exclusively in equities.';
-    else return t('Profile.Risk.RiskOut.ProfileTypes.t5'); //'For long-term investors who want high growth potential and don’t need current income. May entail substantial year-to-year volatility in value in exchange for potentially high long-term returns.';
-  };
-
-  const getRiskProfileName = number => {
-    if (number == 1)
-      return t('Profile.Risk.RiskOut.ProfileTypes.n1'); //'Conservative';
-    else if (number == 2) return t('Profile.Risk.RiskOut.ProfileTypes.n2');
-    //'Moderatively Conservative';
-    else if (number == 3)
-      return t('Profile.Risk.RiskOut.ProfileTypes.n3'); //'Moderate';
-    else if (number == 4) return t('Profile.Risk.RiskOut.ProfileTypes.n4');
-    //'Moderately Aggressive';
-    else return t('Profile.Risk.RiskOut.ProfileTypes.n5'); //'Aggressive';
-  };
+  const getRiskProfileName = (number) => {
+    if (number == 1) return t("Profile.Risk.RiskOut.ProfileTypes.n1")//'Conservative';
+    else if (number == 2) return t("Profile.Risk.RiskOut.ProfileTypes.n2")//'Moderatively Conservative';
+    else if (number == 3) return t("Profile.Risk.RiskOut.ProfileTypes.n3")//'Moderate';
+    else if (number == 4) return t("Profile.Risk.RiskOut.ProfileTypes.n4")//'Moderately Aggressive';
+    else return t("Profile.Risk.RiskOut.ProfileTypes.n5")//'Aggressive';
+  }
 
   return (
     <View style={styles.container}>
-      {investorProfile == null ? (
-        <ActivityIndicator size="large" style={styles.activityIndicator} />
-      ) : (
+      {investorProfile == null ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
         <View style={styles.outerView}>
-          <Text style={styles.textStyle}>
-            {t('Profile.Risk.RiskOut.successMSG')}
-          </Text>
-          <View style={styles.symbolPictureContainer}>
-            <Image source={symbol} style={styles.symbolPictureImg} />
+          <Text style={styles.textStyle}>{t("Profile.Risk.RiskOut.successMSG")}</Text>
+          <View style={styles.symbolPictureContainer}> 
+            <Image
+              source={symbol}
+              style={styles.symbolPictureImg}
+            />
           </View>
-          <Text style={styles.textHeaderNameStyle}>
-            {t('Profile.riskProfile')}
-          </Text>
-          <Text style={styles.textHeaderRiskProfileValueStyle}>
-            {investorProfile} - {getRiskProfileName(investorProfile)}
-          </Text>
+          <Text style={styles.textHeaderNameStyle}>{t("Profile.riskProfile")}</Text>
+          <Text style={styles.textHeaderRiskProfileValueStyle}>{investorProfile} - {getRiskProfileName(investorProfile)}</Text>
           <ProfileBar5
             oneColourTone={riskOneColourTone}
             twoColourTone={riskTwoColourTone}
             threeColourTone={riskThreeColourTone}
             fourColourTone={riskFourColourTone}
-            fiveColourTone={riskFiveColourTone}></ProfileBar5>
-          <Text style={styles.textDescriptionStyle}>
-            {getDescription(investorProfile)}
-          </Text>
+            fiveColourTone={riskFiveColourTone}
+          ></ProfileBar5>
+          <Text style={styles.textDescriptionStyle}>{getDescription(investorProfile)}</Text>
           <View style={styles.viewHeaderStyle}>
-            <Text style={styles.textHeaderNameStyle}>
-              {t('Profile.sRRIprofile')}
-            </Text>
+            <Text style={styles.textHeaderNameStyle}>{t("Profile.sRRIprofile")}</Text>
             <Text style={styles.textHeaderValueStyle}>{srriProfile}</Text>
           </View>
           <ProfileBar7
@@ -241,67 +200,65 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
             threeColourTone={srriThreeColourTone}
             fourColourTone={srriFourColourTone}
             fiveColourTone={srriFiveColourTone}
-            sixColourTone={srriSixColourTone}></ProfileBar7>
-          <Text style={styles.textDescriptionStyle}>
-            {getDescription(investorProfile)}
-          </Text>
+            sixColourTone={srriSixColourTone}
+          ></ProfileBar7>
+          <Text style={styles.textDescriptionStyle}>{getDescription(investorProfile)}</Text>
         </View>
       )}
     </View>
   );
-}
+};
 
-const getStyles = theme =>
-  StyleSheet.create({
-    container: {
-      flex: 1,
-      alignItems: 'center',
-      padding: '3%',
-      width: '100%',
-    },
-    outerView: {
-      width: '100%',
-    },
-    activityIndicator: {
-      marginTop: '5%',
-    },
-    symbolPictureContainer: {
-      backgroundColor: 'transparent',
-      height: '20%',
-    },
-    symbolPictureImg: {
-      flex: 1,
-      width: null,
-      height: null,
-      resizeMode: 'contain',
-    },
-    viewHeaderStyle: {
-      marginVertical: '3%',
-      flexDirection: 'row',
-    },
-    textHeaderNameStyle: {
-      fontSize: FONT_SIZE_STANDARD_LARGE,
-      color: theme.PRIMARY_TEXT_COLOR,
-    },
-    textHeaderValueStyle: {
-      marginLeft: '2%',
-      fontSize: FONT_SIZE_STANDARD_LARGE,
-      color: theme.PRIMARY_TEXT_COLOR,
-    },
-    textHeaderRiskProfileValueStyle: {
-      fontSize: FONT_SIZE_STANDARD_LARGE,
-      color: theme.PRIMARY_TEXT_COLOR,
-      marginBottom: '2%',
-    },
-    textStyle: {
-      paddingBottom: '2%',
-      color: theme.PRIMARY_TEXT_COLOR,
-      fontSize: FONT_SIZE_STANDARD_SMALL,
-    },
-    textDescriptionStyle: {
-      paddingVertical: '3%',
-      color: theme.PRIMARY_TEXT_COLOR,
-      fontSize: FONT_SIZE_STANDARD_SMALL,
-      textAlign: 'justify',
-    },
-  });
+const getStyles=(theme) => StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    padding: '3%',
+    width: '100%'
+  },
+  outerView: {
+    width: '100%'
+  },
+  activityIndicator: {
+    marginTop: '5%'
+  },
+  symbolPictureContainer: {
+    backgroundColor: 'transparent',
+    height: '20%',
+  },
+  symbolPictureImg: {
+    flex: 1,
+    width: null,
+    height: null,
+    resizeMode: 'contain',
+  },
+  viewHeaderStyle: {
+    marginVertical: '3%',
+    flexDirection: 'row'
+  },
+  textHeaderNameStyle: {
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: theme.PRIMARY_TEXT_COLOR
+  },
+  textHeaderValueStyle: {
+    marginLeft: '2%',
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: theme.PRIMARY_TEXT_COLOR
+  },
+  textHeaderRiskProfileValueStyle: {
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    color: theme.PRIMARY_TEXT_COLOR,
+    marginBottom: '2%'
+  },
+  textStyle: {
+    paddingBottom: '2%',
+    color: theme.PRIMARY_TEXT_COLOR,
+    fontSize: FONT_SIZE_STANDARD_SMALL
+  },
+  textDescriptionStyle: {
+    paddingVertical: '3%',
+    color: theme.PRIMARY_TEXT_COLOR,
+    fontSize: FONT_SIZE_STANDARD_SMALL,
+    textAlign: 'justify'
+  }
+});

@@ -12,6 +12,7 @@
   "Impact": {
     "header": "Has to be added"
   },
+ 
   "Goals": {
     "header": "Goals",
     "Screens": {
@@ -22,7 +23,6 @@
       "Property": "Property",
       "Pension": "Pension"
     },
-    "additionalGoals": "Additional Goals",
     "noActiveGoals": "No active goals",
     "initialExplanationNoGoals": "Dear user, you have not created any goals yet. Create your first goals here in order to achieve greater financial security for your future.",
     "yourActiveGoals": "Your active goals",
@@ -63,7 +63,6 @@
     "realEstateMeasure": "Real Estate Measure",
     "equity": "Equity",
     "pensionStart": "Pension Start",
-    "pensionValuePrediction": "Pension Value Prediction",
     "Status": {
       "propertyCapitalExplanation": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
       "otherCapitalExplanation": "Everything that you could not allocate to other credits before belongs here",
@@ -129,6 +128,12 @@
       }
     }
   },
+
+  "spinnerBarCard":{
+    "statusText":"Status",
+    "savingContributionText":"Savings\ncontribution"
+  },
+
   "Docs": {
     "header": "Has to be added"
   },
@@ -143,32 +148,9 @@
   },
   "Profile": {
     "header": "Your Profile",
-    "sustainabilityProfile": "Sustainability Profile",
-    "dateOfBirth": "Date of birth",
-    "status": "Status",
-    "collectedStarText": "Collected Stars :",
-    "collectMoreStarText": "Collect More Stars",
-    "friends": "Friends",
-    "esgText": "ESG",
-    "riskText": "Risk",
-    "yourSustainabilityInvestmentsText": "Your Sustainability Investments",
-    "OptimiseProfile": {
-      "header": "Your Sharing of naturAlly AG Posts on your social media will earn you more stars.",
-      "successfulRecommendationText": "Successful recommendations result in further stars.",
-      "benefitFromAttractiveText": "Benefit from attractive and cheaper offers through many stars.",
-      "strengthenText": "Strengthen your community -->",
-      "optimisingYourProfileText": "Optimising your profile will not only help you achieve optimal results, but also fill your star account.",
-      "completeProfileBTN": "Complete Your Profile",
-      "shareText": "Share naturAlly",
-      "recommendText": "Recommend naturAlly"
-    },
     "Risk": {
       "header": "Risk Profile",
-      "completeYourProfileText": "Complete your profile and participate",
-      "educationKnowledgeExperienceText": "Education, Knowledge & Experience",
-      "backBTN": "Back",
-      "saveBTN": "Save",
-      "nextBTN": "Next",
+
       "Question1": {
         "q": "I plan to begin withdrawing money from my investments in:",
         "a1": "Less than 3 years",
@@ -237,11 +219,6 @@
     },
     "ESG": {
       "header": "ESG Profile",
-      "completeYourProfileText": "Complete your profile and participate",
-      "educationKnowledgeExperienceText": "Education, Knowledge & Experience",
-      "backBTN": "Back",
-      "saveBTN": "Save",
-      "nextBTN": "Next",
       "Question1": {
         "q": "Which of these goals are most important for you (max 5)",
         "a1": "Sustainable economy & humane working conditions",
@@ -262,6 +239,7 @@
         "a16": "Climate protection",
         "a17": "Peace & Rule of Law"
       },
+
       "Question2": {
         "q": "Do you want to know, what kind of activities and companies your money is invested in",
         "a1": "Yes, this is a requirement for me, otherwise I would not invest in the product.",
@@ -333,103 +311,6 @@
         "Verantwortungsbewusstsein": "Sense of responsibility"
       }
     },
-    "CommunityScreenText":{
-      "share_naturAlly":"Share naturAlly",
-      "recommend_naturAlly":"Recommend naturAlly"
-    },
-    "CompleteProfile":{
-      "complete_your_profile":"Complete your profile",
-      "education_knowledge_and_experience":"Education, Knowledge & Experience",
-      "education_qualification":"Education Qualification",
-      "professional_experience":"Professional Experience",
-      "experience_with_investment_services":"Experience with investment services",
-      "experience_with_securities_investments":"Experience with securities investments",
-      "knowledge_with_securities_investments":"Knowledge with securities investments",
-      "Question1": {
-        "q": "What is your educational qualification?",
-        "a1": "No degree",
-        "a2": "School-leaving qualification / University entrance qualification",
-        "a3": "University Degree",
-        "a4": "Postgraduate Degree"
-      },
-      "Question2": {
-        "q": "What is your professional experience?",
-        "a1": "I have not yet gained any professional experience with financial services",
-        "a2": "I have already gained some experience with financial services in my professional life",
-        "a3": "I have already gained extensive professional experience in financial services"
-      },
-      "Question3": {
-        "q": "I have already used the following investment services: ",
-        "a1": "Advisory-free securities purchases and/or sales ",
-        "a2": "Investment advice ",
-        "a3": "Asset management"
-      },
-      "Question41": {
-        "q": "Fund of funds",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
-      },
-      "Question42": {
-        "q": "Pension funds",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
-      },
-      "Question43": {
-        "q": "Equity funds",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
-      },
-      "Question44": {
-        "q": "Certificates",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
-      },
-      "Question45": {
-        "q": "ETFs",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
-      },
-      "Question51": {
-        "q": "Fund of funds",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
-      },
-      "Question52": {
-        "q": "Pension funds",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
-      },
-      "Question53": {
-        "q": "Equity funds",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
-      },
-      "Question54": {
-        "q": "Certificates",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
-      },
-      "Question55": {
-        "q": "ETFs",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
-      }
-    },
     "eSGprofile": "ESG Profile:",
     "sRRIprofile": "SRRI:",
     "newEvalBTN": "Reevaluate",
@@ -445,12 +326,27 @@
   "Copy People": {},
 
   "Login": {
+    "HeadingTextPrimary":"Welcome back!",
+    "HeadingTextSecondry":"Please sign into your account",
     "UsernamePlaceholder": "Username",
+    "EmailPlaceholder":"Email",
     "PasswordPlaceholder": "Password",
-    "ForgotPassword": "Forgot Password",
+    "ForgotPassword": "Forgot Password?",
     "SignInBTN": "Sign In",
     "SignUpBTN": "Sign Up",
-    "LoginError": ""
+    "LoginError": "",
+    "BottomLink":"Don't have an account?",
+    "BottomActiveLink":"Sign up"
+  },
+  "Register": {
+    "FirstnamePlaceholder": "First Name",
+    "LastnamePlaceholder": "Last Name",
+    "EmailPlaceholder":"Email Address",
+    "PhonePlaceholder": "Phone Number",
+    "CreatePasswordPlaceholder": "Create Password",
+    "ConfirmPasswordPlaceholder": "Confirm Password",
+    "BottomLink":"Already have account?",
+    "BottomActiveLink":"Sign in"
   },
   "ForgotPassword": {
     "h1": "You forgot your password?",
@@ -461,6 +357,23 @@
     "ViaPhone": "Reset via phone number",
     "ViaEmail": "Reset via email"
   },
+
+  "VerificationCode": {
+    "HeadingText": "Verification Code",
+    "ParagraphText": "We have sent the verification code to your registered email address",
+    "BottomLink":"Not received a code?",
+    "BottomActiveLink":"Resend"
+  },
+  
+  "ColorSelection": {
+    "DobPlaceholder": "Date of birth",
+    "DobParagraph": "Please enter your date of birth here, the hour of birth of your system.",
+    "PostcodePlaceholder": "Postcode",
+    "ColorSelectionHeading": "Color selection",
+    "ColorSelectionParagraph":  "Please choose your favourite colour here, which will accompany you on your journey with finAlly and represent the colour of your planet and profile.",
+    "SubmitBTN": "SUBMIT"
+  },
+
   "Preference": {
     "Main": {
       "Search": "search"
@@ -495,7 +408,5 @@
     "PreferenceSecurityTestNavStack": "Security",
     "PreferenceProfile": "Profile",
     "PreferenceDesignTest": "Design"
-  },
-  "done": "Done",
-  "continue": "Continue"
+  }
 }
