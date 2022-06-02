@@ -73,6 +73,14 @@ export function SafeRecommendation({ navigation }) {
   //       return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
   //   }
   //  };
+  
+  const getValueComma = (numberAsText) => {
+    if(numberAsText){
+       return numberAsText.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        //return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+    }
+   };
+
   const getValueTextInputChange = (numberAsText) => {
     console.log("nummmmm",numberAsText)
         let numberWithoutCommas = numberAsText.replaceAll(",", "");
@@ -85,7 +93,6 @@ export function SafeRecommendation({ navigation }) {
   useEffect(() => {
     getAsyncStorage('srriRecommendations')
     .then((srriRecommendationsFromStorage) => {
-    console.log("-=-=--=-=-=>00000",srriRecommendationsFromStorage)
       setNewInvestment1(srriRecommendationsFromStorage.ASSETS_SRRI_1_2.toString());
       setnewInvestment2(srriRecommendationsFromStorage.ASSETS_SRRI_3.toString());
       setnewInvestment3(srriRecommendationsFromStorage.ASSETS_SRRI_3_7.toString());
@@ -186,7 +193,8 @@ export function SafeRecommendation({ navigation }) {
                 }}
                 maxLength={8}
                 //value={getValueTextInputChange(newInvestment1)}
-                value={newInvestment1}
+                //value={newInvestment1}
+                value={getValueComma(newInvestment1)}
                 onChangeText={numberAsText => {
                   getAsyncStorage('srriRecommendations')
                   .then(srriRecommendationsFromStorage => {
@@ -243,7 +251,8 @@ export function SafeRecommendation({ navigation }) {
                 }}
                 maxLength={8}
                 //value={getValueTextInputChange(newInvestment2)}
-                value={newInvestment2}
+                //value={newInvestment2}
+                value={getValueComma(newInvestment2)}
                     onChangeText={numberAsText => {
                       getAsyncStorage('srriRecommendations')
                       .then(srriRecommendationsFromStorage => {
@@ -310,7 +319,8 @@ export function SafeRecommendation({ navigation }) {
                 }}
                 maxLength={8}
                   //value={getValueTextInputChange(newInvestment3)}
-                  value={newInvestment3}
+                  //value={newInvestment3}
+                  value={getValueComma(newInvestment3)}
                     onChangeText={numberAsText => {
                       getAsyncStorage('srriRecommendations')
                       .then(srriRecommendationsFromStorage => {
