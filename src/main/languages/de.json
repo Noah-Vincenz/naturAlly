@@ -22,7 +22,6 @@
       "Property": "Eigentum",
       "Pension": "Rente"
     },
-    "additionalGoals": "Zusatzziele",
     "noActiveGoals": "Keine aktiven Ziele",
     "initialExplanationNoGoals": "Liebe(r) Nutzer(in), du hast noch keine aktiven Ziele erstellt. Verfasse hier deine ersten Ziele um mit diesen für mehr finanzielle Sicherheit deiner Zukunft zu sorgen.",
     "yourActiveGoals": "Deine aktiven Ziele",
@@ -63,7 +62,6 @@
     "realEstateMeasure": "Mass Immobilie",
     "equity": "Eigenkapital",
     "pensionStart": "Rentenbeginn",
-    "pensionValuePrediction": "Voraussichtlicher Rentenwert",
     "Status": {
       "propertyCapitalExplanation": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
       "otherCapitalExplanation": "Hier gehört alles hinein, was du vorher anderen Guthaben nicht zuordnen konntest",
@@ -129,9 +127,18 @@
       }
     }
   },
+ 
+  "spinnerBarCard":{
+    "statusText":"Status",
+    "savingContributionText":"Ersparnisse\nBeitrag"
+  },
+
   "Docs": {
     "header": "Has to be added"
   },
+
+ 
+
   "Drawer": {
     "Profile": "Profil",
     "Management": "Management",
@@ -143,32 +150,9 @@
   },
   "Profile": {
     "header": "Dein Profil",
-    "sustainabilityProfile": "Nachhaltigkeitsprofil",
-    "dateOfBirth": "Datum der Geburt",
-    "status": "Status",
-    "collectedStarText": "Gesammelte Sterne :",
-    "collectMoreStarText": "Mehr Sterne sammeln",
-    "friends": "Freunde",
-    "yourSustainabilityInvestmentsText": "Ihre Investitionen in die Nachhaltigkeit",
-    "esgText": "ESG",
-    "riskText": "Risk",
-    "OptimiseProfile": {
-      "header": "Wenn Sie die Beiträge der naturAlly AG auf Ihren sozialen Medien teilen, erhalten Sie mehr Sterne.",
-      "successfulRecommendationText": "Erfolgreiche Empfehlungen führen zu weiteren Sternen.",
-      "benefitFromAttractiveText": "Profitieren Sie von attraktiven und günstigen Angeboten durch viele Sterne.",
-      "strengthenText": "Stärken Sie Ihre Gemeinschaft -->",
-      "optimisingYourProfileText": "Die Optimierung Ihres Profils wird Ihnen nicht nur helfen, optimale Ergebnisse zu erzielen, sondern auch Ihr Sternekonto zu füllen.",
-      "completeProfileBTN": "Vervollständigen Sie Ihr Profil",
-      "shareText": "Teilen naturAlly",
-      "recommendText": "Naturgemäß empfehlen"
-    },
     "Risk": {
       "header": "Risiko Profil",
-      "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
-      "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
-      "backBTN": "Zurück",
-      "saveBTN": "Speichern Sie",
-      "nextBTN": "Weiter",
+
       "Question1": {
         "q": "Ich plane über meine Anlage zu verfügen in:",
         "a1": "Weniger als 3 Jahren",
@@ -198,7 +182,7 @@
       },
       "Question5": {
         "q": "Mein Geld ist momentan überwiegend investiert in:",
-        "a1": "Anleihen und/oder Rentenfonds",
+        "a1": "Anleihen und/oder Rentenfonds ",
         "a2": "Aktien und/oder Aktienfonds",
         "a3": "Internationale Sicherheiten und/oder Internationale Fonds"
       },
@@ -215,8 +199,10 @@
         "s2": "Jahresergebnis",
         "s3": "Bestes Jahr",
         "s4": "Schlechtestes Jahr",
+        
         "note": "Die Angaben sind rein hypothetisch und repräsentieren nicht die Performance eines bestimmten Investments"
       },
+
       "RiskOut": {
         "ProfileTypes": {
           "t1": "Für Anleger, die zeitnahe Erträge und Stabilität anstreben und weniger auf Wachstum bedacht sind.",
@@ -236,11 +222,6 @@
     },
     "ESG": {
       "header": "ESG Profil",
-      "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
-      "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
-      "backBTN": "Zurück",
-      "saveBTN": "Speichern Sie",
-      "nextBTN": "Weiter",
       "Question1": {
         "q": "Welche von diesen Zielen sind dir wichtig? (max. 5)",
         "a1": "Nachhaltige Wirtschaft & menschenwürdige Arbeit",
@@ -261,6 +242,7 @@
         "a16": "Klimaschutz",
         "a17": "Frieden & Rechtsstaatlichkeit"
       },
+
       "Question2": {
         "q": "Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
         "a1": "Ja, das ist Voraussetzung, sonst werde ich nicht in das Produkt investieren.",
@@ -306,18 +288,21 @@
       },
       "ESGout": {
         "successMSG": "Gratuliere! Du hast erfolgreich dein ESG Profil ausgerechnet:",
+
         "points": "Punkte:",
         "rendite": "WOW, beeindruckend! Veränderung hat bei dir höchste Priorität. Mit deinen Anlagen sorgst du für den größtmöglichen Impact, den du mit naturAlly beeinflussen kannst. Das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung hat bei dir den höchsten Stellenwert und du legst besonders Wert auf die Sektoren BLI und BLUB. Ein beeindruckendes ESG-Profil, weiter so! Gemeinsam schaffen wir Veränderung!",
         "ausschluss": "Überzeugend! Du leistest einen wichtigen Beitrag zur Veränderung. Großer Impact und das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung haben bei dir einen hohen Stellenwert. Vor allem die Sektoren BLI und BLUB stechen nach der Befragung in deinem ESG-Profil hervor. Mach weiter so, zusammen schaffen wir Veränderung!",
         "erfolg": "Klasse! Du vertrittst Werte und setzt dich für das Erreichen der 17 UN-Ziele für nachhaltige Entwicklung ein. Vor allem die Sektoren BLI und BLUB stechen nach deiner Befragung in deinem ESG-Profil hervor. Du bist Teil einer Bewegung in eine nachhaltige Zukunft.",
         "standard": "Willkommen! Du bist Teil einer Bewegung in eine nachhaltige Zukunft. Wir freuen uns sehr, dass du dabei bist. Auch wenn Du relativ wenig Wert auf einzelne Werte setzt, bist du ein wichtiger Teil unserer Bewegung. Dein Geld ist Teil des Weges in eine nachhaltigere Zukunft."
       },
+
       "ESGProfileMeaning": {
         "RENDITE": "RENDITE",
         "AUSSCHLUSS": "AUSSCHLUSS",
         "ERFOLG": "ERFOLG",
         "IMPACT": "IMPACT"
       },
+
       "ESGCategories": {
         "Wohlstand & Gesundheit": "Wohlstand & Gesundheit",
         "Umwelt & Planet": "Umwelt & Planet",
@@ -328,103 +313,6 @@
         "Energie & Wende": "Energiewende",
         "Rohstoffe & Resourcen": "Rohstoffe & Ressourcen",
         "Verantwortungsbewusstsein": "Verantwortungsbewusstsein"
-      }
-    },
-    "CommunityScreenText": {
-      "share_naturAlly": "NaturAlly teilen",
-      "recommend_naturAlly": "NaturAlly empfehlen"
-    },
-    "CompleteProfile": {
-      "complete_your_profile": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
-      "education_knowledge_and_experience": "Bildung, Wissen & Erfahrung",
-      "education_qualification": "Bildungsabschluss",
-      "professional_experience": "Berufserfahrung",
-      "experience_with_investment_services": "Erfahrung mit Wertpapierdienstleistungen",
-      "experience_with_securities_investments": "Erfahrung mit Wertpapieranlagen",
-      "knowledge_with_securities_investments": "Kenntnisse mit Wertpapieranlagen",
-      "Question1": {
-        "q": "Was ist Ihr Bildungsabschluss?",
-        "a1": "Kein Abschluss",
-        "a2": "Schulabschluss/Hochschulreife",
-        "a3": "Hochschulabschluss",
-        "a4": "Postgraduate Degree"
-      },
-      "Question2": {
-        "q": "Welche Berufserfahrung haben Sie?",
-        "a1": "Ich habe noch keine Berufserfahrung mit Finanzdienstleistungen gesammelt",
-        "a2": "Ich habe in meinem Berufsleben bereits einige Erfahrungen mit Finanzdienstleistungen gesammelt",
-        "a3": "Ich habe bereits umfangreiche Berufserfahrung im Bereich Finanzdienstleistungen gesammelt"
-      },
-      "Question3": {
-        "q": "Ich habe bereits die folgenden Wertpapierdienstleistungen in Anspruch genommen: ",
-        "a1": "Beratungsfreie Wertpapierkäufe und/oder -verkäufe",
-        "a2": "Anlageberatung",
-        "a3": "Vermögensverwaltung"
-      },
-      "Question41": {
-        "q": "Dachfonds",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
-      },
-      "Question42": {
-        "q": "Pensionsfonds",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
-      },
-      "Question43": {
-        "q": "Aktienfonds",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
-      },
-      "Question44": {
-        "q": "Bescheinigungen",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
-      },
-      "Question45": {
-        "q": "ETFs",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
-      },
-      "Question51": {
-        "q": "Dachfonds",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
-      },
-      "Question52": {
-        "q": "Pensionsfonds",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
-      },
-      "Question53": {
-        "q": "Aktienfonds",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
-      },
-      "Question54": {
-        "q": "Bescheinigungen",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
-      },
-      "Question55": {
-        "q": "ETFs",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
       }
     },
     "eSGprofile": "ESG Profil:",
@@ -440,13 +328,29 @@
   "Groups": {},
   "Events": {},
   "Copy People": {},
+
   "Login": {
+    "HeadingTextPrimary":"Willkommen zurück!",
+    "HeadingTextSecondry":"Bitte log dich ein",
     "UsernamePlaceholder": "Benutzername",
+    "EmailPlaceholder":"Email",
     "PasswordPlaceholder": "Passwort",
-    "ForgotPassword": "Passwort vergessen",
+    "ForgotPassword": "Passwort vergessen?",
     "SignInBTN": "Log In",
     "SignUpBTN": "Anmelden",
-    "LoginError": ""
+    "LoginError": "",
+    "BottomLink":"Du hast noch keinen Account?",
+    "BottomActiveLink":"Registrieren"
+  },
+  "Register": {
+    "FirstnamePlaceholder": "Vorname",
+    "LastnamePlaceholder": "Familienname, Nachname",
+    "EmailPlaceholder":"E-Mail-Addresse",
+    "PhonePlaceholder": "Telefonnummer",
+    "CreatePasswordPlaceholder": "Passwort erstellen",
+    "ConfirmPasswordPlaceholder": "Bestätige das Passwort",
+    "BottomLink":"Haben Sie bereits ein Konto?",
+    "BottomActiveLink":"Anmelden"
   },
   "ForgotPassword": {
     "h1": "Du hast dein Passwort vergessen?",
@@ -457,6 +361,23 @@
     "ViaPhone": "Reset via Telefonnummer",
     "ViaEmail": "Reset via E-Mail"
   },
+
+  "VerificationCode": {
+    "HeadingText": "Bestätigungs-Code",
+    "ParagraphText": "Wir haben den Bestätigungscode an Ihre registrierte E-Mail-Adresse gesendet",
+    "BottomLink":"Keinen Code erhalten?",
+    "BottomActiveLink":"Erneut senden"
+  },
+
+  "ColorSelection": {
+    "DobPlaceholder": "Geburtsdatum",
+    "DobParagraph": "Bitte tragen Sie hier Ihr Geburtsdatum ein, die Geburtsstunde Ihres Systems.",
+    "PostcodePlaceholder": "Postleitzahl",
+    "ColorSelectionHeading": "Farbauswahl",
+    "ColorSelectionParagraph":  "Bitte wähle hier deine Lieblingsfarbe, die dich auf deiner Reise mit finAlly begleitet und die Farbe deines Planeten und Profils repräsentiert.",
+    "SubmitBTN": "EINREICHEN"
+  },
+
   "Preference": {
     "Main": {
       "Search": "suchen"
@@ -490,7 +411,5 @@
     "PreferenceSecurityTestNavStack": "Sicherheit",
     "PreferenceProfile": "Profil",
     "PreferenceDesignTest": "Design sign"
-  },
-  "done": "Fertig",
-  "continue": "Weiter"
+  }
 }

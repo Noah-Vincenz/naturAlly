@@ -1,6 +1,11 @@
 import { StyleSheet, Dimensions } from "react-native";
-import { FONT_SIZE_HEADING, FONT_SIZE_STANDARD_SMALL, FONT_SIZE_SMALL } from 'resources/styles/typography';
+import { FONT_SIZE_HEADING, FONT_SIZE_STANDARD_SMALL, FONT_SIZE_SMALL, FONT_SIZE_EXTRA_SMALL } from 'resources/styles/typography';
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+import { PINK, GREY_EXTRA_DARK_1, WHITE_DARK } from "resources/styles/colours";
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from "react-native-responsive-screen";
 
 export const getStyles = (theme) => StyleSheet.create({
     activityIndicator: {
@@ -8,7 +13,6 @@ export const getStyles = (theme) => StyleSheet.create({
     },
     container: {
       flex: 1,
-      alignItems: 'center',
       justifyContent: 'center',
     },
     mainContainer: {
@@ -23,22 +27,47 @@ export const getStyles = (theme) => StyleSheet.create({
       width: '100%',
     },
     sectionHeader: {
-      padding: '1%',
-      flexDirection: 'row',
-      marginTop: '0.5%',
-      borderColor: theme.PRIMARY_BORDER_COLOR,
-      borderWidth: 0.5,
-      borderBottomWidth: 0
+      // padding: '3%',
+      // flexDirection: 'row',
+      // marginTop:10,
+      // borderBottomWidth: 0,
+      // width:'100%',
+      // alignSelf:'center'
+     // width:wp('100%')
+      backgroundColor:GREY_EXTRA_DARK_1,
+      marginTop:hp('2%')
+    },
+    sectionHeaderInner: {
+    
+      width:wp('93%'),
+      flexDirection:'row',
+      alignSelf:'center',
+      padding: '3%',      
     },
     sectionHeaderTitleText: {
       color: theme.PRIMARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      fontSize:FONT_SIZE_SMALL
     },
     sectionHeaderAmountText: {
       fontSize: FONT_SIZE_STANDARD_SMALL,
       color: theme.RED_MARS,
       fontFamily: FONT_FAMILY_NETTO_PRO
     },
+    sectionHeaderTitleText2:{
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      color: PINK,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      marginTop:hp('1%')
+    },
+    // sectionHeaderAmountText: {
+    //   fontSize: FONT_SIZE_EXTRA_SMALL,
+    //   color: PINK,
+    //   fontFamily: FONT_FAMILY_NETTO_PRO,
+    //  // position:'absolute',
+    //   // top:40,
+    //   // left:20
+    // },
     sectionHeaderIcon: {
       alignSelf: 'center',
       position: 'absolute',
@@ -47,16 +76,19 @@ export const getStyles = (theme) => StyleSheet.create({
     sectionContent: {
     },
     statusView: {
+      backgroundColor:'#262626',
+      opacity:0.6,
+      paddingBottom:hp('2%')
     },
     selectedLabelStyle: {
       color: theme.SECONDARY_TEXT_COLOR, 
       backgroundColor: 'transparent'
     },
     explanationTextView: {
-      paddingHorizontal: '1%',
       borderColor: theme.PRIMARY_BORDER_COLOR,
-      borderLeftWidth: 0.5,
-      borderRightWidth: 0.5
+      padding:10,
+      width:'99%',
+      alignSelf:'center'
     },
     explanationText: {
       textAlign: 'justify',
@@ -70,6 +102,20 @@ export const getStyles = (theme) => StyleSheet.create({
       color: theme.SECONDARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO
     },
+    sliderView: {
+      borderColor: theme.PRIMARY_BACKGROUND_COLOR,
+      borderLeftWidth: 0.5,
+      borderRightWidth: 0.5,
+      width: '95%',
+      alignSelf: 'center',
+      backgroundColor: GREY_EXTRA_DARK_1,
+      paddingTop:10,
+      paddingLeft:5,
+      paddingRight:5,
+      paddingBottom:10,
+      borderRadius:10,
+      marginTop:10
+    },
     sliderStyle: {
       alignSelf: 'center',
       width: '80%'
@@ -82,8 +128,10 @@ export const getStyles = (theme) => StyleSheet.create({
     },
     sliderThumbStyle: {
       borderRadius: 100,
-      width: Dimensions.get("window").height / 30,
-      height: Dimensions.get("window").height / 30
+      borderColor:WHITE_DARK,
+      borderWidth:2,
+      width: Dimensions.get("window").height / 40,
+      height: Dimensions.get("window").height / 40,
     },
     statusViewIncome: {
       flex: 1,
@@ -98,24 +146,30 @@ export const getStyles = (theme) => StyleSheet.create({
       marginRight: '1%',
       fontSize: FONT_SIZE_STANDARD_SMALL,
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      marginLeft:5  
     },
     assetValueTextInputView: {
       flex: 1,
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
       textAlign: 'right',
+      alignSelf: 'center',
       paddingHorizontal: '2%',
       marginTop: '1.5%',
-      alignSelf: 'center',
       marginBottom: '1%',
-      color: theme.RED_MARS,
-      height: Dimensions.get("window").height / 20
+      color: PINK,
+      height: Dimensions.get("window").height / 20,
+      borderBottomWidth:1,
+      borderColor:theme.TERTIARY_TEXT_COLOR,
+      marginRight:10
     },
     addAssetButton: {
-      width: '100%',
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
-      padding: '3%'
+      width: '94%',
+      backgroundColor: theme.TERTIARY_TEXT_COLOR,
+      padding: '3%',
+      alignSelf:'center',
+      marginTop:hp('1%')
     },
+
     addAssetButtonText: {
       alignSelf: 'center',
       fontSize: FONT_SIZE_SMALL,
@@ -123,41 +177,67 @@ export const getStyles = (theme) => StyleSheet.create({
       fontFamily: FONT_FAMILY_NETTO_PRO
     },
     assetBodyView: {
-      borderColor: theme.SECONDARY_BORDER_COLOR,
+      borderColor: '#595959',
       marginHorizontal: '1%',
       paddingHorizontal: '1%',
       borderBottomLeftRadius: 5,
       borderBottomRightRadius: 5,
       borderWidth: 1,
+      width:'94%',
+      alignSelf:'center',
       borderTopWidth: 0,
-      height: Dimensions.get("window").height / 8,
+      height: Dimensions.get("window").height / 10,
       marginBottom: '1%',
     },
+
     assetContentView: {
       flexDirection: 'row',
     },
     removeAssetButton: {
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+      backgroundColor: theme.TERTIARY_TEXT_COLOR,
       alignSelf: 'center',
-      marginTop: '1%',
       padding: '2%',
-      borderRadius: 10
+      //borderRadius: 10,
+      //backgroundColor:'red',
+      width:'94%',
+      borderBottomRightRadius:10,
+      borderBottomLeftRadius:10,
+      position:'relative',
+      top:-6,
+      borderWidth:1.8,
+      borderColor:'#595959'
+    },
+    removeAssetButton: {
+      backgroundColor: theme.TERTIARY_TEXT_COLOR,
+      alignSelf: 'center',
+      padding: '2%',
+      //borderRadius: 10,
+      //backgroundColor:'red',
+      width:'94%',
+      borderBottomRightRadius:10,
+      borderBottomLeftRadius:10,
+      position:'relative',
+      top:-6,
+      borderWidth:1.8,
+      borderColor:'#595959'
     },
     removeAssetButtonText: {
       textAlign: 'center',
       fontSize: FONT_SIZE_SMALL,
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     dropDownPickerView: {
       zIndex: 10,
     },
     dropDownStyle: {
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
-      borderColor: theme.SECONDARY_BORDER_COLOR,
+      borderColor: '#595959',
       borderWidth: 1,
       borderBottomLeftRadius: 0,
-      borderBottomRightRadius: 0
+      borderBottomRightRadius: 0,
+      width:'96%',
+      alignSelf:'center',
+      backgroundColor:'#333333'
     },
     dropDownDropDownStyle: {
       backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
@@ -169,6 +249,12 @@ export const getStyles = (theme) => StyleSheet.create({
       paddingHorizontal: '1%',
       color: theme.SECONDARY_TEXT_COLOR,
     },
+    dropDownContainerBoxStyle:{
+      backgroundColor:'#000000',
+      width: '97%',
+      alignSelf:'center',
+      
+    },
     dropDownItem: {
       justifyContent: 'flex-start',
       backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
@@ -177,7 +263,6 @@ export const getStyles = (theme) => StyleSheet.create({
     },
     selectedDropDownItemText: {
       fontSize: FONT_SIZE_SMALL,
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
       color: theme.SECONDARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO
     },
@@ -188,9 +273,9 @@ export const getStyles = (theme) => StyleSheet.create({
     continueButton: {
       alignSelf: 'center',
       marginVertical: '8%',
-      width: '60%',
+      width: '93%',
       borderRadius: 10,
-      backgroundColor: theme.RED_MARS
+      backgroundColor: theme.PRIMARY_TEXT_COLOR
     },
     continueButtonText: {
       paddingVertical: '2%',
