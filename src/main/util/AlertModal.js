@@ -2,9 +2,10 @@ import React, {  } from 'react';
 import { Dimensions } from 'react-native';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import Modal from 'react-native-modalbox';
-import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_SMALL } from '/resources/styles/typography';
+import { FONT_SIZE_LARGE,FONT_SIZE_SMALL,FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_SMALL } from '/resources/styles/typography';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { PINK } from 'resources/styles/colours';
 
 export const TwoButtonAlertModal = ({navigation, modalText, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen, modalAlertIntermediaryScreen}) => {
   const theme = useSelector((state) => state.ThemeReducer.theme)
@@ -17,7 +18,7 @@ export const TwoButtonAlertModal = ({navigation, modalText, modalAlertEnabled, s
                     setModalAlertEnabled(false);
                     navigation.navigate(modalAlertNextScreen, {});
                 }}>
-                    <Text style={styles.modalButtonText}>Nein</Text>
+                    <Text style={styles.modalButtonText}>No</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.modalButtonRight} onPress={() => {
                     setModalAlertEnabled(false);
@@ -25,7 +26,7 @@ export const TwoButtonAlertModal = ({navigation, modalText, modalAlertEnabled, s
                         nextScreen: modalAlertNextScreen
                     });
                 }}>
-                    <Text style={styles.modalButtonText}>Ja</Text>
+                    <Text style={styles.modalButtonText}>Yes</Text>
                 </TouchableOpacity>
             </View>
         </Modal>
@@ -43,7 +44,7 @@ export const TwoButtonChangeRecommendationAlertModalFocus = ({modalAlertEnabled,
               <TouchableOpacity style={styles.modalButtonLeft} onPress={() => {
                   setModalAlertEnabled(false);
               }}>
-                  <Text style={styles.modalButtonText}>Nein</Text>
+                  <Text style={styles.modalButtonText}>No</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.modalButtonRight} onPress={() => {
                   setModalAlertEnabled(false);
@@ -56,13 +57,13 @@ export const TwoButtonChangeRecommendationAlertModalFocus = ({modalAlertEnabled,
   );
 }
 
-export const TwoButtonChangeRecommendationAlertModalDateTimePicker = ({modalAlertEnabled, setModalAlertEnabled, slidersToBeEnabledFunctions, onDateChangeFunction, onDateChangeParam1, onDateChangeParam2, setChangeAlertAlreadyDisplayedFunction, scrollOffset}) => {
+export const TwoButtonChangeRecommendationAlertModalDateTimePicker = ({modalAlertEnabled, setModalAlertEnabled, slidersToBeEnabledFunctions, onDateChangeFunction, onDateChangeParam1, onDateChangeParam2, setChangeAlertAlreadyDisplayedFunction}) => {
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme);
   const { t } = useTranslation();
   return (
       <Modal 
-        style={[styles.modal2, {top: scrollOffset}]} 
+        style={[styles.modal2]} 
         position={"top"}
         isOpen={modalAlertEnabled} 
         isDisabled={!modalAlertEnabled} 
@@ -72,13 +73,14 @@ export const TwoButtonChangeRecommendationAlertModalDateTimePicker = ({modalAler
               <TouchableOpacity style={styles.modalButtonLeft} onPress={() => {
                   setModalAlertEnabled(false);
               }}>
-                  <Text style={styles.modalButtonText}>Nein</Text>
+                  <Text style={styles.modalButtonText}>No</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.modalButtonRight} onPress={() => {
                   setModalAlertEnabled(false);
                   onDateChangeFunction(onDateChangeParam1, onDateChangeParam2);
                   setChangeAlertAlreadyDisplayedFunction(true);
                   slidersToBeEnabledFunctions.forEach(func => {
+                    console.log("function11111",func)
                     func(true);
                   })
               }}>
@@ -89,13 +91,13 @@ export const TwoButtonChangeRecommendationAlertModalDateTimePicker = ({modalAler
   );
 }
 
-export const TwoButtonChangeRecommendationAlertModalSlider = ({modalAlertEnabled, setModalAlertEnabled, slidersToBeEnabledFunctions, setChangeAlertAlreadyDisplayedFunction, scrollOffset}) => {
+export const TwoButtonChangeRecommendationAlertModalSlider = ({modalAlertEnabled, setModalAlertEnabled, slidersToBeEnabledFunctions, setChangeAlertAlreadyDisplayedFunction}) => {
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme);
   const { t } = useTranslation();
   return (
       <Modal 
-        style={[styles.modal2, {top: scrollOffset}]}
+        style={[styles.modal2]}
         position={"top"} 
         isOpen={modalAlertEnabled} 
         isDisabled={!modalAlertEnabled} 
@@ -105,14 +107,16 @@ export const TwoButtonChangeRecommendationAlertModalSlider = ({modalAlertEnabled
               <TouchableOpacity style={styles.modalButtonLeft} onPress={() => {
                   setModalAlertEnabled(false);
               }}>
-                  <Text style={styles.modalButtonText}>Nein</Text>
+                  <Text style={styles.modalButtonText}>No</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.modalButtonRight} onPress={() => {
                   setModalAlertEnabled(false);
                   setChangeAlertAlreadyDisplayedFunction(true);
-                  slidersToBeEnabledFunctions.forEach(func => {
-                    func(true);
-                  })
+                  // slidersToBeEnabledFunctions.forEach(func => {
+                  //   console.log("hello from alert func=====>",func)
+                  //   func(true);
+                  // })
+                  slidersToBeEnabledFunctions(true)
               }}>
                   <Text style={styles.modalButtonText}>OK</Text>
               </TouchableOpacity>
@@ -158,7 +162,7 @@ export const SingleButtonAlertModalOKSmall = ({modalText, modalAlertEnabled, set
   );
 }
 
-export const SingleButtonAlertModalOKLarge = ({modalText, modalAlertEnabled, setModalAlertEnabled, scrollOffset}) => {
+export const SingleButtonAlertModalOKLarge = ({modalText, modalAlertEnabled, setModalAlertEnabled}) => {
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
   return (
@@ -180,14 +184,14 @@ export const SingleButtonAlertModalOKLarge = ({modalText, modalAlertEnabled, set
   );
 }
 
-export const SingleButtonAlertModalOKLargeWithOffset = ({modalText, modalAlertEnabled, setModalAlertEnabled, scrollOffset}) => {
+export const SingleButtonAlertModalOKLargeWithOffset = ({modalText, modalAlertEnabled, setModalAlertEnabled}) => {
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
   return (
     <Modal 
       style={[styles.modal2, {
         alignItems: 'center',
-        top: scrollOffset
+       // top: scrollOffset
       }]} 
       position={"top"} 
       isOpen={modalAlertEnabled} 
@@ -272,8 +276,8 @@ const getStyles = (theme) => StyleSheet.create({
       borderWidth: 0.25
     },
     modalButtonText: {
-      color: theme.PRIMARY_BUTTON_COLOR,
+      color: PINK,
       alignSelf: 'center',
-      fontSize: FONT_SIZE_LARGE
+      fontSize: FONT_SIZE_STANDARD
     }
 });

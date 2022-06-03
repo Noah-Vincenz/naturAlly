@@ -304,20 +304,11 @@ export default App = () => {
       <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator screenOptions={{headerShown: false}}>
           {/*TODO: uncomment once BanksAPI access is reenabled*/}
-          {state.isLoading || fontsLoading || themeLoading ? (
+          {/* {state.isLoading || fontsLoading || themeLoading ? (
             <Stack.Screen name="Splash Screen" component={SplashScreen} />
           ) : state.userToken ==
-            null /*|| hasExpired(state.userToken.validTo)*/ ? ( // No token found or token has expired, user is not signed in TODO: Token is expired not working right now
-            /* <Stack.Screen
-            name="Sign In"
-            component={SignInScreen}
-            options={{
-              title: '',
-              headerBackTitle: 'null',
-              headerBackTitleVisible: false,
-              animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
-            }}
-          />*/
+            null ? ( 
+           
             <Stack.Screen
               name="LandingNavStack"
               component={LandingNavStack}
@@ -327,10 +318,10 @@ export default App = () => {
                 headerBackTitleVisible: false,
               }}
             />
-          ) : (
-            // User is signed in */}
+          ) : ( */}
+            
             <Stack.Screen name="Main Tabs" component={MyDrawer} />
-          )}
+          {/* )} */}
         </Stack.Navigator>
       </NavigationContainer>
     </MyContext.Provider>

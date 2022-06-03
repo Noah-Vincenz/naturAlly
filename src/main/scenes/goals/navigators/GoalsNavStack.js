@@ -1,58 +1,102 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_LARGE } from '../../../resources/styles/typography';
-import { LeftHeader, RightHeader } from '../../../sections/Headers';
-import { PensionRecommendation } from '../pension/PensionRecommendation';
-import { PropertyRecommendation } from '../property/PropertyRecommendation';
+import { FONT_SIZE_STANDARD_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD } from 'resources/styles/typography';
+import { LeftHeaderIcon, RightHeader } from 'sections/Headers';
+import { Goals } from '../Goals';
 import { SafeRecommendation } from '../safe/SafeRecommendation';
+import { PropertyRecommendation } from '../property/PropertyRecommendation';
+import { PensionRecommendation } from '../pension/PensionRecommendation';
 import { OtherStatus } from '../status/OtherStatus';
 import { SrriStatus } from '../status/SrriStatus';
-import { Goals } from '../Goals';
 import { useTranslation } from 'react-i18next';
+
 
 const GoalsStack = createStackNavigator();
 
+// Goals Screens
 export const GoalsNavStack = () => {
   const { t } = useTranslation();
   return (
-    <GoalsStack.Navigator initialRouteName={t("Goals.Screens.Goals")}>
-      <GoalsStack.Screen name={t("Goals.Screens.Goals")} component={Goals} options={{
-        headerLeft: LeftHeader,
+    <GoalsStack.Navigator 
+       initialRouteName="Goals"
+    >
+      <GoalsStack.Screen 
+        name="Goals" 
+        component={Goals}
+        options={{
+          headerLeft: LeftHeaderIcon,
+          headerRight: RightHeader,
+          headerTitleStyle: {
+            fontSize: FONT_SIZE_STANDARD_SMALL,
+            alignSelf:'center'  
+          }
+        }}
+      />
+    
+      <GoalsStack.Screen 
+        name="Safe" 
+        component={SafeRecommendation}
+        options={{
+          headerLeft: LeftHeaderIcon,
+          headerRight: RightHeader,
+          headerTitleStyle: {
+            fontSize: FONT_SIZE_STANDARD_SMALL,
+            alignSelf:'center'  
+          }
+        }}
+      />
+      
+      
+      {/* <GoalsStack.Screen name="Property" component={Property}/> */}
+      <GoalsStack.Screen name={t("Goals.Screens.Property")} component={PropertyRecommendation} 
+       options={{
+        headerLeft: LeftHeaderIcon,
         headerRight: RightHeader,
         headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_LARGE
+          fontSize: FONT_SIZE_STANDARD_SMALL,
+          alignSelf:'center'  
         }
-      }}/>
-      <GoalsStack.Screen name={t("Goals.Screens.Status")} component={SrriStatus} options={{
-        headerRight: RightHeader,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD_LARGE
-        }
-      }}/>
-      <GoalsStack.Screen name={t("Goals.Screens.StatusContinued")} component={OtherStatus} options={{
-        headerRight: RightHeader,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD
-        }
-      }}/>
-      <GoalsStack.Screen name={t("Goals.Screens.Safe")} component={SafeRecommendation} options={{
-        headerRight: RightHeader,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD
-        }
-      }}/>
-      <GoalsStack.Screen name={t("Goals.Screens.Property")} component={PropertyRecommendation} options={{
-        headerRight: RightHeader,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD
-        }
-      }}/>
-      <GoalsStack.Screen name={t("Goals.Screens.Pension")} component={PensionRecommendation} options={{
-        headerRight: RightHeader,
-        headerTitleStyle: {
-          fontSize: FONT_SIZE_STANDARD
-        }
-      }}/>
+      }}
+      />
+
+      {/* <GoalsStack.Screen name="MyPensions" component={MyPensions}/> */}
+      
+      <GoalsStack.Screen name={t("Goals.Screens.Pension")} component={PensionRecommendation} 
+        options={{
+          headerLeft: LeftHeaderIcon,
+          headerRight: RightHeader,
+          headerTitleStyle: {
+            fontSize: FONT_SIZE_STANDARD_SMALL,
+            alignSelf:'center'  
+          }
+        }}
+      />
+
+
+
+      <GoalsStack.Screen 
+        name={t("Goals.Screens.Status")} 
+        component={SrriStatus} 
+        options={{
+          headerLeft: LeftHeaderIcon,
+          headerRight: RightHeader,
+          headerTitleStyle: {
+            fontSize: FONT_SIZE_STANDARD_SMALL,
+            alignSelf:'center'  
+          }
+        }}
+      />
+      <GoalsStack.Screen name={t("Goals.Screens.StatusContinued")} component={OtherStatus} 
+        options={{
+          headerLeft: LeftHeaderIcon,
+          headerRight: RightHeader,
+          headerTitleStyle: {
+            fontSize: FONT_SIZE_STANDARD_SMALL,
+            alignSelf:'center'  
+          }
+        }}
+      />
     </GoalsStack.Navigator>
   );
 }
+

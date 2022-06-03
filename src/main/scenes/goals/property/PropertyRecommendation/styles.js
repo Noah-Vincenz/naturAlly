@@ -1,7 +1,7 @@
 import { StyleSheet, Dimensions } from "react-native";
-import { FONT_SIZE_HEADING, FONT_SIZE_STANDARD_SMALL, FONT_SIZE_SMALL } from 'resources/styles/typography';
+import { FONT_SIZE_HEADING, FONT_SIZE_STANDARD_SMALL,FONT_SIZE_EXTRA_SMALL, FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
-
+import { WHITE_DARK, PINK } from "resources/styles/colours";
 export const getStyles = (theme) => StyleSheet.create({
     activityIndicator: {
       marginTop: '5%'
@@ -17,9 +17,13 @@ export const getStyles = (theme) => StyleSheet.create({
       padding: '2%'
     },
     goalDateView: {
+      flexDirection:'row',
+      justifyContent:'space-between',
+      width:'94%',
+      alignSelf:'center'
     },
     goalDateText: {
-      color: theme.RED_MARS,
+      color: PINK,
       fontFamily: FONT_FAMILY_NETTO_PRO	
     },
     anlageTitleView: {
@@ -53,26 +57,55 @@ export const getStyles = (theme) => StyleSheet.create({
       alignSelf: 'center'
     },
     sliderThumbStyle: {
-  
+      borderRadius: 100,
+      borderColor:WHITE_DARK,
+      borderWidth:2,
+      width: Dimensions.get("window").height / 30,
+      height: Dimensions.get("window").height / 30,
+    },
+    textHeaderfirst:{
+      fontSize: FONT_SIZE_STANDARD_SMALL,
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textHeader: {
-      fontSize: FONT_SIZE_STANDARD_SMALL,
-      color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontSize: FONT_SIZE_SMALL,
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      opacity:0.6
     },
     textFooter: {
       fontSize: FONT_SIZE_STANDARD_SMALL,
       paddingBottom: '1%',
-      color: theme.RED_MARS,
+      color: PINK,
       alignSelf: 'center',
       marginTop: '-3%',
       fontFamily: FONT_FAMILY_NETTO_PRO
     },
-    continueButtonView: {
-      height: '10%',
-      alignItems: 'center',
-      marginBottom: '10%'
+    textHeader1:{
+      color:theme.PRIMARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO
     },
+    rangeSliderHeader:{
+      width:'93%',
+      alignSelf:'center',
+      flexDirection:'row',
+      justifyContent:'space-between'
+    },
+    continueButtonView: {
+      //height: '10%',
+      alignItems: 'center',
+      //marginBottom: '10%'
+      //backgroundColor:'red',
+      width:'93%',
+      alignSelf:'center'
+    },
+    buttonContainer:{
+      width:'93%',
+      alignSelf:'center'
+    },
+
     continueButton: {
       width: '60%',
       borderRadius: 10,
