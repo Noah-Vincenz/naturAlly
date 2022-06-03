@@ -60,7 +60,7 @@ export function EsgProfilingScreen({navigation}) {
     separatorStrokeWidth: 2,
     currentStepStrokeWidth: 4,
     stepStrokeCurrentColor: theme.BLUE_EARTH,
-    stepStrokeWidth: 4,
+    stepStrokeWidth: 2,
     separatorStrokeFinishedWidth: 4,
     stepStrokeFinishedColor: theme.BLUE_EARTH,
     stepStrokeUnFinishedColor: STEPPER_GRAY,

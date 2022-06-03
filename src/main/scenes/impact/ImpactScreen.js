@@ -1,164 +1,517 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
-import { PieChart } from "react-native-chart-kit";
-import { Dimensions } from "react-native";
-import { BLUE_COMMUNICATION_DARK, GREEN_GOALS, GREY_DARK, GREY_EXTRA_DARK, GREY_EXTRA_LIGHT, GREY_LIGHT, GREY_MEDIUM, WHITE_DARK } from '../../resources/styles/colours';
-import { getAsyncStorage } from '../../util/StorageHelper';
-import { getBankAccesses, queryTurnovers, queryCategorisedTurnovers } from '../../util/BanksApiUtils';
-import { validate } from 'uuid';
-import { CustomPieChart } from 'src/util/CustomPieChart.js'
-import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
-import { formatAmount } from '../../util/HelperFunctions';
+import React, {useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {
+  ActivityIndicator,
+  Image,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import {useSelector} from 'react-redux';
+import {BottomSheet} from '../../components/BottomSheet';
+import {MyAppBar} from '../../components/MyAppBar';
+import {
+  BALTIC_SEA,
+  EBONY,
+  EBONY_CLAY,
+  GRAY_5,
+  SWAMP,
+  GREY_MEDIUM,
+} from '../../resources/styles/colours';
+import {
+  FONT_SIZE_SMALL_13,
+  FONT_SIZE_SMALL_15,
+} from '../../resources/styles/typography';
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {
+  isConservative,
+  isModerate,
+  isModeratelyAggressive,
+  isModeratelyConservative,
+  isSrri0,
+  isSrri1,
+  isSrri2,
+  isSrri3,
+  isSrri4,
+  isSrri5,
+} from '../profile/util/RiskProfilingCalculation';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
-// TODO: THIS IS SPENDING SCREEN, MOVE THIS INTO KONTEN SCREEN
-// TODO: add datepicker to only categorise payments from selected timeframe
-export function ImpactScreen({ navigation }) {
-  const [categories, setCategories] = useState([]);
-  const [isLoading, setLoading] = useState(true);
-  const data = [];
+export function ImpactScreen({route, navigation}) {
+  const [isLoading, setLoading] = useState(false);
+  const [isReassessClick, setIsReassessClick] = useState(false);
+  const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
+  const [selectedCount, setSelectedCount] = useState(0);
+  const [progressList, setProgressList] = useState([]);
+  const [riskProfileScore, setRiskProfileScore] = useState('-');
+  const [allAnswerCheck, setAllAnswerCheck] = useState(false);
+  const [investorProfile, setInvestorProfile] = useState(null);
+  const [srriProfile, setSrriProfile] = useState(null);
+  const {t} = useTranslation();
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
 
   useEffect(() => {
-    getAsyncStorage('User_data')
-    .then((userAccess) => {
-      getBankAccesses(userAccess)
-      .then((response) => {
-        const accesses = []
-        Object.keys(response).forEach(function(bankAccessId) {
-          // accounts[bankAccessId] is the bank access object
-          response[bankAccessId]['bankprodukte'].forEach((bankProduct) => {
-            bankProduct['bankAccessId'] = bankAccessId;
-            // VISA does not have categories for payments
-            if (bankProduct['kategorie'] == 'GIROKONTO'|| bankProduct['kategorie'] == 'TAGESGELDKONTO' || bankProduct['kategorie'] == 'VISA') {
-              accesses.push(bankProduct);
+    makeData();
+    getAsyncStorage('riskProfilingScore').then(riskScore => {
+      console.log('Get Risk Score', riskScore);
+      if (riskScore === null || riskScore === 'null') {
+        setRiskProfileScore('-');
+      } else {
+        setRiskProfileScore(`${riskScore}`);
+      }
+    });
+    getAsyncStorage('checkForAllAnswersGiven').then(answer => {
+      if (answer) {
+        setAllAnswerCheck(true);
+      } else {
+        setAllAnswerCheck(false);
+      }
+    });
+    if (route.params !== undefined) {
+      if (route.params.timeHorizonScore !== undefined) {
+        const {timeHorizonScore, riskToleranceScore} = route.params;
+        console.log(
+          '@@timeHorizonScore, riskToleranceScore',
+          timeHorizonScore,
+          riskToleranceScore,
+        );
+        if (isConservative(timeHorizonScore, riskToleranceScore)) {
+          setInvestorProfile(1);
+        } else if (
+          isModeratelyConservative(timeHorizonScore, riskToleranceScore)
+        ) {
+          setInvestorProfile(2);
+        } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
+          setInvestorProfile(3);
+        } else if (
+          isModeratelyAggressive(timeHorizonScore, riskToleranceScore)
+        ) {
+          setInvestorProfile(4);
+        } else {
+          setInvestorProfile(5);
+        }
+        if (isSrri0(timeHorizonScore, riskToleranceScore)) {
+          setSrriProfile(0);
+        } else if (isSrri1(timeHorizonScore, riskToleranceScore)) {
+          setSrriProfile(1);
+        } else if (isSrri2(timeHorizonScore, riskToleranceScore)) {
+          setSrriProfile(2);
+        } else if (isSrri3(timeHorizonScore, riskToleranceScore)) {
+          setSrriProfile(3);
+        } else if (isSrri4(timeHorizonScore, riskToleranceScore)) {
+          setSrriProfile(4);
+        } else if (isSrri5(timeHorizonScore, riskToleranceScore)) {
+          setSrriProfile(5);
+        } else {
+          setSrriProfile(6);
+        }
+        setAsyncStorage('investorProfile', investorProfile).then(_ => {
+          setAsyncStorage('srriProfile', srriProfile);
+        });
+        setSuccessModalVisible(true);
+      }
+    }
+  }, [route.params, investorProfile, srriProfile]);
+
+  const makeData = () => {
+    var arr = [];
+    for (let i = 1; i <= 7; i++) {
+      let object = {
+        id: i,
+      };
+      arr.push(object);
+    }
+    setProgressList(arr);
+  };
+
+  const renderProgessView = () => {
+    console.log('@@srriProfile', srriProfile);
+    let FinalRating = srriProfile;
+    return progressList.map((item, index) => {
+      return (
+        <TouchableOpacity
+          key={`${item}${index}`}
+          disabled
+          style={styles.progressContainerStyle}
+          onPress={() => setSelectedCount(index + 1)}>
+          <View
+            style={
+              item.id <= FinalRating
+                ? styles.filViewStyle
+                : styles.emptyViewStyle
             }
-          })
-        });
-        const promises = [];
-        accesses.forEach((access) => {
-          promises.push(queryCategorisedTurnovers(access.bankAccessId, access.id, userAccess));
-        });
-        Promise.all(promises)
-        .then(transactions => {
-          const dict = {};
-          transactions.flat().forEach((transaction) => {   
-            const category = transaction.category;
-            const betrag = transaction.betrag;
-            if (dict[category] == null) {
-              dict[category] = Math.abs(betrag)
-            } else {
-              const currVal = dict[category]
-              dict[category] = currVal + Math.abs(betrag)
-            }
-          });
-          for (const [key, value] of Object.entries(dict)) {
-            data.push({
-              name: key,
-              amount: Number(value.toFixed(2)),
-            });
-          }
-          data.sort(compare);
-          setCategories(data);
-          setLoading(false)
-        });
-      });
-    })
-    .catch((error) => console.error(error))
-  }, []);
+            key={index.toString()}
+          />
+        </TouchableOpacity>
+      );
+    });
+  };
 
   return (
-    <View style={styles.container}>
-      {isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
-        <View style={styles.mainContainer}>
-          <CustomPieChart data={categories.slice().splice(0, 5)} accessor='amount' absolute={false} />
-          <View style={styles.headerContainer}>
-            <Text style={[styles.categoryHeader, styles.headerText]}>Category</Text>
-            <Text style={[styles.amountHeader, styles.headerText]}>Amount</Text>
-          </View>
-          <FlatList 
-            style={styles.sectionContent}
-            data={categories}
-            scrollEnabled={true}
-            keyExtractor={(item, index) => `list-item-${index}`}
-            renderItem={({item}) => 
-              <View style={styles.categoryAmountContainer} onPress={() => {
-                navigation.navigate('Transaction Details', {
-                  transaction: item
-                });
-              }}>
-                <Text style={[styles.categoryAmountText, styles.categoryText]}>
-                  {item.name}
+    <SafeAreaView style={{flex: 1}}>
+      <View style={styles.container}>
+        <MyAppBar
+          imageLeftStyle={{marginLeft: wp('2%')}}
+          titleName={'Risk'}
+          titleNameStyle={styles.headerTextStyle}
+          leftImage={require('../../resources/img/ic-logo-1.png')}
+          onLeftImagePress={() => navigation.openDrawer()}
+          rightFirstImage={require('../../resources/img/ic-chat.png')}
+        />
+        {isLoading ? (
+          <ActivityIndicator size="large" style={styles.activityIndicator} />
+        ) : (
+          <ScrollView contentContainerStyle={styles.scrollContainer}>
+            <View style={styles.container}>
+              <LinearGradient
+                style={styles.topContainer}
+                angle={180}
+                colors={[BALTIC_SEA, EBONY]}>
+                <View
+                  style={{
+                    flex: 1,
+                    alignSelf: 'center',
+                  }}>
+                  <View style={styles.counterMainViewStyle}>
+                    <Text style={styles.whiteTextStyle}>
+                      {t('ImpactScreen.RiskProfile')}
+                    </Text>
+                    <View style={styles.roundDotViewStyle}>
+                      <LinearGradient
+                        style={styles.linearGradientContainer}
+                        angle={180}
+                        colors={[BALTIC_SEA, EBONY]}>
+                        <Text
+                          style={[
+                            styles.countTextStyle,
+                            styles.scoreTextStyle,
+                          ]}>
+                          {srriProfile}
+                        </Text>
+                      </LinearGradient>
+                    </View>
+                  </View>
+                </View>
+              </LinearGradient>
+
+              <Text style={styles.subText}>
+                {t('ImpactScreen.venusSubText')}
+              </Text>
+
+              {isReassessClick ? (
+                <Text style={styles.reassessMsgStyle}>
+                  {t('ImpactScreen.reassessMsg')}
                 </Text>
-                <Text style={[styles.categoryAmountText, styles.amountText]}>
-                  {formatAmount(item.amount.toFixed(2))}€
+              ) : null}
+
+              <TouchableOpacity
+                style={[styles.assessButtonViewStyle]}
+                onPress={() => navigation.navigate('RiskProfilingScreen')}>
+                <Text
+                  style={[
+                    styles.investmentButtonTextStyle,
+                    {color: theme.BUTTON_TEXT_COLOR},
+                  ]}>
+                  {riskProfileScore !== '-'
+                    ? t('ImpactScreen.ReAssess')
+                    : t('ImpactScreen.Assess')}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[
+                  styles.investmentButtonViewStyle,
+                  allAnswerCheck ? styles.yellowColor : styles.buttonDisabled,
+                ]}
+                // onPress={() => setSuccessModalVisible(!isSuccessModalVisible)}>
+                onPress={() =>
+                  navigation.navigate('CompleteRiskProfilingScreen')
+                }>
+                <Text
+                  style={[
+                    styles.investmentButtonTextStyle,
+                    {color: allAnswerCheck ? theme.BLACK : theme.WHITE},
+                  ]}>
+                  {t('ImpactScreen.CompleteRiskProfile')}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </ScrollView>
+        )}
+      </View>
+      {isSuccessModalVisible && (
+        <BottomSheet
+          show={isSuccessModalVisible}
+          onOuterClick={() => setSuccessModalVisible(false)}>
+          <LinearGradient
+            colors={[EBONY_CLAY, SWAMP, GRAY_5]}
+            style={styles.modalView}>
+            <View style={styles.socialContainer}>
+              <View style={styles.successMsgContainer}>
+                <Image
+                  source={require('../../resources/img/image_yellow_bg_border.png')}
+                  style={styles.imgRoundStyle}
+                />
+                <Text style={styles.successMsgStyle}>
+                  {t('ImpactScreen.successRiskProfile')}
                 </Text>
               </View>
-            }
-          />
-        </View>
+            </View>
+            <Text style={styles.bottomSheetRiskText}>
+              {t('ImpactScreen.RiskProfile')}
+            </Text>
+            <View style={styles.conservativeContainer}>
+              <Text style={styles.conservativeTextStyle}>
+                {`${srriProfile} - ${t('ImpactScreen.conservative')}`}
+              </Text>
+              <Text style={styles.outOfMsgStyle}>
+                {`${srriProfile} ${t('ImpactScreen.outOf')} 7 ${t(
+                  'ImpactScreen.SRRI',
+                )}`}
+              </Text>
+            </View>
+
+            <View
+              style={{
+                flexDirection: 'row',
+              }}>
+              {renderProgessView()}
+            </View>
+            <Text style={styles.reassessBottomMsgStyle}>
+              {t('ImpactScreen.reassessMsg')}
+            </Text>
+
+            <TouchableOpacity
+              style={styles.investmentButtonViewStyle}
+              onPress={() => setSuccessModalVisible(!isSuccessModalVisible)}>
+              <Text
+                style={[
+                  styles.investmentButtonTextStyle,
+                  {color: theme.BUTTON_TEXT_COLOR},
+                ]}>
+                {t('ImpactScreen.done')}
+              </Text>
+            </TouchableOpacity>
+          </LinearGradient>
+        </BottomSheet>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
-// sort array by decreasing population
-function compare(elemA, elemB) {
-  return elemB.amount - elemA.amount
-}
+const getStyles = theme =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+    },
+    scrollContainer: {
+      paddingBottom: hp('2%'),
+    },
+    activityIndicator: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      top: 0,
+      bottom: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    profileTopMainContainerView: {
+      width: wp('95%'),
+      alignSelf: 'center',
+      flexDirection: 'column',
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+      borderRadius: 15,
+      borderWidth: wp('0.4%'),
+      overflow: 'hidden',
+    },
+    topContainer: {
+      width: wp('95%'),
+      flexDirection: 'row',
+      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      borderRadius: 10,
+      borderColor: theme.GREDIENT_GREY_BORDER,
+      padding: hp('2%'),
+      alignSelf: 'center',
+    },
+    whiteTextStyle: {
+      color: theme.WHITE,
+      marginHorizontal: wp('1%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    linearGradientContainer: {
+      padding: wp('3%'),
+      alignItems: 'center',
+    },
+    roundDotViewStyle: {
+      borderRadius: 15,
+      borderWidth: wp('0.4%'),
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+      overflow: 'hidden',
+    },
+    counterMainViewStyle: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    countTextStyle: {
+      color: theme.YELLOW_VENUS,
+      fontSize: FONT_SIZE_SMALL_15,
+    },
+    scoreTextStyle: {
+      position: 'absolute',
+      alignSelf: 'center',
+      top: 2,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    assessButtonViewStyle: {
+      width: wp('93%'),
+      alignSelf: 'center',
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.YELLOW_VENUS,
+      padding: wp('3.5%'),
+      marginBottom: hp('1.5%'),
+      marginTop: hp('3%'),
+    },
+    investmentButtonViewStyle: {
+      width: wp('93%'),
+      alignSelf: 'center',
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.YELLOW_VENUS,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.5%'),
+    },
+    investmentButtonTextStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    buttonDisabled: {
+      backgroundColor: theme.SECONDARY_BUTTON_COLOR,
+    },
 
-const styles = StyleSheet.create({
-  activityIndicator: {
-    marginTop: '5%'
-  },
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  mainContainer: {
-    width: '100%',
-    height: '100%',
-  },
-  headerText: {
-    color: GREY_LIGHT,
-    fontSize: FONT_SIZE_STANDARD_SMALL
-  },
-  headerContainer: {
-    flexDirection: 'row',
-    width: '100%',
-    marginTop: '5%',
-    paddingBottom: '2%',
-    paddingHorizontal: '2%',
-    borderColor: GREY_DARK,
-    borderBottomWidth: 0.5,
-  },
-  categoryHeader: {
-    flex: 1.3,
-    textAlign: 'left',
-  },
-  amountHeader: {
-    flex: 1,
-    textAlign: 'right',
-  },
-  categoryAmountContainer: {
-    flexDirection: 'row',
-    borderColor: GREY_DARK,
-    borderBottomWidth: 0.5,
-    backgroundColor: GREY_EXTRA_DARK,
-    padding: '1%',
-    paddingVertical: '3%',
-  },
-  categoryAmountText: {
-    color: GREY_MEDIUM,
-    fontSize: FONT_SIZE_SMALL
-  },
-  categoryText: {
-    flex: 2.5,
-    textAlign: 'left',
-  },
-  amountText: {
-    flex: 1,
-    textAlign: 'right',
-  },
-  pieChart: {
-  },
-});
+    reassessMsgStyle: {
+      color: theme.SECONDARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL_13,
+      marginHorizontal: wp('4%'),
+      marginVertical: hp('2%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    modalView: {
+      width: wp('100%'),
+      position: 'absolute',
+      bottom: 0,
+      borderTopLeftRadius: 30,
+      borderTopRightRadius: 30,
+      padding: wp('4%'),
+      alignItems: 'center',
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 4,
+      elevation: 10,
+    },
+    shareTextStyle: {
+      alignSelf: 'flex-start',
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+    },
+    socialContainer: {
+      flexDirection: 'column',
+      width: wp('92%'),
+      marginVertical: hp('0.7%'),
+    },
+    imgRoundStyle: {
+      width: wp('10%'),
+      height: wp('10%'),
+    },
+    bottomSheetRiskText: {
+      alignSelf: 'flex-start',
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      marginVertical: hp('1%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    reassessBottomMsgStyle: {
+      color: theme.SECONDARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL_13,
+      marginVertical: hp('0.5%'),
+      width: wp('92%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    outOfMsgStyle: {
+      alignSelf: 'flex-start',
+      color: theme.YELLOW_VENUS,
+      fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    conservativeTextStyle: {
+      alignSelf: 'flex-start',
+      color: theme.SECONDARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    conservativeContainer: {
+      justifyContent: 'space-between',
+      flexDirection: 'row',
+      width: wp('92%'),
+      marginVertical: hp('1%'),
+    },
+    successMsgContainer: {
+      flexDirection: 'row',
+      width: wp('92%'),
+    },
+    successMsgStyle: {
+      flex: 1,
+      marginLeft: wp('3%'),
+      alignSelf: 'flex-start',
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    filViewStyle: {
+      width: wp('11.5%'),
+      borderRadius: wp('10%'),
+      height: hp('2%'),
+      backgroundColor: theme.YELLOW_VENUS,
+      marginHorizontal: wp('0.5%'),
+    },
+    emptyViewStyle: {
+      width: wp('11.5%'),
+      borderRadius: wp('10%'),
+      borderWidth: wp('0.4%'),
+      borderColor: theme.SECONDARY_BUTTON_COLOR,
+      height: hp('2%'),
+      marginHorizontal: wp('0.5%'),
+    },
+    progressContainerStyle: {
+      marginVertical: hp('1.5%'),
+      width: wp('92%'),
+      flex: 1,
+    },
+    headerTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    subText: {
+      color: GREY_MEDIUM,
+      marginHorizontal: wp('4%'),
+      marginVertical: hp('2%'),
+    },
+    yellowColor: {
+      backgroundColor: theme.YELLOW_VENUS,
+    },
+  });
