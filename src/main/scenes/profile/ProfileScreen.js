@@ -223,7 +223,7 @@ export function ProfileScreen({navigation}) {
                 imageLeftStyle={{marginLeft: wp('2%')}}
                 titleName={'Profile'}
                 leftImage={require('../../resources/img/ic-logo-1.png')}
-                onLeftImagePress={() => navigation.goBack()}
+                onLeftImagePress={() => navigation.openDrawer()}
                 rightFirstImage={require('../../resources/img/ic-chat.png')}
               />
               <View style={styles.profileTopMainContainerView}>
