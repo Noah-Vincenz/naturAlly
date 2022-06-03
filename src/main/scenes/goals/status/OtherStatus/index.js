@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, View, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { Text, View, TouchableOpacity, ActivityIndicator, ScrollView, Image } from 'react-native';
 import { Dimensions } from "react-native";
 import { formatAmount } from 'src/util/HelperFunctions';
 import { FlatList, TextInput } from 'react-native-gesture-handler';
@@ -11,6 +11,14 @@ import DropDownPicker from 'react-native-dropdown-picker';
 import { useSelector } from 'react-redux';
 import { getStyles } from "./styles";
 import { useTranslation } from 'react-i18next';
+import Button from '../../../components/Button';
+import { WHITE_DARK, PINK } from "resources/styles/colours";
+import { FONT_SIZE_SMALL } from 'resources/styles/typography';
+import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily.js";
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from "react-native-responsive-screen";
 
 const getValueTextInputChange = (numberAsText) => {
   let numberWithoutCommas = numberAsText.replaceAll(",", "").replaceAll(".", "");
@@ -18,6 +26,7 @@ const getValueTextInputChange = (numberAsText) => {
 };
 
 export function OtherStatus({ navigation, route }) {
+  console.log("hello from route. params====>",route.params)
   const { t } = useTranslation();
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
@@ -95,31 +104,44 @@ export function OtherStatus({ navigation, route }) {
 
   // render components 
   const renderHeader = (section) => {
+    // if(section.index === 0){
+    //   return (
+    //     <View>
+    //        <Text style={{color:'white',display:'none'}}>.</Text>
+    //    </View>
+    //   )
+    // }
+    // else {
     return (
       <View style={styles.sectionHeader}>
-        <View>
+         <View style={styles.sectionHeaderInner}>
+         <View>
           <Text style={styles.sectionHeaderTitleText}>{section.title}</Text>
-          <Text style={styles.sectionHeaderAmountText}>{getValueTextInputChange(section.overallValue.toString())} €</Text>
+          <Text style={styles.sectionHeaderTitleText2}>{getValueTextInputChange(section.overallValue.toString())} €</Text>
         </View>
         <View style={styles.sectionHeaderIcon}>
-          {activeSections.includes(section.index) ? ( // change to up arrow if item is opened
-            <Icon
-            name='chevron-up'
-            color={theme.PRIMARY_TEXT_COLOR}
-            size={20}
-            style={{backgroundColor: theme.PRIMARY_BACKGROUND_COLOR}}
-          />
-          ) : (
-          <Icon
-            name='chevron-down'
-            color={theme.PRIMARY_TEXT_COLOR}
-            size={20}
-            style={{backgroundColor: theme.PRIMARY_BACKGROUND_COLOR}}
-          />
-          )}
+        {activeSections.includes(section.index) ? ( // change to up arrow if item is opened
+                <Image 
+                  source={require('resources/img/icon-down.png')}
+                  style={{
+                    width:wp('6%'),
+                    height:wp('6%')
+                  }}
+                />
+              ) : (
+                <Image 
+                source={require('resources/img/icon-right.png')}
+                style={{
+                  width:wp('6%'),
+                  height:wp('6%')
+                }}
+                />
+              )}
         </View>
+         </View>
       </View>
     );
+   // }
   };
 
   const renderContent = (section) => {
@@ -150,6 +172,7 @@ export function OtherStatus({ navigation, route }) {
                       maxHeight={Dimensions.get("window").height / 8}
                       dropDownStyle={styles.dropDownDropDownStyle}
                       containerStyle={styles.dropDownContainerStyle}
+                      dropDownContainerStyle={styles.dropDownContainerBoxStyle}
                       itemStyle={styles.dropDownItem}
                       onPress={() => {
                         // CLOSE (IF OPEN) OR OPEN (IF CLOSE) DROP DOWN PICKER
@@ -191,7 +214,7 @@ export function OtherStatus({ navigation, route }) {
                     <View style={styles.assetContentView}>
                       <TextInput style={styles.assetTitleTextInputView}
                         placeholder={t("Goals.Status.placeHolderDescription")}
-                        placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
+                        placeholderTextColor={theme.PRIMARY_TEXT_COLOR}
                         value={sections[section.index].content[item.index].name}
                         onChangeText={newName => {
                           // 1. Make a shallow copy of the sections
@@ -231,7 +254,8 @@ export function OtherStatus({ navigation, route }) {
                         }}
                       />
                     </View>
-                    <TouchableOpacity style={styles.removeAssetButton} onPress={() => {
+                  </View>
+                  <TouchableOpacity style={styles.removeAssetButton} onPress={() => {
                       // REMOVE AFFECTED ITEM
                       // 1. Make a shallow copy of the sections
                       let sectionsCopy = [...sections];
@@ -257,9 +281,8 @@ export function OtherStatus({ navigation, route }) {
                       sectionsCopy[section.index].overallValue = content.map(it => it.value).reduce((x, y) => x + y, 0);
                       setSections(sectionsCopy);
                     }}>
-                      <Text style={styles.removeAssetButtonText}>{t("Goals.Status.removeElement")}</Text>
+                      <Text style={styles.removeAssetButtonText}>{'REMOVE ELEMENT'}</Text>
                     </TouchableOpacity>
-                  </View>
                 </View>
               </View>
             }
@@ -284,7 +307,7 @@ export function OtherStatus({ navigation, route }) {
             // 5. Set the state to our new copy
             setSections(sectionsCopy);
           }}>
-            <Text style={styles.addAssetButtonText}>{t("Goals.Status.addAnotherElement")}</Text>
+            <Text style={styles.addAssetButtonText}>{"+  ADD ANOTHER ELEMENT"}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -293,6 +316,7 @@ export function OtherStatus({ navigation, route }) {
 
   return (
     <View style={styles.container}>
+      <ScrollView>
       {isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
         <View contentContainerStyle={{flexGrow: 1}} keyboardShouldPersistTaps='handled' style={styles.mainContainer}>
           <Accordion
@@ -303,7 +327,9 @@ export function OtherStatus({ navigation, route }) {
             renderContent={renderContent}
             onChange={updateSections}
           />
-          <TouchableOpacity style={styles.continueButton} onPress={() => { 
+          {/* <TouchableOpacity style={styles.continueButton} 
+          onPress={
+            () => { 
             console.log('Pressing NEXT on continued status screen')
             setAsyncStorage('currentIncome', netIncome)
             .then(_ => {
@@ -323,11 +349,46 @@ export function OtherStatus({ navigation, route }) {
                 });
               });
             });
-          }}>
+          }
+        }>
             <Text style={styles.continueButtonText}>{t("continue")}</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
+          <View style={styles.continueButton} >
+          <Button
+            backgroundColor={PINK}
+            btnTitle={ "CONTINUE"}
+            navigation={navigation}
+            onPressData={
+              () => { 
+                console.log('Pressing NEXT on continued status screen')
+                setAsyncStorage('currentIncome', netIncome)
+                .then(_ => {
+                  setAsyncStorage('currentSrriStatus', srriData)
+                  .then(_ => {
+                    setAsyncStorage('currentOtherStatus', sections)
+                    .then(_ => {
+                      return calculateGoalSuggestions(netIncome, 
+                        srriData,
+                        sections
+                      )
+                      .then(_ => {
+                        navigation.navigate(nextScreen, {
+        
+                        });
+                      });
+                    });
+                  });
+                });
+              }
+            }
+            btnTextColor={theme.PRIMARY_TEXT_COLOR}
+            fontSize={FONT_SIZE_SMALL}
+            fontFamily={FONT_FAMILY_NETTO_PRO}
+          />
+          </View>
         </View>
       )}
+      </ScrollView>
     </View>
   );
 }

@@ -1,14 +1,22 @@
-import React, { useEffect, useState, useCallback, useReducer } from 'react';
-import { RefreshControl, Text, View, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { WHITE_DARK } from 'resources/styles/colours';
+import React, { useState, useEffect, useCallback, useReducer } from "react";
+import { Text, View, ScrollView, TouchableOpacity, RefreshControl } from "react-native";
+
+import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
+import { getStyles } from "./styles";
 import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper';
-import { GoalsProgressChart } from '../util/components/GoalProgressChart';
-import { ScrollView } from 'react-native-gesture-handler';
+import Button from "../../components/Button";
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from "react-native-responsive-screen";
+import { WHITE_DARK, PINK } from "resources/styles/colours";
+import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+import { FONT_SIZE_SMALL } from "resources/styles/typography";
+import SpinnerBarCard from "../../components/SpinnerBarCard";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { ChangesModal, SafeExplanationModalAlertLetsGo, PensionExplanationModalAlertLetsGo, PropertyExplanationModalAlertLetsGo, SafeExplanationModalAlertOK, PropertyExplanationModalAlertOK, PensionExplanationModalAlertOK } from '../util/GoalsScreenModalAlert';
 import { goalsReducer, initialState } from '../util/GoalsReducer';
-import { useSelector } from 'react-redux';
-import { getStyles } from "./styles";
-import { useTranslation } from 'react-i18next';
 
 const safeData = {
   labels: [], // optional, not being used currently
@@ -24,31 +32,39 @@ const renteData = {
 }
 
 const resetForDemo = () => { // for resetting for demo purpose
-  setAsyncStorage('currentSrriStatus', null)
-  .then(_ => {
-    setAsyncStorage('currentOtherStatus', null)
-    .then(_ => {
-      setAsyncStorage('srriRecommendations', null)
-      .then(_ => {
-        setAsyncStorage('propertyRecommendations', null)
-        .then(_ => {
-          setAsyncStorage('pensionRecommendations', null)
-          .then(_ => {
-            setAsyncStorage('personalGoals', null)
-            .then(_ => {
-              return;
-            })
-          })
-        })
-      })
-    })
-  })
+  // setAsyncStorage('currentSrriStatus', null)
+  // .then(_ => {
+  //   setAsyncStorage('currentOtherStatus', null)
+  //   .then(_ => {
+  //     setAsyncStorage('srriRecommendations', null)
+  //     .then(_ => {
+  //       setAsyncStorage('propertyRecommendations', null)
+  //       .then(_ => {
+  //         setAsyncStorage('pensionRecommendations', null)
+  //         .then(_ => {
+  //           setAsyncStorage('personalGoals', null)
+  //           .then(_ => {
+  //             return;
+  //           })
+  //         })
+  //       })
+  //     })
+  //   })
+  // })
 }
 
 export function Goals({ navigation }) {
-  const theme = useSelector((state) => state.ThemeReducer.theme)
-  const styles = getStyles(theme)
+  const theme = useSelector((state) => state.ThemeReducer.theme);
   const { t } = useTranslation();
+  const styles = getStyles(theme);
+  // const [changesModalAlertEnabled, setChangesModalAlertEnabled] = useState(false);
+  // const [changesModalAlertNextScreen, setChangesModalAlertNextScreen] = useState(null);
+  // const [safeExplanationModalAlertEnabled, setSafeExplanationModalAlertEnabled] = useState(false);
+  // const [propertyExplanationModalAlertEnabled, setPropertyExplanationModalAlertEnabled] = useState(false);
+  // const [pensionExplanationModalAlertEnabled, setPensionExplanationModalAlertEnabled] = useState(false);
+  // const [safeInitialExplanationModalAlertEnabled, setSafeInitialExplanationModalAlertEnabled] = useState(false);
+  // const [propertyInitialExplanationModalAlertEnabled, setPropertyInitialExplanationModalAlertEnabled] = useState(false);
+  // const [pensionInitialExplanationModalAlertEnabled, setPensionInitialExplanationModalAlertEnabled] = useState(false);
   const [state, dispatch] = useReducer(goalsReducer, initialState);
   const [personalGoals, setPersonalGoals] = useState(null);
   const [srriRecommendations, setSrriRecommendations] = useState(null);
@@ -61,7 +77,7 @@ export function Goals({ navigation }) {
   const [safeInitialExplanationModalAlertEnabled, setSafeInitialExplanationModalAlertEnabled] = useState(false);
   const [propertyInitialExplanationModalAlertEnabled, setPropertyInitialExplanationModalAlertEnabled] = useState(false);
   const [pensionInitialExplanationModalAlertEnabled, setPensionInitialExplanationModalAlertEnabled] = useState(false);
-
+  
   const onRefreshControlPulled = useCallback(() => {
     dispatch({ type: 'REFRESH' }) // sets refreshing to true
     unloadRecommendations(); // for demo purposes
@@ -94,129 +110,125 @@ export function Goals({ navigation }) {
     });
     return unsubscribe;
   }, [navigation]);
-
+  
+  
   return (
-    <ScrollView
-      contentContainerStyle={{flexGrow: 1}} 
-      keyboardShouldPersistTaps='handled' 
-      refreshControl={
-        <RefreshControl
-          tintColor={WHITE_DARK}
-          refreshing={state.isRefreshing}
-          value={state.srriRecommendations}
-          onRefresh={onRefreshControlPulled}
-        />
-      } 
-    >
-    {state.isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
-        <View style={styles.mainContainer}>
-          {state.srriRecommendations == null ? (
-            <View>
-              <Text style={styles.textHeader}>{t("Goals.noActiveGoals")}</Text>
-              <View style={styles.viewInitialExplanation}>
-                <Text style={styles.textInitialExplanation}>{t("Goals.initialExplanationNoGoals")}</Text>
-              </View>
-            </View>
-          ) : (
-            <View>
-              <Text style={styles.textHeader}>{t("Goals.yourActiveGoals")}</Text>
-              <View style={styles.viewInitialExplanation}>
-                <Text style={styles.textInitialExplanation}>{t("Goals.initialExplanationGoals")}</Text>
-                <Text style={styles.textInitialExplanation}>1) {t("Goals.initialExplanationGoalsPart1")}</Text>
-                <Text style={styles.textInitialExplanation}>2) {t("Goals.initialExplanationGoalsPart2")}</Text>
-                <Text style={styles.textInitialExplanation}>3) {t("Goals.initialExplanationGoalsPart3")}</Text>
-                <Text style={styles.textInitialExplanation}>{t("Goals.initialExplanationGoalsFinalRemarks")}</Text>
-              </View>
-            </View>
-          )}
-          <View>
-            <View style={styles.zieleView}>
-              <View style={styles.topZieleView}>
-                <Text style={styles.sichereZukunftTextHeader}>{t("Goals.secureFuture")}</Text>
-                <View style={styles.pieChartsContainer}>
-                  <View style={styles.pieChartContainer}>
-                    <TouchableOpacity onPress={() => {
-                      if (state.srriRecommendations == null) {
-                        setSafeExplanationModalAlertEnabled(true);
-                      } else {
-                        setChangesModalAlertNextScreen(t("Goals.Screens.Safe"));
-                        setChangesModalAlertEnabled(true);
-                      }
-                    }}>
-                      <GoalsProgressChart data={safeData}></GoalsProgressChart>
-                    </TouchableOpacity>
-                    <View style={styles.subtitleView}>
-                      <Text style={styles.subTitleText}>{t("Goals.safe")}</Text>
-                      <TouchableOpacity style={styles.infoButton} onPress={() => {
-                        setSafeInitialExplanationModalAlertEnabled(true);
-                      }}>
-                        <Text style={styles.infoButtonText}>i</Text>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                  <View style={styles.pieChartContainer}>
-                    <TouchableOpacity onPress={() => {
-                      if (state.srriRecommendations == null) {
-                        setPropertyExplanationModalAlertEnabled(true);
-                      } else {
-                        setChangesModalAlertNextScreen(t("Goals.Screens.Property"));
-                        setChangesModalAlertEnabled(true);
-                      }
-                    }}>
-                      <GoalsProgressChart data={eigentumData}></GoalsProgressChart>
-                    </TouchableOpacity>
-                    <View style={styles.subtitleView}>
-                      <Text style={styles.subTitleText}>{t("Goals.property")}</Text>
-                      <TouchableOpacity style={styles.infoButton} onPress={() => {
-                        setPropertyInitialExplanationModalAlertEnabled(true);
-                      }}>
-                        <Text style={styles.infoButtonText}>i</Text>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                  <View style={styles.pieChartContainer}>
-                    <TouchableOpacity onPress={() => {
-                      if (state.srriRecommendations == null) {
-                        setPensionExplanationModalAlertEnabled(true);
-                      } else {
-                        setChangesModalAlertNextScreen(t("Goals.Screens.Pension"));
-                        setChangesModalAlertEnabled(true);
-                      }
-                    }}>
-                      <GoalsProgressChart data={renteData}></GoalsProgressChart>
-                    </TouchableOpacity>
-                    <View style={styles.subtitleView}>
-                      <Text style={styles.subTitleText}>{t("Goals.pension")}</Text>
-                      <TouchableOpacity style={styles.infoButton} onPress={() => {
-                        setPensionInitialExplanationModalAlertEnabled(true);
-                      }}>
-                        <Text style={styles.infoButtonText}>i</Text>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                </View>
-              </View>
-              {state.personalGoals != null && (
-                <View style={styles.bottomZieleView}>
-                  <Text>{t("Goals.additionalGoals")}:</Text>
-                  <View style={styles.pieChartContainer}>
-                    <Text>{t("Goals.boat")}</Text>
-                  </View>
-                  <View style={styles.pieChartContainer}>
-                    <Text>{t("Goals.house")}</Text>
-                  </View>
-                </View>
-              )}
-              {state.srriRecommendations != null && (
-                <TouchableOpacity style={styles.addGoalButton} onPress={() => {
-                  // TODO: navigate to 'add new personal goal' screen
-                }}>
-                  <Text style={styles.addGoalButtonText}>+</Text>
-                </TouchableOpacity>
-              )}
+    <View style={styles.safeArea}>
+      <ScrollView
+        contentContainerStyle={{flexGrow: 1}} 
+        keyboardShouldPersistTaps='handled' 
+        refreshControl={
+          <RefreshControl
+            tintColor={WHITE_DARK}
+            refreshing={state.isRefreshing}
+            value={state.srriRecommendations}
+            onRefresh={onRefreshControlPulled}
+          />
+        } 
+      >
+      
+      
+        <View style={styles.headingTextContainer}>
+          <Text style={styles.headingText}>My active goals</Text>
+        </View>
+       
+       
+        <View style={styles.cardHeadingContainer}>
+          <Text style={{ color: theme.PRIMARY_TEXT_COLOR }}>Secure future:</Text>
+        </View>
+       
+       
+        <View style={styles.spinnerCardContainer}>
+          <ScrollView horizontal={true}>
+            <TouchableOpacity style={{ width: wp("43%")}}>
+              <SpinnerBarCard
+                statusText="7500€"
+                savingContributionText="700€"
+                percentValue="100"
+                percentTitle="Safe"
+                data={safeData}
+                // onSpinnerPress={()=>{
+                //   setChangesModalAlertNextScreen(t("Goals.Screens.Safe"));
+                //   setChangesModalAlertEnabled(true);
+                // }}
+                onSpinnerPress={()=>{
+                    if (state.srriRecommendations == null) {
+                      setSafeExplanationModalAlertEnabled(true);
+                    } else {
+                      setChangesModalAlertNextScreen(t("Goals.Screens.Safe"));
+                      setChangesModalAlertEnabled(true);
+                    }
+                }}
+              />
+            </TouchableOpacity>
+            <View style={{marginLeft:hp('1%')}}></View>
+            <TouchableOpacity style={{ width: wp("43%") }}>
+              <SpinnerBarCard
+                statusText="7500€"
+                savingContributionText="700€"
+                percentValue="75"
+                percentTitle="Property"
+                data={eigentumData}
+                onSpinnerPress={()=>{
+                  if (state.srriRecommendations == null) {
+                    setPropertyExplanationModalAlertEnabled(true);
+                  } else {
+                    setChangesModalAlertNextScreen(t("Goals.Screens.Property"));
+                    setChangesModalAlertEnabled(true);
+                  }
+                }}
+              />
+            </TouchableOpacity>
+            <View style={{marginLeft:hp('1%')}}></View>
+            <TouchableOpacity style={{ width: wp("43%") }}>
+              <SpinnerBarCard
+                statusText="7500€"
+                savingContributionText="700€"
+                percentValue="75"
+                percentTitle="Pension"
+                data={renteData}
+                onSpinnerPress={()=>{
+                  if (state.srriRecommendations == null) {
+                    setPensionExplanationModalAlertEnabled(true);
+                  } else {
+                    setChangesModalAlertNextScreen(t("Goals.Screens.Pension"));
+                    setChangesModalAlertEnabled(true);
+                  }
+                }}
+              />
+            </TouchableOpacity>
+          </ScrollView>
+        </View>
+        <View style={[styles.cardHeadingContainer, { marginTop: hp("4%") }]}>
+          <Text style={{ color: theme.PRIMARY_TEXT_COLOR }}>Future family:</Text>
+        </View>
+        <View style={styles.spinnerCardContainer}>
+          <View
+            style={{ flexDirection: "row", justifyContent: "space-between" }}
+          >
+            <View style={{ width: wp("43%") }}>
+              <SpinnerBarCard
+                statusText="7500€"
+                savingContributionText="700€"
+                percentValue="35"
+                percentTitle="Moritz"
+                data={renteData}
+                onSpinnerPress={()=>{
+                  if (state.srriRecommendations == null) {
+                    setPensionExplanationModalAlertEnabled(true);
+                  } else {
+                    setChangesModalAlertNextScreen(t("Goals.Screens.Pension"));
+                    setChangesModalAlertEnabled(true);
+                  }
+                }}
+              />
             </View>
           </View>
-          {changesModalAlertEnabled && (
+        </View>
+       
+      </ScrollView>
+
+      {changesModalAlertEnabled && (
             <ChangesModal
               navigation={navigation} 
               modalAlertEnabled={changesModalAlertEnabled} 
@@ -263,8 +275,100 @@ export function Goals({ navigation }) {
               setModalAlertEnabled={setPensionInitialExplanationModalAlertEnabled} 
             />
           )}
-        </View>
-      )}
-    </ScrollView>
+    </View>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+// import React, { useState } from "react";
+// import { Text, View, ScrollView, TouchableOpacity } from "react-native";
+
+// import { useTranslation } from "react-i18next";
+// import { useSelector } from "react-redux";
+// import { getStyles } from "./style";
+
+// import CheckboxSmallCard from "../../components/CheckboxCard/CheckboxSmallCard";
+// import Button from "../../components/Button";
+// import {
+//   widthPercentageToDP as wp,
+//   heightPercentageToDP as hp,
+// } from "react-native-responsive-screen";
+// import { WHITE_DARK, PINK } from "resources/styles/colours";
+// import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+// import { FONT_SIZE_SMALL } from "resources/styles/typography";
+// import SpinnerBarCard from "../../components/SpinnerBarCard";
+// import { SafeAreaView } from "react-native-safe-area-context";
+
+// export function Goals({ navigation }) {
+//   const theme = useSelector((state) => state.ThemeReducer.theme);
+//   const { t } = useTranslation();
+//   const styles = getStyles(theme);
+  
+//   return (
+//     <View style={styles.safeArea}>
+//       <ScrollView>
+//         <View style={styles.headingTextContainer}>
+//           <Text style={styles.headingText}>{t('Goals.summaryGoals.headingText')}</Text>
+//         </View>
+//         <View style={styles.cardHeadingContainer}>
+//           <Text style={{ color: theme.PRIMARY_TEXT_COLOR }}>{t('Goals.summaryGoals.textHeadingOne')}</Text>
+//         </View>
+//         <View style={styles.spinnerCardContainer}>
+//           <ScrollView>
+//           <View
+//             style={{ flexDirection: "row", justifyContent: "space-between" }}
+//           >
+//             <View style={{ width: wp("43%") }}>
+//               <SpinnerBarCard
+//                 statusText="7500€"
+//                 savingContributionText="700€"
+//                 percentValue="100"
+//                 percentTitle="Safe"
+//               />
+//             </View>
+//             <View style={{ width: wp("43%") }}>
+//               <SpinnerBarCard
+//                 statusText="7500€"
+//                 savingContributionText="700€"
+//                 percentValue="75"
+//                 percentTitle="Property"
+//               />
+//             </View>
+//           </View>
+//           </ScrollView>
+//         </View>
+//         <View style={[styles.cardHeadingContainer, { marginTop: hp("4%") }]}>
+//           <Text style={{ color: theme.PRIMARY_TEXT_COLOR }}>{t('Goals.summaryGoals.textHeadingTwo')}</Text>
+//         </View>
+//         <View style={styles.spinnerCardContainer}>
+//           <View
+//             style={{ flexDirection: "row", justifyContent: "space-between" }}
+//           >
+//             <View style={{ width: wp("43%") }}>
+//               <SpinnerBarCard
+//                 statusText="7500€"
+//                 savingContributionText="700€"
+//                 percentValue="35"
+//                 percentTitle="Moritz"
+//               />
+//             </View>
+//           </View>
+//         </View>
+//         <TouchableOpacity onPress={()=>navigation.navigate('MyFamily')} style={{backgroundColor:'grey',alignSelf:'center'}}><Text>next</Text></TouchableOpacity>
+//         <View style={{ marginTop: hp("2%") }}></View>
+//       </ScrollView>
+//     </View>
+//   );
+// }
+
+
