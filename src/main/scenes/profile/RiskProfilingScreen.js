@@ -44,6 +44,7 @@ import {
   PRIMARY_ORANGE_DARK,
 } from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
+import {setAsyncStorage} from '../../util/StorageHelper';
 
 // create a component
 export function RiskProfilingScreen({route, navigation}) {
@@ -177,7 +178,7 @@ export function RiskProfilingScreen({route, navigation}) {
     separatorStrokeWidth: 2,
     currentStepStrokeWidth: 4,
     stepStrokeCurrentColor: theme.YELLOW_VENUS,
-    stepStrokeWidth: 4,
+    stepStrokeWidth: 2,
     separatorStrokeFinishedWidth: 4,
     stepStrokeFinishedColor: theme.YELLOW_VENUS,
     stepStrokeUnFinishedColor: STEPPER_GRAY,
@@ -303,9 +304,16 @@ export function RiskProfilingScreen({route, navigation}) {
       questionThreePoints != null &&
       questionFourPoints != null &&
       questionFivePoints != null &&
-      questionSixPoints != null &&
-      questionSevenPoints != null
+      questionSixPoints != null
     ) {
+      console.log(
+        '@@RISK',
+        questionThreePoints +
+          questionFourPoints +
+          questionFivePoints +
+          questionSixPoints +
+          questionSevenPoints,
+      );
       setRiskToleranceScore(
         questionThreePoints +
           questionFourPoints +
@@ -540,7 +548,7 @@ export function RiskProfilingScreen({route, navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'check',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.YELLOW_VENUS,
       size: 10,
     };
 
@@ -618,12 +626,13 @@ export function RiskProfilingScreen({route, navigation}) {
             )}
             {stepperCurrentIndex === listArray.length - 1 ? (
               <TouchableOpacity
-                onPress={() =>
-                  navigation.navigate('Risk Profiling Outcome', {
+                onPress={() => {
+                  setAsyncStorage('riskProfilingScore', timeHorizonScore + '');
+                  navigation.navigate('ImpactScreen', {
                     timeHorizonScore: timeHorizonScore,
                     riskToleranceScore: riskToleranceScore,
-                  })
-                }
+                  });
+                }}
                 style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                 <Text style={styles.nextButtonTextStyle}>
                   {t('Profile.Risk.saveBTN')}
@@ -631,12 +640,13 @@ export function RiskProfilingScreen({route, navigation}) {
               </TouchableOpacity>
             ) : stepperCurrentIndex === 1 && riskToleranceDisabled ? (
               <TouchableOpacity
-                onPress={() =>
-                  navigation.navigate('Risk Profiling Outcome', {
+                onPress={() => {
+                  setAsyncStorage('riskProfilingScore', timeHorizonScore + '');
+                  navigation.navigate('ImpactScreen', {
                     timeHorizonScore: timeHorizonScore,
                     riskToleranceScore: riskToleranceScore,
-                  })
-                }
+                  });
+                }}
                 style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                 <Text style={styles.nextButtonTextStyle}>
                   {t('Profile.Risk.saveBTN')}

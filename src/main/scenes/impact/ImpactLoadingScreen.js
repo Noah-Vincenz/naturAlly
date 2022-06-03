@@ -1,0 +1,218 @@
+import {useFocusEffect} from '@react-navigation/native';
+import React, {useCallback, useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {
+  ActivityIndicator,
+  Image,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import {useSelector} from 'react-redux';
+import {MyAppBar} from '../../components/MyAppBar';
+import {
+  FONT_SIZE_SMALL,
+  FONT_SIZE_SMALL_12,
+  FONT_SIZE_SMALL_13,
+  FONT_SIZE_SMALL_15,
+  FONT_SIZE_STANDARD_SMALL,
+} from '../../resources/styles/typography';
+
+export function ImpactLoadingScreen({navigation}) {
+  const [isLoading, setLoading] = useState(false);
+  const {t} = useTranslation();
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+
+  useFocusEffect(
+    useCallback(() => {
+      setTimeout(() => {
+        navigation.navigate('ImpactScreen');
+      }, 1000);
+    }, []),
+  );
+
+  return (
+    <SafeAreaView>
+      {isLoading ? (
+        <ActivityIndicator size="large" style={styles.activityIndicator} />
+      ) : (
+        <View style={styles.container}>
+          <MyAppBar titleName={'Venus'} />
+
+          <View style={styles.mainTopCont}>
+            <Image
+              source={require('../../resources/img/image_yellow_bg_border.png')}
+              style={styles.mainContainer}
+            />
+            <View style={styles.mainOuterCon}>
+              <View style={styles.mainInnerCon}>
+                <View style={styles.textMsgContainer}>
+                  <Text style={styles.textHeadStyle}>
+                    {t('ImpactScreen.venus')}
+                  </Text>
+
+                  <Text style={styles.textMessageStyle}>
+                    {t('ImpactScreen.message')}
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+          <View style={styles.loadingContainer}>
+            <Image
+              source={require('../../resources/img/ic-logo-1.png')}
+              style={styles.loadinImageStyle}
+            />
+            <View style={{marginTop: hp('1%')}}>
+              <Text
+                style={{
+                  color: theme.TERTIARY_TEXT_COLOR,
+                  fontSize: FONT_SIZE_SMALL,
+                }}>
+                {t('ImpactScreen.loading')}
+              </Text>
+            </View>
+          </View>
+        </View>
+      )}
+    </SafeAreaView>
+  );
+}
+
+const getStyles = theme =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: theme.BLACK,
+      flexDirection: 'column',
+    },
+    scrollContainer: {
+      paddingBottom: hp('2%'),
+    },
+    activityIndicator: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      top: 0,
+      bottom: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    profileTopMainContainerView: {
+      width: wp('95%'),
+      alignSelf: 'center',
+      flexDirection: 'column',
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+      borderRadius: 15,
+      borderWidth: wp('0.4%'),
+      overflow: 'hidden',
+    },
+    topContainer: {
+      width: wp('95%'),
+      flexDirection: 'row',
+      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      borderRadius: 10,
+      borderColor: theme.GREDIENT_GREY_BORDER,
+      padding: hp('2%'),
+      alignSelf: 'center',
+    },
+    whiteTextStyle: {color: theme.WHITE, marginHorizontal: wp('1%')},
+    linearGradientContainer: {
+      padding: wp('3%'),
+      alignItems: 'center',
+    },
+    roundDotViewStyle: {
+      borderRadius: 15,
+      borderWidth: wp('0.4%'),
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+      overflow: 'hidden',
+    },
+    counterMainViewStyle: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    countTextStyle: {
+      color: theme.YELLOW_VENUS,
+      fontSize: FONT_SIZE_SMALL_15,
+    },
+    investmentButtonViewStyle: {
+      width: wp('93%'),
+      alignSelf: 'center',
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.YELLOW_VENUS,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.5%'),
+    },
+    investmentButtonTextStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      textTransform: 'uppercase',
+    },
+    buttonDisabled: {
+      backgroundColor: theme.SECONDARY_BUTTON_COLOR,
+    },
+    loadingContainer: {
+      position: 'absolute',
+      top: hp('76%'),
+      alignSelf: 'center',
+      alignContent: 'center',
+      alignItems: 'center',
+    },
+    loadinImageStyle: {
+      width: wp('20%'),
+      height: wp('20%'),
+    },
+    textMessageStyle: {
+      fontSize: FONT_SIZE_SMALL_13,
+      color: theme.WHITE,
+      marginTop: hp('2%'),
+      letterSpacing: 1,
+    },
+    textHeadStyle: {
+      fontSize: FONT_SIZE_STANDARD_SMALL,
+      color: theme.WHITE,
+      textTransform: 'uppercase',
+    },
+    textMsgContainer: {
+      marginTop: hp('8%'),
+      marginHorizontal: wp('5%'),
+    },
+    mainContainer: {
+      width: wp('25%'),
+      height: wp('25%'),
+      position: 'absolute',
+      zIndex: 888,
+      overflow: 'hidden',
+      alignSelf: 'center',
+      top: hp('-6%'),
+    },
+    mainOuterCon: {
+      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
+      width: wp('75%'),
+      height: hp('50%'),
+      borderRadius: 10,
+      alignSelf: 'center',
+      elevation: 10,
+    },
+    mainInnerCon: {
+      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
+      width: wp('90%'),
+      height: hp('45%'),
+      borderRadius: 10,
+      alignSelf: 'center',
+      position: 'absolute',
+      elevation: 10,
+      zIndex: 1,
+    },
+    mainTopCont: {
+      marginTop: hp('8%'),
+    },
+  });
