@@ -41,7 +41,7 @@ export function ScreensTabNavigator() {
             iconName = focused
               ? require('resources/img/finances-dark.png')
               : require('resources/img/finances-dark-gr.png');
-          } else if (route.name == 'Impact') {
+          } else if (route.name == 'ImpactLoadingScreen') {
             iconName = focused
               ? require('resources/img/impact-dark.png')
               : require('resources/img/impact-dark-gr.png');
@@ -59,7 +59,7 @@ export function ScreensTabNavigator() {
       })}>
       <Tab.Screen name="Home" component={HomeNavStack} />
       <Tab.Screen name="Finances" component={FinancesNavStack} />
-      <Tab.Screen name="Impact" component={ImpactNavStack} />
+      <Tab.Screen name="ImpactLoadingScreen" component={ImpactNavStack} />
       <Tab.Screen name="Goals" component={GoalsNavStack} />
       <Tab.Screen name="Docs" component={DocsNavStack} />
     </Tab.Navigator>

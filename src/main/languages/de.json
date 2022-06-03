@@ -492,5 +492,20 @@
     "PreferenceDesignTest": "Design sign"
   },
   "done": "Fertig",
-  "continue": "Weiter"
+  "continue": "Weiter",
+  "ImpactScreen": {
+    "Assess": "Bewerten Sie",
+    "ReAssess": "Neu bewerten",
+    "CompleteRiskProfile": "Vervollständigen Sie Ihr Profil",
+    "RiskProfile": "Dein Profil",
+    "venus": "venus",
+    "message": "Hier können Sie herasfinden, wie hoch Ihre Risikotoleranz ist.\n\nSo können Sie Ihre Anlagen besser auswählen.\n\nSie werden auch bequemer leben, weil Sie sich weniger Sorgen um Ihr Geld machen.\n\nMachen Sie es auf jeden Fall allein, denn wenn Sie jemanden dabei haben, können Sie oft beeinflusst werden.\n\nDas Wichtigste ist, dass Sie sich wohl fühlen.",
+    "loading": "Loading...",
+    "reassessMsg": "Für Anleger, die laufende Erträge und Stabilität anstreben und weniger auf Wachstum bedacht sind.",
+    "successRiskProfile": "Herzlichen Glückwunsch! Sie haben Ihr Risikoprofil erfolgreich bewertet:",
+    "conservative": "Konservativ",
+    "outOf": "aus",
+    "SRRI": "SRRI",
+    "done": "Erledigt"
+  }
 }
