@@ -214,18 +214,18 @@ export function ProfileScreen({navigation}) {
   return (
     <SafeAreaView style={{flex: 1}}>
       <View style={styles.container}>
+        <MyAppBar
+          imageLeftStyle={{marginLeft: wp('2%')}}
+          titleName={'Profile'}
+          leftImage={require('../../resources/img/ic-logo-1.png')}
+          onLeftImagePress={() => navigation.openDrawer()}
+          rightFirstImage={require('../../resources/img/ic-chat.png')}
+        />
         {isLoading ? (
           <ActivityIndicator size="large" style={styles.activityIndicator} />
         ) : (
           <ScrollView contentContainerStyle={styles.scrollContainer}>
             <View style={styles.container}>
-              <MyAppBar
-                imageLeftStyle={{marginLeft: wp('2%')}}
-                titleName={'Profile'}
-                leftImage={require('../../resources/img/ic-logo-1.png')}
-                onLeftImagePress={() => navigation.openDrawer()}
-                rightFirstImage={require('../../resources/img/ic-chat.png')}
-              />
               <View style={styles.profileTopMainContainerView}>
                 <View style={styles.topContainer}>
                   <TouchableOpacity style={styles.avatarIconViewStyle}>

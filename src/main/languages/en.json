@@ -537,5 +537,20 @@
     "PreferenceDesignTest": "Design"
   },
   "done": "Done",
-  "continue": "Continue"
+  "continue": "Continue",
+  "ImpactScreen": {
+    "Assess": "Assess",
+    "ReAssess": "Reassess",
+    "CompleteRiskProfile": "Complete Risk Profile",
+    "RiskProfile": "Risk Profile",
+    "venus": "venus",
+    "message": "Here you can find out what your risk tolerance is.\n\nThis allows you to better select your plants.\n\nYou will also live more comfortably because you will worry less about your money.\n \nDo it alone in any case, because if you have someone with you, you can often be influenced.\n \nThe important thing is that you feel comfortable.",
+    "loading": "Loading...",
+    "reassessMsg": "For investors who seek current income and stability and are less concerned about growth.",
+    "successRiskProfile": "Congratuations! You have successfully assessed your risk profile:",
+    "conservative": "Conservative",
+    "outOf": "out of",
+    "SRRI": "SRRI",
+    "done": "Done"
+  }
 }
