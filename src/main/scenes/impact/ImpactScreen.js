@@ -138,7 +138,8 @@ export function ImpactScreen({route, navigation}) {
                 ? styles.filViewStyle
                 : styles.emptyViewStyle
             }
-            key={index.toString()}></View>
+            key={index.toString()}
+          />
         </TouchableOpacity>
       );
     });
