@@ -45,6 +45,25 @@ export const RadioButtonWithTextNew = ({onPress, selected, children}) => {
   );
 };
 
+export const TableRadioButtonNew = ({onPress, selected}) => {
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  return (
+    <View style={styles.tableRadioButtonContainer}>
+      <TouchableOpacity onPress={onPress}>
+        <Image
+          source={
+            selected === true
+              ? require('../resources/img/ic-radio-check.png')
+              : require('../resources/img/ic-radio-uncheck.png')
+          }
+          style={styles.radioIconStyle}
+        />
+      </TouchableOpacity>
+    </View>
+  );
+};
+
 export const TableRadioButton = ({onPress, selected, children}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
