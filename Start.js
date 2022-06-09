@@ -1,12 +1,12 @@
-import React from 'react';
-import {Provider} from 'react-redux';
-import {applyMiddleware, combineReducers, createStore} from 'redux';
-import thunk from 'redux-thunk';
-import App from './App';
-import {ThemeReducer} from './src/main/util/theme/ThemeReducer';
-import Icon from 'react-native-vector-icons/dist/FontAwesome';
+import React from "react";
+import { Provider } from "react-redux";
+import { createStore, applyMiddleware, combineReducers } from "redux";
+import thunk from "redux-thunk";
+import { ThemeReducer } from "./src/main/util/theme/ThemeReducer";
 
-Icon.loadFont();
+import App from "./App";
+import { HomeNavStack } from "./src/main/scenes/home/HomeNavStack";
+import { NavigationContainer } from "@react-navigation/native";
 
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in the Expo client or in a native build,
@@ -14,14 +14,15 @@ Icon.loadFont();
 //registerRootComponent(index);
 
 const store = createStore(
-  combineReducers({ThemeReducer}),
-  applyMiddleware(thunk),
+  combineReducers({ ThemeReducer }),
+  applyMiddleware(thunk)
 );
 
 export default Start = () => {
   return (
     <Provider store={store}>
-      <App />
+      <App/>
+      
     </Provider>
   );
 };
