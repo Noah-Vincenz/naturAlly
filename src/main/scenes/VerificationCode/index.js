@@ -1,0 +1,146 @@
+import React, { useState, useRef } from "react";
+import {
+  SafeAreaView,
+  Text,
+  TouchableOpacity,
+  View,
+  Image,
+  ImageBackground,
+  ScrollView,
+} from "react-native";
+import SmoothPinCodeInput from "react-native-smooth-pincode-input";
+import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+import Toast, { DURATION } from "react-native-easy-toast";
+import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
+import { getStyles } from "./style";
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from "react-native-responsive-screen";
+import { BLACK } from "resources/styles/colours";
+import { FONT_SIZE_STANDARD_LARGE } from "resources/styles/typography";
+
+export function VerificationCode({ navigation, route }) {
+  console.log("route.params====>",route.params)
+  const [otpcode,setOtpCode] = useState(route.params.otp)
+  const [code, setCode] = useState("");
+  const [resendCode,setResendCode] = useState("")
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const { t } = useTranslation();
+  const styles = getStyles(theme);
+
+  const handleSubmit = () => {
+    if(otpcode === code){
+      navigation.navigate("Color Selection")
+    }
+    else 
+    {
+      blanktoast.show("Invalid Otp", 1000);
+    }
+  }
+
+  const handleLinkPress = () => {
+    fetch("http://REDACTED_IP:3001/api/send-email", {
+          headers: {
+            "Content-type": "application/json",
+          },
+          method: "POST",
+          body: JSON.stringify({
+            toEmail:route.params.toEmail
+          }),
+        })
+        .then((response) => response.json())
+        .then((response2) => {
+          var msgstr = response2.msg.split(" ")
+          if(response2.data){
+            setOtpCode(msgstr[5])
+          }
+        });
+  }
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <ImageBackground
+        source={require("resources/img/login-background.png")}
+        resizeMode="cover"
+        style={{ flex: 1 }}
+      >
+        <ScrollView>
+          <View style={styles.LogoImageContainer}>
+            {theme.mode === "Dark" ? (
+              <Image
+                source={require("resources/img/naturAlly-logo-dark.png")}
+                style={styles.imageLogo}
+              />
+            ) : (
+              <Image
+                source={require("resources/img/naturAlly-logo-light.png")}
+                style={styles.imageLogo}
+              />
+            )}
+          </View>
+          <Text style={styles.HeadingText}>{t("VerificationCode.HeadingText")}</Text>
+          <View style={styles.paragraphContainer}>
+            <Text style={styles.paragraphText}>
+              {t("VerificationCode.ParagraphText")}
+            </Text>
+          </View>
+          
+          <View style={styles.otpinputcontainer}>
+            <SmoothPinCodeInput
+              cellStyle={{
+                borderBottomWidth: 2,
+                borderColor: theme.PRIMARY_BORDER_COLOR,
+                marginLeft: wp("2%"),
+                marginRight: wp("2%"),
+              }}
+              cellStyleFocused={{
+                borderColor: theme.ORANGE,
+              }}
+              textStyle={{
+                fontSize: FONT_SIZE_STANDARD_LARGE,
+                color: theme.ORANGE,
+                fontFamily: FONT_FAMILY_NETTO_PRO,
+              }}
+              textStyleFocused={{}}
+              value={code}
+              onTextChange={(codedata) => {
+                setCode(codedata);
+              }}
+            />
+          </View>
+          <TouchableOpacity style={styles.bottomLinkContainer} onPress={handleLinkPress}>
+            <Text style={styles.bottomLinkText}>
+              {t("VerificationCode.BottomLink")}{" "}
+              <Text
+                style={{
+                  color: theme.ORANGE,
+                }}
+              >
+               {t("VerificationCode.BottomActiveLink")}
+              </Text>
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.iconBtn}
+            onPress={handleSubmit}
+            // onPress={handleSignIn}
+          >
+            <Image
+              source={require("resources/img/next-btn-icon.png")}
+              style={styles.imageIcon}
+            />
+          </TouchableOpacity>
+          <Toast
+            position="center"
+            ref={(ref) => {
+              blanktoast = ref;
+            }}
+            style={{ backgroundColor: BLACK }}
+          />
+        </ScrollView>
+      </ImageBackground>
+    </SafeAreaView>
+  );
+}
