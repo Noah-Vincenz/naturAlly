@@ -8,7 +8,7 @@ import {
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 
 
-export const getStyles = (theme) =>
+export const getStyles = (theme,themeColor) =>
  StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -34,7 +34,7 @@ export const getStyles = (theme) =>
   inputStyle: {
     borderBottomWidth: 0.6,
     borderColor: theme.PRIMARY_TEXT_COLOR,
-    color: theme.ORANGE,
+    color: themeColor,
     fontFamily: FONT_FAMILY_NETTO_PRO,
     paddingRight:wp('20%'),
     paddingLeft:Platform.OS === 'ios' ? wp('1%'): 0,
@@ -50,22 +50,22 @@ export const getStyles = (theme) =>
     opacity: 0.6,
     fontSize: FONT_SIZE_EXTRA_SMALL,
   },
-  ColorSelectionContainer: {
+  colorSelectionContainer: {
     width: wp('90%'),
     alignSelf: "center",
     marginTop: hp('3%'),
   },
-  ColorSelectionText: {
+  colorSelectionText: {
     color: theme.PRIMARY_TEXT_COLOR,
     fontSize: FONT_SIZE_SMALL,
     fontFamily: FONT_FAMILY_NETTO_PRO,
   },
-  ColorSelectionParagraphContainer: {
+  colorSelectionParagraphContainer: {
     width: wp('90%'),
     alignSelf: "center",
     marginTop: hp('1%'),
   },
-  ColorSelectionParagraphText: {
+  colorSelectionParagraphText: {
     color: theme.SECONDARY_TEXT_COLOR,
     opacity: 0.6,
     fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -101,7 +101,7 @@ export const getStyles = (theme) =>
     alignSelf:'center',
     backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
    
-    borderColor: theme.ORANGE,
+    borderColor: themeColor,
     borderWidth:2,
     //borderColor:theme.PRIMARY_BORDER_COLOR
   },

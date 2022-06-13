@@ -9,7 +9,7 @@ import {
 } from "resources/styles/typography";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 
-export const getStyles = (theme) =>
+export const getStyles = (theme,themeColor) =>
   StyleSheet.create({
     safeArea: {
       flex: 1,
@@ -22,7 +22,7 @@ export const getStyles = (theme) =>
       paddingRight: wp("20%"),
       //paddingLeft: Platform.OS === "ios" ? wp("1%") : wp('1%'),
       paddingBottom: Platform.OS === "ios" ? 5 : 3,
-      color: theme.ORANGE,
+      color: themeColor,
     },
     imageLogo: {
       width: wp("25%"),
