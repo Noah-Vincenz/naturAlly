@@ -31,8 +31,10 @@ const Inputfield = ({
   onIconPress,
   onFocusdata,
   borderColorProp,
+  autoCapitalize
 }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
+  const themeColor = useSelector((state) => state.ThemeReducer.color);
   const dispatchTheme = useDispatch();
   const [focusInput, setFocusInput] = useState(false);
   const [blurInput, setBlurInput] = useState(true);
@@ -85,7 +87,7 @@ const Inputfield = ({
           focusInput || value
             ? borderColorProp
               ? { borderBottomColor: borderColorProp }
-              : { borderBottomColor: theme.ORANGE }
+              : { borderBottomColor: themeColor }
             : { borderBottomColor: theme.TERTIARY_TEXT_COLOR },
         ]}
         onFocus={handleFocus}
@@ -93,6 +95,7 @@ const Inputfield = ({
         onChangeText={onChangeText}
         placeholder={placeholder}
         secureTextEntry={secureTextEntry}
+        autoCapitalize={autoCapitalize}
       />
       {focusInput || value ? (
         <TouchableOpacity onPress={onIconPress ? onIconPress : null}>

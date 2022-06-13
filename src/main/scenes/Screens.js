@@ -46,7 +46,7 @@ export function ScreensTabNavigator() {
     initialRouteName="Home"
     screenOptions={{
       tabBarStyle: {
-        backgroundColor: '#404040',
+        backgroundColor: '#272727',
         height: Platform.OS === "ios" ? hp("15%") : hp("12%"),
       },
     }}

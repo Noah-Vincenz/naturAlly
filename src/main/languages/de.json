@@ -349,7 +349,7 @@
     "PhonePlaceholder": "Telefonnummer",
     "CreatePasswordPlaceholder": "Passwort erstellen",
     "ConfirmPasswordPlaceholder": "Bestätige das Passwort",
-    "BottomLink":"Haben Sie bereits ein Konto?",
+    "BottomLink":"Sie haben bereits ein Konto?",
     "BottomActiveLink":"Anmelden"
   },
   "ForgotPassword": {

@@ -302,9 +302,9 @@ export default App = () => {
       />
       <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator screenOptions={{headerShown: false}}>
-         {state.isLoading || fontsLoading || themeLoading ? (
-            <Stack.Screen name="Splash Screen" component={Splash} />
-          ) : state.userToken == null  ? ( 
+         {/* {state.isLoading || fontsLoading || themeLoading ? ( */}
+            {/* <Stack.Screen name="Splash Screen" component={Splash} /> */}
+          {/* // ) : state.userToken == null  ? (  */}
             <Stack.Screen
               name="LandingNavStack"
               component={LandingNavStack}
@@ -314,10 +314,10 @@ export default App = () => {
                 headerBackTitleVisible: false,
               }}
             />
-          ) 
-          : (
+          {/* ) 
+          : ( */}
              <Stack.Screen name="Main Tabs" component={MyDrawer} /> 
-           )}  
+           {/* )}   */}
         </Stack.Navigator>
       </NavigationContainer>
     </MyContext.Provider>
