@@ -345,7 +345,7 @@
     "PhonePlaceholder": "Phone Number",
     "CreatePasswordPlaceholder": "Create Password",
     "ConfirmPasswordPlaceholder": "Confirm Password",
-    "BottomLink":"Already have account?",
+    "BottomLink":"Already have an account?",
     "BottomActiveLink":"Sign in"
   },
   "ForgotPassword": {

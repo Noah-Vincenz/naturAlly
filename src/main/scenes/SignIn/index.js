@@ -10,21 +10,24 @@ import {
 } from "react-native";
 import { PRIMARY_ORANGE_DARK, BLACK } from "resources/styles/colours";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Toast, { DURATION } from "react-native-easy-toast";
 
-
 export function SignIn(props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [closePassword, setClosePassword] = useState(true);
   const theme = useSelector((state) => state.ThemeReducer.theme);
+  const themeColor = useSelector((state) => state.ThemeReducer.color);
+
   const { t } = useTranslation();
-  const styles = getStyles(theme);
+  const styles = getStyles(theme, themeColor);
+
+  const dispatch = useDispatch();
 
   const handleSignIn = () => {
     if (email === "") {
@@ -35,25 +38,60 @@ export function SignIn(props) {
       return false;
     } else {
       AsyncStorage.getItem("User_data").then((User_data) => {
+       if(User_data){
         const userData = JSON.parse(User_data);
         console.log("USER_DATA.email", userData.email);
         console.log("email", email);
         console.log("USER_DATA.password", userData.password);
         console.log("password", password);
-        if (userData.email === email && userData.password === password) 
-        {
+        if (userData.email === email && userData.password === password) {
           blanktoast.show("Login Success", 1000);
-          setTimeout(()=>{
-           props.navigation.navigate('Color Selection')
-          },2000)
-        }
-        else 
-        {
+          setTimeout(() => {
+            props.navigation.navigate("Color Selection");
+          }, 2000);
+        } else {
           blanktoast.show("Login Failed", 1000);
         }
+       }else{
+        blanktoast.show("Plzzz provide valid email", 1000);
+       }
       });
-    }  
- };
+    }
+  };
+
+  const messageActiveIcon =
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/message-active-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
+      ? require("resources/img/message-active-yellow.png")
+      : themeColor === theme.PRIMARY_BLUE
+      ? require("resources/img/message-active-blue.png")
+      : themeColor === theme.PRIMARY_RED
+      ? require("resources/img/message-active-pink.png")
+      : require("resources/img/message-active.png");
+
+  const eyeActiveIcon =
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/eye-active-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
+      ? require("resources/img/eye-active-yellow.png")
+      : themeColor === theme.PRIMARY_BLUE
+      ? require("resources/img/eye-active-blue.png")
+      : themeColor === theme.PRIMARY_RED
+      ? require("resources/img/eye-active-pink.png")
+      : require("resources/img/eye-active.png");
+
+  const eyeInActiveIcon =
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/eye-close-active-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
+      ? require("resources/img/eye-close-active-yellow.png")
+      : themeColor === theme.PRIMARY_BLUE
+      ? require("resources/img/eye-close-active-blue.png")
+      : themeColor === theme.PRIMARY_RED
+      ? require("resources/img/eye-close-active-pink.png")
+      : require("resources/img/eye-close-active.png");
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ImageBackground
@@ -88,8 +126,9 @@ export function SignIn(props) {
                 value={email}
                 onChangeText={(val) => setEmail(val)}
                 labelText={t("Login.EmailPlaceholder")}
-                activeIcon={require("resources/img/message-active.png")}
+                activeIcon={messageActiveIcon}
                 inActiveIcon={require("resources/img/message-inactive.png")}
+                autoCapitalize="none"
               />
             </View>
             <View style={styles.inputFieldContainer}>
@@ -99,14 +138,11 @@ export function SignIn(props) {
                 value={password}
                 onChangeText={(val) => setPassword(val)}
                 labelText={t("Login.PasswordPlaceholder")}
-                activeIcon={
-                  closePassword
-                    ? require("resources/img/eye-close-active.png")
-                    : require("resources/img/eye-active.png")
-                }
+                activeIcon={closePassword ? eyeInActiveIcon : eyeActiveIcon}
                 inActiveIcon={require("resources/img/eye-close-inactive.png")}
                 secureTextEntry={closePassword}
                 onIconPress={() => setClosePassword(!closePassword)}
+                autoCapitalize="none"
               />
             </View>
             <TouchableOpacity style={styles.fogotPassContainer}>
@@ -114,11 +150,34 @@ export function SignIn(props) {
                 {t("Login.ForgotPassword")}
               </Text>
             </TouchableOpacity>
+
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignIn}>
-              <Image 
-                source={require("resources/img/next-btn-icon.png")}
-                style={styles.imageIcon}
-              />
+              {themeColor === theme.PRIMARY_GREEN ? (
+                <Image
+                  source={require("resources/img/next-btn-green-icon.png")}
+                  style={styles.imageIcon}
+                />
+              ) : themeColor === theme.PRIMARY_YELLOW ? (
+                <Image
+                  source={require("resources/img/next-btn-yellow-icon.png")}
+                  style={styles.imageIcon}
+                />
+              ) : themeColor === theme.PRIMARY_BLUE ? (
+                <Image
+                  source={require("resources/img/next-btn-blue-icon.png")}
+                  style={styles.imageIcon}
+                />
+              ) : themeColor === theme.PRIMARY_RED ? (
+                <Image
+                  source={require("resources/img/next-btn-pink-icon.png")}
+                  style={styles.imageIcon}
+                />
+              ) : (
+                <Image
+                  source={require("resources/img/next-btn-icon.png")}
+                  style={styles.imageIcon}
+                />
+              )}
             </TouchableOpacity>
           </View>
           <TouchableOpacity
@@ -127,7 +186,7 @@ export function SignIn(props) {
           >
             <Text style={styles.bottomLinkText}>
               {t("Login.BottomLink")}{" "}
-              <Text style={{ color: PRIMARY_ORANGE_DARK }}>
+              <Text style={{ color: themeColor }}>
                 {t("Login.BottomActiveLink")}
               </Text>
             </Text>

@@ -9,7 +9,8 @@ export const PRIMARY_ORANGE_LIGHT = "#CA3F00";
 // export const DARK_BACKGROUND_2 = '#005D4F' // GREEN_HOME_DARK w 800
 // export const DARK_BACKGROUND_3 = '#7CC4BB' // GREEN_HOME_DARK w 200
 // export const DARK_BACKGROUND = '#272727' // grey = GREY_EXTRA_DARK_1
-export const DARK_BACKGROUND = '#000000'
+
+export const DARK_BACKGROUND = BLACK;
 
 // example backgrounds
 // export const DARK_BACKGROUND_BLUE_1 = '#171F24' // tonal: 4BB2F9 w 900
