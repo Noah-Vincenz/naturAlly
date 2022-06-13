@@ -539,9 +539,9 @@ export function RiskProfilingScreen({route, navigation}) {
 
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
-      name: 'done',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.YELLOW_VENUS,
-      size: stepStatus === 'finished' || stepStatus === 'current' ? 8 : 0,
+      name: 'check',
+      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      size: 10,
     };
 
     return iconConfig;

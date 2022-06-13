@@ -506,9 +506,9 @@ export function RiskProfileNewScreen({route, navigation}) {
 
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
-      name: 'done',
-      color: stepStatus === 'finished' ? '#ffffff' : '#fe7013',
-      size: 15,
+      name: 'check',
+      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      size: 10,
     };
 
     return iconConfig;

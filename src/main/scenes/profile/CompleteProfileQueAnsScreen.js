@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   View,
   ScrollView,
+  Platform,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {
@@ -160,9 +161,16 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
       );
       setQuestionFourOptionsList(updateStateFour);
     } else if (element.questionNumber === 5) {
-      let updateStateFive = updateOptionsState(
+      // let updateStateFive = updateOptionsState(
+      //   questionFiveOptionsList,
+      //   element,
+      // );
+      // setQuestionFiveOptionsList(updateStateFive);
+      let index = lastDigit(element.questionNumber);
+      let updateStateFive = updateMultipleOptionsState(
         questionFiveOptionsList,
         element,
+        index - 1,
       );
       setQuestionFiveOptionsList(updateStateFive);
     }
@@ -240,7 +248,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const setFlatListOfQuestions = item => {
     if (item === 4) {
       return question4Array.map(subItem => (
-        <View key={subItem}>
+        <View key={`${subItem}`}>
           <Text style={styles.questionTextStyle}>
             {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
           </Text>
@@ -250,7 +258,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           ) : (
             <View style={styles.modalContainer}>
               {questionFourOptionsList[subItem - 1].map((optionItem, index) => (
-                <View>
+                <View key={`${index}`}>
                   {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
 
                   <RadioButtonWithTextNew
@@ -280,7 +288,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
       ));
     } else if (item === 5) {
       return question5Array.map(subItem => (
-        <View key={subItem}>
+        <View key={`${subItem}`}>
           <Text style={styles.questionTextStyle}>
             {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
           </Text>
@@ -290,7 +298,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           ) : (
             <View style={styles.modalContainer}>
               {questionFiveOptionsList[subItem - 1].map((optionItem, index) => (
-                <View>
+                <View key={`${index}`}>
                   {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
 
                   <RadioButtonWithTextNew
@@ -325,8 +333,8 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
   const renderItem = ({item}) => {
     return (
-      <ScrollView>
-        <View style={styles.questionsContainer}>
+      <ScrollView key={`${item}`}>
+        <View style={styles.questionsContainer} key={item}>
           {item === 4 || item === 5 ? (
             setFlatListOfQuestions(item)
           ) : (
@@ -346,7 +354,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     switch (optionItem) {
       case 1:
         return questionOneOptionsList.map((item, index) => (
-          <View>
+          <View key={`${index}`}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               onPress={() => {
@@ -366,7 +374,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
         ));
       case 2:
         return questionTwoOptionsList.map((item, index) => (
-          <View>
+          <View key={`${index}`}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
 
             <RadioButtonWithTextNew
@@ -387,7 +395,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
         ));
       case 3:
         return questionThreeOptionsList.map((item, index) => (
-          <View>
+          <View key={`${index}`}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
 
             <RadioButtonWithTextNew
@@ -484,9 +492,9 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
-      name: 'done',
+      name: 'check',
       color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
-      size: 15,
+      size: 10,
     };
 
     return iconConfig;
@@ -495,6 +503,67 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const renderStepIndicator = (params: any) => (
     <Icon {...getStepIndicatorIconConfig(params)} />
   );
+
+  const checkForAllAnswersGiven = currentIndex => {
+    let isSelected = false;
+    if (currentIndex === 0) {
+      for (let i = 0; i < questionOneOptionsList.length; i++) {
+        if (questionOneOptionsList[i].selected) {
+          isSelected = true;
+          break;
+        }
+      }
+      return isSelected;
+    } else if (currentIndex === 1) {
+      for (let i = 0; i < questionTwoOptionsList.length; i++) {
+        if (questionTwoOptionsList[i].selected) {
+          isSelected = true;
+          break;
+        }
+      }
+      return isSelected;
+    } else if (currentIndex === 2) {
+      for (let i = 0; i < questionThreeOptionsList.length; i++) {
+        if (questionThreeOptionsList[i].selected) {
+          isSelected = true;
+          break;
+        }
+      }
+      return isSelected;
+    } else if (currentIndex === 3) {
+      let count = 0;
+      for (let i = 0; i < questionFourOptionsList.length; i++) {
+        const elements = questionFourOptionsList[i];
+        for (let j = 0; j < elements.length; j++) {
+          if (elements[j].selected) {
+            count = count + 1;
+            break;
+          }
+        }
+      }
+      if (count === questionFourOptionsList.length) {
+        return true;
+      } else {
+        return false;
+      }
+    } else if (currentIndex === 4) {
+      let count = 0;
+      for (let i = 0; i < questionFiveOptionsList.length; i++) {
+        const elements = questionFiveOptionsList[i];
+        for (let j = 0; j < elements.length; j++) {
+          if (elements[j].selected) {
+            count = count + 1;
+            break;
+          }
+        }
+      }
+      if (count === questionFiveOptionsList.length) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  };
 
   return (
     <SafeAreaView style={{flex: 1}}>
@@ -537,46 +606,53 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             data={listArray}
             renderItem={renderItem}
           />
-
-          <View style={styles.buttonContainer}>
-            {stepperCurrentIndex === 0 ? (
-              <View
-                style={[
-                  styles.nextButtonViewStyle,
-                  {backgroundColor: 'translucent'},
-                ]}
-              />
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex - 1);
-                }}
-                style={styles.backButtonViewStyle}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.Risk.backBTN')}
-                </Text>
-              </TouchableOpacity>
-            )}
-            {stepperCurrentIndex === listArray.length - 1 ? (
-              <TouchableOpacity
-                onPress={() => navigation.goBack()}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.Risk.saveBTN')}
-                </Text>
-              </TouchableOpacity>
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex + 1);
-                }}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.Risk.nextBTN')}
-                </Text>
-              </TouchableOpacity>
-            )}
-          </View>
+        </View>
+        <View style={styles.buttonContainer}>
+          {stepperCurrentIndex === 0 ? (
+            <View
+              style={[
+                styles.nextButtonViewStyle,
+                {backgroundColor: 'translucent'},
+              ]}
+            />
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                scrollFlatListToPosition(stepperCurrentIndex - 1);
+              }}
+              style={styles.backButtonViewStyle}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.Risk.backBTN')}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {stepperCurrentIndex === listArray.length - 1 &&
+          checkForAllAnswersGiven(stepperCurrentIndex) ? (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.Risk.saveBTN')}
+              </Text>
+            </TouchableOpacity>
+          ) : checkForAllAnswersGiven(stepperCurrentIndex) ? (
+            <TouchableOpacity
+              onPress={() => {
+                scrollFlatListToPosition(stepperCurrentIndex + 1);
+              }}
+              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.Risk.nextBTN')}
+              </Text>
+            </TouchableOpacity>
+          ) : (
+            <View
+              style={[
+                styles.nextButtonViewStyle,
+                {marginLeft: wp('2%'), backgroundColor: 'translucent'},
+              ]}
+            />
+          )}
         </View>
       </View>
     </SafeAreaView>
@@ -652,7 +728,6 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
     },
-
     questionTextStyle: {
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
@@ -660,6 +735,8 @@ const getStyles = theme =>
       padding: wp('1.5%'),
     },
     buttonContainer: {
+      position: 'absolute',
+      bottom: 0,
       flexDirection: 'row',
       width: wp('95%'),
       alignSelf: 'center',
@@ -667,6 +744,7 @@ const getStyles = theme =>
     flatListStyle: {
       marginHorizontal: wp('2%'),
       height: hp('65%'),
+      paddingBottom: Platform.OS === 'ios' ? hp('5%') : hp('0.5%'),
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),
