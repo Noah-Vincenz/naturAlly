@@ -16,3 +16,10 @@ export const FONT_SIZE_SMALL_15 = 15;
 export const FONT_SIZE_SMALL_13 = 13;
 export const FONT_SIZE_SMALL_12 = 12;
 export const FONT_SIZE_SMALL_10 = 10;
+export const FONT_SIZE_EXTRA_SMALL = 14;
+
+export const BORDER_RADIUS_1 = 10
+export const BORDER_RADIUS_2 = 12;
+export const BORDER_RADIUS_3 = 20;
+export const BORDER_RADIUS_4 = 48;
+export const BORDER_RADIUS_5 = 30;

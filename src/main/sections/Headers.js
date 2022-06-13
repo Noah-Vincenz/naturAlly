@@ -3,6 +3,13 @@ import React from 'react';
 import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {useSelector} from 'react-redux';
+import { MyContext } from "../util/Context";
+import IOSIcon from "react-native-vector-icons/Ionicons";
+import { ORANGE_RISK } from "../resources/styles/colours";
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from "react-native-responsive-screen";
 
 export const LeftHeader = () => {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -24,13 +31,36 @@ export const LeftHeader = () => {
   );
 };
 
+export const LeftHeaderIcon = () => {
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  return (
+    <TouchableOpacity
+      style={styles.button}
+      //onPress={() => navigation.openDrawer()}
+    >
+      {theme.mode === "Dark" ? (
+        <Image
+          source={require("resources/img/naturAlly-logo-dark.png")}
+          style={styles.buttonImgNew}
+        />
+      ) : (
+        <Image
+          source={require("resources/img/naturAlly-logo-light.png")}
+          style={styles.buttonImgNew}
+        />
+      )}
+    </TouchableOpacity>
+  );
+};
+
 export const RightHeader = () => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
     <TouchableOpacity style={styles.button}>
       <Image
-        source={require('resources/img/chat-dark-gr.png')}
+        source={require("resources/img/chat-icon-new.png")}
         style={styles.buttonImg}
       />
     </TouchableOpacity>
@@ -60,8 +90,8 @@ export const LeftHeaderBackOnly = () => {
   );
 };
 
-export const MiddleHeader = param => {
-  const theme = useSelector(state => state.ThemeReducer.theme);
+export const MiddleHeader = (param) => {
+  const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
     <View style={styles.header}>
@@ -70,42 +100,48 @@ export const MiddleHeader = param => {
   );
 };
 
-export const BackHeader = ({navigation}) => {
-  const theme = useSelector(state => state.ThemeReducer.theme);
+export const BackHeader = ({ navigation }) => {
+  const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const popAction = StackActions.pop(1);
   return (
     <View>
       <TouchableOpacity
-        onPress={() => navigation.dispatch(StackActions.push('Main'))}>
+        onPress={() => navigation.dispatch(StackActions.push("Main"))}
+      >
         <Text>TEST</Text>
       </TouchableOpacity>
     </View>
   );
 };
 
-const getStyles = theme =>
+const getStyles = (theme) =>
   StyleSheet.create({
     button: {
-      paddingHorizontal: '10%',
+      paddingHorizontal: "10%",
       flex: 1,
-      resizeMode: 'contain',
-      backgroundColor: 'transparent',
-      alignItems: 'center',
+      resizeMode: "contain",
+      backgroundColor: "transparent",
+      alignItems: "center",
 
-      justifyContent: 'center',
+      justifyContent: "center",
     },
     buttonImg: {
-      width: 42,
-      height: 42,
+      width: wp("10%"),
+      height: wp("10%"),
+    },
+    buttonImgNew: {
+      width: wp("10%"),
+      height: wp("10%"),
+      marginLeft: wp("2%"),
     },
     leftContainer: {
-      justifyContent: 'center',
+      justifyContent: "center",
     },
     header: {
       flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
     },
     middleHeaderText: {
       color: theme.PRIMARY_TEXT_COLOR,
