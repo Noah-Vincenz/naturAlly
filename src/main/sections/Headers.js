@@ -31,13 +31,13 @@ export const LeftHeader = () => {
   );
 };
 
-export const LeftHeaderIcon = () => {
+export const LeftHeaderIcon = (props) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
     <TouchableOpacity
       style={styles.button}
-      //onPress={() => navigation.openDrawer()}
+      onPress={() => props.showDrawer ? props.navigation.openDrawer():console.log("hello")}
     >
       {theme.mode === "Dark" ? (
         <Image
@@ -129,11 +129,12 @@ const getStyles = (theme) =>
     buttonImg: {
       width: wp("10%"),
       height: wp("10%"),
+      marginRight:wp("3.5%")
     },
     buttonImgNew: {
       width: wp("10%"),
       height: wp("10%"),
-      marginLeft: wp("2%"),
+      marginLeft: wp("2.5%"),
     },
     leftContainer: {
       justifyContent: "center",
