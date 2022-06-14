@@ -22,11 +22,15 @@ export const RadioButtonWithText = ({onPress, selected, children}) => {
     </View>
   );
 };
+const generateKey = pre => {
+  return `${pre}_${new Date().getTime()}`;
+};
+
 export const RadioButtonWithTextNew = ({onPress, selected, children}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
-    <View style={styles.selectionContainer}>
+    <View style={styles.selectionContainer} key={generateKey('insideView')}>
       <TouchableOpacity onPress={onPress}>
         <Image
           source={
