@@ -46,6 +46,14 @@ import {
 } from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 
+//create your forceUpdate hook
+function useForceUpdate() {
+  const [value, setValue] = useState(0); // integer state
+  return () => setValue(value => value + 1); // update state to force render
+  // An function that increment 👆🏻 the previous state like here
+  // is better than directly setting `value + 1`
+}
+
 // create a component
 export function CompleteProfileQueAnsScreen({route, navigation}) {
   const [questionOnePoints, setQuestionOnePoints] = useState(null);
@@ -105,6 +113,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const question4Array = [1, 2, 3, 4, 5];
   const question5Array = [1, 2, 3, 4, 5];
   const [allAnswers, setAllAnswers] = useState(getAllProfileAnswer());
+  const forceUpdate = useForceUpdate();
 
   const setupInsertData = ({questionId, item}) => {
     const profileAnswerObject = {
@@ -203,6 +212,9 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     setList(updatedState);
     setPoints(item.points);
   };
+  const generateKey = pre => {
+    return `${pre}_${new Date().getTime()}`;
+  };
 
   const onMultipleListRadioBtnClick = (
     item,
@@ -211,11 +223,13 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     setPoints,
     index,
   ) => {
-    console.log(item, list[index], index);
+    // console.log(item, list[index], index);
+    console.log('before', list);
     let updatedState = list[index].map(it =>
       it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     list[index] = updatedState;
+    console.log('after', list);
     setList(list);
     setPoints(item.id);
   };
@@ -247,8 +261,9 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
   const setFlatListOfQuestions = item => {
     if (item === 4) {
+      console.log(item);
       return question4Array.map(subItem => (
-        <View key={`${subItem}`}>
+        <View key={generateKey(`mmView${item}${subItem}`)}>
           <Text style={styles.questionTextStyle}>
             {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
           </Text>
@@ -256,13 +271,14 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           {questionFourOptionsList[subItem - 1] === undefined ? (
             <View />
           ) : (
-            <View style={styles.modalContainer}>
+            <View style={styles.modalContainer} key={generateKey('mView')}>
               {questionFourOptionsList[subItem - 1].map((optionItem, index) => (
-                <View key={`${index}`}>
+                <View key={generateKey(`view${item}${subItem}${index}`)}>
                   {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
 
                   <RadioButtonWithTextNew
                     onPress={() => {
+                      console.log(`${item}${subItem}${index}`);
                       onMultipleListRadioBtnClick(
                         optionItem,
                         questionFourOptionsList,
@@ -272,10 +288,11 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                       );
                       let qID = `${item}${subItem}`;
                       let intQId = parseInt(qID);
+                      forceUpdate();
                       setupInsertData({questionId: intQId, item: optionItem});
                     }}
                     selected={optionItem.selected}
-                    key={optionItem.id}>
+                    key={generateKey(`radioButton${index}${subItem}`)}>
                     {t(
                       `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
                     )}
@@ -288,7 +305,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
       ));
     } else if (item === 5) {
       return question5Array.map(subItem => (
-        <View key={`${subItem}`}>
+        <View key={`${item}${subItem}`}>
           <Text style={styles.questionTextStyle}>
             {t(`Profile.CompleteProfile.Question${item}${subItem}.q`)}
           </Text>
@@ -296,9 +313,9 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           {questionFiveOptionsList[subItem - 1] === undefined ? (
             <View />
           ) : (
-            <View style={styles.modalContainer}>
+            <View style={styles.modalContainer} key={`${item}${subItem}`}>
               {questionFiveOptionsList[subItem - 1].map((optionItem, index) => (
-                <View key={`${index}`}>
+                <View key={`${subItem}${index}`}>
                   {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
 
                   <RadioButtonWithTextNew
@@ -312,10 +329,11 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                       );
                       let qID = `${item}${subItem}`;
                       let intQId = parseInt(qID);
+                      forceUpdate();
                       setupInsertData({questionId: intQId, item: optionItem});
                     }}
                     selected={optionItem.selected}
-                    key={optionItem.id}>
+                    key={`${item}${subItem}${index}`}>
                     {t(
                       `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
                     )}
@@ -332,9 +350,12 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   };
 
   const renderItem = ({item}) => {
+    console.log('@@@RenderCalls', item);
     return (
       <ScrollView key={`${item}`}>
-        <View style={styles.questionsContainer} key={item}>
+        <View
+          style={styles.questionsContainer}
+          key={generateKey(`rView${item}`)}>
           {item === 4 || item === 5 ? (
             setFlatListOfQuestions(item)
           ) : (
