@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {
   FlatList,
+  Platform,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -91,12 +92,25 @@ export function RiskProfilingScreen({route, navigation}) {
   const elementRadioButton = index => (
     <TableRadioButtonNew
       onPress={() =>
-        onRadioBtnClick(
-          questionSevenOptionsList[index],
-          questionSevenOptionsList,
-          setQuestionSevenOptionsList,
-          setQuestionSevenPoints,
-        )
+        // onRadioBtnClick(
+        //   questionSevenOptionsList[index],
+        //   questionSevenOptionsList,
+        //   setQuestionSevenOptionsList,
+        //   setQuestionSevenPoints,
+        // )
+        {
+          onRadioBtnClick(
+            questionSevenOptionsList[index],
+            questionSevenOptionsList,
+            setQuestionSevenOptionsList,
+            setQuestionSevenPoints,
+            7,
+          );
+          setupInsertData({
+            questionId: 7,
+            item: questionSevenOptionsList[index],
+          });
+        }
       }
       selected={questionSevenOptionsList[index].selected}
       key={questionSevenOptionsList[index].id}
@@ -211,6 +225,13 @@ export function RiskProfilingScreen({route, navigation}) {
       let updateStateSix = updateOptionsState(questionSixOptionsList, element);
       setQuestionSixOptionsList(updateStateSix);
       setQuestionSixPoints(element.points);
+    } else if (element.questionNumber === 7) {
+      let updateStateSeven = updateOptionsState(
+        questionSevenOptionsList,
+        element,
+      );
+      setQuestionSevenOptionsList(updateStateSeven);
+      setQuestionSevenPoints(element.points);
     }
   };
 
@@ -294,21 +315,23 @@ export function RiskProfilingScreen({route, navigation}) {
 
   const renderItem = ({item}) => {
     return (
-      <View style={styles.questionsContainer}>
-        {/* <Text style={styles.questionTextStyle}>{item.title}</Text> */}
-        {renderTitle(item)}
+      <ScrollView key={`${item}`}>
+        <View style={styles.questionsContainer}>
+          {/* <Text style={styles.questionTextStyle}>{item.title}</Text> */}
+          {renderTitle(item)}
 
-        <View style={styles.modalContainer}>
-          {item === 7 ? (
-            <Text style={[styles.questionTextStyle]}>
-              {t('Profile.Risk.Question7.note')}
-            </Text>
-          ) : (
-            <View />
-          )}
-          {renderOptionsList(item)}
+          <View style={styles.modalContainer}>
+            {item === 7 ? (
+              <Text style={[styles.questionTextStyle]}>
+                {t('Profile.Risk.Question7.note')}
+              </Text>
+            ) : (
+              <View />
+            )}
+            {renderOptionsList(item)}
+          </View>
         </View>
-      </View>
+      </ScrollView>
     );
   };
 
@@ -589,7 +612,13 @@ export function RiskProfilingScreen({route, navigation}) {
       }
       return isSelected;
     } else if (currentIndex === 6) {
-      return true;
+      for (let i = 0; i < questionSevenOptionsList.length; i++) {
+        if (questionSevenOptionsList[i].selected) {
+          isSelected = true;
+          break;
+        }
+      }
+      return isSelected;
     }
   };
   return (
@@ -808,12 +837,16 @@ const getStyles = theme =>
       padding: wp('1.5%'),
     },
     buttonContainer: {
+      position: 'absolute',
+      bottom: 0,
       flexDirection: 'row',
       width: wp('95%'),
       alignSelf: 'center',
     },
     flatListStyle: {
       marginHorizontal: wp('2%'),
+      height: hp('65%'),
+      paddingBottom: Platform.OS === 'ios' ? hp('5%') : hp('0.5%'),
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),
@@ -821,6 +854,7 @@ const getStyles = theme =>
     },
     questionsContainer: {
       width: wp('96%'),
+      paddingBottom: hp('10%'),
     },
     containerTable: {
       flex: 1,
