@@ -20,10 +20,6 @@ export const LeftHeader = () => {
       style={styles.button}
       onPress={() => navigation.openDrawer()}
     >
-      {/* <IOSIcon
-        name="ios-menu"
-        size={30}
-      /> */}
       <Image
         source={require("resources/img/profile-dark-gr.png")}
         style={styles.buttonImg}
