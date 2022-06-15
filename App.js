@@ -56,8 +56,6 @@ import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
 
 
-LogBox.ignoreAllLogs()
-
 const Stack = createStackNavigator();
 const moment = require("moment");
 
