@@ -55,18 +55,15 @@ export const LandingNavStack = () => {
       <LandingStack.Screen
         name="Color Selection"
         component={ColorSelection}
-        // options={{
-        //   title: "",
-        //   headerBackTitle: "null",
-        //   headerBackTitleVisible: false,
-        //   //animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
-        // }}
         options={{
           title:"naturAlly",
           headerLeft: LeftHeaderIcon,
           headerTitleAlign: 'center',
+          headerStyle:{
+            shadowColor: 'transparent'
+          },
           headerTitleStyle: {
-            fontFamily: FONT_FAMILY_NETTO_PRO
+            fontFamily: FONT_FAMILY_NETTO_PRO,
           }
         }}
       />

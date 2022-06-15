@@ -9,7 +9,7 @@ import {
   Platform,
 } from "react-native";
 import Inputfield from "../components/Inputfield";
-import { FONT_SIZE_SMALL } from "resources/styles/typography";
+import { FONT_SIZE_SMALL, FONT_SIZE_EXTRA_SMALL } from "resources/styles/typography";
 import { BLACK } from "resources/styles/colours";
 import { useTranslation } from "react-i18next";
 import { useSelector, useDispatch } from "react-redux";
@@ -178,7 +178,7 @@ export const ColorSelection = ({ navigation }) => {
                     ? themeColor
                     : theme.PRIMARY_BORDER_COLOR,
                   fontFamily: FONT_FAMILY_NETTO_PRO,
-                  fontSize: FONT_SIZE_SMALL,
+                  fontSize: FONT_SIZE_EXTRA_SMALL,
                 }}
               >
                 {selectedStartDate
@@ -212,7 +212,10 @@ export const ColorSelection = ({ navigation }) => {
               onDateChange={onDateChange}
               textStyle={{
                 color: theme.PRIMARY_TEXT_COLOR,
+                fontFamily:FONT_FAMILY_NETTO_PRO
               }}
+              width={wp('90%')}
+              weekdays={['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']}
               previousComponent={
                 <Image
                   source={leftArrowActiveIcon}
@@ -223,6 +226,18 @@ export const ColorSelection = ({ navigation }) => {
                   }}
                 />
               }
+              dayLabelsWrapper={{
+                borderTopWidth:0,
+                borderBottomWidth:0
+              }}
+              monthTitleStyle={{
+                fontFamily:FONT_FAMILY_NETTO_PRO,
+                fontSize:FONT_SIZE_SMALL
+              }}
+              yearTitleStyle={{
+                fontFamily:FONT_FAMILY_NETTO_PRO,
+                fontSize:FONT_SIZE_SMALL
+              }}
               nextComponent={
                 <Image
                   source={rightArrowActiveIcon}
@@ -251,6 +266,7 @@ export const ColorSelection = ({ navigation }) => {
             onFocusdata={(val) => console.log(val)}
             activeIcon={pastCodeActiveIcon}
             inActiveIcon={require("resources/img/post-code-inactive.png")}
+            autoCapitalize="none"
           />
         </View>
         <View>

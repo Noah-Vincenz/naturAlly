@@ -22,7 +22,7 @@ import { BLACK } from "resources/styles/colours";
 import { FONT_SIZE_STANDARD_LARGE } from "resources/styles/typography";
 
 export function VerificationCode({ navigation, route }) {
-  
+  // console.log("route.params.otpppp==>",route.params.otp)
   const [otpcode,setOtpCode] = useState(route.params.otp)
   const [code, setCode] = useState("");
   const [resendCode,setResendCode] = useState("")
@@ -33,13 +33,15 @@ export function VerificationCode({ navigation, route }) {
 
 
   const handleSubmit = () => {
-    if(otpcode === code){
-      navigation.navigate("Color Selection")
-    }
-    else 
-    {
-      blanktoast.show("Invalid Otp", 1000);
-    }
+    // if(otpcode === code){
+    //   navigation.navigate("Color Selection")
+    // }
+    // else 
+    // {
+    //   console.log("otpcode",otpcode)
+    //   console.log("code",code)
+    //   blanktoast.show("Invalid Otp", 1000);
+    // }
   }
 
   const handleLinkPress = () => {
@@ -62,7 +64,7 @@ export function VerificationCode({ navigation, route }) {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <View style={styles.safeArea}>
       <ImageBackground
         source={require("resources/img/login-background.png")}
         resizeMode="cover"
@@ -97,6 +99,10 @@ export function VerificationCode({ navigation, route }) {
                 marginLeft: wp("2%"),
                 marginRight: wp("2%"),
               }}
+              cellStyleFilled={{
+                borderBottomWidth:2,
+                borderColor:themeColor
+              }}
               cellStyleFocused={{
                 borderColor: themeColor,
               }}
@@ -105,16 +111,22 @@ export function VerificationCode({ navigation, route }) {
                 color: themeColor,
                 fontFamily: FONT_FAMILY_NETTO_PRO,
               }}
-              textStyleFocused={{}}
               value={code}
               onTextChange={(codedata) => {
-                setCode(codedata);
+                  setCode(codedata);
+                  if(otpcode === codedata){
+                    navigation.navigate("Color Selection")
+                  } else {
+                    if(codedata.length == 4){
+                      blanktoast.show("Invalid Otp", 1000);
+                    }
+                  }
               }}
             />
           </View>
           <TouchableOpacity style={styles.bottomLinkContainer} onPress={handleLinkPress}>
             <Text style={styles.bottomLinkText}>
-              {t("VerificationCode.BottomLink")}{" "}
+              {t("VerificationCode.BottomLink")}{"  "}
               <Text
                 style={{
                   color: themeColor,
@@ -165,6 +177,6 @@ export function VerificationCode({ navigation, route }) {
           />
         </ScrollView>
       </ImageBackground>
-    </SafeAreaView>
+    </View>
   );
 }

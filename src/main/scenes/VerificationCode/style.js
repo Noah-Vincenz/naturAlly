@@ -12,7 +12,9 @@ export const getStyles = (theme) =>
   safeArea: {
     flex: 1,
   },
-  LogoImageContainer: {},
+  LogoImageContainer: {
+    marginTop:hp('3%')
+  },
   imageLogo: {
     width: wp('25%'),
     height: wp('25%'),

@@ -14,7 +14,9 @@ export const getStyles = (theme,themeColor) =>
     safeArea: {
       flex: 1,
     },
-    logoImageContainer: {},
+    logoImageContainer: {
+      marginTop:hp('2%')
+    },
     inputStyle: {
       borderBottomWidth: 0.6,
       borderColor: theme.PRIMARY_TEXT_COLOR,
@@ -33,7 +35,7 @@ export const getStyles = (theme,themeColor) =>
     formContainer: {
       width: wp("90%"),
       alignSelf: "center",
-      marginTop: hp("4%"),
+      marginTop: hp("1%"),
     },
     inputLabelText: {
       fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -52,7 +54,7 @@ export const getStyles = (theme,themeColor) =>
       marginTop: hp("5%"),
     },
     bottomLinkContainer: {
-      marginTop: hp("4%"),
+      marginTop: hp("1%"),
       alignSelf: "center",
     },
     bottomLinkText: {

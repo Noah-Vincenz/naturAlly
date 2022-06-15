@@ -184,7 +184,7 @@ export function MyDrawer() {
   return (
     <Drawer.Navigator 
     
-      initialRouteName="Management" 
+      initialRouteName="Profile" 
       // openByDefault
       // drawerType={'back'} // or 'permanent' -- back pushes outer contents to side
       // drawerStyle={{width: '75%'}}
