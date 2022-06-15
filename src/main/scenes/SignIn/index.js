@@ -93,7 +93,7 @@ export function SignIn(props) {
       : require("resources/img/eye-close-active.png");
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <View style={styles.safeArea}>
       <ImageBackground
         source={require("resources/img/login-background.png")}
         resizeMode="cover"
@@ -185,7 +185,7 @@ export function SignIn(props) {
             onPress={() => props.navigation.navigate("Sign Up")}
           >
             <Text style={styles.bottomLinkText}>
-              {t("Login.BottomLink")}{" "}
+              {t("Login.BottomLink")}{"  "}
               <Text style={{ color: themeColor }}>
                 {t("Login.BottomActiveLink")}
               </Text>
@@ -200,6 +200,6 @@ export function SignIn(props) {
           />
         </ScrollView>
       </ImageBackground>
-    </SafeAreaView>
+    </View>
   );
 }
