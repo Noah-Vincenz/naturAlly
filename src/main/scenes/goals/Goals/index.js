@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useReducer } from "react";
-import { Text, View, ScrollView, TouchableOpacity, RefreshControl } from "react-native";
+import { Text, View, ScrollView, TouchableOpacity, RefreshControl, Image } from "react-native";
 
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
@@ -12,7 +12,7 @@ import {
 } from "react-native-responsive-screen";
 import { WHITE_DARK, PINK } from "resources/styles/colours";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
-import { FONT_SIZE_SMALL } from "resources/styles/typography";
+import { FONT_SIZE_SMALL,BORDER_RADIUS_1 } from "resources/styles/typography";
 import SpinnerBarCard from "../../components/SpinnerBarCard";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ChangesModal, SafeExplanationModalAlertLetsGo, PensionExplanationModalAlertLetsGo, PropertyExplanationModalAlertLetsGo, SafeExplanationModalAlertOK, PropertyExplanationModalAlertOK, PensionExplanationModalAlertOK } from '../util/GoalsScreenModalAlert';
@@ -141,6 +141,9 @@ export function Goals({ navigation }) {
         <View style={styles.spinnerCardContainer}>
           <ScrollView horizontal={true}>
             <TouchableOpacity style={{ width: wp("43%")}}>
+              <TouchableOpacity style={styles.infoContainer}>
+                <Text style={{color:PINK,textAlign:'center'}}>i</Text>
+              </TouchableOpacity>
               <SpinnerBarCard
                 statusText="7500€"
                 savingContributionText="700€"
@@ -163,6 +166,9 @@ export function Goals({ navigation }) {
             </TouchableOpacity>
             <View style={{marginLeft:hp('1%')}}></View>
             <TouchableOpacity style={{ width: wp("43%") }}>
+              <TouchableOpacity style={styles.infoContainer}>
+                <Text style={{color:PINK,textAlign:'center'}}>i</Text>
+              </TouchableOpacity>
               <SpinnerBarCard
                 statusText="7500€"
                 savingContributionText="700€"
@@ -181,6 +187,9 @@ export function Goals({ navigation }) {
             </TouchableOpacity>
             <View style={{marginLeft:hp('1%')}}></View>
             <TouchableOpacity style={{ width: wp("43%") }}>
+              <TouchableOpacity style={styles.infoContainer}>
+                <Text style={{color:PINK,textAlign:'center'}}>i</Text>
+              </TouchableOpacity>
               <SpinnerBarCard
                 statusText="7500€"
                 savingContributionText="700€"
@@ -200,18 +209,21 @@ export function Goals({ navigation }) {
           </ScrollView>
         </View>
         <View style={[styles.cardHeadingContainer, { marginTop: hp("4%") }]}>
-          <Text style={{ color: theme.PRIMARY_TEXT_COLOR }}>Future family:</Text>
+          <Text style={{ color: theme.PRIMARY_TEXT_COLOR }}>Other:</Text>
         </View>
         <View style={styles.spinnerCardContainer}>
           <View
             style={{ flexDirection: "row", justifyContent: "space-between" }}
           >
             <View style={{ width: wp("43%") }}>
+              <TouchableOpacity style={styles.infoContainer}>
+                <Text style={{color:PINK,textAlign:'center'}}>i</Text>
+              </TouchableOpacity>
               <SpinnerBarCard
                 statusText="7500€"
                 savingContributionText="700€"
                 percentValue="35"
-                percentTitle="Moritz"
+                percentTitle="Boat"
                 data={renteData}
                 onSpinnerPress={()=>{
                   if (state.srriRecommendations == null) {
@@ -223,9 +235,116 @@ export function Goals({ navigation }) {
                 }}
               />
             </View>
+            <View 
+              style={{ 
+                width: wp("43%"),
+                borderColor: theme.SECONDARY_BACKGROUND_COLOR,
+                borderWidth: 1,
+                borderRadius: BORDER_RADIUS_1,
+                backgroundColor:'#141414',
+                justifyContent:'center'
+              }}
+            >
+              <TouchableOpacity style={{alignSelf:'center',width:wp('14%'),}}>
+                <Image 
+                  source={require("resources/img/plus-icon.png")}
+                  style={{
+                    width:wp('14%'),
+                    height:wp('14%'),
+                  }}
+                />
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
-       
+
+        <View style={{width:wp('90%'),alignSelf:'center',marginTop:hp('4%')}}>
+          <Text style={{color:theme.PRIMARY_TEXT_COLOR}}>Overall View:</Text>
+        </View>
+
+        <View style={styles.inputSubButtonContainer}>
+          <View style={styles.inputSubContainer1}>
+            <Text style={styles.text1}>
+             Optimum: Start all targets
+            </Text>
+          </View>
+          <View style={styles.inputSubContainer2}>
+            <Text style={styles.text2}>
+              665€
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.inputSubButtonContainer}>
+          <View style={styles.inputSubContainer1}>
+            <Text style={styles.text1}>
+            Safe
+            </Text>
+          </View>
+          <View style={styles.inputSubContainer2}>
+            <Text style={styles.text2}>
+            7,500€
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.inputSubButtonContainer}>
+          <View style={styles.inputSubContainer1}>
+            <Text style={styles.text1}>
+            Property
+            </Text>
+          </View>
+          <View style={styles.inputSubContainer2}>
+            <Text style={styles.text2}>
+            5,000€
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.inputSubButtonContainer}>
+          <View style={styles.inputSubContainer1}>
+            <Text style={styles.text1}>
+            Pension
+            </Text>
+          </View>
+          <View style={styles.inputSubContainer2}>
+            <Text style={styles.text2}>
+            1,500€
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.inputSubButtonContainer}>
+          <View style={styles.inputSubContainer1}>
+            <Text style={styles.text1}>
+            Safe & Property
+            </Text>
+          </View>
+          <View style={styles.inputSubContainer2}>
+            <Text style={styles.text2}>
+            12,500€
+            </Text>
+          </View>
+        </View>
+
+        <View style={{marginTop:wp('20%')}}>
+        </View>
+        
+        <View style={styles.buttonContainer}>
+          <Button
+            backgroundColor={PINK}
+            btnTitle="COMPLETE"
+            navigation={navigation}
+            onPressData={() => {
+              navigation.navigate("AdditionalGoal", {
+              });
+            }}
+            btnTextColor={theme.PRIMARY_TEXT_COLOR}
+            fontSize={FONT_SIZE_SMALL}
+            fontFamily={FONT_FAMILY_NETTO_PRO}
+          />
+          </View>
+
       </ScrollView>
 
       {changesModalAlertEnabled && (
