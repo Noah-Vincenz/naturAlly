@@ -129,7 +129,6 @@
       }
     }
   },
- 
   "spinnerBarCard":{
     "statusText":"Status",
     "savingContributionText":"Ersparnisse\nBeitrag"
@@ -138,9 +137,6 @@
   "Docs": {
     "header": "Has to be added"
   },
-
- 
-
   "Drawer": {
     "Profile": "Profil",
     "Management": "Management",
