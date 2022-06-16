@@ -55,6 +55,19 @@ export const LeftHeaderIcon = () => {
   );
 };
 
+export const LeftHeaderBackIcon = () => {
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  return (
+    <TouchableOpacity>
+      <Image 
+       source={require('resources/img/back-icon.png')}
+       style={styles.buttonBackIcon}
+      />
+    </TouchableOpacity>
+  )
+}
+
 export const RightHeader = () => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -136,6 +149,10 @@ const getStyles = (theme) =>
       width: wp("10%"),
       height: wp("10%"),
       marginLeft: wp("2%"),
+    },
+    buttonBackIcon:{
+      width: wp('18%'),//61
+      height:wp("12%") //48
     },
     leftContainer: {
       justifyContent: "center",

@@ -1,8 +1,9 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { FONT_SIZE_STANDARD_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD } from 'resources/styles/typography';
-import { LeftHeaderIcon, RightHeader } from 'sections/Headers';
+import { LeftHeaderIcon, RightHeader, LeftHeaderBackIcon } from 'sections/Headers';
 import { Goals } from '../Goals';
+import { AdditionalGoal } from '../AdditionalGoal';
 import { SafeRecommendation } from '../safe/SafeRecommendation';
 import { PropertyRecommendation } from '../property/PropertyRecommendation';
 import { PensionRecommendation } from '../pension/PensionRecommendation';
@@ -31,7 +32,7 @@ export const GoalsNavStack = () => {
             alignSelf:'center'  
           }
         }}
-      />
+      />   
     
       <GoalsStack.Screen 
         name="Safe" 
@@ -96,6 +97,18 @@ export const GoalsNavStack = () => {
           }
         }}
       />
+      
+      <GoalsStack.Screen name="AdditionalGoal" component={AdditionalGoal} 
+        options={{
+          headerLeft: LeftHeaderBackIcon,
+          headerRight: RightHeader,
+          headerTitleStyle: {
+            fontSize: FONT_SIZE_STANDARD_SMALL,
+            alignSelf:'center'  
+          }
+        }}
+      />
+
     </GoalsStack.Navigator>
   );
 }
