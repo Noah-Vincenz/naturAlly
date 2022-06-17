@@ -60,7 +60,7 @@ export const LandingNavStack = () => {
           headerLeft: LeftHeaderIcon,
           headerTitleAlign: 'center',
           headerStyle:{
-            shadowColor: 'transparent'
+            shadowColor:'transparent'
           },
           headerTitleStyle: {
             fontFamily: FONT_FAMILY_NETTO_PRO,
