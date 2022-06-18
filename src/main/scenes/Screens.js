@@ -14,9 +14,11 @@ import {DocsNavStack} from './docs/navigators/DocsNavStack';
 import {FinancesNavStack} from './finances/navigators/FinancesNavStack';
 import {GoalsNavStack} from './goals/navigators/GoalsNavStack';
 import {HomeNavStack} from './home/HomeNavStack';
-import {ImpactNavStack} from './impact/navigators/ImpactNavStack';
+import {CompleteRiskProfilingScreen} from './impact/CompleteRiskProfilingScreen';
+import {ImpactNavStack, RiskNavStack} from './impact/navigators/ImpactNavStack';
 import {PreferenceNavStack} from './preferences/PreferenceNavStack';
 import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
+import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -116,6 +118,15 @@ export function MyDrawer() {
         name="Management"
         component={ScreensTabNavigator}
         options={{drawerLabel: t('Drawer.Management')}}
+      />
+
+      <Drawer.Screen
+        name="RiskProfilingScreen"
+        component={RiskProfilingScreen}
+      />
+      <Drawer.Screen
+        name="CompleteRiskProfilingScreen"
+        component={CompleteRiskProfilingScreen}
       />
       <Drawer.Screen name="Preferences" component={PreferenceNavStack} />
     </Drawer.Navigator>

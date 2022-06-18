@@ -219,7 +219,10 @@ export function ImpactScreen({route, navigation}) {
                   styles.investmentButtonViewStyle,
                   styles.buttonDisabled,
                 ]}
-                onPress={() => setSuccessModalVisible(!isSuccessModalVisible)}>
+                // onPress={() => setSuccessModalVisible(!isSuccessModalVisible)}>
+                onPress={() =>
+                  navigation.navigate('CompleteRiskProfilingScreen')
+                }>
                 <Text style={styles.investmentButtonTextStyle}>
                   {t('ImpactScreen.CompleteRiskProfile')}
                 </Text>
