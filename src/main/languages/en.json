@@ -414,6 +414,7 @@
     },
     "ESG": {
       "header": "ESG Profile",
+      "sustainability_profile": "Sustainability Profile",
       "completeYourProfileText": "Complete your profile and participate",
       "educationKnowledgeExperienceText": "Education, Knowledge & Experience",
       "backBTN": "Back",
@@ -613,6 +614,25 @@
     "evalBTN": "Evaluate",
     "riskProfile": "Risk Profile:",
     "DoneBTN": "Evaluate"
+  },
+  "EarthScreen": {
+    "Assess": "Assess",
+    "ReAssess": "Reassess",
+    "earth": "Earth",
+    "esgProfile": "ESG Profile",
+    "CompleteRiskProfile": "Complete Risk Profile",
+    "esgMsg": "Influence and impact of money used on the environment (Ecology) as well as social, ethical and societal responsibility (Governance)",
+    "sdgProfile": "SDG Profile",
+    "sdgMsg": "Influence and impact of money invested in one or more of the 17 Social Development Goals defined by the UN",
+    "personalMsg": "Personal naturAlly sustainability profile",
+    "loading": "Loading...",
+    "reassessMsg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
+    "successSustainbilityProfile": "Congratuations! You have successfully assessed your sustainability profile:",
+    "sustainabilityProfile": "Sustainability Profile",
+    "outOf": "out of",
+    "sheetMsg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
+    "done": "Done",
+    "success": "Success"
   },
   "Managment": {},
   "Watchlist": {},
