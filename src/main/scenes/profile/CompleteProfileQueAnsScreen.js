@@ -48,10 +48,8 @@ import {MyAppBar} from '../../components/MyAppBar';
 
 //create your forceUpdate hook
 function useForceUpdate() {
-  const [value, setValue] = useState(0); // integer state
-  return () => setValue(value => value + 1); // update state to force render
-  // An function that increment 👆🏻 the previous state like here
-  // is better than directly setting `value + 1`
+  const [value, setValue] = useState(0);
+  return () => setValue(value => value + 1);
 }
 
 // create a component
@@ -223,13 +221,10 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     setPoints,
     index,
   ) => {
-    // console.log(item, list[index], index);
-    console.log('before', list);
     let updatedState = list[index].map(it =>
       it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     list[index] = updatedState;
-    console.log('after', list);
     setList(list);
     setPoints(item.id);
   };
