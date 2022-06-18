@@ -4,7 +4,7 @@ import {useTranslation} from 'react-i18next';
 import {StyleSheet, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {ORANGE_RISK} from '../../../resources/styles/colours.js';
-import {EsgProfilingScreen} from '../EsgProfilingScreen.js';
+import {EsgProfileScreen} from '../EsgProfileScreen.js';
 import {EsgProfilingOutcomeScreen} from '../EsgProfilingOutcomeScreen.js';
 
 const EsgProfileStack = createStackNavigator();
@@ -19,7 +19,7 @@ export const EsgProfilingNewNavStack = ({navigation}) => {
       options={{headerShown: false}}>
       <EsgProfileStack.Screen
         name="ESG New Profiling"
-        component={EsgProfilingScreen}
+        component={EsgProfileScreen}
         options={{headerShown: false}}
       />
       <EsgProfileStack.Screen
