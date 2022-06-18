@@ -164,6 +164,9 @@
     },
     "Risk": {
       "header": "Risk Profile",
+      "header_continue": "Risk Profile (Continued)",
+      "completeYourRiskProfile": "Complete your Risk profile",
+      "risk_bearing_capacity_income": "Risk-bearing capacity income",
       "completeYourProfileText": "Complete your profile and participate",
       "educationKnowledgeExperienceText": "Education, Knowledge & Experience",
       "backBTN": "Back",
@@ -234,6 +237,174 @@
       },
 
       "LowScoreMSG": "A score of less than 3 indicates a very short investment time horizon. For such a short time horizon, a relatively low-risk portfolio of 40% short-term (average maturity of five years or less) bonds or bond funds and 60% cash investments is suggested, as stock investments may be significantly more volatile in the short term."
+    },
+    "CompleteRisk": {
+      "header": "Risk Profile (Continued)",
+      "completeYourRiskProfile": "Complete your Risk profile",
+      "risk_bearing_capacity_income": "Risk-bearing capacity income",
+      "completeYourProfileText": "Complete your profile and participate",
+      "backBTN": "Back",
+      "saveBTN": "Save",
+      "nextBTN": "Next",
+      "Question11": {
+        "q": "Welche der folgenden Aussagen beschreibt Ihren derzeitigen Lebensstil am besten?",
+        "a1": "Alleinstehend mit geringen finanziellen Belastungen. Bereit, Vermögen für zukünftige kurz- und langfristige Ziele anzusammeln Haushalt ohne Kinder. Bereitet sich auf die Zukunft vor, gegebenenfalls mit dem Ziel, Eigentum zu erwerben. Erwartet oder hat bereits ein hohes Engagement für Haushalts- und Konsumgüter.",
+        "a2": "Junger Haushalt mit Immobilie und Hypothek, ggf. Kinderbetreuungskosten und nur geringem Bargeldbestand",
+        "a3": "Solider Haushalt. Im Haupterwerbsalter und Hypothek unter Kontrolle. Beide sind berufstätig, haben vielleicht Kinder, die heranwachsen oder das Haus verlassen haben. Sie sind bereit, über Ihren Ruhestand nachzudenken",
+        "a4": "Bereiten sich auf den Ruhestand vor. Sie besitzen eine Immobilie und haben nur geringe finanzielle Belastungen; Sie möchten sicherstellen, dass Sie einen komfortablen Ruhestand genießen können",
+        "a5": "Im Ruhestand. Konzentrieren sich auf vorhandene Mittel und Investitionen, um den Lebensstil im Ruhestand aufrechtzuerhalten. Vielleicht bereits eine staatliche Rente und/oder eine Betriebsrente"
+      },
+      "Question12": {
+        "q": "Wie sicher sind Ihre derzeitigen und zukünftigen Einkommensquellen wie Gehalt, Renten oder Kapitalerträge?",
+        "a1": "Nicht sicher",
+        "a2": "Eher sicher",
+        "a3": "Ziemlich sicher",
+        "a4": "Sehr sicher"
+      },
+      "Question13": {
+        "q": "Ist der Hauptverdiener:",
+        "a1": "In Ausbildung",
+        "a2": "Nicht erwerbstätig",
+        "a3": "Selbstständig",
+        "a4": "Angestellt",
+        "a5": "Beamter",
+        "a6": "Rentner",
+        "a7": "Privatperson",
+        "a8": "Einzelperson"
+      },
+      "Question14": {
+        "q": "Haushaltsgröße in Personen:",
+        "a1": "1 Person",
+        "a2": "2 Personen",
+        "a3": "> 5 Personen"
+      },
+      "Question15": {
+        "q": "Anzahl der Einkünfte im Haushalt:",
+        "a1": "1 Einkommen",
+        "a2": "2 Einkommen",
+        "a3": "> 5 Einkommen"
+      },
+      "Question16": {
+        "q": "Unser Nettoeinkommen ist:",
+        "a1": "< 500€",
+        "a2": "2500€",
+        "a3": "> 5000€"
+      },
+      "Question17": {
+        "q": "Höhe unserer regelmäßigen finanziellen Verpflichtungen:",
+        "a1": "< 500€",
+        "a2": "2500€",
+        "a3": "> 5000€"
+      },
+      "Question18": {
+        "q": "Nach Abzug der regelmäßigen finanziellen Verpflichtungen bleibt im Monat mehr übrig als:",
+        "a1": "< 500€",
+        "a2": "2500€",
+        "a3": "> 5000€"
+      },
+      "Question21": {
+        "q": "Ich habe liquide ø Vermögenswerte auf Konten und Depots:",
+        "a1": "Weniger als 25000",
+        "a2": "25-50000",
+        "a3": "50-100000",
+        "a4": "100-250000",
+        "a5": "250-500000",
+        "a6": "Mehr als 500000"
+      },
+      "Question22": {
+        "q": "Meine kurzfristigen Verbindlichkeiten, wie Ratenkredite usw., belaufen sich auf insgesamt ø bis:",
+        "a1": "Weniger als 5000",
+        "a2": "5-10000",
+        "a3": "10-20000",
+        "a4": "20-50000",
+        "a5": "50-100000",
+        "a6": "Mehr als 100000"
+      },
+      "Question23": {
+        "q": "Ich habe ø gebundenes Vermögen in Immobilien andereên gebundene Anlagen usw.:",
+        "a1": "Weniger als 25000",
+        "a2": "25-50000",
+        "a3": "50-100000",
+        "a4": "100-250000",
+        "a5": "250-500000",
+        "a6": "Mehr als 500000"
+      },
+      "Question24": {
+        "q": "Meine langfristigen Verbindlichkeiten, wie Hypotheken usw., belaufen sich auf insgesamt ø bis:",
+        "a1": "Weniger als 25000",
+        "a2": "25-50000",
+        "a3": "50-100000",
+        "a4": "100-250000",
+        "a5": "250-500000",
+        "a6": "Mehr als 500000"
+      },
+      "Question31": {
+        "q": "Das Risiko, einen Teil meines Vermögens zu verlieren, wiegt schwer für mich",
+        "a1": "stimme überhaupt nicht zu",
+        "a2": "stimme eher nicht zu",
+        "a3": "stimme eher zu",
+        "a4": "stimme völlig zu"
+      },
+      "Question32": {
+        "q": "Die Sicherheit einer Investition ist für mich am wichtigsten",
+        "a1": "stimme überhaupt nicht zu",
+        "a2": "stimme eher nicht zu",
+        "a3": "stimme eher zu",
+        "a4": "stimme völlig zu"
+      },
+      "Question33": {
+        "q": "Ich zögere, in Geldangelegenheiten Risiken einzugehen",
+        "a1": "stimme überhaupt nicht zu",
+        "a2": "stimme eher nicht zu",
+        "a3": "stimme eher zu",
+        "a4": "stimme völlig zu"
+      },
+      "Question34": {
+        "q": "Selbst kleine Verluste machen mich nervös",
+        "a1": "stimme überhaupt nicht zu",
+        "a2": "stimme eher nicht zu",
+        "a3": "stimme eher zu",
+        "a4": "stimme völlig zu"
+      },
+      "Question35": {
+        "q": "Ich möchte eine höhere Rendite erzielen und bin bereit, Risiken einzugehen",
+        "a1": "stimme überhaupt nicht zu",
+        "a2": "stimme eher nicht zu",
+        "a3": "stimme eher zu",
+        "a4": "stimme völlig zu"
+      },
+      "Question36": {
+        "q": "Wenn Sie über Ihre Investitionen nachdenken und Investitionsentscheidungen treffen, denken Sie dabei an die Auswirkungen möglicher Verluste oder möglicher Gewinne?",
+        "a1": "Ich mache mir immer Gedanken über mögliche Verluste",
+        "a2": "Ich mache mir ein wenig Sorgen über mögliche Verluste",
+        "a3": "Ich denke meistens an mögliche Gewinne",
+        "a4": "Ich denke immer an mögliche Gewinne"
+      },
+      "Question37": {
+        "q": "Angenommen, Sie hätten zu Beginn ein Anlageportfolio im Wert von 100.000 €. Wenn Ihr Portfolio aufgrund der Marktbedingungen innerhalb einer kurzen Zeitspanne, z. B. innerhalb eines Monats, auf 85.000 Euro fallen würde, würden Sie: (Wenn Ihr Portfolio einen solchen Rückgang erlebt hat, wählen Sie bitte die Antwort, die Ihrem tatsächlichen Verhalten entspricht).",
+        "a1": "Alle Vermögenswerte verkaufen, Sie haben nicht die Absicht, Risiken einzugehen",
+        "a2": "Verkaufen Sie einen Teil Ihres Portfolios, um Ihre Verluste zu begrenzen und in sicherere Vermögenswerte zu investieren",
+        "a3": "Halten Sie die Anlage und verkaufen Sie nichts in der Erwartung, dass sich die Wertentwicklung verbessern wird",
+        "a4": "Mehr Mittel investieren, um den durchschnittlichen Anlagepreis zu senken"
+      },
+      "Question38": {
+        "q": "Wenn der Wert Ihrer Anlagen in den nächsten 12 Monaten auf 60.000 € fallen würde, würden Sie:",
+        "a1": "Die gesamte verbleibende Anlage verkaufen",
+        "a2": "Einen Teil der verbleibenden Anlage verkaufen",
+        "a3": "Meine Anlagen halten und nichts verkaufen in der Erwartung, dass sich die Bedingungen verbessern werden",
+        "a4": "Mehr Geld investieren, ich kann kurzfristige Verluste in Erwartung eines zukünftigen Wachstums akzeptieren"
+      },
+      "Question39": {
+        "q": "Die folgende Tabelle zeigt den höchsten einjährigen Gewinn und den höchsten einjährigen Verlust für fünf verschiedene hypothetische Anlagen von 100.000 €. Wo würden Sie Ihr Geld angesichts des möglichen Gewinns oder Verlusts in einem bestimmten Jahr anlegen?"
+      },
+      "Question310": {
+        "q": "Welche der folgenden Aussagen beschreibt Ihr Gefühl bei der Wahl einer Investition?",
+        "a1": "Ich würde Anlagen bevorzugen, die keine oder nur geringe Wertschwankungen aufweisen und mit einem geringen Risiko verbunden sind. Ich bin bereit, die mit diesen Anlagen verbundene geringere Rendite in Kauf zu nehmen",
+        "a2": "Ich bevorzuge eine Diversifizierung mit einer Mischung von Anlagen, die auf ein geringes Risiko ausgerichtet sind. Ich bin bereit, einen kleinen Teil des Portfolios in Anlagen zu investieren, die ein höheres Risiko aufweisen, um eine etwas höhere Rendite zu erzielen",
+        "a3": "Ich bevorzuge eine breite Streuung von Anlagen in einem ausgewogenen Portfolio",
+        "a4": "Ich ziehe es vor, meine Anlagen zu diversifizieren und mich auf Anlagen mit höherer Rendite zu konzentrieren, habe aber dennoch einen kleinen Anteil an Anlagen mit geringem Risiko",
+        "a5": "Ich würde Anlagen wählen, die ein höheres Maß an Kursschwankungen aufweisen, damit ich langfristig höhere Erträge erzielen kann"
+      }
     },
     "ESG": {
       "header": "ESG Profile",

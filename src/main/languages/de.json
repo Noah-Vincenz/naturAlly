@@ -164,6 +164,9 @@
     },
     "Risk": {
       "header": "Risiko Profil",
+      "header_continue": "Risiko Profil (Fortsetzung)",
+      "completeYourRiskProfile": "Vervollständigen Sie Ihr Risikoprofil",
+      "risk_bearing_capacity_income": "Risikotragfähige Erträge",
       "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
       "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
       "backBTN": "Zurück",
@@ -233,6 +236,37 @@
         "successMSG": "Glückwunsch! Du hast dein Risikoprofil erfolgreich evaluiert:"
       },
       "LowScoreMSG": "Eine Punktzahl von weniger als 3 deutet auf einen sehr kurzen Anlagehorizont hin. Für einen so kurzen Zeithorizont wird ein relativ risikoarmes Portfolio aus 40 % kurzfristigen (durchschnittliche Laufzeit von fünf Jahren oder weniger) Anleihen oder Anleihefonds und 60 % Bargeldanlagen empfohlen, da Aktienanlagen kurzfristig deutlich volatiler sein können."
+    },
+    "CompleteRisk": {
+      "header": "Risiko Profil (Fortsetzung)",
+      "completeYourRiskProfile": "Vervollständigen Sie Ihr Risikoprofil",
+      "risk_bearing_capacity_income": "Risikotragfähige Erträge",
+      "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
+      "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
+      "backBTN": "Zurück",
+      "saveBTN": "Speichern Sie",
+      "nextBTN": "Weiter",
+      "Question1": {
+        "q": "Ich plane über meine Anlage zu verfügen in:",
+        "a1": "Weniger als 3 Jahren",
+        "a2": "3-5 Jahren",
+        "a3": "6-10 Jahren",
+        "a4": "11 Jahren oder mehr"
+      },
+      "Question2": {
+        "q": "Wenn ich beginne Geld aus meiner Anlage zu verwenden, soll diese mindestens halten für:",
+        "a1": "Weniger als 2 Jahre",
+        "a2": "2-5 Jahre",
+        "a3": "6-10 Jahre",
+        "a4": "11 Jahre oder mehr"
+      },
+      "Question3": {
+        "q": "Ich würde meine Anlage-Erfahrung beschreiben als:",
+        "a1": "Keine",
+        "a2": "Wenig",
+        "a3": "Gut",
+        "a4": "Exzellent"
+      }
     },
     "ESG": {
       "header": "ESG Profil",
