@@ -10,13 +10,11 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import StepIndicator from 'react-native-step-indicator';
-import {Row, Rows, Table} from 'react-native-table-component';
+import {Row, Table} from 'react-native-table-component';
 import {useSelector} from 'react-redux';
 import {
   getAllRiskProfileAnswer,
@@ -24,12 +22,10 @@ import {
 } from '../../database/DatabaseConfig';
 import {
   RadioButtonWithTextNew,
-  TableRadioButton,
   TableRadioButtonNew,
 } from '../../model/RadioButtons';
 import {
   FONT_SIZE_SMALL,
-  FONT_SIZE_SMALL_12,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
 import {
@@ -41,16 +37,10 @@ import {
   questionThreeOptions,
   questionTwoOptions,
 } from './util/RiskProfilingQuestionsData';
-import {
-  WHITE,
-  STEPPER_GRAY,
-  PRIMARY_ORANGE_DARK,
-} from 'resources/styles/colours';
+
 import {MyAppBar} from '../../components/MyAppBar';
 import {setAsyncStorage} from '../../util/StorageHelper';
 import {TableWrapper} from 'react-native-table-component';
-import {Cell} from 'react-native-table-component';
-import {Col} from 'react-native-table-component';
 import {Cols} from 'react-native-table-component';
 
 // create a component
@@ -91,27 +81,19 @@ export function RiskProfilingScreen({route, navigation}) {
   ];
   const elementRadioButton = index => (
     <TableRadioButtonNew
-      onPress={() =>
-        // onRadioBtnClick(
-        //   questionSevenOptionsList[index],
-        //   questionSevenOptionsList,
-        //   setQuestionSevenOptionsList,
-        //   setQuestionSevenPoints,
-        // )
-        {
-          onRadioBtnClick(
-            questionSevenOptionsList[index],
-            questionSevenOptionsList,
-            setQuestionSevenOptionsList,
-            setQuestionSevenPoints,
-            7,
-          );
-          setupInsertData({
-            questionId: 7,
-            item: questionSevenOptionsList[index],
-          });
-        }
-      }
+      onPress={() => {
+        onRadioBtnClick(
+          questionSevenOptionsList[index],
+          questionSevenOptionsList,
+          setQuestionSevenOptionsList,
+          setQuestionSevenPoints,
+          7,
+        );
+        setupInsertData({
+          questionId: 7,
+          item: questionSevenOptionsList[index],
+        });
+      }}
       selected={questionSevenOptionsList[index].selected}
       key={questionSevenOptionsList[index].id}
     />
@@ -130,31 +112,6 @@ export function RiskProfilingScreen({route, navigation}) {
     ['-5.6%', '-12.1%', '-18.2%', '-24.0%', '-28.2%'],
   ];
 
-  const [stepperCurrentIndex, setStepperCurrentIndex] = useState(0);
-  const customStyles = {
-    stepIndicatorSize: 20,
-    currentStepIndicatorSize: 20,
-    separatorStrokeWidth: 2,
-    currentStepStrokeWidth: 4,
-    stepStrokeCurrentColor: theme.YELLOW_VENUS,
-    stepStrokeWidth: 2,
-    separatorStrokeFinishedWidth: 4,
-    stepStrokeFinishedColor: theme.YELLOW_VENUS,
-    stepStrokeUnFinishedColor: STEPPER_GRAY,
-    separatorFinishedColor: theme.YELLOW_VENUS,
-    separatorUnFinishedColor: STEPPER_GRAY,
-    stepIndicatorFinishedColor: theme.YELLOW_VENUS,
-    stepIndicatorUnFinishedColor: WHITE,
-    stepIndicatorCurrentColor: WHITE,
-    stepIndicatorLabelFontSize: 13,
-    currentStepIndicatorLabelFontSize: 15,
-    stepIndicatorLabelCurrentColor: 'aqua',
-    stepIndicatorLabelFinishedColor: WHITE,
-    stepIndicatorLabelUnFinishedColor: STEPPER_GRAY,
-    labelColor: theme.PRIMARY_BACKGROUND_COLOR,
-    labelSize: 12,
-    currentStepLabelColor: theme.YELLOW_VENUS,
-  };
   const flatListRef = useRef();
   const listArray = [1, 2, 3, 4, 5, 6, 7];
   const [allAnswers, setAllAnswers] = useState(getAllRiskProfileAnswer());
@@ -274,14 +231,14 @@ export function RiskProfilingScreen({route, navigation}) {
       questionFivePoints != null &&
       questionSixPoints != null
     ) {
-      console.log(
-        '@@RISK',
-        questionThreePoints +
-          questionFourPoints +
-          questionFivePoints +
-          questionSixPoints +
-          questionSevenPoints,
-      );
+      // console.log(
+      //   '@@RISK',
+      //   questionThreePoints +
+      //     questionFourPoints +
+      //     questionFivePoints +
+      //     questionSixPoints +
+      //     questionSevenPoints,
+      // );
       setRiskToleranceScore(
         questionThreePoints +
           questionFourPoints +
@@ -317,19 +274,44 @@ export function RiskProfilingScreen({route, navigation}) {
     return (
       <ScrollView key={`${item}`}>
         <View style={styles.questionsContainer}>
-          {/* <Text style={styles.questionTextStyle}>{item.title}</Text> */}
           {renderTitle(item)}
-
           <View style={styles.modalContainer}>
-            {item === 7 ? (
-              <Text style={[styles.questionTextStyle]}>
-                {t('Profile.Risk.Question7.note')}
-              </Text>
-            ) : (
-              <View />
-            )}
             {renderOptionsList(item)}
+            {/* {item === 2 && riskToleranceDisabled && (
+              <Text style={styles.noteText}>
+                {t('Profile.Risk.LowScoreMSG')}
+              </Text>
+            )} */}
           </View>
+          {item === 7 && (
+            <View style={styles.buttonContainer}>
+              {checkForAllAnswersGiven() ? (
+                <TouchableOpacity
+                  onPress={() => {
+                    setAsyncStorage(
+                      'riskProfilingScore',
+                      timeHorizonScore + '',
+                    );
+                    navigation.navigate('ImpactScreen', {
+                      timeHorizonScore: timeHorizonScore,
+                      riskToleranceScore: riskToleranceScore,
+                    });
+                  }}
+                  style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                  <Text style={styles.nextButtonTextStyle}>
+                    {t('Profile.Risk.saveBTN')}
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <View
+                  style={[
+                    styles.nextButtonViewStyle,
+                    {marginLeft: wp('2%'), backgroundColor: 'translucent'},
+                  ]}
+                />
+              )}
+            </View>
+          )}
         </View>
       </ScrollView>
     );
@@ -482,7 +464,6 @@ export function RiskProfilingScreen({route, navigation}) {
                 style={styles.tableHead}
                 textStyle={styles.tableHeadText}
               />
-              {/* Right Wrapper */}
               <TableWrapper style={{flex: 1}}>
                 <Cols
                   data={tableData}
@@ -493,30 +474,6 @@ export function RiskProfilingScreen({route, navigation}) {
               </TableWrapper>
             </Table>
           </ScrollView>
-          // <Table borderStyle={styles.tableBorder}>
-          //   <Row
-          //     data={tableHead}
-          //     flexArr={[1, 1.2, 1.2, 1.2]}
-          //     onPress={() => console.log('Clickable')}
-          //     style={styles.tableHead}
-          //     textStyle={styles.tableHeadText}
-          //   />
-          //   {tableData.map((rowData, index) => (
-          //     <TableWrapper key={index} style={styles.row}>
-          //       {rowData.map((cellData, cellIndex) => (
-          //         <Cell
-          //           key={cellIndex}
-          //           data={
-          //             cellIndex === 0
-          //               ? elementRadioButton(cellData, index)
-          //               : cellData
-          //           }
-          //           textStyle={styles.tableHeadText}
-          //         />
-          //       ))}
-          //     </TableWrapper>
-          //   ))}
-          // </Table>
         );
 
       default:
@@ -526,99 +483,100 @@ export function RiskProfilingScreen({route, navigation}) {
   const renderTitle = item => {
     const key = `Profile.Risk.Question${item}.q`;
 
-    return <Text style={styles.questionTextStyle}>{t(key)}</Text>;
+    return (
+      <View>
+        <View style={{flexDirection: 'row'}}>
+          <Text style={styles.questionTextStyle}>{`${item}.`}</Text>
+          <Text style={[styles.questionTextStyle, {flex: 1}]}>{t(key)}</Text>
+        </View>
+        {item === 7 ? (
+          <View style={{flexDirection: 'row'}}>
+            <Text style={styles.questionTextStyle}>{`     `}</Text>
+            <Text style={[styles.noteText, {flex: 1}]}>
+              {t('Profile.Risk.Question7.note')}
+            </Text>
+          </View>
+        ) : (
+          <View />
+        )}
+      </View>
+    );
   };
 
-  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
-    if (changed && changed.length > 0) {
-      setStepperCurrentIndex(changed[0].index);
-    }
-  });
-
-  const viewabilityConfig = {
-    viewAreaCoveragePercentThreshold: 50,
-    waitForInteraction: false,
-  };
-
-  const scrollFlatListToPosition = position => {
-    setStepperCurrentIndex(position);
-    if (flatListRef.current) {
-      flatListRef.current.scrollToIndex({animated: true, index: position});
-    }
-  };
-
-  const getStepIndicatorIconConfig = ({position, stepStatus}) => {
-    const iconConfig = {
-      name: 'check',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.YELLOW_VENUS,
-      size: 10,
-    };
-
-    return iconConfig;
-  };
-
-  const renderStepIndicator = (params: any) => (
-    <Icon {...getStepIndicatorIconConfig(params)} />
-  );
-
-  const checkForAllAnswersGiven = currentIndex => {
+  const checkForAllAnswersGiven = () => {
     let isSelected = false;
-    if (currentIndex === 0) {
-      for (let i = 0; i < questionOneOptionsList.length; i++) {
-        if (questionOneOptionsList[i].selected) {
-          isSelected = true;
-          break;
+    let count = 0;
+    for (let j = 0; j < 7; j++) {
+      const currentIndex = j;
+      if (currentIndex === 0) {
+        for (let i = 0; i < questionOneOptionsList.length; i++) {
+          if (questionOneOptionsList[i].selected) {
+            isSelected = true;
+            count = count + 1;
+            break;
+          }
         }
-      }
-      return isSelected;
-    } else if (currentIndex === 1) {
-      for (let i = 0; i < questionTwoOptionsList.length; i++) {
-        if (questionTwoOptionsList[i].selected) {
-          isSelected = true;
-          break;
+        return isSelected;
+      } else if (currentIndex === 1) {
+        for (let i = 0; i < questionTwoOptionsList.length; i++) {
+          if (questionTwoOptionsList[i].selected) {
+            isSelected = true;
+            count = count + 1;
+            break;
+          }
         }
-      }
-      return isSelected;
-    } else if (currentIndex === 2) {
-      for (let i = 0; i < questionThreeOptionsList.length; i++) {
-        if (questionThreeOptionsList[i].selected) {
-          isSelected = true;
-          break;
+        return isSelected;
+      } else if (currentIndex === 2) {
+        for (let i = 0; i < questionThreeOptionsList.length; i++) {
+          if (questionThreeOptionsList[i].selected) {
+            isSelected = true;
+            count = count + 1;
+            break;
+          }
         }
-      }
-      return isSelected;
-    } else if (currentIndex === 3) {
-      for (let i = 0; i < questionFourOptionsList.length; i++) {
-        if (questionFourOptionsList[i].selected) {
-          isSelected = true;
-          break;
+        return isSelected;
+      } else if (currentIndex === 3) {
+        for (let i = 0; i < questionFourOptionsList.length; i++) {
+          if (questionFourOptionsList[i].selected) {
+            isSelected = true;
+            count = count + 1;
+            break;
+          }
         }
-      }
-      return isSelected;
-    } else if (currentIndex === 4) {
-      for (let i = 0; i < questionFiveOptionsList.length; i++) {
-        if (questionFiveOptionsList[i].selected) {
-          isSelected = true;
-          break;
+        return isSelected;
+      } else if (currentIndex === 4) {
+        for (let i = 0; i < questionFiveOptionsList.length; i++) {
+          if (questionFiveOptionsList[i].selected) {
+            isSelected = true;
+            count = count + 1;
+            break;
+          }
         }
-      }
-      return isSelected;
-    } else if (currentIndex === 5) {
-      for (let i = 0; i < questionSixOptionsList.length; i++) {
-        if (questionSixOptionsList[i].selected) {
-          isSelected = true;
-          break;
+        return isSelected;
+      } else if (currentIndex === 5) {
+        for (let i = 0; i < questionSixOptionsList.length; i++) {
+          if (questionSixOptionsList[i].selected) {
+            isSelected = true;
+            count = count + 1;
+            break;
+          }
         }
-      }
-      return isSelected;
-    } else if (currentIndex === 6) {
-      for (let i = 0; i < questionSevenOptionsList.length; i++) {
-        if (questionSevenOptionsList[i].selected) {
-          isSelected = true;
-          break;
+        return isSelected;
+      } else if (currentIndex === 6) {
+        for (let i = 0; i < questionSevenOptionsList.length; i++) {
+          if (questionSevenOptionsList[i].selected) {
+            isSelected = true;
+            count = count + 1;
+            break;
+          }
         }
+        return isSelected;
       }
-      return isSelected;
+    }
+    if (count === 7) {
+      return true;
+    } else {
+      return false;
     }
   };
   return (
@@ -636,113 +594,18 @@ export function RiskProfilingScreen({route, navigation}) {
             <Text style={styles.whiteTextStyle}>
               {t('Profile.Risk.header')}
             </Text>
-            <View style={styles.stepperContainer}>
-              <StepIndicator
-                customStyles={customStyles}
-                // labels={labels}
-                renderStepIndicator={renderStepIndicator}
-                currentPosition={stepperCurrentIndex}
-                direction="horizontal"
-                stepCount={listArray.length}
-              />
-            </View>
           </View>
 
           <FlatList
             ref={flatListRef}
             style={styles.flatListStyle}
             persistentScrollbar={true}
-            onViewableItemsChanged={onViewableItemsChanged.current}
-            viewabilityConfig={viewabilityConfig}
-            horizontal={true}
-            scrollEventThrottle={0}
-            scrollEnabled={false}
-            pagingEnabled={true}
+            horizontal={false}
+            scrollEnabled={true}
+            pagingEnabled={false}
             data={listArray}
             renderItem={renderItem}
           />
-          {riskToleranceDisabled && (
-            <Text style={styles.noteText}>{t('Profile.Risk.LowScoreMSG')}</Text>
-          )}
-
-          <View style={styles.buttonContainer}>
-            {stepperCurrentIndex === 0 ? (
-              <View
-                style={[
-                  styles.nextButtonViewStyle,
-                  {backgroundColor: 'translucent'},
-                ]}
-              />
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex - 1);
-                }}
-                style={styles.backButtonViewStyle}>
-                <Text style={styles.backButtonTextStyle}>
-                  {t('Profile.Risk.backBTN')}
-                </Text>
-              </TouchableOpacity>
-            )}
-            {stepperCurrentIndex === listArray.length - 1 ? (
-              <TouchableOpacity
-                onPress={() => {
-                  setAsyncStorage('riskProfilingScore', timeHorizonScore + '');
-                  navigation.navigate('ImpactScreen', {
-                    timeHorizonScore: timeHorizonScore,
-                    riskToleranceScore: riskToleranceScore,
-                  });
-                }}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.Risk.saveBTN')}
-                </Text>
-              </TouchableOpacity>
-            ) : stepperCurrentIndex === 1 && riskToleranceDisabled ? (
-              checkForAllAnswersGiven(stepperCurrentIndex) ? (
-                <TouchableOpacity
-                  onPress={() => {
-                    setAsyncStorage(
-                      'riskProfilingScore',
-                      timeHorizonScore + '',
-                    );
-                    navigation.navigate('ImpactScreen', {
-                      timeHorizonScore: timeHorizonScore,
-                      riskToleranceScore: riskToleranceScore,
-                    });
-                  }}
-                  style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                  <Text style={styles.nextButtonTextStyle}>
-                    {t('Profile.Risk.saveBTN')}
-                  </Text>
-                </TouchableOpacity>
-              ) : (
-                <View
-                  style={[
-                    styles.nextButtonViewStyle,
-                    {marginLeft: wp('2%'), backgroundColor: 'translucent'},
-                  ]}
-                />
-              )
-            ) : checkForAllAnswersGiven(stepperCurrentIndex) ? (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex + 1);
-                }}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.Risk.nextBTN')}
-                </Text>
-              </TouchableOpacity>
-            ) : (
-              <View
-                style={[
-                  styles.nextButtonViewStyle,
-                  {marginLeft: wp('2%'), backgroundColor: 'translucent'},
-                ]}
-              />
-            )}
-          </View>
         </View>
       </View>
     </SafeAreaView>
@@ -756,8 +619,6 @@ const getStyles = theme =>
     },
 
     noteText: {
-      fontSize: FONT_SIZE_SMALL_12,
-      marginBottom: hp('1%'),
       color: theme.SECONDARY_TEXT_COLOR,
     },
     tableBorder: {
@@ -766,6 +627,8 @@ const getStyles = theme =>
     },
     tableHead: {},
     tableHeadText: {
+      textAlign: 'center',
+      justifyContent: 'center',
       fontSize: FONT_SIZE_SMALL_15,
       alignSelf: 'center',
       margin: wp('2%'),
@@ -837,15 +700,14 @@ const getStyles = theme =>
       padding: wp('1.5%'),
     },
     buttonContainer: {
-      position: 'absolute',
-      bottom: 0,
       flexDirection: 'row',
       width: wp('95%'),
       alignSelf: 'center',
+      paddingBottom: hp('3%'),
     },
     flatListStyle: {
       marginHorizontal: wp('2%'),
-      height: hp('65%'),
+      height: hp('80%'),
       paddingBottom: Platform.OS === 'ios' ? hp('5%') : hp('0.5%'),
     },
     stepperContainer: {
@@ -854,7 +716,6 @@ const getStyles = theme =>
     },
     questionsContainer: {
       width: wp('96%'),
-      paddingBottom: hp('10%'),
     },
     containerTable: {
       flex: 1,
