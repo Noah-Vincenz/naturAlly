@@ -161,7 +161,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: hp('76%'),
+      top: hp('73%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',

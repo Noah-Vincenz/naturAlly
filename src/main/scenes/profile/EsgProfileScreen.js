@@ -33,8 +33,9 @@ import {
 } from './util/EsgProfilingQuestionsData';
 import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
+import {setAsyncStorage} from '../../util/StorageHelper';
 
-export function EsgProfilingScreen({navigation}) {
+export function EsgProfileScreen({navigation}) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
   const [questionOneOptionsList, setQuestionOneOptionsList] =
     useState(questionOneOptions);
@@ -487,7 +488,7 @@ export function EsgProfilingScreen({navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'check',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.BLUE_EARTH,
       size: 10,
     };
 
@@ -503,7 +504,7 @@ export function EsgProfilingScreen({navigation}) {
       <View style={styles.container}>
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
-          titleName={'Impact'}
+          titleName={t('Profile.ESG.header')}
           leftImage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
@@ -511,10 +512,7 @@ export function EsgProfilingScreen({navigation}) {
         <View>
           <View style={styles.subContainer}>
             <Text style={styles.whiteTextStyle}>
-              {t('Profile.ESG.completeYourProfileText')}
-            </Text>
-            <Text style={styles.subHeaderTextStyle}>
-              {t('Profile.ESG.educationKnowledgeExperienceText')}
+              {t('Profile.ESG.sustainability_profile')}
             </Text>
             <View style={styles.stepperContainer}>
               <StepIndicator
@@ -528,66 +526,64 @@ export function EsgProfilingScreen({navigation}) {
             </View>
           </View>
 
-          <View style={styles.flatListContainer}>
-            <FlatList
-              ref={flatListRef}
-              style={styles.flatListStyle}
-              persistentScrollbar={true}
-              onViewableItemsChanged={onViewableItemsChanged.current}
-              viewabilityConfig={viewabilityConfig}
-              horizontal={true}
-              scrollEventThrottle={0}
-              pagingEnabled={true}
-              scrollEnabled={false}
-              data={listArray}
-              renderItem={renderItem}
+          <FlatList
+            ref={flatListRef}
+            style={styles.flatListStyle}
+            persistentScrollbar={false}
+            onViewableItemsChanged={onViewableItemsChanged.current}
+            viewabilityConfig={viewabilityConfig}
+            horizontal={true}
+            scrollEventThrottle={0}
+            pagingEnabled={true}
+            scrollEnabled={false}
+            data={listArray}
+            renderItem={renderItem}
+          />
+        </View>
+        <View style={styles.buttonContainer}>
+          {stepperCurrentIndex === 0 ? (
+            <View
+              style={[
+                styles.nextButtonViewStyle,
+                {backgroundColor: 'translucent'},
+              ]}
             />
-          </View>
-          <View style={styles.buttonContainer}>
-            {stepperCurrentIndex === 0 ? (
-              <View
-                style={[
-                  styles.nextButtonViewStyle,
-                  {backgroundColor: 'translucent'},
-                ]}
-              />
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex - 1);
-                }}
-                style={styles.backButtonViewStyle}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.ESG.backBTN')}
-                </Text>
-              </TouchableOpacity>
-            )}
-            {stepperCurrentIndex === listArray.length - 1 ? (
-              <TouchableOpacity
-                onPress={() => {
-                  var portfolioList = calculatePortfolio(overallPoints);
-                  navigation.navigate('ESG Profiling Outcome', {
-                    esgScore: overallPoints,
-                    portfolioList: portfolioList,
-                  });
-                }}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.ESG.saveBTN')}
-                </Text>
-              </TouchableOpacity>
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex + 1);
-                }}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.ESG.nextBTN')}
-                </Text>
-              </TouchableOpacity>
-            )}
-          </View>
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                scrollFlatListToPosition(stepperCurrentIndex - 1);
+              }}
+              style={styles.backButtonViewStyle}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.ESG.backBTN')}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {stepperCurrentIndex === listArray.length - 1 ? (
+            <TouchableOpacity
+              onPress={() => {
+                var portfolioList = calculatePortfolio(overallPoints);
+                navigation.navigate('EarthScreen', {
+                  esgScore: overallPoints,
+                  portfolioList: portfolioList,
+                });
+              }}
+              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.ESG.saveBTN')}
+              </Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                scrollFlatListToPosition(stepperCurrentIndex + 1);
+              }}
+              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.ESG.nextBTN')}
+              </Text>
+            </TouchableOpacity>
+          )}
         </View>
       </View>
     </SafeAreaView>
@@ -612,7 +608,7 @@ const getStyles = theme =>
     },
     whiteTextStyle: {
       color: theme.WHITE,
-      fontSize: FONT_SIZE_SMALL,
+      fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
     },
     subHeaderTextStyle: {
@@ -661,15 +657,16 @@ const getStyles = theme =>
       padding: wp('1.5%'),
     },
     buttonContainer: {
+      position: 'absolute',
+      bottom: 0,
       flexDirection: 'row',
       width: wp('95%'),
       alignSelf: 'center',
     },
     flatListStyle: {
-      marginHorizontal: wp('2%'),
-    },
-    flatListContainer: {
       height: hp('65%'),
+      marginHorizontal: wp('2%'),
+      paddingBottom: hp('2%'),
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),
