@@ -1,0 +1,302 @@
+import React, { useState } from "react";
+import {
+  SafeAreaView,
+  Text,
+  View,
+  Image,
+  TouchableOpacity,
+  ImageBackground,
+  ScrollView,
+} from "react-native";
+import Toast, { DURATION } from "react-native-easy-toast";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
+import Inputfield from "../components/Inputfield";
+import { getStyles } from "./style";
+import { BLACK } from "resources/styles/colours";
+
+export function Signup({ navigation }) {
+  const [fname, setFName] = useState("");
+  const [lname, setLName] = useState("");
+  const [emailAdd, setEmailAdd] = useState("");
+  const [phoneNo, setPhoneNo] = useState("");
+  const [createPassword, setCreatePassword] = useState("");
+  const [confirmPass, setConfirmPass] = useState("");
+  const [closePassword1, setClosePassword1] = useState(false);
+  const [closePassword2, setClosePassword2] = useState(false);
+
+
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const themeColor = useSelector((state) => state.ThemeReducer.color);
+  const { t } = useTranslation();
+  const styles = getStyles(theme, themeColor);
+
+  const handleSignUp = () => {
+    if (fname === "") {
+      blanktoast.show("First name cannot be empty", 1000);
+      return false;
+    } else if (lname === "") {
+      blanktoast.show("Last name cannot be empty", 1000);
+      return false;
+    } else if (emailAdd === "") {
+      blanktoast.show("email cannot be empty", 1000);
+      return false;
+    } else if (phoneNo === "") {
+      blanktoast.show("Phone number cannot be empty", 1000);
+      return false;
+    } else if (createPassword === "") {
+      blanktoast.show("Password cannot be empty", 1000);
+      return false;
+    } else if (confirmPass === "") {
+      blanktoast.show("Confirm password cannot be empty", 1000);
+      return false;
+    } else if (createPassword !== confirmPass) {
+      blanktoast.show("Password must match with confirm password", 1000);
+      return false;
+    } else {
+      const Userdata = {
+        first_name: fname,
+        last_name: lname,
+        email: emailAdd,
+        phoneNo: phoneNo,
+        password: createPassword,
+      };
+      AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
+        if (err) {
+          console.log(err);
+        }
+        fetch("http://18.192.197.167:3001/api/send-email", {
+          headers: {
+            "Content-type": "application/json",
+          },
+          method: "POST",
+          body: JSON.stringify({
+            toEmail:Userdata.email
+          }),
+        })
+        .then((response) => response.json())
+        .then((response2) => {
+          var msgstr = response2.msg.split(" ")
+          if(response2.data){
+            blanktoast.show("User signup successful", 1000);
+            setTimeout(() => {
+              navigation.navigate("Verification Code",{
+                otp:msgstr[5],
+                toEmail:Userdata.email
+              });
+            }, 1000);
+          }
+        });
+      });
+    }
+  };
+
+  const userActiveIcon =
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/user-active-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
+      ? require("resources/img/user-active-yellow.png")
+      : themeColor === theme.PRIMARY_BLUE
+      ? require("resources/img/user-active-blue.png")
+      : themeColor === theme.PRIMARY_RED
+      ? require("resources/img/user-active-pink.png")
+      : require("resources/img/user-active.png");
+ 
+  const messageActiveIcon =
+      themeColor === theme.PRIMARY_GREEN
+        ? require("resources/img/message-active-green.png")
+        : themeColor === theme.PRIMARY_YELLOW
+        ? require("resources/img/message-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+        ? require("resources/img/message-active-blue.png")
+        : themeColor === theme.PRIMARY_RED
+        ? require("resources/img/message-active-pink.png")
+        : require("resources/img/message-active.png");
+
+  const phoneActiveIcon =
+      themeColor === theme.PRIMARY_GREEN
+        ? require("resources/img/phone-active-green.png")
+        : themeColor === theme.PRIMARY_YELLOW
+        ? require("resources/img/phone-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+        ? require("resources/img/phone-active-blue.png")
+        : themeColor === theme.PRIMARY_RED
+        ? require("resources/img/phone-active-pink.png")
+        : require("resources/img/phone-active.png");
+
+        const eyeActiveIcon =
+        themeColor === theme.PRIMARY_GREEN
+          ? require("resources/img/eye-active-green.png")
+          : themeColor === theme.PRIMARY_YELLOW
+          ? require("resources/img/eye-active-yellow.png")
+          : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/eye-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+          ? require("resources/img/eye-active-pink.png")
+          : require("resources/img/eye-active.png");
+    
+      const eyeInActiveIcon =
+        themeColor === theme.PRIMARY_GREEN
+          ? require("resources/img/eye-close-active-green.png")
+          : themeColor === theme.PRIMARY_YELLOW
+          ? require("resources/img/eye-close-active-yellow.png")
+          : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/eye-close-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+          ? require("resources/img/eye-close-active-pink.png")
+          : require("resources/img/eye-close-active.png");
+
+  return (
+    <View style={styles.safeArea}>
+      <ImageBackground
+        source={require("resources/img/login-background.png")}
+        resizeMode="cover"
+        style={{ flex: 1 }}
+      >
+        <ScrollView>
+          <View style={styles.logoImageContainer}>
+            {theme.mode === "Dark" ? (
+              <Image
+                source={require("resources/img/naturAlly-logo-dark.png")}
+                style={styles.imageLogo}
+              />
+            ) : (
+              <Image
+                source={require("resources/img/naturAlly-logo-light.png")}
+                style={styles.imageLogo}
+              />
+            )}
+          </View>
+          <View style={styles.formContainer}>
+            <View style={styles.inputFieldContainer}>
+              <Inputfield
+                style={styles.inputStyle}
+                value={fname}
+                onChangeText={(val) => setFName(val)}
+                labelText={t("Register.FirstnamePlaceholder")}
+                activeIcon={userActiveIcon}
+                inActiveIcon={require("resources/img/user-inactive.png")}
+                autoCapitalize="none"
+              />
+            </View>
+            <View style={styles.inputFieldContainer}>
+              <Inputfield
+                style={styles.inputStyle}
+                value={lname}
+                onChangeText={(val) => setLName(val)}
+                labelText={t("Register.LastnamePlaceholder")}
+                activeIcon={userActiveIcon}
+                inActiveIcon={require("resources/img/user-inactive.png")}
+                autoCapitalize="none"
+              />
+            </View>
+            <View style={styles.inputFieldContainer}>
+              <Inputfield
+                style={styles.inputStyle}
+                value={emailAdd}
+                onChangeText={(val) => setEmailAdd(val)}
+                labelText={t("Register.EmailPlaceholder")}
+                activeIcon={messageActiveIcon}
+                inActiveIcon={require("resources/img/message-inactive.png")}
+                autoCapitalize="none"
+              />
+            </View>
+            <View style={styles.inputFieldContainer}>
+              <Inputfield
+                style={styles.inputStyle}
+                value={phoneNo}
+                onChangeText={(val) => setPhoneNo(val)}
+                labelText={t("Register.PhonePlaceholder")}
+                activeIcon={phoneActiveIcon}
+                inActiveIcon={require("resources/img/phone-inactive.png")}
+                autoCapitalize="none"
+              />
+            </View>
+            <View style={styles.inputFieldContainer}>
+              <Inputfield
+                style={styles.inputStyle}
+                value={createPassword}
+                onChangeText={(val) => setCreatePassword(val)}
+                labelText={t("Register.CreatePasswordPlaceholder")}
+                activeIcon={
+                  closePassword1
+                    ? eyeInActiveIcon 
+                    : eyeActiveIcon
+                }
+                inActiveIcon={require("resources/img/eye-open-inactive.png")}
+                secureTextEntry={closePassword1}
+                onIconPress={() => setClosePassword1(!closePassword1)}
+                autoCapitalize="none"
+              />
+            </View>
+            <View style={styles.inputFieldContainer}>
+              <Inputfield
+                style={styles.inputStyle}
+                value={confirmPass}
+                onChangeText={(val) => setConfirmPass(val)}
+                labelText={t("Register.ConfirmPasswordPlaceholder")}
+                activeIcon={
+                  closePassword2
+                  ? eyeInActiveIcon 
+                  : eyeActiveIcon
+                }
+        
+                inActiveIcon={require("resources/img/eye-open-inactive.png")}
+                secureTextEntry={closePassword2}
+                onIconPress={() => setClosePassword2(!closePassword2)}
+                autoCapitalize="none"
+              />
+            </View>
+            <TouchableOpacity style={styles.iconBtn} onPress={handleSignUp}>
+            {themeColor === theme.PRIMARY_GREEN ? (
+                <Image
+                  source={require("resources/img/next-btn-green-icon.png")}
+                  style={styles.imageIcon}
+                />
+              ) : themeColor === theme.PRIMARY_YELLOW ? (
+                <Image
+                  source={require("resources/img/next-btn-yellow-icon.png")}
+                  style={styles.imageIcon}
+                />
+              ) : themeColor === theme.PRIMARY_BLUE ? (
+                <Image
+                  source={require("resources/img/next-btn-blue-icon.png")}
+                  style={styles.imageIcon}
+                />
+              ) : themeColor === theme.PRIMARY_RED ? (
+                <Image
+                  source={require("resources/img/next-btn-pink-icon.png")}
+                  style={styles.imageIcon}
+                />
+              ) : (
+                <Image
+                  source={require("resources/img/next-btn-icon.png")}
+                  style={styles.imageIcon}
+                />
+              )}
+            </TouchableOpacity>
+          </View>
+          <TouchableOpacity
+            style={styles.bottomLinkContainer}
+            onPress={() => navigation.navigate("Sign In")}
+          >
+            <Text style={styles.bottomLinkText}>
+              {t("Register.BottomLink")}{" "}
+              <Text style={{ color: themeColor }}>
+                {t("Register.BottomActiveLink")}
+              </Text>
+            </Text>
+          </TouchableOpacity>
+          <Toast
+            position="center"
+            ref={(ref) => {
+              blanktoast = ref;
+            }}
+            style={{ backgroundColor: BLACK }}
+          />
+        </ScrollView>
+      </ImageBackground>
+    </View>
+  );
+}

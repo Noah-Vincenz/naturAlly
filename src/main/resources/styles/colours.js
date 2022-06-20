@@ -8,7 +8,10 @@ export const PRIMARY_ORANGE_LIGHT = '#CA3F00';
 // export const DARK_BACKGROUND_1 = '#004235' // GREEN_HOME_DARK w 900
 // export const DARK_BACKGROUND_2 = '#005D4F' // GREEN_HOME_DARK w 800
 // export const DARK_BACKGROUND_3 = '#7CC4BB' // GREEN_HOME_DARK w 200
-export const DARK_BACKGROUND = '#272727'; // grey = GREY_EXTRA_DARK_1
+// export const DARK_BACKGROUND = '#272727' // grey = GREY_EXTRA_DARK_1
+
+export const DARK_BACKGROUND = BLACK;
+
 // example backgrounds
 // export const DARK_BACKGROUND_BLUE_1 = '#171F24' // tonal: 4BB2F9 w 900
 // export const DARK_BACKGROUND_BLUE_2 = '#18242B' // tonal: 84C9FB w 900
@@ -39,11 +42,18 @@ export const NEON_TURQUOISE = '#03DAC5'; // used for header buttons
 
 export const WHITE_DARK = '#F7F7F7'; // highest emphasis text items
 // grey
-export const GREY_EXTRA_LIGHT = '#f3f3f3'; // high emphasis text items
-export const GREY_LIGHT = '#F7F7F7'; // medium emphasis text items
-export const GREY_MEDIUM = '#c4c4c4'; // medium low emphasis text items
-export const GREY_DARK = '#4f4f4f'; // low emphasis text items
-export const GREY_EXTRA_DARK = '#404040'; // lowest emphasis text items -- disabled
+
+export const GREY_NORMAL = '#737373'
+export const GREY_EXTRA_LIGHT = '#f3f3f3' // high emphasis text items
+export const GREY_LIGHT_NORMAL_1 = '#e6e6e6'
+
+export const GREY_LIGHT = '#F7F7F7' // medium emphasis text items
+export const GREY_MEDIUM = '#c4c4c4' // medium low emphasis text items
+export const GREY_DARK = '#4f4f4f' // low emphasis text items
+export const GREY_EXTRA_DARK = '#404040' // lowest emphasis text items -- disabled
+export const GREY_EXTRA_DARK_1 = '#272727'
+
+
 // export const GREY_EXTRA_DARK_1 = '#272727' // = DARK_BACKGROUND
 export const GREY_EXTRA_DARK_2 = '#121212'; // almost black
 
@@ -77,3 +87,7 @@ export const GRAY_BLACK = '#303030';
 
 export const IMPACT_BLUE = '#5EBAFC';
 export const RISK_YELLOW = '#FFF34E';
+export const BLUE = "#5EBAFC"
+export const YELLOW = "#FFF34E";
+
+export const PINK = "#EA718B";
