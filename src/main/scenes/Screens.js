@@ -11,12 +11,14 @@ import {Image, StyleSheet, View} from 'react-native';
 import {useSelector} from 'react-redux';
 import {MyContext} from '../util/Context';
 import {DocsNavStack} from './docs/navigators/DocsNavStack';
+import {ESGEarthNavStack} from './esgprofile/navigators/ESGEarthNavStack';
 import {FinancesNavStack} from './finances/navigators/FinancesNavStack';
 import {GoalsNavStack} from './goals/navigators/GoalsNavStack';
 import {HomeNavStack} from './home/HomeNavStack';
 import {CompleteRiskProfilingScreen} from './impact/CompleteRiskProfilingScreen';
 import {ImpactNavStack, RiskNavStack} from './impact/navigators/ImpactNavStack';
 import {PreferenceNavStack} from './preferences/PreferenceNavStack';
+import {EsgProfileScreen} from './profile/EsgProfileScreen';
 import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
 import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
 
@@ -63,7 +65,8 @@ export function ScreensTabNavigator() {
       <Tab.Screen name="Finances" component={FinancesNavStack} />
       <Tab.Screen name="ImpactLoadingScreen" component={ImpactNavStack} />
       <Tab.Screen name="Goals" component={GoalsNavStack} />
-      <Tab.Screen name="Docs" component={DocsNavStack} />
+      {/* <Tab.Screen name="Docs" component={DocsNavStack} /> */}
+      <Tab.Screen name="Docs" component={ESGEarthNavStack} />
     </Tab.Navigator>
   );
 }
@@ -128,6 +131,7 @@ export function MyDrawer() {
         name="CompleteRiskProfilingScreen"
         component={CompleteRiskProfilingScreen}
       />
+      <Drawer.Screen name="EsgProfileScreen" component={EsgProfileScreen} />
       <Drawer.Screen name="Preferences" component={PreferenceNavStack} />
     </Drawer.Navigator>
   );
