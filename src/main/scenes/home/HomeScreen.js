@@ -69,51 +69,6 @@ export const HomeScreen = ({navigation}) => {
   );
 }
 
-<<<<<<< HEAD
-const getStyles = theme =>
-  StyleSheet.create({
-    parentContainer: {
-      flex: 1,
-      backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
-    },
-    mainContainer: {
-      flex: 1,
-      alignItems: 'center',
-    },
-    postContainer: {
-      borderRadius: 5,
-      width: '95%',
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
-      height: '25%',
-      marginVertical: '2%',
-      alignItems: 'center',
-      padding: '1%',
-    },
-    textInput: {
-      width: '100%',
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
-    },
-    shareButton: {
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
-      borderRadius: 5,
-      width: '100%',
-      marginVertical: '1%',
-      position: 'absolute',
-      bottom: 0,
-      paddingHorizontal: '10%',
-      paddingVertical: '2%',
-      flex: 1,
-      resizeMode: 'contain',
-      flexDirection: 'row',
-      justifyContent: 'center',
-      alignItems: 'center',
-      borderColor: theme.PRIMARY_BORDER_COLOR,
-      borderWidth: 0.5,
-    },
-    buttonText: {
-      textAlign: 'center',
-      color: theme.PRIMARY_TEXT_COLOR,
-=======
 const getStyles = (theme) =>
  StyleSheet.create({
     SafeArea: {
@@ -148,7 +103,6 @@ const getStyles = (theme) =>
       height:hp('8%'),
       justifyContent:'center',
       borderRadius:10, 
->>>>>>> 71640c5 (commited changes given by client)
     },
     CHANNELText:{
       textAlign:'center',

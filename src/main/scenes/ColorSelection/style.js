@@ -6,7 +6,7 @@ import {
 } from "resources/styles/typography";
 
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
-
+import { GREY_EXTRA_DARK_1 } from "resources/styles/colours";
 
 export const getStyles = (theme,themeColor) =>
  StyleSheet.create({
@@ -95,13 +95,11 @@ export const getStyles = (theme,themeColor) =>
     alignSelf: "center",
   },
   calenderContainer:{
-    width:wp('95%'),
+    width:wp('92%'),
     paddingBottom:10,
     paddingTop:10,
     alignSelf:'center',
-    backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
-   
-    borderColor: themeColor,
+    backgroundColor: GREY_EXTRA_DARK_1,
     borderWidth:2,
     //borderColor:theme.PRIMARY_BORDER_COLOR
   },
@@ -110,7 +108,6 @@ export const getStyles = (theme,themeColor) =>
      flexDirection:'row',
      justifyContent:'space-between',
      paddingRight:wp('2%'),
-     paddingLeft:wp('0.7%'),
      height:Platform.OS === 'ios' ? hp('3%'):hp('5%')
   }
 });

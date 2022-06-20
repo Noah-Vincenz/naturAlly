@@ -1,30 +1,27 @@
-import {StackActions, useNavigation} from '@react-navigation/native';
-import React from 'react';
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import Icon from 'react-native-vector-icons/dist/FontAwesome';
-import {useSelector} from 'react-redux';
+import React, { useContext } from "react";
 import { MyContext } from "../util/Context";
+import { StyleSheet, Image, TouchableOpacity, View, Text } from "react-native";
 import IOSIcon from "react-native-vector-icons/Ionicons";
+import { StackActions, useNavigation } from "@react-navigation/native";
 import { ORANGE_RISK } from "../resources/styles/colours";
+import { Icon } from "react-native-elements";
+import { useSelector, useDispatch } from "react-redux";
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from "react-native-responsive-screen";
 
 export const LeftHeader = () => {
-  const theme = useSelector(state => state.ThemeReducer.theme);
+  const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const navigation = useNavigation();
   return (
     <TouchableOpacity
       style={styles.button}
-      onPress={() => navigation.openDrawer()}>
-      {/* <IOSIcon
-        name="ios-menu"
-        size={30}
-      /> */}
+      onPress={() => navigation.openDrawer()}
+    >
       <Image
-        source={require('resources/img/profile-dark-gr.png')}
+        source={require("resources/img/profile-dark-gr.png")}
         style={styles.buttonImg}
       />
     </TouchableOpacity>
@@ -55,7 +52,7 @@ export const LeftHeaderIcon = (props) => {
 };
 
 export const RightHeader = () => {
-  const theme = useSelector(state => state.ThemeReducer.theme);
+  const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
     <TouchableOpacity style={styles.button}>
@@ -68,14 +65,15 @@ export const RightHeader = () => {
 };
 
 export const LeftHeaderBackOnly = () => {
-  const theme = useSelector(state => state.ThemeReducer.theme);
+  const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const navigation = useNavigation();
   return (
     <View style={styles.leftContainer}>
       <TouchableOpacity
         style={styles.button}
-        onPress={() => navigation.openDrawer()}>
+        onPress={() => navigation.openDrawer()}
+      >
         {/* <IOSIcon
         name="ios-menu"
         size={30}

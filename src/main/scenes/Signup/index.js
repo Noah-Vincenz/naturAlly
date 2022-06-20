@@ -23,8 +23,8 @@ export function Signup({ navigation }) {
   const [phoneNo, setPhoneNo] = useState("");
   const [createPassword, setCreatePassword] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
-  const [closePassword1, setClosePassword1] = useState(true);
-  const [closePassword2, setClosePassword2] = useState(true);
+  const [closePassword1, setClosePassword1] = useState(false);
+  const [closePassword2, setClosePassword2] = useState(false);
 
 
   const theme = useSelector((state) => state.ThemeReducer.theme);
@@ -148,7 +148,7 @@ export function Signup({ navigation }) {
           : require("resources/img/eye-close-active.png");
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <View style={styles.safeArea}>
       <ImageBackground
         source={require("resources/img/login-background.png")}
         resizeMode="cover"
@@ -224,7 +224,7 @@ export function Signup({ navigation }) {
                     ? eyeInActiveIcon 
                     : eyeActiveIcon
                 }
-                inActiveIcon={require("resources/img/eye-close-inactive.png")}
+                inActiveIcon={require("resources/img/eye-open-inactive.png")}
                 secureTextEntry={closePassword1}
                 onIconPress={() => setClosePassword1(!closePassword1)}
                 autoCapitalize="none"
@@ -241,7 +241,8 @@ export function Signup({ navigation }) {
                   ? eyeInActiveIcon 
                   : eyeActiveIcon
                 }
-                inActiveIcon={require("resources/img/eye-close-inactive.png")}
+        
+                inActiveIcon={require("resources/img/eye-open-inactive.png")}
                 secureTextEntry={closePassword2}
                 onIconPress={() => setClosePassword2(!closePassword2)}
                 autoCapitalize="none"
@@ -281,7 +282,7 @@ export function Signup({ navigation }) {
             onPress={() => navigation.navigate("Sign In")}
           >
             <Text style={styles.bottomLinkText}>
-              {t("Register.BottomLink")}{" "}
+              {t("Register.BottomLink")}{"  "}
               <Text style={{ color: themeColor }}>
                 {t("Register.BottomActiveLink")}
               </Text>
@@ -296,6 +297,6 @@ export function Signup({ navigation }) {
           />
         </ScrollView>
       </ImageBackground>
-    </SafeAreaView>
+    </View>
   );
 }
