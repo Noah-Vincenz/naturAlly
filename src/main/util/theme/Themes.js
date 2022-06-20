@@ -16,7 +16,9 @@ import {
   GRAY_BLACK,
   IMPACT_BLUE,
   RISK_YELLOW,
-  GREEN_DARK
+  GREEN_DARK,
+  GREY_EXTRA_DARK_1,
+  GREY_LIGHT_NORMAL_1
 } from 'resources/styles/colours';
 
 const DARK = 'Dark';
@@ -30,6 +32,7 @@ export const DarkTheme = {
 
   PRIMARY_BACKGROUND_COLOR: DARK_BACKGROUND,
   SECONDARY_BACKGROUND_COLOR: GREY_EXTRA_DARK, //used for Header,Menus,
+  TERTIARY_BACKGROUND_COLOR:GREY_EXTRA_DARK_1,
 
   // RADIO_BUTTON_BACKGROUND_COLOR: GREY_EXTRA_LIGHT,//TODO REVIEW
   RADIO_BUTTON_BACKGROUND_COLOR: LIGHT_BLACK,
@@ -40,6 +43,7 @@ export const DarkTheme = {
   PRIMARY_TEXT_COLOR: WHITE_DARK, //used for all normal Texts,
   SECONDARY_TEXT_COLOR: GREY_MEDIUM, //used for less importend text like Remarks,
   TERTIARY_TEXT_COLOR: GREY_DARK, //used for Placeholders, Buttons
+  TEXT_COLOR_FOR_YELLOW_BUTTON: GREY_EXTRA_DARK_1, //yellow is the only colour where the close to white text colour does not work
   TERTIARY_BUTTON_COLOR: GREY_MEDIUM, //used for Placeholders, Buttons
   PRIMARY_BORDER_COLOR:GREY_DARK, //used for visible Borders,Lines
   SECONDARY_BORDER_COLOR:GREY_MEDIUM, //used for more visible Borders,Lines
@@ -65,7 +69,15 @@ export const DarkTheme = {
   YELLOW_SATURN: "#F7BD58",
   BLUE_EARTH: "#5EBAFC",
   BLUE_NEPTUNE: "#5DA0BF",
-  RED_MARS: "#EA718B"
+  RED_MARS: "#EA718B",
+  PRIMARY_GREEN: "#7FD167",
+  SECONDERY_GREEN: "#68AA6D",
+  TERTIARY_GREEN: "#458A7B",
+  PRIMARY_YELLOW: "#FFF34E",
+  SECONDARY_YELLOW: "#F7BD58",
+  PRIMARY_BLUE: "#5EBAFC",
+  SECONDARY_BLUE: "#5DA0BF",
+  PRIMARY_RED: "#EA718B"
 };
 
 export const LightTheme = {
@@ -76,6 +88,7 @@ export const LightTheme = {
 
   PRIMARY_BACKGROUND_COLOR: WHITE, //used for all Major Backgrounds
   SECONDARY_BACKGROUND_COLOR: GREY_LIGHT, //used for Header,Menus,
+  TERTIARY_BACKGROUND_COLOR:GREY_LIGHT_NORMAL_1,
 
   // RADIO_BUTTON_BACKGROUND_COLOR: GREY_EXTRA_LIGHT,//TODO REVIEW
   RADIO_BUTTON_BACKGROUND_COLOR: LIGHT_BLACK,
@@ -88,6 +101,7 @@ export const LightTheme = {
   PRIMARY_TEXT_COLOR: DARK_BACKGROUND, //used for all normal Texts,
   SECONDARY_TEXT_COLOR: GREY_DARK, //used for less importend text like Remarks,
   TERTIARY_TEXT_COLOR: GREY_MEDIUM, //used for Placeholders, Buttons
+  TEXT_COLOR_FOR_YELLOW_BUTTON: GREY_EXTRA_DARK_1, //yellow is the only colour where the close to white text colour does not work
   TERTIARY_BUTTON_COLOR: GREY_DARK,
   PRIMARY_BUTTON_COLOR: PRIMARY_ORANGE_LIGHT, //used for Button Background color
   SECONDARY_BUTTON_COLOR: GREY_DARK, //used for disabled Buttons
@@ -106,5 +120,13 @@ export const LightTheme = {
   YELLOW_SATURN: "#C18D28",
   YELLOW_VENUS: "#F9C100",
   RED_MARS: "#A01641",
-  BLUE_EARTH: "#0D8AC9"
+  BLUE_EARTH: "#0D8AC9",
+  PRIMARY_GREEN: "#7FD167",
+  SECONDERY_GREEN: "#68AA6D",
+  TERTIARY_GREEN: "#458A7B",
+  PRIMARY_YELLOW: "#FFF34E",
+  SECONDARY_YELLOW: "#F7BD58",
+  PRIMARY_BLUE: "#5EBAFC",
+  SECONDARY_BLUE: "#5DA0BF",
+  PRIMARY_RED: "#EA718B"
 };

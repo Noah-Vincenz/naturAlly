@@ -22,7 +22,6 @@
       "Property": "Eigentum",
       "Pension": "Rente"
     },
-    "additionalGoals": "Zusatzziele",
     "noActiveGoals": "Keine aktiven Ziele",
     "initialExplanationNoGoals": "Liebe(r) Nutzer(in), du hast noch keine aktiven Ziele erstellt. Verfasse hier deine ersten Ziele um mit diesen für mehr finanzielle Sicherheit deiner Zukunft zu sorgen.",
     "yourActiveGoals": "Deine aktiven Ziele",
@@ -129,9 +128,18 @@
       }
     }
   },
+ 
+  "spinnerBarCard":{
+    "statusText":"Status",
+    "savingContributionText":"Ersparnisse\nBeitrag"
+  },
+
   "Docs": {
     "header": "Has to be added"
   },
+
+ 
+
   "Drawer": {
     "Profile": "Profil",
     "Management": "Management",
@@ -441,12 +449,27 @@
   "Events": {},
   "Copy People": {},
   "Login": {
+    "HeadingTextPrimary":"Willkommen zurück!",
+    "HeadingTextSecondry":"Bitte log dich ein",
     "UsernamePlaceholder": "Benutzername",
+    "EmailPlaceholder":"Email",
     "PasswordPlaceholder": "Passwort",
-    "ForgotPassword": "Passwort vergessen",
+    "ForgotPassword": "Passwort vergessen?",
     "SignInBTN": "Log In",
     "SignUpBTN": "Anmelden",
-    "LoginError": ""
+    "LoginError": "",
+    "BottomLink":"Du hast noch keinen Account?",
+    "BottomActiveLink":"Registrieren"
+  },
+  "Register": {
+    "FirstnamePlaceholder": "Vorname",
+    "LastnamePlaceholder": "Familienname, Nachname",
+    "EmailPlaceholder":"E-Mail-Addresse",
+    "PhonePlaceholder": "Telefonnummer",
+    "CreatePasswordPlaceholder": "Passwort erstellen",
+    "ConfirmPasswordPlaceholder": "Bestätige das Passwort",
+    "BottomLink":"Sie haben bereits ein Konto?",
+    "BottomActiveLink":"Anmelden"
   },
   "ForgotPassword": {
     "h1": "Du hast dein Passwort vergessen?",
@@ -457,6 +480,23 @@
     "ViaPhone": "Reset via Telefonnummer",
     "ViaEmail": "Reset via E-Mail"
   },
+
+  "VerificationCode": {
+    "HeadingText": "Bestätigungs-Code",
+    "ParagraphText": "Wir haben den Bestätigungscode an Ihre registrierte E-Mail-Adresse gesendet",
+    "BottomLink":"Keinen Code erhalten?",
+    "BottomActiveLink":"Erneut senden"
+  },
+
+  "ColorSelection": {
+    "DobPlaceholder": "Geburtsdatum",
+    "DobParagraph": "Bitte trage hier dein Geburtsdatum ein, die Geburtsstunde deines Systems.",
+    "PostcodePlaceholder": "Postleitzahl",
+    "ColorSelectionHeading": "Farbauswahl",
+    "ColorSelectionParagraph":  "Bitte wähle hier deine Lieblingsfarbe, die dich auf deiner Reise mit finAlly begleitet und die Farbe deines Planeten und Profils repräsentiert.",
+    "SubmitBTN": "FERTIG"
+  },
+
   "Preference": {
     "Main": {
       "Search": "suchen"
