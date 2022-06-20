@@ -10,6 +10,10 @@ export const FONT_SIZE_STANDARD_LARGE = 30;
 export const FONT_SIZE_STANDARD = 25;
 export const FONT_SIZE_STANDARD_SMALL = 20;
 export const FONT_SIZE_SMALL = 17;
+export const FONT_SIZE_SMALL_15 = 15;
+export const FONT_SIZE_SMALL_13 = 13;
+export const FONT_SIZE_SMALL_12 = 12;
+export const FONT_SIZE_SMALL_10 = 10;
 export const FONT_SIZE_EXTRA_SMALL = 14;
 
 export const BORDER_RADIUS_1 = 10
