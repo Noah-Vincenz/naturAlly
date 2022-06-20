@@ -118,7 +118,7 @@ export function VerificationCode({ navigation, route }) {
                     navigation.navigate("Color Selection")
                   } else {
                     if(codedata.length == 4){
-                      blanktoast.show("Invalid Otp", 1000);
+                      blanktoast.show("Invalid One-time Password", 1000);
                     }
                   }
               }}
@@ -126,7 +126,7 @@ export function VerificationCode({ navigation, route }) {
           </View>
           <TouchableOpacity style={styles.bottomLinkContainer} onPress={handleLinkPress}>
             <Text style={styles.bottomLinkText}>
-              {t("VerificationCode.BottomLink")}{"  "}
+              {t("VerificationCode.BottomLink")}{" "}
               <Text
                 style={{
                   color: themeColor,

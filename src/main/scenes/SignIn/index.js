@@ -31,10 +31,10 @@ export function SignIn(props) {
 
   const handleSignIn = () => {
     if (email === "") {
-      blanktoast.show("Email can't be empty", 1000);
+      blanktoast.show("Email cannot be empty", 1000);
       return false;
     } else if (password === "") {
-      blanktoast.show("Password can't be empty", 1000);
+      blanktoast.show("Password cannot be empty", 1000);
       return false;
     } else {
       AsyncStorage.getItem("User_data").then((User_data) => {
@@ -45,7 +45,7 @@ export function SignIn(props) {
         console.log("USER_DATA.password", userData.password);
         console.log("password", password);
         if (userData.email === email && userData.password === password) {
-          blanktoast.show("Login Success", 1000);
+          blanktoast.show("Login Successful", 1000);
           setTimeout(() => {
             props.navigation.navigate("Color Selection");
           }, 2000);
@@ -53,7 +53,7 @@ export function SignIn(props) {
           blanktoast.show("Login Failed", 1000);
         }
        }else{
-        blanktoast.show("Plzzz provide valid email", 1000);
+        blanktoast.show("Please provide a valid email", 1000);
        }
       });
     }
@@ -184,7 +184,7 @@ export function SignIn(props) {
             onPress={() => props.navigation.navigate("Sign Up")}
           >
             <Text style={styles.bottomLinkText}>
-              {t("Login.BottomLink")}{"  "}
+              {t("Login.BottomLink")}{" "}
               <Text style={{ color: themeColor }}>
                 {t("Login.BottomActiveLink")}
               </Text>
