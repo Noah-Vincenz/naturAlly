@@ -683,14 +683,11 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
               stepperCurrentIndex === listArray.length - 1 ? (
                 <TouchableOpacity
                   onPress={() => {
-                    setAsyncStorage(
-                      'riskProfilingScore',
-                      timeHorizonScore + '',
-                    );
-                    navigation.navigate('ImpactScreen', {
-                      timeHorizonScore: timeHorizonScore,
-                      riskToleranceScore: riskToleranceScore,
-                    });
+                    // setAsyncStorage(
+                    //   'riskProfilingScore',
+                    //   timeHorizonScore + '',
+                    // );
+                    navigation.navigate('ImpactScreen');
                   }}
                   style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                   <Text style={styles.nextButtonTextStyle}>
