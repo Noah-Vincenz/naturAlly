@@ -889,7 +889,7 @@ const getStyles = theme =>
     },
     whiteTextStyle: {
       color: theme.WHITE,
-      fontSize: FONT_SIZE_SMALL,
+      fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
     },
     subHeaderTextStyle: {
