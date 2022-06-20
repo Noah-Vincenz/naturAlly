@@ -28,6 +28,7 @@ import { changeColor } from "../../util/theme/ThemeAction";
 export const ColorSelection = ({ navigation }) => {
   const [select, setSelect] = useState(0);
   const [selectedStartDate, setSelectedStartDate] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(null);
   const [showCalender, setShowCalender] = useState(false);
   const [dateTextColor, setDateTextColor] = useState(false);
   const [iconColor, setIconColor] = useState(false);
@@ -43,12 +44,13 @@ export const ColorSelection = ({ navigation }) => {
 
   const onDateChange = (date) => {
     const formattedDate = moment(date).format("DD/MM/YYYY");
-    setSelectedStartDate(formattedDate);
+    setSelectedDate(formattedDate);
+    setSelectedStartDate(date);
     setShowCalender(false);
   };
 
   const handleSubmit = () => {
-    if(!selectedStartDate){
+    if(!selectedDate){
       blanktoast.show("Please select a date of birth", 1000);
       return false;
     } else if (postCode === "") {
@@ -149,7 +151,7 @@ export const ColorSelection = ({ navigation }) => {
       },
     ];
 
-  const startDate = selectedStartDate ? selectedStartDate.toString() : "";
+  const startDate = selectedDate ? selectedDate.toString() : "";
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView>
@@ -186,8 +188,8 @@ export const ColorSelection = ({ navigation }) => {
                   fontSize: FONT_SIZE_EXTRA_SMALL,
                 }}
               >
-                {selectedStartDate
-                  ? selectedStartDate
+                {selectedDate
+                  ? selectedDate
                   : t("ColorSelection.DobPlaceholder")}
               </Text>
             </View>
@@ -215,6 +217,10 @@ export const ColorSelection = ({ navigation }) => {
           <View style={styles.calenderContainer}>
             <CalendarPicker
               onDateChange={onDateChange}
+              selectedDayColor={themeColor}
+              selectedDayTextColor={themeColor == theme.PRIMARY_YELLOW ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON : theme.PRIMARY_TEXT_COLOR}
+              todayBackgroundColor={'transparent'}
+              selectedStartDate={selectedStartDate}
               textStyle={{
                 color: theme.PRIMARY_TEXT_COLOR,
                 fontFamily:FONT_FAMILY_NETTO_PRO
@@ -288,6 +294,7 @@ export const ColorSelection = ({ navigation }) => {
           <View style={styles.colorContainer}>
             {iconData.map((item, index) => (
               <TouchableOpacity
+                key={item.key}
                 style={styles.colorImageContainer}
                 onPress={() => handleColorPress(index,item.active_color)}
               >
