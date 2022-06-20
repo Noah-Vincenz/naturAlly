@@ -247,163 +247,163 @@
       "saveBTN": "Save",
       "nextBTN": "Next",
       "Question11": {
-        "q": "Welche der folgenden Aussagen beschreibt Ihren derzeitigen Lebensstil am besten?",
-        "a1": "Alleinstehend mit geringen finanziellen Belastungen. Bereit, Vermögen für zukünftige kurz- und langfristige Ziele anzusammeln Haushalt ohne Kinder. Bereitet sich auf die Zukunft vor, gegebenenfalls mit dem Ziel, Eigentum zu erwerben. Erwartet oder hat bereits ein hohes Engagement für Haushalts- und Konsumgüter.",
-        "a2": "Junger Haushalt mit Immobilie und Hypothek, ggf. Kinderbetreuungskosten und nur geringem Bargeldbestand",
-        "a3": "Solider Haushalt. Im Haupterwerbsalter und Hypothek unter Kontrolle. Beide sind berufstätig, haben vielleicht Kinder, die heranwachsen oder das Haus verlassen haben. Sie sind bereit, über Ihren Ruhestand nachzudenken",
-        "a4": "Bereiten sich auf den Ruhestand vor. Sie besitzen eine Immobilie und haben nur geringe finanzielle Belastungen; Sie möchten sicherstellen, dass Sie einen komfortablen Ruhestand genießen können",
-        "a5": "Im Ruhestand. Konzentrieren sich auf vorhandene Mittel und Investitionen, um den Lebensstil im Ruhestand aufrechtzuerhalten. Vielleicht bereits eine staatliche Rente und/oder eine Betriebsrente"
+        "q": "Which of the following statements best describes your current lifestyle?",
+        "a1": "Single with few financial burdens. Willing to accumulate assets for future short- and long term goals Household without children. Prepares for the future, with the aim of owning property if necessary. Expects or already has a high commitment for household and consumer goods.",
+        "a2": "Young household with property and a mortgage, childcare costs if applicable and have only a small cash balance",
+        "a3": "Solid household. In prime working age and mortgage under control. Both working, may have children growing up or have left home. Are ready to think about your retirement",
+        "a4": "Are preparing for retirement. Own property and have few financial burdens; Want to ensure that a comfortable retirement is achieved",
+        "a5": "In retirement. Focus on existing funds and investments to maintain lifestyle in retirement. Perhaps already a state pension and/or an occupational pension"
       },
       "Question12": {
-        "q": "Wie sicher sind Ihre derzeitigen und zukünftigen Einkommensquellen wie Gehalt, Renten oder Kapitalerträge?",
-        "a1": "Nicht sicher",
-        "a2": "Eher sicher",
-        "a3": "Ziemlich sicher",
-        "a4": "Sehr sicher"
+        "q": "How secure are your current and future sources of income such as salary, pensions or investment income?",
+        "a1": "Not sure",
+        "a2": "Somewhat sure",
+        "a3": "Fairly sure",
+        "a4": "Very sure"
       },
       "Question13": {
-        "q": "Ist der Hauptverdiener:",
-        "a1": "In Ausbildung",
-        "a2": "Nicht erwerbstätig",
-        "a3": "Selbstständig",
-        "a4": "Angestellt",
-        "a5": "Beamter",
-        "a6": "Rentner",
-        "a7": "Privatperson",
-        "a8": "Einzelperson"
+        "q": "Is the main breadwinner:",
+        "a1": "In training",
+        "a2": "Not employed",
+        "a3": "Self-employed",
+        "a4": "Employed",
+        "a5": "Civil servant",
+        "a6": "Pensioner",
+        "a7": "Private",
+        "a8": "Individual"
       },
       "Question14": {
-        "q": "Haushaltsgröße in Personen:",
+        "q": "Household size in persons:",
         "a1": "1 Person",
-        "a2": "2 Personen",
-        "a3": "> 5 Personen"
+        "a2": "2 Person",
+        "a3": "> 5 Person"
       },
       "Question15": {
-        "q": "Anzahl der Einkünfte im Haushalt:",
-        "a1": "1 Einkommen",
-        "a2": "2 Einkommen",
-        "a3": "> 5 Einkommen"
+        "q": "Number of incomes in the household:",
+        "a1": "1 Income",
+        "a2": "2 Income",
+        "a3": "> 5 Income"
       },
       "Question16": {
-        "q": "Unser Nettoeinkommen ist:",
+        "q": "Our net income is:",
         "a1": "< 500€",
         "a2": "2500€",
         "a3": "> 5000€"
       },
       "Question17": {
-        "q": "Höhe unserer regelmäßigen finanziellen Verpflichtungen:",
+        "q": "Our regular financial obligations amount:",
         "a1": "< 500€",
         "a2": "2500€",
         "a3": "> 5000€"
       },
       "Question18": {
-        "q": "Nach Abzug der regelmäßigen finanziellen Verpflichtungen bleibt im Monat mehr übrig als:",
+        "q": "After deducting regular financial obligations, more is left over in the month than:",
         "a1": "< 500€",
         "a2": "2500€",
         "a3": "> 5000€"
       },
       "Question21": {
-        "q": "Ich habe liquide ø Vermögenswerte auf Konten und Depots:",
-        "a1": "Weniger als 25000",
+        "q": "I have liquid ø assets in accounts and deposits:",
+        "a1": "Less than 25000 ",
         "a2": "25-50000",
         "a3": "50-100000",
         "a4": "100-250000",
         "a5": "250-500000",
-        "a6": "Mehr als 500000"
+        "a6": "More than 500000"
       },
       "Question22": {
-        "q": "Meine kurzfristigen Verbindlichkeiten, wie Ratenkredite usw., belaufen sich auf insgesamt ø bis:",
-        "a1": "Weniger als 5000",
+        "q": "My short-term liabilities, such as instalment loans, etc., amount to a total of ø to:",
+        "a1": "Less than 5000",
         "a2": "5-10000",
         "a3": "10-20000",
         "a4": "20-50000",
         "a5": "50-100000",
-        "a6": "Mehr als 100000"
+        "a6": "More than 100000"
       },
       "Question23": {
-        "q": "Ich habe ø gebundenes Vermögen in Immobilien andereên gebundene Anlagen usw.:",
-        "a1": "Weniger als 25000",
+        "q": "I have ø tied assets in real estate otherên tied investments etc.:",
+        "a1": "Less than 25000",
         "a2": "25-50000",
         "a3": "50-100000",
         "a4": "100-250000",
         "a5": "250-500000",
-        "a6": "Mehr als 500000"
+        "a6": "More than 500000"
       },
       "Question24": {
-        "q": "Meine langfristigen Verbindlichkeiten, wie Hypotheken usw., belaufen sich auf insgesamt ø bis:",
-        "a1": "Weniger als 25000",
+        "q": "My long-term liabilities, such as mortgages, etc., amount to a total of ø to:",
+        "a1": "Less than 25000",
         "a2": "25-50000",
         "a3": "50-100000",
         "a4": "100-250000",
         "a5": "250-500000",
-        "a6": "Mehr als 500000"
+        "a6": "More than 500000"
       },
       "Question31": {
-        "q": "Das Risiko, einen Teil meines Vermögens zu verlieren, wiegt schwer für mich",
-        "a1": "stimme überhaupt nicht zu",
-        "a2": "stimme eher nicht zu",
-        "a3": "stimme eher zu",
-        "a4": "stimme völlig zu"
+        "q": "The risk of losing part of my assets weighs heavily on me",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
       },
       "Question32": {
-        "q": "Die Sicherheit einer Investition ist für mich am wichtigsten",
-        "a1": "stimme überhaupt nicht zu",
-        "a2": "stimme eher nicht zu",
-        "a3": "stimme eher zu",
-        "a4": "stimme völlig zu"
+        "q": "The security of an investment is most important to me",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
       },
       "Question33": {
-        "q": "Ich zögere, in Geldangelegenheiten Risiken einzugehen",
-        "a1": "stimme überhaupt nicht zu",
-        "a2": "stimme eher nicht zu",
-        "a3": "stimme eher zu",
-        "a4": "stimme völlig zu"
+        "q": "I am reluctant to take risks in money matters ",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
       },
       "Question34": {
-        "q": "Selbst kleine Verluste machen mich nervös",
-        "a1": "stimme überhaupt nicht zu",
-        "a2": "stimme eher nicht zu",
-        "a3": "stimme eher zu",
-        "a4": "stimme völlig zu"
+        "q": "Even small losses make me nervous",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
       },
       "Question35": {
-        "q": "Ich möchte eine höhere Rendite erzielen und bin bereit, Risiken einzugehen",
-        "a1": "stimme überhaupt nicht zu",
-        "a2": "stimme eher nicht zu",
-        "a3": "stimme eher zu",
-        "a4": "stimme völlig zu"
+        "q": "I would like to achieve higher returns and am prepared to accept risks ",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
       },
       "Question36": {
-        "q": "Wenn Sie über Ihre Investitionen nachdenken und Investitionsentscheidungen treffen, denken Sie dabei an die Auswirkungen möglicher Verluste oder möglicher Gewinne?",
-        "a1": "Ich mache mir immer Gedanken über mögliche Verluste",
-        "a2": "Ich mache mir ein wenig Sorgen über mögliche Verluste",
-        "a3": "Ich denke meistens an mögliche Gewinne",
-        "a4": "Ich denke immer an mögliche Gewinne"
+        "q": "When you think about your investments and make investment decisions, do you think about the impact of possible losses or possible gains?",
+        "a1": "I always worry about possible losses",
+        "a2": "I am a little worried about possible losses",
+        "a3": "I usually think of possible profits",
+        "a4": "I always think of possible profits"
       },
       "Question37": {
-        "q": "Angenommen, Sie hätten zu Beginn ein Anlageportfolio im Wert von 100.000 €. Wenn Ihr Portfolio aufgrund der Marktbedingungen innerhalb einer kurzen Zeitspanne, z. B. innerhalb eines Monats, auf 85.000 Euro fallen würde, würden Sie: (Wenn Ihr Portfolio einen solchen Rückgang erlebt hat, wählen Sie bitte die Antwort, die Ihrem tatsächlichen Verhalten entspricht).",
-        "a1": "Alle Vermögenswerte verkaufen, Sie haben nicht die Absicht, Risiken einzugehen",
-        "a2": "Verkaufen Sie einen Teil Ihres Portfolios, um Ihre Verluste zu begrenzen und in sicherere Vermögenswerte zu investieren",
-        "a3": "Halten Sie die Anlage und verkaufen Sie nichts in der Erwartung, dass sich die Wertentwicklung verbessern wird",
-        "a4": "Mehr Mittel investieren, um den durchschnittlichen Anlagepreis zu senken"
+        "q": "Suppose you had an investment portfolio worth €100,000 at the beginning. If, due to market conditions, your portfolio were to fall to 85,000 within a short period of time, say within one month, you would: (If your portfolio has experienced such a fall, please choose the answer that corresponds to your actual behaviour).",
+        "a1": "Sell all assets, you have no intention of taking risks",
+        "a2": "Sell part of your portfolio to limit your losses and invest in safer assets",
+        "a3": "Hold the investment and sell nothing in the expectation that performance will improve",
+        "a4": "Invest more funds to lower the average investment price"
       },
       "Question38": {
-        "q": "Wenn der Wert Ihrer Anlagen in den nächsten 12 Monaten auf 60.000 € fallen würde, würden Sie:",
-        "a1": "Die gesamte verbleibende Anlage verkaufen",
-        "a2": "Einen Teil der verbleibenden Anlage verkaufen",
-        "a3": "Meine Anlagen halten und nichts verkaufen in der Erwartung, dass sich die Bedingungen verbessern werden",
-        "a4": "Mehr Geld investieren, ich kann kurzfristige Verluste in Erwartung eines zukünftigen Wachstums akzeptieren"
+        "q": "If the value of your investments were to fall to €60,000 in the next 12 months, you would:",
+        "a1": "Sell the entire remaining plant ",
+        "a2": "Sell part of the remaining plant",
+        "a3": "Hold my investments and sell nothing in the expectation that conditions will improve",
+        "a4": "Invest more money, I can accept short-term losses in anticipation of future growth"
       },
       "Question39": {
-        "q": "Die folgende Tabelle zeigt den höchsten einjährigen Gewinn und den höchsten einjährigen Verlust für fünf verschiedene hypothetische Anlagen von 100.000 €. Wo würden Sie Ihr Geld angesichts des möglichen Gewinns oder Verlusts in einem bestimmten Jahr anlegen?"
+        "q": "The following table shows the highest one-year gain and the highest one-year loss for five different hypothetical investments of €100,000. Given the possible profit or loss in any given year, where would you invest your money?"
       },
       "Question310": {
-        "q": "Welche der folgenden Aussagen beschreibt Ihr Gefühl bei der Wahl einer Investition?",
-        "a1": "Ich würde Anlagen bevorzugen, die keine oder nur geringe Wertschwankungen aufweisen und mit einem geringen Risiko verbunden sind. Ich bin bereit, die mit diesen Anlagen verbundene geringere Rendite in Kauf zu nehmen",
-        "a2": "Ich bevorzuge eine Diversifizierung mit einer Mischung von Anlagen, die auf ein geringes Risiko ausgerichtet sind. Ich bin bereit, einen kleinen Teil des Portfolios in Anlagen zu investieren, die ein höheres Risiko aufweisen, um eine etwas höhere Rendite zu erzielen",
-        "a3": "Ich bevorzuge eine breite Streuung von Anlagen in einem ausgewogenen Portfolio",
-        "a4": "Ich ziehe es vor, meine Anlagen zu diversifizieren und mich auf Anlagen mit höherer Rendite zu konzentrieren, habe aber dennoch einen kleinen Anteil an Anlagen mit geringem Risiko",
-        "a5": "Ich würde Anlagen wählen, die ein höheres Maß an Kursschwankungen aufweisen, damit ich langfristig höhere Erträge erzielen kann"
+        "q": "Which of the following statements describes your feeling when choosing an investment?",
+        "a1": "I would prefer investments that have no or only minor fluctuations in value and are associated with low risk. I am willing to accept the lower return associated with these investments",
+        "a2": "I prefer diversification with a mix of investments that focus on low risk. I agree to invest a small proportion of the portfolio in investments that have a higher risk in order to achieve a slightly higher return",
+        "a3": "I prefer a broad spread of investments in a balanced portfolio",
+        "a4": "I prefer to diversify my investments, focusing on investments with higher returns, but still have a small share of low-risk investments",
+        "a5": "I would choose investments that have a higher degree of price fluctuation so that I can achieve higher returns in the long term"
       }
     },
     "ESG": {
