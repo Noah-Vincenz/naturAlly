@@ -1,0 +1,531 @@
+import React, {useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {
+  ActivityIndicator,
+  Dimensions,
+  Image,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import {useSelector} from 'react-redux';
+import {BottomSheet} from '../../components/BottomSheet';
+import {MyAppBar} from '../../components/MyAppBar';
+import {
+  BALTIC_SEA,
+  EBONY,
+  EBONY_CLAY,
+  GRAY_5,
+  SWAMP,
+} from '../../resources/styles/colours';
+import {
+  FONT_SIZE_SMALL_13,
+  FONT_SIZE_SMALL_15,
+} from '../../resources/styles/typography';
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {ProgressChart} from 'react-native-chart-kit';
+
+export function EarthScreen({route, navigation}) {
+  const [isLoading, setLoading] = useState(false);
+  const [isReassessClick, setIsReassessClick] = useState(false);
+  const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
+  const [selectedCount, setSelectedCount] = useState(0);
+  const [progressList, setProgressList] = useState([]);
+  const [amountList, setAmountList] = useState([]);
+  const [dataList, setDataList] = useState([]);
+  const [chartData, setChartData] = useState(null);
+  const [portfolioList, setPortfolioList] = useState([]);
+  const [investorProfile, setInvestorProfile] = useState(null);
+  const [esgProfileScore, setEsgProfileScore] = useState('-');
+  const {t} = useTranslation();
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+
+  useEffect(() => {
+    makeData();
+    getAsyncStorage('esgScore').then(esgScore => {
+      getAsyncStorage('portfolioList').then(portfolioList => {
+        console.log('portfolioList', portfolioList);
+        if (portfolioList) {
+          let tempAmount = [];
+          let tempLabel = [];
+          let tempColor = [];
+          let themeColorsList = [
+            theme.GREEN_MERCURY,
+            theme.RED_MARS,
+            theme.YELLOW_VENUS,
+            theme.YELLOW_SATURN,
+            theme.BLUE_EARTH,
+            theme.GREEN_URANUS,
+            theme.BLUE_NEPTUNE,
+          ];
+          let themColorsList = [
+            `rgba(234, 113, 139, 1)`,
+            `rgba(104, 170, 109, 1)`,
+            `rgba(255, 243, 78, 1)`,
+            `rgba(247, 189, 88, 1)`,
+            `rgba(94, 186, 252, 1)`,
+            `rgba(69, 113, 123, 1)`,
+            `rgba(93, 160, 191, 1)`,
+          ];
+          setPortfolioList(portfolioList);
+          for (let i = 0; i < portfolioList.length; i++) {
+            const element = portfolioList[i];
+            let amountData = element.amount / 100;
+            tempAmount.push(amountData);
+            tempLabel.push(element.name);
+          }
+          setAmountList(tempAmount);
+          setDataList(tempLabel);
+          let tempChartData = {
+            labels: tempLabel,
+            data: tempAmount,
+            colors: themeColorsList,
+          };
+          setChartData(tempChartData);
+        }
+      });
+      console.log('Get esgScore ', esgScore);
+      if (esgScore === null || esgScore === 'null') {
+        setEsgProfileScore('-');
+      } else {
+        if (esgScore < 9) {
+          setEsgProfileScore(1);
+        } else if (esgScore < 17) {
+          setEsgProfileScore(2);
+        } else if (esgScore < 25) {
+          setEsgProfileScore(3);
+        } else {
+          setEsgProfileScore(4);
+        }
+      }
+    });
+    if (route.params !== undefined) {
+      if (route.params.esgScore !== undefined) {
+        const {esgScore, portfolioList} = route.params;
+        console.log('@@esgScore, portfolioList', esgScore, portfolioList);
+
+        let esgProfileMeaning = '';
+        setAsyncStorage('portfolioList', portfolioList).then(_ => {
+          if (esgScore < 9) {
+            esgProfileMeaning = 'RENDITE';
+            setEsgProfileScore(1);
+          } else if (esgScore < 17) {
+            esgProfileMeaning = 'AUSSCHLUSS';
+            setEsgProfileScore(2);
+          } else if (esgScore < 25) {
+            esgProfileMeaning = 'ERFOLG';
+            setEsgProfileScore(3);
+          } else {
+            esgProfileMeaning = 'IMPACT';
+            setEsgProfileScore(4);
+          }
+          setAsyncStorage('esgScore', esgScore);
+          setAsyncStorage('esgProfile', esgProfileMeaning).then(() => {
+            setSuccessModalVisible(true);
+          });
+        });
+      }
+    }
+  }, [route.params, investorProfile, esgProfileScore]);
+
+  const makeData = () => {
+    var arr = [];
+    for (let i = 1; i <= 4; i++) {
+      let object = {
+        id: i,
+      };
+      arr.push(object);
+    }
+    setProgressList(arr);
+  };
+
+  const renderProgessView = () => {
+    console.log('@@esgProfileScore', esgProfileScore);
+    let FinalRating = esgProfileScore;
+    return progressList.map((item, index) => {
+      return (
+        <TouchableOpacity
+          disabled
+          style={styles.progressContainerStyle}
+          onPress={() => setSelectedCount(index + 1)}>
+          <View
+            style={
+              item.id <= FinalRating
+                ? styles.filViewStyle
+                : styles.emptyViewStyle
+            }
+            key={index.toString()}
+          />
+        </TouchableOpacity>
+      );
+    });
+  };
+
+  const checkAndOpen = () => {
+    setIsReassessClick(!isReassessClick);
+    if (isReassessClick) {
+      navigation.navigate('EsgProfileScreen');
+    }
+  };
+
+  return (
+    <SafeAreaView style={{flex: 1}}>
+      <View style={styles.container}>
+        <MyAppBar
+          imageLeftStyle={{marginLeft: wp('2%')}}
+          titleName={'Earth'}
+          leftImage={require('../../resources/img/ic-logo-1.png')}
+          onLeftImagePress={() => navigation.openDrawer()}
+          rightFirstImage={require('../../resources/img/ic-chat.png')}
+        />
+        {isLoading ? (
+          <ActivityIndicator size="large" style={styles.activityIndicator} />
+        ) : (
+          <ScrollView contentContainerStyle={styles.scrollContainer}>
+            <View style={styles.container}>
+              <LinearGradient
+                style={styles.topContainer}
+                angle={180}
+                colors={[BALTIC_SEA, EBONY]}>
+                <View
+                  style={{
+                    flex: 1,
+                    alignSelf: 'center',
+                  }}>
+                  <View style={styles.counterMainViewStyle}>
+                    <Text style={styles.whiteTextStyle}>
+                      {t('EarthScreen.sustainabilityProfile')}
+                    </Text>
+                    <View style={styles.roundDotViewStyle}>
+                      <LinearGradient
+                        style={styles.linearGradientContainer}
+                        angle={180}
+                        colors={[BALTIC_SEA, EBONY]}>
+                        <Text
+                          style={[
+                            styles.countTextStyle,
+                            {
+                              position: 'absolute',
+                              alignSelf: 'center',
+                              top: 2,
+                            },
+                          ]}>
+                          {esgProfileScore}
+                        </Text>
+                      </LinearGradient>
+                    </View>
+                  </View>
+                </View>
+              </LinearGradient>
+
+              {isReassessClick ? (
+                <Text style={styles.ressassMsgStyle}>
+                  {t('EarthScreen.reassessMsg')}
+                </Text>
+              ) : null}
+              <TouchableOpacity
+                style={[styles.assessButtonViewStyle]}
+                onPress={() => checkAndOpen()}>
+                <Text
+                  style={[
+                    styles.investmentButtonTextStyle,
+                    {color: theme.WHITE},
+                  ]}>
+                  {esgProfileScore !== '-'
+                    ? t('EarthScreen.ReAssess')
+                    : t('EarthScreen.Assess')}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[
+                  styles.investmentButtonViewStyle,
+                  styles.buttonDisabled,
+                ]}
+                onPress={() => navigation.navigate('EsgProfileScreen')}>
+                <Text style={styles.investmentButtonTextStyle}>
+                  {t('EarthScreen.CompleteRiskProfile')}
+                </Text>
+              </TouchableOpacity>
+              {chartData && (
+                <View style={styles.chartContainer}>
+                  <ProgressChart
+                    data={chartData}
+                    width={Dimensions.get('window').width}
+                    height={200}
+                    strokeWidth={7}
+                    radius={20}
+                    chartConfig={{
+                      backgroundColor: 'transparent',
+                      backgroundGradientFrom: theme.PRIMARY_BACKGROUND_COLOR,
+                      backgroundGradientTo: theme.PRIMARY_BACKGROUND_COLOR,
+                      decimalPlaces: 2, // optional, defaults to 2dp
+                      withCustomBarColorFromData: true,
+                      color: (opacity = 1) => `rgba(234, 113, 139, ${opacity})`, // dark RED_MARS
+                      style: {},
+                      // color: (opacity = 0) => `rgba(0,0,0,${opacity})`,
+                      // useShadowColorFromDataset: true,
+                      // style: {
+                      //   borderRadius: 16
+                      // }
+                    }}
+                    style={{marginLeft: -60}}
+                    hasLegend={true}
+                    hideLegend={false}
+                  />
+                  {/* <Text style={styles.percentageText}>{data.data[0] * 100}%</Text> */}
+                </View>
+              )}
+            </View>
+          </ScrollView>
+        )}
+      </View>
+      {isSuccessModalVisible && (
+        <BottomSheet
+          show={isSuccessModalVisible}
+          onOuterClick={() => setSuccessModalVisible(false)}>
+          <LinearGradient
+            colors={[EBONY_CLAY, SWAMP, GRAY_5]}
+            style={styles.modalView}>
+            <View style={styles.socialContainer}>
+              <View style={styles.successMsgContainer}>
+                <Image
+                  source={require('../../resources/img/image_blue_bg_border.png')}
+                  style={styles.imgRoundStyle}
+                />
+                <Text style={styles.successMsgStyle}>
+                  {t('EarthScreen.successSustainbilityProfile')}
+                </Text>
+              </View>
+            </View>
+            <Text style={styles.bottomsheetRiskText}>
+              {t('EarthScreen.sustainabilityProfile')}
+            </Text>
+            <View style={styles.conservativeContainer}>
+              <Text style={styles.conservativeTextStyle}>
+                {`${esgProfileScore} - ${t('EarthScreen.success')}`}
+              </Text>
+              <Text style={styles.outofMsgStyle}>
+                {`${esgProfileScore} ${t('EarthScreen.outOf')} 4`}
+              </Text>
+            </View>
+
+            <View
+              style={{
+                flexDirection: 'row',
+              }}>
+              {renderProgessView()}
+            </View>
+            <Text style={styles.ressassBottomMsgStyle}>
+              {t('EarthScreen.reassessMsg')}
+            </Text>
+
+            <TouchableOpacity
+              style={styles.investmentButtonViewStyle}
+              onPress={() => setSuccessModalVisible(!isSuccessModalVisible)}>
+              <Text
+                style={[
+                  styles.investmentButtonTextStyle,
+                  {color: theme.WHITE},
+                ]}>
+                {t('EarthScreen.done')}
+              </Text>
+            </TouchableOpacity>
+          </LinearGradient>
+        </BottomSheet>
+      )}
+    </SafeAreaView>
+  );
+}
+
+const getStyles = theme =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+    },
+    chartContainer: {
+      alignItems: 'center',
+    },
+    scrollContainer: {
+      paddingBottom: hp('2%'),
+    },
+    activityIndicator: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      top: 0,
+      bottom: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    profileTopMainContainerView: {
+      width: wp('95%'),
+      alignSelf: 'center',
+      flexDirection: 'column',
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+      borderRadius: 15,
+      borderWidth: wp('0.4%'),
+      overflow: 'hidden',
+    },
+    topContainer: {
+      width: wp('95%'),
+      flexDirection: 'row',
+      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      borderRadius: 10,
+      borderColor: theme.GREDIENT_GREY_BORDER,
+      padding: hp('2%'),
+      alignSelf: 'center',
+    },
+    whiteTextStyle: {color: theme.WHITE, marginHorizontal: wp('1%')},
+    linearGradientContainer: {
+      padding: wp('3%'),
+      alignItems: 'center',
+    },
+    roundDotViewStyle: {
+      borderRadius: 15,
+      borderWidth: wp('0.4%'),
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+      overflow: 'hidden',
+    },
+    counterMainViewStyle: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    countTextStyle: {
+      color: theme.BLUE_EARTH,
+      fontSize: FONT_SIZE_SMALL_15,
+    },
+    assessButtonViewStyle: {
+      width: wp('93%'),
+      alignSelf: 'center',
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.BLUE_EARTH,
+      padding: wp('3.5%'),
+      marginBottom: hp('1.5%'),
+      marginTop: hp('3%'),
+    },
+    investmentButtonViewStyle: {
+      width: wp('93%'),
+      alignSelf: 'center',
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.BLUE_EARTH,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.5%'),
+    },
+    investmentButtonTextStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      textTransform: 'uppercase',
+    },
+    buttonDisabled: {
+      backgroundColor: theme.SECONDARY_BUTTON_COLOR,
+    },
+
+    ressassMsgStyle: {
+      color: theme.SECONDARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL_13,
+      marginHorizontal: wp('4%'),
+      marginVertical: hp('2%'),
+    },
+    modalView: {
+      width: wp('100%'),
+      position: 'absolute',
+      bottom: 0,
+      borderTopLeftRadius: 30,
+      borderTopRightRadius: 30,
+      padding: wp('4%'),
+      alignItems: 'center',
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 4,
+      elevation: 10,
+    },
+    shareTextStyle: {
+      alignSelf: 'flex-start',
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+    },
+    socialContainer: {
+      flexDirection: 'column',
+      width: wp('92%'),
+      marginVertical: hp('0.7%'),
+    },
+    imgRoundStyle: {
+      width: wp('10%'),
+      height: wp('10%'),
+    },
+    bottomsheetRiskText: {
+      alignSelf: 'flex-start',
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      marginVertical: hp('1%'),
+    },
+    ressassBottomMsgStyle: {
+      color: theme.SECONDARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL_13,
+      marginVertical: hp('0.5%'),
+      width: wp('92%'),
+    },
+    outofMsgStyle: {
+      alignSelf: 'flex-start',
+      color: theme.BLUE_EARTH,
+      fontSize: FONT_SIZE_SMALL_15,
+    },
+    conservativeTextStyle: {
+      alignSelf: 'flex-start',
+      color: theme.SECONDARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL_15,
+    },
+    conservativeContainer: {
+      justifyContent: 'space-between',
+      flexDirection: 'row',
+      width: wp('92%'),
+      marginVertical: hp('1%'),
+    },
+    successMsgContainer: {
+      flexDirection: 'row',
+      width: wp('92%'),
+    },
+    successMsgStyle: {
+      flex: 1,
+      marginLeft: wp('3%'),
+      alignSelf: 'flex-start',
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+    },
+    filViewStyle: {
+      width: wp('18%'),
+      borderRadius: wp('10%'),
+      height: hp('2%'),
+      backgroundColor: theme.BLUE_EARTH,
+      marginHorizontal: wp('0.5%'),
+    },
+    emptyViewStyle: {
+      width: wp('18%'),
+      borderRadius: wp('10%'),
+      borderWidth: wp('0.4%'),
+      borderColor: theme.SECONDARY_BUTTON_COLOR,
+      height: hp('2%'),
+      alignSelf: 'center',
+      marginHorizontal: wp('0.5%'),
+    },
+    progressContainerStyle: {
+      marginVertical: hp('1.5%'),
+      width: wp('92%'),
+      flex: 1,
+    },
+  });
