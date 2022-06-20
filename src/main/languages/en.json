@@ -12,6 +12,7 @@
   "Impact": {
     "header": "Has to be added"
   },
+ 
   "Goals": {
     "header": "Goals",
     "Screens": {
@@ -22,7 +23,6 @@
       "Property": "Property",
       "Pension": "Pension"
     },
-    "additionalGoals": "Additional Goals",
     "noActiveGoals": "No active goals",
     "initialExplanationNoGoals": "Dear user, you have not created any goals yet. Create your first goals here in order to achieve greater financial security for your future.",
     "yourActiveGoals": "Your active goals",
@@ -129,6 +129,12 @@
       }
     }
   },
+
+  "spinnerBarCard":{
+    "statusText":"Status",
+    "savingContributionText":"Savings\ncontribution"
+  },
+
   "Docs": {
     "header": "Has to be added"
   },
@@ -445,12 +451,27 @@
   "Copy People": {},
 
   "Login": {
+    "HeadingTextPrimary":"Welcome back!",
+    "HeadingTextSecondry":"Please sign into your account",
     "UsernamePlaceholder": "Username",
+    "EmailPlaceholder":"Email",
     "PasswordPlaceholder": "Password",
-    "ForgotPassword": "Forgot Password",
+    "ForgotPassword": "Forgot Password?",
     "SignInBTN": "Sign In",
     "SignUpBTN": "Sign Up",
-    "LoginError": ""
+    "LoginError": "",
+    "BottomLink":"Don't have an account?",
+    "BottomActiveLink":"Sign up"
+  },
+  "Register": {
+    "FirstnamePlaceholder": "First Name",
+    "LastnamePlaceholder": "Last Name",
+    "EmailPlaceholder":"Email Address",
+    "PhonePlaceholder": "Phone Number",
+    "CreatePasswordPlaceholder": "Create Password",
+    "ConfirmPasswordPlaceholder": "Confirm Password",
+    "BottomLink":"Already have an account?",
+    "BottomActiveLink":"Sign in"
   },
   "ForgotPassword": {
     "h1": "You forgot your password?",
@@ -461,6 +482,23 @@
     "ViaPhone": "Reset via phone number",
     "ViaEmail": "Reset via email"
   },
+
+  "VerificationCode": {
+    "HeadingText": "Verification Code",
+    "ParagraphText": "We have sent a verification code to your registered email address",
+    "BottomLink":"Not received a code?",
+    "BottomActiveLink":"Resend"
+  },
+  
+  "ColorSelection": {
+    "DobPlaceholder": "Date of birth",
+    "DobParagraph": "Please enter your date of birth here, the hour of birth of your system.",
+    "PostcodePlaceholder": "Postcode",
+    "ColorSelectionHeading": "Color selection",
+    "ColorSelectionParagraph":  "Please choose your favourite colour here, which will accompany you on your journey with finAlly and represent the colour of your planet and profile.",
+    "SubmitBTN": "SUBMIT"
+  },
+
   "Preference": {
     "Main": {
       "Search": "search"
