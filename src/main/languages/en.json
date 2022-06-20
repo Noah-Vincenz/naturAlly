@@ -23,7 +23,6 @@
       "Property": "Property",
       "Pension": "Pension"
     },
-    "additionalGoals": "Additional Goals",
     "noActiveGoals": "No active goals",
     "initialExplanationNoGoals": "Dear user, you have not created any goals yet. Create your first goals here in order to achieve greater financial security for your future.",
     "yourActiveGoals": "Your active goals",
@@ -64,7 +63,6 @@
     "realEstateMeasure": "Real Estate Measure",
     "equity": "Equity",
     "pensionStart": "Pension Start",
-    "pensionValuePrediction": "Pension Value Prediction",
     "Status": {
       "propertyCapitalExplanation": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
       "otherCapitalExplanation": "Everything that you could not allocate to other credits before belongs here",

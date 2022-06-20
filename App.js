@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo, useReducer } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { Splash } from "./src/main/scenes/Splash";
-import { View, Alert, Button, Text, StatusBar, LogBox } from "react-native";
+import { View, Alert, Button, Text, StatusBar } from "react-native";
 import { MyContext } from "./src/main/util/Context";
 
 import { BanksApiUtils } from "./src/util/BanksApiUtils.js";
@@ -55,8 +55,6 @@ import { useSelector, useDispatch } from "react-redux";
 import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
 
-
-LogBox.ignoreAllLogs()
 
 const Stack = createStackNavigator();
 const moment = require("moment");

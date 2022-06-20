@@ -15,7 +15,9 @@ export const getStyles = (theme,themeColor) =>
     safeArea: {
       flex: 1,
     },
-    logoImageContainer: {},
+    logoImageContainer: {
+      marginTop:hp('6%')
+    },
     fogotPassContainer: {
       marginTop: wp("5%"),
     },

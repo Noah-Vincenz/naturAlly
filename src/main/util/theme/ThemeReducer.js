@@ -20,6 +20,6 @@ export const ThemeReducer = (state = initialState, action) => {
 
 export const initialState = {
   theme: DarkTheme,
-  color: DarkTheme.ORANGE
+  color: DarkTheme.PRIMARY_GREEN
 };
 

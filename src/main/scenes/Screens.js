@@ -52,7 +52,7 @@ export function ScreensTabNavigator() {
     }}
   >
     <Tab.Screen
-      name="Home"
+      name="HomeScreen"
       options={{
         headerShown: false,
         tabBarLabel: ({ focused }) => {
@@ -182,8 +182,9 @@ export function MyDrawer() {
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   return (
-    <Drawer.Navigator
-      initialRouteName="Management"
+    <Drawer.Navigator 
+    
+      initialRouteName="Profile" 
       // openByDefault
       // drawerType={'back'} // or 'permanent' -- back pushes outer contents to side
       // drawerStyle={{width: '75%'}}

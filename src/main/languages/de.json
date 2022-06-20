@@ -22,7 +22,6 @@
       "Property": "Eigentum",
       "Pension": "Rente"
     },
-    "additionalGoals": "Zusatzziele",
     "noActiveGoals": "Keine aktiven Ziele",
     "initialExplanationNoGoals": "Liebe(r) Nutzer(in), du hast noch keine aktiven Ziele erstellt. Verfasse hier deine ersten Ziele um mit diesen für mehr finanzielle Sicherheit deiner Zukunft zu sorgen.",
     "yourActiveGoals": "Deine aktiven Ziele",
@@ -63,7 +62,6 @@
     "realEstateMeasure": "Mass Immobilie",
     "equity": "Eigenkapital",
     "pensionStart": "Rentenbeginn",
-    "pensionValuePrediction": "Voraussichtlicher Rentenwert",
     "Status": {
       "propertyCapitalExplanation": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
       "otherCapitalExplanation": "Hier gehört alles hinein, was du vorher anderen Guthaben nicht zuordnen konntest",
@@ -129,6 +127,7 @@
       }
     }
   },
+ 
   "spinnerBarCard":{
     "statusText":"Status",
     "savingContributionText":"Ersparnisse\nBeitrag"
@@ -137,6 +136,9 @@
   "Docs": {
     "header": "Has to be added"
   },
+
+ 
+
   "Drawer": {
     "Profile": "Profil",
     "Management": "Management",
@@ -487,11 +489,11 @@
 
   "ColorSelection": {
     "DobPlaceholder": "Geburtsdatum",
-    "DobParagraph": "Bitte trage hier dein Geburtsdatum ein, die Geburtsstunde deines Systems.",
+    "DobParagraph": "Bitte tragen Sie hier Ihr Geburtsdatum ein, die Geburtsstunde Ihres Systems.",
     "PostcodePlaceholder": "Postleitzahl",
     "ColorSelectionHeading": "Farbauswahl",
     "ColorSelectionParagraph":  "Bitte wähle hier deine Lieblingsfarbe, die dich auf deiner Reise mit finAlly begleitet und die Farbe deines Planeten und Profils repräsentiert.",
-    "SubmitBTN": "FERTIG"
+    "SubmitBTN": "EINREICHEN"
   },
 
   "Preference": {
