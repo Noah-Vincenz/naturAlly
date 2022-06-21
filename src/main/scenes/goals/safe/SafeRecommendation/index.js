@@ -33,7 +33,7 @@ import { useSelector } from "react-redux";
 import { getStyles } from "./styles";
 import { formatAmount } from 'src/util/HelperFunctions';
 import { srriEnum } from 'src/scenes/goals/util/GoalsCalculationUtil';
-
+import { ChangesModalNew } from "../../util/GoalsScreenModalAlert";
 import { TwoButtonChangeRecommendationAlertModalFocus } from 'src/util/AlertModal';
 import { PortfolioExplanationModalAlertOK, Srri1_2ExplanationModalAlertOK, Srri3ExplanationModalAlertOK } from '../SafeRecommendationScreenModalAlert';
 
@@ -54,6 +54,8 @@ export function SafeRecommendation({ navigation }) {
   const textInput2 = useRef(null);
   const textInput3 = useRef(null);
   const textInput4 = useRef(null);
+  const [changesModalAlertEnabled, setChangesModalAlertEnabled] = useState(false);
+  const [changesModalAlertNextScreen, setChangesModalAlertNextScreen] = useState(null);
   const [portfolioExplanationModalAlertEnabled, setPortfolioExplanationModalAlertEnabled] = useState(false);
   const [srri1_2ExplanationModalAlertEnabled, setSrri1_2ExplanationModalAlertEnabled] = useState(false);
   const [srri3ExplanationModalAlertEnabled, setSrri3ExplanationModalAlertEnabled] = useState(false);
@@ -353,7 +355,11 @@ export function SafeRecommendation({ navigation }) {
             btnTitle="DONE"
             navigation={navigation}
             // onPressData={() => setModalVisible(true)}
-            onPressData={() => navigation.navigate(t("Goals.Screens.Goals"))}
+            //onPressData={() => navigation.navigate(t("Goals.Screens.Goals"))}
+            onPressData={() => {
+              setChangesModalAlertNextScreen(t("Goals.Screens.Goals"))
+              setChangesModalAlertEnabled(true)
+            }}
             btnTextColor={theme.PRIMARY_TEXT_COLOR}
             fontSize={FONT_SIZE_SMALL}
             fontFamily={FONT_FAMILY_NETTO_PRO}
@@ -374,6 +380,16 @@ export function SafeRecommendation({ navigation }) {
           </Text>
         </View>
       </ScrollView>
+
+      {changesModalAlertEnabled && (
+            <ChangesModalNew
+              navigation={navigation} 
+              textData="Attention, you are about to change your recommended securities and determine the distribution of the investments yourself. This is possible but contrary to our recommendation and you may jeopardise your financial security."
+              modalAlertEnabled={changesModalAlertEnabled} 
+              setModalAlertEnabled={setChangesModalAlertEnabled} 
+              modalAlertNextScreen={changesModalAlertNextScreen}
+            />
+          )}
     </View>
   );
 }

@@ -10,12 +10,12 @@ import { PensionRecommendation } from '../pension/PensionRecommendation';
 import { OtherStatus } from '../status/OtherStatus';
 import { SrriStatus } from '../status/SrriStatus';
 import { useTranslation } from 'react-i18next';
-
+import { PensionRecommendationNext } from '../pension/PensionRecommendationNext';
 
 const GoalsStack = createStackNavigator();
 
 // Goals Screens
-export const GoalsNavStack = () => {
+export const GoalsNavStack = ({ navigation }) => {
   const { t } = useTranslation();
   return (
     <GoalsStack.Navigator 
@@ -73,6 +73,17 @@ export const GoalsNavStack = () => {
         }}
       />
 
+       <GoalsStack.Screen name={'PensionRecommendationNext'} component={PensionRecommendationNext} 
+        options={{
+          headerLeft: (props) => <LeftHeaderBackIcon {...props} navigation={navigation} />,
+          headerRight: RightHeader,
+          headerTitleStyle: {
+            fontSize: FONT_SIZE_STANDARD_SMALL,
+            alignSelf:'center'  
+          }
+        }}
+       />
+
 
 
       <GoalsStack.Screen 
@@ -98,9 +109,9 @@ export const GoalsNavStack = () => {
         }}
       />
       
-      <GoalsStack.Screen name="AdditionalGoal" component={AdditionalGoal} 
+      <GoalsStack.Screen name="Additional Goal" component={AdditionalGoal} 
         options={{
-          headerLeft: LeftHeaderBackIcon,
+          headerLeft: (props) => <LeftHeaderBackIcon {...props} navigation={navigation} />,
           headerRight: RightHeader,
           headerTitleStyle: {
             fontSize: FONT_SIZE_STANDARD_SMALL,

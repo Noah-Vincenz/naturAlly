@@ -61,4 +61,9 @@ export const getStyles = (theme) =>
   borderWidth:2,
   //borderColor:theme.PRIMARY_BORDER_COLOR
 },
+buttonContainer:{
+  width:'90%',
+  alignSelf:'center',
+  marginTop:hp('7%')
+},
 });

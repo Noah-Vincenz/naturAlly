@@ -374,7 +374,7 @@ export function PensionRecommendation({ route, navigation }) {
                 btnTitle={t("done")}
                 navigation={navigation}
                 onPressData={() => {
-                  navigation.navigate(t("Goals.Screens.Goals"), {
+                  navigation.navigate('PensionRecommendationNext', {
                   });
                 }}
                 btnTextColor={theme.PRIMARY_TEXT_COLOR}

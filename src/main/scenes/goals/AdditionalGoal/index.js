@@ -10,7 +10,7 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from "react-native-responsive-screen";
-import { WHITE_DARK, PINK, BLACK } from "resources/styles/colours";
+import { WHITE_DARK, PINK, BLACK, GREY_MEDIUM } from "resources/styles/colours";
 import { FONT_SIZE_SMALL,BORDER_RADIUS_1, FONT_SIZE_EXTRA_SMALL } from "resources/styles/typography";
 import SpinnerBarCard from "../../components/SpinnerBarCard";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -55,6 +55,7 @@ export function AdditionalGoal({ navigation }) {
   
   return (
     <View style={styles.safeArea}>
+       <ScrollView>
          <View style={styles.formContainer}>
            <View style={styles.inputFieldContainer}>
               <Inputfield
@@ -67,25 +68,13 @@ export function AdditionalGoal({ navigation }) {
               />
            </View>
 
-           {/* <View style={styles.inputFieldContainer}>
-              <Inputfield
-                style={styles.inputStyle}
-                value={goalDate}
-                onChangeText={(val) => setGoalDate(val)}
-                labelText={'Goal Date'}
-                autoCapitalize="none"
-                inputColor={PINK}
-                activeIcon={require("resources/img/date-inactive.png")}
-                inActiveIcon={require("resources/img/date-active-pink.png")}
-              />
-           </View> */}
             <View style={styles.calenderInputContainer}>
           <TouchableOpacity
             onPress={handlePressCalender}
             style={[
               styles.calenderInputContainer1,
               dateTextColor
-                ? { borderColor: themeColor }
+                ? { borderColor: PINK }
                 : { borderColor: theme.PRIMARY_BORDER_COLOR },
             ]}
           >
@@ -93,7 +82,7 @@ export function AdditionalGoal({ navigation }) {
               <Text
                 style={{
                   color: dateTextColor
-                    ? themeColor
+                    ? PINK
                     : theme.PRIMARY_BORDER_COLOR,
                   fontFamily: FONT_FAMILY_NETTO_PRO,
                   fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -101,7 +90,7 @@ export function AdditionalGoal({ navigation }) {
               >
                 {selectedStartDate
                   ? selectedStartDate
-                  : t("ColorSelection.DobPlaceholder")}
+                  : "Goal Date"}
               </Text>
             </View>
             <View
@@ -113,7 +102,7 @@ export function AdditionalGoal({ navigation }) {
               <Image
                 source={
                   iconColor
-                    ? dateActiveIcon
+                    ? require("resources/img/date-active-pink.png")
                     : require("resources/img/date-inactive.png")
                 }
                 style={{
@@ -124,6 +113,34 @@ export function AdditionalGoal({ navigation }) {
             </View>
           </TouchableOpacity>
             </View>
+          <View style={{width:wp('90%'),alignSelf:'center',marginTop:hp('1%')}}>
+            <Text style={{color:GREY_MEDIUM,opacity:0.6,fontSize:FONT_SIZE_EXTRA_SMALL,fontFamily:FONT_FAMILY_NETTO_PRO}}>Please enter the date when the goal should be reached.</Text>
+          </View>
+          <View style={{marginTop:hp('2%')}}></View>
+          <View style={styles.inputFieldContainer}>
+              <Inputfield
+                style={styles.inputStyle}
+                value={goalAmount}
+                onChangeText={(val) => setGoalAmount(val)}
+                labelText={'Goal Amount'}
+                autoCapitalize="none"
+                inputColor={PINK}
+              />
+           </View>
+           <View style={{marginTop:hp('2%')}}></View>
+           <View style={styles.inputFieldContainer}>
+              <Inputfield
+                style={styles.inputStyle}
+                value={monthlySavingRate}
+                onChangeText={(val) => setMonthlySavingRate(val)}
+                labelText={'Monthly Savings Rate'}
+                autoCapitalize="none"
+                inputColor={PINK}
+              />
+           </View>
+           <View style={{width:wp('90%'),alignSelf:'center',marginTop:hp('1%')}}>
+            <Text style={{color:GREY_MEDIUM,opacity:0.6,fontSize:FONT_SIZE_EXTRA_SMALL,fontFamily:FONT_FAMILY_NETTO_PRO}}>= daily savings rate of 1.64€</Text>
+          </View>
 
             {showCalender ? (
           <View style={styles.calenderContainer}>
@@ -137,7 +154,7 @@ export function AdditionalGoal({ navigation }) {
               weekdays={['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']}
               previousComponent={
                 <Image
-                  source={leftArrowActiveIcon}
+                  source={require("resources/img/left-arrow-pink.png")}
                   style={{
                     width: 28,
                     height: 28,
@@ -159,7 +176,7 @@ export function AdditionalGoal({ navigation }) {
               }}
               nextComponent={
                 <Image
-                  source={rightArrowActiveIcon}
+                  source={require("resources/img/right-arrow-pink.png")}
                   style={{
                     width: 28,
                     height: 28,
@@ -172,6 +189,23 @@ export function AdditionalGoal({ navigation }) {
         ) : null}
 
          </View>
+         
+         <View style={styles.buttonContainer}>
+          <Button
+            backgroundColor={PINK}
+            btnTitle="CREATE GOAL"
+            navigation={navigation}
+            // onPressData={() => {
+            //   navigation.navigate("AdditionalGoal", {
+            //   });
+            // }}
+            btnTextColor={theme.PRIMARY_TEXT_COLOR}
+            fontSize={FONT_SIZE_SMALL}
+            fontFamily={FONT_FAMILY_NETTO_PRO}
+          />
+          </View>
+
+         </ScrollView>
     </View>
   );
 }
