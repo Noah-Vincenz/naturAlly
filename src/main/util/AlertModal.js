@@ -6,12 +6,13 @@ import { FONT_SIZE_LARGE,FONT_SIZE_SMALL,FONT_SIZE_STANDARD, FONT_SIZE_STANDARD_
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { PINK } from 'resources/styles/colours';
+import { heightPercentageToDP } from 'react-native-responsive-screen';
 
 export const TwoButtonAlertModal = ({navigation, modalText, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen, modalAlertIntermediaryScreen}) => {
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
   return (
-        <Modal style={styles.modal} position={"center"} isOpen={modalAlertEnabled} isDisabled={!modalAlertEnabled} onClosed={() => setModalAlertEnabled(false)}>
+        <Modal style={styles.modal1} position={"center"} isOpen={modalAlertEnabled} isDisabled={!modalAlertEnabled} onClosed={() => setModalAlertEnabled(false)}>
             <Text style={styles.modalText}>{modalText}</Text>
             <View style={styles.modalButtonsView}>
                 <TouchableOpacity style={styles.modalButtonLeft} onPress={() => {
@@ -24,6 +25,30 @@ export const TwoButtonAlertModal = ({navigation, modalText, modalAlertEnabled, s
                     setModalAlertEnabled(false);
                     navigation.navigate(modalAlertIntermediaryScreen, {
                         nextScreen: modalAlertNextScreen
+                    });
+                }}>
+                    <Text style={styles.modalButtonText}>Yes</Text>
+                </TouchableOpacity>
+            </View>
+        </Modal>
+    );
+}
+
+export const TwoButtonAlertModalNew = ({navigation, modalText, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen}) => {
+  const theme = useSelector((state) => state.ThemeReducer.theme)
+  const styles = getStyles(theme)
+  return (
+        <Modal style={styles.modal1} position={"center"} isOpen={modalAlertEnabled} isDisabled={!modalAlertEnabled} onClosed={() => setModalAlertEnabled(false)}>
+            <Text style={styles.modalText}>{modalText}</Text>
+            <View style={styles.modalButtonsView}>
+                <TouchableOpacity style={styles.modalButtonLeft} onPress={() => {
+                    setModalAlertEnabled(false);
+                }}>
+                    <Text style={styles.modalButtonText}>No</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.modalButtonRight} onPress={() => {
+                    setModalAlertEnabled(false);
+                    navigation.navigate(modalAlertNextScreen, {
                     });
                 }}>
                     <Text style={styles.modalButtonText}>Yes</Text>
@@ -216,6 +241,15 @@ const getStyles = (theme) => StyleSheet.create({
       alignItems: 'center',
       width: '70%',
       height: 'auto',
+    },
+    modal1: {
+      backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
+      borderRadius: 15,
+      alignItems: 'center',
+      width: '80%',
+      height: 'auto',
+      position:'absolute',
+      bottom:heightPercentageToDP('30%'),
     },
     modal2: {
       backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,

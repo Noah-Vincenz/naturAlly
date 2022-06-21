@@ -141,7 +141,9 @@ export function Goals({ navigation }) {
         <View style={styles.spinnerCardContainer}>
           <ScrollView horizontal={true}>
             <TouchableOpacity style={{ width: wp("43%")}}>
-              <TouchableOpacity style={styles.infoContainer}>
+              <TouchableOpacity style={styles.infoContainer} onPress={() => {
+                  setSafeInitialExplanationModalAlertEnabled(true);
+              }}>
                 <Text style={{color:PINK,textAlign:'center'}}>i</Text>
               </TouchableOpacity>
               <SpinnerBarCard
@@ -166,7 +168,9 @@ export function Goals({ navigation }) {
             </TouchableOpacity>
             <View style={{marginLeft:hp('1%')}}></View>
             <TouchableOpacity style={{ width: wp("43%") }}>
-              <TouchableOpacity style={styles.infoContainer}>
+              <TouchableOpacity style={styles.infoContainer} onPress={() => {
+                 setPropertyInitialExplanationModalAlertEnabled(true);
+              }}>
                 <Text style={{color:PINK,textAlign:'center'}}>i</Text>
               </TouchableOpacity>
               <SpinnerBarCard
@@ -187,7 +191,9 @@ export function Goals({ navigation }) {
             </TouchableOpacity>
             <View style={{marginLeft:hp('1%')}}></View>
             <TouchableOpacity style={{ width: wp("43%") }}>
-              <TouchableOpacity style={styles.infoContainer}>
+              <TouchableOpacity style={styles.infoContainer} onPress={() => {
+                  setPensionInitialExplanationModalAlertEnabled(true);
+              }}>
                 <Text style={{color:PINK,textAlign:'center'}}>i</Text>
               </TouchableOpacity>
               <SpinnerBarCard
@@ -245,7 +251,13 @@ export function Goals({ navigation }) {
                 justifyContent:'center'
               }}
             >
-              <TouchableOpacity style={{alignSelf:'center',width:wp('14%'),}}>
+              <TouchableOpacity 
+                style={{alignSelf:'center',width:wp('14%')}}
+                onPress={() => {
+                  navigation.navigate("Additional Goal", {
+                  });
+                }}
+              >
                 <Image 
                   source={require("resources/img/plus-icon.png")}
                   style={{
@@ -335,10 +347,7 @@ export function Goals({ navigation }) {
             backgroundColor={PINK}
             btnTitle="COMPLETE"
             navigation={navigation}
-            onPressData={() => {
-              navigation.navigate("AdditionalGoal", {
-              });
-            }}
+            //onPressData={()=>c}
             btnTextColor={theme.PRIMARY_TEXT_COLOR}
             fontSize={FONT_SIZE_SMALL}
             fontFamily={FONT_FAMILY_NETTO_PRO}

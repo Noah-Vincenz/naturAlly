@@ -55,11 +55,13 @@ export const LeftHeaderIcon = () => {
   );
 };
 
-export const LeftHeaderBackIcon = () => {
+export const LeftHeaderBackIcon = (props) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
-    <TouchableOpacity>
+    <TouchableOpacity
+    onPress={()=>props.navigation.goBack()}
+    >
       <Image 
        source={require('resources/img/back-icon.png')}
        style={styles.buttonBackIcon}
