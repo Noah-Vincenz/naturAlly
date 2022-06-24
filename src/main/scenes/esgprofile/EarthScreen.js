@@ -3,7 +3,9 @@ import {useTranslation} from 'react-i18next';
 import {
   ActivityIndicator,
   Dimensions,
+  FlatList,
   Image,
+  Platform,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -27,6 +29,8 @@ import {
   SWAMP,
 } from '../../resources/styles/colours';
 import {
+  FONT_SIZE_SMALL_10,
+  FONT_SIZE_SMALL_11,
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
@@ -57,24 +61,12 @@ export function EarthScreen({route, navigation}) {
         if (portfolioList) {
           let tempAmount = [];
           let tempLabel = [];
-          let tempColor = [];
           let themeColorsList = [
-            theme.GREEN_MERCURY,
+            theme.GREEN_URANUS,
             theme.RED_MARS,
             theme.YELLOW_VENUS,
             theme.YELLOW_SATURN,
             theme.BLUE_EARTH,
-            theme.GREEN_URANUS,
-            theme.BLUE_NEPTUNE,
-          ];
-          let themColorsList = [
-            `rgba(234, 113, 139, 1)`,
-            `rgba(104, 170, 109, 1)`,
-            `rgba(255, 243, 78, 1)`,
-            `rgba(247, 189, 88, 1)`,
-            `rgba(94, 186, 252, 1)`,
-            `rgba(69, 113, 123, 1)`,
-            `rgba(93, 160, 191, 1)`,
           ];
           setPortfolioList(portfolioList);
           for (let i = 0; i < portfolioList.length; i++) {
@@ -176,6 +168,29 @@ export function EarthScreen({route, navigation}) {
       navigation.navigate('EsgProfileScreen');
     }
   };
+  const getValueFromPercentage = item => {
+    let amountData = item * 100;
+    return Number(amountData).toFixed(0);
+  };
+
+  const renderItem = ({item, index}) => {
+    return (
+      <View style={{flexDirection: 'row', marginBottom: 8}}>
+        <View
+          style={[
+            styles.legendIconStyle,
+            {
+              backgroundColor: chartData.colors[index],
+            },
+          ]}
+        />
+
+        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${
+          chartData.labels[index]
+        }`}</Text>
+      </View>
+    );
+  };
 
   return (
     <SafeAreaView style={{flex: 1}}>
@@ -259,29 +274,33 @@ export function EarthScreen({route, navigation}) {
                 <View style={styles.chartContainer}>
                   <ProgressChart
                     data={chartData}
-                    width={Dimensions.get('window').width}
+                    width={Dimensions.get('window').width / 2}
                     height={200}
-                    strokeWidth={7}
-                    radius={20}
+                    strokeWidth={10}
+                    radius={22}
+                    withCustomBarColorFromData={true}
                     chartConfig={{
                       backgroundColor: 'transparent',
-                      backgroundGradientFrom: theme.PRIMARY_BACKGROUND_COLOR,
-                      backgroundGradientTo: theme.PRIMARY_BACKGROUND_COLOR,
+                      backgroundGradientFrom: theme.PRIMARY_BORDER_COLOR,
+                      backgroundGradientTo: theme.PRIMARY_BORDER_COLOR,
                       decimalPlaces: 2, // optional, defaults to 2dp
-                      withCustomBarColorFromData: true,
-                      color: (opacity = 1) => `rgba(234, 113, 139, ${opacity})`, // dark RED_MARS
+                      propsForLabels: {fill: theme.WHITE},
+                      color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`, // dark RED_MARS
                       style: {},
-                      // color: (opacity = 0) => `rgba(0,0,0,${opacity})`,
-                      // useShadowColorFromDataset: true,
-                      // style: {
-                      //   borderRadius: 16
-                      // }
                     }}
-                    style={{marginLeft: -60}}
-                    hasLegend={true}
-                    hideLegend={false}
+                    style={{margin: 2}}
+                    hasLegend={false}
+                    hideLegend={true}
                   />
                   {/* <Text style={styles.percentageText}>{data.data[0] * 100}%</Text> */}
+                  <FlatList
+                    style={styles.flatListStyle}
+                    horizontal={false}
+                    scrollEnabled={true}
+                    pagingEnabled={false}
+                    data={chartData.data}
+                    renderItem={renderItem}
+                  />
                 </View>
               )}
             </View>
@@ -351,8 +370,23 @@ const getStyles = theme =>
     container: {
       flex: 1,
     },
+    flatListStyle: {
+      marginHorizontal: wp('1%'),
+    },
     chartContainer: {
+      alignSelf: 'center',
+      borderRadius: 8,
+      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      flexDirection: 'row',
+      justifyContent: 'space-between',
       alignItems: 'center',
+      width: wp('92%'),
+      marginVertical: hp('1%'),
+    },
+    legendIconStyle: {
+      height: 15,
+      width: 15,
+      borderRadius: 15,
     },
     scrollContainer: {
       paddingBottom: hp('2%'),
@@ -422,6 +456,12 @@ const getStyles = theme =>
       backgroundColor: theme.BLUE_EARTH,
       padding: wp('3.5%'),
       marginVertical: hp('1.5%'),
+    },
+    labelStyle: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_11,
+      marginHorizontal: 4,
+      flex: 1,
     },
     investmentButtonTextStyle: {
       color: theme.WHITE,
