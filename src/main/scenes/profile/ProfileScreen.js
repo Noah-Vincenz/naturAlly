@@ -503,7 +503,7 @@ const getStyles = theme =>
       alignItems: 'center',
     },
     countTextStyle: {
-      color: theme.ORANGE,
+      color: theme.ORANGE_SUN,
       fontSize: FONT_SIZE_SMALL_15,
     },
 
@@ -535,7 +535,7 @@ const getStyles = theme =>
       color: theme.WHITE,
     },
     starTotalStyle: {
-      color: theme.ORANGE,
+      color: theme.ORANGE_SUN,
       fontSize: FONT_SIZE_SMALL_15,
     },
 

@@ -487,7 +487,7 @@ export function EsgProfilingScreen({navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'check',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE_SUN,
       size: 10,
     };
 

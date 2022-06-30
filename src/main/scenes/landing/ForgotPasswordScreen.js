@@ -5,39 +5,18 @@ import {
   View,
   TouchableOpacity,
   TextInput,
-  Image,
-  FlatList,
 } from "react-native";
 import {
-  FONT_WEIGHT_BOLD,
-  FONT_SIZE_HEADING,
-  FONT_WEIGHT_REGULAR,
   FONT_SIZE_STANDARD,
 } from "resources/styles/typography";
-import {
-  GREEN_TARGETS,
-  GREY_LIGHT,
-  BLACK,
-  WHITE,
-  GREY_DARK,
-  GREY_MEDIUM,
-  GREY_EXTRA_LIGHT,
-} from "resources/styles/colours";
-import {
-  DARK_BACKGROUND,
-  GREEN_DARK,
-  GREY_EXTRA_DARK,
-  WHITE_DARK,
-} from "../../resources/styles/colours";
 import {
   FONT_SIZE_LARGE,
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,
-  FONT_SIZE_STANDARD_SMALL,
 } from "../../resources/styles/typography";
 import { useTranslation } from "react-i18next";
 import { Icon } from "react-native-elements";
-import { useSelector,useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 export function ForgotPasswordScreen({ navigation }) {
   const { t } = useTranslation();
@@ -209,7 +188,7 @@ const getStyles = (theme)=>StyleSheet.create({
   h1: {
     fontSize: FONT_SIZE_LARGE,
     textAlign: "right",
-    color: theme.ORANGE
+    color: theme.ORANGE_SUN
   },
   h2: {
     fontSize: FONT_SIZE_STANDARD_LARGE,

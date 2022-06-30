@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useReducer } from 'react';
 import { StyleSheet, Text, View, ScrollView, Image, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
-import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons';
 import { Table, Row, Rows } from 'react-native-table-component';
 import { questionFiveOptions, questionFourOptions, questionOneOptions, questionSevenOptions, questionSixOptions, questionThreeOptions, questionTwoOptions } from './util/RiskProfilingQuestionsData';

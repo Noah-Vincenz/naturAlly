@@ -6,46 +6,18 @@ import {
   TouchableOpacity,
   StyleSheet,
   Image,
-  Modal,
-  StatusBar,
 } from 'react-native';
-import {FONT_WEIGHT_BOLD, FONT_SIZE_HEADING} from 'resources/styles/typography';
-import {WHITE, SECONDARY} from 'resources/styles/colours';
 import {MyContext} from '../util/Context';
 import {
-  BLACK,
-  DARK_BACKGROUND_1,
-  GREY_EXTRA_DARK,
-  DARK_BACKGROUND_2,
-  DARK_BACKGROUND_3,
-  GREY_DARK,
-  GREY_LIGHT,
-  GREY_MEDIUM,
-  BLUE_MEDIUM,
-  BLUE_DARK,
-  GREEN_FOREST,
-  GREY_EXTRA_LIGHT,
-  WHITE_DARK,
-  GREEN_HOME_DARK,
-  DARK_BACKGROUND,
-  ORANGE_RISK,
   ORANGE_RISK_DARK,
-  GREEN_TARGETS_DARK,
 } from '../resources/styles/colours';
 import {
   FONT_SIZE_STANDARD,
-  FONT_SIZE_STANDARD_LARGE,
-  FONT_SIZE_LARGE,
-  FONT_SIZE_LOGO,
   FONT_SIZE_SMALL,
-  FONT_WEIGHT_REGULAR,
 } from 'resources/styles/typography';
-import {FONT_SIZE_STANDARD_SMALL} from '../resources/styles/typography';
 import {useTranslation} from 'react-i18next';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {useSelector, useDispatch} from 'react-redux';
-import {switchTheme} from '../util/theme/ThemeAction';
-import {LightTheme, DarkTheme} from '../util/theme/Themes';
 
 export function SignInScreen({navigation}) {
   const [username, setUsername] = React.useState('');

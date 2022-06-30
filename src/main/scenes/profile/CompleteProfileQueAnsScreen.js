@@ -16,16 +16,13 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import {Row, Rows, Table} from 'react-native-table-component';
 import {useSelector} from 'react-redux';
 import {
   getAllProfileAnswer,
   insertProfileAnswer,
-  insertRiskProfileAnswer,
 } from '../../database/DatabaseConfig';
 import {
   RadioButtonWithTextNew,
-  TableRadioButton,
 } from '../../model/RadioButtons';
 import {
   FONT_SIZE_SMALL,
@@ -42,7 +39,6 @@ import {
 import {
   WHITE,
   STEPPER_GRAY,
-  PRIMARY_ORANGE_DARK,
 } from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 
@@ -493,7 +489,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'check',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE_SUN,
       size: 10,
     };
 

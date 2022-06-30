@@ -352,7 +352,7 @@ export function SrriStatus({ navigation, route }) {
             onChange={updateSections}
           ></Accordion>
           <TouchableOpacity style={styles.continueButton} onPress={() => {
-            navigation.navigate(t("Goals.Screens.StatusContinued"), {
+            navigation.navigate(t("Goals.Screens.StatusContinuedAssets"), {
               nextScreen: nextScreen,
               netIncome: netIncome,
               srriData: sections

@@ -17,10 +17,12 @@
     "Screens": {
       "Goals": "Ziele",
       "Status": "Status",
-      "StatusContinued": "Status (Erweitert)",
+      "StatusContinuedAssets": "Status (Vermögen)",
+      "StatusContinuedPayments": "Status (Zahlungen)",
       "Safe": "Safe",
       "Property": "Eigentum",
-      "Pension": "Rente"
+      "Pension": "Rente",
+      "AdditionalGoal": "Weiteres Ziel"
     },
     "noActiveGoals": "Keine aktiven Ziele",
     "initialExplanationNoGoals": "Liebe(r) Nutzer(in), du hast noch keine aktiven Ziele erstellt. Verfasse hier deine ersten Ziele um mit diesen für mehr finanzielle Sicherheit deiner Zukunft zu sorgen.",
@@ -63,11 +65,39 @@
     "equity": "Eigenkapital",
     "pensionStart": "Rentenbeginn",
     "pensionValuePrediction": "Voraussichtlicher Rentenwert",
+    "AdditionalGoal": {
+      "goalDatePlaceholder": "Ziel Datum",
+      "goalNamePlaceholder": "Ziel Name",
+      "descriptionPlaceholder": "Beschreibung",
+      "goalAmountPlaceholder": "Ziel Betrag",
+      "monthlySavingsRatePlaceholder": "Monatliche Sparrate",
+      "goalDateExplanation": "Bitte gib hier das Datum an, bis zu welchem du dein Ziel erreicht haben möchtest",
+      "monthlySavingsRateExplanation": "Tägliche Sparrate von "
+    },
     "Status": {
       "propertyCapitalExplanation": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
       "otherCapitalExplanation": "Hier gehört alles hinein, was du vorher anderen Guthaben nicht zuordnen konntest",
       "propertyFinancingExplanation": "Meist gibt es ein oder mehrere Darlehen, die zur Finanzierung der Immobilie dienten. Durch deine Angaben kannst du hier vielleicht deine Kosten reduzieren.",
       "otherLiabilitiesExplanation": "Hier gehört alles hinein, was du vorher anderen Verbindlichkeiten nicht zuordnen konntest",
+      "monthlyRatePropertyExplanation": "",
+      "propertySavingsExplanation": "Vielleicht sparst Du schon in einen Bausparvertrag, vielleicht hast Du schon anderweitig einen Vertrag mit regelmässigen Zahlungen geschlossen, um Dein Immobilienziel zu erreichen.",
+      "pensionSavingsExplanation": "Eine Lebens- oder Rentenversicherung hast Du bereits? Oder hast Du einen Fondssparplan für Deine Altersversorgung abgeschlossen?",
+      "educationSavingsExplanation": "Eine Ausbildungs-Versicherung hast Du bereits? Oder hast Du einen Fondssparplan für Die Ausbildung Deiner Kinder abgeschlossen?",
+      "consumptionExplanation": "Vielleicht hat finAlly Deine Sparbeträge oder Kreditraten bereits erkannt. Falls nicht, trage sie hier bitte ein. Als Konsum gelten Vorgänge, die Reisen, Auto, Elektronik, Deine Hobbys oder andere Anschaffungen betreffen",
+      "plannedPurchasesInNextTwoYearsExplanation": "Wenn Du weißt, dass in den nächsten 2 Jahren fixe Anschaffungen anstehen, trage diese bitte hier ein. Für diese Art von fixen Anschaffungen werden Deine Liquiden Anlagen angepasst.",
+      "plannedPurchasesInNextFiveYearsExplanation": "Wenn Du weißt, dass in den nächsten 5 Jahren fixe Anschaffungen anstehen, trage diese bitte hier ein. Für diese Art von fixen Anschaffungen werden Deine Planbaren Anlagen angepasst.",
+      "buildingSocietyContract": "Bausparvertrag",
+      "savingsContract": "Sparvertrag",
+      "lifePensionInsurance": "Lebens-/Rentenversicherung",
+      "savings": "Sparen",
+      "loan": "Darlehen",
+      "bondsFunds": "Anleihen/-Fonds",
+      "pensionSavings": "Rentensparen",
+      "propertySavings": "Immosparen",
+      "educationSavings": "Ausbildungssparen",
+      "car": "Auto",
+      "trip": "Reise",
+      "house": "Haus",
       "singleFamilyHome": "Einfamilienhaus",
       "multipleFamilyHome": "Mehrfamilienhaus",
       "condominium": "Eigentumswohnung",
@@ -109,7 +139,15 @@
         "realEstateAssets": "Immobilien Vermögen",
         "otherAssets": "Sonstiges Vermögen",
         "realEstateFinancing": "Immobilien Finanzierung",
-        "otherLiabilities": "Sonstige Verbindlichkeiten"
+        "otherLiabilities": "Sonstige Verbindlichkeiten",
+        "monthlyRateProperty": "Monatliche Rate Immobilie (= \"Warmmiete\")",
+        "propertySavings": "Immobilien Sparen (monatlich)",
+        "pensionSavings": "Renten Sparen (monatlich)",
+        "educationSavings": "Ausbildung Sparen (monatlich)",
+        "consumptionLoan": "Konsum Darlehen (monatlich)",
+        "consumptionSavings": "Konsum Sparen (monatlich)",
+        "plannedPurchasesInNextTwoYears": "Geplante Anschaffungen in den nächsten 2 Jahren",
+        "plannedPurchasesInNextFiveYears": "Geplante Anschaffungen in den nächsten 5 Jahren"
       },
       "propertyPensionEnum": {
         "goalDate": "Ziel Datum",
@@ -532,5 +570,6 @@
     "PreferenceDesignTest": "Design sign"
   },
   "done": "Fertig",
-  "continue": "Weiter"
+  "continue": "Weiter",
+  "create": "Fertig"
 }

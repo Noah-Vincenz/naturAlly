@@ -2,20 +2,18 @@ import React, { useState } from "react";
 import {
   Text,
   View,
-  SafeAreaView,
   TouchableOpacity,
   ScrollView,
   Image,
   ImageBackground,
 } from "react-native";
-import { PRIMARY_ORANGE_DARK, BLACK } from "resources/styles/colours";
+import { BLACK } from "resources/styles/colours";
 import { useTranslation } from "react-i18next";
 import { useSelector, useDispatch } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
-import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import Toast, { DURATION } from "react-native-easy-toast";
+import Toast from "react-native-easy-toast";
 
 export function SignIn(props) {
   const [email, setEmail] = useState("");
@@ -60,35 +58,35 @@ export function SignIn(props) {
   };
 
   const messageActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/message-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
       ? require("resources/img/message-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
+      : themeColor === theme.BLUE_EARTH
       ? require("resources/img/message-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
+      : themeColor === theme.RED_MARS
       ? require("resources/img/message-active-pink.png")
       : require("resources/img/message-active.png");
 
   const eyeActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/eye-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
       ? require("resources/img/eye-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
+      : themeColor === theme.BLUE_EARTH
       ? require("resources/img/eye-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
+      : themeColor === theme.RED_MARS
       ? require("resources/img/eye-active-pink.png")
       : require("resources/img/eye-active.png");
 
   const eyeInActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/eye-close-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
       ? require("resources/img/eye-close-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
+      : themeColor === theme.BLUE_EARTH
       ? require("resources/img/eye-close-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
+      : themeColor === theme.RED_MARS
       ? require("resources/img/eye-close-active-pink.png")
       : require("resources/img/eye-close-active.png");
 
@@ -151,22 +149,22 @@ export function SignIn(props) {
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignIn}>
-              {themeColor === theme.PRIMARY_GREEN ? (
+              {themeColor === theme.GREEN_MERCURY ? (
                 <Image
                   source={require("resources/img/next-btn-green-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_YELLOW ? (
+              ) : themeColor === theme.YELLOW_VENUS ? (
                 <Image
                   source={require("resources/img/next-btn-yellow-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_BLUE ? (
+              ) : themeColor === theme.BLUE_EARTH ? (
                 <Image
                   source={require("resources/img/next-btn-blue-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_RED ? (
+              ) : themeColor === theme.RED_MARS ? (
                 <Image
                   source={require("resources/img/next-btn-pink-icon.png")}
                   style={styles.imageIcon}

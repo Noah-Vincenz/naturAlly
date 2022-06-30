@@ -18,10 +18,12 @@
     "Screens": {
       "Goals": "Goals",
       "Status": "Status",
-      "StatusContinued": "Status (Continued)",
+      "StatusContinuedAssets": "Status (Assets)",
+      "StatusContinuedPayments": "Status (Payments)",
       "Safe": "Safe",
       "Property": "Property",
-      "Pension": "Pension"
+      "Pension": "Pension",
+      "AdditionalGoal": "Additional Goal"
     },
     "noActiveGoals": "No active goals",
     "initialExplanationNoGoals": "Dear user, you have not created any goals yet. Create your first goals here in order to achieve greater financial security for your future.",
@@ -64,11 +66,39 @@
     "equity": "Equity",
     "pensionStart": "Pension Start",
     "pensionValuePrediction": "Pension Value Prediction",
+    "AdditionalGoal": {
+      "goalDatePlaceholder": "Goal Date",
+      "goalNamePlaceholder": "Goal Name",
+      "descriptionPlaceholder": "Description",
+      "goalAmountPlaceholder": "Goal Amount",
+      "monthlySavingsRatePlaceholder": "Monthly Savings Rate",
+      "goalDateExplanation": "Please enter the date by which you want to have reached your goal",
+      "monthlySavingsRateExplanation": "daily savings rate of "
+    },
     "Status": {
       "propertyCapitalExplanation": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
       "otherCapitalExplanation": "Everything that you could not allocate to other credits before belongs here",
       "propertyFinancingExplanation": "There are usually one or more loans that were used to finance the property. You may be able to reduce your costs here by providing information.",
       "otherLiabilitiesExplanation": "Everything that you could not assign to other liabilities before belongs here.",
+      "monthlyRatePropertyExplanation": "",
+      "propertySavingsExplanation": "Perhaps you are already saving into a building savings contract, perhaps you have already concluded another contract with regular payments in order to achieve your property goal.",
+      "pensionSavingsExplanation": "Do you already have a life or pension insurance policy? Or have you taken out a fund savings plan for your old-age provision?",
+      "educationSavingsExplanation": "Do you already have an education insurance policy? Or have you taken out a fund savings plan for your childrens' education?",
+      "consumptionExplanation": "Maybe finAlly has already recognised your savings amounts or credit instalments. If not, please enter these here. Consumption is defined as processes involving travel, cars, electronics, your hobbies or other purchases.",
+      "plannedPurchasesInNextTwoYearsExplanation": "If you know that you will be making fixed purchases in the next 2 years, please enter them here. For these type of planned purchases your Liquid Assets will be adjusted.",
+      "plannedPurchasesInNextFiveYearsExplanation": "If you know that you will be making fixed purchases in the next 5 years, please enter them here. For these type of planned purchases your Plannable Assets will be adjusted.",
+      "buildingSocietyContract": "Building Society Contract",
+      "savingsContract": "Savings Contract",
+      "lifePensionInsurance": "Life/Pension Insurance",
+      "savings": "Savings",
+      "loan": "Loan",
+      "bondsFunds": "Bonds/Funds",
+      "pensionSavings": "Pension Savings",
+      "propertySavings": "Property Savings",
+      "educationSavings": "Education Savings",
+      "car": "Car",
+      "trip": "Trip",
+      "house": "House",
       "singleFamilyHome": "Single Family Home",
       "multipleFamilyHome": "Multi Family Home",
       "condominium": "Condominium",
@@ -110,7 +140,15 @@
         "realEstateAssets": "Real Estate Assets",
         "otherAssets": "Other Assets",
         "realEstateFinancing": "Real estate financing",
-        "otherLiabilities": "Other Liabilities"
+        "otherLiabilities": "Other Liabilities",
+        "monthlyRateProperty": "Monthly Rate Property (= \"Warm rent\")",
+        "propertySavings": "Property Savings (monthly)",
+        "pensionSavings": "Pension Savings (monthly)",
+        "educationSavings": "Education Savings (monthly)",
+        "consumptionLoan": "Consumption Credit / Loan (monthly)",
+        "consumptionSavings": "Consumption Savings (monthly)",
+        "plannedPurchasesInNextTwoYears": "Planned Purchases in the next 2 years",
+        "plannedPurchasesInNextFiveYears": "Planned Purchases in the next 5 years"
       },
       "propertyPensionEnum": {
         "goalDate": "Goal Date",
@@ -535,5 +573,6 @@
     "PreferenceDesignTest": "Design"
   },
   "done": "Done",
-  "continue": "Continue"
+  "continue": "Continue",
+  "create": "Create"
 }

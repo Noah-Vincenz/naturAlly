@@ -5,10 +5,12 @@ import { LeftHeader, RightHeader } from '../../../sections/Headers';
 import { PensionRecommendation } from '../pension/PensionRecommendation';
 import { PropertyRecommendation } from '../property/PropertyRecommendation';
 import { SafeRecommendation } from '../safe/SafeRecommendation';
-import { OtherStatus } from '../status/OtherStatus';
+import { OtherStatusAssets } from '../status/OtherStatusAssets';
 import { SrriStatus } from '../status/SrriStatus';
 import { Goals } from '../Goals';
 import { useTranslation } from 'react-i18next';
+import { OtherStatusPayments } from '../status/OtherStatusPayments';
+import { AdditionalGoal } from '../AdditionalGoal';
 
 const GoalsStack = createStackNavigator();
 
@@ -29,7 +31,13 @@ export const GoalsNavStack = () => {
           fontSize: FONT_SIZE_STANDARD_LARGE
         }
       }}/>
-      <GoalsStack.Screen name={t("Goals.Screens.StatusContinued")} component={OtherStatus} options={{
+      <GoalsStack.Screen name={t("Goals.Screens.StatusContinuedAssets")} component={OtherStatusAssets} options={{
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD
+        }
+      }}/>
+      <GoalsStack.Screen name={t("Goals.Screens.StatusContinuedPayments")} component={OtherStatusPayments} options={{
         headerRight: RightHeader,
         headerTitleStyle: {
           fontSize: FONT_SIZE_STANDARD
@@ -48,6 +56,12 @@ export const GoalsNavStack = () => {
         }
       }}/>
       <GoalsStack.Screen name={t("Goals.Screens.Pension")} component={PensionRecommendation} options={{
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD
+        }
+      }}/>
+      <GoalsStack.Screen name={t("Goals.Screens.AdditionalGoal")} component={AdditionalGoal} options={{
         headerRight: RightHeader,
         headerTitleStyle: {
           fontSize: FONT_SIZE_STANDARD

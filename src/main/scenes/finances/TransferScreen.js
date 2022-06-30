@@ -4,14 +4,14 @@ import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING, FONT_WEIGHT_REGULAR, FONT_SIZE_STA
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answerChallenge, triggerPayment } from 'src/util/BanksApiUtils';
-import { GREY_LIGHT, BLACK, GREY_MEDIUM, GREY_DARK, GREEN_TARGETS, WHITE, GREEN_SACRAMENTO, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
+import { GREY_LIGHT, BLACK, GREY_MEDIUM, GREY_DARK, GREEN_FINANCES, WHITE, GREEN_SACRAMENTO, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { StackActions } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
 import { RadioButtonWithText } from 'src/model/RadioButtons.js';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
-import { DARK_BACKGROUND, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 var PickerItem = Picker.Item;
 
@@ -404,7 +404,7 @@ const styles = StyleSheet.create({
     doneButtonEnabledText: {
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING,
-        color: DARK_BACKGROUND
+        color: BLACK
     },
     doneButtonDisabledText: {
         textAlign: 'center',

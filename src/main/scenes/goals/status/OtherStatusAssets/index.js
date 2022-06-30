@@ -17,7 +17,7 @@ const getValueTextInputChange = (numberAsText) => {
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
 
-export function OtherStatus({ navigation, route }) {
+export function OtherStatusAssets({ navigation, route }) {
   const { t } = useTranslation();
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
@@ -52,7 +52,7 @@ export function OtherStatus({ navigation, route }) {
     {
       title: t("Goals.Status.otherStatusEnum.otherLiabilities"),
       type: otherStatusEnum.OTHER_LIABILITIES,
-      'index': 4,
+      'index': 3,
       explanation: t("Goals.Status.otherLiabilitiesExplanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: []
@@ -84,10 +84,10 @@ export function OtherStatus({ navigation, route }) {
   const updateSections = (activeSectionsIn) => setActiveSections(activeSectionsIn);
 
   useEffect(() => {
-    getAsyncStorage('currentOtherStatus')
-    .then((currentOtherStatusFromStorage) => {
-      if (currentOtherStatusFromStorage != null) {
-        setSections(currentOtherStatusFromStorage);
+    getAsyncStorage('currentOtherStatusAssets')
+    .then((currentOtherStatusAssetsFromStorage) => {
+      if (currentOtherStatusAssetsFromStorage != null) {
+        setSections(currentOtherStatusAssetsFromStorage);
       }
       setLoading(false);
     });
@@ -303,25 +303,12 @@ export function OtherStatus({ navigation, route }) {
             renderContent={renderContent}
             onChange={updateSections}
           />
-          <TouchableOpacity style={styles.continueButton} onPress={() => { 
-            console.log('Pressing NEXT on continued status screen')
-            setAsyncStorage('currentIncome', netIncome)
-            .then(_ => {
-              setAsyncStorage('currentSrriStatus', srriData)
-              .then(_ => {
-                setAsyncStorage('currentOtherStatus', sections)
-                .then(_ => {
-                  return calculateGoalSuggestions(netIncome, 
-                    srriData,
-                    sections
-                  )
-                  .then(_ => {
-                    navigation.navigate(nextScreen, {
-    
-                    });
-                  });
-                });
-              });
+          <TouchableOpacity style={styles.continueButton} onPress={() => {
+            navigation.navigate(t("Goals.Screens.StatusContinuedPayments"), {
+              nextScreen: nextScreen,
+              netIncome: netIncome,
+              srriData: srriData,
+              otherData: sections
             });
           }}>
             <Text style={styles.continueButtonText}>{t("continue")}</Text>
