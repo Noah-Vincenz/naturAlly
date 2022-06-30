@@ -7,6 +7,7 @@ import {
   SafeAreaView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import {
@@ -24,6 +25,7 @@ import {
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 export function EarthLoadingScreen({navigation}) {
   const [isLoading, setLoading] = useState(false);
@@ -45,7 +47,10 @@ export function EarthLoadingScreen({navigation}) {
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
         <View style={styles.container}>
-          <MyAppBar titleName={'Earth'} />
+          <MyAppBar
+            titleName={t('EarthScreen.earthImpact')}
+            titleNameStyle={styles.headerTextStyle}
+          />
 
           <View style={styles.mainTopCont}>
             <Image
@@ -83,6 +88,17 @@ export function EarthLoadingScreen({navigation}) {
                     {t('EarthScreen.personalMsg')}
                   </Text>
                 </View>
+                <TouchableOpacity
+                  style={[styles.assessButtonViewStyle]}
+                  onPress={() => navigation.navigate('EarthScreen')}>
+                  <Text
+                    style={[
+                      styles.investmentButtonTextStyle,
+                      {color: theme.BUTTON_TEXT_COLOR},
+                    ]}>
+                    {t('ImpactScreen.getStarted')}
+                  </Text>
+                </TouchableOpacity>
               </View>
             </View>
           </View>
@@ -93,10 +109,7 @@ export function EarthLoadingScreen({navigation}) {
             />
             <View style={{marginTop: hp('1%')}}>
               <Text
-                style={{
-                  color: theme.TERTIARY_TEXT_COLOR,
-                  fontSize: FONT_SIZE_SMALL,
-                }}>
+                style={styles.earthLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
             </View>
@@ -177,13 +190,14 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonDisabled: {
       backgroundColor: theme.SECONDARY_BUTTON_COLOR,
     },
     loadingContainer: {
       position: 'absolute',
-      top: hp('73%'),
+      top: hp('70%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
@@ -200,16 +214,19 @@ const getStyles = theme =>
     textMessageHeadStyle: {
       fontSize: FONT_SIZE_SMALL_13,
       color: theme.WHITE,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textMessageStyle: {
       fontSize: FONT_SIZE_SMALL_13,
       color: theme.WHITE,
       marginTop: hp('0.3%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textHeadStyle: {
       fontSize: FONT_SIZE_STANDARD_SMALL,
       color: theme.WHITE,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textMsgContainer: {
       marginTop: hp('8%'),
@@ -245,4 +262,23 @@ const getStyles = theme =>
     mainTopCont: {
       marginTop: hp('8%'),
     },
+    assessButtonViewStyle: {
+      width: wp('53%'),
+      alignSelf: 'center',
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.BLUE_EARTH,
+      padding: wp('3.5%'),
+      marginBottom: hp('1.5%'),
+      marginTop: hp('1.5%'),
+    },
+    headerTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    earthLoadingStyle: {
+      color: theme.TERTIARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    }
   });
