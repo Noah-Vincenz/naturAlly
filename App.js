@@ -1,56 +1,27 @@
 import React, { useEffect, useState, useMemo, useReducer } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import { Splash } from "./src/main/scenes/Splash";
-import { View, Alert, Button, Text, StatusBar } from "react-native";
+import { Alert, StatusBar } from "react-native";
 import { MyContext } from "./src/main/util/Context";
 
-import { BanksApiUtils } from "./src/util/BanksApiUtils.js";
-import { joinPath, base_url, login } from "./src/util/BanksApiUtils";
 import { reducer, initialState } from "./src/main/reducer.js";
 
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getAsyncStorage, setAsyncStorage } from "./src/main/util/StorageHelper.js";
 import { removeAsyncStorage } from "./src/main/util/StorageHelper";
-import { Screens } from "src/scenes/Screens.js";
-import { ScreensTabNavigator, MyDrawer } from "./src/main/scenes/Screens";
-import {
-  setCustomTextInput,
-  setCustomText,
-  setCustomTouchableOpacity,
-  setCustomScrollView,
-  setCustomActivityIndicator,
-  setCustomView,
-} from "react-native-global-props";
+import { MyDrawer } from "./src/main/scenes/Screens";
 
 import {
-  FONT_SIZE_STANDARD,
-  FONT_WEIGHT_REGULAR,
-} from "./src/main/resources/styles/typography";
-import {
   createUser,
-  createManagementAccessToken,
   createUserAccessToken,
 } from "./src/main/util/BanksApiUtils";
 import {
-  BLACK,
-  DARK_BACKGROUND,
-  NEON_TURQUOISE,
-  GREEN_HOME_DARK,
   WHITE_DARK,
-  GREY_DARK,
-  GREEN_TARGETS_DARK,
-  GREY_EXTRA_DARK,
-  GREEN_HOME,
-  GREEN_TARGETS,
   ORANGE_RISK,
-  ORANGE_RISK_DARK,
 } from "./src/main/resources/styles/colours";
 import "./src/main/util/i18n.config";
 
 import { LandingNavStack } from "./src/main/scenes/landing/LandingNavStack";
 
-import { ThemeReducer } from "./src/main/util/theme/ThemeReducer";
 import { useSelector, useDispatch } from "react-redux";
 import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";

@@ -6,7 +6,7 @@ import { getAsyncStorage } from '../../util/StorageHelper';
 import { base_url, joinPath, getTransactions, queryTurnovers } from '../../util/BanksApiUtils';
 import { getLogoSourcePath, getRealBankName, getRealBankId } from '../../util/AccountUtils';
 import { GREY_LIGHT, WHITE, SECONDARY } from 'resources/styles/colours';
-import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, GREEN_DARK, RED_DARK, GREY_EXTRA_DARK, DARK_BACKGROUND } from '../../resources/styles/colours';
+import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, GREEN_DARK, RED_DARK, GREY_EXTRA_DARK } from '../../resources/styles/colours';
 import Moment from 'moment';
 import { formatAmount } from '../../util/HelperFunctions';
 
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
       padding: '2%',
       borderColor: GREY_DARK,
       borderBottomWidth: 0.5,
-      backgroundColor: DARK_BACKGROUND
+      backgroundColor: BLACK
     },
     dateHeader: {
       flex: 1.3,

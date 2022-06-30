@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
-import { GREEN_TARGETS } from 'resources/styles/colours'
+import { GREEN_FINANCES } from 'resources/styles/colours'
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils';
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
-import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, GREY_LIGHT, GREY_MEDIUM, WHITE_DARK } from '../../resources/styles/colours';
+import { BLACK, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, GREY_LIGHT, GREY_MEDIUM, WHITE_DARK } from '../../resources/styles/colours';
 import { LineChart } from "react-native-chart-kit";
 import { Dimensions } from "react-native";
 
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     marginTop: '5%'
   },
   itemContainer: {
-    backgroundColor: DARK_BACKGROUND,
+    backgroundColor: BLACK,
     padding: '2%',
     width: '100%',
   },

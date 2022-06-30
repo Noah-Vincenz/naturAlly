@@ -37,7 +37,6 @@ export const getStyles = (theme,themeColor) =>
     color: themeColor,
     fontFamily: FONT_FAMILY_NETTO_PRO,
     paddingRight:wp('20%'),
-    paddingLeft:Platform.OS === 'ios' ? wp('1%'): 0,
     paddingBottom:Platform.OS === 'ios' ? 5 : 3
   },
   inputParagraphContainer: {

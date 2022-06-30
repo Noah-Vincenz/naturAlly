@@ -41,7 +41,6 @@ import {
 import {
   WHITE,
   STEPPER_GRAY,
-  PRIMARY_ORANGE_DARK,
 } from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 
@@ -540,7 +539,7 @@ export function RiskProfilingScreen({route, navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'check',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE_SUN,
       size: 10,
     };
 

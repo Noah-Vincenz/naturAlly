@@ -1,8 +1,7 @@
 import React from "react";
 import { Text, TouchableOpacity, View, StyleSheet } from "react-native";
 import { Icon } from "react-native-elements";
-import { DARK_BACKGROUND } from "../../resources/styles/colours";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 
 export const PreferenceItem = ({ item, onPress }) => {

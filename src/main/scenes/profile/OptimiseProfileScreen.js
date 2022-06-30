@@ -184,7 +184,7 @@ const getStyles = theme =>
       textAlign: 'center',
     },
     orangeTextStyle: {
-      color: theme.ORANGE,
+      color: theme.ORANGE_SUN,
       fontSize: FONT_SIZE_SMALL,
     },
     completeProfileButtonViewStyle: {

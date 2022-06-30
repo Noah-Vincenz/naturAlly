@@ -1,46 +1,27 @@
-import React, { useEffect, useState, useContext } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View, Button, Image, TouchableOpacity } from 'react-native';
-import { Icon } from 'react-native-elements'
-import { NavigationContainer, useNavigation } from '@react-navigation/native';
+import React, { useContext } from 'react';
+import { StyleSheet, Text, View, Image } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStackNavigator } from '@react-navigation/stack';
-import { AddAccountScreen } from 'src/scenes/finances/AddAccountScreen.js';
-import { AddCategoryScreen } from 'src/scenes/goals/AddCategoryScreen.js';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getAsyncStorage } from '../util/StorageHelper';
-import { GREEN_MINT, GREEN_TARGETS, GREY_LIGHT } from 'resources/styles/colours';
-import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD } from 'resources/styles/typography';
-import { PayScreen } from './finances/PayScreen.js';
-import { StackActions } from '@react-navigation/native';
-import { DocsScreen } from './docs/DocsScreen';
-import { LeftHeader, RightHeader } from 'sections/Headers.js'
-import { AccountsScreen } from './finances/AccountsScreen';
+import { FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { MyContext } from '../util/Context';
-import { Ionicons } from '@expo/vector-icons';
-import { FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
-import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
-import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, NEON_TURQUOISE, ORANGE_RISK, ORANGE_RISK_DARK, WHITE, WHITE_DARK } from '../resources/styles/colours';
 import { createDrawerNavigator, DrawerContentScrollView, DrawerItemList, DrawerItem } from '@react-navigation/drawer';
-import IOSIcon from "react-native-vector-icons/Ionicons";
-import { ProfileScreen } from './profile/ProfileScreen';
 import { HomeNavStack } from './home/HomeNavStack';
 import { FinancesNavStack } from './finances/navigators/FinancesNavStack';
 import { ImpactNavStack } from './impact/navigators/ImpactNavStack';
-import { ImpactScreen } from './impact/ImpactScreen';
-import { DocsNavStack } from './docs/navigators/DocsNavStack';
 import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
 import { PreferenceNavStack } from './preferences/PreferenceNavStack';
 import { useTranslation } from 'react-i18next';
-import { useSelector,useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily'
-import { GREY_NORMAL,BLUE,GREY_EXTRA_DARK,GREY_EXTRA_DARK_1,BLUE_DARK,PRIMARY_ORANGE_DARK,GREEN_DARK,YELLOW, BLUE_MEDIUM,PINK  } from 'resources/styles/colours';
+import { GREY_NORMAL  } from 'resources/styles/colours';
+import { GoalsNavStack } from './goals/navigators/GoalsNavStack';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
 
 
 export function ScreensTabNavigator() {
+  const theme = useSelector((state) => state.ThemeReducer.theme)
   return (
     <Tab.Navigator
     initialRouteName="Home"
@@ -63,7 +44,7 @@ export function ScreensTabNavigator() {
                   styles.labelText,
                   [
                     focused
-                      ? { color: PRIMARY_ORANGE_DARK }
+                      ? { color: theme.ORANGE_SUN }
                       : { color: GREY_NORMAL },
                   ],
                 ]}
@@ -103,7 +84,7 @@ export function ScreensTabNavigator() {
                   styles.labelText,
                   [
                     focused
-                      ? { color: GREEN_DARK }
+                      ? { color: theme.GREEN_MERCURY }
                       : { color: GREY_NORMAL },
                   ],
                 ]}
@@ -144,7 +125,7 @@ export function ScreensTabNavigator() {
                   styles.labelText,
                   [
                     focused
-                      ? { color: BLUE }
+                      ? { color: theme.BLUE_EARTH }
                       : { color: GREY_NORMAL },
                   ],
                 ]}
@@ -170,6 +151,47 @@ export function ScreensTabNavigator() {
           ),
       }}
       component={ImpactNavStack}
+    />
+
+
+    <Tab.Screen
+      name="Goals"
+      options={{
+        headerShown: false,
+        tabBarLabel: ({ focused }) => {
+          return (
+            <View>
+              <Text
+                style={[
+                  styles.labelText,
+                  [
+                    focused
+                      ? { color: theme.RED_MARS }
+                      : { color: GREY_NORMAL },
+                  ],
+                ]}
+              >
+                Goals
+              </Text>
+            </View>
+          );
+        },
+        tabBarIcon: ({ color, focused }) =>
+          focused ? (
+            <Image
+              source={require("resources/img/goals-active.png")}
+              color={color}
+              style={styles.ICON_IMG}
+            />
+          ) : (
+            <Image
+              source={require("resources/img/goals-inactive.png")}
+              color={color}
+              style={styles.ICON_IMG}
+            />
+          ),
+      }}
+      component={GoalsNavStack}
     />
 
     

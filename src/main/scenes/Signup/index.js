@@ -93,57 +93,57 @@ export function Signup({ navigation }) {
   };
 
   const userActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/user-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
       ? require("resources/img/user-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
+      : themeColor === theme.BLUE_EARTH
       ? require("resources/img/user-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
+      : themeColor === theme.RED_MARS
       ? require("resources/img/user-active-pink.png")
       : require("resources/img/user-active.png");
  
   const messageActiveIcon =
-      themeColor === theme.PRIMARY_GREEN
+      themeColor === theme.GREEN_MERCURY
         ? require("resources/img/message-active-green.png")
-        : themeColor === theme.PRIMARY_YELLOW
+        : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/message-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
         ? require("resources/img/message-active-blue.png")
-        : themeColor === theme.PRIMARY_RED
+        : themeColor === theme.RED_MARS
         ? require("resources/img/message-active-pink.png")
         : require("resources/img/message-active.png");
 
   const phoneActiveIcon =
-      themeColor === theme.PRIMARY_GREEN
+      themeColor === theme.GREEN_MERCURY
         ? require("resources/img/phone-active-green.png")
-        : themeColor === theme.PRIMARY_YELLOW
+        : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/phone-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
         ? require("resources/img/phone-active-blue.png")
-        : themeColor === theme.PRIMARY_RED
+        : themeColor === theme.RED_MARS
         ? require("resources/img/phone-active-pink.png")
         : require("resources/img/phone-active.png");
 
         const eyeActiveIcon =
-        themeColor === theme.PRIMARY_GREEN
+        themeColor === theme.GREEN_MERCURY
           ? require("resources/img/eye-active-green.png")
-          : themeColor === theme.PRIMARY_YELLOW
+          : themeColor === theme.YELLOW_VENUS
           ? require("resources/img/eye-active-yellow.png")
-          : themeColor === theme.PRIMARY_BLUE
+          : themeColor === theme.BLUE_EARTH
           ? require("resources/img/eye-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
           ? require("resources/img/eye-active-pink.png")
           : require("resources/img/eye-active.png");
     
       const eyeInActiveIcon =
-        themeColor === theme.PRIMARY_GREEN
+        themeColor === theme.GREEN_MERCURY
           ? require("resources/img/eye-close-active-green.png")
-          : themeColor === theme.PRIMARY_YELLOW
+          : themeColor === theme.YELLOW_VENUS
           ? require("resources/img/eye-close-active-yellow.png")
-          : themeColor === theme.PRIMARY_BLUE
+          : themeColor === theme.BLUE_EARTH
           ? require("resources/img/eye-close-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
           ? require("resources/img/eye-close-active-pink.png")
           : require("resources/img/eye-close-active.png");
 
@@ -249,22 +249,22 @@ export function Signup({ navigation }) {
               />
             </View>
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignUp}>
-            {themeColor === theme.PRIMARY_GREEN ? (
+            {themeColor === theme.GREEN_MERCURY ? (
                 <Image
                   source={require("resources/img/next-btn-green-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_YELLOW ? (
+              ) : themeColor === theme.YELLOW_VENUS ? (
                 <Image
                   source={require("resources/img/next-btn-yellow-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_BLUE ? (
+              ) : themeColor === theme.BLUE_EARTH ? (
                 <Image
                   source={require("resources/img/next-btn-blue-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_RED ? (
+              ) : themeColor === theme.RED_MARS ? (
                 <Image
                   source={require("resources/img/next-btn-pink-icon.png")}
                   style={styles.imageIcon}

@@ -26,7 +26,7 @@ const renteData = {
 const resetForDemo = () => { // for resetting for demo purpose
   setAsyncStorage('currentSrriStatus', null)
   .then(_ => {
-    setAsyncStorage('currentOtherStatus', null)
+    setAsyncStorage('currentOtherStatusAssets', null)
     .then(_ => {
       setAsyncStorage('srriRecommendations', null)
       .then(_ => {
@@ -209,7 +209,7 @@ export function Goals({ navigation }) {
               )}
               {state.srriRecommendations != null && (
                 <TouchableOpacity style={styles.addGoalButton} onPress={() => {
-                  // TODO: navigate to 'add new personal goal' screen
+                  navigation.navigate(t("Goals.Screens.AdditionalGoal"));
                 }}>
                   <Text style={styles.addGoalButtonText}>+</Text>
                 </TouchableOpacity>
