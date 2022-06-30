@@ -4,6 +4,7 @@ import {ORANGE_RISK} from '../resources/styles/colours';
 import {FONT_SIZE_STANDARD_SMALL} from '../resources/styles/typography';
 import {useSelector} from 'react-redux';
 import {widthPercentageToDP} from 'react-native-responsive-screen';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
 export const RadioButtonWithText = ({onPress, selected, children}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -42,7 +43,7 @@ export const RadioButtonWithTextNew = ({onPress, selected, children}) => {
         />
       </TouchableOpacity>
 
-      <Text style={styles.selectionTextStyle} onPress={onPress}>
+      <Text style={[styles.selectionTextStyle]} onPress={onPress}>
         {children}
       </Text>
     </View>
@@ -142,5 +143,6 @@ const getStyles = theme =>
       marginHorizontal: 10,
       alignSelf: 'center',
       width: widthPercentageToDP('80%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
   });

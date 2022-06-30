@@ -34,6 +34,7 @@ import {
 import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 import {setAsyncStorage} from '../../util/StorageHelper';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
 export function EsgProfileScreen({navigation}) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
@@ -505,6 +506,7 @@ export function EsgProfileScreen({navigation}) {
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
           titleName={t('Profile.ESG.header')}
+          titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
@@ -610,6 +612,7 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     subHeaderTextStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
@@ -646,6 +649,7 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     questionsContainer: {
       width: wp('96%'),
@@ -655,6 +659,7 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.8%'),
       padding: wp('1.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonContainer: {
       position: 'absolute',
@@ -671,5 +676,9 @@ const getStyles = theme =>
     stepperContainer: {
       marginVertical: hp('1.8%'),
       width: wp('95%'),
+    },
+    headerTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
     },
   });

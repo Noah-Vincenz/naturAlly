@@ -51,6 +51,8 @@ import {Cell} from 'react-native-table-component';
 import {Col} from 'react-native-table-component';
 import {Cols} from 'react-native-table-component';
 import {Slider} from '@miblanchard/react-native-slider';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+
 //create your forceUpdate hook
 function useForceUpdate() {
   const [value, setValue] = useState(0);
@@ -807,6 +809,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
       <View style={styles.container}>
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
+          titleNameStyle={styles.headerTextStyle}
           titleName={t('Profile.CompleteRisk.header')}
           leftImage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
@@ -891,9 +894,11 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     subHeaderTextStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     sliderStyle: {
       alignSelf: 'center',
@@ -937,11 +942,13 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     nextButtonTextStyle: {
       color: theme.BLACK,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
 
     questionTextStyle: {
@@ -949,6 +956,7 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.8%'),
       padding: wp('1.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonContainer: {
       flexDirection: 'row',
@@ -987,4 +995,8 @@ const getStyles = theme =>
       borderRadius: 2,
     },
     btnText: {textAlign: 'center'},
+    headerTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
   });
