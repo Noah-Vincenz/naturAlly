@@ -36,6 +36,7 @@ import {
 } from '../../resources/styles/typography';
 import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
 import {ProgressChart} from 'react-native-chart-kit';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
 export function EarthScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
@@ -198,6 +199,7 @@ export function EarthScreen({route, navigation}) {
         <MyAppBar
           imageLeftStyle={{marginLeft: wp('2%')}}
           titleName={'Earth'}
+          titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-logo-1.png')}
           onLeftImagePress={() => navigation.openDrawer()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
@@ -212,10 +214,7 @@ export function EarthScreen({route, navigation}) {
                 angle={180}
                 colors={[BALTIC_SEA, EBONY]}>
                 <View
-                  style={{
-                    flex: 1,
-                    alignSelf: 'center',
-                  }}>
+                  style={styles.profileContainer}>
                   <View style={styles.counterMainViewStyle}>
                     <Text style={styles.whiteTextStyle}>
                       {t('EarthScreen.sustainabilityProfile')}
@@ -228,11 +227,7 @@ export function EarthScreen({route, navigation}) {
                         <Text
                           style={[
                             styles.countTextStyle,
-                            {
-                              position: 'absolute',
-                              alignSelf: 'center',
-                              top: 2,
-                            },
+                            styles.countStyle
                           ]}>
                           {esgProfileScore}
                         </Text>
@@ -243,7 +238,7 @@ export function EarthScreen({route, navigation}) {
               </LinearGradient>
 
               {isReassessClick ? (
-                <Text style={styles.ressassMsgStyle}>
+                <Text style={styles.reassessMsgStyle}>
                   {t('EarthScreen.reassessMsg')}
                 </Text>
               ) : null}
@@ -325,14 +320,14 @@ export function EarthScreen({route, navigation}) {
                 </Text>
               </View>
             </View>
-            <Text style={styles.bottomsheetRiskText}>
+            <Text style={styles.bottomSheetRiskText}>
               {t('EarthScreen.sustainabilityProfile')}
             </Text>
             <View style={styles.conservativeContainer}>
               <Text style={styles.conservativeTextStyle}>
                 {`${esgProfileScore} - ${t('EarthScreen.success')}`}
               </Text>
-              <Text style={styles.outofMsgStyle}>
+              <Text style={styles.outOfMsgStyle}>
                 {`${esgProfileScore} ${t('EarthScreen.outOf')} 4`}
               </Text>
             </View>
@@ -343,7 +338,7 @@ export function EarthScreen({route, navigation}) {
               }}>
               {renderProgessView()}
             </View>
-            <Text style={styles.ressassBottomMsgStyle}>
+            <Text style={styles.reassessBottomMsgStyle}>
               {t('EarthScreen.reassessMsg')}
             </Text>
 
@@ -418,7 +413,11 @@ const getStyles = theme =>
       padding: hp('2%'),
       alignSelf: 'center',
     },
-    whiteTextStyle: {color: theme.WHITE, marginHorizontal: wp('1%')},
+    whiteTextStyle: {
+      color: theme.WHITE,
+      marginHorizontal: wp('1%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
     linearGradientContainer: {
       padding: wp('3%'),
       alignItems: 'center',
@@ -437,6 +436,12 @@ const getStyles = theme =>
     countTextStyle: {
       color: theme.BLUE_EARTH,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    countStyle: {
+      position: 'absolute',
+      alignSelf: 'center',
+      top: 2,
     },
     assessButtonViewStyle: {
       width: wp('93%'),
@@ -462,21 +467,24 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_11,
       marginHorizontal: 4,
       flex: 1,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     investmentButtonTextStyle: {
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonDisabled: {
       backgroundColor: theme.SECONDARY_BUTTON_COLOR,
     },
 
-    ressassMsgStyle: {
+    reassessMsgStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_13,
       marginHorizontal: wp('4%'),
       marginVertical: hp('2%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     modalView: {
       width: wp('100%'),
@@ -508,27 +516,31 @@ const getStyles = theme =>
       width: wp('10%'),
       height: wp('10%'),
     },
-    bottomsheetRiskText: {
+    bottomSheetRiskText: {
       alignSelf: 'flex-start',
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('1%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    ressassBottomMsgStyle: {
+    reassessBottomMsgStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_13,
       marginVertical: hp('0.5%'),
       width: wp('92%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    outofMsgStyle: {
+    outOfMsgStyle: {
       alignSelf: 'flex-start',
       color: theme.BLUE_EARTH,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     conservativeTextStyle: {
       alignSelf: 'flex-start',
       color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     conservativeContainer: {
       justifyContent: 'space-between',
@@ -546,6 +558,7 @@ const getStyles = theme =>
       alignSelf: 'flex-start',
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     filViewStyle: {
       width: wp('18%'),
@@ -568,4 +581,12 @@ const getStyles = theme =>
       width: wp('92%'),
       flex: 1,
     },
+    headerTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    profileContainer: {
+      flex: 1,
+      alignSelf: 'center',
+    }
   });

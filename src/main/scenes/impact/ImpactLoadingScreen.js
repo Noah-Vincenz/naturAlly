@@ -1,5 +1,5 @@
 import {useFocusEffect} from '@react-navigation/native';
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {
   ActivityIndicator,
@@ -7,6 +7,7 @@ import {
   SafeAreaView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import {
@@ -17,11 +18,11 @@ import {useSelector} from 'react-redux';
 import {MyAppBar} from '../../components/MyAppBar';
 import {
   FONT_SIZE_SMALL,
-  FONT_SIZE_SMALL_12,
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 export function ImpactLoadingScreen({navigation}) {
   const [isLoading, setLoading] = useState(false);
@@ -43,7 +44,7 @@ export function ImpactLoadingScreen({navigation}) {
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
         <View style={styles.container}>
-          <MyAppBar titleName={'Venus'} />
+          <MyAppBar titleName={t('ImpactScreen.venusRisk')} titleNameStyle={styles.headerTextStyle}/>
 
           <View style={styles.mainTopCont}>
             <Image
@@ -61,20 +62,28 @@ export function ImpactLoadingScreen({navigation}) {
                     {t('ImpactScreen.message')}
                   </Text>
                 </View>
+                <TouchableOpacity
+                style={[styles.assessButtonViewStyle]}
+                onPress={() => navigation.navigate('ImpactScreen')}>
+                <Text
+                  style={[
+                    styles.investmentButtonTextStyle,
+                    {color: theme.BUTTON_TEXT_COLOR},
+                  ]}>
+                  {t('ImpactScreen.getStarted')}
+                </Text>
+              </TouchableOpacity>
               </View>
             </View>
           </View>
           <View style={styles.loadingContainer}>
             <Image
               source={require('../../resources/img/ic-logo-1.png')}
-              style={styles.loadinImageStyle}
+              style={styles.loadingImageStyle}
             />
             <View style={{marginTop: hp('1%')}}>
               <Text
-                style={{
-                  color: theme.TERTIARY_TEXT_COLOR,
-                  fontSize: FONT_SIZE_SMALL,
-                }}>
+                style={styles.impactLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
             </View>
@@ -155,18 +164,19 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonDisabled: {
       backgroundColor: theme.SECONDARY_BUTTON_COLOR,
     },
     loadingContainer: {
       position: 'absolute',
-      top: hp('73%'),
+      top: hp('70%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
     },
-    loadinImageStyle: {
+    loadingImageStyle: {
       width: wp('20%'),
       height: wp('20%'),
     },
@@ -175,14 +185,16 @@ const getStyles = theme =>
       color: theme.WHITE,
       marginTop: hp('2%'),
       letterSpacing: 1,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textHeadStyle: {
       fontSize: FONT_SIZE_STANDARD_SMALL,
       color: theme.WHITE,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textMsgContainer: {
-      marginTop: hp('8%'),
+      marginTop: hp('7%'),
       marginHorizontal: wp('5%'),
     },
     mainContainer: {
@@ -215,4 +227,23 @@ const getStyles = theme =>
     mainTopCont: {
       marginTop: hp('8%'),
     },
+    assessButtonViewStyle: {
+      width: wp('53%'),
+      alignSelf: 'center',
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.YELLOW_VENUS,
+      padding: wp('3.5%'),
+      marginBottom: hp('1.5%'),
+      marginTop: hp('1.5%'),
+    },
+    headerTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    impactLoadingStyle: {
+      color: theme.TERTIARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    }
   });

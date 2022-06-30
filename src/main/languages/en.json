@@ -621,12 +621,13 @@
     "personalMsg": "Personal naturAlly sustainability profile",
     "loading": "Loading...",
     "reassessMsg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
-    "successSustainbilityProfile": "Congratuations! You have successfully assessed your sustainability profile:",
+    "successSustainbilityProfile": "Congratulations! You have successfully assessed your sustainability profile:",
     "sustainabilityProfile": "Sustainability Profile",
     "outOf": "out of",
     "sheetMsg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
     "done": "Done",
-    "success": "Success"
+    "success": "Success",
+    "earthImpact": "Earth - Impact"
   },
   "Managment": {},
   "Watchlist": {},
@@ -698,10 +699,12 @@
     "message": "Here you can find out what your risk tolerance is.\n\nThis allows you to better select your plants.\n\nYou will also live more comfortably because you will worry less about your money.\n \nDo it alone in any case, because if you have someone with you, you can often be influenced.\n \nThe important thing is that you feel comfortable.",
     "loading": "Loading...",
     "reassessMsg": "For investors who seek current income and stability and are less concerned about growth.",
-    "successRiskProfile": "Congratuations! You have successfully assessed your risk profile:",
+    "successRiskProfile": "Congratulations! You have successfully assessed your risk profile:",
     "conservative": "Conservative",
     "outOf": "out of",
     "SRRI": "SRRI",
-    "done": "Done"
+    "done": "Done",
+    "getStarted": "Get Started",
+    "venusRisk": "Venus - Risk"
   }
 }

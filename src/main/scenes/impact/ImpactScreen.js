@@ -42,6 +42,7 @@ import {
   isSrri4,
   isSrri5,
 } from '../profile/util/RiskProfilingCalculation';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 export function ImpactScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
@@ -151,6 +152,7 @@ export function ImpactScreen({route, navigation}) {
         <MyAppBar
           imageLeftStyle={{marginLeft: wp('2%')}}
           titleName={'Risk'}
+          titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-logo-1.png')}
           onLeftImagePress={() => navigation.openDrawer()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
@@ -181,11 +183,7 @@ export function ImpactScreen({route, navigation}) {
                         <Text
                           style={[
                             styles.countTextStyle,
-                            {
-                              position: 'absolute',
-                              alignSelf: 'center',
-                              top: 2,
-                            },
+                            styles.scoreTextStyle,
                           ]}>
                           {riskProfileScore}
                         </Text>
@@ -196,7 +194,7 @@ export function ImpactScreen({route, navigation}) {
               </LinearGradient>
 
               {isReassessClick ? (
-                <Text style={styles.ressassMsgStyle}>
+                <Text style={styles.reassessMsgStyle}>
                   {t('ImpactScreen.reassessMsg')}
                 </Text>
               ) : null}
@@ -249,14 +247,14 @@ export function ImpactScreen({route, navigation}) {
                 </Text>
               </View>
             </View>
-            <Text style={styles.bottomsheetRiskText}>
+            <Text style={styles.bottomSheetRiskText}>
               {t('ImpactScreen.RiskProfile')}
             </Text>
             <View style={styles.conservativeContainer}>
               <Text style={styles.conservativeTextStyle}>
                 {`${srriProfile} - ${t('ImpactScreen.conservative')}`}
               </Text>
-              <Text style={styles.outofMsgStyle}>
+              <Text style={styles.outOfMsgStyle}>
                 {`${srriProfile} ${t('ImpactScreen.outOf')} 7 ${t(
                   'ImpactScreen.SRRI',
                 )}`}
@@ -269,7 +267,7 @@ export function ImpactScreen({route, navigation}) {
               }}>
               {renderProgessView()}
             </View>
-            <Text style={styles.ressassBottomMsgStyle}>
+            <Text style={styles.reassessBottomMsgStyle}>
               {t('ImpactScreen.reassessMsg')}
             </Text>
 
@@ -326,7 +324,11 @@ const getStyles = theme =>
       padding: hp('2%'),
       alignSelf: 'center',
     },
-    whiteTextStyle: {color: theme.WHITE, marginHorizontal: wp('1%')},
+    whiteTextStyle: {
+      color: theme.WHITE,
+      marginHorizontal: wp('1%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
     linearGradientContainer: {
       padding: wp('3%'),
       alignItems: 'center',
@@ -345,6 +347,12 @@ const getStyles = theme =>
     countTextStyle: {
       color: theme.YELLOW_VENUS,
       fontSize: FONT_SIZE_SMALL_15,
+    },
+    scoreTextStyle: {
+      position: 'absolute',
+      alignSelf: 'center',
+      top: 2,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     assessButtonViewStyle: {
       width: wp('93%'),
@@ -369,16 +377,18 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonDisabled: {
       backgroundColor: theme.SECONDARY_BUTTON_COLOR,
     },
 
-    ressassMsgStyle: {
+    reassessMsgStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_13,
       marginHorizontal: wp('4%'),
       marginVertical: hp('2%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     modalView: {
       width: wp('100%'),
@@ -410,27 +420,31 @@ const getStyles = theme =>
       width: wp('10%'),
       height: wp('10%'),
     },
-    bottomsheetRiskText: {
+    bottomSheetRiskText: {
       alignSelf: 'flex-start',
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('1%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    ressassBottomMsgStyle: {
+    reassessBottomMsgStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_13,
       marginVertical: hp('0.5%'),
       width: wp('92%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    outofMsgStyle: {
+    outOfMsgStyle: {
       alignSelf: 'flex-start',
       color: theme.YELLOW_VENUS,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     conservativeTextStyle: {
       alignSelf: 'flex-start',
       color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     conservativeContainer: {
       justifyContent: 'space-between',
@@ -448,6 +462,7 @@ const getStyles = theme =>
       alignSelf: 'flex-start',
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     filViewStyle: {
       width: wp('11.5%'),
@@ -468,5 +483,9 @@ const getStyles = theme =>
       marginVertical: hp('1.5%'),
       width: wp('92%'),
       flex: 1,
+    },
+    headerTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
     },
   });

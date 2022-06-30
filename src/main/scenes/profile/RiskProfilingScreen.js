@@ -42,6 +42,7 @@ import {MyAppBar} from '../../components/MyAppBar';
 import {setAsyncStorage} from '../../util/StorageHelper';
 import {TableWrapper} from 'react-native-table-component';
 import {Cols} from 'react-native-table-component';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 // create a component
 export function RiskProfilingScreen({route, navigation}) {
@@ -299,7 +300,7 @@ export function RiskProfilingScreen({route, navigation}) {
                   }}
                   style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                   <Text style={styles.nextButtonTextStyle}>
-                    {t('Profile.Risk.saveBTN')}
+                    {'Submit'}
                   </Text>
                 </TouchableOpacity>
               ) : (
@@ -584,6 +585,7 @@ export function RiskProfilingScreen({route, navigation}) {
       <View style={styles.container}>
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
+          titleNameStyle={styles.headerTextStyle}
           titleName={t('Profile.Risk.header')}
           leftImage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
@@ -620,6 +622,7 @@ const getStyles = theme =>
 
     noteText: {
       color: theme.SECONDARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     tableBorder: {
       borderWidth: wp('0.3%'),
@@ -650,6 +653,7 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL,
       marginVertical: hp('0.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     subHeaderTextStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
@@ -691,6 +695,7 @@ const getStyles = theme =>
       color: theme.BLACK,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
 
     questionTextStyle: {
@@ -698,6 +703,7 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.8%'),
       padding: wp('1.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonContainer: {
       flexDirection: 'row',
@@ -736,4 +742,8 @@ const getStyles = theme =>
       borderRadius: 2,
     },
     btnText: {textAlign: 'center'},
+    headerTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
   });
