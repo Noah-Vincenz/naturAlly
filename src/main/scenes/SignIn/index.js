@@ -51,7 +51,7 @@ export function SignIn(props) {
           blanktoast.show("Login Failed", 1000);
         }
        }else{
-        blanktoast.show("Please provide a valid email", 1000);
+        blanktoast.show("Login details have not been found, please sign up", 1000);
        }
       });
     }

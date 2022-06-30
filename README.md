@@ -20,6 +20,20 @@ Login                      |  View accounts            |  Add account           
 :-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:
 <img src="https://user-images.githubusercontent.com/16804823/112833784-20350200-908f-11eb-91a5-048d9ece5543.png" alt="login" width="210"/>  |  <img src="https://user-images.githubusercontent.com/16804823/112833793-24f9b600-908f-11eb-9ac7-4246a470cc34.png" alt="accounts" width="210"/>  |  <img src="https://user-images.githubusercontent.com/16804823/112833821-2c20c400-908f-11eb-923f-9c9cdfcaeff6.png" alt="addaccount" width="210"/>  |  <img src="https://user-images.githubusercontent.com/16804823/112836097-0c3ecf80-9092-11eb-8276-497acf6e6547.png" alt="pay" width="210"/>  |  <img src="https://user-images.githubusercontent.com/16804823/112833838-2e831e00-908f-11eb-8d44-75faf901cfec.png" alt="pay" width="210"/>
 
+## Pre-requisites
+
+- Homebrew
+- Node
+- Android emulator or iOS emulator
+
+## Initial One Time Setup
+
+- Clone this repository into your local environment using a terminal
+- Change directory in the terminal into the root of this project
+- Delete the `package-lock.json` and `ios/Podfile.lock` files as well as the `node_modules` directory. This is safe to do and ensures that your local environment is clean
+- Exectute `sudo gem install cocoapods` (or if you are using an M1 silicon Mac then use homebrew by executing `brew install cocoapods`)
+- Then continue with the steps in the following section...
+
 ## 🚀 How to use
 
 - Install packages with `yarn install` or `npm install` in the root directory of the project.
