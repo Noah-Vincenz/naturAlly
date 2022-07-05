@@ -198,13 +198,13 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
     let data = getAllCompleteRiskProfileAnswer();
     if (data) {
       setAllAnswers(data);
-      setUpAnswersOfAllQuestions();
+      setUpAnswersOfAllQuestions(data);
     }
   };
 
-  const setUpAnswersOfAllQuestions = () => {
-    for (let i = 0; i < allAnswers.length; i++) {
-      const element = allAnswers[i];
+  const setUpAnswersOfAllQuestions = data => {
+    for (let i = 0; i < data.length; i++) {
+      const element = data[i];
       checkAndUpdateDataOfRadioList(element);
     }
   };
@@ -215,26 +215,36 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
   }
   const updateMultipleOptionsState = (list, item, index) => {
     if (
-      index === 3 ||
-      index === 4 ||
-      index === 5 ||
-      index === 6 ||
-      index === 7
+      item.questionNumber === 4 ||
+      item.questionNumber === 5 ||
+      item.questionNumber === 6 ||
+      item.questionNumber === 7 ||
+      item.questionNumber === 8
     ) {
-      let updatedState = list[index].map(it => (it.value = item.value));
-      list[index] = updatedState;
+      let updatedState = (list[index].value = item.value);
+      // list[index] = updatedState;
       return list;
     } else {
-      console.log(item, list[index], index);
       let updatedState = list[index].map(it =>
-        it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+        it.id === item.optionId
+          ? {...it, selected: true}
+          : {...it, selected: false},
       );
       list[index] = updatedState;
       return list;
     }
   };
   const checkAndUpdateDataOfRadioList = element => {
-    if (element.questionNumber === 1) {
+    if (
+      element.questionNumber === 11 ||
+      element.questionNumber === 12 ||
+      element.questionNumber === 13 ||
+      element.questionNumber === 4 ||
+      element.questionNumber === 5 ||
+      element.questionNumber === 6 ||
+      element.questionNumber === 7 ||
+      element.questionNumber === 8
+    ) {
       let index = lastDigit(element.questionNumber);
       let updateStateOne = updateMultipleOptionsState(
         questionOneOptionsList,
@@ -242,7 +252,12 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
         index - 1,
       );
       setQuestionOneOptionsList(updateStateOne);
-    } else if (element.questionNumber === 2) {
+    } else if (
+      element.questionNumber === 21 ||
+      element.questionNumber === 22 ||
+      element.questionNumber === 23 ||
+      element.questionNumber === 24
+    ) {
       let index = lastDigit(element.questionNumber);
       let updateStateTwo = updateMultipleOptionsState(
         questionTwoOptionsList,
@@ -250,7 +265,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
         index - 1,
       );
       setQuestionTwoOptionsList(updateStateTwo);
-    } else if (element.questionNumber === 3) {
+    } else if (element.questionNumber > 30) {
       let index = lastDigit(element.questionNumber);
       let updateStateThree = updateMultipleOptionsState(
         questionThreeOptionsList,
@@ -259,6 +274,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
       );
       setQuestionThreeOptionsList(updateStateThree);
     }
+    forceUpdate();
   };
 
   const updateOptionsState = (optionList, element) => {
