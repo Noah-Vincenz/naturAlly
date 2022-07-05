@@ -81,7 +81,7 @@ export function PayScreen({ route, navigation }) {
     };
 
     const pay = () => {
-        getAsyncStorage('userToken')
+        getAsyncStorage('User_data')
         .then((userTokenFromStorage) => {
           triggerPayment(userTokenFromStorage, url, counterParty.name, reference, counterParty.iban, 'EUR', amount)
           .then((response) => {

@@ -1,4 +1,5 @@
 import { v4 as uuidv4 } from 'uuid';
+import { loadingFunc } from "../util/userReducerAction/userAction";
 
 export const joinPath = (...paths) => paths.map(it=> it.replace(/^\/|\/$/g, '')).join('/')
 
@@ -25,7 +26,8 @@ export const createManagementAccessToken = async (consumerKey) => {
 }
 
 export const createUserAccessToken = async (username, password, consumerKey, dispatch) => {
-    dispatch({ type: 'LOADING' });
+    dispatch(loadingFunc())
+    // dispatch({ type: 'LOADING' });
     try {   
         let response = await fetch(joinPath(base_url, '/auth/oauth2/token'), {
             method: 'POST',
