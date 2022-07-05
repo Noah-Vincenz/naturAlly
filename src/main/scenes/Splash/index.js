@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import React, { useState, useEffect, useReducer } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
   SafeAreaView,
   Text,
@@ -9,10 +9,41 @@ import {
   StyleSheet,
 } from "react-native";
 import { getStyles } from "./style";
+// import { reducer, initialState } from "../../reducer";
+import { getAsyncStorage, setAsyncStorage } from "../../util/StorageHelper";
+import { restoreUsertoken } from "../../util/userReducerAction/userAction";
 
 export const Splash = ({ navigation }) => {
+  // const [state, dispatch] = useReducer(reducer, initialState);
+  const dispatch = useDispatch()
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const styles = getStyles(theme);
+
+  useEffect(() => {
+    const bootstrapAsync = async () => {
+      getAsyncStorage('User_data')
+        .then((userTokenFromStorage) => {
+          if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+            dispatch(restoreUsertoken(userTokenFromStorage));
+            setTimeout(() => {
+              if (userTokenFromStorage.profileCompleted == false) {
+                navigation.navigate('RootNavigator',{screen:'LandingNavStack'})
+              }
+              else {
+                navigation.navigate('RootNavigator',{screen:'Main Tabs'})
+              }
+            }, 4000);
+          }
+          else{
+            setTimeout(() => {
+                navigation.navigate('RootNavigator',{screen:'LandingNavStack'})
+            }, 4000);
+          }
+        });
+    };
+    bootstrapAsync();
+  }, [])
+  
   return (
     <SafeAreaView style={styles.safeArea}>
       <ImageBackground

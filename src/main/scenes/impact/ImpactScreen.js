@@ -18,7 +18,7 @@ export function ImpactScreen({ navigation }) {
   const data = [];
 
   useEffect(() => {
-    getAsyncStorage('userToken')
+    getAsyncStorage('User_data')
     .then((userAccess) => {
       getBankAccesses(userAccess)
       .then((response) => {

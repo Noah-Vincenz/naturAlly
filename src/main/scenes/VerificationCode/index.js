@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   SafeAreaView,
   Text,
@@ -12,7 +12,7 @@ import SmoothPinCodeInput from "react-native-smooth-pincode-input";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 import Toast, { DURATION } from "react-native-easy-toast";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { getStyles } from "./style";
 import {
   widthPercentageToDP as wp,
@@ -20,16 +20,20 @@ import {
 } from "react-native-responsive-screen";
 import { BLACK } from "resources/styles/colours";
 import { FONT_SIZE_STANDARD_LARGE } from "resources/styles/typography";
+import { getAsyncStorage } from "../../util/StorageHelper";
+import { restoreUsertoken } from "../../util/userReducerAction/userAction";
 
 export function VerificationCode({ navigation, route }) {
   // console.log("route.params.otpppp==>",route.params.otp)
-  const [otpcode,setOtpCode] = useState(route.params.otp)
+  const [otpcode, setOtpCode] = useState(route?.params?.otp)
+  const [forgotPass, setForgotPass] = useState(false)
   const [code, setCode] = useState("");
-  const [resendCode,setResendCode] = useState("")
+  const [resendCode, setResendCode] = useState("")
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const { t } = useTranslation();
   const styles = getStyles(theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
+  const dispatch = useDispatch();
 
 
   const handleSubmit = () => {
@@ -44,25 +48,49 @@ export function VerificationCode({ navigation, route }) {
     // }
   }
 
+  useEffect(() => {
+    if (route?.params?.forgotPass == true) {
+      setForgotPass(true)
+    }
+  }, [route])
+
   const handleLinkPress = () => {
     fetch("http://REDACTED_IP:3001/api/send-email", {
-          headers: {
-            "Content-type": "application/json",
-          },
-          method: "POST",
-          body: JSON.stringify({
-            toEmail:route.params.toEmail
-          }),
-        })
-        .then((response) => response.json())
-        .then((response2) => {
-          var msgstr = response2.msg.split(" ")
-          if(response2.data){
-            setOtpCode(msgstr[5])
+      headers: {
+        "Content-type": "application/json",
+      },
+      method: "POST",
+      body: JSON.stringify({
+        toEmail: route.params.toEmail
+      }),
+    })
+      .then((response) => response.json())
+      .then((response2) => {
+        console.log('asdasdsa');
+        var msgstr = response2.msg.split(" ")
+        if (response2.data) {
+          setOtpCode(msgstr[5])
+          bootstrapAsync()
+        }
+      });
+  }
+  const bootstrapAsync = async () => {
+    console.log('qwer');
+    if (forgotPass) {
+      console.log('here');
+      navigation.navigate("New Password")
+    }
+    else {
+      getAsyncStorage('User_data')
+        .then((userTokenFromStorage) => {
+          console.log('/////');
+          if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+            dispatch(restoreUsertoken(userTokenFromStorage));
+            navigation.navigate("Color Selection")
           }
         });
-  }
-
+    }
+  };
   return (
     <View style={styles.safeArea}>
       <ImageBackground
@@ -90,7 +118,7 @@ export function VerificationCode({ navigation, route }) {
               {t("VerificationCode.ParagraphText")}
             </Text>
           </View>
-          
+
           <View style={styles.otpinputcontainer}>
             <SmoothPinCodeInput
               cellStyle={{
@@ -100,8 +128,8 @@ export function VerificationCode({ navigation, route }) {
                 marginRight: wp("2%"),
               }}
               cellStyleFilled={{
-                borderBottomWidth:2,
-                borderColor:themeColor
+                borderBottomWidth: 2,
+                borderColor: themeColor
               }}
               cellStyleFocused={{
                 borderColor: themeColor,
@@ -113,14 +141,15 @@ export function VerificationCode({ navigation, route }) {
               }}
               value={code}
               onTextChange={(codedata) => {
-                  setCode(codedata);
-                  if(otpcode === codedata){
-                    navigation.navigate("Color Selection")
-                  } else {
-                    if(codedata.length == 4){
-                      blanktoast.show("Invalid Otp", 1000);
-                    }
+                setCode(codedata);
+                if (otpcode === codedata) {
+                  bootstrapAsync()
+                  // navigation.navigate("Color Selection")
+                } else {
+                  if (codedata.length == 4) {
+                    blanktoast.show("Invalid Otp", 1000);
                   }
+                }
               }}
             />
           </View>
@@ -132,41 +161,41 @@ export function VerificationCode({ navigation, route }) {
                   color: themeColor,
                 }}
               >
-               {t("VerificationCode.BottomActiveLink")}
+                {t("VerificationCode.BottomActiveLink")}
               </Text>
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.iconBtn}
             onPress={handleSubmit}
-            // onPress={handleSignIn}
+          // onPress={handleSignIn}
           >
             {themeColor === theme.PRIMARY_GREEN ? (
-                <Image
-                  source={require("resources/img/next-btn-green-icon.png")}
-                  style={styles.imageIcon}
-                />
-              ) : themeColor === theme.PRIMARY_YELLOW ? (
-                <Image
-                  source={require("resources/img/next-btn-yellow-icon.png")}
-                  style={styles.imageIcon}
-                />
-              ) : themeColor === theme.PRIMARY_BLUE ? (
-                <Image
-                  source={require("resources/img/next-btn-blue-icon.png")}
-                  style={styles.imageIcon}
-                />
-              ) : themeColor === theme.PRIMARY_RED ? (
-                <Image
-                  source={require("resources/img/next-btn-pink-icon.png")}
-                  style={styles.imageIcon}
-                />
-              ) : (
-                <Image
-                  source={require("resources/img/next-btn-icon.png")}
-                  style={styles.imageIcon}
-                />
-              )}
+              <Image
+                source={require("resources/img/next-btn-green-icon.png")}
+                style={styles.imageIcon}
+              />
+            ) : themeColor === theme.PRIMARY_YELLOW ? (
+              <Image
+                source={require("resources/img/next-btn-yellow-icon.png")}
+                style={styles.imageIcon}
+              />
+            ) : themeColor === theme.PRIMARY_BLUE ? (
+              <Image
+                source={require("resources/img/next-btn-blue-icon.png")}
+                style={styles.imageIcon}
+              />
+            ) : themeColor === theme.PRIMARY_RED ? (
+              <Image
+                source={require("resources/img/next-btn-pink-icon.png")}
+                style={styles.imageIcon}
+              />
+            ) : (
+              <Image
+                source={require("resources/img/next-btn-icon.png")}
+                style={styles.imageIcon}
+              />
+            )}
           </TouchableOpacity>
           <Toast
             position="center"

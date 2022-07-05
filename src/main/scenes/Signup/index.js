@@ -61,6 +61,8 @@ export function Signup({ navigation }) {
         email: emailAdd,
         phoneNo: phoneNo,
         password: createPassword,
+        loggedIn:true,
+        profileCompleted:false
       };
       AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
         if (err) {

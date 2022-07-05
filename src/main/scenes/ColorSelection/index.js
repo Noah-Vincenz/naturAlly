@@ -24,6 +24,8 @@ import moment from "moment";
 import { getStyles } from "./style";
 import Button from "../components/Button";
 import { changeColor } from "../../util/theme/ThemeAction";
+import { getAsyncStorage, setAsyncStorage } from "../../util/StorageHelper";
+import { updateUser } from "../../util/userReducerAction/userAction";
 
 export const ColorSelection = ({ navigation }) => {
   const [select, setSelect] = useState(0);
@@ -37,6 +39,7 @@ export const ColorSelection = ({ navigation }) => {
   const themeColor = useSelector((state) => state.ThemeReducer.color);
 
   const dispatchColor = useDispatch();
+  const dispatch = useDispatch();
 
   const { t } = useTranslation();
   const styles = getStyles(theme,themeColor);
@@ -55,7 +58,21 @@ export const ColorSelection = ({ navigation }) => {
       blanktoast.show("Post code can't be empty", 1000);
       return false;
     } else {
-        navigation.navigate("Main Tabs")
+      getAsyncStorage('User_data')
+      .then((userTokenFromStorage) => {
+        
+        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+          userTokenFromStorage.profileCompleted = true
+          userTokenFromStorage.dob = selectedStartDate
+          userTokenFromStorage.postCode = postCode
+          setAsyncStorage('User_data', userTokenFromStorage).then((data)=>{
+            dispatch(updateUser(userTokenFromStorage));
+            // navigation.navigate("Color Selection")
+            navigation.navigate('RootNavigator',{screen:'Main Tabs'})
+          })
+          console.log(userTokenFromStorage);
+        }
+      });
     }
   };
 
@@ -284,6 +301,7 @@ export const ColorSelection = ({ navigation }) => {
             {iconData.map((item, index) => (
               <TouchableOpacity
                 style={styles.colorImageContainer}
+                key={index}
                 onPress={() => handleColorPress(index,item.active_color)}
               >
                 {select === index ? (
