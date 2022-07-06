@@ -154,7 +154,7 @@ export function VerificationCode({ navigation, route }) {
           </View>
           <TouchableOpacity style={styles.bottomLinkContainer} onPress={handleLinkPress}>
             <Text style={styles.bottomLinkText}>
-              {t("VerificationCode.BottomLink")}{"  "}
+              {t("VerificationCode.BottomLink")}{" "}
               <Text
                 style={{
                   color: themeColor,

@@ -63,6 +63,7 @@
     "realEstateMeasure": "Real Estate Measure",
     "equity": "Equity",
     "pensionStart": "Pension Start",
+    "pensionValuePrediction": "Pension Value Prediction",
     "Status": {
       "propertyCapitalExplanation": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
       "otherCapitalExplanation": "Everything that you could not allocate to other credits before belongs here",
@@ -486,7 +487,7 @@
 
   "VerificationCode": {
     "HeadingText": "Verification Code",
-    "ParagraphText": "We have sent the verification code to your registered email address",
+    "ParagraphText": "We have sent a verification code to your registered email address",
     "BottomLink":"Not received a code?",
     "BottomActiveLink":"Resend"
   },

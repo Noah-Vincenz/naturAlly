@@ -34,25 +34,25 @@ export function Signup({ navigation }) {
 
   const handleSignUp = () => {
     if (fname === "") {
-      blanktoast.show("first name can't be empty", 1000);
+      blanktoast.show("First name cannot be empty", 1000);
       return false;
     } else if (lname === "") {
-      blanktoast.show("last name can't be empty", 1000);
+      blanktoast.show("Last name cannot be empty", 1000);
       return false;
     } else if (emailAdd === "") {
-      blanktoast.show("email can't be empty", 1000);
+      blanktoast.show("email cannot be empty", 1000);
       return false;
     } else if (phoneNo === "") {
-      blanktoast.show("phone number can't be empty", 1000);
+      blanktoast.show("Phone number cannot be empty", 1000);
       return false;
     } else if (createPassword === "") {
-      blanktoast.show("Password can't be empty", 1000);
+      blanktoast.show("Password cannot be empty", 1000);
       return false;
     } else if (confirmPass === "") {
-      blanktoast.show("confirm Password can't be empty", 1000);
+      blanktoast.show("Confirm password cannot be empty", 1000);
       return false;
     } else if (createPassword !== confirmPass) {
-      blanktoast.show("password must match with confirm password", 1000);
+      blanktoast.show("Password must match with confirm password", 1000);
       return false;
     } else {
       const Userdata = {
@@ -81,7 +81,7 @@ export function Signup({ navigation }) {
         .then((response2) => {
           var msgstr = response2.msg.split(" ")
           if(response2.data){
-            blanktoast.show("User Signup successfully", 1000);
+            blanktoast.show("User signup successful", 1000);
             setTimeout(() => {
               navigation.navigate("Verification Code",{
                 otp:msgstr[5],
@@ -284,7 +284,7 @@ export function Signup({ navigation }) {
             onPress={() => navigation.navigate("Sign In")}
           >
             <Text style={styles.bottomLinkText}>
-              {t("Register.BottomLink")}{"  "}
+              {t("Register.BottomLink")}{" "}
               <Text style={{ color: themeColor }}>
                 {t("Register.BottomActiveLink")}
               </Text>
