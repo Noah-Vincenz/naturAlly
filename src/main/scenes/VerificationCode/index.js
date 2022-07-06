@@ -118,7 +118,6 @@ export function VerificationCode({ navigation, route }) {
               {t("VerificationCode.ParagraphText")}
             </Text>
           </View>
-
           <View style={styles.otpinputcontainer}>
             <SmoothPinCodeInput
               cellStyle={{

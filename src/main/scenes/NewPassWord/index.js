@@ -132,8 +132,8 @@ export function NewPasswordScreen({ navigation }) {
                                 labelText={t("ForgotPassword.ConfirmPassword")}
                                 activeIcon={closePassword1 ? eyeInActiveIcon : eyeActiveIcon}
                                 inActiveIcon={require("resources/img/eye-close-inactive.png")}
-                                secureTextEntry={closePassword}
-                                onIconPress={() => setClosePassword1(!closePassword)}
+                                secureTextEntry={closePassword1}
+                                onIconPress={() => setClosePassword1(!closePassword1)}
                                 autoCapitalize="none"
                             />
                         </View>

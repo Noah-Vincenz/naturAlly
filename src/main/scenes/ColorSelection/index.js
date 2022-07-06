@@ -30,6 +30,7 @@ import { updateUser } from "../../util/userReducerAction/userAction";
 export const ColorSelection = ({ navigation }) => {
   const [select, setSelect] = useState(0);
   const [selectedStartDate, setSelectedStartDate] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(null);
   const [showCalender, setShowCalender] = useState(false);
   const [dateTextColor, setDateTextColor] = useState(false);
   const [iconColor, setIconColor] = useState(false);
@@ -46,7 +47,8 @@ export const ColorSelection = ({ navigation }) => {
 
   const onDateChange = (date) => {
     const formattedDate = moment(date).format("DD/MM/YYYY");
-    setSelectedStartDate(formattedDate);
+    setSelectedDate(formattedDate);
+    setSelectedStartDate(date);
     setShowCalender(false);
   };
 
@@ -135,33 +137,38 @@ export const ColorSelection = ({ navigation }) => {
     
     const iconData = [
       {
+        key: "orange",
         tick_image_active: require("resources/img/tick_orange_active.png"),
         tick_image_inactive: require("resources/img/orange_inactive.png"),
         active_color: theme.ORANGE
       },
       {
+        key: "green",
         tick_image_active: require("resources/img/tick_green_active.png"),
         tick_image_inactive: require("resources/img/green_inactive.png"),
         active_color: theme.PRIMARY_GREEN
       },
       {
+        key: "yellow",
         tick_image_active: require("resources/img/tick_yellow_active.png"),
         tick_image_inactive: require("resources/img/yellow_inactive.png"),
         active_color: theme.PRIMARY_YELLOW
       },
       {
+        key: "blue",
         tick_image_active: require("resources/img/tick_blue_active.png"),
         tick_image_inactive: require("resources/img/blue_inactive.png"),
         active_color: theme.PRIMARY_BLUE
       },
       {
+        key: "red",
         tick_image_active: require("resources/img/tick_pink_active.png"),
         tick_image_inactive: require("resources/img/pink_inactive.png"),
         active_color: theme.PRIMARY_RED
       },
     ];
 
-  const startDate = selectedStartDate ? selectedStartDate.toString() : "";
+  const startDate = selectedDate ? selectedDate.toString() : "";
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView>
@@ -198,8 +205,8 @@ export const ColorSelection = ({ navigation }) => {
                   fontSize: FONT_SIZE_EXTRA_SMALL,
                 }}
               >
-                {selectedStartDate
-                  ? selectedStartDate
+                {selectedDate
+                  ? selectedDate
                   : t("ColorSelection.DobPlaceholder")}
               </Text>
             </View>
@@ -300,8 +307,8 @@ export const ColorSelection = ({ navigation }) => {
           <View style={styles.colorContainer}>
             {iconData.map((item, index) => (
               <TouchableOpacity
+                key={item.key}
                 style={styles.colorImageContainer}
-                key={index}
                 onPress={() => handleColorPress(index,item.active_color)}
               >
                 {select === index ? (
@@ -324,7 +331,7 @@ export const ColorSelection = ({ navigation }) => {
               btnTitle={t("ColorSelection.SubmitBTN")}
               navigation={navigation}
               onPressData={() => handleSubmit()}
-              btnTextColor={theme.PRIMARY_TEXT_COLOR}
+              btnTextColor={themeColor == theme.PRIMARY_YELLOW ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON : theme.PRIMARY_TEXT_COLOR}
               fontSize={FONT_SIZE_SMALL}
               fontFamily={FONT_FAMILY_NETTO_PRO}
             />
