@@ -53,11 +53,11 @@ export const ColorSelection = ({ navigation }) => {
   };
 
   const handleSubmit = () => {
-    if(!selectedStartDate){
-      blanktoast.show("Please select Date of birth", 1000);
+    if(!selectedDate){
+      blanktoast.show("Please select a date of birth", 1000);
       return false;
     } else if (postCode === "") {
-      blanktoast.show("Post code can't be empty", 1000);
+      blanktoast.show("Postcode cannot be empty", 1000);
       return false;
     } else {
       getAsyncStorage('User_data')
@@ -234,6 +234,10 @@ export const ColorSelection = ({ navigation }) => {
           <View style={styles.calenderContainer}>
             <CalendarPicker
               onDateChange={onDateChange}
+              selectedDayColor={themeColor}
+              selectedDayTextColor={themeColor == theme.PRIMARY_YELLOW ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON : theme.PRIMARY_TEXT_COLOR}
+              todayBackgroundColor={'transparent'}
+              selectedStartDate={selectedStartDate}
               textStyle={{
                 color: theme.PRIMARY_TEXT_COLOR,
                 fontFamily:FONT_FAMILY_NETTO_PRO

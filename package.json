@@ -27,7 +27,7 @@
     "react-dom": "latest",
     "react-i18next": "latest",
     "react-native": "^0.67.3",
-    "react-native-calendar-picker": "^7.1.2",
+    "react-native-calendar-picker": "^6.1.5",
     "react-native-chart-kit": "latest",
     "react-native-circular-progress-indicator": "^4.1.1",
     "react-native-collapsible": "latest",

@@ -33,10 +33,10 @@ export function SignIn({ navigation }) {
 
   const handleSignIn = () => {
     if (email === "") {
-      blanktoast.show("Email can't be empty", 1000);
+      blanktoast.show("Email cannot be empty", 1000);
       return false;
     } else if (password === "") {
-      blanktoast.show("Password can't be empty", 1000);
+      blanktoast.show("Password cannot be empty", 1000);
       return false;
     } else {
       AsyncStorage.getItem("User_data").then((User_data) => {
@@ -195,7 +195,7 @@ export function SignIn({ navigation }) {
             onPress={() => navigation.navigate("Sign Up")}
           >
             <Text style={styles.bottomLinkText}>
-              {t("Login.BottomLink")}{"  "}
+              {t("Login.BottomLink")}{" "}
               <Text style={{ color: themeColor }}>
                 {t("Login.BottomActiveLink")}
               </Text>
