@@ -16,7 +16,7 @@ export function TransactionsScreen({ route, navigation }) {
   const [isLoading, setLoading] = useState(true);
   
   useEffect(() => {
-    getAsyncStorage('userToken')
+    getAsyncStorage('User_data')
     .then((userAccess) => {
       queryTurnovers(fromAccount.bankAccessId, fromAccount.id, userAccess)
       .then((transactionsReturned) => {

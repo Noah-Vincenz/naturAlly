@@ -54,21 +54,25 @@ import { ThemeReducer } from "./src/main/util/theme/ThemeReducer";
 import { useSelector, useDispatch } from "react-redux";
 import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
+import MainNavigator from "./src/main/MainNav/MainNavigator";
+import { signInUser, signOutManagement, notLoading, signOutUser } from "./src/main/util/userReducerAction/userAction";
 
 
 const Stack = createStackNavigator();
 const moment = require("moment");
 
 export default App = () => {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  // const [state, dispatch] = useReducer(reducer, initialState);
+  const dispatch = useDispatch()
   const consumerKey = process.env["CONSUMER_KEY"];
   const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed 
   const [themeLoading, setThemeLoading] = useState(true);
   const theme = useSelector((state) => state.ThemeReducer.theme);
+  const userData = useSelector((state) => state.userReducer.userToken);
   const dispatchTheme = useDispatch();
 
- 
-//
+
+  //
   useEffect(() => {
     /*const loadFonts = async () => {
       Font.loadAsync({ Netto: require("./assets/fonts/nettoPro.ttf") }).then(
@@ -111,58 +115,59 @@ export default App = () => {
         if (currentThemeMode === "Dark") {
           dispatchTheme(switchTheme(DarkTheme));
           setThemeLoading(false);
-          dispatch({ type: "NOT_LOADING" });
+          dispatch(notLoading());
         } else if (currentThemeMode === "Light") {
           dispatchTheme(switchTheme(LightTheme));
           setThemeLoading(false);
-          dispatch({ type: "NOT_LOADING" });
+          dispatch(notLoading());
         } else {
           setAsyncStorage("themeMode", "Dark");
           dispatchTheme(switchTheme(DarkTheme));
           setThemeLoading(false);
-          dispatch({ type: "NOT_LOADING" });
+          dispatch(notLoading());
         }
       });
     };
 
-   // loadFonts();
+    // loadFonts();
     loadTheme();
 
     // Fetch the token from storage then navigate to our appropriate place
     // the loading screen will be unmounted and thrown away
-    /* TODO: uncomment once BanksAPI access is reenabled
-    const bootstrapAsync = async () => {
-      getAsyncStorage('managementToken')
-      .then((managementAccessTokenFromStorage) => { 
-        if (managementAccessTokenFromStorage == null || managementAccessTokenFromStorage == undefined) { // create new token on startup
-          createManagementAccessToken(consumerKey)
-          .then((newManagementAccessToken) => {
-            setAsyncStorage('managementToken', newManagementAccessToken)
-            dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken }); 
-          });
-        } else { // management access token exists in storage
-          if (hasExpired(managementAccessTokenFromStorage.validTo)) { // create new token on startup
-            createManagementAccessToken(consumerKey)
-            .then((newManagementAccessToken) => {
-              setAsyncStorage('managementToken', newManagementAccessToken)
-              dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken }); 
-            });
-          } else {
-            console.log('Found management access token that is still valid for more than 10 minutes');
-            dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: managementAccessTokenFromStorage }); 
-          }
-        }
-      }); 
-      getAsyncStorage('userToken')
-      .then((userTokenFromStorage) => { 
-        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-          console.log(`user token to restore: ${userTokenFromStorage.access_token} with validTo: ${userTokenFromStorage.validTo}`); 
-        }
-        dispatch({ type: 'RESTORE_USERTOKEN', userToken: userTokenFromStorage }); 
-      });
-    };
-    bootstrapAsync();
-    */
+    //TODO: uncomment once BanksAPI access is reenabled
+    // const bootstrapAsync = async () => {
+    //   getAsyncStorage('managementToken')
+    //     .then((managementAccessTokenFromStorage) => {
+    //       if (managementAccessTokenFromStorage == null || managementAccessTokenFromStorage == undefined) { // create new token on startup
+    //         // createManagementAccessToken(consumerKey)
+    //         // .then((newManagementAccessToken) => {
+    //         //   // setAsyncStorage('managementToken', newManagementAccessToken)
+    //         //   // dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken }); 
+    //         // });
+    //       } else { // management access token exists in storage
+    //         if (hasExpired(managementAccessTokenFromStorage.validTo)) { // create new token on startup
+    //           createManagementAccessToken(consumerKey)
+    //             .then((newManagementAccessToken) => {
+    //               setAsyncStorage('managementToken', newManagementAccessToken)
+    //               dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken });
+    //             });
+    //         } else {
+    //           console.log('Found management access token that is still valid for more than 10 minutes');
+    //           dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: managementAccessTokenFromStorage });
+    //         }
+    //       }
+    //     });
+    //   getAsyncStorage('User_data')
+    //     .then((userTokenFromStorage) => {
+    //       console.log('data', userTokenFromStorage);
+    //       if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+    //         console.log(`user token to restore: ${userTokenFromStorage.access_token} with validTo: ${userTokenFromStorage.validTo}`);
+    //         dispatch({ type: 'RESTORE_USERTOKEN', User_data: userTokenFromStorage });
+    //       }
+    //     });
+    // };
+    // bootstrapAsync();
+
   }, []);
 
   const authContext = useMemo(
@@ -191,8 +196,9 @@ export default App = () => {
             console.log(
               `Created new user access token ${newUserAccessToken.access_token}`
             );
-            setAsyncStorage("userToken", newUserAccessToken);
-            dispatch({ type: "SIGN_IN_USER", userToken: newUserAccessToken });
+            setAsyncStorage("User_data", newUserAccessToken);
+            dispatch(signInUser(newUserAccessToken))
+            // dispatch({ type: "SIGN_IN_USER", User_data: newUserAccessToken });
           }
         });
       },
@@ -230,11 +236,12 @@ export default App = () => {
                     console.log(
                       `User logged in with ${newUserAccessToken.access_token}`
                     );
-                    setAsyncStorage("userToken", newUserAccessToken);
-                    dispatch({
-                      type: "SIGN_IN_USER",
-                      userToken: newUserAccessToken,
-                    });
+                    setAsyncStorage("User_data", newUserAccessToken);
+                    dispatch(signInUser(newUserAccessToken))
+                    // dispatch({
+                    //   type: "SIGN_IN_USER",
+                    //   User_data: newUserAccessToken,
+                    // });
                   });
                 });
               }
@@ -254,20 +261,36 @@ export default App = () => {
       signOut: () => {
         removeAsyncStorage("managementToken").then((bool) => {
           console.log(`signed out management access: ${bool}`);
-          dispatch({ type: "SIGN_OUT_MANAGEMENT" });
+          dispatch(signOutManagement())
+          // dispatch({ type: "SIGN_OUT_MANAGEMENT" });
         });
-        removeAsyncStorage("userToken").then((bool) => {
-          console.log(`signed out user access: ${bool}`);
-          dispatch({ type: "SIGN_OUT_USER" });
-        });
+
+        getAsyncStorage('User_data')
+          .then((userTokenFromStorage) => {
+
+            if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+              userTokenFromStorage.loggedIn = false
+              setAsyncStorage('User_data', userTokenFromStorage).then((data) => {
+                dispatch(signOutUser())
+                // navigation.navigate("Color Selection")
+                console.log(data);
+              })
+            }
+          });
+        // setAsyncStorage("User_data", userData).then((data) => {
+        //   console.log(`signed out user access: ${data}`);
+        //   // dispatch({ type: "SIGN_OUT_USER" });
+        //   dispatch(signOutUser())
+        // });
       },
       signInGoogle: async () => {
         try {
-         
-              setAsyncStorage("userToken", "googleAccessToken");
-              dispatch({ type: "SIGN_IN_USER", userToken: "googleAccessToken" });
-            }
-         catch (error) {
+
+          setAsyncStorage("User_data", "googleAccessToken");
+          dispatch(signInUser('googleAccessToken'))
+          // dispatch({ type: "SIGN_IN_USER", User_data: "googleAccessToken" });
+        }
+        catch (error) {
           console.log(error);
         }
       },
@@ -292,17 +315,17 @@ export default App = () => {
   };
 
   return (
-    
+
     <MyContext.Provider value={authContext}>
       <StatusBar
         backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
         barStyle={theme.mode === "Light" ? "dark-content" : "light-content"}
       />
-      <NavigationContainer theme={MyDarkTheme}>
-        <Stack.Navigator screenOptions={{headerShown: false}}>
-         {/* {state.isLoading || fontsLoading || themeLoading ? ( */}
-            {/* <Stack.Screen name="Splash Screen" component={Splash} /> */}
-          {/* // ) : state.userToken == null  ? (  */}
+      {/* <NavigationContainer theme={MyDarkTheme}>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          {state.isLoading || fontsLoading || themeLoading ? (
+            <Stack.Screen name="Splash Screen" component={Splash} />
+          ) : state.User_data == null ? (
             <Stack.Screen
               name="LandingNavStack"
               component={LandingNavStack}
@@ -312,14 +335,15 @@ export default App = () => {
                 headerBackTitleVisible: false,
               }}
             />
-          {/* ) 
-          : ( */}
-             <Stack.Screen name="Main Tabs" component={MyDrawer} /> 
-           {/* )}   */}
+          )
+            : (
+              <Stack.Screen name="Main Tabs" component={MyDrawer} />
+            )}
         </Stack.Navigator>
-      </NavigationContainer>
+      </NavigationContainer> */}
+      <MainNavigator />
     </MyContext.Provider>
-    
+
   );
 };
 
