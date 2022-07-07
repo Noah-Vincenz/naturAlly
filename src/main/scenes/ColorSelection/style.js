@@ -33,7 +33,7 @@ export const getStyles = (theme,themeColor) =>
   },
   inputStyle: {
     borderBottomWidth: 0.6,
-    borderColor: theme.PRIMARY_TEXT_COLOR,
+    borderColor: themeColor,
     color: themeColor,
     fontFamily: FONT_FAMILY_NETTO_PRO,
     paddingRight:wp('20%'),

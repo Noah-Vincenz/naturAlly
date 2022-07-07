@@ -18,9 +18,7 @@ export const otherStatusEnum = {
     PENSION_SAVINGS: 'PENSION_SAVINGS',
     EDUCATION_SAVINGS: 'EDUCATION_SAVINGS',
     CONSUMPTION_LOAN: 'CONSUMPTION_LOAN',
-    CONSUMPTION_SAVINGS: 'CONSUMPTION_SAVINGS',
-    PLANNED_PURCHASES_NEXT_TWO_YEARS: 'PLANNED_PURCHASES_NEXT_TWO_YEARS',
-    PLANNED_PURCHASES_NEXT_FIVE_YEARS: 'PLANNED_PURCHASES_NEXT_FIVE_YEARS'
+    CONSUMPTION_SAVINGS: 'CONSUMPTION_SAVINGS'
 }
 
 export const propertyPensionEnum = {
@@ -39,89 +37,128 @@ export const propertyPensionEnum = {
     MAX_SAVINGS_RATE_MONTHLY: 'MAX_SAVINGS_RATE_MONTHLY'
 }
 
-export const calculateGoalSuggestions = (netIncome, currentSrriData, currentOtherStatusAssetsData, currentOtherStatusPaymentsData) => {
+/**
+ * Calculates all sugggestions.
+ * @param {*} currentSrriData 
+ * @param {*} currentOtherStatusAssetsData 
+ * @param {*} currentOtherStatusPaymentsData 
+ * @returns 
+ */
+export const calculateGoalSuggestions = () => {
     console.log('calculating suggestions...'); 
-    console.log(netIncome);
-    console.log(currentSrriData);
-    console.log(currentOtherStatusAssetsData);
-    console.log(currentOtherStatusPaymentsData);
-    // 1. Safe
-    const currentPlannedPurchasesInNextTwoYears = currentOtherStatusPaymentsData.filter(it => it.type == otherStatusEnum.PLANNED_PURCHASES_NEXT_TWO_YEARS)[0].overallValue;
-    const newSrri1_2 = calculateSrri1_2(netIncome, currentPlannedPurchasesInNextTwoYears);
-    getAsyncStorage('dateOfBirth').then((dateOfBirthFromStorage) => { // get DOB from storage
-        // 2. Property
-        const goalDateProperty = calculateGoalDate(dateOfBirthFromStorage, 45);    
-        const daysUntilGoalProperty = calculateDaysUntilGoal(goalDateProperty);
-        const goalAmountProperty = Number(twoDecimals(netIncome / 2 * 12 * 100 / 6 * 5 / 4));
-        const pensionProperty = Number(twoDecimals(goalAmountProperty * 0.03 / 12));
-        const requiredCapitalProperty = goalAmountProperty * 0.2;;
-        // 3. Pension
-        const goalDatePension = calculateGoalDate(dateOfBirthFromStorage, 65);
-        const daysUntilGoalPension = calculateDaysUntilGoal(goalDatePension);
-        const pensionPension = Number(twoDecimals(netIncome * 0.7));
-        const goalAmountPension = Number(twoDecimals(netIncome * 0.15));
-        const requiredCapitalPension = goalAmountPension * 12 * 100 / 5;
-        // new Srri 3 will be any goal that has a goal date within the next 5 years
-        // TODO: add any additional goals the user has added (if within next 5 years)
-        const currentPlannedPurchasesInNextFiveYears = currentOtherStatusPaymentsData.filter(it => it.type == otherStatusEnum.PLANNED_PURCHASES_NEXT_FIVE_YEARS)[0].overallValue;
-        const newSrri3 = calculateSrri3(currentPlannedPurchasesInNextFiveYears, goalDateProperty, goalDatePension);
-        const newSrri3_7 = calculateSrri3_7(currentSrriData, newSrri1_2, newSrri3);
-        const savingsRateDailyProperty = Number(twoDecimals(calculateDailySavingsRateProperty(requiredCapitalProperty, newSrri3_7, daysUntilGoalProperty)));
-        const savingsRateMonthlyProperty = Number(twoDecimals(savingsRateDailyProperty * 365 / 12)); 
-        const savingsRateDailyPension = Number(twoDecimals(calculateDailySavingsRatePension(requiredCapitalPension, daysUntilGoalPension)));
-        const savingsRateMonthlyPension = Number(twoDecimals(savingsRateDailyPension * 365 / 12));
-        return setAsyncStorage('srriRecommendations', {
-            [srriEnum.ASSETS_SRRI_1_2]: newSrri1_2,
-            [srriEnum.ASSETS_SRRI_3]: newSrri3,
-            [srriEnum.ASSETS_SRRI_3_7]: newSrri3_7
-        })
-        .then(_ => {
-            setAsyncStorage('propertyRecommendations', {
-                [propertyPensionEnum.GOAL_DATE]: goalDateProperty,
-                [propertyPensionEnum.DAYS_UNTIL_GOAL]: daysUntilGoalProperty,
-                [propertyPensionEnum.GOAL_AMOUNT]: goalAmountProperty,
-                [propertyPensionEnum.PENSION_PREDICTION]: pensionProperty,
-                [propertyPensionEnum.CAPITAL_REQUIRED]: requiredCapitalProperty,
-                [propertyPensionEnum.SAVINGS_RATE_DAILY]: savingsRateDailyProperty,
-                [propertyPensionEnum.SAVINGS_RATE_MONTHLY]: savingsRateMonthlyProperty,
-                [propertyPensionEnum.MAX_DAYS_UNTIL_GOAL]: daysUntilGoalProperty * 2,
-                [propertyPensionEnum.MAX_GOAL_AMOUNT]: goalAmountProperty * 2,
-                [propertyPensionEnum.MAX_PENSION_PREDICTION]: pensionProperty * 2,
-                [propertyPensionEnum.MAX_CAPITAL_REQUIRED]: requiredCapitalProperty * 2,
-                [propertyPensionEnum.MAX_SAVINGS_RATE_DAILY]: savingsRateDailyProperty * 2,
-                [propertyPensionEnum.MAX_SAVINGS_RATE_MONTHLY]: savingsRateMonthlyProperty * 2,
-            });
-        })
-        .then(_ => {
-            setAsyncStorage('pensionRecommendations', {
-                [propertyPensionEnum.GOAL_DATE]: goalDatePension,
-                [propertyPensionEnum.DAYS_UNTIL_GOAL]: daysUntilGoalPension,
-                [propertyPensionEnum.PENSION_PREDICTION]: pensionPension,
-                [propertyPensionEnum.GOAL_AMOUNT]: goalAmountPension,
-                [propertyPensionEnum.CAPITAL_REQUIRED]: requiredCapitalPension,
-                [propertyPensionEnum.SAVINGS_RATE_DAILY]: savingsRateDailyPension,
-                [propertyPensionEnum.SAVINGS_RATE_MONTHLY]: savingsRateMonthlyPension,
-                [propertyPensionEnum.MAX_DAYS_UNTIL_GOAL]: daysUntilGoalPension * 2,
-                [propertyPensionEnum.MAX_GOAL_AMOUNT]: goalAmountPension * 2,
-                [propertyPensionEnum.MAX_PENSION_PREDICTION]: pensionPension * 2,
-                [propertyPensionEnum.MAX_CAPITAL_REQUIRED]: requiredCapitalPension * 2,
-                [propertyPensionEnum.MAX_SAVINGS_RATE_DAILY]: savingsRateDailyPension * 2,
-                [propertyPensionEnum.MAX_SAVINGS_RATE_MONTHLY]: savingsRateMonthlyPension * 2,
+    return getAsyncStorage('currentIncome')
+    .then((currentIncomeFromStorage) => {
+        return getAsyncStorage('currentSrriStatus')
+        .then((currentSrriStatusFromStorage) => {
+            return getAsyncStorage('currentOtherStatusAssets')
+            .then((currentOtherStatusAssetsFromStorage) => {
+                return getAsyncStorage('currentOtherStatusPayments')
+                .then((currentOtherStatusPaymentsFromStorage) => {
+                    return getAsyncStorage('dateOfBirth')
+                    .then((dateOfBirthFromStorage) => {
+                        console.log(`dateOfBirthFromStorage: ${dateOfBirthFromStorage}`);
+                        return getAsyncStorage('additionalGoals')
+                        .then((additionalGoalsFromStorage) => {
+                            // 1. Safe
+                            const newSrri1_2 = calculateSrri1_2(currentIncomeFromStorage, additionalGoalsFromStorage);
+                            const [day, month, year] = dateOfBirthFromStorage.split('/');
+                            const dobAsDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
+                            const goalDateProperty = calculateGoalDate(dobAsDate, 45);    
+                            const daysUntilGoalProperty = calculateDaysUntilGoal(goalDateProperty);
+                            const goalAmountProperty = Number(twoDecimals(currentIncomeFromStorage / 2 * 12 * 100 / 6 * 5 / 4));
+                            const pensionProperty = Number(twoDecimals(goalAmountProperty * 0.03 / 12));
+                            const requiredCapitalProperty = goalAmountProperty * 0.2;;
+                            // 3. Pension
+                            const goalDatePension = calculateGoalDate(dobAsDate, 65);
+                            const daysUntilGoalPension = calculateDaysUntilGoal(goalDatePension);
+                            const pensionPension = Number(twoDecimals(currentIncomeFromStorage * 0.7));
+                            const goalAmountPension = Number(twoDecimals(currentIncomeFromStorage * 0.15));
+                            const requiredCapitalPension = goalAmountPension * 12 * 100 / 5;
+                            // new Srri 3 will be any goal that has a goal date within the next 5 years (planned purchases + additional goals with goal date < 5 years from now)
+                            const newSrri3 = calculateSrri3(additionalGoalsFromStorage, goalDateProperty, goalAmountProperty, goalDatePension, goalAmountPension);
+                            const newSrri3_7 = calculateSrri3_7(currentSrriStatusFromStorage, newSrri1_2, newSrri3);
+                            const savingsRateDailyProperty = Number(twoDecimals(calculateDailySavingsRateProperty(requiredCapitalProperty, newSrri3_7, daysUntilGoalProperty)));
+                            const savingsRateMonthlyProperty = Number(twoDecimals(savingsRateDailyProperty * 365 / 12)); 
+                            const savingsRateDailyPension = Number(twoDecimals(calculateDailySavingsRatePension(requiredCapitalPension, daysUntilGoalPension)));
+                            const savingsRateMonthlyPension = Number(twoDecimals(savingsRateDailyPension * 365 / 12));
+                            return setAsyncStorage('srriRecommendations', {
+                                [srriEnum.ASSETS_SRRI_1_2]: newSrri1_2,
+                                [srriEnum.ASSETS_SRRI_3]: newSrri3,
+                                [srriEnum.ASSETS_SRRI_3_7]: newSrri3_7
+                            })
+                            .then(_ => {
+                                return setAsyncStorage('propertyRecommendations', {
+                                    [propertyPensionEnum.GOAL_DATE]: goalDateProperty,
+                                    [propertyPensionEnum.DAYS_UNTIL_GOAL]: daysUntilGoalProperty,
+                                    [propertyPensionEnum.GOAL_AMOUNT]: goalAmountProperty,
+                                    [propertyPensionEnum.PENSION_PREDICTION]: pensionProperty,
+                                    [propertyPensionEnum.CAPITAL_REQUIRED]: requiredCapitalProperty,
+                                    [propertyPensionEnum.SAVINGS_RATE_DAILY]: savingsRateDailyProperty,
+                                    [propertyPensionEnum.SAVINGS_RATE_MONTHLY]: savingsRateMonthlyProperty,
+                                    [propertyPensionEnum.MAX_DAYS_UNTIL_GOAL]: daysUntilGoalProperty * 2,
+                                    [propertyPensionEnum.MAX_GOAL_AMOUNT]: goalAmountProperty * 2,
+                                    [propertyPensionEnum.MAX_PENSION_PREDICTION]: pensionProperty * 2,
+                                    [propertyPensionEnum.MAX_CAPITAL_REQUIRED]: requiredCapitalProperty * 2,
+                                    [propertyPensionEnum.MAX_SAVINGS_RATE_DAILY]: savingsRateDailyProperty * 2,
+                                    [propertyPensionEnum.MAX_SAVINGS_RATE_MONTHLY]: savingsRateMonthlyProperty * 2,
+                                })
+                                .then(_ => {
+                                    return setAsyncStorage('pensionRecommendations', {
+                                        [propertyPensionEnum.GOAL_DATE]: goalDatePension,
+                                        [propertyPensionEnum.DAYS_UNTIL_GOAL]: daysUntilGoalPension,
+                                        [propertyPensionEnum.PENSION_PREDICTION]: pensionPension,
+                                        [propertyPensionEnum.GOAL_AMOUNT]: goalAmountPension,
+                                        [propertyPensionEnum.CAPITAL_REQUIRED]: requiredCapitalPension,
+                                        [propertyPensionEnum.SAVINGS_RATE_DAILY]: savingsRateDailyPension,
+                                        [propertyPensionEnum.SAVINGS_RATE_MONTHLY]: savingsRateMonthlyPension,
+                                        [propertyPensionEnum.MAX_DAYS_UNTIL_GOAL]: daysUntilGoalPension * 2,
+                                        [propertyPensionEnum.MAX_GOAL_AMOUNT]: goalAmountPension * 2,
+                                        [propertyPensionEnum.MAX_PENSION_PREDICTION]: pensionPension * 2,
+                                        [propertyPensionEnum.MAX_CAPITAL_REQUIRED]: requiredCapitalPension * 2,
+                                        [propertyPensionEnum.MAX_SAVINGS_RATE_DAILY]: savingsRateDailyPension * 2,
+                                        [propertyPensionEnum.MAX_SAVINGS_RATE_MONTHLY]: savingsRateMonthlyPension * 2,
+                                    });
+                                });
+                            });
+                        });
+                    }); 
+                });
             });
         });
     });
 };
   
-const calculateSrri1_2 = (income, currentPlannedPurchasesInNextTwoYears) => {
-    return (income * 3) + currentPlannedPurchasesInNextTwoYears;
+const calculateSrri1_2 = (income, additionalGoals) => {
+    const srri1_2 = income * 3;
+    // add all additional goals' amounts for which the goal date is within the next 2 years
+    const dateIn2Years = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
+    additionalGoals.filter(it => {
+        const [day, month, year] = it.goalDate.split('/');
+        const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
+        return goalDate <= dateIn2Years;
+    }).array.forEach(elem => {
+        console.log('found an additional goal with goal date in the next two years, adding it to srri1_2')
+        srri1_2 = srri1_2 + elem.goalAmount;
+    });
+    return srri1_2;
 };
   
-const calculateSrri3 = (currentPlannedPurchasesInNextFiveYears, goalDateProperty, goalDatePension) => {
-    const srri3 = currentPlannedPurchasesInNextTwoYears;
+const calculateSrri3 = (additionalGoals, goalDateProperty, goalAmountProperty, goalDatePension, goalAmountPension) => {
+    const srri3 = currentPlannedPurchasesInNextFiveYears;
     const today = new Date();
+    const dateIn2Years = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
     const dateIn5Years = new Date(today.getFullYear() + 5, today.getMonth(), today.getDate());
-    if (goalDateProperty <= dateIn5Years) srri3 = srri3 + goalDateProperty;
-    if (goalDatePension <= dateIn5Years) srri3 = srri3 + goalDatePension;
+    if (goalDateProperty <= dateIn5Years) srri3 = srri3 + goalAmountProperty;
+    if (goalDatePension <= dateIn5Years) srri3 = srri3 + goalAmountPension;
+    // add all additional goals' amounts for which the goal date is within the next 5 years
+    additionalGoals.filter(it => {
+        const [day, month, year] = it.goalDate.split('/');
+        const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
+        return goalDate > dateIn2Years && goalDate <= dateIn5Years;
+    }).array.forEach(elem => {
+        console.log('found an additional goal with goal date in the next three to five years, adding it to srri3')
+        srri3 = srri3 + elem.goalAmount;
+    });
     return srri3;
 };
   

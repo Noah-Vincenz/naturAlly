@@ -72,22 +72,6 @@ export function OtherStatusPayments({ navigation, route }) {
       explanation: t("Goals.Status.consumptionExplanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: []
-    },
-    {
-      title: t("Goals.Status.otherStatusEnum.plannedPurchasesInNextTwoYears"),
-      type: otherStatusEnum.PLANNED_PURCHASES_NEXT_TWO_YEARS,
-      'index': 6,
-      explanation: t("Goals.Status.plannedPurchasesInNextTwoYearsExplanation"),
-      overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
-      content: []
-    },
-    {
-      title: t("Goals.Status.otherStatusEnum.plannedPurchasesInNextFiveYears"),
-      type: otherStatusEnum.PLANNED_PURCHASES_NEXT_FIVE_YEARS,
-      'index': 7,
-      explanation: t("Goals.Status.plannedPurchasesInNextFiveYearsExplanation"),
-      overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
-      content: []
     }
   ]);
   const [dropDownItems, setDropDownItems] = useState([
@@ -115,18 +99,6 @@ export function OtherStatusPayments({ navigation, route }) {
     ],
     [
       {label: t("Goals.Status.savings"), value: t("Goals.Status.savings"), textStyle: styles.unselectedDropDownItemText},
-    ],
-    [
-      {label: t("Goals.Status.car"), value: t("Goals.Status.car"), textStyle: styles.unselectedDropDownItemText},
-      {label: t("Goals.Status.trip"), value: t("Goals.Status.trip"), textStyle: styles.unselectedDropDownItemText},
-      {label: t("Goals.Status.house"), value: t("Goals.Status.house"), textStyle: styles.unselectedDropDownItemText},
-      {label: t("Goals.Status.other"), value: t("Goals.Status.other"), textStyle: styles.unselectedDropDownItemText}
-    ],
-    [
-      {label: t("Goals.Status.car"), value: t("Goals.Status.car"), textStyle: styles.unselectedDropDownItemText},
-      {label: t("Goals.Status.trip"), value: t("Goals.Status.trip"), textStyle: styles.unselectedDropDownItemText},
-      {label: t("Goals.Status.house"), value: t("Goals.Status.house"), textStyle: styles.unselectedDropDownItemText},
-      {label: t("Goals.Status.other"), value: t("Goals.Status.other"), textStyle: styles.unselectedDropDownItemText}
     ]
   ]);
 
@@ -362,8 +334,9 @@ export function OtherStatusPayments({ navigation, route }) {
                 .then(_ => {
                   setAsyncStorage('currentOtherStatusPayments', sections)
                   .then(_ => {
-                    return calculateGoalSuggestions(netIncome, srriData, otherData, sections)
+                    return calculateGoalSuggestions()
                     .then(_ => {
+                      console.log(`Completed goals calculation, navigating to ${nextScreen}`);
                       navigation.navigate(nextScreen, {
       
                       });
