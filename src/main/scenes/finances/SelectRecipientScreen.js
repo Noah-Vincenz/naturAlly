@@ -18,7 +18,7 @@ export function SelectRecipientScreen({ route, navigation }) {
     const retrieveCounterParties = () => {
         // call getTransactions and then insert each transaction into map counterparty->count
         // sort this by decreasing count so that most used counter party is displayed at top
-        getAsyncStorage('userToken')
+        getAsyncStorage('User_data')
         .then((userAccess) => {
             let counterPartiesMap = new Map()
             queryTurnovers(fromAccount.bankAccessId, fromAccount.id, userAccess)

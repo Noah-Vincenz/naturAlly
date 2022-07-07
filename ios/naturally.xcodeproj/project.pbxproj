@@ -32,13 +32,14 @@
 		00E356EE1AD99517003FC87E /* naturallyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = naturallyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* naturallyTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = naturallyTests.m; sourceTree = "<group>"; };
+		02FC22B12872C0A200114328 /* Ionicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Ionicons.ttf; path = ../assets/fonts/Ionicons.ttf; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* naturally.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = naturally.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = naturally/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = naturally/AppDelegate.m; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = naturally/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = naturally/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = naturally/main.m; sourceTree = "<group>"; };
-		165252BCA73C426D97658AF2 /* nettoPro.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = nettoPro.ttf; path = ../assets/fonts/nettoPro.ttf; sourceTree = "<group>"; };
+		165252BCA73C426D97658AF2 /* nettoPro.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = nettoPro.ttf; path = ../assets/fonts/nettoPro.ttf; sourceTree = "<group>"; };
 		514EA9D4A7DBEBFE7BFD1836 /* libPods-naturally.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-naturally.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = naturally/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89F521202424835B533FA250 /* Pods-naturally.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-naturally.release.xcconfig"; path = "Target Support Files/Pods-naturally/Pods-naturally.release.xcconfig"; sourceTree = "<group>"; };
@@ -114,7 +115,6 @@
 				165252BCA73C426D97658AF2 /* nettoPro.ttf */,
 			);
 			name = Resources;
-			path = "";
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -127,6 +127,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				02FC22B12872C0A200114328 /* Ionicons.ttf */,
 				13B07FAE1A68108700A75B9A /* naturally */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* naturallyTests */,
@@ -157,7 +158,6 @@
 				9473CF9423D3CFE7ABAB5589 /* Pods-naturally-naturallyTests.debug.xcconfig */,
 				00248AA42BD2641EEBAD21CE /* Pods-naturally-naturallyTests.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
