@@ -16,7 +16,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 import CalendarPicker from "react-native-calendar-picker";
 import Toast, { DURATION } from "react-native-easy-toast";
-import { setAsyncStorage } from 'src/util/StorageHelper';
+import { getAsyncStorage, setAsyncStorage } from "src/util/StorageHelper.js";
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
@@ -25,6 +25,8 @@ import moment from "moment";
 import { getStyles } from "./style";
 import Button from "../../components/Button";
 import { changeColor } from "../../util/theme/ThemeAction";
+import { formatAmount } from 'src/util/HelperFunctions';
+import { calculateGoalSuggestions } from "../util/GoalsCalculationUtil";
 
 export const AdditionalGoal = ({ navigation }) => {
   const [select, setSelect] = useState(0);
@@ -70,9 +72,37 @@ export const AdditionalGoal = ({ navigation }) => {
       blanktoast.show("Monthly savings rate cannot be empty", 1000);
       return false;
     } else {
-      setAsyncStorage('dateOfBirth', selectedDate)
-      .then(_ => {
-        navigation.navigate(t("Goals.Screens.Goals"))
+      // retrieve currently saved additional goals list
+      getAsyncStorage('additionalGoals')
+      .then((additionalGoalsFromStorage) => {
+        console.log(additionalGoalsFromStorage);
+        console.log('Create new goal');
+        // create new goal object to be stored
+        const newGoal = {
+          goalName: goalName,
+          goalDescription: description,
+          goalDate: selectedDate,
+          goalAmount: goalAmount,
+          goalMonthlySavingsRate: monthlySavingsRate,
+        };
+        // append to current additional goals list or create new single item list if empty
+        var currentAdditionalGoals;
+        if (additionalGoalsFromStorage == null) {
+          console.log('creating a new single item list for additional goals as no additional goals exist yet')
+          currentAdditionalGoals = [newGoal];
+        } else {
+          console.log('appending a new single item to the list of existing additional goals')
+          console.log(additionalGoalsFromStorage);
+          currentAdditionalGoals = additionalGoalsFromStorage.push(newGoal);
+        }
+        setAsyncStorage('additionalGoals', currentAdditionalGoals)
+        .then(_ => {
+          return calculateGoalSuggestions()
+          .then(_ => {
+            console.log(`Completed goals calculation, navigating to ${nextScreen}`);
+            navigation.navigate(t("Goals.Screens.Goals"));
+          });
+        });
       });
     }
   };
@@ -88,6 +118,13 @@ export const AdditionalGoal = ({ navigation }) => {
   const leftArrowActiveIcon = require("resources/img/left-arrow-pink.png");
   const rightArrowActiveIcon = require("resources/img/right-arrow-pink.png");
 
+  const getValueTextInputChange = (numberAsText) => {
+    console.log(numberAsText);
+    let numberWithoutCommas = numberAsText.replaceAll(",", "").replaceAll(".", "");
+    console.log(formatAmount(Number(numberWithoutCommas)));
+    return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+  };
+
   const startDate = selectedDate ? selectedDate.toString() : "";
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -95,23 +132,23 @@ export const AdditionalGoal = ({ navigation }) => {
         <View style={styles.inputContainer}>
           <Inputfield
             style={styles.inputStyle}
-            placeholderTextColor={theme.PLACEHOLDER_TEXT_COLOR}
-            placeholder={t("Goals.AdditionalGoal.goalNamePlaceholder")}
-            value={description}
+            themeColor={theme.RED_MARS}
+            value={goalName}
             onChangeText={(val) => setGoalName(val)}
             onFocusdata={(val) => console.log(val)}
             autoCapitalize="none"
+            labelText={t("Goals.AdditionalGoal.goalNamePlaceholder")}
           />
         </View>
         <View style={styles.inputContainer}>
           <Inputfield
             style={styles.inputStyle}
-            placeholderTextColor={theme.PLACEHOLDER_TEXT_COLOR}
-            placeholder={t("Goals.AdditionalGoal.descriptionPlaceholder")}
+            themeColor={theme.RED_MARS}
             value={description}
             onChangeText={(val) => setDescription(val)}
             onFocusdata={(val) => console.log(val)}
             autoCapitalize="none"
+            labelText={t("Goals.AdditionalGoal.descriptionPlaceholder")}
           />
         </View>
         <View style={styles.calenderInputContainer}>
@@ -212,9 +249,9 @@ export const AdditionalGoal = ({ navigation }) => {
         <View style={styles.inputContainer}>
           <Inputfield
             style={styles.inputStyle}
-            placeholderTextColor={theme.PLACEHOLDER_TEXT_COLOR}
-            placeholder={t("Goals.AdditionalGoal.goalAmountPlaceholder")}
-            value={description}
+            themeColor={theme.RED_MARS}
+            labelText={t("Goals.AdditionalGoal.goalAmountPlaceholder")}
+            value={goalAmount}
             onChangeText={(val) => setGoalAmount(val)}
             onFocusdata={(val) => console.log(val)}
             autoCapitalize="none"
@@ -223,9 +260,9 @@ export const AdditionalGoal = ({ navigation }) => {
         <View style={styles.inputContainer}>
           <Inputfield
             style={styles.inputStyle}
-            placeholderTextColor={theme.PLACEHOLDER_TEXT_COLOR}
-            placeholder={t("Goals.AdditionalGoal.monthlySavingsRatePlaceholder")}
-            value={description}
+            themeColor={theme.RED_MARS}
+            labelText={t("Goals.AdditionalGoal.monthlySavingsRatePlaceholder")}
+            value={monthlySavingsRate}
             onChangeText={(val) => setMonthlySavingsRate(val)}
             onFocusdata={(val) => console.log(val)}
             autoCapitalize="none"
@@ -238,7 +275,7 @@ export const AdditionalGoal = ({ navigation }) => {
         </View>
         <View style={styles.buttonContainer}>
           <Button
-            backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
+            backgroundColor={theme.RED_MARS}
             btnTitle={t("create")}
             navigation={navigation}
             onPressData={() => handleSubmit()}

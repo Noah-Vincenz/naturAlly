@@ -50,7 +50,7 @@ export function SignIn(props) {
         } else {
           blanktoast.show("Login Failed", 1000);
         }
-       }else{
+       } else{
         blanktoast.show("Login details have not been found, please sign up", 1000);
        }
       });
@@ -120,6 +120,7 @@ export function SignIn(props) {
           <View style={styles.formContainer}>
             <View style={styles.inputFieldContainer}>
               <Inputfield
+                themeColor={themeColor}
                 style={styles.inputStyle}
                 value={email}
                 onChangeText={(val) => setEmail(val)}
@@ -132,6 +133,7 @@ export function SignIn(props) {
             <View style={styles.inputFieldContainer}>
               <Inputfield
                 style={styles.inputStyle}
+                themeColor={themeColor}
                 value={password}
                 onChangeText={(val) => setPassword(val)}
                 labelText={t("Login.PasswordPlaceholder")}

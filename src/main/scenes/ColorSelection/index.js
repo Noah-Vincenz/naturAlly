@@ -274,8 +274,7 @@ export const ColorSelection = ({ navigation }) => {
         <View style={styles.postcodeInputContainer}>
           <Inputfield
             style={styles.inputStyle}
-            placeholderTextColor={theme.PRIMARY_BORDER_COLOR}
-            placeholder={t("ColorSelection.PostcodePlaceholder")}
+            labelText={t("ColorSelection.PostcodePlaceholder")}
             value={postCode}
             onChangeText={(val) => setPostCode(val)}
             onFocusdata={(val) => console.log(val)}

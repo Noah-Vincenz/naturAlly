@@ -14,12 +14,12 @@ import {
 } from "react-native-responsive-screen";
 import { FONT_SIZE_EXTRA_SMALL } from "resources/styles/typography.js";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily.js";
-
 import { useSelector, useDispatch } from "react-redux";
 import { styles } from "./style";
 
 const Inputfield = ({
   style,
+  themeColor,
   placeholderTextColor,
   placeholder,
   value,
@@ -34,7 +34,6 @@ const Inputfield = ({
   autoCapitalize
 }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
-  const themeColor = useSelector((state) => state.ThemeReducer.color);
   const dispatchTheme = useDispatch();
   const [focusInput, setFocusInput] = useState(false);
   const [blurInput, setBlurInput] = useState(true);

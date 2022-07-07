@@ -65,6 +65,7 @@
     "equity": "Eigenkapital",
     "pensionStart": "Rentenbeginn",
     "pensionValuePrediction": "Voraussichtlicher Rentenwert",
+    "other": "Andere",
     "AdditionalGoal": {
       "goalDatePlaceholder": "Ziel Datum",
       "goalNamePlaceholder": "Ziel Name",
@@ -79,13 +80,11 @@
       "otherCapitalExplanation": "Hier gehört alles hinein, was du vorher anderen Guthaben nicht zuordnen konntest",
       "propertyFinancingExplanation": "Meist gibt es ein oder mehrere Darlehen, die zur Finanzierung der Immobilie dienten. Durch deine Angaben kannst du hier vielleicht deine Kosten reduzieren.",
       "otherLiabilitiesExplanation": "Hier gehört alles hinein, was du vorher anderen Verbindlichkeiten nicht zuordnen konntest",
-      "monthlyRatePropertyExplanation": "",
+      "monthlyRatePropertyExplanation": "Zahlst Du Miete für Dein Wohnen oder hast Du etwas eigenes? Falls Du Mieter bist, trage bitte hier Deine monatliche Gesamtmiete ein. Falls Du in Deinem Eigentum lebst, trage hier bitte Deine monatliche Belastung für Deine Immobilienfinanzierung ein.",
       "propertySavingsExplanation": "Vielleicht sparst Du schon in einen Bausparvertrag, vielleicht hast Du schon anderweitig einen Vertrag mit regelmässigen Zahlungen geschlossen, um Dein Immobilienziel zu erreichen.",
       "pensionSavingsExplanation": "Eine Lebens- oder Rentenversicherung hast Du bereits? Oder hast Du einen Fondssparplan für Deine Altersversorgung abgeschlossen?",
       "educationSavingsExplanation": "Eine Ausbildungs-Versicherung hast Du bereits? Oder hast Du einen Fondssparplan für Die Ausbildung Deiner Kinder abgeschlossen?",
       "consumptionExplanation": "Vielleicht hat finAlly Deine Sparbeträge oder Kreditraten bereits erkannt. Falls nicht, trage sie hier bitte ein. Als Konsum gelten Vorgänge, die Reisen, Auto, Elektronik, Deine Hobbys oder andere Anschaffungen betreffen",
-      "plannedPurchasesInNextTwoYearsExplanation": "Wenn Du weißt, dass in den nächsten 2 Jahren fixe Anschaffungen anstehen, trage diese bitte hier ein. Für diese Art von fixen Anschaffungen werden Deine Liquiden Anlagen angepasst.",
-      "plannedPurchasesInNextFiveYearsExplanation": "Wenn Du weißt, dass in den nächsten 5 Jahren fixe Anschaffungen anstehen, trage diese bitte hier ein. Für diese Art von fixen Anschaffungen werden Deine Planbaren Anlagen angepasst.",
       "buildingSocietyContract": "Bausparvertrag",
       "savingsContract": "Sparvertrag",
       "lifePensionInsurance": "Lebens-/Rentenversicherung",
@@ -145,9 +144,7 @@
         "pensionSavings": "Renten Sparen (monatlich)",
         "educationSavings": "Ausbildung Sparen (monatlich)",
         "consumptionLoan": "Konsum Darlehen (monatlich)",
-        "consumptionSavings": "Konsum Sparen (monatlich)",
-        "plannedPurchasesInNextTwoYears": "Geplante Anschaffungen in den nächsten 2 Jahren",
-        "plannedPurchasesInNextFiveYears": "Geplante Anschaffungen in den nächsten 5 Jahren"
+        "consumptionSavings": "Konsum Sparen (monatlich)"
       },
       "propertyPensionEnum": {
         "goalDate": "Ziel Datum",
