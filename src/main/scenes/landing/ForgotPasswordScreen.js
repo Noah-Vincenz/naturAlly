@@ -1,298 +1,183 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   StyleSheet,
   Text,
   View,
   TouchableOpacity,
-  TextInput,
   Image,
-  FlatList,
 } from "react-native";
 import {
-  FONT_WEIGHT_BOLD,
-  FONT_SIZE_HEADING,
-  FONT_WEIGHT_REGULAR,
-  FONT_SIZE_STANDARD,
-} from "resources/styles/typography";
-import {
-  GREEN_TARGETS,
-  GREY_LIGHT,
-  BLACK,
-  WHITE,
-  GREY_DARK,
-  GREY_MEDIUM,
-  GREY_EXTRA_LIGHT,
-} from "resources/styles/colours";
-import {
-  DARK_BACKGROUND,
-  GREEN_DARK,
-  GREY_EXTRA_DARK,
-  WHITE_DARK,
-} from "../../resources/styles/colours";
-import {
-  FONT_SIZE_LARGE,
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,
-  FONT_SIZE_STANDARD_SMALL,
 } from "../../resources/styles/typography";
+import { BLACK } from "../../resources/styles/typography";
 import { useTranslation } from "react-i18next";
-import { Icon } from "react-native-elements";
-import { useSelector,useDispatch } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp
+} from "react-native-responsive-screen";
+import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily.js";
+import Inputfield from "../components/Inputfield";
+import Toast, { DURATION } from "react-native-easy-toast";
 
 export function ForgotPasswordScreen({ navigation }) {
   const { t } = useTranslation();
-  const [resetType, setResetType] = useState("Mail");
-  const [country, setCountry] = useState(t("Language"));
   const [email, setEmail] = useState("");
-  const [number, setNumber] = useState("");
   const [emailValid, setEmailValid] = useState(false);
-  const [numberValid, setNumberValid] = useState(false);
   const theme = useSelector((state) => state.ThemeReducer.theme);
-  const styles = getStyles(theme);
-  const resetTypePhone = "Phone";
-  const resetTypeMail = "Mail";
-  
+  const themeColor = useSelector((state) => state.ThemeReducer.color);
+  const styles = getStyles(theme, themeColor);
+
   const validateMail = (mail) => {
     let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;
-    if (reg.test(mail) === false) {
+    if (mail == "") {
+      blanktoast.show("Email can't be empty", 1000);
+    }
+    else if (reg.test(mail) === false) {
+      blanktoast.show("Use a valid Email", 1000);
       console.log("Your email address is not valid");
       setEmailValid(false);
       setEmail(mail);
       return false;
     } else {
+      console.log('sdss');
       setEmailValid(true);
       setEmail(mail);
-      console.log("Email address is valid");
+      otpCallFunc()
+
     }
   };
-  const validateNumber = (number) => {
-    let reg = /^[\d ()]+$/;
-    if (reg.test(number) === false) {
-      console.log("Phone number is invalid");
-      setNumberValid(false);
-      setNumber(number);
-      return false;
-    } else {
-      setNumberValid(true);
-      setNumber(number);
-      console.log("Phone number is valid");
-      console.log(numberValid);
-    }
-  };
+  const otpCallFunc = () => {
+    fetch("http://18.192.197.167:3001/api/send-email", {
+      headers: {
+        "Content-type": "application/json",
+      },
+      method: "POST",
+      body: JSON.stringify({
+        toEmail: email
+      }),
+    })
+      .then((response) => response.json())
+      .then((response2) => {
+        var msgstr = response2.msg.split(" ")
+        if (response2.data) {
+          // blanktoast.show("User Signup successfully", 1000);
+          setTimeout(() => {
+            navigation.navigate("Verification Code", {
+              otp: msgstr[5],
+              toEmail: email,
+              forgotPass: true
+            });
+          }, 1000);
+        }
+      }).catch((err) => {
+        console.log('eeeeee', err);
+      })
+  }
+  const messageActiveIcon =
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/message-active-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
+        ? require("resources/img/message-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/message-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/message-active-pink.png")
+            : require("resources/img/message-active.png");
 
   return (
     <View style={styles.container}>
-      <View style={styles.h1View}>
-        <Text style={styles.h1}>{t("ForgotPassword.h1")}</Text>
-        <Text style={styles.h2}>{t("ForgotPassword.h2")}</Text>
-      </View>
-      {resetType === resetTypeMail ? (
-        <View style={styles.textInputView}>
-          <View style={styles.textInputBorder}>
-            <TextInput
-              style={styles.textInputField}
-              placeholder={t("ForgotPassword.MailPlaceholder")}
-              placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-              onChangeText={(text) => {
-                validateMail(text);
-              }}
+      <View style={styles.textInputView}>
+        <View style={styles.logoImageContainer}>
+          {theme.mode === "Dark" ? (
+            <Image
+              source={require("resources/img/naturAlly-logo-dark.png")}
+              style={styles.imageLogo}
             />
-            {emailValid ? (
-              <Icon
-                name="checkmark-outline"
-                color="green"
-                type="ionicon"
-                size={30}
-                padding={4}
-              />
-            ) : email != "" && emailValid === false ? (
-              <Icon
-                name="close-outline"
-                color="red"
-                type="ionicon"
-                size={30}
-                padding={4}
-              />
-            ) : null}
+          ) : (
+            <Image
+              source={require("resources/img/naturAlly-logo-light.png")}
+              style={styles.imageLogo}
+            />
+          )}
+          <Text style={styles.logoTextOne}>
+            {t("Login.ForgotPassword")}
+          </Text>
+        </View>
+        <View style={styles.formContainer}>
+          <View>
+            <Inputfield
+              style={styles.inputStyle}
+              value={email}
+              onChangeText={(val) => setEmail(val)}
+              labelText={t("Login.EmailPlaceholder")}
+              activeIcon={messageActiveIcon}
+              inActiveIcon={require("resources/img/message-inactive.png")}
+              autoCapitalize="none"
+            />
           </View>
         </View>
-      ) : (
-        <View style={styles.textInputView}>
-          <View style={styles.textInputBorder}>
-            <Text style={styles.country}>{country}</Text>
-            {/*TODO: this should be updated automaticly if u start ur number with a different area code like +49 for german. And The default will allways be set to the detected language*/}
-            <TextInput
-              style={styles.textInputField}
-              placeholder={t("ForgotPassword.PhonePlaceholder")}
-              placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-              onChangeText={(text) => {
-                validateNumber(text);
-              }}
-            />
-            {numberValid ? (
-              <Icon
-                name="checkmark-outline"
-                color="green"
-                type="ionicon"
-                size={30}
-                padding={4}
-              />
-            ) : number != "" && numberValid === false ? (
-              <Icon
-                name="close-outline"
-                color="red"
-                type="ionicon"
-                size={30}
-                padding={4}
-              />
-            ) : null}
-          </View>
-        </View>
-      )}
-      <View style={styles.resetButtonView}>
 
-        {numberValid || emailValid ?
-        <TouchableOpacity style={styles.resetButtonContainer} >
-          <Text style={styles.buttonText}>{t("ForgotPassword.ResetButton")}</Text>
+        <TouchableOpacity style={styles.iconBtn} onPress={() => validateMail(email)}>
+          {themeColor === theme.PRIMARY_GREEN ? (
+            <Image
+              source={require("resources/img/next-btn-green-icon.png")}
+              style={styles.imageIcon}
+            />
+          ) : themeColor === theme.PRIMARY_YELLOW ? (
+            <Image
+              source={require("resources/img/next-btn-yellow-icon.png")}
+              style={styles.imageIcon}
+            />
+          ) : themeColor === theme.PRIMARY_BLUE ? (
+            <Image
+              source={require("resources/img/next-btn-blue-icon.png")}
+              style={styles.imageIcon}
+            />
+          ) : themeColor === theme.PRIMARY_RED ? (
+            <Image
+              source={require("resources/img/next-btn-pink-icon.png")}
+              style={styles.imageIcon}
+            />
+          ) : (
+            <Image
+              source={require("resources/img/next-btn-icon.png")}
+              style={styles.imageIcon}
+            />
+          )}
         </TouchableOpacity>
-        :
-        <TouchableOpacity style={styles.resetButtonContainerDisabled} disabled={true}>
-          <Text style={styles.buttonText}>{t("ForgotPassword.ResetButton")}</Text>
-        </TouchableOpacity>
-        
-}
       </View>
-      <View
-        style={{ flexDirection: "row", paddingHorizontal: 30, marginTop: "2%" }}
+      <TouchableOpacity
+        style={styles.bottomLinkContainer}
+        onPress={() => navigation.navigate("Sign Up")}
       >
-        <View style={styles.lineView} />
-        <Text style={styles.lineText}>Or</Text>
-        <View style={styles.lineView} />
-      </View>
-      {resetType == resetTypeMail ? (
-        <View>
-          <TouchableOpacity
-            style={styles.phoneResetView}
-            onPress={() => {
-              setResetType(resetTypePhone);
-            }}
-          >
-            <Text style={styles.phoneResetText}>
-              {t("ForgotPassword.ViaPhone")}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      ) : (
-        <View>
-          <TouchableOpacity
-            style={styles.phoneResetView}
-            onPress={() => {
-              setResetType(resetTypeMail);
-            }}
-          >
-            <Text style={styles.phoneResetText}>
-              {t("ForgotPassword.ViaEmail")}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      )}
+        <Text style={styles.bottomLinkText}>
+          {t("Login.BottomLink")}{"  "}
+          <Text style={{ color: themeColor }}>
+            {t("Login.BottomActiveLink")}
+          </Text>
+        </Text>
+      </TouchableOpacity>
+      <Toast
+        position="center"
+        ref={(ref) => {
+          blanktoast = ref;
+        }}
+        style={{ backgroundColor: BLACK }}
+      />
     </View>
   );
 }
 
-const getStyles = (theme)=>StyleSheet.create({
+const getStyles = (theme, themeColor) => StyleSheet.create({
   container: {
     flex: 1,
-
-    justifyContent: "center",
-  },
-  h1: {
-    fontSize: FONT_SIZE_LARGE,
-    textAlign: "right",
-    color: theme.ORANGE
-  },
-  h2: {
-    fontSize: FONT_SIZE_STANDARD_LARGE,
-    textAlign: "right",
-    marginTop: "2%",
-    color: theme.PRIMARY_TEXT_COLOR
-  },
-  h3: {
-    fontSize: FONT_SIZE_SMALL,
-    textAlign: "right",
-    marginTop: "2%",
-  },
-  h1View: {
-    paddingRight: "3%"
-  },
-
-  textInputView: { alignItems: "center", marginTop: "15%" },
-  textInputBorder: {
-    width: "85%",
-    alignItems: "center",
-    flexDirection: "row",
-
-    justifyContent: "flex-start",
-    //marginBottom:"2%",
-    borderRadius: 5,
-    borderBottomWidth: 1,
-    borderColor: theme.PRIMARY_BORDER_COLOR,
-  },
-
-  textInputField: {
-    width: "85%",
-    color: theme.PRIMARY_TEXT_COLOR,
-    height: 50,
-  },
-  resetButtonView: {
-    marginTop: "5%",
     alignItems: "center",
   },
-  resetButtonContainer: {
-   marginTop: "2%",
-    marginBottom: "2%",
-    // textAlign: "center",
-    paddingHorizontal: "3%",
-    paddingVertical: "2%",
-    backgroundColor: theme.PRIMARY_BUTTON_COLOR,
-    borderRadius: 30,
-  },
-  resetButtonContainerDisabled: {
-   marginTop: "2%",
-    marginBottom: "2%",
-    // textAlign: "center",
-    paddingHorizontal: "3%",
-    paddingVertical: "2%",
-    backgroundColor: theme.SECONDARY_BUTTON_COLOR,
-    borderRadius: 30,
-  },
-  resetButtonText: {
-    //paddingHorizontal: "10%",
-    // textAlign: "center",
-    fontSize: FONT_SIZE_STANDARD,
-    color: theme.PRIMARY_TEXT_COLOR
-  },
-  lineView: {
-    backgroundColor: theme.PRIMARY_BORDER_COLOR,
-    height: 1,
-    flex: 1,
-    alignSelf: "center",
-  },
-  lineText: {
-    alignSelf: "center",
-    paddingHorizontal: 5,
-    fontSize: FONT_SIZE_SMALL,
-    color: theme.TERTIARY_TEXT_COLOR,
-  },
-  phoneResetView: {
+  textInputView: {
     alignItems: "center",
-    backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
-    marginTop: "2%",
-  },
-  phoneResetText: {
-    backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
-    fontSize: FONT_SIZE_SMALL,
-    color: theme.TERTIARY_TEXT_COLOR,
+    marginTop: "15%"
   },
   country: {
     paddingBottom: "1%",
@@ -301,7 +186,53 @@ const getStyles = (theme)=>StyleSheet.create({
     borderColor: theme.TERTIARY_TEXT_COLOR,
     color: theme.TERTIARY_TEXT_COLOR,
   },
-  buttonText:{
-    color:theme.BUTTON_TEXT_COLOR
-  }
+  imageIcon: {
+    width: wp("20%"),
+    height: wp("20%"),
+  },
+  logoImageContainer: {
+    marginTop: hp('6%')
+  },
+  imageLogo: {
+    width: wp("25%"),
+    height: wp("25%"),
+    alignSelf: "center",
+  },
+  bottomLinkContainer: {
+    marginTop: hp("4%"),
+    alignSelf: "center",
+  },
+  bottomLinkText: {
+    color: theme.TERTIARY_TEXT_COLOR,
+    textAlign: "center",
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+    fontSize: FONT_SIZE_SMALL,
+  },
+  logoTextOne: {
+    color: theme.PRIMARY_TEXT_COLOR,
+    textAlign: "center",
+    marginTop: hp("4%"),
+    fontSize: FONT_SIZE_STANDARD_LARGE,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+  },
+  inputStyle: {
+    borderBottomWidth: 0.6,
+    borderColor: theme.PRIMARY_TEXT_COLOR,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
+    paddingRight: wp("20%"),
+    //paddingLeft: Platform.OS === "ios" ? wp("1%") : wp('1%'),
+    paddingBottom: Platform.OS === "ios" ? 5 : 3,
+    color: themeColor,
+  },
+  formContainer: {
+    width: wp("90%"),
+    alignSelf: "center",
+    marginTop: hp("1%"),
+  },
+  iconBtn: {
+    width: wp("20%"),
+    height: wp("20%"),
+    alignSelf: "center",
+    marginTop: hp("5%"),
+  },
 });

@@ -18,3 +18,12 @@ export const changeColor = (color) => {
     })
   }
 }
+
+export const tokenget = (token)=>{
+  return (dispatch) => {
+    dispatch({
+      type: "GET_TOKEN",
+      userToken: token
+    })
+  }
+}

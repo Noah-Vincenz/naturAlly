@@ -57,7 +57,7 @@ export function AccountsScreen({ navigation }) {
 
   const forceRefreshFromBank = (bankAccessId) => {
     console.log("Force refreshing access from bank")
-    getAsyncStorage('userToken')
+    getAsyncStorage('User_data')
     .then((userAccess) => {
       refreshBankAccess(userAccess, bankAccessId)
       .then((response) => {
@@ -72,7 +72,7 @@ export function AccountsScreen({ navigation }) {
 
   const renewConsent = (href) => {
     console.log("Renewing user consent for bank")
-    getAsyncStorage('userToken')
+    getAsyncStorage('User_data')
     .then((userAccess) => {
       renewUserConsent(userAccess, href)
       .then((response) => {
@@ -89,7 +89,7 @@ export function AccountsScreen({ navigation }) {
 
   const retrieveAccounts = () => {
     console.log("Retrieving bank accesses")
-    getAsyncStorage('userToken')
+    getAsyncStorage('User_data')
     .then((userAccess) => {
       getBankAccesses(userAccess)
       .then((response) => {
@@ -133,7 +133,7 @@ export function AccountsScreen({ navigation }) {
   // }, [navigation]);
 
   const addAccount = () => {
-    getAsyncStorage('userToken')
+    getAsyncStorage('User_data')
     .then((userTokenFromStorage) => {
       createBankAccess(userTokenFromStorage)
       .then((response) => {

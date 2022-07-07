@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { MyContext } from "../util/Context";
 import { StyleSheet, Image, TouchableOpacity, View, Text } from "react-native";
-import IOSIcon from "react-native-vector-icons/Ionicons";
+// import IOSIcon from "react-native-vector-icons/Ionicons";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import { ORANGE_RISK } from "../resources/styles/colours";
 import { Icon } from "react-native-elements";
@@ -113,6 +113,21 @@ export const BackHeader = ({ navigation }) => {
   );
 };
 
+export const LeftHeaderBackIcon = ({ navigation, navigationScreen }) => {
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  return (
+    <TouchableOpacity
+      onPress={() => navigationScreen !== undefined ? navigation.navigate(navigationScreen): navigation.goBack()}
+    >
+      <Image
+        source={require('resources/img/back-icon.png')}
+        style={styles.buttonBackIcon}
+      />
+    </TouchableOpacity>
+  )
+}
+
 const getStyles = (theme) =>
   StyleSheet.create({
     button: {
@@ -144,5 +159,9 @@ const getStyles = (theme) =>
     },
     middleHeaderText: {
       color: theme.PRIMARY_TEXT_COLOR,
+    },
+    buttonBackIcon: {
+      width: wp('18%'),//61
+      height: wp("12%") //48
     },
   });
