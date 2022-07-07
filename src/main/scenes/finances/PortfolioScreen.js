@@ -41,7 +41,7 @@ export function PortfolioScreen({ route, navigation }) {
   }, []);
 
   const loadPortfolio = () => {
-    getAsyncStorage('userToken')
+    getAsyncStorage('User_data')
     .then((userAccess) => {
       getPortfolioPositions(userAccess, bankAccessId, id)
       .then((porfolioPositions) => {

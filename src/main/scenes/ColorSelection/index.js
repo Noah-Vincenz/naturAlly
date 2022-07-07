@@ -24,6 +24,8 @@ import moment from "moment";
 import { getStyles } from "./style";
 import Button from "../components/Button";
 import { changeColor } from "../../util/theme/ThemeAction";
+import { getAsyncStorage, setAsyncStorage } from "../../util/StorageHelper";
+import { updateUser } from "../../util/userReducerAction/userAction";
 
 export const ColorSelection = ({ navigation }) => {
   const [select, setSelect] = useState(0);
@@ -38,9 +40,10 @@ export const ColorSelection = ({ navigation }) => {
   const themeColor = useSelector((state) => state.ThemeReducer.color);
 
   const dispatchColor = useDispatch();
+  const dispatch = useDispatch();
 
   const { t } = useTranslation();
-  const styles = getStyles(theme,themeColor);
+  const styles = getStyles(theme, themeColor);
 
   const onDateChange = (date) => {
     const formattedDate = moment(date).format("DD/MM/YYYY");
@@ -50,14 +53,28 @@ export const ColorSelection = ({ navigation }) => {
   };
 
   const handleSubmit = () => {
-    if(!selectedDate){
+    if (!selectedDate) {
       blanktoast.show("Please select a date of birth", 1000);
       return false;
     } else if (postCode === "") {
       blanktoast.show("Postcode cannot be empty", 1000);
       return false;
     } else {
-        navigation.navigate("Main Tabs")
+      getAsyncStorage('User_data')
+        .then((userTokenFromStorage) => {
+
+          if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+            userTokenFromStorage.profileCompleted = true
+            userTokenFromStorage.dob = selectedStartDate
+            userTokenFromStorage.postCode = postCode
+            setAsyncStorage('User_data', userTokenFromStorage).then((data) => {
+              dispatch(updateUser(userTokenFromStorage));
+              // navigation.navigate("Color Selection")
+              navigation.navigate('RootNavigator', { screen: 'Main Tabs' })
+            })
+            console.log(userTokenFromStorage);
+          }
+        });
     }
   };
 
@@ -67,7 +84,7 @@ export const ColorSelection = ({ navigation }) => {
     setIconColor(true);
   };
 
-  const handleColorPress = (val,color) => {
+  const handleColorPress = (val, color) => {
     dispatchColor(changeColor(color))
     const active = select === val ? -1 : val;
     setSelect(active);
@@ -78,78 +95,78 @@ export const ColorSelection = ({ navigation }) => {
     themeColor === theme.PRIMARY_GREEN
       ? require("resources/img/date-active-green.png")
       : themeColor === theme.PRIMARY_YELLOW
-      ? require("resources/img/date-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
-      ? require("resources/img/date-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
-      ? require("resources/img/date-active-pink.png")
-      : require("resources/img/date-active.png");
+        ? require("resources/img/date-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/date-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/date-active-pink.png")
+            : require("resources/img/date-active.png");
 
   const pastCodeActiveIcon =
     themeColor === theme.PRIMARY_GREEN
       ? require("resources/img/post-code-active-green.png")
       : themeColor === theme.PRIMARY_YELLOW
-      ? require("resources/img/post-code-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
-      ? require("resources/img/post-code-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
-      ? require("resources/img/post-code-active-pink.png")
-      : require("resources/img/post-code-active.png");
+        ? require("resources/img/post-code-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/post-code-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/post-code-active-pink.png")
+            : require("resources/img/post-code-active.png");
 
   const leftArrowActiveIcon =
     themeColor === theme.PRIMARY_GREEN
       ? require("resources/img/left-arrow-green.png")
       : themeColor === theme.PRIMARY_YELLOW
-      ? require("resources/img/left-arrow-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
-      ? require("resources/img/left-arrow-blue.png")
-      : themeColor === theme.PRIMARY_RED
-      ? require("resources/img/left-arrow-pink.png")
-      : require("resources/img/left-arrow.png");
-  
-  const rightArrowActiveIcon = 
-      themeColor === theme.PRIMARY_GREEN
-        ? require("resources/img/right-arrow-green.png")
-        : themeColor === theme.PRIMARY_YELLOW
+        ? require("resources/img/left-arrow-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/left-arrow-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/left-arrow-pink.png")
+            : require("resources/img/left-arrow.png");
+
+  const rightArrowActiveIcon =
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/right-arrow-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
         ? require("resources/img/right-arrow-yellow.png")
         : themeColor === theme.PRIMARY_BLUE
-        ? require("resources/img/right-arrow-blue.png")
-        : themeColor === theme.PRIMARY_RED
-        ? require("resources/img/right-arrow-pink.png")
-        : require("resources/img/right-arrrow.png");
-    
-    const iconData = [
-      {
-        key: "orange",
-        tick_image_active: require("resources/img/tick_orange_active.png"),
-        tick_image_inactive: require("resources/img/orange_inactive.png"),
-        active_color: theme.ORANGE
-      },
-      {
-        key: "green",
-        tick_image_active: require("resources/img/tick_green_active.png"),
-        tick_image_inactive: require("resources/img/green_inactive.png"),
-        active_color: theme.PRIMARY_GREEN
-      },
-      {
-        key: "yellow",
-        tick_image_active: require("resources/img/tick_yellow_active.png"),
-        tick_image_inactive: require("resources/img/yellow_inactive.png"),
-        active_color: theme.PRIMARY_YELLOW
-      },
-      {
-        key: "blue",
-        tick_image_active: require("resources/img/tick_blue_active.png"),
-        tick_image_inactive: require("resources/img/blue_inactive.png"),
-        active_color: theme.PRIMARY_BLUE
-      },
-      {
-        key: "red",
-        tick_image_active: require("resources/img/tick_pink_active.png"),
-        tick_image_inactive: require("resources/img/pink_inactive.png"),
-        active_color: theme.PRIMARY_RED
-      },
-    ];
+          ? require("resources/img/right-arrow-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/right-arrow-pink.png")
+            : require("resources/img/right-arrrow.png");
+
+  const iconData = [
+    {
+      key: "orange",
+      tick_image_active: require("resources/img/tick_orange_active.png"),
+      tick_image_inactive: require("resources/img/orange_inactive.png"),
+      active_color: theme.ORANGE
+    },
+    {
+      key: "green",
+      tick_image_active: require("resources/img/tick_green_active.png"),
+      tick_image_inactive: require("resources/img/green_inactive.png"),
+      active_color: theme.PRIMARY_GREEN
+    },
+    {
+      key: "yellow",
+      tick_image_active: require("resources/img/tick_yellow_active.png"),
+      tick_image_inactive: require("resources/img/yellow_inactive.png"),
+      active_color: theme.PRIMARY_YELLOW
+    },
+    {
+      key: "blue",
+      tick_image_active: require("resources/img/tick_blue_active.png"),
+      tick_image_inactive: require("resources/img/blue_inactive.png"),
+      active_color: theme.PRIMARY_BLUE
+    },
+    {
+      key: "red",
+      tick_image_active: require("resources/img/tick_pink_active.png"),
+      tick_image_inactive: require("resources/img/pink_inactive.png"),
+      active_color: theme.PRIMARY_RED
+    },
+  ];
 
   const startDate = selectedDate ? selectedDate.toString() : "";
   return (
@@ -169,6 +186,11 @@ export const ColorSelection = ({ navigation }) => {
           )}
         </View>
         <View style={styles.calenderInputContainer}>
+          {selectedDate &&
+            <Text style={styles.inputParagraphText}>
+              {t("ColorSelection.DobPlaceholder")}
+            </Text>
+          }
           <TouchableOpacity
             onPress={handlePressCalender}
             style={[
@@ -223,7 +245,7 @@ export const ColorSelection = ({ navigation }) => {
               selectedStartDate={selectedStartDate}
               textStyle={{
                 color: theme.PRIMARY_TEXT_COLOR,
-                fontFamily:FONT_FAMILY_NETTO_PRO
+                fontFamily: FONT_FAMILY_NETTO_PRO
               }}
               width={wp('90%')}
               weekdays={['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']}
@@ -238,16 +260,16 @@ export const ColorSelection = ({ navigation }) => {
                 />
               }
               dayLabelsWrapper={{
-                borderTopWidth:0,
-                borderBottomWidth:0
+                borderTopWidth: 0,
+                borderBottomWidth: 0
               }}
               monthTitleStyle={{
-                fontFamily:FONT_FAMILY_NETTO_PRO,
-                fontSize:FONT_SIZE_SMALL
+                fontFamily: FONT_FAMILY_NETTO_PRO,
+                fontSize: FONT_SIZE_SMALL
               }}
               yearTitleStyle={{
-                fontFamily:FONT_FAMILY_NETTO_PRO,
-                fontSize:FONT_SIZE_SMALL
+                fontFamily: FONT_FAMILY_NETTO_PRO,
+                fontSize: FONT_SIZE_SMALL
               }}
               nextComponent={
                 <Image
@@ -296,7 +318,7 @@ export const ColorSelection = ({ navigation }) => {
               <TouchableOpacity
                 key={item.key}
                 style={styles.colorImageContainer}
-                onPress={() => handleColorPress(index,item.active_color)}
+                onPress={() => handleColorPress(index, item.active_color)}
               >
                 {select === index ? (
                   <Image
@@ -325,11 +347,11 @@ export const ColorSelection = ({ navigation }) => {
           </View>
         </View>
         <Toast
-            position="center"
-            ref={(ref) => {
-              blanktoast = ref;
-            }}
-            style={{ backgroundColor: BLACK }}
+          position="center"
+          ref={(ref) => {
+            blanktoast = ref;
+          }}
+          style={{ backgroundColor: BLACK }}
         />
       </ScrollView>
     </SafeAreaView>

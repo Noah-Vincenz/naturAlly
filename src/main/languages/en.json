@@ -480,7 +480,9 @@
     "PhonePlaceholder": "Enter your phone number",
     "ResetButton": "Reset password now",
     "ViaPhone": "Reset via phone number",
-    "ViaEmail": "Reset via email"
+    "ViaEmail": "Reset via email",
+    "NewPassword":"New Password",
+    "ConfirmPassword":"Confirm Password"
   },
 
   "VerificationCode": {

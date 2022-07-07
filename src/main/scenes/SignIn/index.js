@@ -16,8 +16,10 @@ import { getStyles } from "./style";
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Toast, { DURATION } from "react-native-easy-toast";
+import { setAsyncStorage } from "../../util/StorageHelper";
+import { restoreUsertoken } from "../../util/userReducerAction/userAction";
 
-export function SignIn(props) {
+export function SignIn({ navigation }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [closePassword, setClosePassword] = useState(true);
@@ -38,23 +40,32 @@ export function SignIn(props) {
       return false;
     } else {
       AsyncStorage.getItem("User_data").then((User_data) => {
-       if(User_data){
-        const userData = JSON.parse(User_data);
-        console.log("USER_DATA.email", userData.email);
-        console.log("email", email);
-        console.log("USER_DATA.password", userData.password);
-        console.log("password", password);
-        if (userData.email === email && userData.password === password) {
-          blanktoast.show("Login Successful", 1000);
-          setTimeout(() => {
-            props.navigation.navigate("Color Selection");
-          }, 2000);
+        if (User_data) {
+          const userData = JSON.parse(User_data);
+          console.log("USER_DATA.email", userData);
+          console.log("email", email);
+          console.log("USER_DATA.password", userData.password);
+          console.log("password", password);
+          if (userData.email === email && userData.password === password) {
+            blanktoast.show("Login Success", 1000);
+            userData.loggedIn = true
+            setAsyncStorage('User_data', userData).then((data) => {
+              dispatch(restoreUsertoken(userData))
+              setTimeout(() => {
+                if (userData.profileCompleted == false) {
+                  navigation.navigate("Color Selection");
+                }
+                else {
+                  navigation.navigate('RootNavigator', { screen: 'Main Tabs' })
+                }
+              }, 2000);
+            })
+          } else {
+            blanktoast.show("Login Failed", 1000);
+          }
         } else {
-          blanktoast.show("Login Failed", 1000);
+          blanktoast.show("Plzzz provide valid email", 1000);
         }
-       }else{
-        blanktoast.show("Please provide a valid email", 1000);
-       }
       });
     }
   };
@@ -63,34 +74,34 @@ export function SignIn(props) {
     themeColor === theme.PRIMARY_GREEN
       ? require("resources/img/message-active-green.png")
       : themeColor === theme.PRIMARY_YELLOW
-      ? require("resources/img/message-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
-      ? require("resources/img/message-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
-      ? require("resources/img/message-active-pink.png")
-      : require("resources/img/message-active.png");
+        ? require("resources/img/message-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/message-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/message-active-pink.png")
+            : require("resources/img/message-active.png");
 
   const eyeActiveIcon =
     themeColor === theme.PRIMARY_GREEN
       ? require("resources/img/eye-active-green.png")
       : themeColor === theme.PRIMARY_YELLOW
-      ? require("resources/img/eye-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
-      ? require("resources/img/eye-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
-      ? require("resources/img/eye-active-pink.png")
-      : require("resources/img/eye-active.png");
+        ? require("resources/img/eye-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/eye-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/eye-active-pink.png")
+            : require("resources/img/eye-active.png");
 
   const eyeInActiveIcon =
     themeColor === theme.PRIMARY_GREEN
       ? require("resources/img/eye-close-active-green.png")
       : themeColor === theme.PRIMARY_YELLOW
-      ? require("resources/img/eye-close-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
-      ? require("resources/img/eye-close-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
-      ? require("resources/img/eye-close-active-pink.png")
-      : require("resources/img/eye-close-active.png");
+        ? require("resources/img/eye-close-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/eye-close-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/eye-close-active-pink.png")
+            : require("resources/img/eye-close-active.png");
 
   return (
     <View style={styles.safeArea}>
@@ -144,7 +155,7 @@ export function SignIn(props) {
                 autoCapitalize="none"
               />
             </View>
-            <TouchableOpacity style={styles.fogotPassContainer}>
+            <TouchableOpacity onPress={() => navigation.navigate("Forgot Password")} style={styles.fogotPassContainer}>
               <Text style={styles.forgotPassText}>
                 {t("Login.ForgotPassword")}
               </Text>
@@ -181,7 +192,7 @@ export function SignIn(props) {
           </View>
           <TouchableOpacity
             style={styles.bottomLinkContainer}
-            onPress={() => props.navigation.navigate("Sign Up")}
+            onPress={() => navigation.navigate("Sign Up")}
           >
             <Text style={styles.bottomLinkText}>
               {t("Login.BottomLink")}{" "}
