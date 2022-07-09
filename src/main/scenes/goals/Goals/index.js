@@ -89,15 +89,18 @@ export function Goals({ navigation }) {
           setPropertyRecommendations(propertyRecommendationsFromStorage);
           getAsyncStorage('additionalGoals')
           .then((additionalGoalsFromStorage) => {
-            setAdditionalGoals(additionalGoalsFromStorage);
+            let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
+            let tempData = []; // Make a new array
+            tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+            setAdditionalGoals(tempData);
             console.log('additionalGoalsFromStorage');
-            console.log(additionalGoalsFromStorage);
+            console.log(tempData);
             dispatch({ 
               type: 'LOAD_RECOMMENDATIONS', 
               srriRecommendations: srriRecommendationsFromStorage, 
               pensionRecommendations: pensionRecommendationsFromStorage, 
               propertyRecommendations: propertyRecommendationsFromStorage, 
-              additionalGoals: additionalGoalsFromStorage 
+              additionalGoals: tempData 
             }); // sets loading to false and sets states
           });
         });
@@ -224,8 +227,8 @@ export function Goals({ navigation }) {
                 <View style={styles.bottomZieleView}>
                   <Text style={styles.sichereZukunftTextHeader}>{t("Goals.other")}:</Text>
                   {
-                    state.additionalGoals.map((item) => 
-                      <View style={styles.pieChartContainer}>
+                    state.additionalGoals.map((item, index) => 
+                      <View style={styles.pieChartContainer} key={index}>
                         <TouchableOpacity onPress={() => {
                         }}>
                           <GoalsProgressChart data={additionalGoalData}></GoalsProgressChart>

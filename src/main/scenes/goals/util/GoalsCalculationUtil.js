@@ -129,36 +129,47 @@ export const calculateGoalSuggestions = () => {
 };
   
 const calculateSrri1_2 = (income, additionalGoals) => {
-    const srri1_2 = income * 3;
+    var srri1_2 = income * 3;
     // add all additional goals' amounts for which the goal date is within the next 2 years
+    const today = new Date();
     const dateIn2Years = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
-    additionalGoals.filter(it => {
-        const [day, month, year] = it.goalDate.split('/');
-        const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
-        return goalDate <= dateIn2Years;
-    }).array.forEach(elem => {
-        console.log('found an additional goal with goal date in the next two years, adding it to srri1_2')
-        srri1_2 = srri1_2 + elem.goalAmount;
-    });
+    if (additionalGoals != null) {
+        console.log('additional goals is non-null');
+        let additionalGoalsParsed = JSON.parse(additionalGoals);
+        console.log(additionalGoalsParsed);
+        additionalGoalsParsed.filter(it => { // need to call JSON.parse because AsyncStorage only accepts Strings
+            const [day, month, year] = it.goalDate.split('/');
+            const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
+            return goalDate <= dateIn2Years;
+        }).forEach(elem => {
+            console.log('found an additional goal with goal date in the next two years, adding it to srri1_2')
+            srri1_2 = srri1_2 + elem.goalAmount;
+        });
+    }
     return srri1_2;
 };
   
 const calculateSrri3 = (additionalGoals, goalDateProperty, goalAmountProperty, goalDatePension, goalAmountPension) => {
-    const srri3 = currentPlannedPurchasesInNextFiveYears;
+    const srri3 = 0;
     const today = new Date();
     const dateIn2Years = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
     const dateIn5Years = new Date(today.getFullYear() + 5, today.getMonth(), today.getDate());
     if (goalDateProperty <= dateIn5Years) srri3 = srri3 + goalAmountProperty;
     if (goalDatePension <= dateIn5Years) srri3 = srri3 + goalAmountPension;
     // add all additional goals' amounts for which the goal date is within the next 5 years
-    additionalGoals.filter(it => {
-        const [day, month, year] = it.goalDate.split('/');
-        const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
-        return goalDate > dateIn2Years && goalDate <= dateIn5Years;
-    }).array.forEach(elem => {
-        console.log('found an additional goal with goal date in the next three to five years, adding it to srri3')
-        srri3 = srri3 + elem.goalAmount;
-    });
+    if (additionalGoals != null) {
+        console.log('additional goals is non-null');
+        let additionalGoalsParsed = JSON.parse(additionalGoals);
+        console.log(additionalGoalsParsed);
+        additionalGoalsParsed.filter(it => { // need to call JSON.parse because AsyncStorage only accepts Strings
+            const [day, month, year] = it.goalDate.split('/');
+            const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
+            return goalDate > dateIn2Years && goalDate <= dateIn5Years;
+        }).forEach(elem => {
+            console.log('found an additional goal with goal date in the next three to five years, adding it to srri3')
+            srri3 = srri3 + elem.goalAmount;
+        });
+    }
     return srri3;
 };
   
