@@ -76,7 +76,7 @@ export const AdditionalGoal = ({ navigation }) => {
       getAsyncStorage('additionalGoals')
       .then((additionalGoalsFromStorage) => {
         console.log(additionalGoalsFromStorage);
-        console.log('Create new goal');
+        console.log('Create new goal: ');
         // create new goal object to be stored
         const newGoal = {
           goalName: goalName,
@@ -85,21 +85,25 @@ export const AdditionalGoal = ({ navigation }) => {
           goalAmount: goalAmount,
           goalMonthlySavingsRate: monthlySavingsRate,
         };
+        console.log(newGoal);
         // append to current additional goals list or create new single item list if empty
         var currentAdditionalGoals;
         if (additionalGoalsFromStorage == null) {
-          console.log('creating a new single item list for additional goals as no additional goals exist yet')
+          console.log('creating a new single item list for additional goals as no additional goals exist')
           currentAdditionalGoals = [newGoal];
         } else {
           console.log('appending a new single item to the list of existing additional goals')
-          console.log(additionalGoalsFromStorage);
-          currentAdditionalGoals = additionalGoalsFromStorage.push(newGoal);
+          let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
+          let tempData = []; // Make a new array
+          tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+          tempData.push(newGoal);
+          currentAdditionalGoals = tempData; // need to use JSON.parse because AsyncStorage only accepts strings
         }
-        setAsyncStorage('additionalGoals', currentAdditionalGoals)
+        setAsyncStorage('additionalGoals', JSON.stringify(currentAdditionalGoals)) // need to use JSON.stringify because AsyncStorage only accepts strings
         .then(_ => {
           return calculateGoalSuggestions()
           .then(_ => {
-            console.log(`Completed goals calculation, navigating to ${nextScreen}`);
+            console.log(`Completed goals calculation, navigating to Goals`);
             navigation.navigate(t("Goals.Screens.Goals"));
           });
         });
