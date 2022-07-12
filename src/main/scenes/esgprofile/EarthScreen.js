@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Dimensions,
@@ -18,9 +18,9 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {BottomSheet} from '../../components/BottomSheet';
-import {MyAppBar} from '../../components/MyAppBar';
+import { useSelector } from 'react-redux';
+import { BottomSheet } from '../../components/BottomSheet';
+import { MyAppBar } from '../../components/MyAppBar';
 import {
   BALTIC_SEA,
   EBONY,
@@ -34,11 +34,11 @@ import {
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {ProgressChart} from 'react-native-chart-kit';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { ProgressChart } from 'react-native-chart-kit';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 
-export function EarthScreen({route, navigation}) {
+export function EarthScreen({ route, navigation }) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
   const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
@@ -50,7 +50,7 @@ export function EarthScreen({route, navigation}) {
   const [portfolioList, setPortfolioList] = useState([]);
   const [investorProfile, setInvestorProfile] = useState(null);
   const [esgProfileScore, setEsgProfileScore] = useState('-');
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -103,7 +103,7 @@ export function EarthScreen({route, navigation}) {
     });
     if (route.params !== undefined) {
       if (route.params.esgScore !== undefined) {
-        const {esgScore, portfolioList} = route.params;
+        const { esgScore, portfolioList } = route.params;
         console.log('@@esgScore, portfolioList', esgScore, portfolioList);
 
         let esgProfileMeaning = '';
@@ -174,9 +174,9 @@ export function EarthScreen({route, navigation}) {
     return Number(amountData).toFixed(0);
   };
 
-  const renderItem = ({item, index}) => {
+  const renderItem = ({ item, index }) => {
     return (
-      <View style={{flexDirection: 'row', marginBottom: 8}}>
+      <View style={{ flexDirection: 'row', marginBottom: 8 }}>
         <View
           style={[
             styles.legendIconStyle,
@@ -186,18 +186,17 @@ export function EarthScreen({route, navigation}) {
           ]}
         />
 
-        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${
-          chartData.labels[index]
-        }`}</Text>
+        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${chartData.labels[index]
+          }`}</Text>
       </View>
     );
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.container}>
         <MyAppBar
-          imageLeftStyle={{marginLeft: wp('2%')}}
+          imageLeftStyle={{ marginLeft: wp('2%') }}
           titleName={'Earth'}
           titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-logo-1.png')}
@@ -207,99 +206,97 @@ export function EarthScreen({route, navigation}) {
         {isLoading ? (
           <ActivityIndicator size="large" style={styles.activityIndicator} />
         ) : (
-          <ScrollView contentContainerStyle={styles.scrollContainer}>
-            <View style={styles.container}>
-              <LinearGradient
-                style={styles.topContainer}
-                angle={180}
-                colors={[BALTIC_SEA, EBONY]}>
-                <View
-                  style={styles.profileContainer}>
-                  <View style={styles.counterMainViewStyle}>
-                    <Text style={styles.whiteTextStyle}>
-                      {t('EarthScreen.sustainabilityProfile')}
-                    </Text>
-                    <View style={styles.roundDotViewStyle}>
-                      <LinearGradient
-                        style={styles.linearGradientContainer}
-                        angle={180}
-                        colors={[BALTIC_SEA, EBONY]}>
-                        <Text
-                          style={[
-                            styles.countTextStyle,
-                            styles.countStyle
-                          ]}>
-                          {esgProfileScore}
-                        </Text>
-                      </LinearGradient>
-                    </View>
+          <View style={styles.container}>
+            <LinearGradient
+              style={styles.topContainer}
+              angle={180}
+              colors={[BALTIC_SEA, EBONY]}>
+              <View
+                style={styles.profileContainer}>
+                <View style={styles.counterMainViewStyle}>
+                  <Text style={styles.whiteTextStyle}>
+                    {t('EarthScreen.sustainabilityProfile')}
+                  </Text>
+                  <View style={styles.roundDotViewStyle}>
+                    <LinearGradient
+                      style={styles.linearGradientContainer}
+                      angle={180}
+                      colors={[BALTIC_SEA, EBONY]}>
+                      <Text
+                        style={[
+                          styles.countTextStyle,
+                          styles.countStyle
+                        ]}>
+                        {esgProfileScore}
+                      </Text>
+                    </LinearGradient>
                   </View>
                 </View>
-              </LinearGradient>
+              </View>
+            </LinearGradient>
 
-              {isReassessClick ? (
-                <Text style={styles.reassessMsgStyle}>
-                  {t('EarthScreen.reassessMsg')}
-                </Text>
-              ) : null}
-              <TouchableOpacity
-                style={[styles.assessButtonViewStyle]}
-                onPress={() => checkAndOpen()}>
-                <Text
-                  style={[
-                    styles.investmentButtonTextStyle,
-                    {color: theme.WHITE},
-                  ]}>
-                  {esgProfileScore !== '-'
-                    ? t('EarthScreen.ReAssess')
-                    : t('EarthScreen.Assess')}
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
+            {isReassessClick ? (
+              <Text style={styles.reassessMsgStyle}>
+                {t('EarthScreen.reassessMsg')}
+              </Text>
+            ) : null}
+            <TouchableOpacity
+              style={[styles.assessButtonViewStyle]}
+              onPress={() => checkAndOpen()}>
+              <Text
                 style={[
-                  styles.investmentButtonViewStyle,
-                  styles.buttonDisabled,
-                ]}
-                onPress={() => navigation.navigate('EsgProfileScreen')}>
-                <Text style={styles.investmentButtonTextStyle}>
-                  {t('EarthScreen.CompleteRiskProfile')}
-                </Text>
-              </TouchableOpacity>
-              {chartData && (
-                <View style={styles.chartContainer}>
-                  <ProgressChart
-                    data={chartData}
-                    width={Dimensions.get('window').width / 2}
-                    height={200}
-                    strokeWidth={10}
-                    radius={22}
-                    withCustomBarColorFromData={true}
-                    chartConfig={{
-                      backgroundColor: 'transparent',
-                      backgroundGradientFrom: theme.PRIMARY_BORDER_COLOR,
-                      backgroundGradientTo: theme.PRIMARY_BORDER_COLOR,
-                      decimalPlaces: 2, // optional, defaults to 2dp
-                      propsForLabels: {fill: theme.WHITE},
-                      color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`, // dark RED_MARS
-                      style: {},
-                    }}
-                    style={{margin: 2}}
-                    hasLegend={false}
-                    hideLegend={true}
-                  />
-                  {/* <Text style={styles.percentageText}>{data.data[0] * 100}%</Text> */}
-                  <FlatList
-                    style={styles.flatListStyle}
-                    horizontal={false}
-                    scrollEnabled={true}
-                    pagingEnabled={false}
-                    data={chartData.data}
-                    renderItem={renderItem}
-                  />
-                </View>
-              )}
-            </View>
-          </ScrollView>
+                  styles.investmentButtonTextStyle,
+                  { color: theme.WHITE },
+                ]}>
+                {esgProfileScore !== '-'
+                  ? t('EarthScreen.ReAssess')
+                  : t('EarthScreen.Assess')}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.investmentButtonViewStyle,
+                styles.buttonDisabled,
+              ]}
+              onPress={() => navigation.navigate('EsgProfileScreen')}>
+              <Text style={styles.investmentButtonTextStyle}>
+                {t('EarthScreen.CompleteRiskProfile')}
+              </Text>
+            </TouchableOpacity>
+            {chartData && (
+              <View style={styles.chartContainer}>
+                <ProgressChart
+                  data={chartData}
+                  width={Dimensions.get('window').width / 2}
+                  height={200}
+                  strokeWidth={10}
+                  radius={22}
+                  withCustomBarColorFromData={true}
+                  chartConfig={{
+                    backgroundColor: 'transparent',
+                    backgroundGradientFrom: theme.PRIMARY_BORDER_COLOR,
+                    backgroundGradientTo: theme.PRIMARY_BORDER_COLOR,
+                    decimalPlaces: 2, // optional, defaults to 2dp
+                    propsForLabels: { fill: theme.WHITE },
+                    color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`, // dark RED_MARS
+                    style: {},
+                  }}
+                  style={{ margin: 2 }}
+                  hasLegend={false}
+                  hideLegend={true}
+                />
+                {/* <Text style={styles.percentageText}>{data.data[0] * 100}%</Text> */}
+                <FlatList
+                  style={styles.flatListStyle}
+                  horizontal={false}
+                  scrollEnabled={true}
+                  pagingEnabled={false}
+                  data={chartData.data}
+                  renderItem={renderItem}
+                />
+              </View>
+            )}
+          </View>
         )}
       </View>
       {isSuccessModalVisible && (
@@ -348,7 +345,7 @@ export function EarthScreen({route, navigation}) {
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
-                  {color: theme.WHITE},
+                  { color: theme.WHITE },
                 ]}>
                 {t('EarthScreen.done')}
               </Text>

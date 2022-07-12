@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
@@ -15,9 +15,9 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {BottomSheet} from '../../components/BottomSheet';
-import {MyAppBar} from '../../components/MyAppBar';
+import { useSelector } from 'react-redux';
+import { BottomSheet } from '../../components/BottomSheet';
+import { MyAppBar } from '../../components/MyAppBar';
 import {
   BALTIC_SEA,
   EBONY,
@@ -29,7 +29,7 @@ import {
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import {
   isConservative,
   isModerate,
@@ -42,9 +42,9 @@ import {
   isSrri4,
   isSrri5,
 } from '../profile/util/RiskProfilingCalculation';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 
-export function ImpactScreen({route, navigation}) {
+export function ImpactScreen({ route, navigation }) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
   const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
@@ -53,7 +53,7 @@ export function ImpactScreen({route, navigation}) {
   const [riskProfileScore, setRiskProfileScore] = useState('-');
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -69,7 +69,7 @@ export function ImpactScreen({route, navigation}) {
     });
     if (route.params !== undefined) {
       if (route.params.timeHorizonScore !== undefined) {
-        const {timeHorizonScore, riskToleranceScore} = route.params;
+        const { timeHorizonScore, riskToleranceScore } = route.params;
         console.log(
           '@@timeHorizonScore, riskToleranceScore',
           timeHorizonScore,
@@ -130,6 +130,7 @@ export function ImpactScreen({route, navigation}) {
     return progressList.map((item, index) => {
       return (
         <TouchableOpacity
+          key={`${item}${index}`}
           disabled
           style={styles.progressContainerStyle}
           onPress={() => setSelectedCount(index + 1)}>
@@ -147,10 +148,10 @@ export function ImpactScreen({route, navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.container}>
         <MyAppBar
-          imageLeftStyle={{marginLeft: wp('2%')}}
+          imageLeftStyle={{ marginLeft: wp('2%') }}
           titleName={'Risk'}
           titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-logo-1.png')}
@@ -205,7 +206,7 @@ export function ImpactScreen({route, navigation}) {
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,
-                    {color: theme.BUTTON_TEXT_COLOR},
+                    { color: theme.BUTTON_TEXT_COLOR },
                   ]}>
                   {riskProfileScore !== '-'
                     ? t('ImpactScreen.ReAssess')
@@ -277,7 +278,7 @@ export function ImpactScreen({route, navigation}) {
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
-                  {color: theme.BUTTON_TEXT_COLOR},
+                  { color: theme.BUTTON_TEXT_COLOR },
                 ]}>
                 {t('ImpactScreen.done')}
               </Text>
