@@ -144,7 +144,7 @@ export function MyDrawer() {
         component={CompleteRiskProfilingScreen}
       />
       <Drawer.Screen name="EsgProfileScreen" component={EsgProfileScreen} />
-      {/* <Drawer.Screen name="Preferences" component={PreferenceNavStack} /> */}
+      <Drawer.Screen name="Preferences" component={PreferenceNavStack} />
     </Drawer.Navigator>
   );
 }
