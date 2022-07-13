@@ -85,8 +85,9 @@ export function VerificationCode({ navigation, route }) {
         .then((userTokenFromStorage) => {
           console.log('/////');
           if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-            dispatch(restoreUsertoken(userTokenFromStorage));
-            navigation.navigate("Color Selection")
+            // dispatch(restoreUsertoken(userTokenFromStorage));
+            // navigation.navigate("Color Selection")
+            navigation.navigate("Face Id")
           }
         });
     }

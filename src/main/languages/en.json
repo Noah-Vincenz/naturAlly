@@ -491,7 +491,10 @@
     "BottomLink":"Not received a code?",
     "BottomActiveLink":"Resend"
   },
-  
+  "FaceID":{
+    "WelComeHeading":"Set up Touch ID",
+    "faceIdQue":"We have detected that your device has touch identification capabilities. Would you like to enable touch id to make future logins faster?"
+  },
   "ColorSelection": {
     "DobPlaceholder": "Date of birth",
     "DobParagraph": "Please enter your date of birth here, the hour of birth of your system.",
