@@ -9,6 +9,7 @@ import { ColorSelection } from "../ColorSelection";
 import { NewPasswordScreen } from "../NewPassWord";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 import { useSelector } from "react-redux";
+import { FaceIdTouchId } from "../faceIdTouchId";
 
 const LandingStack = createStackNavigator();
 
@@ -19,7 +20,7 @@ export const LandingNavStack = ({ navigation }) => {
     <LandingStack.Navigator
       initialRouteName="Sign In"
     >
-      {state == null || state.loggedIn == false ? (
+      {state == null || state.loggedIn == false && state.isBiometricAgreed === "Disagreed" ? (
         <>
           <LandingStack.Screen
             name="Sign In"
@@ -90,23 +91,38 @@ export const LandingNavStack = ({ navigation }) => {
             }}
           />
         </>
-      ) : (
-        <LandingStack.Screen
-          name="Color Selection"
-          component={ColorSelection}
-          options={{
-            title: "naturAlly",
-            headerLeft: LeftHeaderIcon,
-            headerTitleAlign: 'center',
-            headerStyle: {
-              shadowColor: 'transparent'
-            },
-            headerTitleStyle: {
-              fontFamily: FONT_FAMILY_NETTO_PRO,
-            }
-          }}
-        />
-      )}
+      ) :
+        state.loggedIn == false && state.isBiometricAgreed === "Disagreed" || state.loggedIn == true && state.isBiometricAgreed === "NoResponse" ?
+          (<>
+            <LandingStack.Screen
+              name="Face Id"
+              component={FaceIdTouchId}
+              options={{
+                title: "",
+                headerBackTitle: "null",
+                headerBackTitleVisible: false,
+                headerShown: false
+              }}
+            />
+          </>)
+          :
+          (
+            <LandingStack.Screen
+              name="Color Selection"
+              component={ColorSelection}
+              options={{
+                title: "naturAlly",
+                headerLeft: LeftHeaderIcon,
+                headerTitleAlign: 'center',
+                headerStyle: {
+                  shadowColor: 'transparent'
+                },
+                headerTitleStyle: {
+                  fontFamily: FONT_FAMILY_NETTO_PRO,
+                }
+              }}
+            />
+          )}
     </LandingStack.Navigator>
   );
 };
