@@ -34,6 +34,7 @@ import {
 
 // create a component
 export function RiskProfileNewScreen({route, navigation}) {
+  console.log('RiskProfileNewScreen=============RiskProfileNewScreenRiskProfileNewScreen')
   const [riskToleranceDisabled, setRiskToleranceDisabled] = useState(true);
   const [questionOnePoints, setQuestionOnePoints] = useState(null);
   const [questionOneOptionsList, setQuestionOneOptionsList] =

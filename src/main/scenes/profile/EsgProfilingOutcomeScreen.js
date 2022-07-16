@@ -1,56 +1,62 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
-import { useSelector } from 'react-redux';
+import React, {useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {ActivityIndicator, Image, StyleSheet, Text, View} from 'react-native';
+import {ScrollView} from 'react-native-gesture-handler';
+import {useSelector} from 'react-redux';
+import { insertEsgProfile } from '../../database/DatabaseConfig';
 import {
   FONT_SIZE_STANDARD_LARGE,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import { PortfolioCustomPieChart } from '../../util/PortfolioCustomPieChart';
-import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
-import { getSymbolUrl } from './util/CalculationUtil';
+import {PortfolioCustomPieChart} from '../../util/PortfolioCustomPieChart';
+import {getAsyncStorage} from '../../util/StorageHelper';
+import {getSymbolUrl} from './util/CalculationUtil';
 
-export function EsgProfilingOutcomeScreen({ route, navigation }) {
-  const { esgScore, portfolioList } = route.params;
+export function EsgProfilingOutcomeScreen({route, navigation}) {
+  const {esgScore, portfolioList} = route.params;
   const [esgProfileMeaning, setEsgProfileMeaning] = useState(null);
   const [symbol, setSymbol] = useState(null);
   const [isLoading, setLoading] = useState(true);
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
   useEffect(() => {
     console.log('@@portfolioList', typeof esgScore);
 
-    AsyncStorage.setItem('esgProfilingScore', esgScore + '');
-    AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
-      console.log('Get Risk Score', JSON.parse(esgScore));
-    });
-
-    // setAsyncStorage('esgProfilingScore', esgScore + '');
-    setAsyncStorage('portfolioList', portfolioList).then(_ => {
-      if (esgScore < 9) {
-        setEsgProfileMeaning('RENDITE');
-      } else if (esgScore < 17) {
-        setEsgProfileMeaning('AUSSCHLUSS');
-      } else if (esgScore < 25) {
-        setEsgProfileMeaning('ERFOLG');
-      } else {
-        setEsgProfileMeaning('IMPACT');
-      }
-      console.log('@@esgProfile', esgProfileMeaning);
-      setAsyncStorage('esgProfile', esgProfileMeaning).then(() => {
-        getAsyncStorage('investorProfile').then(investorProfileFromStorage => {
-          setSymbol(
-            getSymbolUrl(investorProfileFromStorage, esgProfileMeaning),
-          );
-          setLoading(false);
-        });
-      });
+    const portfolioListData = portfolioList.map((item, index) =>
+      Object.assign(item, {id: index}),
+    );
+    if (esgScore < 9) {
+      setEsgProfileMeaning('RENDITE');
+    } else if (esgScore < 17) {
+      setEsgProfileMeaning('AUSSCHLUSS');
+    } else if (esgScore < 25) {
+      setEsgProfileMeaning('ERFOLG');
+    } else {
+      setEsgProfileMeaning('IMPACT');
+    }
+    console.log('@@esgProfile', esgProfileMeaning);
+    setupInsertData(esgScore, esgProfileMeaning, portfolioListData);
+    getAsyncStorage('investorProfile').then(investorProfileFromStorage => {
+      setSymbol(getSymbolUrl(investorProfileFromStorage, esgProfileMeaning));
+      setLoading(false);
     });
   });
+
+  const setupInsertData = (esgScore, esgProfileMeaning, portfolioList) => {
+    const esgProfileObject = {
+      esgScore: esgScore,
+      esgProfileMeaning: esgProfileMeaning,
+      portfolioList: portfolioList,
+    };
+    try {
+      insertEsgProfile(esgProfileObject);
+    } catch (error) {
+      console.error(`${error}`);
+    }
+  };
 
   const getDescription = profile => {
     if (profile == 'RENDITE') return t('Profile.ESG.ESGout.rendite');

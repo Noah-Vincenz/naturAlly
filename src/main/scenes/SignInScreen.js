@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {
   Text,
   View,
@@ -8,6 +8,7 @@ import {
   Image,
   Modal,
   StatusBar,
+  Keyboard,
 } from 'react-native';
 import {FONT_WEIGHT_BOLD, FONT_SIZE_HEADING} from 'resources/styles/typography';
 import {WHITE, SECONDARY} from 'resources/styles/colours';
@@ -46,17 +47,58 @@ import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {useSelector, useDispatch} from 'react-redux';
 import {switchTheme} from '../util/theme/ThemeAction';
 import {LightTheme, DarkTheme} from '../util/theme/Themes';
+import {clearLoginUserData, getAllRegistrationData, insertLoginUserData} from '../database/DatabaseConfig';
+import {useFocusEffect} from '@react-navigation/native';
+import moment from 'moment';
 
 export function SignInScreen({navigation}) {
   const [username, setUsername] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [passwordVisibility, setPasswordVisibility] = React.useState(true);
   const {signIn, signUp, signInGoogle} = React.useContext(MyContext);
+  const [signUpData, setSignUpData] = React.useState([]);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const dispatchTheme = useDispatch();
-
+  const passwordRef = React.useRef();
   const {t} = useTranslation();
   const styles = getStyles(theme);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const registrationData = getAllRegistrationData();
+      if(registrationData) {
+        setSignUpData(registrationData)
+      }
+    }, []),
+  );
+
+  const onSignIn = () => {    
+    let isError = true;
+    console.log('signUpData', signUpData)
+    signUpData.map(item => {
+      if(item.email == username && item.password == password) {
+        const token = moment().unix();
+        const data = {
+          userId: item.userId,
+          userFirstName: item.firstName,
+          userLastName: item.lastName,
+          userEmail: item.email,
+          userPhoneNumber: item.phoneNumber,
+          userToken: token,
+        }
+        signIn(token);
+        try{
+          clearLoginUserData()
+          insertLoginUserData(data)
+        } catch(error) {
+          console.log('error', error)
+        }
+        isError = false;
+        return true;
+      }
+    })
+    if(isError) alert(t('Login.LoginError'))
+  }
 
   return (
     <View style={styles.container}>
@@ -90,6 +132,7 @@ export function SignInScreen({navigation}) {
           onChangeText={setUsername}
           textContentType="oneTimeCode" // to hide password suggestion in keyboard
           autoCapitalize="none"
+          onSubmitEditing={() => passwordRef.current.focus()}
         />
       </View>
 
@@ -110,6 +153,8 @@ export function SignInScreen({navigation}) {
           secureTextEntry={passwordVisibility}
           textContentType="oneTimeCode" // to hide password suggestion in keyboard
           autoCapitalize="none"
+          ref={passwordRef}
+          onSubmitEditing={() => Keyboard.dismiss()}
         />
         <TouchableOpacity
           onPressOut={() => {
@@ -153,7 +198,7 @@ export function SignInScreen({navigation}) {
                 : [styles.signInButton, styles.buttonDisabled]
             }
             disabled={username == '' || password == ''}
-            onPress={() => signIn({username, password})}>
+            onPress={() => onSignIn()}>
             <Text
               style={
                 username != '' && password != ''
@@ -169,8 +214,8 @@ export function SignInScreen({navigation}) {
                 ? styles.signUpButton
                 : [styles.signUpButton, styles.buttonDisabled]
             }
-            disabled={username == '' || password == ''}
-            onPress={() => signUp({username, password})}>
+            // disabled={username == '' || password == ''}
+            onPress={() => navigation.navigate('Sign Up')}>
             <Text
               style={
                 username != '' && password != ''

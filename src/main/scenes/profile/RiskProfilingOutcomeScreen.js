@@ -7,7 +7,7 @@ import {
   FONT_SIZE_STANDARD_LARGE,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {getAsyncStorage} from '../../util/StorageHelper';
 import {getSymbolUrl} from './util/CalculationUtil';
 import {
   isConservative,
@@ -21,6 +21,8 @@ import {
   isSrri4,
   isSrri5,
 } from './util/RiskProfilingCalculation';
+import {insertRiskProfile} from '../../database/DatabaseConfig';
+
 export function RiskProfilingOutcomeScreen({route, navigation}) {
   const {timeHorizonScore, riskToleranceScore} = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
@@ -46,7 +48,6 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
   console.log(`riskToleranceScore = ${riskToleranceScore}`);
 
   useEffect(() => {
-    setAsyncStorage('riskProfilingScore', timeHorizonScore + '');
     if (isConservative(timeHorizonScore, riskToleranceScore)) {
       setRiskOneColourTone(1);
       setRiskTwoColourTone(2);
@@ -163,9 +164,8 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setSrriProfile(6);
     }
     console.log('@@investorProfile', investorProfile);
-    setAsyncStorage('investorProfile', investorProfile).then(_ => {
+      insertRiskData(investorProfile, srriProfile, timeHorizonScore);
       console.log('@@srriProfile', srriProfile);
-      setAsyncStorage('srriProfile', srriProfile).then(_ => {
         getAsyncStorage('esgProfile').then(esgProfileFromStorage => {
           setSymbol(getSymbolUrl(investorProfile, esgProfileFromStorage)).then(
             _ => {
@@ -173,9 +173,22 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
             },
           );
         });
-      });
-    });
+      // });
+    // });
   }, [timeHorizonScore, riskToleranceScore, investorProfile, srriProfile]);
+
+  const insertRiskData = (investorProfile, srriProfile, riskProfilingScore) => {
+    const riskProfileObject = {
+      investorProfile: investorProfile,
+      srriProfile: srriProfile,
+      riskProfilingScore:riskProfilingScore,
+    };
+    try {
+      insertRiskProfile(riskProfileObject);
+    } catch (error) {
+      console.error(`${error}`);
+    }
+  };
 
   const getDescription = profile => {
     if (profile == 1) return t('Profile.Risk.RiskOut.ProfileTypes.t1');

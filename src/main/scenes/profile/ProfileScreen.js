@@ -28,7 +28,10 @@ import {
 } from '../../resources/styles/typography';
 import {getAsyncStorage} from '../../util/StorageHelper';
 import {getSymbolUrl} from './util/CalculationUtil';
-
+import {
+  getAllRiskProfileData,
+  getAllEsgProfileData,
+} from '../../database/DatabaseConfig';
 export function ProfileScreen({navigation}) {
   // const { investorProfile } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
@@ -82,26 +85,36 @@ export function ProfileScreen({navigation}) {
   ]);
 
   useEffect(() => {
-    getAsyncStorage('riskProfilingScore').then(riskScore => {
-      console.log('Get Risk Score', riskScore);
+    const riskProfileData = getAllRiskProfileData();
+    if (riskProfileData) {
+      const riskScore = riskProfileData[0] ? riskProfileData[0].riskProfilingScore : null
       if (riskScore === null || riskScore === 'null') {
         setRiskProfileScore('-');
       } else {
         setRiskProfileScore(`${riskScore}`);
       }
-    });
-    AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
-      console.log('Get Esg Score', esgScore);
-      if (esgScore === null || esgScore === 'null') {
-        setEsgProfileScore('-');
+
+      const esgProfile = getAllEsgProfileData();
+      const esgProfileData = esgProfile && esgProfile[0] ? esgProfile[0] : null;
+      if (esgProfileData) {
+        const esgScore = esgProfileData.portfolioList;
+        console.log('Get Esg Score', esgScore);
+        if (esgScore === null || esgScore === 'null') {
+          setEsgProfileScore('-');
+        } else {
+          setEsgProfileScore(`${esgScore}`);
+        }
       } else {
-        setEsgProfileScore(`${esgScore}`);
+        setEsgProfileScore('-');
       }
-    });
+    }
   }, []);
 
   useEffect(() => {
-    getAsyncStorage('investorProfile').then(investorProfileFromStorage => {
+    const riskProfile = getAllRiskProfileData();
+    if (riskProfile) {
+      const investorProfileFromStorage = riskProfile[0] ? riskProfile[0].investorProfile : null
+      const srriProfileFromStorage = riskProfile[0] ? riskProfile[0].srriProfile : null
       setInvestorProfile(investorProfileFromStorage);
       setInvestorProfile(investorProfileFromStorage);
       if (investorProfileFromStorage === 1) {
@@ -135,79 +148,84 @@ export function ProfileScreen({navigation}) {
         setRiskFourColourTone(2);
         setRiskFiveColourTone(1);
       }
-      getAsyncStorage('srriProfile').then(srriProfileFromStorage => {
-        setSrriProfile(srriProfileFromStorage);
-        if (srriProfileFromStorage === 0) {
-          setSrriZeroColourTone(1);
-          setSrriOneColourTone(2);
-          setSrriTwoColourTone(3);
-          setSrriThreeColourTone(3);
-          setSrriFourColourTone(3);
-          setSrriFiveColourTone(3);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 1) {
-          setSrriZeroColourTone(2);
-          setSrriOneColourTone(1);
-          setSrriTwoColourTone(2);
-          setSrriThreeColourTone(3);
-          setSrriFourColourTone(3);
-          setSrriFiveColourTone(3);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 2) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(2);
-          setSrriTwoColourTone(1);
-          setSrriThreeColourTone(1);
-          setSrriFourColourTone(3);
-          setSrriFiveColourTone(3);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 3) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(3);
-          setSrriTwoColourTone(2);
-          setSrriThreeColourTone(1);
-          setSrriFourColourTone(2);
-          setSrriFiveColourTone(3);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 4) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(3);
-          setSrriTwoColourTone(3);
-          setSrriThreeColourTone(2);
-          setSrriFourColourTone(1);
-          setSrriFiveColourTone(2);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 5) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(3);
-          setSrriTwoColourTone(3);
-          setSrriThreeColourTone(3);
-          setSrriFourColourTone(2);
-          setSrriFiveColourTone(1);
-          setSrriSixColourTone(2);
-        } else if (srriProfileFromStorage != null) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(3);
-          setSrriTwoColourTone(3);
-          setSrriThreeColourTone(3);
-          setSrriFourColourTone(3);
-          setSrriFiveColourTone(2);
-          setSrriSixColourTone(1);
+      setSrriProfile(srriProfileFromStorage);
+      if (srriProfileFromStorage === 0) {
+        setSrriZeroColourTone(1);
+        setSrriOneColourTone(2);
+        setSrriTwoColourTone(3);
+        setSrriThreeColourTone(3);
+        setSrriFourColourTone(3);
+        setSrriFiveColourTone(3);
+        setSrriSixColourTone(3);
+      } else if (srriProfileFromStorage === 1) {
+        setSrriZeroColourTone(2);
+        setSrriOneColourTone(1);
+        setSrriTwoColourTone(2);
+        setSrriThreeColourTone(3);
+        setSrriFourColourTone(3);
+        setSrriFiveColourTone(3);
+        setSrriSixColourTone(3);
+      } else if (srriProfileFromStorage === 2) {
+        setSrriZeroColourTone(3);
+        setSrriOneColourTone(2);
+        setSrriTwoColourTone(1);
+        setSrriThreeColourTone(1);
+        setSrriFourColourTone(3);
+        setSrriFiveColourTone(3);
+        setSrriSixColourTone(3);
+      } else if (srriProfileFromStorage === 3) {
+        setSrriZeroColourTone(3);
+        setSrriOneColourTone(3);
+        setSrriTwoColourTone(2);
+        setSrriThreeColourTone(1);
+        setSrriFourColourTone(2);
+        setSrriFiveColourTone(3);
+        setSrriSixColourTone(3);
+      } else if (srriProfileFromStorage === 4) {
+        setSrriZeroColourTone(3);
+        setSrriOneColourTone(3);
+        setSrriTwoColourTone(3);
+        setSrriThreeColourTone(2);
+        setSrriFourColourTone(1);
+        setSrriFiveColourTone(2);
+        setSrriSixColourTone(3);
+      } else if (srriProfileFromStorage === 5) {
+        setSrriZeroColourTone(3);
+        setSrriOneColourTone(3);
+        setSrriTwoColourTone(3);
+        setSrriThreeColourTone(3);
+        setSrriFourColourTone(2);
+        setSrriFiveColourTone(1);
+        setSrriSixColourTone(2);
+      } else if (srriProfileFromStorage != null) {
+        setSrriZeroColourTone(3);
+        setSrriOneColourTone(3);
+        setSrriTwoColourTone(3);
+        setSrriThreeColourTone(3);
+        setSrriFourColourTone(3);
+        setSrriFiveColourTone(2);
+        setSrriSixColourTone(1);
+      }
+      setLoading(false);
+      getAsyncStorage('esgProfile').then(esgProfileFromStorage => {
+        setEsgProfile(esgProfileFromStorage);
+        setSymbol(
+          getSymbolUrl(investorProfileFromStorage, esgProfileFromStorage),
+        );
+        const esgProfile = getAllEsgProfileData();
+        const esgProfileData =
+          esgProfile && esgProfile[0] ? esgProfile[0] : null;
+        if (esgProfileData) {
+          const portfolioListFromStorage = esgProfileData.portfolioList
+            ? esgProfileData.portfolioList
+            : [];
+          if (portfolioListFromStorage != null) {
+            setPortfolioList(portfolioListFromStorage);
+          }
+          setLoading(false);
         }
-        getAsyncStorage('esgProfile').then(esgProfileFromStorage => {
-          setEsgProfile(esgProfileFromStorage);
-          setSymbol(
-            getSymbolUrl(investorProfileFromStorage, esgProfileFromStorage),
-          );
-          getAsyncStorage('portfolioList').then(portfolioListFromStorage => {
-            if (portfolioListFromStorage != null) {
-              setPortfolioList(portfolioListFromStorage);
-            }
-            setLoading(false);
-          });
-        });
       });
-    });
+    }
   });
 
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks

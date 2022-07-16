@@ -5,11 +5,9 @@ import { SignInScreen } from "./src/scenes/SignInScreen.js";
 import { SplashScreen } from "./src/main/scenes/SplashScreen.js";
 import { View, Alert, Button, Text, StatusBar } from "react-native";
 import { MyContext } from "./src/main/util/Context";
-
 import { BanksApiUtils } from "./src/util/BanksApiUtils.js";
 import { joinPath, base_url, login } from "./src/util/BanksApiUtils";
 import { reducer, initialState } from "./src/main/reducer.js";
-
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getAsyncStorage, setAsyncStorage } from "./src/main/util/StorageHelper.js";
 import { removeAsyncStorage } from "./src/main/util/StorageHelper";
@@ -23,7 +21,6 @@ import {
   setCustomActivityIndicator,
   setCustomView,
 } from "react-native-global-props";
-
 import {
   FONT_SIZE_STANDARD,
   FONT_WEIGHT_REGULAR,
@@ -48,16 +45,12 @@ import {
   ORANGE_RISK_DARK,
 } from "./src/main/resources/styles/colours";
 import "./src/main/util/i18n.config";
-
 import { LandingNavStack } from "./src/main/scenes/landing/LandingNavStack";
-
 import { ThemeReducer } from "./src/main/util/theme/ThemeReducer";
 import { useSelector, useDispatch } from "react-redux";
 import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
-
-
-
+import { clearLoginUserData, getUserProfileData } from "./src/main/database/DatabaseConfig.js";
 
 const Stack = createStackNavigator();
 const moment = require("moment");
@@ -73,6 +66,12 @@ export default App = () => {
  
 //
   useEffect(() => {
+    const data = getUserProfileData()
+
+    if(data && data[0] && data[0].userToken) {
+      const newToken = moment().unix();
+      signInUser(newToken)
+    }
     /*const loadFonts = async () => {
       Font.loadAsync({ Netto: require("./assets/fonts/nettoPro.ttf") }).then(
         () => {
@@ -168,36 +167,33 @@ export default App = () => {
     */
   }, []);
 
+ const signInUser = (token) => {
+    if (token == null || token == undefined) {
+      dispatch({ type: "NOT_LOADING" });
+      Alert.alert(
+        "Authentication Error",
+        "User could not be logged in.\nPlease ensure username and password are correct or sign up.",
+        [{ text: "OK" }],
+        { cancelable: false }
+      );
+    } else {
+      console.log(
+        `Created new user access token ${token}`
+      );
+      setAsyncStorage("userToken", token);
+      dispatch({ type: "SIGN_IN_USER", userToken: token });
+    }
+  }
+
   const authContext = useMemo(
     () => ({
-      signIn: async (data) => {
+      signIn: async (token) => {
         console.log(
-          `Login credentials submitted: ${data.username}, ${data.password}`
+          `Token: ${token}`
         );
         // we can assume there is a valid management access token already (see useEffect above)
         // and that there is no valid user token, otherwise user would have been directly forwarded to main screen
-        createUserAccessToken(
-          data.username,
-          data.password,
-          consumerKey,
-          dispatch
-        ).then((newUserAccessToken) => {
-          if (newUserAccessToken == null || newUserAccessToken == undefined) {
-            dispatch({ type: "NOT_LOADING" });
-            Alert.alert(
-              "Authentication Error",
-              "User could not be logged in.\nPlease ensure username and password are correct or sign up.",
-              [{ text: "OK" }],
-              { cancelable: false }
-            );
-          } else {
-            console.log(
-              `Created new user access token ${newUserAccessToken.access_token}`
-            );
-            setAsyncStorage("userToken", newUserAccessToken);
-            dispatch({ type: "SIGN_IN_USER", userToken: newUserAccessToken });
-          }
-        });
+        signInUser(token)
       },
       signUp: async (data) => {
         console.log(
@@ -255,6 +251,7 @@ export default App = () => {
         });
       },
       signOut: () => {
+        clearLoginUserData()
         removeAsyncStorage("managementToken").then((bool) => {
           console.log(`signed out management access: ${bool}`);
           dispatch({ type: "SIGN_OUT_MANAGEMENT" });
@@ -293,7 +290,6 @@ export default App = () => {
       notification: WHITE_DARK,
     },
   };
-
   return (
     
     <MyContext.Provider value={authContext}>

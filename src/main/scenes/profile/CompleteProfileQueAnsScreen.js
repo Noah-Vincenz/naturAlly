@@ -21,7 +21,6 @@ import {useSelector} from 'react-redux';
 import {
   getAllProfileAnswer,
   insertProfileAnswer,
-  insertRiskProfileAnswer,
 } from '../../database/DatabaseConfig';
 import {
   RadioButtonWithTextNew,

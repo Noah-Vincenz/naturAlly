@@ -6,7 +6,6 @@ import { DARK_BACKGROUND, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } f
 import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons';
 import { Table, Row, Rows } from 'react-native-table-component';
 import { weightingsDict, questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions } from './util/EsgProfilingQuestionsData';
-import { setAsyncStorage } from '../../util/StorageHelper';
 import { useTranslation } from 'react-i18next';
 import { useSelector,useDispatch } from 'react-redux';
 

@@ -3,6 +3,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { LeftHeader, RightHeader } from 'sections/Headers.js'
 import { SignInScreen } from '../SignInScreen';
 import { ForgotPasswordScreen } from './ForgotPasswordScreen';
+import { SignUpScreen } from '../SignUpScreen'
 
 const LandingStack = createStackNavigator();
 
@@ -18,6 +19,16 @@ export const LandingNavStack = () => {
             headerBackTitle: 'null',
             headerBackTitleVisible: false,
             //animationTypeForReplace: state.isSignout ? 'pop' : 'push' // pop animation when logging out -- shows glimpse of back button
+          }}
+        />
+
+      <LandingStack.Screen
+          name="Sign Up"
+          component={SignUpScreen}
+          options={{
+            title: '',
+            headerBackTitle: 'null',
+            headerBackTitleVisible: false,
           }}
         />
         

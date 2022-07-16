@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import React, {useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
 import {
   ActivityIndicator,
   Dimensions,
@@ -18,9 +18,9 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import { useSelector } from 'react-redux';
-import { BottomSheet } from '../../components/BottomSheet';
-import { MyAppBar } from '../../components/MyAppBar';
+import {useSelector} from 'react-redux';
+import {BottomSheet} from '../../components/BottomSheet';
+import {MyAppBar} from '../../components/MyAppBar';
 import {
   BALTIC_SEA,
   EBONY,
@@ -34,11 +34,14 @@ import {
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
-import { ProgressChart } from 'react-native-chart-kit';
-import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+import {ProgressChart} from 'react-native-chart-kit';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import {
+  insertEsgProfile,
+  getAllEsgProfileData,
+} from '../../database/DatabaseConfig';
 
-export function EarthScreen({ route, navigation }) {
+export function EarthScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
   const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
@@ -50,42 +53,45 @@ export function EarthScreen({ route, navigation }) {
   const [portfolioList, setPortfolioList] = useState([]);
   const [investorProfile, setInvestorProfile] = useState(null);
   const [esgProfileScore, setEsgProfileScore] = useState('-');
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
   useEffect(() => {
     makeData();
-    getAsyncStorage('esgScore').then(esgScore => {
-      getAsyncStorage('portfolioList').then(portfolioList => {
-        console.log('portfolioList', portfolioList);
-        if (portfolioList) {
-          let tempAmount = [];
-          let tempLabel = [];
-          let themeColorsList = [
-            theme.GREEN_URANUS,
-            theme.RED_MARS,
-            theme.YELLOW_VENUS,
-            theme.YELLOW_SATURN,
-            theme.BLUE_EARTH,
-          ];
-          setPortfolioList(portfolioList);
-          for (let i = 0; i < portfolioList.length; i++) {
-            const element = portfolioList[i];
-            let amountData = element.amount / 100;
-            tempAmount.push(amountData);
-            tempLabel.push(element.name);
-          }
-          setAmountList(tempAmount);
-          setDataList(tempLabel);
-          let tempChartData = {
-            labels: tempLabel,
-            data: tempAmount,
-            colors: themeColorsList,
-          };
-          setChartData(tempChartData);
+    const esgProfile = getAllEsgProfileData();
+    const esgProfileData = esgProfile && esgProfile[0] ? esgProfile[0] : null;
+    if (esgProfileData) {
+      const esgScore = esgProfileData.esgScore ? esgProfileData.esgScore : 0;
+      const portfolioList = esgProfileData.portfolioList
+        ? esgProfileData.portfolioList
+        : [];
+      if (portfolioList && Array.isArray(portfolioList)) {
+        let tempAmount = [];
+        let tempLabel = [];
+        let themeColorsList = [
+          theme.GREEN_URANUS,
+          theme.RED_MARS,
+          theme.YELLOW_VENUS,
+          theme.YELLOW_SATURN,
+          theme.BLUE_EARTH,
+        ];
+        setPortfolioList(portfolioList);
+        for (let i = 0; i < portfolioList.length; i++) {
+          const element = portfolioList[i];
+          let amountData = element.amount / 100;
+          tempAmount.push(amountData);
+          tempLabel.push(element.name);
         }
-      });
+        setAmountList(tempAmount);
+        setDataList(tempLabel);
+        let tempChartData = {
+          labels: tempLabel,
+          data: tempAmount,
+          colors: themeColorsList,
+        };
+        setChartData(tempChartData);
+      }
       console.log('Get esgScore ', esgScore);
       if (esgScore === null || esgScore === 'null') {
         setEsgProfileScore('-');
@@ -100,35 +106,47 @@ export function EarthScreen({ route, navigation }) {
           setEsgProfileScore(4);
         }
       }
-    });
+    }
     if (route.params !== undefined) {
       if (route.params.esgScore !== undefined) {
-        const { esgScore, portfolioList } = route.params;
+        const {esgScore, portfolioList} = route.params;
         console.log('@@esgScore, portfolioList', esgScore, portfolioList);
 
         let esgProfileMeaning = '';
-        setAsyncStorage('portfolioList', portfolioList).then(_ => {
-          if (esgScore < 9) {
-            esgProfileMeaning = 'RENDITE';
-            setEsgProfileScore(1);
-          } else if (esgScore < 17) {
-            esgProfileMeaning = 'AUSSCHLUSS';
-            setEsgProfileScore(2);
-          } else if (esgScore < 25) {
-            esgProfileMeaning = 'ERFOLG';
-            setEsgProfileScore(3);
-          } else {
-            esgProfileMeaning = 'IMPACT';
-            setEsgProfileScore(4);
-          }
-          setAsyncStorage('esgScore', esgScore);
-          setAsyncStorage('esgProfile', esgProfileMeaning).then(() => {
-            setSuccessModalVisible(true);
-          });
-        });
+        if (esgScore < 9) {
+          esgProfileMeaning = 'RENDITE';
+          setEsgProfileScore(1);
+        } else if (esgScore < 17) {
+          esgProfileMeaning = 'AUSSCHLUSS';
+          setEsgProfileScore(2);
+        } else if (esgScore < 25) {
+          esgProfileMeaning = 'ERFOLG';
+          setEsgProfileScore(3);
+        } else {
+          esgProfileMeaning = 'IMPACT';
+          setEsgProfileScore(4);
+        }
+        const portfolioListData = portfolioList.map((item, index) =>
+          Object.assign(item, {id: index}),
+        );
+        setupInsertData(esgScore, esgProfileMeaning, portfolioListData);
+        setSuccessModalVisible(true);
       }
     }
   }, [route.params, investorProfile, esgProfileScore]);
+
+  const setupInsertData = (esgScore, esgProfileMeaning, portfolioList) => {
+    const esgProfileObject = {
+      esgScore: esgScore,
+      esgProfileMeaning: esgProfileMeaning,
+      portfolioList: portfolioList,
+    };
+    try {
+      insertEsgProfile(esgProfileObject);
+    } catch (error) {
+      console.error(`${error}`);
+    }
+  };
 
   const makeData = () => {
     var arr = [];
@@ -174,9 +192,9 @@ export function EarthScreen({ route, navigation }) {
     return Number(amountData).toFixed(0);
   };
 
-  const renderItem = ({ item, index }) => {
+  const renderItem = ({item, index}) => {
     return (
-      <View style={{ flexDirection: 'row', marginBottom: 8 }}>
+      <View style={{flexDirection: 'row', marginBottom: 8}}>
         <View
           style={[
             styles.legendIconStyle,
@@ -186,17 +204,18 @@ export function EarthScreen({ route, navigation }) {
           ]}
         />
 
-        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${chartData.labels[index]
-          }`}</Text>
+        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${
+          chartData.labels[index]
+        }`}</Text>
       </View>
     );
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{flex: 1}}>
       <View style={styles.container}>
         <MyAppBar
-          imageLeftStyle={{ marginLeft: wp('2%') }}
+          imageLeftStyle={{marginLeft: wp('2%')}}
           titleName={'Earth'}
           titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-logo-1.png')}
@@ -211,8 +230,7 @@ export function EarthScreen({ route, navigation }) {
               style={styles.topContainer}
               angle={180}
               colors={[BALTIC_SEA, EBONY]}>
-              <View
-                style={styles.profileContainer}>
+              <View style={styles.profileContainer}>
                 <View style={styles.counterMainViewStyle}>
                   <Text style={styles.whiteTextStyle}>
                     {t('EarthScreen.sustainabilityProfile')}
@@ -222,11 +240,7 @@ export function EarthScreen({ route, navigation }) {
                       style={styles.linearGradientContainer}
                       angle={180}
                       colors={[BALTIC_SEA, EBONY]}>
-                      <Text
-                        style={[
-                          styles.countTextStyle,
-                          styles.countStyle
-                        ]}>
+                      <Text style={[styles.countTextStyle, styles.countStyle]}>
                         {esgProfileScore}
                       </Text>
                     </LinearGradient>
@@ -246,7 +260,7 @@ export function EarthScreen({ route, navigation }) {
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
-                  { color: theme.WHITE },
+                  {color: theme.WHITE},
                 ]}>
                 {esgProfileScore !== '-'
                   ? t('EarthScreen.ReAssess')
@@ -254,10 +268,7 @@ export function EarthScreen({ route, navigation }) {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[
-                styles.investmentButtonViewStyle,
-                styles.buttonDisabled,
-              ]}
+              style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
               onPress={() => navigation.navigate('EsgProfileScreen')}>
               <Text style={styles.investmentButtonTextStyle}>
                 {t('EarthScreen.CompleteRiskProfile')}
@@ -277,11 +288,11 @@ export function EarthScreen({ route, navigation }) {
                     backgroundGradientFrom: theme.PRIMARY_BORDER_COLOR,
                     backgroundGradientTo: theme.PRIMARY_BORDER_COLOR,
                     decimalPlaces: 2, // optional, defaults to 2dp
-                    propsForLabels: { fill: theme.WHITE },
+                    propsForLabels: {fill: theme.WHITE},
                     color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`, // dark RED_MARS
                     style: {},
                   }}
-                  style={{ margin: 2 }}
+                  style={{margin: 2}}
                   hasLegend={false}
                   hideLegend={true}
                 />
@@ -345,7 +356,7 @@ export function EarthScreen({ route, navigation }) {
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
-                  { color: theme.WHITE },
+                  {color: theme.WHITE},
                 ]}>
                 {t('EarthScreen.done')}
               </Text>
@@ -585,5 +596,5 @@ const getStyles = theme =>
     profileContainer: {
       flex: 1,
       alignSelf: 'center',
-    }
+    },
   });

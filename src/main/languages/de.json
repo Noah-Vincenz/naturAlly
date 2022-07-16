@@ -496,12 +496,21 @@
   "Events": {},
   "Copy People": {},
   "Login": {
-    "UsernamePlaceholder": "Benutzername",
+    "UsernamePlaceholder": "E-Mail-Addresse",
     "PasswordPlaceholder": "Passwort",
     "ForgotPassword": "Passwort vergessen",
     "SignInBTN": "Log In",
     "SignUpBTN": "Anmelden",
-    "LoginError": ""
+    "LoginError": "E-Mail oder Passwort ist ungültig. Bitte versuche es erneut."
+  },
+  "SignUp": {
+    "FirstNamePlaceholder": "Vorname",
+    "LastNamePlaceholder": "Nachname",
+    "EmailPlaceholder": "E-Mail-Addresse",
+    "PhonePlaceholder": "Telefonnummer",
+    "CreatePasswordPlaceholder": "Passwort erstellen",
+    "ConfirmPasswordPlaceholder": "Passwort bestätigen",
+    "alertPasswordMatch": "Passwort und Passwort bestätigen stimmen nicht überein"
   },
   "ForgotPassword": {
     "h1": "Du hast dein Passwort vergessen?",

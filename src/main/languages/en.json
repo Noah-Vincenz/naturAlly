@@ -637,12 +637,21 @@
   "Copy People": {},
 
   "Login": {
-    "UsernamePlaceholder": "Username",
+    "UsernamePlaceholder": "Email address",
     "PasswordPlaceholder": "Password",
     "ForgotPassword": "Forgot Password",
     "SignInBTN": "Sign In",
     "SignUpBTN": "Sign Up",
-    "LoginError": ""
+    "LoginError": "email or password is invalid. Please try again."
+  },
+  "SignUp": {
+    "FirstNamePlaceholder": "First Name",
+    "LastNamePlaceholder": "Last name",
+    "EmailPlaceholder": "Email address",
+    "PhonePlaceholder": "Phone number",
+    "CreatePasswordPlaceholder": "Create password",
+    "ConfirmPasswordPlaceholder": "Confirm password",
+    "alertPasswordMatch": "Password and confirm password does not match"
   },
   "ForgotPassword": {
     "h1": "You forgot your password?",

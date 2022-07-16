@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import React, {useEffect, useRef, useState} from 'react';
+import {useTranslation} from 'react-i18next';
 import {
   FlatList,
   Platform,
@@ -16,12 +16,12 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import { useSelector } from 'react-redux';
+import {Row, Rows, Table} from 'react-native-table-component';
+import {useSelector} from 'react-redux';
 import {
   getAllCompleteRiskProfileAnswer,
   getAllRiskProfileAnswer,
   insertCompleteRiskProfileAnswer,
-  insertRiskProfileAnswer,
 } from '../../database/DatabaseConfig';
 import {
   RadioButtonWithTextNew,
@@ -43,11 +43,13 @@ import {
   STEPPER_GRAY,
   PRIMARY_ORANGE_DARK,
 } from 'resources/styles/colours';
-import { MyAppBar } from '../../components/MyAppBar';
-import { setAsyncStorage } from '../../util/StorageHelper';
-import { TableWrapper, Cols, Row, Table } from 'react-native-table-component';
-import { Slider } from '@miblanchard/react-native-slider';
-import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
+import {MyAppBar} from '../../components/MyAppBar';
+import {TableWrapper} from 'react-native-table-component';
+import {Cell} from 'react-native-table-component';
+import {Col} from 'react-native-table-component';
+import {Cols} from 'react-native-table-component';
+import {Slider} from '@miblanchard/react-native-slider';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 //create your forceUpdate hook
 function useForceUpdate() {
@@ -56,7 +58,7 @@ function useForceUpdate() {
 }
 
 // create a component
-export function CompleteRiskProfilingScreen({ route, navigation }) {
+export function CompleteRiskProfilingScreen({route, navigation}) {
   const [questionOnePoints, setQuestionOnePoints] = useState(null);
   const [questionOneOptionsList, setQuestionOneOptionsList] =
     useState(questionOneOptions);
@@ -70,7 +72,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [timeHorizonScore, setTimeHorizonScore] = useState(null);
   const [riskToleranceScore, setRiskToleranceScore] = useState(null);
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const tableHead = ['', 'Highest profit', 'Highest loss'];
@@ -145,8 +147,9 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
   const question3Array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const [allAnswers, setAllAnswers] = useState(getAllRiskProfileAnswer());
   const forceUpdate = useForceUpdate();
+  
 
-  const setupInsertData = ({ questionId, item }) => {
+  const setupInsertData = ({questionId, item}) => {
     const riskAnswerObject = {
       id: questionId,
       questionNumber: questionId,
@@ -163,7 +166,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     }
   };
 
-  const setupSliderInsertData = ({ questionId, item, sliderValue }) => {
+  const setupSliderInsertData = ({questionId, item, sliderValue}) => {
     console.log(
       'questionOneOptionsList[questionId - 1]',
       questionOneOptionsList[questionId - 1],
@@ -223,8 +226,8 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     } else {
       let updatedState = list[index].map(it =>
         it.id === item.optionId
-          ? { ...it, selected: true }
-          : { ...it, selected: false },
+          ? {...it, selected: true}
+          : {...it, selected: false},
       );
       list[index] = updatedState;
       return list;
@@ -276,14 +279,14 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
   const updateOptionsState = (optionList, element) => {
     return optionList.map(it =>
       it.id === element.optionId
-        ? { ...it, selected: true }
-        : { ...it, selected: false },
+        ? {...it, selected: true}
+        : {...it, selected: false},
     );
   };
 
   const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
     let updatedState = list.map(it =>
-      it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     setList(updatedState);
     setPoints(item.points);
@@ -295,8 +298,8 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     callFetchSavedAnswers();
     setDoneDisabled(
       questionOnePoints == null ||
-      questionTwoPoints == null ||
-      questionThreePoints == null,
+        questionTwoPoints == null ||
+        questionThreePoints == null,
     );
 
     if (questionOnePoints != null && questionTwoPoints != null) {
@@ -320,7 +323,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     index,
   ) => {
     let updatedState = list[index].map(it =>
-      it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     list[index] = updatedState;
     setList(list);
@@ -332,16 +335,16 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
       console.log(item);
       return question1Array.map(subItem => (
         <View key={generateKey(`mmView${item}${subItem}`)}>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={{flexDirection: 'row'}}>
             <Text style={styles.questionTextStyle}>{`${subItem}.`}</Text>
-            <Text style={[styles.questionTextStyle, { flex: 1 }]}>
+            <Text style={[styles.questionTextStyle, {flex: 1}]}>
               {t(`Profile.CompleteRisk.Question${item}${subItem}.q`)}
             </Text>
           </View>
 
           {subItem === 4 ? (
             <View
-              style={[styles.modalContainer, { paddingHorizontal: wp('5%') }]}>
+              style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Slider
                 value={questionOneOptionsList[3].value}
                 onSlidingComplete={sliderPosition => {
@@ -377,7 +380,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
             </View>
           ) : subItem === 5 ? (
             <View
-              style={[styles.modalContainer, { paddingHorizontal: wp('5%') }]}>
+              style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Slider
                 value={questionOneOptionsList[4].value}
                 onSlidingComplete={sliderPosition => {
@@ -413,7 +416,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
             </View>
           ) : subItem === 6 ? (
             <View
-              style={[styles.modalContainer, { paddingHorizontal: wp('5%') }]}>
+              style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Slider
                 value={questionOneOptionsList[5].value}
                 onSlidingComplete={sliderPosition => {
@@ -449,7 +452,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
             </View>
           ) : subItem === 7 ? (
             <View
-              style={[styles.modalContainer, { paddingHorizontal: wp('5%') }]}>
+              style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Slider
                 value={questionOneOptionsList[6].value}
                 onSlidingComplete={sliderPosition => {
@@ -485,7 +488,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
             </View>
           ) : subItem === 8 ? (
             <View
-              style={[styles.modalContainer, { paddingHorizontal: wp('5%') }]}>
+              style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Slider
                 value={questionOneOptionsList[7].value}
                 onSlidingComplete={sliderPosition => {
@@ -538,7 +541,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
                       let qID = `${item}${subItem}`;
                       let intQId = parseInt(qID);
                       forceUpdate();
-                      setupInsertData({ questionId: intQId, item: optionItem });
+                      setupInsertData({questionId: intQId, item: optionItem});
                     }}
                     selected={optionItem.selected}
                     key={generateKey(`radioButton${index}${subItem}`)}>
@@ -555,9 +558,9 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     } else if (item === 2) {
       return question2Array.map(subItem => (
         <View key={`${item}${subItem}`}>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={{flexDirection: 'row'}}>
             <Text style={styles.questionTextStyle}>{`${subItem}.`}</Text>
-            <Text style={[styles.questionTextStyle, { flex: 1 }]}>
+            <Text style={[styles.questionTextStyle, {flex: 1}]}>
               {t(`Profile.CompleteRisk.Question${item}${subItem}.q`)}
             </Text>
           </View>
@@ -582,7 +585,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
                       let qID = `${item}${subItem}`;
                       let intQId = parseInt(qID);
                       forceUpdate();
-                      setupInsertData({ questionId: intQId, item: optionItem });
+                      setupInsertData({questionId: intQId, item: optionItem});
                     }}
                     selected={optionItem.selected}
                     key={`${item}${subItem}${index}`}>
@@ -599,9 +602,9 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     } else if (item === 3) {
       return question3Array.map(subItem => (
         <View key={`${item}${subItem}`}>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={{flexDirection: 'row'}}>
             <Text style={styles.questionTextStyle}>{`${subItem}.`}</Text>
-            <Text style={[styles.questionTextStyle, { flex: 1 }]}>
+            <Text style={[styles.questionTextStyle, {flex: 1}]}>
               {t(`Profile.CompleteRisk.Question${item}${subItem}.q`)}
             </Text>
           </View>
@@ -610,8 +613,8 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
             <View />
           ) : subItem === 9 ? (
             <Table
-              style={{ flexDirection: 'column' }}
-              borderStyle={{ borderWidth: 1 }}>
+              style={{flexDirection: 'column'}}
+              borderStyle={{borderWidth: 1}}>
               <Row
                 data={tableHead}
                 flexArr={[1, 1.2, 1.2, 1.2]}
@@ -619,7 +622,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
                 style={styles.tableHead}
                 textStyle={styles.tableHeadText}
               />
-              <TableWrapper style={{ flex: 1 }}>
+              <TableWrapper style={{flex: 1}}>
                 <Cols
                   data={tableData}
                   heightArr={[40, 40, 40, 40, 40]}
@@ -647,7 +650,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
                         let qID = `${item}${subItem}`;
                         let intQId = parseInt(qID);
                         forceUpdate();
-                        setupInsertData({ questionId: intQId, item: optionItem });
+                        setupInsertData({questionId: intQId, item: optionItem});
                       }}
                       selected={optionItem.selected}
                       key={`${item}${subItem}${index}`}>
@@ -667,7 +670,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     }
   };
 
-  const renderItem = ({ item }) => {
+  const renderItem = ({item}) => {
     return (
       <ScrollView key={`${item}`}>
         <View
@@ -679,7 +682,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
               <View
                 style={[
                   styles.nextButtonViewStyle,
-                  { backgroundColor: 'translucent' },
+                  {backgroundColor: 'translucent'},
                 ]}
               />
             ) : (
@@ -697,13 +700,9 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
               stepperCurrentIndex === listArray.length - 1 ? (
                 <TouchableOpacity
                   onPress={() => {
-                    // setAsyncStorage(
-                    //   'riskProfilingScore',
-                    //   timeHorizonScore + '',
-                    // );
                     navigation.navigate('ImpactScreen');
                   }}
-                  style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
+                  style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                   <Text style={styles.nextButtonTextStyle}>
                     {t('Profile.CompleteRisk.saveBTN')}
                   </Text>
@@ -713,7 +712,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
                   onPress={() => {
                     scrollFlatListToPosition(stepperCurrentIndex + 1);
                   }}
-                  style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
+                  style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                   <Text style={styles.nextButtonTextStyle}>
                     {t('Profile.CompleteRisk.nextBTN')}
                   </Text>
@@ -723,7 +722,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
               <View
                 style={[
                   styles.nextButtonViewStyle,
-                  { marginLeft: wp('2%'), backgroundColor: 'translucent' },
+                  {marginLeft: wp('2%'), backgroundColor: 'translucent'},
                 ]}
               />
             )}
@@ -733,7 +732,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     );
   };
 
-  const onViewableItemsChanged = useRef(({ viewableItems, changed }) => {
+  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
     if (changed && changed.length > 0) {
       setStepperCurrentIndex(changed[0].index);
     }
@@ -747,11 +746,11 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
   const scrollFlatListToPosition = position => {
     setStepperCurrentIndex(position);
     if (flatListRef.current) {
-      flatListRef.current.scrollToIndex({ animated: true, index: position });
+      flatListRef.current.scrollToIndex({animated: true, index: position});
     }
   };
 
-  const getStepIndicatorIconConfig = ({ position, stepStatus }) => {
+  const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'check',
       color: stepStatus === 'finished' ? theme.WHITE : theme.YELLOW_VENUS,
@@ -817,10 +816,10 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     }
   };
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{flex: 1}}>
       <View style={styles.container}>
         <MyAppBar
-          imageLeftStyle={{ width: wp('12%') }}
+          imageLeftStyle={{width: wp('12%')}}
           titleNameStyle={styles.headerTextStyle}
           titleName={t('Profile.CompleteRisk.header')}
           leftImage={require('../../resources/img/ic-back.png')}
@@ -917,7 +916,7 @@ const getStyles = theme =>
       marginTop: '2%',
     },
     sliderThumbStyle: {},
-    trackStyle: { height: 8, borderRadius: 10 },
+    trackStyle: {height: 8, borderRadius: 10},
     sliderViewStyle: {
       flexDirection: 'row',
       justifyContent: 'space-between',
@@ -994,11 +993,11 @@ const getStyles = theme =>
       paddingTop: 30,
       backgroundColor: '#fff',
     },
-    singleHead: { width: 80, height: 40, backgroundColor: '#c8e1ff' },
-    head: { flex: 1, backgroundColor: '#c8e1ff' },
-    title: { flex: 2, backgroundColor: '#f6f8fa' },
-    titleText: { marginRight: 6, textAlign: 'right' },
-    text: { textAlign: 'center' },
+    singleHead: {width: 80, height: 40, backgroundColor: '#c8e1ff'},
+    head: {flex: 1, backgroundColor: '#c8e1ff'},
+    title: {flex: 2, backgroundColor: '#f6f8fa'},
+    titleText: {marginRight: 6, textAlign: 'right'},
+    text: {textAlign: 'center'},
     btn: {
       width: 58,
       height: 18,
@@ -1006,7 +1005,7 @@ const getStyles = theme =>
       backgroundColor: '#c8e1ff',
       borderRadius: 2,
     },
-    btnText: { textAlign: 'center' },
+    btnText: {textAlign: 'center'},
     headerTextStyle: {
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: theme.PRIMARY_TEXT_COLOR,
