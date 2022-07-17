@@ -62,6 +62,13 @@ export const calculateGoalSuggestions = () => {
                             // 1. Safe
                             const newSrri1_2 = calculateSrri1_2(currentIncomeFromStorage, additionalGoalsFromStorage);
                             const [day, month, year] = dateOfBirthFromStorage.split('/');
+                            const today = new Date();
+                            const goalDateSafe = calculateGoalDate(today, 2); // goal date for safe is always 2 years from now
+                            const daysUntilGoalSafe = calculateDaysUntilGoal(goalDateSafe);
+                            const goalAmountSafe = newSrri1_2;
+                            // TODO: calculate savings rate safe
+                            // TODO: save above to storage like we do for property and pension
+                            // 2. Property
                             const dobAsDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
                             const goalDateProperty = calculateGoalDate(dobAsDate, 45);    
                             const daysUntilGoalProperty = calculateDaysUntilGoal(goalDateProperty);
@@ -131,6 +138,7 @@ export const calculateGoalSuggestions = () => {
 const calculateSrri1_2 = (income, additionalGoals) => {
     var srri1_2 = income * 3;
     // add all additional goals' amounts for which the goal date is within the next 2 years
+    var additionalGoalsInNext2YearsSum = 0;
     const today = new Date();
     const dateIn2Years = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
     if (additionalGoals != null) {
@@ -142,9 +150,15 @@ const calculateSrri1_2 = (income, additionalGoals) => {
             const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
             return goalDate <= dateIn2Years;
         }).forEach(elem => {
-            console.log('found an additional goal with goal date in the next two years, adding it to srri1_2')
-            srri1_2 = srri1_2 + elem.goalAmount;
+            console.log('found an additional goal with goal date in the next two years, adding it to additionalGoalsInNext2YearsSum')
+            additionalGoalsInNext2YearsSum = additionalGoalsInNext2YearsSum + elem.goalAmount;
         });
+    }
+    // if income * 3 >= sum of goals in next 2 years:
+    // income * 3 else 
+    // else sum of goals in next 2 years
+    if (srri1_2 < additionalGoalsInNext2YearsSum) {
+        srri1_2 = additionalGoalsInNext2YearsSum;
     }
     return srri1_2;
 };
@@ -180,8 +194,8 @@ const calculateSrri3_7 = (currentSrriData, newSrri1_2, newSrri3) => {
     return currentSrri1_2 + currentSrri3 + currentSrri3_7 - newSrri1_2 - newSrri3;
 }
 
-const calculateGoalDate = (dateOfBirth, daysToBeAdded) => {
-    return addYears(dateOfBirth, daysToBeAdded);
+const calculateGoalDate = (dateFrom, daysToBeAdded) => {
+    return addYears(dateFrom, daysToBeAdded);
 }
 
 const calculateDaysUntilGoal = (goalDate) => {
