@@ -63,7 +63,7 @@ export function Signup({ navigation }) {
         password: createPassword,
         loggedIn:true,
         profileCompleted:false,
-        biometric:"NoResponse"
+        isBiometricAgreed:"NoResponse"
       };
       AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
         if (err) {

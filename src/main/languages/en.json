@@ -492,8 +492,10 @@
     "BottomActiveLink":"Resend"
   },
   "FaceID":{
-    "WelComeHeading":"Set up Touch ID",
-    "faceIdQue":"We have detected that your device has touch identification capabilities. Would you like to enable touch id to make future logins faster?"
+    "WelComeHeadingTouchID":"Set up Touch ID",
+    "WelComeHeadingFaceID":"Set up Face ID",
+    "faceIdQue":"We have detected that your device has face identification capabilities. Would you like to enable face id to make future logins faster?",
+    "touchIdQue":"We have detected that your device has touch identification capabilities. Would you like to enable touch id to make future logins faster?"
   },
   "ColorSelection": {
     "DobPlaceholder": "Date of birth",

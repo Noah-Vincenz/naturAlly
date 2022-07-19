@@ -7,6 +7,7 @@ import {
     ScrollView,
     Image,
     ImageBackground,
+    Platform,
 } from "react-native";
 // import { PRIMARY_ORANGE_DARK, BLACK } from "resources/styles/colours";
 import { useTranslation } from "react-i18next";
@@ -26,6 +27,7 @@ import { getAsyncStorage } from "../../util/StorageHelper";
 export function FaceIdTouchId({ navigation }) {
 
     const theme = useSelector((state) => state.ThemeReducer.theme);
+    const biometric = useSelector((state) => state.userReducer.biometricType);
     const themeColor = useSelector((state) => state.ThemeReducer.color);
     const dispatch = useDispatch();
 
@@ -54,10 +56,10 @@ export function FaceIdTouchId({ navigation }) {
     }]
 
     const optionalConfigObject = {
-        title: 'Authentication Required', // Android
-        imageColor: '#e00606', // Android
+        title: 'Authentication', // Android
+        imageColor: '#c4c4c4', // Android
         imageErrorColor: '#ff0000', // Android
-        sensorDescription: 'Touch sensor', // Android
+        sensorDescription: '', // Android
         sensorErrorDescription: 'Failed', // Android
         cancelText: 'Cancel', // Android
         fallbackLabel: 'Show Passcode', // iOS (if empty, then label is hidden)
@@ -71,14 +73,15 @@ export function FaceIdTouchId({ navigation }) {
     const navigationFunc = () => {
         getAsyncStorage('User_data')
             .then((userTokenFromStorage) => {
-                console.log('/////');
+                userTokenFromStorage.isBiometricAgreed = userOption
+                console.log('/////', userTokenFromStorage);
                 if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
                     dispatch(restoreUsertoken(userTokenFromStorage));
                     if (userOption === "Yes") {
-                        navigation.navigate('Color Selection', { isBiometrySet: userOption, biometric:"Agreed" })
+                        navigation.navigate('Color Selection', { isBiometrySet: userOption, biometric: "Agreed" })
 
                     } else {
-                        navigation.navigate('Color Selection', { isBiometrySet: userOption, biometric:"Disagreed" })
+                        navigation.navigate('Color Selection', { isBiometrySet: userOption, biometric: "Disagreed" })
                     }
                 }
             });
@@ -95,7 +98,66 @@ export function FaceIdTouchId({ navigation }) {
                 console.log('face id nhi h err', err);
             })
     }
-    const test = () => {
+
+    const androidBiometric = async () => {
+        //android
+        let epochTimeSeconds = Math.round((new Date()).getTime() / 1000).toString()
+        let payload = epochTimeSeconds + 'some message'
+        const { available, biometryType } = await rnBiometrics.isSensorAvailable()
+        rnBiometrics.createKeys()
+            .then((resultObject) => {
+                const { publicKey } = resultObject
+                console.log(publicKey)
+                //   sendPublicKeyToServer(publicKey)
+            })
+        if (available && biometryType === BiometryTypes.TouchID || available && biometryType === BiometryTypes.FaceID) {
+            return
+        } else if (available && biometryType === BiometryTypes.Biometrics) {
+            console.log('Biometrics is supported????', biometryType);
+            rnBiometrics.biometricKeysExist()
+                .then((resultObject) => {
+                    const { keysExist } = resultObject
+
+                    if (keysExist) {
+                        console.log('Keys exist')
+                        rnBiometrics.createSignature({
+                            promptMessage: 'Sign in',
+                            payload: payload
+                        })
+                            .then((resultObject) => {
+                                const { success, signature } = resultObject
+
+                                if (success) {
+                                    console.log(signature)
+                                    setIsBiometrySet(true)
+                                    navigationFunc()
+                                    //   verifySignatureWithServer(signature, payload)
+                                    // rnBiometrics.simplePrompt({ promptMessage: 'Confirm fingerprint' })
+                                    //     .then((resultObject) => {
+                                    //         const { success } = resultObject
+
+                                    //         if (success) {
+                                    //             console.log('successful biometrics provided')
+                                    //         } else {
+                                    //             console.log('user cancelled biometric prompt')
+                                    //         }
+                                    //     })
+                                    //     .catch(() => {
+                                    //         console.log('biometrics failed')
+                                    //     })
+                                }
+                            })
+                    } else {
+                        console.log('Keys do not exist or were deleted')
+                    }
+                })
+        } else {
+            console.log('Biometrics not supported', biometryType);
+        }
+        console.log('testing????????', biometryType, BiometryTypes, available);
+    }
+    const iosBiometric = () => {
+        //ios
         if (userOption === "Yes") {
             TouchID.isSupported(optionalConfigObject)
                 .then(biometryType => {
@@ -142,14 +204,30 @@ export function FaceIdTouchId({ navigation }) {
                                 style={styles.imageLogo}
                             />
                         )}
-                        <Text style={styles.logoTextOne}>
-                            {t("FaceID.WelComeHeading")}
-                        </Text>
+                        {biometric == "Biometrics" ?
+                            (
+                                <Text style={styles.logoTextOne}>
+                                    {t("FaceID.WelComeHeadingTouchID")}
+                                </Text>
+                            ) : (
+                                <Text style={styles.logoTextOne}>
+                                    {t("FaceID.WelComeHeadingFaceID")}
+                                </Text>
+
+                            )
+                        }
                     </View>
                     <View style={styles.questioContainer}>
-                        <Text style={styles.quesText}>
-                            {t("FaceID.faceIdQue")}
-                        </Text>
+                        {biometric == "Biometrics" ?
+                            (
+                                <Text style={styles.quesText}>
+                                    {t("FaceID.touchIdQue")}
+                                </Text>
+                            ) : (
+                                <Text style={styles.quesText}>
+                                    {t("FaceID.faceIdQue")}
+                                </Text>
+                            )}
                         <View style={styles.radiobtnContainer}>
                             <LinearGradient colors={theme.DARK_GRADIENT_1} style={styles.radiobtnInnerContainer}>
                                 <RadioGroup
@@ -159,7 +237,10 @@ export function FaceIdTouchId({ navigation }) {
                                 />
                             </LinearGradient>
                         </View>
-                        <TouchableOpacity style={styles.iconBtn} onPress={() => test()}>
+                        <TouchableOpacity style={styles.iconBtn} onPress={() =>
+                            Platform.OS === "android" ? androidBiometric() : iosBiometric()}
+                        >
+                            {/* <TouchableOpacity style={styles.iconBtn} onPress={() => test()}> */}
                             {themeColor === theme.PRIMARY_GREEN ? (
                                 <Image
                                     source={require("resources/img/next-btn-green-icon.png")}

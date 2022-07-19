@@ -20,7 +20,7 @@ export const LandingNavStack = ({ navigation }) => {
     <LandingStack.Navigator
       initialRouteName="Sign In"
     >
-      {state == null || state.loggedIn == false && state.isBiometricAgreed === "Disagreed" ? (
+      {state == null || state.loggedIn == false ? (
         <>
           <LandingStack.Screen
             name="Sign In"
@@ -92,19 +92,21 @@ export const LandingNavStack = ({ navigation }) => {
           />
         </>
       ) :
-        state.loggedIn == false && state.isBiometricAgreed === "Disagreed" || state.loggedIn == true && state.isBiometricAgreed === "NoResponse" ?
-          (<>
-            <LandingStack.Screen
-              name="Face Id"
-              component={FaceIdTouchId}
-              options={{
-                title: "",
-                headerBackTitle: "null",
-                headerBackTitleVisible: false,
-                headerShown: false
-              }}
-            />
-          </>)
+         state.loggedIn == true && state.isBiometricAgreed == "NoResponse" ?
+          (
+            <>
+              <LandingStack.Screen
+                name="Face Id"
+                component={FaceIdTouchId}
+                options={{
+                  title: "",
+                  headerBackTitle: "null",
+                  headerBackTitleVisible: false,
+                  headerShown: false
+                }}
+              />
+            </>
+          )
           :
           (
             <LandingStack.Screen
@@ -122,7 +124,8 @@ export const LandingNavStack = ({ navigation }) => {
                 }
               }}
             />
-          )}
+          )
+          }
     </LandingStack.Navigator>
   );
 };
