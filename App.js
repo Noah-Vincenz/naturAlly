@@ -57,7 +57,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
 import MainNavigator from "./src/main/MainNav/MainNavigator";
-import { signInUser, signOutManagement, notLoading, signOutUser,getBiometrictype } from "./src/main/util/userReducerAction/userAction";
+import { signInUser, signOutManagement, notLoading, signOutUser, getBiometrictype } from "./src/main/util/userReducerAction/userAction";
 
 
 const Stack = createStackNavigator();
@@ -90,25 +90,28 @@ export default App = () => {
       dispatch(getBiometrictype(BiometryTypes.Biometrics))
     }
   }
-  
+  const optionalConfigObject = {
+    title: 'Authentication', // Android
+    imageColor: '#c4c4c4', // Android
+    imageErrorColor: '#ff0000', // Android
+    sensorDescription: '', // Android
+    sensorErrorDescription: 'Failed', // Android
+    cancelText: 'Cancel', // Android
+    fallbackLabel: 'Show Passcode', // iOS (if empty, then label is hidden)
+    unifiedErrors: true, // use unified error messages (default false)
+    passcodeFallback: true, // iOS - allows the device to fall back to using the passcode, if faceid/touch is not available. this does not mean that if touchid/faceid fails the first few times it will revert to passcode, rather that if the former are not enrolled, then it will use the passcode.
+  };
   const iosBiometric = () => {
     //ios
-    if (userOption === "Yes") {
-      TouchID.isSupported(optionalConfigObject)
-        .then(biometryType => {
-          if (biometryType === 'FaceID' || biometryType === "TouchID") {
-            touchIdFunc()
-          }
-        })
-        .catch(error => {
+    TouchID.isSupported(optionalConfigObject)
+      .then(biometryType => {
+        if (biometryType === 'FaceID' || biometryType === "TouchID") {
+          dispatch(getBiometrictype("FaceID"))
+        }
+      })
+      .catch(error => {
 
-        });
-    }
-    else {
-      setIsBiometrySet(false)
-      navigationFunc()
-      // navigation.navigate('Color Selection', { isBiometrySet: userOption })
-    }
+      });
   }
   //
   useEffect(() => {
@@ -208,7 +211,7 @@ export default App = () => {
     if (Platform.OS === "android") {
       androidBiometric()
     }
-    else{
+    else {
       iosBiometric()
     }
   }, []);
