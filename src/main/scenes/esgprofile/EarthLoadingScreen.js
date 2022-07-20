@@ -33,13 +33,6 @@ export function EarthLoadingScreen({navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
-  useFocusEffect(
-    useCallback(() => {
-      setTimeout(() => {
-        navigation.navigate('EarthScreen');
-      }, 1000);
-    }, []),
-  );
 
   return (
     <SafeAreaView>

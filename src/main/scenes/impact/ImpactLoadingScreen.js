@@ -30,14 +30,6 @@ export function ImpactLoadingScreen({navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
-  useFocusEffect(
-    useCallback(() => {
-      setTimeout(() => {
-        navigation.navigate('ImpactScreen');
-      }, 1000);
-    }, []),
-  );
-
   return (
     <SafeAreaView>
       {isLoading ? (
@@ -171,7 +163,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: hp('70%'),
+      top: hp('73%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
@@ -225,7 +217,7 @@ const getStyles = theme =>
       zIndex: 1,
     },
     mainTopCont: {
-      marginTop: hp('8%'),
+      marginTop: hp('6%'),
     },
     assessButtonViewStyle: {
       width: wp('53%'),

@@ -164,7 +164,7 @@
       "header": "Wenn Sie die Beiträge der naturAlly AG auf Ihren sozialen Medien teilen, erhalten Sie mehr Sterne.",
       "successfulRecommendationText": "Erfolgreiche Empfehlungen führen zu weiteren Sternen.",
       "benefitFromAttractiveText": "Profitieren Sie von attraktiven und günstigen Angeboten durch viele Sterne.",
-      "strengthenText": "Stärken Sie Ihre Gemeinschaft -->",
+      "strengthenText": "Stärken Sie Ihre Gemeinschaft",
       "optimisingYourProfileText": "Die Optimierung Ihres Profils wird Ihnen nicht nur helfen, optimale Ergebnisse zu erzielen, sondern auch Ihr Sternekonto zu füllen.",
       "completeProfileBTN": "Vervollständigen Sie Ihr Profil",
       "shareText": "Teilen naturAlly",
@@ -178,7 +178,7 @@
       "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
       "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
       "backBTN": "Zurück",
-      "saveBTN": "Speichern Sie",
+      "saveBTN": "Einreichen",
       "nextBTN": "Weiter",
       "Question1": {
         "q": "Ich plane über meine Anlage zu verfügen in:",
@@ -249,10 +249,12 @@
       "header": "Risiko Profil (Fortsetzung)",
       "completeYourRiskProfile": "Vervollständigen Sie Ihr Risikoprofil",
       "risk_bearing_capacity_income": "Risikotragfähige Erträge",
+      "risk_bearing_capacity_assets": "Risikotragfähige Aktiva",
+      "risk_appetite": "Risikoappetit",
       "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
       "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
       "backBTN": "Zurück",
-      "saveBTN": "Speichern Sie",
+      "saveBTN": "Einreichen",
       "nextBTN": "Weiter",
       "Question1": {
         "q": "Ich plane über meine Anlage zu verfügen in:",
@@ -282,7 +284,7 @@
       "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
       "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
       "backBTN": "Zurück",
-      "saveBTN": "Speichern Sie",
+      "saveBTN": "Einreichen",
       "nextBTN": "Weiter",
       "Question1": {
         "q": "Welche von diesen Zielen sind dir wichtig? (max. 5)",
@@ -483,6 +485,7 @@
     "earth": "Erde",
     "esgProfile": "ESG Profil",
     "CompleteRiskProfile": "Vollständiges Risikoprofil",
+    "CompleteSustainabilityProfile": "Vollständiges Nachhaltigkeitsprofil",
     "esgMsg": "Einfluss und Auswirkungen des eingesetzten Geldes auf die Umwelt (Ecology) sowie die soziale, ethische und gesellschaftliche Verantwortung (Governance)",
     "sdgProfile": "SDG Profil",
     "sdgMsg": "Einfluss und Auswirkungen des investierten Geldes auf eines oder mehrere der 17 von der UNO definierten sozialen Entwicklungsziele",
@@ -603,6 +606,7 @@
     "SRRI": "SRRI",
     "done": "Erledigt",
     "getStarted": "Loslegen",
-    "venusRisk": "Venus - Risiko"
+    "venusRisk": "Venus - Risiko",
+    "venusSubText": "Für Anleger, die laufende Erträge und Stabilität suchen und weniger auf Wachstum bedacht sind."
   }
 }

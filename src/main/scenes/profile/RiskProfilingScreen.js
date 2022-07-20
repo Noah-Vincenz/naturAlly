@@ -73,10 +73,10 @@ export function RiskProfilingScreen({ route, navigation }) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const tableHead = [
-    'Selection',
+    '',
     'Average Annual Return',
-    'Best-case',
-    'Worst-case',
+    'Best Case',
+    'Worst Case',
   ];
   const elementRadioButton = index => (
     <TableRadioButtonNew
@@ -291,6 +291,8 @@ export function RiskProfilingScreen({ route, navigation }) {
                       'riskProfilingScore',
                       timeHorizonScore + '',
                     );
+                    const answerGiven = checkForAllAnswersGiven()
+                    setAsyncStorage('checkForAllAnswersGiven', answerGiven)
                     navigation.navigate('ImpactScreen', {
                       timeHorizonScore: timeHorizonScore,
                       riskToleranceScore: riskToleranceScore,
@@ -458,7 +460,7 @@ export function RiskProfilingScreen({ route, navigation }) {
               borderStyle={{ borderWidth: 1 }}>
               <Row
                 data={tableHead}
-                flexArr={[1, 1.2, 1.2, 1.2]}
+                flexArr={[0.8, 1.2, 1.2, 1.2]}
                 onPress={() => console.log('Clickable')}
                 style={styles.tableHead}
                 textStyle={styles.tableHeadText}
@@ -467,7 +469,7 @@ export function RiskProfilingScreen({ route, navigation }) {
                 <Cols
                   data={tableData}
                   heightArr={[40, 40, 40, 40, 40]}
-                  flexArr={[1, 1.2, 1.2, 1.2]}
+                  flexArr={[0.8, 1.2, 1.2, 1.2]}
                   textStyle={styles.tableRowText}
                 />
               </TableWrapper>
@@ -632,7 +634,7 @@ const getStyles = theme =>
       justifyContent: 'center',
       fontSize: FONT_SIZE_SMALL_15,
       alignSelf: 'center',
-      margin: wp('2%'),
+      margin: wp('1%'),
       color: theme.PRIMARY_TEXT_COLOR,
     },
     tableRowText: {
