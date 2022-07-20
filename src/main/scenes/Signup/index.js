@@ -31,6 +31,7 @@ export function Signup({ navigation }) {
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const { t } = useTranslation();
   const styles = getStyles(theme, themeColor);
+  const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
 
   const handleSignUp = () => {
     if (fname === "") {
@@ -55,43 +56,48 @@ export function Signup({ navigation }) {
       blanktoast.show("Password must match with confirm password", 1000);
       return false;
     } else {
-      const Userdata = {
-        first_name: fname,
-        last_name: lname,
-        email: emailAdd,
-        phoneNo: phoneNo,
-        password: createPassword,
-        loggedIn:true,
-        profileCompleted:false,
-        isBiometricAgreed:"NoResponse"
-      };
-      AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
-        if (err) {
-          console.log(err);
-        }
-        fetch("http://18.192.197.167:3001/api/send-email", {
-          headers: {
-            "Content-type": "application/json",
-          },
-          method: "POST",
-          body: JSON.stringify({
-            toEmail:Userdata.email
-          }),
-        })
-        .then((response) => response.json())
-        .then((response2) => {
-          var msgstr = response2.msg.split(" ")
-          if(response2.data){
-            blanktoast.show("User signup successful", 1000);
-            setTimeout(() => {
-              navigation.navigate("Verification Code",{
-                otp:msgstr[5],
-                toEmail:Userdata.email
-              });
-            }, 1000);
+      if (strongRegex.test(createPassword)) {
+        console.log('in if block', strongRegex.test(createPassword));
+        const Userdata = {
+          first_name: fname,
+          last_name: lname,
+          email: emailAdd,
+          phoneNo: phoneNo,
+          password: createPassword,
+          loggedIn:true,
+          profileCompleted:false,
+          isBiometricAgreed:"NoResponse"
+        };
+        AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
+          if (err) {
+            console.log(err);
           }
+          fetch("http://18.192.197.167:3001/api/send-email", {
+            headers: {
+              "Content-type": "application/json",
+            },
+            method: "POST",
+            body: JSON.stringify({
+              toEmail:Userdata.email
+            }),
+          })
+          .then((response) => response.json())
+          .then((response2) => {
+            var msgstr = response2.msg.split(" ")
+            if(response2.data){
+              blanktoast.show("User signup successful", 1000);
+              setTimeout(() => {
+                navigation.navigate("Verification Code",{
+                  otp:msgstr[5],
+                  toEmail:Userdata.email
+                });
+              }, 1000);
+            }
+          });
         });
-      });
+      } else {
+        blanktoast.show("Choose strong password containing 1 special caharacter, 1 capital letter and combination of alphanumeric, minimum length of 8 characters.", 3000);
+      }
     }
   };
 
