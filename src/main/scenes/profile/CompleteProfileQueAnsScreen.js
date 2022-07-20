@@ -45,6 +45,7 @@ import {
   PRIMARY_ORANGE_DARK,
 } from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 //create your forceUpdate hook
 function useForceUpdate() {
@@ -713,9 +714,11 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL,
       marginVertical: hp('0.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     subHeaderTextStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     modalContainer: {
       borderRadius: 10,
@@ -743,12 +746,14 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     questionTextStyle: {
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.8%'),
       padding: wp('1.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonContainer: {
       position: 'absolute',
