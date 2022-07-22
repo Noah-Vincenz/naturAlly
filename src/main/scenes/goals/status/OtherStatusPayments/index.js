@@ -337,9 +337,19 @@ export function OtherStatusPayments({ navigation, route }) {
                     return calculateGoalSuggestions()
                     .then(_ => {
                       console.log(`Completed goals calculation, navigating to ${nextScreen}`);
-                      navigation.navigate(nextScreen, {
-      
-                      });
+                      if (nextScreen == t("Goals.Screens.Property")) {
+                        // TODO: check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
+                        navigation.navigate(t("Goals.Screens.ExistingPropertyContracts"), {
+                          nextScreen: nextScreen,
+                        });
+                      } else if (nextScreen == t("Goals.Screens.Pension")) {
+                        // TODO: check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
+                        navigation.navigate(t("Goals.Screens.ExistingPensionContracts"), {
+                          nextScreen: nextScreen,
+                        });
+                      } else {
+                        console.error(`Could not detect next screen to navigate to [${nextScreen}]`);
+                      }
                     });
                   });
                 });

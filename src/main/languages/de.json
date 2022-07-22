@@ -19,6 +19,8 @@
       "Status": "Status",
       "StatusContinuedAssets": "Status (Vermögen)",
       "StatusContinuedPayments": "Status (Zahlungen)",
+      "ExistingPropertyContracts": "Bestehende Immobilien Spartverträge",
+      "ExistingPensionContracts": "Bestehende Renten Spartverträge",
       "Safe": "Safe",
       "Property": "Eigentum",
       "Pension": "Rente",

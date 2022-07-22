@@ -20,6 +20,8 @@
       "Status": "Status",
       "StatusContinuedAssets": "Status (Assets)",
       "StatusContinuedPayments": "Status (Payments)",
+      "ExistingPropertyContracts": "Property Savings Contracts",
+      "ExistingPensionContracts": "Pension Savings Contracts",
       "Safe": "Safe",
       "Property": "Property",
       "Pension": "Pension",
