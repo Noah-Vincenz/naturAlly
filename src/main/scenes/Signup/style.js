@@ -9,13 +9,13 @@ import {
 } from "resources/styles/typography";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 
-export const getStyles = (theme,themeColor) =>
+export const getStyles = (theme, themeColor) =>
   StyleSheet.create({
     safeArea: {
       flex: 1,
     },
     logoImageContainer: {
-      marginTop:hp('2%')
+      marginTop: hp('2%')
     },
     inputStyle: {
       borderBottomWidth: 0.6,
@@ -66,5 +66,32 @@ export const getStyles = (theme,themeColor) =>
     imageIcon: {
       width: wp("20%"),
       height: wp("20%"),
+    },
+    textContainerStyle: {
+      backgroundColor: 'black',
+      borderBottomColor: theme.SECONDARY_BACKGROUND_COLOR,
+      borderBottomWidth: 1
+    },
+    flagButtonStyle: {
+      backgroundColor: 'black',
+      borderColor: theme.SECONDARY_BACKGROUND_COLOR,
+      borderBottomWidth: 1
+    },
+    codeTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_BORDER_COLOR
+    },
+    containerStyle: {
+      width: wp('90%')
+    },
+    textInputProps: {
+      placeholderTextColor: theme.PRIMARY_BORDER_COLOR
+    },
+    textInputStyle: {
+      color: themeColor,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    countryPickerButtonStyle: {
+      color: theme.PRIMARY_BORDER_COLOR
     },
   });
