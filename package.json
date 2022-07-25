@@ -38,6 +38,7 @@
     "react-native-global-props": "latest",
     "react-native-linear-gradient": "^2.5.6",
     "react-native-modalbox": "^2.0.2",
+    "react-native-phone-number-input": "^2.1.0",
     "react-native-reanimated": "^2.6.0",
     "react-native-responsive-screen": "^1.4.2",
     "react-native-safe-area-context": "latest",

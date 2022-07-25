@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   SafeAreaView,
   Text,
@@ -15,6 +15,8 @@ import { useSelector } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
 import { BLACK } from "resources/styles/colours";
+import PhoneInput from "react-native-phone-number-input";
+import Icon from 'react-native-vector-icons/dist/FontAwesome'
 
 export function Signup({ navigation }) {
   const [fname, setFName] = useState("");
@@ -25,6 +27,8 @@ export function Signup({ navigation }) {
   const [confirmPass, setConfirmPass] = useState("");
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
+  const [formattedText, setFormattedText] = useState(false);
+  const phoneInput = useRef(null);
 
 
   const theme = useSelector((state) => state.ThemeReducer.theme);
@@ -54,6 +58,9 @@ export function Signup({ navigation }) {
     } else if (createPassword !== confirmPass) {
       blanktoast.show("Password must match with confirm password", 1000);
       return false;
+    } else if (!formattedText) {
+      blanktoast.show("Enter correct phone number", 1000);
+      return false;
     } else {
       const Userdata = {
         first_name: fname,
@@ -61,8 +68,8 @@ export function Signup({ navigation }) {
         email: emailAdd,
         phoneNo: phoneNo,
         password: createPassword,
-        loggedIn:true,
-        profileCompleted:false
+        loggedIn: true,
+        profileCompleted: false
       };
       AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
         if (err) {
@@ -74,22 +81,22 @@ export function Signup({ navigation }) {
           },
           method: "POST",
           body: JSON.stringify({
-            toEmail:Userdata.email
+            toEmail: Userdata.email
           }),
         })
-        .then((response) => response.json())
-        .then((response2) => {
-          var msgstr = response2.msg.split(" ")
-          if(response2.data){
-            blanktoast.show("User signup successful", 1000);
-            setTimeout(() => {
-              navigation.navigate("Verification Code",{
-                otp:msgstr[5],
-                toEmail:Userdata.email
-              });
-            }, 1000);
-          }
-        });
+          .then((response) => response.json())
+          .then((response2) => {
+            var msgstr = response2.msg.split(" ")
+            if (response2.data) {
+              blanktoast.show("User signup successful", 1000);
+              setTimeout(() => {
+                navigation.navigate("Verification Code", {
+                  otp: msgstr[5],
+                  toEmail: Userdata.email
+                });
+              }, 1000);
+            }
+          });
       });
     }
   };
@@ -98,56 +105,56 @@ export function Signup({ navigation }) {
     themeColor === theme.PRIMARY_GREEN
       ? require("resources/img/user-active-green.png")
       : themeColor === theme.PRIMARY_YELLOW
-      ? require("resources/img/user-active-yellow.png")
-      : themeColor === theme.PRIMARY_BLUE
-      ? require("resources/img/user-active-blue.png")
-      : themeColor === theme.PRIMARY_RED
-      ? require("resources/img/user-active-pink.png")
-      : require("resources/img/user-active.png");
- 
+        ? require("resources/img/user-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
+          ? require("resources/img/user-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/user-active-pink.png")
+            : require("resources/img/user-active.png");
+
   const messageActiveIcon =
-      themeColor === theme.PRIMARY_GREEN
-        ? require("resources/img/message-active-green.png")
-        : themeColor === theme.PRIMARY_YELLOW
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/message-active-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
         ? require("resources/img/message-active-yellow.png")
         : themeColor === theme.PRIMARY_BLUE
-        ? require("resources/img/message-active-blue.png")
-        : themeColor === theme.PRIMARY_RED
-        ? require("resources/img/message-active-pink.png")
-        : require("resources/img/message-active.png");
+          ? require("resources/img/message-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/message-active-pink.png")
+            : require("resources/img/message-active.png");
 
   const phoneActiveIcon =
-      themeColor === theme.PRIMARY_GREEN
-        ? require("resources/img/phone-active-green.png")
-        : themeColor === theme.PRIMARY_YELLOW
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/phone-active-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
         ? require("resources/img/phone-active-yellow.png")
         : themeColor === theme.PRIMARY_BLUE
-        ? require("resources/img/phone-active-blue.png")
-        : themeColor === theme.PRIMARY_RED
-        ? require("resources/img/phone-active-pink.png")
-        : require("resources/img/phone-active.png");
+          ? require("resources/img/phone-active-blue.png")
+          : themeColor === theme.PRIMARY_RED
+            ? require("resources/img/phone-active-pink.png")
+            : require("resources/img/phone-active.png");
 
-        const eyeActiveIcon =
-        themeColor === theme.PRIMARY_GREEN
-          ? require("resources/img/eye-active-green.png")
-          : themeColor === theme.PRIMARY_YELLOW
-          ? require("resources/img/eye-active-yellow.png")
-          : themeColor === theme.PRIMARY_BLUE
+  const eyeActiveIcon =
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/eye-active-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
+        ? require("resources/img/eye-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
           ? require("resources/img/eye-active-blue.png")
           : themeColor === theme.PRIMARY_RED
-          ? require("resources/img/eye-active-pink.png")
-          : require("resources/img/eye-active.png");
-    
-      const eyeInActiveIcon =
-        themeColor === theme.PRIMARY_GREEN
-          ? require("resources/img/eye-close-active-green.png")
-          : themeColor === theme.PRIMARY_YELLOW
-          ? require("resources/img/eye-close-active-yellow.png")
-          : themeColor === theme.PRIMARY_BLUE
+            ? require("resources/img/eye-active-pink.png")
+            : require("resources/img/eye-active.png");
+
+  const eyeInActiveIcon =
+    themeColor === theme.PRIMARY_GREEN
+      ? require("resources/img/eye-close-active-green.png")
+      : themeColor === theme.PRIMARY_YELLOW
+        ? require("resources/img/eye-close-active-yellow.png")
+        : themeColor === theme.PRIMARY_BLUE
           ? require("resources/img/eye-close-active-blue.png")
           : themeColor === theme.PRIMARY_RED
-          ? require("resources/img/eye-close-active-pink.png")
-          : require("resources/img/eye-close-active.png");
+            ? require("resources/img/eye-close-active-pink.png")
+            : require("resources/img/eye-close-active.png");
 
   return (
     <View style={styles.safeArea}>
@@ -204,8 +211,34 @@ export function Signup({ navigation }) {
                 autoCapitalize="none"
               />
             </View>
-            <View style={styles.inputFieldContainer}>
-              <Inputfield
+            <View style={[styles.inputFieldContainer, styles.secondContainer]}>
+              <PhoneInput
+                ref={phoneInput}
+                defaultValue={phoneNo}
+                defaultCode="IN"
+                layout="second"
+                onChangeFormattedText={(text) => {
+                  setPhoneNo(text);
+                  setFormattedText(phoneInput.current.isValidNumber(text))
+                }}
+                containerStyle={styles.containerStyle}
+                textInputProps={styles.textInputProps}
+                textContainerStyle={styles.textContainerStyle}
+                flagButtonStyle={styles.flagButtonStyle}
+                codeTextStyle={phoneNo  == "" ? styles.codeTextStyle : styles.textInputStyle}
+                textInputStyle={styles.textInputStyle}
+                countryPickerButtonStyle={styles.countryPickerButtonStyle}
+                withShadow
+                autoFocus
+                withDarkTheme
+                renderDropdownImage={
+                  <Icon name="angle-down"
+                    size={20}
+                    color={styles.codeTextStyle?.color}
+                  />
+                }
+              />
+              {/* <Inputfield
                 style={styles.inputStyle}
                 value={phoneNo}
                 onChangeText={(val) => setPhoneNo(val)}
@@ -213,7 +246,7 @@ export function Signup({ navigation }) {
                 activeIcon={phoneActiveIcon}
                 inActiveIcon={require("resources/img/phone-inactive.png")}
                 autoCapitalize="none"
-              />
+              /> */}
             </View>
             <View style={styles.inputFieldContainer}>
               <Inputfield
@@ -223,7 +256,7 @@ export function Signup({ navigation }) {
                 labelText={t("Register.CreatePasswordPlaceholder")}
                 activeIcon={
                   closePassword1
-                    ? eyeInActiveIcon 
+                    ? eyeInActiveIcon
                     : eyeActiveIcon
                 }
                 inActiveIcon={require("resources/img/eye-open-inactive.png")}
@@ -240,10 +273,10 @@ export function Signup({ navigation }) {
                 labelText={t("Register.ConfirmPasswordPlaceholder")}
                 activeIcon={
                   closePassword2
-                  ? eyeInActiveIcon 
-                  : eyeActiveIcon
+                    ? eyeInActiveIcon
+                    : eyeActiveIcon
                 }
-        
+
                 inActiveIcon={require("resources/img/eye-open-inactive.png")}
                 secureTextEntry={closePassword2}
                 onIconPress={() => setClosePassword2(!closePassword2)}
@@ -251,7 +284,7 @@ export function Signup({ navigation }) {
               />
             </View>
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignUp}>
-            {themeColor === theme.PRIMARY_GREEN ? (
+              {themeColor === theme.PRIMARY_GREEN ? (
                 <Image
                   source={require("resources/img/next-btn-green-icon.png")}
                   style={styles.imageIcon}
