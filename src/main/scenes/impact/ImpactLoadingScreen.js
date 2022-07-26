@@ -46,7 +46,7 @@ export function ImpactLoadingScreen({navigation}) {
             <View style={styles.mainOuterCon}>
               <View style={styles.mainInnerCon}>
                 <View style={styles.textMsgContainer}>
-                  <Text style={styles.textHeadStyle}>
+                  <Text style={[styles.textHeadStyle, {marginTop: hp('5%')}]}>
                     {t('ImpactScreen.venus')}
                   </Text>
 
@@ -163,7 +163,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: hp('73%'),
+      top: hp('75%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
@@ -176,7 +176,6 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_13,
       color: theme.WHITE,
       marginTop: hp('2%'),
-      letterSpacing: 1,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textHeadStyle: {
@@ -201,7 +200,7 @@ const getStyles = theme =>
     mainOuterCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('75%'),
-      height: hp('50%'),
+      height: hp('56%'),
       borderRadius: 10,
       alignSelf: 'center',
       elevation: 10,
@@ -209,7 +208,7 @@ const getStyles = theme =>
     mainInnerCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('90%'),
-      height: hp('45%'),
+      height: hp('52%'),
       borderRadius: 10,
       alignSelf: 'center',
       position: 'absolute',
@@ -222,10 +221,10 @@ const getStyles = theme =>
     assessButtonViewStyle: {
       width: wp('53%'),
       alignSelf: 'center',
-      borderRadius: 8,
+      borderRadius: 10,
       alignItems: 'center',
       backgroundColor: theme.YELLOW_VENUS,
-      padding: wp('3.5%'),
+      padding: wp('2%'),
       marginBottom: hp('1.5%'),
       marginTop: hp('1.5%'),
     },

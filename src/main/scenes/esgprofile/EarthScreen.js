@@ -148,6 +148,7 @@ export function EarthScreen({route, navigation}) {
       return (
         <TouchableOpacity
           disabled
+          key={index.toString()}
           style={styles.progressContainerStyle}
           onPress={() => setSelectedCount(index + 1)}>
           <View
@@ -164,10 +165,7 @@ export function EarthScreen({route, navigation}) {
   };
 
   const checkAndOpen = () => {
-    setIsReassessClick(!isReassessClick);
-    if (isReassessClick) {
-      navigation.navigate('EsgProfileScreen');
-    }
+    navigation.navigate('EsgProfileScreen');
   };
   const getValueFromPercentage = item => {
     let amountData = item * 100;
@@ -175,8 +173,9 @@ export function EarthScreen({route, navigation}) {
   };
 
   const renderItem = ({item, index}) => {
+    const key = `${index}`;
     return (
-      <View style={{flexDirection: 'row', marginBottom: 8}}>
+      <View key={key} style={{flexDirection: 'row', marginBottom: 8}}>
         <View
           style={[
             styles.legendIconStyle,
@@ -251,16 +250,9 @@ export function EarthScreen({route, navigation}) {
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
-              onPress={() => {}}>
-              <Text style={styles.investmentButtonTextStyle}>
-                {t('EarthScreen.CompleteSustainabilityProfile')}
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
               onPress={() => navigation.navigate('EsgProfileScreen')}>
               <Text style={styles.investmentButtonTextStyle}>
-                {t('EarthScreen.CompleteRiskProfile')}
+                {t('EarthScreen.CompleteSustainabilityProfile')}
               </Text>
             </TouchableOpacity>
             {chartData && (

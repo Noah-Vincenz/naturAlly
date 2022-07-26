@@ -57,7 +57,7 @@ export function EarthLoadingScreen({navigation}) {
                     {t('EarthScreen.earth')}
                   </Text>
 
-                  <Text style={styles.textMessageHeadStyle}>
+                  <Text style={[styles.textMessageHeadStyle, {marginTop: hp('2%')}]}>
                     {t('EarthScreen.esgProfile')}
                   </Text>
 
@@ -87,7 +87,7 @@ export function EarthLoadingScreen({navigation}) {
                   <Text
                     style={[
                       styles.investmentButtonTextStyle,
-                      {color: theme.BUTTON_TEXT_COLOR},
+                      {color: theme.PRIMARY_TEXT_COLOR},
                     ]}>
                     {t('ImpactScreen.getStarted')}
                   </Text>
@@ -190,7 +190,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: hp('70%'),
+      top: hp('75%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
@@ -214,6 +214,7 @@ const getStyles = theme =>
       color: theme.WHITE,
       marginTop: hp('0.3%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
+      marginTop: hp('1%'),
     },
     textHeadStyle: {
       fontSize: FONT_SIZE_STANDARD_SMALL,
@@ -237,7 +238,7 @@ const getStyles = theme =>
     mainOuterCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('75%'),
-      height: hp('50%'),
+      height: hp('53%'),
       borderRadius: 10,
       alignSelf: 'center',
       elevation: 10,
@@ -245,7 +246,7 @@ const getStyles = theme =>
     mainInnerCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('90%'),
-      height: hp('45%'),
+      height: hp('50%'),
       borderRadius: 10,
       alignSelf: 'center',
       position: 'absolute',
@@ -258,10 +259,10 @@ const getStyles = theme =>
     assessButtonViewStyle: {
       width: wp('53%'),
       alignSelf: 'center',
-      borderRadius: 8,
+      borderRadius: 10,
       alignItems: 'center',
       backgroundColor: theme.BLUE_EARTH,
-      padding: wp('3.5%'),
+      padding: wp('2%'),
       marginBottom: hp('1.5%'),
       marginTop: hp('1.5%'),
     },
