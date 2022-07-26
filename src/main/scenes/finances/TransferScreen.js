@@ -110,20 +110,6 @@ export function TransferScreen({route, navigation}) {
     setShowFrequencyPicker(showFrequencyPicker ? false : true);
   };
 
-    const pay = () => {
-        getAsyncStorage('User_data')
-        .then((userTokenFromStorage) => {
-          triggerPayment(userTokenFromStorage, url, toAccount.bezeichnung.trim(), reference, toAccount.iban, 'EUR', amount)
-          .then((response) => {
-            const location = response.headers.get('Location')
-            if (location == null) {
-              console.log('Could not create payment URL.')
-            } else {
-              const redirectURL = location + `&callbackUrl=${initialUrl}`
-              Linking.openURL(redirectURL);
-            }
-          });
-        });
   const onRadioBtnClick = item => {
     if (item.name != 'Standing Order') {
       // disable standing orders for Banks API

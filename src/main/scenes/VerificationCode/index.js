@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, {useState, useRef, useEffect} from 'react';
 import {
   SafeAreaView,
   Text,
@@ -7,115 +7,114 @@ import {
   Image,
   ImageBackground,
   ScrollView,
-} from "react-native";
-import SmoothPinCodeInput from "react-native-smooth-pincode-input";
-import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
-import Toast, { DURATION } from "react-native-easy-toast";
-import { useTranslation } from "react-i18next";
-import { useSelector, useDispatch } from "react-redux";
-import { getStyles } from "./style";
+} from 'react-native';
+import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import Toast, {DURATION} from 'react-native-easy-toast';
+import {useTranslation} from 'react-i18next';
+import {useSelector, useDispatch} from 'react-redux';
+import {getStyles} from './style';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
-} from "react-native-responsive-screen";
-import { BLACK } from "resources/styles/colours";
-import { FONT_SIZE_STANDARD_LARGE } from "resources/styles/typography";
-import { getAsyncStorage } from "../../util/StorageHelper";
-import { restoreUsertoken } from "../../util/userReducerAction/userAction";
+} from 'react-native-responsive-screen';
+import {BLACK} from 'resources/styles/colours';
+import {FONT_SIZE_STANDARD_LARGE} from 'resources/styles/typography';
+import {getAsyncStorage} from '../../util/StorageHelper';
+import {restoreUsertoken} from '../../util/userReducerAction/userAction';
 
-export function VerificationCode({ navigation, route }) {
+export function VerificationCode({navigation, route}) {
   // console.log("route.params.otpppp==>",route.params.otp)
-  const [otpcode, setOtpCode] = useState(route?.params?.otp)
-  const [forgotPass, setForgotPass] = useState(false)
-  const [code, setCode] = useState("");
-  const [resendCode, setResendCode] = useState("")
-  const theme = useSelector((state) => state.ThemeReducer.theme);
-  const { t } = useTranslation();
+  const [otpcode, setOtpCode] = useState(route?.params?.otp);
+  const [forgotPass, setForgotPass] = useState(false);
+  const [code, setCode] = useState('');
+  const [resendCode, setResendCode] = useState('');
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const {t} = useTranslation();
   const styles = getStyles(theme);
-  const themeColor = useSelector((state) => state.ThemeReducer.color);
+  const themeColor = useSelector(state => state.ThemeReducer.color);
   const dispatch = useDispatch();
-
 
   const handleSubmit = () => {
     // if(otpcode === code){
     //   navigation.navigate("Color Selection")
     // }
-    // else 
+    // else
     // {
     //   console.log("otpcode",otpcode)
     //   console.log("code",code)
     //   blanktoast.show("Invalid Otp", 1000);
     // }
-  }
+  };
 
   useEffect(() => {
+    console.log('otpcode', otpcode);
     if (route?.params?.forgotPass == true) {
-      setForgotPass(true)
+      setForgotPass(true);
     }
-  }, [route])
+  }, [route]);
 
   const handleLinkPress = () => {
-    fetch("http://REDACTED_IP:3001/api/send-email", {
+    fetch('http://REDACTED_IP:3001/api/send-email', {
       headers: {
-        "Content-type": "application/json",
+        'Content-type': 'application/json',
       },
-      method: "POST",
+      method: 'POST',
       body: JSON.stringify({
-        toEmail: route.params.toEmail
+        toEmail: route.params.toEmail,
       }),
     })
-      .then((response) => response.json())
-      .then((response2) => {
+      .then(response => response.json())
+      .then(response2 => {
         console.log('asdasdsa');
-        var msgstr = response2.msg.split(" ")
+        var msgstr = response2.msg.split(' ');
         if (response2.data) {
-          setOtpCode(msgstr[5])
-          bootstrapAsync()
+          setOtpCode(msgstr[5]);
+          bootstrapAsync();
         }
       });
-  }
+  };
   const bootstrapAsync = async () => {
     console.log('qwer');
     if (forgotPass) {
       console.log('here');
-      navigation.navigate("New Password")
-    }
-    else {
-      getAsyncStorage('User_data')
-        .then((userTokenFromStorage) => {
-          console.log('/////');
-          if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-            dispatch(restoreUsertoken(userTokenFromStorage));
-            navigation.navigate("Color Selection")
-          }
-        });
+      navigation.navigate('New Password');
+    } else {
+      getAsyncStorage('User_data').then(userTokenFromStorage => {
+        console.log('/////');
+        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+          dispatch(restoreUsertoken(userTokenFromStorage));
+          navigation.navigate('Color Selection');
+        }
+      });
     }
   };
   return (
     <View style={styles.safeArea}>
       <ImageBackground
-        source={require("resources/img/login-background.png")}
+        source={require('resources/img/login-background.png')}
         resizeMode="cover"
-        style={{ flex: 1 }}
-      >
+        style={{flex: 1}}>
         <ScrollView>
           <View style={styles.LogoImageContainer}>
-            {theme.mode === "Dark" ? (
+            {theme.mode === 'Dark' ? (
               <Image
-                source={require("resources/img/naturAlly-logo-dark.png")}
+                source={require('resources/img/naturAlly-logo-dark.png')}
                 style={styles.imageLogo}
               />
             ) : (
               <Image
-                source={require("resources/img/naturAlly-logo-light.png")}
+                source={require('resources/img/naturAlly-logo-light.png')}
                 style={styles.imageLogo}
               />
             )}
           </View>
-          <Text style={styles.HeadingText}>{t("VerificationCode.HeadingText")}</Text>
+          <Text style={styles.HeadingText}>
+            {t('VerificationCode.HeadingText')}
+          </Text>
           <View style={styles.paragraphContainer}>
             <Text style={styles.paragraphText}>
-              {t("VerificationCode.ParagraphText")}
+              {t('VerificationCode.ParagraphText')}
             </Text>
           </View>
           <View style={styles.otpinputcontainer}>
@@ -123,12 +122,12 @@ export function VerificationCode({ navigation, route }) {
               cellStyle={{
                 borderBottomWidth: 2,
                 borderColor: theme.PRIMARY_BORDER_COLOR,
-                marginLeft: wp("2%"),
-                marginRight: wp("2%"),
+                marginLeft: wp('2%'),
+                marginRight: wp('2%'),
               }}
               cellStyleFilled={{
                 borderBottomWidth: 2,
-                borderColor: themeColor
+                borderColor: themeColor,
               }}
               cellStyleFocused={{
                 borderColor: themeColor,
@@ -139,69 +138,70 @@ export function VerificationCode({ navigation, route }) {
                 fontFamily: FONT_FAMILY_NETTO_PRO,
               }}
               value={code}
-              onTextChange={(codedata) => {
+              onTextChange={codedata => {
                 setCode(codedata);
                 if (otpcode === codedata) {
-                  bootstrapAsync()
+                  bootstrapAsync();
                   // navigation.navigate("Color Selection")
                 } else {
                   if (codedata.length == 4) {
-                    blanktoast.show("Invalid Otp", 1000);
+                    blanktoast.show('Invalid Otp', 1000);
                   }
                 }
               }}
             />
           </View>
-          <TouchableOpacity style={styles.bottomLinkContainer} onPress={handleLinkPress}>
+          <TouchableOpacity
+            style={styles.bottomLinkContainer}
+            onPress={handleLinkPress}>
             <Text style={styles.bottomLinkText}>
-              {t("VerificationCode.BottomLink")}{" "}
+              {t('VerificationCode.BottomLink')}{' '}
               <Text
                 style={{
                   color: themeColor,
-                }}
-              >
-                {t("VerificationCode.BottomActiveLink")}
+                }}>
+                {t('VerificationCode.BottomActiveLink')}
               </Text>
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.iconBtn}
             onPress={handleSubmit}
-          // onPress={handleSignIn}
+            // onPress={handleSignIn}
           >
             {themeColor === theme.PRIMARY_GREEN ? (
               <Image
-                source={require("resources/img/next-btn-green-icon.png")}
+                source={require('resources/img/next-btn-green-icon.png')}
                 style={styles.imageIcon}
               />
             ) : themeColor === theme.PRIMARY_YELLOW ? (
               <Image
-                source={require("resources/img/next-btn-yellow-icon.png")}
+                source={require('resources/img/next-btn-yellow-icon.png')}
                 style={styles.imageIcon}
               />
             ) : themeColor === theme.PRIMARY_BLUE ? (
               <Image
-                source={require("resources/img/next-btn-blue-icon.png")}
+                source={require('resources/img/next-btn-blue-icon.png')}
                 style={styles.imageIcon}
               />
             ) : themeColor === theme.PRIMARY_RED ? (
               <Image
-                source={require("resources/img/next-btn-pink-icon.png")}
+                source={require('resources/img/next-btn-pink-icon.png')}
                 style={styles.imageIcon}
               />
             ) : (
               <Image
-                source={require("resources/img/next-btn-icon.png")}
+                source={require('resources/img/next-btn-icon.png')}
                 style={styles.imageIcon}
               />
             )}
           </TouchableOpacity>
           <Toast
             position="center"
-            ref={(ref) => {
+            ref={ref => {
               blanktoast = ref;
             }}
-            style={{ backgroundColor: BLACK }}
+            style={{backgroundColor: BLACK}}
           />
         </ScrollView>
       </ImageBackground>

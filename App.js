@@ -1,19 +1,22 @@
-import React, { useEffect, useState, useMemo, useReducer } from "react";
-import { NavigationContainer } from "@react-navigation/native";
-import { createStackNavigator } from "@react-navigation/stack";
-import { Splash } from "./src/main/scenes/Splash";
-import { View, Alert, Button, Text, StatusBar } from "react-native";
-import { MyContext } from "./src/main/util/Context";
+import React, {useEffect, useState, useMemo, useReducer} from 'react';
+import {NavigationContainer} from '@react-navigation/native';
+import {createStackNavigator} from '@react-navigation/stack';
+import {Splash} from './src/main/scenes/Splash';
+import {View, Alert, Button, Text, StatusBar} from 'react-native';
+import {MyContext} from './src/main/util/Context';
 
-import { BanksApiUtils } from "./src/util/BanksApiUtils.js";
-import { joinPath, base_url, login } from "./src/util/BanksApiUtils";
-import { reducer, initialState } from "./src/main/reducer.js";
+import {BanksApiUtils} from './src/util/BanksApiUtils.js';
+import {joinPath, base_url, login} from './src/util/BanksApiUtils';
+import {reducer, initialState} from './src/main/reducer.js';
 
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getAsyncStorage, setAsyncStorage } from "./src/main/util/StorageHelper.js";
-import { removeAsyncStorage } from "./src/main/util/StorageHelper";
-import { Screens } from "src/scenes/Screens.js";
-import { ScreensTabNavigator, MyDrawer } from "./src/main/scenes/Screens";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  getAsyncStorage,
+  setAsyncStorage,
+} from './src/main/util/StorageHelper.js';
+import {removeAsyncStorage} from './src/main/util/StorageHelper';
+import {Screens} from 'src/scenes/Screens.js';
+import {ScreensTabNavigator, MyDrawer} from './src/main/scenes/Screens';
 import {
   setCustomTextInput,
   setCustomText,
@@ -21,17 +24,17 @@ import {
   setCustomScrollView,
   setCustomActivityIndicator,
   setCustomView,
-} from "react-native-global-props";
+} from 'react-native-global-props';
 
 import {
   FONT_SIZE_STANDARD,
   FONT_WEIGHT_REGULAR,
-} from "./src/main/resources/styles/typography";
+} from './src/main/resources/styles/typography';
 import {
   createUser,
   createManagementAccessToken,
   createUserAccessToken,
-} from "./src/main/util/BanksApiUtils";
+} from './src/main/util/BanksApiUtils';
 import {
   BLACK,
   DARK_BACKGROUND,
@@ -45,32 +48,35 @@ import {
   GREEN_TARGETS,
   ORANGE_RISK,
   ORANGE_RISK_DARK,
-} from "./src/main/resources/styles/colours";
-import "./src/main/util/i18n.config";
+} from './src/main/resources/styles/colours';
+import './src/main/util/i18n.config';
 
-import { LandingNavStack } from "./src/main/scenes/landing/LandingNavStack";
+import {LandingNavStack} from './src/main/scenes/landing/LandingNavStack';
 
-import { ThemeReducer } from "./src/main/util/theme/ThemeReducer";
-import { useSelector, useDispatch } from "react-redux";
-import { switchTheme } from "./src/main/util/theme/ThemeAction";
-import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
-import MainNavigator from "./src/main/MainNav/MainNavigator";
-import { signInUser, signOutManagement, notLoading, signOutUser } from "./src/main/util/userReducerAction/userAction";
-
+import {ThemeReducer} from './src/main/util/theme/ThemeReducer';
+import {useSelector, useDispatch} from 'react-redux';
+import {switchTheme} from './src/main/util/theme/ThemeAction';
+import {LightTheme, DarkTheme} from './src/main/util/theme/Themes';
+import MainNavigator from './src/main/MainNav/MainNavigator';
+import {
+  signInUser,
+  signOutManagement,
+  notLoading,
+  signOutUser,
+} from './src/main/util/userReducerAction/userAction';
 
 const Stack = createStackNavigator();
-const moment = require("moment");
+const moment = require('moment');
 
 export default App = () => {
   // const [state, dispatch] = useReducer(reducer, initialState);
-  const dispatch = useDispatch()
-  const consumerKey = process.env["CONSUMER_KEY"];
-  const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed 
+  const dispatch = useDispatch();
+  const consumerKey = process.env['CONSUMER_KEY'];
+  const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed
   const [themeLoading, setThemeLoading] = useState(true);
-  const theme = useSelector((state) => state.ThemeReducer.theme);
-  const userData = useSelector((state) => state.userReducer.userToken);
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const userData = useSelector(state => state.userReducer.userToken);
   const dispatchTheme = useDispatch();
-
 
   //
   useEffect(() => {
@@ -110,18 +116,18 @@ export default App = () => {
     */
 
     const loadTheme = async () => {
-      getAsyncStorage("themeMode").then((currentThemeMode) => {
-        console.log("The current Theme is: " + currentThemeMode);
-        if (currentThemeMode === "Dark") {
+      getAsyncStorage('themeMode').then(currentThemeMode => {
+        console.log('The current Theme is: ' + currentThemeMode);
+        if (currentThemeMode === 'Dark') {
           dispatchTheme(switchTheme(DarkTheme));
           setThemeLoading(false);
           dispatch(notLoading());
-        } else if (currentThemeMode === "Light") {
+        } else if (currentThemeMode === 'Light') {
           dispatchTheme(switchTheme(LightTheme));
           setThemeLoading(false);
           dispatch(notLoading());
         } else {
-          setAsyncStorage("themeMode", "Dark");
+          setAsyncStorage('themeMode', 'Dark');
           dispatchTheme(switchTheme(DarkTheme));
           setThemeLoading(false);
           dispatch(notLoading());
@@ -142,7 +148,7 @@ export default App = () => {
     //         // createManagementAccessToken(consumerKey)
     //         // .then((newManagementAccessToken) => {
     //         //   // setAsyncStorage('managementToken', newManagementAccessToken)
-    //         //   // dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken }); 
+    //         //   // dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken });
     //         // });
     //       } else { // management access token exists in storage
     //         if (hasExpired(managementAccessTokenFromStorage.validTo)) { // create new token on startup
@@ -167,14 +173,13 @@ export default App = () => {
     //     });
     // };
     // bootstrapAsync();
-
   }, []);
 
   const authContext = useMemo(
     () => ({
-      signIn: async (data) => {
+      signIn: async data => {
         console.log(
-          `Login credentials submitted: ${data.username}, ${data.password}`
+          `Login credentials submitted: ${data.username}, ${data.password}`,
         );
         // we can assume there is a valid management access token already (see useEffect above)
         // and that there is no valid user token, otherwise user would have been directly forwarded to main screen
@@ -182,29 +187,29 @@ export default App = () => {
           data.username,
           data.password,
           consumerKey,
-          dispatch
-        ).then((newUserAccessToken) => {
+          dispatch,
+        ).then(newUserAccessToken => {
           if (newUserAccessToken == null || newUserAccessToken == undefined) {
-            dispatch({ type: "NOT_LOADING" });
+            dispatch({type: 'NOT_LOADING'});
             Alert.alert(
-              "Authentication Error",
-              "User could not be logged in.\nPlease ensure username and password are correct or sign up.",
-              [{ text: "OK" }],
-              { cancelable: false }
+              'Authentication Error',
+              'User could not be logged in.\nPlease ensure username and password are correct or sign up.',
+              [{text: 'OK'}],
+              {cancelable: false},
             );
           } else {
             console.log(
-              `Created new user access token ${newUserAccessToken.access_token}`
+              `Created new user access token ${newUserAccessToken.access_token}`,
             );
-            setAsyncStorage("User_data", newUserAccessToken);
-            dispatch(signInUser(newUserAccessToken))
+            setAsyncStorage('User_data', newUserAccessToken);
+            dispatch(signInUser(newUserAccessToken));
             // dispatch({ type: "SIGN_IN_USER", User_data: newUserAccessToken });
           }
         });
       },
-      signUp: async (data) => {
+      signUp: async data => {
         console.log(
-          `Signup credentials submitted: ${data.username}, ${data.password}`
+          `Signup credentials submitted: ${data.username}, ${data.password}`,
         );
         // we can assume there is a valid management access token already (see useEffect above)
         // check if user already exists so we do not recreate the user credentials
@@ -212,71 +217,72 @@ export default App = () => {
           data.username,
           data.password,
           consumerKey,
-          dispatch
-        ).then((existingUserAccessToken) => {
+          dispatch,
+        ).then(existingUserAccessToken => {
           if (
             existingUserAccessToken == null ||
             existingUserAccessToken == undefined
           ) {
             // user does not yet exist
-            getAsyncStorage("managementToken").then(
-              (managementAccessTokenFromStorage) => {
+            getAsyncStorage('managementToken').then(
+              managementAccessTokenFromStorage => {
                 createUser(
                   managementAccessTokenFromStorage,
                   data.username,
-                  data.password
+                  data.password,
                 ).then(() => {
-                  console.log("Created user.");
+                  console.log('Created user.');
                   createUserAccessToken(
                     consumerKey,
                     data.username,
                     data.password,
-                    dispatch
-                  ).then((newUserAccessToken) => {
+                    dispatch,
+                  ).then(newUserAccessToken => {
                     console.log(
-                      `User logged in with ${newUserAccessToken.access_token}`
+                      `User logged in with ${newUserAccessToken.access_token}`,
                     );
-                    setAsyncStorage("User_data", newUserAccessToken);
-                    dispatch(signInUser(newUserAccessToken))
+                    setAsyncStorage('User_data', newUserAccessToken);
+                    dispatch(signInUser(newUserAccessToken));
                     // dispatch({
                     //   type: "SIGN_IN_USER",
                     //   User_data: newUserAccessToken,
                     // });
                   });
                 });
-              }
+              },
             );
           } else {
             // user already exists
-            dispatch({ type: "NOT_LOADING" });
+            dispatch({type: 'NOT_LOADING'});
             Alert.alert(
-              "Authentication Error",
-              "User credentials already exist.\nPlease sign in.",
-              [{ text: "OK" }],
-              { cancelable: false }
+              'Authentication Error',
+              'User credentials already exist.\nPlease sign in.',
+              [{text: 'OK'}],
+              {cancelable: false},
             );
           }
         });
       },
       signOut: () => {
-        removeAsyncStorage("managementToken").then((bool) => {
+        removeAsyncStorage('managementToken').then(bool => {
           console.log(`signed out management access: ${bool}`);
-          dispatch(signOutManagement())
+          dispatch(signOutManagement());
           // dispatch({ type: "SIGN_OUT_MANAGEMENT" });
         });
 
-        getAsyncStorage('User_data')
-          .then((userTokenFromStorage) => {
-
-            if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-              userTokenFromStorage.loggedIn = false
-              setAsyncStorage('User_data', userTokenFromStorage).then((data) => {
-                dispatch(signOutUser())
-                // navigation.navigate("Color Selection")
-                console.log(data);
-              })
-            }
-          });
+        getAsyncStorage('User_data').then(userTokenFromStorage => {
+          if (
+            userTokenFromStorage != null &&
+            userTokenFromStorage != undefined
+          ) {
+            userTokenFromStorage.loggedIn = false;
+            setAsyncStorage('User_data', userTokenFromStorage).then(data => {
+              dispatch(signOutUser());
+              // navigation.navigate("Color Selection")
+              console.log(data);
+            });
+          }
+        });
         // setAsyncStorage("User_data", userData).then((data) => {
         //   console.log(`signed out user access: ${data}`);
         //   // dispatch({ type: "SIGN_OUT_USER" });
@@ -285,17 +291,15 @@ export default App = () => {
       },
       signInGoogle: async () => {
         try {
-
-          setAsyncStorage("User_data", "googleAccessToken");
-          dispatch(signInUser('googleAccessToken'))
+          setAsyncStorage('User_data', 'googleAccessToken');
+          dispatch(signInUser('googleAccessToken'));
           // dispatch({ type: "SIGN_IN_USER", User_data: "googleAccessToken" });
-        }
-        catch (error) {
+        } catch (error) {
           console.log(error);
         }
       },
     }),
-    []
+    [],
   );
 
   // once app is installed on phone, we want to enable users to be able to set dark / light mode from settings
@@ -315,11 +319,10 @@ export default App = () => {
   };
 
   return (
-
     <MyContext.Provider value={authContext}>
       <StatusBar
         backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
-        barStyle={theme.mode === "Light" ? "dark-content" : "light-content"}
+        barStyle={theme.mode === 'Light' ? 'dark-content' : 'light-content'}
       />
       {/* <NavigationContainer theme={MyDarkTheme}>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -343,27 +346,26 @@ export default App = () => {
       </NavigationContainer> */}
       <MainNavigator />
     </MyContext.Provider>
-
   );
 };
 
 function getCurrentDateTime() {
   const options = {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    timeZone: "Europe/Berlin",
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    timeZone: 'Europe/Berlin',
   };
-  const currentDtStr = new Date().toLocaleString("de-DE", options);
-  const arr = currentDtStr.split(", ");
-  const dArr = arr[0].split(".");
+  const currentDtStr = new Date().toLocaleString('de-DE', options);
+  const arr = currentDtStr.split(', ');
+  const dArr = arr[0].split('.');
   const day = dArr[0];
   const month = dArr[1] - 1;
   const year = dArr[2];
-  const tArr = arr[1].split(":");
+  const tArr = arr[1].split(':');
   const hour = tArr[0];
   const minute = tArr[1];
   const second = tArr[2];
@@ -371,7 +373,7 @@ function getCurrentDateTime() {
 }
 
 function hasExpired(validTo) {
-  const expiryDt = new Date(moment(validTo, "YYYY-MM-DD hh:mm:ss"));
+  const expiryDt = new Date(moment(validTo, 'YYYY-MM-DD hh:mm:ss'));
   const currentDt = getCurrentDateTime();
   const TEN_MIN = 10 * 60 * 1000;
   return expiryDt - currentDt < TEN_MIN;
