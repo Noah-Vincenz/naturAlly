@@ -868,18 +868,18 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
               <Text style={styles.subHeaderTextStyle}>
                 {t(`Profile.CompleteRisk.${type}`)}
               </Text>
+              <View style={styles.stepperContainer}>
+                <StepIndicator
+                  customStyles={customStyles}
+                  // labels={labels}
+                  renderStepIndicator={renderStepIndicator}
+                  currentPosition={stepperCurrentIndex}
+                  direction="horizontal"
+                  stepCount={listArray.length}
+                />
+              </View>
             </View>
           ) : null}
-          <View style={styles.stepperContainer}>
-            <StepIndicator
-              customStyles={customStyles}
-              // labels={labels}
-              renderStepIndicator={renderStepIndicator}
-              currentPosition={stepperCurrentIndex}
-              direction="horizontal"
-              stepCount={listArray.length}
-            />
-          </View>
 
           <FlatList
             ref={flatListRef}

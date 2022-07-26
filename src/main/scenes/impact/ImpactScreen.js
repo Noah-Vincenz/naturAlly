@@ -69,6 +69,13 @@ export function ImpactScreen({route, navigation}) {
         setRiskProfileScore(`${riskScore}`);
       }
     });
+    getAsyncStorage('srriProfile').then(srriProfile => {
+      if (srriProfile === null || srriProfile === 'null') {
+        setSrriProfile('-');
+      } else {
+        setSrriProfile(`${srriProfile}`);
+      }
+    });
     getAsyncStorage('checkForAllAnswersGiven').then(answer => {
       if (answer) {
         setAllAnswerCheck(true);
@@ -120,7 +127,7 @@ export function ImpactScreen({route, navigation}) {
         setSuccessModalVisible(true);
       }
     }
-  }, [route.params, investorProfile, srriProfile]);
+  }, [route.params, investorProfile]);
 
   const makeData = () => {
     var arr = [];
@@ -235,11 +242,7 @@ export function ImpactScreen({route, navigation}) {
                 onPress={() =>
                   navigation.navigate('CompleteRiskProfilingScreen')
                 }>
-                <Text
-                  style={[
-                    styles.investmentButtonTextStyle,
-                    {color: allAnswerCheck ? theme.BLACK : theme.WHITE},
-                  ]}>
+                <Text style={[styles.investmentButtonTextStyle, {color: allAnswerCheck ? theme.BLACK : theme.WHITE}]}>
                   {t('ImpactScreen.CompleteRiskProfile')}
                 </Text>
               </TouchableOpacity>
@@ -513,5 +516,5 @@ const getStyles = theme =>
     },
     yellowColor: {
       backgroundColor: theme.YELLOW_VENUS,
-    },
+    }
   });

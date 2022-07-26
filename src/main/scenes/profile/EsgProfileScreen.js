@@ -568,6 +568,7 @@ export function EsgProfileScreen({ navigation }) {
             <TouchableOpacity
               onPress={() => {
                 var portfolioList = calculatePortfolio(overallPoints);
+                scrollFlatListToPosition(0);
                 navigation.navigate('EarthScreen', {
                   esgScore: overallPoints,
                   portfolioList: portfolioList,
