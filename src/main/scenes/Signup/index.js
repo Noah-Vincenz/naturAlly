@@ -59,7 +59,7 @@ export function Signup({ navigation }) {
       blanktoast.show("Password must match with confirm password", 1000);
       return false;
     } else if (!formattedText) {
-      blanktoast.show("Enter correct phone number", 1000);
+      blanktoast.show("Enter a valid phone number", 1000);
       return false;
     } else {
       const Userdata = {
@@ -215,7 +215,7 @@ export function Signup({ navigation }) {
               <PhoneInput
                 ref={phoneInput}
                 defaultValue={phoneNo}
-                defaultCode="IN"
+                defaultCode="DE"
                 layout="second"
                 onChangeFormattedText={(text) => {
                   setPhoneNo(text);
