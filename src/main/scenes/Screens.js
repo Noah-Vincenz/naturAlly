@@ -26,15 +26,16 @@ import { ProfileScreen } from './profile/ProfileScreen';
 import { HomeNavStack } from './home/HomeNavStack';
 import { FinancesNavStack } from './finances/navigators/FinancesNavStack';
 import { ImpactNavStack } from './impact/navigators/ImpactNavStack';
+import { SettingsNavStack } from "./settings/navigators/SettingsNavStack";
 import { ImpactScreen } from './impact/ImpactScreen';
 import { DocsNavStack } from './docs/navigators/DocsNavStack';
 import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
 import { PreferenceNavStack } from './preferences/PreferenceNavStack';
 import { useTranslation } from 'react-i18next';
-import { useSelector,useDispatch } from 'react-redux';
-import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import { useSelector, useDispatch } from 'react-redux';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily'
-import { GREY_NORMAL,BLUE,GREY_EXTRA_DARK,GREY_EXTRA_DARK_1,BLUE_DARK,PRIMARY_ORANGE_DARK,GREEN_DARK,YELLOW, BLUE_MEDIUM,PINK  } from 'resources/styles/colours';
+import { GREY_NORMAL, BLUE, GREY_EXTRA_DARK, GREY_EXTRA_DARK_1, BLUE_DARK, PRIMARY_ORANGE_DARK, GREEN_DARK, YELLOW, BLUE_MEDIUM, PINK } from 'resources/styles/colours';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -43,148 +44,148 @@ const Drawer = createDrawerNavigator();
 export function ScreensTabNavigator() {
   return (
     <Tab.Navigator
-    initialRouteName="Home"
-    screenOptions={{
-      tabBarStyle: {
-        backgroundColor: '#272727',
-        height: Platform.OS === "ios" ? hp("15%") : hp("12%"),
-      },
-    }}
-  >
-    <Tab.Screen
-      name="HomeScreen"
-      options={{
-        headerShown: false,
-        tabBarLabel: ({ focused }) => {
-          return (
-            <View>
-              <Text
-                style={[
-                  styles.labelText,
-                  [
-                    focused
-                      ? { color: PRIMARY_ORANGE_DARK }
-                      : { color: GREY_NORMAL },
-                  ],
-                ]}
-              >
-                Home
-              </Text>
-            </View>
-          );
+      initialRouteName="Home"
+      screenOptions={{
+        tabBarStyle: {
+          backgroundColor: '#272727',
+          height: Platform.OS === "ios" ? hp("15%") : hp("12%"),
         },
-        tabBarIcon: ({ color, focused }) =>
-          focused ? (
-            <Image
-              source={require("resources/img/home-active.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ) : (
-            <Image
-              source={require("resources/img/home-inactive.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ),
       }}
-      component={HomeNavStack}
-    />
+    >
+      <Tab.Screen
+        name="HomeScreen"
+        options={{
+          headerShown: false,
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: PRIMARY_ORANGE_DARK }
+                        : { color: GREY_NORMAL },
+                    ],
+                  ]}
+                >
+                  Home
+                </Text>
+              </View>
+            );
+          },
+          tabBarIcon: ({ color, focused }) =>
+            focused ? (
+              <Image
+                source={require("resources/img/home-active.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ) : (
+              <Image
+                source={require("resources/img/home-inactive.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ),
+        }}
+        component={HomeNavStack}
+      />
 
-    <Tab.Screen
-      name="Finances"
-      options={{
-        headerShown: false,
-        tabBarLabel: ({ focused }) => {
-          return (
-            <View>
-              <Text
-                style={[
-                  styles.labelText,
-                  [
-                    focused
-                      ? { color: GREEN_DARK }
-                      : { color: GREY_NORMAL },
-                  ],
-                ]}
-              >
-                Finances
-              </Text>
-            </View>
-          );
-        },
-        tabBarIcon: ({ color, focused }) =>
-          focused ? (
-            <Image
-              source={require("resources/img/finances-active.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ) : (
-            <Image
-              source={require("resources/img/finances-inactive.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ),
-      }}
-      component={FinancesNavStack}
-    />
+      <Tab.Screen
+        name="Finances"
+        options={{
+          headerShown: false,
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: GREEN_DARK }
+                        : { color: GREY_NORMAL },
+                    ],
+                  ]}
+                >
+                  Finances
+                </Text>
+              </View>
+            );
+          },
+          tabBarIcon: ({ color, focused }) =>
+            focused ? (
+              <Image
+                source={require("resources/img/finances-active.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ) : (
+              <Image
+                source={require("resources/img/finances-inactive.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ),
+        }}
+        component={FinancesNavStack}
+      />
 
 
-    <Tab.Screen
-      name="Impact"
-      options={{
-        headerShown: false,
-        tabBarLabel: ({ focused }) => {
-          return (
-            <View>
-              <Text
-                style={[
-                  styles.labelText,
-                  [
-                    focused
-                      ? { color: BLUE }
-                      : { color: GREY_NORMAL },
-                  ],
-                ]}
-              >
-                Impact
-              </Text>
-            </View>
-          );
-        },
-        tabBarIcon: ({ color, focused }) =>
-          focused ? (
-            <Image
-              source={require("resources/img/impact-active.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ) : (
-            <Image
-              source={require("resources/img/impact-inactive.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ),
-      }}
-      component={ImpactNavStack}
-    />
+      <Tab.Screen
+        name="Impact"
+        options={{
+          headerShown: false,
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: BLUE }
+                        : { color: GREY_NORMAL },
+                    ],
+                  ]}
+                >
+                  Impact
+                </Text>
+              </View>
+            );
+          },
+          tabBarIcon: ({ color, focused }) =>
+            focused ? (
+              <Image
+                source={require("resources/img/impact-active.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ) : (
+              <Image
+                source={require("resources/img/impact-inactive.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ),
+        }}
+        component={ImpactNavStack}
+      />
 
-    
-  </Tab.Navigator>
+
+    </Tab.Navigator>
   )
 }
 
 export function MyDrawer() {
-  const {signOut} = useContext(MyContext);
-  const {t} = useTranslation();
+  const { signOut } = useContext(MyContext);
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   return (
-    <Drawer.Navigator 
-    
-      initialRouteName="Management" 
+    <Drawer.Navigator
+
+      initialRouteName="Management"
       // openByDefault
       // drawerType={'back'} // or 'permanent' -- back pushes outer contents to side
       // drawerStyle={{width: '75%'}}
@@ -227,7 +228,15 @@ export function MyDrawer() {
       <Drawer.Screen
         name="Management"
         component={ScreensTabNavigator}
-        options={{drawerLabel: t('Drawer.Management')}}
+        options={{ drawerLabel: t('Drawer.Management') }}
+      />
+      <Drawer.Screen
+        name="UserSettings"
+        component={SettingsNavStack}
+        options={{
+          headerShown: false,
+          drawerLabel: t('Drawer.Settings'),
+        }}
       />
       <Drawer.Screen name="Preferences" component={PreferenceNavStack} />
     </Drawer.Navigator>
@@ -261,11 +270,11 @@ const styles = StyleSheet.create({
   labelText: {
     position: "relative",
     top: -hp("1.5%"),
-    fontFamily:FONT_FAMILY_NETTO_PRO
+    fontFamily: FONT_FAMILY_NETTO_PRO
   },
   labelTextDot: {
     textAlign: "center",
     fontSize: FONT_SIZE_SMALL,
-    fontWeight:'bold'
+    fontWeight: 'bold'
   },
 })
