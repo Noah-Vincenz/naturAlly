@@ -6,6 +6,7 @@ export const SIGN_OUT_MANAGEMENT = "SIGN_OUT_MANAGEMENT"
 export const SIGN_OUT_USER = "SIGN_OUT_USER"
 export const LOADING = "LOADING"
 export const NOT_LOADING = "NOT_LOADING"
+export const BIOMETRIC_TYPE = "BIOMETRIC_TYPE"
 
 export const restoreManagement = (managementToken) => {
     return (dispatch) => {
@@ -21,6 +22,15 @@ export const restoreUsertoken = (User_data) => {
         dispatch({
             type: RESTORE_USERTOKEN,
             User_data: User_data,
+        });
+    };
+}
+export const getBiometrictype = (biometricType) => {
+    console.log('');
+    return (dispatch) => {
+        dispatch({
+            type: BIOMETRIC_TYPE,
+            biometricType: biometricType,
         });
     };
 }

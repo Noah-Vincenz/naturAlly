@@ -13,7 +13,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
 import { DARK_BACKGROUND, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
-var PickerItem = Picker.Item;
+// var PickerItem = Picker.Item;
 
 // for redirect
 const useMount = func => useEffect(() => func(), []);
