@@ -73,7 +73,7 @@ export const ColorSelection = ({ navigation, route }) => {
       getAsyncStorage('User_data')
         .then((userTokenFromStorage) => {
 
-          console.log('heyyyyyyyyy', isBiometrySet);
+          console.log(`isBiometrySet: '${isBiometrySet}'`);
           if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
             userTokenFromStorage.profileCompleted = true
             userTokenFromStorage.dob = selectedStartDate
