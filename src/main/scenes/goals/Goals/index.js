@@ -9,7 +9,7 @@ import { goalsReducer, initialState } from '../util/GoalsReducer';
 import { useSelector } from 'react-redux';
 import { getStyles } from "./styles";
 import { useTranslation } from 'react-i18next';
-import { propertyPensionEnum } from '../util/GoalsCalculationUtil';
+import { goalEnum } from '../util/GoalsCalculationUtil';
 
 // TODO: the below need to be retrieved from storage
 const safeData = {
@@ -36,13 +36,16 @@ const resetForDemo = () => { // for resetting for demo purpose
     .then(_ => {
       setAsyncStorage('srriRecommendations', null)
       .then(_ => {
-        setAsyncStorage('propertyRecommendations', null)
+        setAsyncStorage('safeRecommendations', null)
         .then(_ => {
-          setAsyncStorage('pensionRecommendations', null)
+          setAsyncStorage('propertyRecommendations', null)
           .then(_ => {
-            setAsyncStorage('additionalGoals', null)
+            setAsyncStorage('pensionRecommendations', null)
             .then(_ => {
-              return;
+              setAsyncStorage('additionalGoals', null)
+              .then(_ => {
+                return;
+              })
             })
           })
         })
@@ -58,6 +61,7 @@ export function Goals({ navigation }) {
   const [state, dispatch] = useReducer(goalsReducer, initialState);
   const [additionalGoals, setAdditionalGoals] = useState(null);
   const [srriRecommendations, setSrriRecommendations] = useState(null);
+  const [safeRecommendations, setSafeRecommendations] = useState(null);
   const [propertyRecommendations, setPropertyRecommendations] = useState(null);
   const [pensionRecommendations, setPensionRecommendations] = useState(null);
   const [isLoading, setLoading] = useState(true);
@@ -81,27 +85,31 @@ export function Goals({ navigation }) {
     getAsyncStorage('srriRecommendations')
     .then((srriRecommendationsFromStorage) => {
       setSrriRecommendations(srriRecommendationsFromStorage);
-      getAsyncStorage('pensionRecommendations')
-      .then((pensionRecommendationsFromStorage) => {
-        setPensionRecommendations(pensionRecommendationsFromStorage);
-        getAsyncStorage('propertyRecommendations')
-        .then((propertyRecommendationsFromStorage) => {
-          setPropertyRecommendations(propertyRecommendationsFromStorage);
-          getAsyncStorage('additionalGoals')
-          .then((additionalGoalsFromStorage) => {
-            let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
-            let tempData = []; // Make a new array
-            tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
-            setAdditionalGoals(tempData);
-            console.log('additionalGoalsFromStorage');
-            console.log(tempData);
-            dispatch({ 
-              type: 'LOAD_RECOMMENDATIONS', 
-              srriRecommendations: srriRecommendationsFromStorage, 
-              pensionRecommendations: pensionRecommendationsFromStorage, 
-              propertyRecommendations: propertyRecommendationsFromStorage, 
-              additionalGoals: tempData 
-            }); // sets loading to false and sets states
+      getAsyncStorage('safeRecommendations')
+      .then((safeRecommendationsFromStorage) => {
+        setSafeRecommendations(safeRecommendationsFromStorage);
+        getAsyncStorage('pensionRecommendations')
+        .then((pensionRecommendationsFromStorage) => {
+          setPensionRecommendations(pensionRecommendationsFromStorage);
+          getAsyncStorage('propertyRecommendations')
+          .then((propertyRecommendationsFromStorage) => {
+            setPropertyRecommendations(propertyRecommendationsFromStorage);
+            getAsyncStorage('additionalGoals')
+            .then((additionalGoalsFromStorage) => {
+              let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
+              let tempData = []; // Make a new array
+              tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+              setAdditionalGoals(tempData);
+              console.log('additionalGoalsFromStorage');
+              console.log(tempData);
+              dispatch({ 
+                type: 'LOAD_RECOMMENDATIONS', 
+                srriRecommendations: srriRecommendationsFromStorage, 
+                pensionRecommendations: pensionRecommendationsFromStorage, 
+                propertyRecommendations: propertyRecommendationsFromStorage, 
+                additionalGoals: tempData 
+              }); // sets loading to false and sets states
+            });
           });
         });
       });

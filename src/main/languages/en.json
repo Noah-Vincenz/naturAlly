@@ -149,7 +149,7 @@
         "consumptionLoan": "Consumption Credit / Loan (monthly)",
         "consumptionSavings": "Consumption Savings (monthly)"
       },
-      "propertyPensionEnum": {
+      "goalEnum": {
         "goalDate": "Goal Date",
         "daysUntilGoal": "Days until goal",
         "goalAmount": "Goal Amount",
