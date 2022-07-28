@@ -49,6 +49,7 @@ export function SignIn({ navigation }) {
           if (userData.email === email && userData.password === password) {
             blanktoast.show("Login Success", 1000);
             userData.loggedIn = true
+            userData.isBiometrySet = "No"
             setAsyncStorage('User_data', userData).then((data) => {
               dispatch(restoreUsertoken(userData))
               setTimeout(() => {

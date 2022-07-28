@@ -33,6 +33,8 @@ export function VerificationCode({ navigation, route }) {
   const { t } = useTranslation();
   const styles = getStyles(theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
+  const states = useSelector(state => state.userReducer)
+    // console.log('state', states);
   const dispatch = useDispatch();
 
 
@@ -83,10 +85,11 @@ export function VerificationCode({ navigation, route }) {
     else {
       getAsyncStorage('User_data')
         .then((userTokenFromStorage) => {
-          console.log('/////');
+          console.log('/////',userTokenFromStorage);
           if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
             dispatch(restoreUsertoken(userTokenFromStorage));
-            navigation.navigate("Color Selection")
+            // navigation.navigate("Color Selection")
+            navigation.navigate("Face Id")
           }
         });
     }
