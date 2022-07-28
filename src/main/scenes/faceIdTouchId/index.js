@@ -88,14 +88,14 @@ export function FaceIdTouchId({ navigation }) {
     }
     const touchIdFunc = () => {
         TouchID.authenticate('', optionalConfigObject).then((success) => {
-            console.log('faceid h true h', success);
+            console.log('touchIdFunc success', success);
             if (success) {
                 setIsBiometrySet(true)
                 navigationFunc()
             }
         })
             .catch((err) => {
-                console.log('face id nhi h err', err);
+                console.log('touchIdFunc error', err);
             })
     }
 
@@ -161,7 +161,7 @@ export function FaceIdTouchId({ navigation }) {
         if (userOption === "Yes") {
             TouchID.isSupported(optionalConfigObject)
                 .then(biometryType => {
-                    console.log('asdsdfdg', biometryType);
+                    console.log(`biometryType: '${biometryType}'`);
                     if (biometryType === 'FaceID' || biometryType === "TouchID") {
                         touchIdFunc()
                     } else {
@@ -169,7 +169,7 @@ export function FaceIdTouchId({ navigation }) {
                     }
                 })
                 .catch(error => {
-                    console.log("errrrrr", error);
+                    console.log("iosBiometric error", error);
                 });
         }
         else {
