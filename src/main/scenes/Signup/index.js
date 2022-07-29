@@ -20,12 +20,13 @@ export function Signup({ navigation }) {
   const [fname, setFName] = useState("");
   const [lname, setLName] = useState("");
   const [emailAdd, setEmailAdd] = useState("");
+  const [verifyEmail, setVerifyEmail] = useState(false);
   const [phoneNo, setPhoneNo] = useState("");
   const [createPassword, setCreatePassword] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
-
+  const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
@@ -54,6 +55,8 @@ export function Signup({ navigation }) {
     } else if (createPassword !== confirmPass) {
       blanktoast.show("Password must match with confirm password", 1000);
       return false;
+    } else if(!verifyEmail){
+      blanktoast.show("Enter valid email address", 1000);
     } else {
       const Userdata = {
         first_name: fname,
@@ -198,7 +201,13 @@ export function Signup({ navigation }) {
               <Inputfield
                 style={styles.inputStyle}
                 value={emailAdd}
-                onChangeText={(val) => setEmailAdd(val)}
+                onChangeText={(val) => {
+                  setEmailAdd(val)
+                  if (emailRegex.test(val)) {
+                    setVerifyEmail(emailRegex.test(val))
+                    
+                  }
+                }}
                 labelText={t("Register.EmailPlaceholder")}
                 activeIcon={messageActiveIcon}
                 inActiveIcon={require("resources/img/message-inactive.png")}
