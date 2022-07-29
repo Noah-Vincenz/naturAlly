@@ -636,7 +636,8 @@
     "sheetMsg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
     "done": "Done",
     "success": "Success",
-    "earthImpact": "Earth - Impact"
+    "earthImpact": "Earth - Impact",
+    "impact": "Impact"
   },
   "Managment": {},
   "Watchlist": {},

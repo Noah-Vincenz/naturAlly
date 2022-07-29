@@ -498,7 +498,8 @@
     "sheetMsg": "Großartig! Sie vertreten Werte und setzen sich für die Erreichung der 17 UN-Ziele für nachhaltige Entwicklung ein. Insbesondere die Sektoren BLI und BLUB stechen laut Ihrer Umfrage in Ihrem ESG-Profil hervor. Sie sind Teil einer Bewegung für eine nachhaltige Zukunft.",
     "done": "Erledigt",
     "success": "Erfolg",
-    "earthImpact": "Erde - Auswirkungen"
+    "earthImpact": "Erde - Auswirkungen",
+    "impact": "Einfluss"
   },
   "Managment": {},
   "Watchlist": {},

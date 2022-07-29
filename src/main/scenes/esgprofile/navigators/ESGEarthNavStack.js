@@ -1,6 +1,7 @@
 import {createStackNavigator} from '@react-navigation/stack';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
+import { EsgProfileScreen } from '../../profile/EsgProfileScreen';
 import {EarthLoadingScreen} from '../EarthLoadingScreen';
 import {EarthScreen} from '../EarthScreen';
 const EarthStack = createStackNavigator();
@@ -11,12 +12,15 @@ export const ESGEarthNavStack = ({route}) => {
   return (
     <EarthStack.Navigator
       initialRouteName="EarthLoadingScreen"
-      headerMode="none">
+      screenOptions={{
+        headerShown: false,
+      }}>
       <EarthStack.Screen
         name="EarthLoadingScreen"
         component={EarthLoadingScreen}
       />
       <EarthStack.Screen name="EarthScreen" component={EarthScreen} />
+      <EarthStack.Screen name="EsgProfileScreen" component={EsgProfileScreen} />
     </EarthStack.Navigator>
   );
 };

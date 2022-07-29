@@ -190,7 +190,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: hp('75%'),
+      top: hp('76%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
@@ -223,7 +223,7 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textMsgContainer: {
-      marginTop: hp('8%'),
+      marginTop: hp('10%'),
       marginHorizontal: wp('5%'),
     },
     mainContainer: {
@@ -238,7 +238,7 @@ const getStyles = theme =>
     mainOuterCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('75%'),
-      height: hp('53%'),
+      height: hp('54%'),
       borderRadius: 10,
       alignSelf: 'center',
       elevation: 10,
@@ -246,7 +246,7 @@ const getStyles = theme =>
     mainInnerCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('90%'),
-      height: hp('50%'),
+      height: hp('51%'),
       borderRadius: 10,
       alignSelf: 'center',
       position: 'absolute',
