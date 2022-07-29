@@ -128,7 +128,7 @@ export const getStyles = (theme) =>
     btnStyle: {
       width: wp('90%'),
       padding: wp('4%'),
-      backgroundColor: '#EA718B',
+      backgroundColor: theme.PRIMARY_BUTTON_COLOR,
       borderRadius: BORDER_RADIUS_1
     },
     btnText: {

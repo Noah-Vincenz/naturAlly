@@ -207,7 +207,7 @@ export const SingleButtonAlertModalOKLargeWithOffset = ({ modalText, modalAlertE
   );
 }
 
-export const SingleButtonAlertModalWelcomeLarge = ({ modalText, modalAlertEnabled, setModalAlertEnabled }) => {
+export const SingleButtonAlertModalWelcomeLarge = ({ modalText, modalAlertEnabled, setModalAlertEnabled,buttonColor }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
   return (
@@ -220,7 +220,35 @@ export const SingleButtonAlertModalWelcomeLarge = ({ modalText, modalAlertEnable
       <LinearGradient colors={theme.DARK_GRADIENT} style={styles.welcomeModal}>
         <Text style={styles.singleButtonModalText}>{modalText}</Text>
         <View style={styles.modalButtonsView}>
-          <TouchableOpacity style={styles.modalButtonWelcome} onPress={() => {
+          <TouchableOpacity style={[styles.modalButtonWelcome, buttonColor]} onPress={() => {
+            setModalAlertEnabled(false);
+          }}>
+            <Text style={styles.modalButtonText}>OK</Text>
+          </TouchableOpacity>
+        </View>
+      </LinearGradient>
+    </Modal>
+  );
+}
+export const TwoButtonAlertModalSupporter = ({ modalText, modalAlertEnabled, setModalAlertEnabled,buttonColor }) => {
+  const theme = useSelector((state) => state.ThemeReducer.theme)
+  const styles = getStyles(theme)
+  return (
+    <Modal
+      style={[styles.welcomeModal]}
+      position={"bottom"}
+      isOpen={modalAlertEnabled}
+      // isDisabled={!modalAlertEnabled}
+      onClosed={() => setModalAlertEnabled(false)}>
+      <LinearGradient colors={theme.DARK_GRADIENT} style={styles.welcomeModal}>
+        <Text style={styles.singleButtonModalText}>{modalText}</Text>
+        <View style={styles.modalButtonsView}>
+          <TouchableOpacity style={[styles.modalButtonSupport, buttonColor]} onPress={() => {
+            setModalAlertEnabled(false);
+          }}>
+            <Text style={styles.modalButtonText}>OK</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={[styles.modalButtonSupport, buttonColor]} onPress={() => {
             setModalAlertEnabled(false);
           }}>
             <Text style={styles.modalButtonText}>OK</Text>
@@ -316,6 +344,12 @@ const getStyles = (theme) => StyleSheet.create({
   ,
   modalButtonWelcome: {
     width: '90%',
+    padding: '4%',
+    backgroundColor:PINK,
+    borderRadius:12
+  },
+  modalButtonSupport: {
+    width: '40%',
     padding: '4%',
     backgroundColor:PINK,
     borderRadius:12

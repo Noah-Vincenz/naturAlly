@@ -35,7 +35,7 @@ import { useSelector,useDispatch } from 'react-redux';
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily'
 import { GREY_NORMAL,BLUE,GREY_EXTRA_DARK,GREY_EXTRA_DARK_1,BLUE_DARK,PRIMARY_ORANGE_DARK,GREEN_DARK,YELLOW, BLUE_MEDIUM,PINK  } from 'resources/styles/colours';
-import { EventsWelcomeNavStack } from './events/navigators/EventsNavStack';
+// import { EventsWelcomeNavStack } from './events/navigators/EventsNavStack';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -230,11 +230,11 @@ export function MyDrawer() {
         component={ScreensTabNavigator}
         options={{drawerLabel: t('Drawer.Management')}}
       />
-      <Drawer.Screen
+      {/* <Drawer.Screen
         name="Events"
         component={EventsWelcomeNavStack}
         options={{drawerLabel: t('Drawer.Events')}}
-      />
+      /> */}
       <Drawer.Screen name="Preferences" component={PreferenceNavStack} />
     </Drawer.Navigator>
   );
