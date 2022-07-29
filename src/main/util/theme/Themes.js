@@ -77,7 +77,10 @@ export const DarkTheme = {
   SECONDARY_YELLOW: "#F7BD58",
   PRIMARY_BLUE: "#5EBAFC",
   SECONDARY_BLUE: "#5DA0BF",
-  PRIMARY_RED: "#EA718B"
+  PRIMARY_RED: "#EA718B",
+  ORANGE_PRIMARY: "#FF7035",
+  GREY_PRIMARY: "#4F4F4F",
+  BG_BLACK: "#202020",
 };
 
 export const LightTheme = {

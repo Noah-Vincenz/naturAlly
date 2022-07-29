@@ -33,7 +33,7 @@ const Drawer = createDrawerNavigator();
 export function ScreensTabNavigator() {
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+      initialRouteName="Home1"
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarLabel: () => {
@@ -41,7 +41,7 @@ export function ScreensTabNavigator() {
         },
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
-          if (route.name == 'Home') {
+          if (route.name == 'Home1') {
             iconName = focused
               ? require('resources/img/home-dark.png')
               : require('resources/img/home-dark-gr.png');
@@ -49,7 +49,7 @@ export function ScreensTabNavigator() {
             iconName = focused
               ? require('resources/img/finances-dark.png')
               : require('resources/img/finances-dark-gr.png');
-          } else if (route.name == 'ImpactLoadingScreen') {
+          } else if (route.name == 'ImpactLoadingScreen1') {
             iconName = focused
               ? require('resources/img/impact-dark.png')
               : require('resources/img/impact-dark-gr.png');
@@ -65,10 +65,10 @@ export function ScreensTabNavigator() {
           return <Image source={iconName} style={styles.tabIconImg} />;
         },
       })}>
-      <Tab.Screen name="Home" component={HomeNavStack} />
+      <Tab.Screen name="Home1" component={HomeNavStack} />
       <Tab.Screen name="Finances" component={FinancesNavStack} />
       <Tab.Screen
-        name="ImpactLoadingScreen"
+        name="ImpactLoadingScreen1"
         component={ImpactNavStack}
         options={({ route }) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
@@ -90,7 +90,7 @@ export function ScreensTabNavigator() {
 const isTabBarVisible = route => {
   const routeName = getFocusedRouteNameFromRoute(route) ?? route.name;
   if (
-    routeName === 'ImpactLoadingScreen' ||
+    routeName === 'ImpactLoadingScreen1' ||
     routeName === 'EarthLoadingScreen' ||
     routeName === 'Docs'
   ) {
@@ -116,7 +116,7 @@ export function MyDrawer() {
         const excludeNames = [
           'RiskProfilingScreen',
           'CompleteRiskProfilingScreen',
-          'EsgProfileScreen',
+          'EsgProfileScreen1',
         ];
         const newState = { ...state };
         newState.routes = newState.routes.filter(
@@ -150,7 +150,7 @@ export function MyDrawer() {
         );
       }}>
       <Drawer.Screen
-        name="Profile"
+        name="Profile1"
         component={ProfileNavStack}
         options={{
           headerShown: false,
@@ -171,7 +171,7 @@ export function MyDrawer() {
         name="CompleteRiskProfilingScreen"
         component={CompleteRiskProfilingScreen}
       />
-      <Drawer.Screen name="EsgProfileScreen" component={EsgProfileScreen} />
+      <Drawer.Screen name="EsgProfileScreen1" component={EsgProfileScreen} />
       <Drawer.Screen name="Preferences" component={PreferenceNavStack} />
     </Drawer.Navigator>
   );

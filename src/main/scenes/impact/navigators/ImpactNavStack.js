@@ -14,12 +14,16 @@ export const ImpactNavStack = ({route}) => {
   return (
     <ImpactStack.Navigator
       initialRouteName="ImpactLoadingScreen"
-      headerMode="none">
+      screenOptions={{
+        headerShown: false,
+      }}>
       <ImpactStack.Screen
         name="ImpactLoadingScreen"
         component={ImpactLoadingScreen}
       />
       <ImpactStack.Screen name="ImpactScreen" component={ImpactScreen} />
+      <ImpactStack.Screen name="RiskProfilingScreen" component={RiskProfilingScreen} />
+      <ImpactStack.Screen name="CompleteRiskProfilingScreen" component={CompleteRiskProfilingScreen} />
     </ImpactStack.Navigator>
   );
 };

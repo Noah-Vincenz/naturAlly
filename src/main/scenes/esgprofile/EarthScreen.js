@@ -63,11 +63,12 @@ export function EarthScreen({route, navigation}) {
           let tempAmount = [];
           let tempLabel = [];
           let themeColorsList = [
-            theme.GREEN_URANUS,
+            theme.PRIMARY_GREEN,
             theme.RED_MARS,
             theme.YELLOW_VENUS,
-            theme.YELLOW_SATURN,
+            theme.ORANGE_PRIMARY,
             theme.BLUE_EARTH,
+            theme.GREY_PRIMARY,
           ];
           setPortfolioList(portfolioList);
           for (let i = 0; i < portfolioList.length; i++) {
@@ -197,7 +198,7 @@ export function EarthScreen({route, navigation}) {
       <View style={styles.container}>
         <MyAppBar
           imageLeftStyle={{marginLeft: wp('2%')}}
-          titleName={'Earth'}
+          titleName={t('EarthScreen.impact')}
           titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-logo-1.png')}
           onLeftImagePress={() => navigation.openDrawer()}
@@ -266,8 +267,8 @@ export function EarthScreen({route, navigation}) {
                   withCustomBarColorFromData={true}
                   chartConfig={{
                     backgroundColor: 'transparent',
-                    backgroundGradientFrom: theme.PRIMARY_BORDER_COLOR,
-                    backgroundGradientTo: theme.PRIMARY_BORDER_COLOR,
+                    backgroundGradientFrom: theme.BG_BLACK,
+                    backgroundGradientTo: theme.BG_BLACK,
                     decimalPlaces: 2, // optional, defaults to 2dp
                     propsForLabels: {fill: theme.WHITE},
                     color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`, // dark RED_MARS
@@ -360,7 +361,7 @@ const getStyles = theme =>
     chartContainer: {
       alignSelf: 'center',
       borderRadius: 8,
-      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      backgroundColor: theme.BG_BLACK,
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
