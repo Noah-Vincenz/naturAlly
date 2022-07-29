@@ -1,5 +1,5 @@
 import React from 'react';
-import { SingleButtonAlertModalOKLarge, SingleButtonAlertModalLetsGo, TwoButtonAlertModal, TwoButtonAlertModalNew, SingleButtonAlertModalWelcomeLarge } from 'src/util/AlertModal.js';
+import { SingleButtonAlertModalOKLarge, SingleButtonAlertModalLetsGo, TwoButtonAlertModal, TwoButtonAlertModalNew, SingleButtonAlertModalWelcomeLarge, TwoButtonAlertModalSupporter } from 'src/util/AlertModal.js';
 import { useTranslation } from 'react-i18next';
 
 export function ChangesModal({navigation, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen}) {
@@ -15,10 +15,25 @@ export function ChangesModal({navigation, modalAlertEnabled, setModalAlertEnable
         />
     );
 }
-export function OpenModal({navigation, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen, modalText}) {
+export function OpenModal({navigation, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen, modalText, buttonColor}) {
     const { t } = useTranslation();
     return (
         <SingleButtonAlertModalWelcomeLarge
+            buttonColor={buttonColor}
+            navigation={navigation} 
+            modalText={modalText} 
+            modalAlertEnabled={modalAlertEnabled} 
+            setModalAlertEnabled={setModalAlertEnabled} 
+            modalAlertNextScreen={modalAlertNextScreen}
+            modalAlertIntermediaryScreen={t("Goals.Screens.Status")}
+        />
+    );
+}
+export function OpenModalTwoButton({navigation, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen, modalText, buttonColor}) {
+    const { t } = useTranslation();
+    return (
+        <TwoButtonAlertModalSupporter
+            buttonColor={buttonColor}
             navigation={navigation} 
             modalText={modalText} 
             modalAlertEnabled={modalAlertEnabled} 

@@ -6,7 +6,7 @@ import { getStyles } from "./styles";
 import { OpenModal } from '../util/GoalsScreenModalAlert';
 import { setAsyncStorage } from 'src/util/StorageHelper';
 
-const HeaderTitle = ({ title , style}) => {
+const HeaderTitle = ({ title, style }) => {
     return (
         <View>
             <Text style={style.headerTitle}>{title}</Text>
@@ -21,16 +21,13 @@ const HeaderImage = ({ imageurl, style }) => {
     )
 }
 
-export function EventsWelcome({ navigation }) {
+export function HomeWelcome({ navigation }) {
     const theme = useSelector((state) => state.ThemeReducer.theme);
     const { t } = useTranslation();
     const styles = getStyles(theme);
     const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(true);
 
     useEffect(() => {
-        // if (changesModalAlertNextScreen == true) {
-        //     return navigation.navigate("Goal")
-        // }
         navigation.getParent()?.setOptions({ tabBarStyle: { display: "none" } });
         return () => navigation.getParent()?.setOptions({ tabBarStyle: undefined });
 
@@ -38,8 +35,7 @@ export function EventsWelcome({ navigation }) {
 
     const welcomePageAgrred = () => {
         setAsyncStorage('welcomeAgreed', "Agreed");
-        navigation.navigate("Goal")
-
+        navigation.navigate("Home")
     }
 
     return (
@@ -73,13 +69,13 @@ export function EventsWelcome({ navigation }) {
             </View>
             {openModalAlertEnabled && (
                 <OpenModal
+                    buttonColor={{ backgroundColor: theme.PRIMARY_BUTTON_COLOR }}
                     navigation={navigation}
                     modalText={t("Sun.CongratulationsMarsMessage")}
                     modalAlertEnabled={openModalAlertEnabled}
                     setModalAlertEnabled={setOpenModalAlertEnabled}
                 />
             )}
-
         </View>
 
     )
