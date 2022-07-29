@@ -27,7 +27,7 @@ export function SignIn({ navigation }) {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-  
+
   const { t } = useTranslation();
   const styles = getStyles(theme, themeColor);
 
@@ -43,7 +43,6 @@ export function SignIn({ navigation }) {
       blanktoast.show("Password cannot be empty", 1000);
       return false;
     } else {
-      return
       AsyncStorage.getItem("User_data").then((User_data) => {
         if (User_data) {
           const userData = JSON.parse(User_data);
