@@ -25,6 +25,8 @@ export function Signup({ navigation }) {
   const [confirmPass, setConfirmPass] = useState("");
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
+  const [isPasswordValid, setIsPasswordValid] = useState(false);
+  const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
 
 
   const theme = useSelector((state) => state.ThemeReducer.theme);
@@ -53,6 +55,9 @@ export function Signup({ navigation }) {
       return false;
     } else if (createPassword !== confirmPass) {
       blanktoast.show("Password must match with confirm password", 1000);
+      return false;
+    } else if (!isPasswordValid) {
+      blanktoast.show("Choose strong password containing 1 special caharacter, 1 capital letter and combination of alphanumeric, minimum length of 8 characters.", 3000);
       return false;
     } else {
       const Userdata = {
@@ -220,7 +225,12 @@ export function Signup({ navigation }) {
               <Inputfield
                 style={styles.inputStyle}
                 value={createPassword}
-                onChangeText={(val) => setCreatePassword(val)}
+                onChangeText={(val) => {
+                  setCreatePassword(val)
+                  if (strongRegex.test(val)) {
+                    setIsPasswordValid(true)
+                  }
+                }}
                 labelText={t("Register.CreatePasswordPlaceholder")}
                 activeIcon={
                   closePassword1
