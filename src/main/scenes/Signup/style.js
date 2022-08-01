@@ -67,14 +67,14 @@ export const getStyles = (theme, themeColor) =>
       width: wp("20%"),
       height: wp("20%"),
     },
-    textContainerStyle: {
+    noTextContainerStyle: {
       backgroundColor: 'black',
       borderBottomColor: theme.SECONDARY_BACKGROUND_COLOR,
       borderBottomWidth: 1
     },
-    flagButtonStyle: {
+    textContainerStyle: {
       backgroundColor: 'black',
-      borderColor: theme.SECONDARY_BACKGROUND_COLOR,
+      borderColor: themeColor,
       borderBottomWidth: 1
     },
     codeTextStyle: {

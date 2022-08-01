@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   SafeAreaView,
   Text,
@@ -27,7 +27,7 @@ import { changeColor } from "../../util/theme/ThemeAction";
 import { getAsyncStorage, setAsyncStorage } from "../../util/StorageHelper";
 import { updateUser } from "../../util/userReducerAction/userAction";
 
-export const ColorSelection = ({ navigation }) => {
+export const ColorSelection = ({ navigation, route }) => {
   const [select, setSelect] = useState(0);
   const [selectedStartDate, setSelectedStartDate] = useState(null);
   const [selectedDate, setSelectedDate] = useState(null);
@@ -35,10 +35,20 @@ export const ColorSelection = ({ navigation }) => {
   const [dateTextColor, setDateTextColor] = useState(false);
   const [iconColor, setIconColor] = useState(false);
   const [postCode, setPostCode] = useState("");
-
+  const [isBiometrySet, setIsBiometrySet] = useState("No")
+  const [isBiometricAgreed, setIsBiometricAgreed] = useState("")
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
 
+  useEffect(()=>{
+    if (route?.params?.isBiometrySet === "Yes") {
+      setIsBiometrySet("Yes")
+      setIsBiometricAgreed(route?.params?.biometric)
+    }
+    else{
+      setIsBiometricAgreed(route?.params?.biometric)
+    }
+  },[route])
   const dispatchColor = useDispatch();
   const dispatch = useDispatch();
 
@@ -63,10 +73,13 @@ export const ColorSelection = ({ navigation }) => {
       getAsyncStorage('User_data')
         .then((userTokenFromStorage) => {
 
+          console.log(`isBiometrySet: '${isBiometrySet}'`);
           if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
             userTokenFromStorage.profileCompleted = true
             userTokenFromStorage.dob = selectedStartDate
             userTokenFromStorage.postCode = postCode
+            userTokenFromStorage.isBiometrySet = isBiometrySet
+            userTokenFromStorage.isBiometricAgreed = isBiometricAgreed
             setAsyncStorage('User_data', userTokenFromStorage).then((data) => {
               dispatch(updateUser(userTokenFromStorage));
               // navigation.navigate("Color Selection")
