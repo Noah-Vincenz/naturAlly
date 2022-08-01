@@ -28,7 +28,9 @@ export function Signup({ navigation }) {
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
   const [formattedText, setFormattedText] = useState(false);
+  const [pickr, setPickr] = useState('');
   const phoneInput = useRef(null);
+  const countryPicker = useRef(null);
 
 
   const theme = useSelector((state) => state.ThemeReducer.theme);
@@ -69,7 +71,8 @@ export function Signup({ navigation }) {
         phoneNo: phoneNo,
         password: createPassword,
         loggedIn: true,
-        profileCompleted: false
+        profileCompleted: false,
+        isBiometricAgreed: "NoResponse"
       };
       AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
         if (err) {
@@ -156,6 +159,10 @@ export function Signup({ navigation }) {
             ? require("resources/img/eye-close-active-pink.png")
             : require("resources/img/eye-close-active.png");
 
+  const selectCountry = (a) => {
+    console.log('dfghjkl',a);
+    // setPickr(a)
+  }
   return (
     <View style={styles.safeArea}>
       <ImageBackground
@@ -222,14 +229,13 @@ export function Signup({ navigation }) {
                   setFormattedText(phoneInput.current.isValidNumber(text))
                 }}
                 containerStyle={styles.containerStyle}
-                textInputProps={styles.textInputProps}
-                textContainerStyle={styles.textContainerStyle}
-                flagButtonStyle={styles.flagButtonStyle}
+                textInputProps={[styles.textInputProps, selectionColor="green"]}
+                textContainerStyle={phoneNo  == "" ? styles.noTextContainerStyle : styles.textContainerStyle}
+                flagButtonStyle={phoneNo  == "" ? styles.noTextContainerStyle : styles.textContainerStyle}
                 codeTextStyle={phoneNo  == "" ? styles.codeTextStyle : styles.textInputStyle}
                 textInputStyle={styles.textInputStyle}
                 countryPickerButtonStyle={styles.countryPickerButtonStyle}
                 withShadow
-                autoFocus
                 withDarkTheme
                 renderDropdownImage={
                   <Icon name="angle-down"
