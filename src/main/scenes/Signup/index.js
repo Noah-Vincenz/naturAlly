@@ -227,8 +227,12 @@ export function Signup({ navigation }) {
                 value={createPassword}
                 onChangeText={(val) => {
                   setCreatePassword(val)
-                  if (strongRegex.test(val)) {
+                  let validPass  = strongRegex.test(val)
+                  if (validPass) {
                     setIsPasswordValid(true)
+                  }
+                  else{
+                    setIsPasswordValid(false)
                   }
                 }}
                 labelText={t("Register.CreatePasswordPlaceholder")}
