@@ -75,7 +75,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const tableHead = ['', 'Highest profit', 'Highest loss'];
-  const SCROLL_POSITION_Y = 100;
+  const SCROLL_POSITION_Y = 10;
 
   const elementRadioButton = (index, element) => (
     <TableRadioButtonNew

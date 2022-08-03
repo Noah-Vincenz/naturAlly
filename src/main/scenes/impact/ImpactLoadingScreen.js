@@ -4,6 +4,7 @@ import {useTranslation} from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
+  Platform,
   SafeAreaView,
   StyleSheet,
   Text,
@@ -46,7 +47,7 @@ export function ImpactLoadingScreen({navigation}) {
             <View style={styles.mainOuterCon}>
               <View style={styles.mainInnerCon}>
                 <View style={styles.textMsgContainer}>
-                  <Text style={[styles.textHeadStyle, {marginTop: hp('5%')}]}>
+                  <Text style={[styles.textHeadStyle, {marginTop: Platform.OS === 'ios' ? hp('1%') : hp('5%')}]}>
                     {t('ImpactScreen.venus')}
                   </Text>
 
@@ -163,7 +164,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: hp('75%'),
+      top: Platform.OS === 'ios' ? hp('68%') : hp('75%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
@@ -200,7 +201,7 @@ const getStyles = theme =>
     mainOuterCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('75%'),
-      height: hp('56%'),
+      height: Platform.OS === 'ios' ? hp('42%') : hp('56%'),
       borderRadius: 10,
       alignSelf: 'center',
       elevation: 10,
@@ -208,7 +209,7 @@ const getStyles = theme =>
     mainInnerCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('90%'),
-      height: hp('52%'),
+      height: Platform.OS === 'ios' ? hp('40%') : hp('52%'),
       borderRadius: 10,
       alignSelf: 'center',
       position: 'absolute',

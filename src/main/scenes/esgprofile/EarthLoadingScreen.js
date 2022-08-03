@@ -4,6 +4,7 @@ import {useTranslation} from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
+  Platform,
   SafeAreaView,
   StyleSheet,
   Text,
@@ -238,7 +239,7 @@ const getStyles = theme =>
     mainOuterCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('75%'),
-      height: hp('54%'),
+      height: Platform.OS === 'ios' ? hp('45%') : hp('54%'),
       borderRadius: 10,
       alignSelf: 'center',
       elevation: 10,
@@ -246,7 +247,7 @@ const getStyles = theme =>
     mainInnerCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('90%'),
-      height: hp('51%'),
+      height: Platform.OS === 'ios' ? hp('43%') : hp('51%'),
       borderRadius: 10,
       alignSelf: 'center',
       position: 'absolute',
