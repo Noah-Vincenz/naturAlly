@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   SafeAreaView,
   Text,
@@ -15,6 +15,7 @@ import { useSelector } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
 import { BLACK } from "resources/styles/colours";
+import { insertRegistrationData } from "../../database/DatabaseConfig";
 
 export function Signup({ navigation }) {
   const [fname, setFName] = useState("");
@@ -25,7 +26,7 @@ export function Signup({ navigation }) {
   const [confirmPass, setConfirmPass] = useState("");
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
-
+  let blanktoast = useRef(null);
 
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
@@ -64,6 +65,14 @@ export function Signup({ navigation }) {
         loggedIn:true,
         profileCompleted:false
       };
+      const userData = {
+        firstName: fname,
+        lastName: lname,
+        userEmail: emailAdd,
+        phoneNumber: phoneNo,
+        password: createPassword,
+      }
+      insertRegistrationData(userData);
       AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
         if (err) {
           console.log(err);

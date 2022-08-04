@@ -34,6 +34,7 @@ export function VerificationCode({navigation, route}) {
   const styles = getStyles(theme);
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const dispatch = useDispatch();
+  let blanktoast = useRef(null);
 
   const handleSubmit = () => {
     // if(otpcode === code){

@@ -123,7 +123,7 @@ export function MyDrawer() {
           item => excludeNames.indexOf(item.name) === -1,
         );
         return (
-          <DrawerContentScrollView {...props}>
+          <>
             <View style={styles.logoView}>
               {theme.mode === 'dark' ? (
                 <Image
@@ -138,7 +138,8 @@ export function MyDrawer() {
               )}
             </View>
             {/* <DrawerItemList {...props} /> */}
-            <DrawerItemList state={newState} {...rest} />
+            <DrawerContentScrollView scrollEnabled={true} {...props}>
+            <DrawerItemList activeBackgroundColor='' {...props} />
             <DrawerItem label="Watchlist" />
             <DrawerItem label="Discover" />
             <DrawerItem label="Groups" />
@@ -147,6 +148,7 @@ export function MyDrawer() {
             <DrawerItem label="Invite Friends" />
             <DrawerItem label="Logout" onPress={signOut} />
           </DrawerContentScrollView>
+          </>
         );
       }}>
       <Drawer.Screen

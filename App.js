@@ -23,6 +23,7 @@ import {
   notLoading,
   signOutUser,
 } from './src/main/util/userReducerAction/userAction';
+import { clearLoginUserData } from './src/main/database/DatabaseConfig';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -223,6 +224,7 @@ export default App = () => {
         });
       },
       signOut: () => {
+        clearLoginUserData()
         removeAsyncStorage('managementToken').then(bool => {
           console.log(`signed out management access: ${bool}`);
           dispatch(signOutManagement());

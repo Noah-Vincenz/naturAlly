@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   SafeAreaView,
   Text,
@@ -35,6 +35,7 @@ export const ColorSelection = ({ navigation }) => {
   const [dateTextColor, setDateTextColor] = useState(false);
   const [iconColor, setIconColor] = useState(false);
   const [postCode, setPostCode] = useState("");
+  let blanktoast = useRef(null);
 
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
