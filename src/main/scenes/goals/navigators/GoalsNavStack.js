@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { OtherStatusPayments } from '../status/OtherStatusPayments';
 import { AdditionalGoal } from '../AdditionalGoal';
 import { ExistingPropertyContracts } from '../status/ExistingPropertyContracts';
+import { ExistingPropertyContracts } from '../status/ExistingPensionContracts';
 
 const GoalsStack = createStackNavigator();
 
@@ -45,6 +46,12 @@ export const GoalsNavStack = () => {
         }
       }}/>
       <GoalsStack.Screen name={t("Goals.Screens.ExistingPropertyContracts")} component={ExistingPropertyContracts} options={{
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD
+        }
+      }}/>
+      <GoalsStack.Screen name={t("Goals.Screens.ExistingPensionContracts")} component={ExistingPensionContracts} options={{
         headerRight: RightHeader,
         headerTitleStyle: {
           fontSize: FONT_SIZE_STANDARD

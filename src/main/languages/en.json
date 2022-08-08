@@ -130,7 +130,7 @@
       "mixedFunds": "Mixed Funds",
       "equityFunds": "Equity Funds",
       "otherFunds": "Other Funds",
-      "otherMaxSrri4": "Other (max SRRI 4)",
+      "otherMinSrri4": "Other (min SRRI 4)",
       "srriEnum": {
         "monthlyNetIncome": "Monthly Net Income",
         "liquidAssets": "Liquid Assets (SRRI 1-2)",
