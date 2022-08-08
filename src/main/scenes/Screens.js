@@ -90,7 +90,7 @@ export function ScreensTabNavigator() {
 const isTabBarVisible = route => {
   const routeName = getFocusedRouteNameFromRoute(route) ?? route.name;
   if (
-    routeName === 'ImpactLoadingScreen1' ||
+    routeName === 'ImpactLoadingScreen' ||
     routeName === 'EarthLoadingScreen' ||
     routeName === 'Docs'
   ) {
