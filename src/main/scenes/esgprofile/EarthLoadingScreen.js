@@ -30,10 +30,10 @@ import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 export function EarthLoadingScreen({navigation}) {
   const [isLoading, setLoading] = useState(false);
+  const [viewHeight, setViewHeight] = useState(0);
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-
 
   return (
     <SafeAreaView>
@@ -51,50 +51,56 @@ export function EarthLoadingScreen({navigation}) {
               source={require('../../resources/img/image_blue_bg_border.png')}
               style={styles.mainContainer}
             />
-            <View style={styles.mainOuterCon}>
-              <View style={styles.mainInnerCon}>
-                <View style={styles.textMsgContainer}>
-                  <Text style={styles.textHeadStyle}>
-                    {t('EarthScreen.earth')}
-                  </Text>
+            <View
+              style={styles.mainInnerCon}
+              onLayout={event => {
+                var {x, y, width, height} = event.nativeEvent.layout;
+                console.log('height', height);
+                setViewHeight(height);
+              }}>
+              <View style={styles.textMsgContainer}>
+                <Text style={styles.textHeadStyle}>
+                  {t('EarthScreen.earth')}
+                </Text>
 
-                  <Text style={[styles.textMessageHeadStyle, {marginTop: hp('2%')}]}>
-                    {t('EarthScreen.esgProfile')}
-                  </Text>
+                <Text
+                  style={[styles.textMessageHeadStyle, {marginTop: hp('2%')}]}>
+                  {t('EarthScreen.esgProfile')}
+                </Text>
 
-                  <Text style={styles.textMessageStyle}>
-                    {t('EarthScreen.esgMsg')}
-                  </Text>
+                <Text style={styles.textMessageStyle}>
+                  {t('EarthScreen.esgMsg')}
+                </Text>
 
-                  <Text style={styles.iconStyle}>+</Text>
+                <Text style={styles.iconStyle}>+</Text>
 
-                  <Text style={styles.textMessageHeadStyle}>
-                    {t('EarthScreen.sdgProfile')}
-                  </Text>
+                <Text style={styles.textMessageHeadStyle}>
+                  {t('EarthScreen.sdgProfile')}
+                </Text>
 
-                  <Text style={styles.textMessageStyle}>
-                    {t('EarthScreen.sdgMsg')}
-                  </Text>
+                <Text style={styles.textMessageStyle}>
+                  {t('EarthScreen.sdgMsg')}
+                </Text>
 
-                  <Text style={styles.iconStyle}>=</Text>
+                <Text style={styles.iconStyle}>=</Text>
 
-                  <Text style={styles.textMessageHeadStyle}>
-                    {t('EarthScreen.personalMsg')}
-                  </Text>
-                </View>
-                <TouchableOpacity
-                  style={[styles.assessButtonViewStyle]}
-                  onPress={() => navigation.navigate('EarthScreen')}>
-                  <Text
-                    style={[
-                      styles.investmentButtonTextStyle,
-                      {color: theme.PRIMARY_TEXT_COLOR},
-                    ]}>
-                    {t('ImpactScreen.getStarted')}
-                  </Text>
-                </TouchableOpacity>
+                <Text style={styles.textMessageHeadStyle}>
+                  {t('EarthScreen.personalMsg')}
+                </Text>
               </View>
+              <TouchableOpacity
+                style={[styles.assessButtonViewStyle]}
+                onPress={() => navigation.navigate('EarthScreen')}>
+                <Text
+                  style={[
+                    styles.investmentButtonTextStyle,
+                    {color: theme.PRIMARY_TEXT_COLOR},
+                  ]}>
+                  {t('ImpactScreen.getStarted')}
+                </Text>
+              </TouchableOpacity>
             </View>
+            <View style={[styles.lowerView, {top: viewHeight}]}></View>
           </View>
           <View style={styles.loadingContainer}>
             <Image
@@ -102,8 +108,7 @@ export function EarthLoadingScreen({navigation}) {
               style={styles.loadinImageStyle}
             />
             <View style={{marginTop: hp('1%')}}>
-              <Text
-                style={styles.earthLoadingStyle}>
+              <Text style={styles.earthLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
             </View>
@@ -191,7 +196,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: hp('76%'),
+      top: Platform.OS === 'android' ? hp('75%') : hp('70%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
@@ -239,7 +244,6 @@ const getStyles = theme =>
     mainOuterCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('75%'),
-      height: Platform.OS === 'ios' ? hp('45%') : hp('54%'),
       borderRadius: 10,
       alignSelf: 'center',
       elevation: 10,
@@ -247,7 +251,6 @@ const getStyles = theme =>
     mainInnerCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('90%'),
-      height: Platform.OS === 'ios' ? hp('43%') : hp('51%'),
       borderRadius: 10,
       alignSelf: 'center',
       position: 'absolute',
@@ -275,5 +278,14 @@ const getStyles = theme =>
       color: theme.TERTIARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
-    }
+    },
+    lowerView: {
+      height: 20,
+      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
+      width: '80%',
+      alignSelf: 'center',
+      borderBottomLeftRadius: 12,
+      borderBottomRightRadius: 12,
+      position: 'absolute',
+    },
   });

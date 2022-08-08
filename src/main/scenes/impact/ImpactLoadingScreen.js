@@ -19,6 +19,7 @@ import {useSelector} from 'react-redux';
 import {MyAppBar} from '../../components/MyAppBar';
 import {
   FONT_SIZE_SMALL,
+  FONT_SIZE_SMALL_12,
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
@@ -27,6 +28,7 @@ import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 export function ImpactLoadingScreen({navigation}) {
   const [isLoading, setLoading] = useState(false);
+  const [viewHeight, setViewHeight] = useState(0);
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -37,25 +39,37 @@ export function ImpactLoadingScreen({navigation}) {
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
         <View style={styles.container}>
-          <MyAppBar titleName={t('ImpactScreen.venusRisk')} titleNameStyle={styles.headerTextStyle}/>
+          <MyAppBar
+            titleName={t('ImpactScreen.venusRisk')}
+            titleNameStyle={styles.headerTextStyle}
+          />
 
           <View style={styles.mainTopCont}>
             <Image
               source={require('../../resources/img/image_yellow_bg_border.png')}
               style={styles.mainContainer}
             />
-            <View style={styles.mainOuterCon}>
-              <View style={styles.mainInnerCon}>
-                <View style={styles.textMsgContainer}>
-                  <Text style={[styles.textHeadStyle, {marginTop: Platform.OS === 'ios' ? hp('1%') : hp('5%')}]}>
-                    {t('ImpactScreen.venus')}
-                  </Text>
+            <View
+              style={styles.mainInnerCon}
+              onLayout={event => {
+                var {x, y, width, height} = event.nativeEvent.layout;
+                console.log('height', height);
+                setViewHeight(height);
+              }}>
+              <View style={styles.textMsgContainer}>
+                <Text
+                  style={[
+                    styles.textHeadStyle,
+                    {marginTop: Platform.OS === 'ios' ? hp('1%') : hp('5%')},
+                  ]}>
+                  {t('ImpactScreen.venus')}
+                </Text>
 
-                  <Text style={styles.textMessageStyle}>
-                    {t('ImpactScreen.message')}
-                  </Text>
-                </View>
-                <TouchableOpacity
+                <Text style={styles.textMessageStyle}>
+                  {t('ImpactScreen.message')}
+                </Text>
+              </View>
+              <TouchableOpacity
                 style={[styles.assessButtonViewStyle]}
                 onPress={() => navigation.navigate('ImpactScreen')}>
                 <Text
@@ -66,7 +80,7 @@ export function ImpactLoadingScreen({navigation}) {
                   {t('ImpactScreen.getStarted')}
                 </Text>
               </TouchableOpacity>
-              </View>
+              <View style={[styles.lowerView, {top: viewHeight}]}></View>
             </View>
           </View>
           <View style={styles.loadingContainer}>
@@ -75,8 +89,7 @@ export function ImpactLoadingScreen({navigation}) {
               style={styles.loadingImageStyle}
             />
             <View style={{marginTop: hp('1%')}}>
-              <Text
-                style={styles.impactLoadingStyle}>
+              <Text style={styles.impactLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
             </View>
@@ -201,7 +214,6 @@ const getStyles = theme =>
     mainOuterCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('75%'),
-      height: Platform.OS === 'ios' ? hp('42%') : hp('56%'),
       borderRadius: 10,
       alignSelf: 'center',
       elevation: 10,
@@ -209,7 +221,6 @@ const getStyles = theme =>
     mainInnerCon: {
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('90%'),
-      height: Platform.OS === 'ios' ? hp('40%') : hp('52%'),
       borderRadius: 10,
       alignSelf: 'center',
       position: 'absolute',
@@ -237,5 +248,14 @@ const getStyles = theme =>
       color: theme.TERTIARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
-    }
+    },
+    lowerView: {
+      height: 20,
+      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
+      width: '80%',
+      alignSelf: 'center',
+      borderBottomLeftRadius: 12,
+      borderBottomRightRadius: 12,
+      position: 'absolute',
+    },
   });
