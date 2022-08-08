@@ -304,11 +304,52 @@ export function OtherStatusAssets({ navigation, route }) {
             onChange={updateSections}
           />
           <TouchableOpacity style={styles.continueButton} onPress={() => {
-            navigation.navigate(t("Goals.Screens.StatusContinuedPayments"), {
-              nextScreen: nextScreen,
-              netIncome: netIncome,
-              srriData: srriData,
-              otherData: sections
+            console.log('Pressing NEXT on \'continued status assets\' screen');
+            setAsyncStorage('currentIncome', netIncome)
+            .then(_ => {
+              setAsyncStorage('currentSrriStatus', srriData)
+              .then(_ => {
+                setAsyncStorage('currentOtherStatusAssets', sections)
+                .then(_ => {
+                  return calculateGoalSuggestions()
+                  .then(_ => {
+                    console.log(`Completed goals calculation, navigating to ${nextScreen} if no existing property / pension savings have been identified`);
+                    // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
+                    var pensionSavingsSum = 0;
+                    srriData.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0].content
+                            .filter(it => it.label == t("Goals.Status.pensionSavings"))
+                            .forEach(it => pensionSavingsSum = pensionSavingsSum + it.value);
+                    console.log(`Calculated pension savings sum: ${pensionSavingsSum}`);
+                    var propertySavingsSum = 0;
+                    srriData.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0].content
+                            .filter(it => it.label == t("Goals.Status.propertySavings"))
+                            .forEach(it => propertySavingsSum = propertySavingsSum + it.value);
+                    console.log(`Calculated property savings sum: ${propertySavingsSum}`);
+                    if (pensionSavingsSum != 0 || propertySavingsSum != 0) {
+                      console.log(`Not navigating directly to ${nextScreen}`);
+                      if (pensionSavingsSum != 0 && propertySavingsSum != 0) {
+                        navigation.navigate(t("Goals.Screens.ExistingPropertyContracts"), {
+                          showExistingPensionContractsScreen: true,
+                          nextScreen: nextScreen,
+                        });
+                      } else if (propertySavingsSum != 0) {
+                        navigation.navigate(t("Goals.Screens.ExistingPropertyContracts"), {
+                          showExistingPensionContractsScreen: false,
+                          nextScreen: nextScreen,
+                        });
+                      } else { // only pensionSavingsSum != 0
+                        navigation.navigate(t("Goals.Screens.ExistingPensionContracts"), {
+                          nextScreen: nextScreen,
+                        });
+                      }
+                    } else {
+                      console.log(`Navigating directly to ${nextScreen}`);
+                      navigation.navigate(nextScreen, {
+                      });
+                    }
+                  });
+                });
+              });
             });
           }}>
             <Text style={styles.continueButtonText}>{t("continue")}</Text>

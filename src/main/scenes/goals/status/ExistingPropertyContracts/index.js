@@ -12,58 +12,12 @@ import { useSelector } from 'react-redux';
 import { getStyles } from "./styles";
 import { useTranslation } from 'react-i18next';
 
-const getValueTextInputChange = (numberAsText) => {
-  let numberWithoutCommas = numberAsText.replaceAll(",", "").replaceAll(".", "");
-  return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
-};
-
 export function ExistingPropertyContracts({ navigation, route }) {
   const { t } = useTranslation();
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
-  const { nextScreen } = route.params;
+  const { nextScreen, showExistingPensionContractsScreen } = route.params;
   const [continueAsBefore, setContinueAsBefore] = useState(true);
-    
-  const updateSections = (activeSectionsIn) => setActiveSections(activeSectionsIn);
-
-  useEffect(() => {
-    getAsyncStorage('currentOtherStatusPayments')
-    .then((currentOtherStatusPaymentsFromStorage) => {
-      if (currentOtherStatusPaymentsFromStorage != null) {
-        setSections(currentOtherStatusPaymentsFromStorage);
-      }
-      setLoading(false);
-    });
-  }, []);
-
-  // render components 
-  const renderHeader = (section) => {
-    return (
-      <View style={styles.sectionHeader}>
-        <View>
-          <Text style={styles.sectionHeaderTitleText}>{section.title}</Text>
-          <Text style={styles.sectionHeaderAmountText}>{getValueTextInputChange(section.overallValue.toString())} €</Text>
-        </View>
-        <View style={styles.sectionHeaderIcon}>
-          {activeSections.includes(section.index) ? ( // change to up arrow if item is opened
-            <Icon
-            name='chevron-up'
-            color={theme.PRIMARY_TEXT_COLOR}
-            size={20}
-            style={{backgroundColor: theme.PRIMARY_BACKGROUND_COLOR}}
-          />
-          ) : (
-          <Icon
-            name='chevron-down'
-            color={theme.PRIMARY_TEXT_COLOR}
-            size={20}
-            style={{backgroundColor: theme.PRIMARY_BACKGROUND_COLOR}}
-          />
-          )}
-        </View>
-      </View>
-    );
-  };
 
   return (
     <View style={styles.mainContainer}>
@@ -77,8 +31,14 @@ export function ExistingPropertyContracts({ navigation, route }) {
       </View>
       <Text style>Existing property savings contracts:</Text>
       <TouchableOpacity style={styles.addAssetButton} onPress={() => {
-        navigation.navigate(nextScreen, {
-        });
+        if (showExistingPensionContractsScreen) {
+          navigation.navigate(t("Goals.Screens.ExistingPensionContracts"), {
+            nextScreen: nextScreen,
+          });
+        } else {
+          navigation.navigate(nextScreen, {
+          });
+        }
       }}>
         <Text style={styles.addAssetButtonText}>{t("done")}</Text>
       </TouchableOpacity>
