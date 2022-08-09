@@ -101,7 +101,7 @@ export const AdditionalGoal = ({ navigation }) => {
         }
         setAsyncStorage('additionalGoals', JSON.stringify(currentAdditionalGoals)) // need to use JSON.stringify because AsyncStorage only accepts strings
         .then(_ => {
-          return calculateGoalSuggestions()
+          return calculateGoalSuggestions(t)
           .then(_ => {
             console.log(`Completed goals calculation, navigating to Goals`);
             navigation.navigate(t("Goals.Screens.Goals"));

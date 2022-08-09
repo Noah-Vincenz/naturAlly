@@ -45,9 +45,8 @@ export const goalEnum = {
  * @param {*} currentOtherStatusPaymentsData 
  * @returns 
  */
-export const calculateGoalSuggestions = () => {
+export const calculateGoalSuggestions = ({t}) => {
     console.debug('calculating suggestions...'); 
-    //const { t } = useTranslation();
     return getAsyncStorage('currentIncome')
     .then((currentIncomeFromStorage) => {
         return getAsyncStorage('currentSrriStatus')

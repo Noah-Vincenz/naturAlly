@@ -334,7 +334,7 @@ export function OtherStatusPayments({ navigation, route }) {
                 .then(_ => {
                   setAsyncStorage('currentOtherStatusPayments', sections)
                   .then(_ => {
-                    return calculateGoalSuggestions()
+                    return calculateGoalSuggestions(t)
                     .then(_ => {
                       console.log(`Completed goals calculation, navigating to ${nextScreen}`);
                       if (nextScreen == t("Goals.Screens.Property")) {
