@@ -1,10 +1,11 @@
 import React, { } from 'react';
 import { Dimensions } from 'react-native';
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import Modal from 'react-native-modalbox';
-import { FONT_SIZE_LARGE, FONT_SIZE_STANDARD_SMALL } from '/resources/styles/typography';
+import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '/resources/styles/typography';
 import { useSelector } from 'react-redux';
 import { PINK, WHITE } from 'resources/styles/colours';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import { useTranslation } from 'react-i18next';
 import LinearGradient from "react-native-linear-gradient";
 
@@ -207,7 +208,7 @@ export const SingleButtonAlertModalOKLargeWithOffset = ({ modalText, modalAlertE
   );
 }
 
-export const SingleButtonAlertModalWelcomeLarge = ({ modalText, modalAlertEnabled, setModalAlertEnabled,buttonColor }) => {
+export const SingleButtonAlertModalWelcomeLarge = ({ modalText, modalAlertEnabled, setModalAlertEnabled, buttonColor }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
   return (
@@ -230,7 +231,7 @@ export const SingleButtonAlertModalWelcomeLarge = ({ modalText, modalAlertEnable
     </Modal>
   );
 }
-export const TwoButtonAlertModalSupporter = ({ modalText, modalAlertEnabled, setModalAlertEnabled,buttonColor }) => {
+export const TwoButtonAlertModalSupporter = ({ modalText, modalAlertEnabled, setModalAlertEnabled, buttonColor, buttonColor1, headerText, source }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
   return (
@@ -241,17 +242,23 @@ export const TwoButtonAlertModalSupporter = ({ modalText, modalAlertEnabled, set
       // isDisabled={!modalAlertEnabled}
       onClosed={() => setModalAlertEnabled(false)}>
       <LinearGradient colors={theme.DARK_GRADIENT} style={styles.welcomeModal}>
-        <Text style={styles.singleButtonModalText}>{modalText}</Text>
+        <View style={{  flexDirection: 'row', width: '90%', marginTop:'5%', alignItems:'center' }}>
+          <Image source={source} style={{ width: 45, height: 45 }} />
+          <View style={{ }}>
+            <Text style={styles.singleButtonModalText}>{headerText}</Text>
+            <Text style={styles.singleButtonModalText}>{modalText}</Text>
+          </View>
+        </View>
         <View style={styles.modalButtonsView}>
           <TouchableOpacity style={[styles.modalButtonSupport, buttonColor]} onPress={() => {
             setModalAlertEnabled(false);
           }}>
-            <Text style={styles.modalButtonText}>OK</Text>
+            <Text style={styles.modalButtonText}>NO THANKS</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={[styles.modalButtonSupport, buttonColor]} onPress={() => {
+          <TouchableOpacity style={[styles.modalButtonSupport, buttonColor1]} onPress={() => {
             setModalAlertEnabled(false);
           }}>
-            <Text style={styles.modalButtonText}>OK</Text>
+            <Text style={styles.modalButtonText}>CONTRIBUTE</Text>
           </TouchableOpacity>
         </View>
       </LinearGradient>
@@ -298,17 +305,18 @@ const getStyles = (theme) => StyleSheet.create({
     color: theme.PRIMARY_TEXT_COLOR
   },
   singleButtonModalText: {
-    textAlign: 'center',
-    paddingVertical: '4%',
-    paddingHorizontal: '2%',
-    alignSelf: 'center',
+    textAlign: 'left',
+    paddingVertical: '1%',
+    paddingHorizontal: '4%',
+    alignSelf: 'flex-start',
+    fontFamily:FONT_FAMILY_NETTO_PRO,
     fontSize: FONT_SIZE_STANDARD_SMALL,
     color: theme.PRIMARY_TEXT_COLOR
   },
   modalButtonsView: {
     flexDirection: 'row',
     width: '90%',
-    justifyContent: 'center',
+    justifyContent: 'space-evenly',
     paddingVertical: 20
   },
   modalButtonLeft: {
@@ -339,19 +347,19 @@ const getStyles = (theme) => StyleSheet.create({
   modalButtonText: {
     color: WHITE,
     alignSelf: 'center',
-    fontSize: FONT_SIZE_LARGE
+    fontSize: FONT_SIZE_SMALL
   }
   ,
   modalButtonWelcome: {
     width: '90%',
     padding: '4%',
-    backgroundColor:PINK,
-    borderRadius:12
+    backgroundColor: PINK,
+    borderRadius: 12
   },
   modalButtonSupport: {
     width: '40%',
     padding: '4%',
-    backgroundColor:PINK,
-    borderRadius:12
+    backgroundColor: PINK,
+    borderRadius: 12
   }
 });
