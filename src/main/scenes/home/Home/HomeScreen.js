@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { SafeAreaView, Text, Image, View, TextInput, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
+import { Text, Image, View, TextInput, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL,
@@ -23,11 +23,12 @@ export const HomeScreen = ({ navigation }) => {
   const { t } = useTranslation();
   const styles = getStyles(theme);
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(true);
-  useEffect(() => {
+
+  const supportModal = () => {
+    setOpenModalAlertEnabled(false)
     navigation.getParent()?.setOptions({ tabBarStyle: { display: "flex" } });
     return () => navigation.getParent()?.setOptions({ tabBarStyle: undefined });
-
-  }, [navigation]);
+  }
   return (
     <View style={styles.SafeArea}>
       <ScrollView>
@@ -42,7 +43,7 @@ export const HomeScreen = ({ navigation }) => {
           />
         </View>
         <View style={styles.buttonToggleContainer}>
-          <TouchableOpacity style={styles.CHANNELContainer}>
+          <TouchableOpacity style={styles.CHANNELContainer} onPress={()=>navigation.navigate('Channel')}>
             <Text style={styles.CHANNELText}>CHANNEL</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.EVENTContainer}>
@@ -75,9 +76,13 @@ export const HomeScreen = ({ navigation }) => {
         <OpenModalTwoButton
           // buttonColor={{ backgroundColor: theme.PRIMARY_BUTTON_COLOR }}
           navigation={navigation}
-          modalText={t("Sun.CongratulationsMarsMessage")}
+          buttonColor={{backgroundColor:theme.TERTIARY_BACKGROUND_COLOR}}
+          buttonColor1={{backgroundColor:theme.PINK}}
+          headerText={t("Sun.SunPopupHeading")}
+          source={require('../../../resources/img/unicef.png')}
+          modalText={t("Sun.SunPopupContent")}
           modalAlertEnabled={openModalAlertEnabled}
-          setModalAlertEnabled={setOpenModalAlertEnabled}
+          setModalAlertEnabled={() => supportModal()}
         />
       )}
     </View>
