@@ -1,6 +1,4 @@
-import React, { useState } from "react";
 import { setAsyncStorage, getAsyncStorage } from 'src/util/StorageHelper';
-import { useTranslation } from "react-i18next";
 
 export const srriEnum = {
     MONTHLY_NET_INCOME: 'MONTHLY_NET_INCOME',
