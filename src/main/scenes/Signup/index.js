@@ -23,6 +23,7 @@ export function Signup({ navigation }) {
   const [fname, setFName] = useState("");
   const [lname, setLName] = useState("");
   const [emailAdd, setEmailAdd] = useState("");
+  const [verifyEmail, setVerifyEmail] = useState(false);
   const [phoneNo, setPhoneNo] = useState("");
   const [createPassword, setCreatePassword] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
@@ -30,10 +31,11 @@ export function Signup({ navigation }) {
   const [closePassword2, setClosePassword2] = useState(false);
   const [formattedText, setFormattedText] = useState(false);
   const [pickr, setPickr] = useState({ "callingCode": ["49"], "cca2": "DE", "currency": ["EUR"], "flag": "flag-de", "name": "Germany", "region": "Europe", "subregion": "Western Europe" });
+  const [isPasswordValid, setIsPasswordValid] = useState(false);
   // const phoneInput = useRef(null);
   const phonenos = /^\+?([0-9]{2})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
-
-
+  const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
+  const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const { t } = useTranslation();
@@ -62,8 +64,13 @@ export function Signup({ navigation }) {
       blanktoast.show("Password must match with confirm password", 1000);
       return false;
     } else if (!formattedText) {
-      blanktoast.show("Enter a valid phone number", 1000);
+      blanktoast.show("Enter a valid phone number", 2000);
       return false;
+    } else if (!isPasswordValid) {
+      blanktoast.show("Choose strong password with minimum length of 8 characters containing 1 special character, 1 capital letter and a combination of alphanumeric characters.", 3000);
+      return false;
+    } else if (!verifyEmail) {
+      blanktoast.show("Enter a valid email address", 1000);
     } else {
       const Userdata = {
         first_name: fname,
@@ -208,7 +215,11 @@ export function Signup({ navigation }) {
               <Inputfield
                 style={styles.inputStyle}
                 value={emailAdd}
-                onChangeText={(val) => setEmailAdd(val)}
+                onChangeText={(val) => {
+                  setEmailAdd(val)
+                  let validEmail = emailRegex.test(val)
+                  validEmail === true ? setVerifyEmail(true) : setVerifyEmail(false)
+                }}
                 labelText={t("Register.EmailPlaceholder")}
                 activeIcon={messageActiveIcon}
                 inActiveIcon={require("resources/img/message-inactive.png")}
@@ -271,7 +282,16 @@ export function Signup({ navigation }) {
               <Inputfield
                 style={styles.inputStyle}
                 value={createPassword}
-                onChangeText={(val) => setCreatePassword(val)}
+                onChangeText={(val) => {
+                  setCreatePassword(val)
+                  let validPass  = strongRegex.test(val)
+                  if (validPass) {
+                    setIsPasswordValid(true)
+                  }
+                  else{
+                    setIsPasswordValid(false)
+                  }
+                }}
                 labelText={t("Register.CreatePasswordPlaceholder")}
                 activeIcon={
                   closePassword1
