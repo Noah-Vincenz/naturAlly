@@ -21,7 +21,7 @@ export const getStyles = (theme, themeColor) =>
       borderBottomWidth: 0.6,
       borderColor: theme.PRIMARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO,
-      paddingRight: wp("20%"),
+      // paddingRight: wp("20%"),
       //paddingLeft: Platform.OS === "ios" ? wp("1%") : wp('1%'),
       paddingBottom: Platform.OS === "ios" ? 5 : 3,
       color: themeColor,
@@ -92,6 +92,26 @@ export const getStyles = (theme, themeColor) =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     countryPickerButtonStyle: {
-      color: theme.PRIMARY_BORDER_COLOR
+      top: wp('4.4%'),
+      width: 30,
+      // right: wp('1%'),
+      borderBottomWidth: 1
     },
+    countrySelected: {
+      borderBottomColor: theme.ORANGE,
+    },
+    countryNotSelected: {
+      borderBottomColor: theme.PRIMARY_BORDER_COLOR,
+    },
+    secondContainer: {
+      flexDirection: 'row',
+    },
+    phoneInput: {
+      width: wp('81%'),
+      // marginLeft: wp('1%'),
+      paddingLeft: wp('3%')
+    },
+    imageStyle: {
+      left: wp('76%')
+    }
   });
