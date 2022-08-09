@@ -1,5 +1,6 @@
+import React, { useState } from "react";
 import { setAsyncStorage, getAsyncStorage } from 'src/util/StorageHelper';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 
 export const srriEnum = {
     MONTHLY_NET_INCOME: 'MONTHLY_NET_INCOME',
@@ -45,8 +46,8 @@ export const goalEnum = {
  * @returns 
  */
 export const calculateGoalSuggestions = () => {
-    const { t } = useTranslation();
-    console.log('calculating suggestions...'); 
+    console.debug('calculating suggestions...'); 
+    //const { t } = useTranslation();
     return getAsyncStorage('currentIncome')
     .then((currentIncomeFromStorage) => {
         return getAsyncStorage('currentSrriStatus')
@@ -55,11 +56,14 @@ export const calculateGoalSuggestions = () => {
             .then((currentOtherStatusAssetsFromStorage) => {
                 return getAsyncStorage('dateOfBirth')
                 .then((dateOfBirthFromStorage) => {
-                    console.log(`dateOfBirthFromStorage: ${dateOfBirthFromStorage}`);
+                    console.debug(`dateOfBirthFromStorage: ${dateOfBirthFromStorage}`);
                     return getAsyncStorage('additionalGoals')
                     .then((additionalGoalsFromStorage) => {
                         // prepare calculations
+                        console.debug(`Preparing calculations`);
+                        const [day, month, year] = dateOfBirthFromStorage.split('/');
                         const dobAsDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
+                        console.debug(`Transformed user DOB ${dobAsDate}`);
                         const goalDateProperty = calculateGoalDate(dobAsDate, 45); 
                         const goalDatePension = calculateGoalDate(dobAsDate, 65);
                         const daysUntilGoalProperty = calculateDaysUntilGoal(goalDateProperty);
@@ -69,55 +73,63 @@ export const calculateGoalSuggestions = () => {
                         // SRRI 1-2 = short term horizon 
                         // SRRI 3 = medium  term horizon
                         // SRRI 3-7 = long term horizon
+                        console.debug(`Calculating horizons`);
                         const newSrri1_2 = calculateSafeRecommendation(currentIncomeFromStorage, additionalGoalsFromStorage, goalDateProperty, goalAmountProperty, goalDatePension, goalAmountPension);
                         const newSrri3 = calculateSrri3(additionalGoalsFromStorage, goalDateProperty, goalAmountProperty, goalDatePension, goalAmountPension);
                         const newSrri3_7 = calculateSrri3_7(currentSrriStatusFromStorage, newSrri1_2, newSrri3);
                         // 1. "Safe Goal" - short term <2 years
-                        const [day, month, year] = dateOfBirthFromStorage.split('/');
+                        console.debug(`Calculating safe goal details`);
                         const today = new Date();
                         const goalAmountSafe = newSrri1_2;
                         const goalDateSafe = calculateGoalDate(today, 2); // goal date for safe is always 2 years from now if safe is not full yet
                         const daysUntilGoalSafe = calculateDaysUntilGoal(goalDateSafe);
                         const liquidAssets = currentSrriStatusFromStorage.filter(it => it.type == srriEnum.ASSETS_SRRI_1_2)[0].overallValue;
                         const gapSafe = goalAmountSafe - liquidAssets;
-                        const savingsRateDailySafe = gapSafe >= 0 ? (gap / daysUntilGoalSafe) : 0;
+                        const savingsRateDailySafe = gapSafe >= 0 ? (gapSafe / daysUntilGoalSafe) : 0;
                         const savingsRateMonthlySafe = gapSafe >= 0 ? Number(twoDecimals(savingsRateDailySafe * 365 / 12)) : 0; 
                         if (gapSafe < 0) { // override if goal already fulfilled
                             goalDateSafe = null;
                             daysUntilGoalSafe = 0;
                         }
                         // 2. "5 Years Goal" - medium term <5 years
+                        console.debug(`Calculating 5 years goal details`);
                         const goalDate5Years = calculateGoalDate(today, 5); // goal date for this goal is always 5 years from now
                         const daysUntilGoal5Years = calculateDaysUntilGoal(goalDate5Years);
                         const goalAmount5Years = newSrri3;
-                        const plannableAssets = currentSrriStatusFromStorage.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0].overallValue;
+                        const plannableAssets = currentSrriStatusFromStorage.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0];
                         const toFill5Years = gapSafe < 0 ? gapSafe * (-1) : 0;
-                        const gap5Years = goalAmount5Years - plannableAssets - toFill5Years;
+                        const gap5Years = goalAmount5Years - plannableAssets.overallValue - toFill5Years;
                         const savingsRateDaily5Years = gap5Years >= 0 ? gap5Years / daysUntilGoal5Years : 0;
                         const savingsRateMonthly5Years = gap5Years >= 0 ? Number(twoDecimals(savingsRateDaily5Years * 365 / 12)) : 0; 
                         if (gap5Years < 0) { // override if goal already fulfilled
                             goalAmount5Years = null;
                             daysUntilGoal5Years = 0;
                         }
-                        // 3. "Property Goal" - long term (depending on age) > 5 years   
+                        // 3. "Property Goal" - long term (depending on age) > 5 years
+                        console.debug(`Calculating property goal details`);   
                         const pensionProperty = Number(twoDecimals(goalAmountProperty * 0.03 / 12));
                         const requiredCapitalProperty = goalAmountProperty * 0.2;
-                        console.log('filtering plannable assets: ');
-                        console.log(plannableAssets);
-                        const propertyAssets = plannableAssets.filter(it => it.label == t("Goals.Status.propertySavings")).value;
-                        const pensionAssets = plannableAssets.filter(it => it.label == t("Goals.Status.pensionSavings")).value;
+                        console.debug('filtering plannable assets: ');
+                        console.debug(plannableAssets);
+                        var propertyAssetsSum = 0;
+                        plannableAssets.content.filter(it => it.label == t("Goals.Status.propertySavings"))
+                                               .forEach(it => propertyAssetsSum = propertyAssetsSum + it.value);
+                        var pensionAssetsSum = 0;
+                        plannableAssets.content.filter(it => it.label == t("Goals.Status.pensionSavings"))
+                                               .forEach(it => pensionAssetsSum = pensionAssetsSum + it.value);
                         const additionalGoalsAfterNext5YearsSum = calculateGoalsAfterNext5YearsSum(0, additionalGoalsFromStorage);
-                        const toFillProperty = gap5Years < 0 ? gap5Years * (-1) - propertyAssets - pensionAssets - additionalGoalsAfterNext5YearsSum : 0;
-                        const gapProperty = requiredCapitalProperty - propertyAssets - toFillProperty;
-                        const savingsRateDailyProperty = gapProperty >= 0 ? gapProperty / daysUntilGoalProperty : 0;
+                        const toFillProperty = gap5Years < 0 ? gap5Years * (-1) - propertyAssetsSum - pensionAssetsSum - additionalGoalsAfterNext5YearsSum : 0;
+                        const gapProperty = requiredCapitalProperty - propertyAssetsSum - toFillProperty;
+                        const savingsRateDailyProperty = gapProperty >= 0 ? Number(twoDecimals(gapProperty / daysUntilGoalProperty)) : 0;
                         const savingsRateMonthlyProperty = gapProperty >= 0 ? Number(twoDecimals(savingsRateDailyProperty * 365 / 12)) : 0;
                         // no need to override if goal already fulfilled
                         // 4. "Pension Goal" - long term (depending on age) > 5 years
+                        console.debug(`Calculating pension goal details`);
                         const pensionPension = Number(twoDecimals(currentIncomeFromStorage * 0.7));
                         const requiredCapitalPension = goalAmountPension * 12 * 100 / 5;
-                        const toFillPension = gapProperty < 0 ? gapProperty * (-1) - pensionAssets - additionalGoalsAfterNext5YearsSum : 0;
+                        const toFillPension = gapProperty < 0 ? gapProperty * (-1) - pensionAssetsSum - additionalGoalsAfterNext5YearsSum : 0;
                         const gapPension = requiredCapitalPension - toFillPension;
-                        const savingsRateDailyPension = gapPension >= 0 ? gapPension / daysUntilGoalPension : 0;
+                        const savingsRateDailyPension = gapPension >= 0 ? Number(twoDecimals(gapPension / daysUntilGoalPension)) : 0;
                         const savingsRateMonthlyPension = gapPension >= 0 ? Number(twoDecimals(savingsRateDailyPension * 365 / 12)) : 0;
                         // no need to override if goal already fulfilled
                         // STORE IN DB
@@ -181,63 +193,70 @@ export const calculateGoalSuggestions = () => {
 };
 
 const calculateGoalsInNext2YearsSum = (startAmount, additionalGoals) => {
+    console.debug(`calculateGoalsInNext2YearsSum with start armount [${startAmount}]`);
+    console.debug(additionalGoals);
     var additionalGoalsInNext2YearsSum = startAmount;
     if (additionalGoals != null) {
-        console.log('additional goals is non-null');
+        console.debug('additional goals is non-null');
         const today = new Date();
         const dateIn2Years = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
         let additionalGoalsParsed = JSON.parse(additionalGoals);
-        console.log(additionalGoalsParsed);
+        console.debug(additionalGoalsParsed);
         additionalGoalsParsed.filter(it => { // need to call JSON.parse because AsyncStorage only accepts Strings
             const [day, month, year] = it.goalDate.split('/');
             const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
             return goalDate <= dateIn2Years;
         }).forEach(elem => {
-            console.log('found an additional goal with goal date in the next two years, adding it to additionalGoalsInNext2YearsSum')
+            console.debug('found an additional goal with goal date in the next two years, adding it to additionalGoalsInNext2YearsSum')
             additionalGoalsInNext2YearsSum = additionalGoalsInNext2YearsSum + elem.goalAmount;
         });
     }
+    console.debug(`returning ${additionalGoalsInNext2YearsSum}`);
     return additionalGoalsInNext2YearsSum;
 }
 
 const calculateGoalsInNext5YearsSum = (startAmount, additionalGoals) => {
+    console.debug(`calculateGoalsInNext5YearsSum with start armount [${startAmount}]`);
     var additionalGoalsInNext5YearsSum = startAmount;
     if (additionalGoals != null) {
-        console.log('additional goals is non-null');
+        console.debug('additional goals is non-null');
         const today = new Date();
         const dateIn2Years = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
         const dateIn5Years = new Date(today.getFullYear() + 5, today.getMonth(), today.getDate());
         let additionalGoalsParsed = JSON.parse(additionalGoals);
-        console.log(additionalGoalsParsed);
+        console.debug(additionalGoalsParsed);
         additionalGoalsParsed.filter(it => { // need to call JSON.parse because AsyncStorage only accepts Strings
             const [day, month, year] = it.goalDate.split('/');
             const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
             return goalDate > dateIn2Years && goalDate <= dateIn5Years;
         }).forEach(elem => {
-            console.log('found an additional goal with goal date in the next two to five years, adding it to additionalGoalsInNext5YearsSum')
+            console.debug('found an additional goal with goal date in the next two to five years, adding it to additionalGoalsInNext5YearsSum')
             additionalGoalsInNext5YearsSum = additionalGoalsInNext5YearsSum + elem.goalAmount;
         });
     }
+    console.debug(`returning ${additionalGoalsInNext5YearsSum}`);
     return additionalGoalsInNext5YearsSum;
 }
 
 const calculateGoalsAfterNext5YearsSum = (startAmount, additionalGoals) => {
+    console.debug(`calculateGoalsAfterNext5YearsSum with start armount [${startAmount}]`);
     var additionalGoalsAfterNext5YearsSum = startAmount;
     if (additionalGoals != null) {
-        console.log('additional goals is non-null');
+        console.debug('additional goals is non-null');
         const today = new Date();
         const dateIn5Years = new Date(today.getFullYear() + 5, today.getMonth(), today.getDate());
         let additionalGoalsParsed = JSON.parse(additionalGoals);
-        console.log(additionalGoalsParsed);
+        console.debug(additionalGoalsParsed);
         additionalGoalsParsed.filter(it => { // need to call JSON.parse because AsyncStorage only accepts Strings
             const [day, month, year] = it.goalDate.split('/');
             const goalDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
             return goalDate > dateIn5Years;
         }).forEach(elem => {
-            console.log('found an additional goal with goal date in the next two to five years, adding it to additionalGoalsInNext5YearsSum')
+            console.debug('found an additional goal with goal date in the next two to five years, adding it to additionalGoalsInNext5YearsSum')
             additionalGoalsAfterNext5YearsSum = additionalGoalsAfterNext5YearsSum + elem.goalAmount;
         });
     }
+    console.debug(`returning ${additionalGoalsAfterNext5YearsSum}`);
     return additionalGoalsAfterNext5YearsSum;
 }
   
@@ -254,6 +273,7 @@ const calculateGoalsAfterNext5YearsSum = (startAmount, additionalGoals) => {
  * @returns 
  */
 const calculateSafeRecommendation = (income, additionalGoals, goalDateProperty, goalAmountProperty, goalDatePension, goalAmountPension) => {
+    console.debug(`calculating safe recommendation`);
     var tripleIncome = income * 3;
     var additionalGoalsInNext2YearsSum = 0;
     const today = new Date();
@@ -266,9 +286,12 @@ const calculateSafeRecommendation = (income, additionalGoals, goalDateProperty, 
     // sum of goals in next 2 years
     // else 
     // income * 3 
+    console.debug(`comparing tripleIncome [${tripleIncome}] with additionalGoalsInNext2YearsSum [${additionalGoalsInNext2YearsSum}]`);
     if (tripleIncome < additionalGoalsInNext2YearsSum) {
+        console.debug(`tripleIncome < additionalGoalsInNext2YearsSum`);
         return additionalGoalsInNext2YearsSum;
     } else {
+        console.debug(`tripleIncome >= additionalGoalsInNext2YearsSum`);
         return tripleIncome;
     }
 };
@@ -283,14 +306,17 @@ const calculateSafeRecommendation = (income, additionalGoals, goalDateProperty, 
  * @returns 
  */
 const calculateSrri3 = (additionalGoals, goalDateProperty, goalAmountProperty, goalDatePension, goalAmountPension) => {
-    const srri3 = 0;
+    var srri3 = 0;
     const today = new Date();
     const dateIn2Years = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
     const dateIn5Years = new Date(today.getFullYear() + 5, today.getMonth(), today.getDate());
+    console.debug(`checking if goalDateProperty > dateIn2Years && goalDateProperty <= dateIn5Years`);
     if (goalDateProperty > dateIn2Years && goalDateProperty <= dateIn5Years) srri3 = srri3 + goalAmountProperty;
+    console.debug(`checking if goalDatePension > dateIn2Years && goalDatePension <= dateIn5Years`);
     if (goalDatePension > dateIn2Years && goalDatePension <= dateIn5Years) srri3 = srri3 + goalAmountPension;
     // add all additional goals' amounts for which the goal date is within the next 5 years
     srri3 = calculateGoalsInNext5YearsSum(srri3, additionalGoals);
+    console.debug(`successfully calculated srri3 as [${srri3}]`);
     return srri3;
 };
   

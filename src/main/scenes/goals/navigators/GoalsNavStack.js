@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { OtherStatusPayments } from '../status/OtherStatusPayments';
 import { AdditionalGoal } from '../AdditionalGoal';
 import { ExistingPropertyContracts } from '../status/ExistingPropertyContracts';
-import { ExistingPropertyContracts } from '../status/ExistingPensionContracts';
+import { ExistingPensionContracts } from '../status/ExistingPensionContracts';
 
 const GoalsStack = createStackNavigator();
 

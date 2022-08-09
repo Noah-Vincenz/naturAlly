@@ -61,6 +61,7 @@ export function PropertyRecommendation({ route, navigation }) {
     getAsyncStorage('propertyRecommendations')
     .then((propertyRecommendationsFromStorage) => {
       // need to use moment to avoid timezone issues
+      console.log(propertyRecommendationsFromStorage);
       const goalDateFromStorage = moment(propertyRecommendationsFromStorage[goalEnum.GOAL_DATE]).format('DD MMM YYYY');
       const daysUntilGoalFromStorage = propertyRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
       const goalAmountFromStorage = propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
