@@ -312,7 +312,7 @@ export function OtherStatusAssets({ navigation, route }) {
                 setAsyncStorage('currentOtherStatusAssets', sections)
                 .then(_ => {
                   console.log(`Starting goals calculation`);
-                  return calculateGoalSuggestions()
+                  return calculateGoalSuggestions(t)
                   .then(_ => {
                     console.log(`Completed goals calculation, navigating to [${nextScreen}] screen if no existing property / pension savings have been identified`);
                     // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
