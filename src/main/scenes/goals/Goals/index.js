@@ -96,12 +96,12 @@ export function Goals({ navigation }) {
             setPropertyRecommendations(propertyRecommendationsFromStorage);
             getAsyncStorage('additionalGoals')
             .then((additionalGoalsFromStorage) => {
+              console.debug('additionalGoalsFromStorage');
               let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
               let tempData = []; // Make a new array
-              tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+              if (additionalGoalsParsed != null) tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
               setAdditionalGoals(tempData);
-              console.log('additionalGoalsFromStorage');
-              console.log(tempData);
+              console.debug(tempData);
               dispatch({ 
                 type: 'LOAD_RECOMMENDATIONS', 
                 srriRecommendations: srriRecommendationsFromStorage, 
@@ -211,6 +211,8 @@ export function Goals({ navigation }) {
                   </View>
                   <View style={styles.pieChartContainer}>
                     <TouchableOpacity onPress={() => {
+                      console.debug(`---state---`);
+                      console.debug(state);
                       if (state.srriRecommendations == null) {
                         setPensionExplanationModalAlertEnabled(true);
                       } else {

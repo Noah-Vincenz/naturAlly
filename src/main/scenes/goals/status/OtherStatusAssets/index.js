@@ -4,7 +4,7 @@ import { Dimensions } from "react-native";
 import { formatAmount } from 'src/util/HelperFunctions';
 import { FlatList, TextInput } from 'react-native-gesture-handler';
 import { setAsyncStorage, getAsyncStorage } from 'src/util/StorageHelper';
-import { calculateGoalSuggestions, otherStatusEnum } from '../../util/GoalsCalculationUtil';
+import { calculateGoalSuggestions, srriEnum, otherStatusEnum } from '../../util/GoalsCalculationUtil';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import DropDownPicker from 'react-native-dropdown-picker';
@@ -311,9 +311,10 @@ export function OtherStatusAssets({ navigation, route }) {
               .then(_ => {
                 setAsyncStorage('currentOtherStatusAssets', sections)
                 .then(_ => {
+                  console.log(`Starting goals calculation`);
                   return calculateGoalSuggestions()
                   .then(_ => {
-                    console.log(`Completed goals calculation, navigating to ${nextScreen} if no existing property / pension savings have been identified`);
+                    console.log(`Completed goals calculation, navigating to [${nextScreen}] screen if no existing property / pension savings have been identified`);
                     // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
                     var pensionSavingsSum = 0;
                     srriData.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0].content
