@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   SafeAreaView,
   Text,
@@ -15,8 +15,9 @@ import { useSelector } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
 import { BLACK } from "resources/styles/colours";
-import PhoneInput from "react-native-phone-number-input";
-import Icon from 'react-native-vector-icons/dist/FontAwesome'
+// import PhoneInput from "react-native-phone-number-input";
+// import Icon from 'react-native-vector-icons/dist/FontAwesome'
+import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal'
 
 export function Signup({ navigation }) {
   const [fname, setFName] = useState("");
@@ -28,9 +29,9 @@ export function Signup({ navigation }) {
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
   const [formattedText, setFormattedText] = useState(false);
-  const [pickr, setPickr] = useState('');
-  const phoneInput = useRef(null);
-  const countryPicker = useRef(null);
+  const [pickr, setPickr] = useState({ "callingCode": ["49"], "cca2": "DE", "currency": ["EUR"], "flag": "flag-de", "name": "Germany", "region": "Europe", "subregion": "Western Europe" });
+  // const phoneInput = useRef(null);
+  const phonenos = /^\+?([0-9]{2})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
 
 
   const theme = useSelector((state) => state.ThemeReducer.theme);
@@ -159,10 +160,6 @@ export function Signup({ navigation }) {
             ? require("resources/img/eye-close-active-pink.png")
             : require("resources/img/eye-close-active.png");
 
-  const selectCountry = (a) => {
-    console.log('dfghjkl',a);
-    // setPickr(a)
-  }
   return (
     <View style={styles.safeArea}>
       <ImageBackground
@@ -219,7 +216,7 @@ export function Signup({ navigation }) {
               />
             </View>
             <View style={[styles.inputFieldContainer, styles.secondContainer]}>
-              <PhoneInput
+              {/* <PhoneInput
                 ref={phoneInput}
                 defaultValue={phoneNo}
                 defaultCode="DE"
@@ -243,16 +240,32 @@ export function Signup({ navigation }) {
                     color={styles.codeTextStyle?.color}
                   />
                 }
-              />
-              {/* <Inputfield
-                style={styles.inputStyle}
+              /> */}
+              <CountryPicker theme={DARK_THEME}
+                withFilter={true}
+                countryCode={pickr.cca2}
+                withCallingCode={true}
+                containerButtonStyle={[
+                  styles.countryPickerButtonStyle,
+                  phoneNo == "" ?
+                    styles.countryNotSelected
+                    : styles.countrySelected
+                ]}
+                translation='eng'
+                onSelect={(data) => { setPickr(data) }} />
+              <Inputfield
+                imageStyle={styles.imageStyle}
+                style={[styles.inputStyle, styles.phoneInput]}
                 value={phoneNo}
-                onChangeText={(val) => setPhoneNo(val)}
+                onChangeText={(val) => {
+                  setPhoneNo(val);
+                  setFormattedText(phonenos.test(val))
+                }}
                 labelText={t("Register.PhonePlaceholder")}
                 activeIcon={phoneActiveIcon}
                 inActiveIcon={require("resources/img/phone-inactive.png")}
                 autoCapitalize="none"
-              /> */}
+              />
             </View>
             <View style={styles.inputFieldContainer}>
               <Inputfield

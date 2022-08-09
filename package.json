@@ -32,6 +32,7 @@
     "react-native-chart-kit": "latest",
     "react-native-circular-progress-indicator": "^4.1.1",
     "react-native-collapsible": "latest",
+    "react-native-country-picker-modal": "^2.0.0",
     "react-native-dropdown-picker": "latest",
     "react-native-easy-toast": "^2.0.0",
     "react-native-elements": "latest",

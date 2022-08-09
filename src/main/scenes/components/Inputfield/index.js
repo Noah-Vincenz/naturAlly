@@ -31,7 +31,8 @@ const Inputfield = ({
   onIconPress,
   onFocusdata,
   borderColorProp,
-  autoCapitalize
+  autoCapitalize,
+  imageStyle
 }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
@@ -99,11 +100,11 @@ const Inputfield = ({
       />
       {focusInput || value ? (
         <TouchableOpacity onPress={onIconPress ? onIconPress : null}>
-          <Image source={activeIcon} style={styles.icon} />
+          <Image source={activeIcon} style={[styles.icon, imageStyle == undefined ? styles.iconDistance : imageStyle ]} />
         </TouchableOpacity>
       ) : (
         <TouchableOpacity>
-          <Image source={inActiveIcon} style={styles.icon} />
+          <Image source={inActiveIcon} style={[styles.icon, imageStyle == undefined ? styles.iconDistance : imageStyle]} />
         </TouchableOpacity>
       )}
     </View>
