@@ -1,9 +1,10 @@
-import {useFocusEffect} from '@react-navigation/native';
-import React, {useCallback, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import { useFocusEffect } from '@react-navigation/native';
+import React, { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
+  ImageBackground,
   Platform,
   SafeAreaView,
   StyleSheet,
@@ -15,8 +16,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {MyAppBar} from '../../components/MyAppBar';
+import { useSelector } from 'react-redux';
+import { MyAppBar } from '../../components/MyAppBar';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_12,
@@ -24,12 +25,12 @@ import {
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 
-export function ImpactLoadingScreen({navigation}) {
+export function ImpactLoadingScreen({ navigation }) {
   const [isLoading, setLoading] = useState(false);
   const [viewHeight, setViewHeight] = useState(0);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -49,10 +50,11 @@ export function ImpactLoadingScreen({navigation}) {
               source={require('../../resources/img/image_yellow_bg_border.png')}
               style={styles.mainContainer}
             />
-            <View
+            <ImageBackground
+              source={require('../../../../assets/images/MaskGroup.png')}
               style={styles.mainInnerCon}
               onLayout={event => {
-                var {x, y, width, height} = event.nativeEvent.layout;
+                var { x, y, width, height } = event.nativeEvent.layout;
                 console.log('height', height);
                 setViewHeight(height);
               }}>
@@ -60,7 +62,7 @@ export function ImpactLoadingScreen({navigation}) {
                 <Text
                   style={[
                     styles.textHeadStyle,
-                    {marginTop: Platform.OS === 'ios' ? hp('1%') : hp('5%')},
+                    { marginTop: Platform.OS === 'ios' ? hp('1%') : hp('5%') },
                   ]}>
                   {t('ImpactScreen.venus')}
                 </Text>
@@ -75,20 +77,20 @@ export function ImpactLoadingScreen({navigation}) {
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,
-                    {color: theme.BUTTON_TEXT_COLOR},
+                    { color: theme.BUTTON_TEXT_COLOR },
                   ]}>
                   {t('ImpactScreen.getStarted')}
                 </Text>
               </TouchableOpacity>
-              <View style={[styles.lowerView, {top: viewHeight}]}></View>
-            </View>
+              <View style={[styles.lowerView, { top: viewHeight }]}></View>
+            </ImageBackground>
           </View>
           <View style={styles.loadingContainer}>
             <Image
               source={require('../../resources/img/ic-logo-1.png')}
               style={styles.loadingImageStyle}
             />
-            <View style={{marginTop: hp('1%')}}>
+            <View style={{ marginTop: hp('1%') }}>
               <Text style={styles.impactLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
@@ -137,7 +139,7 @@ const getStyles = theme =>
       padding: hp('2%'),
       alignSelf: 'center',
     },
-    whiteTextStyle: {color: theme.WHITE, marginHorizontal: wp('1%')},
+    whiteTextStyle: { color: theme.WHITE, marginHorizontal: wp('1%') },
     linearGradientContainer: {
       padding: wp('3%'),
       alignItems: 'center',
@@ -177,7 +179,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: Platform.OS === 'ios' ? hp('68%') : hp('75%'),
+      top: Platform.OS === 'ios' ? hp('65%') : hp('73%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',

@@ -1,9 +1,10 @@
-import {useFocusEffect} from '@react-navigation/native';
-import React, {useCallback, useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import { useFocusEffect } from '@react-navigation/native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
+  ImageBackground,
   Platform,
   SafeAreaView,
   StyleSheet,
@@ -15,8 +16,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {MyAppBar} from '../../components/MyAppBar';
+import { useSelector } from 'react-redux';
+import { MyAppBar } from '../../components/MyAppBar';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_10,
@@ -26,12 +27,12 @@ import {
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 
-export function EarthLoadingScreen({navigation}) {
+export function EarthLoadingScreen({ navigation }) {
   const [isLoading, setLoading] = useState(false);
   const [viewHeight, setViewHeight] = useState(0);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -51,10 +52,11 @@ export function EarthLoadingScreen({navigation}) {
               source={require('../../resources/img/image_blue_bg_border.png')}
               style={styles.mainContainer}
             />
-            <View
+            <ImageBackground
+              source={require('../../../../assets/images/MaskGroup.png')}
               style={styles.mainInnerCon}
               onLayout={event => {
-                var {x, y, width, height} = event.nativeEvent.layout;
+                var { x, y, width, height } = event.nativeEvent.layout;
                 console.log('height', height);
                 setViewHeight(height);
               }}>
@@ -64,7 +66,10 @@ export function EarthLoadingScreen({navigation}) {
                 </Text>
 
                 <Text
-                  style={[styles.textMessageHeadStyle, {marginTop: hp('2%')}]}>
+                  style={[
+                    styles.textMessageHeadStyle,
+                    { marginTop: hp('2%') },
+                  ]}>
                   {t('EarthScreen.esgProfile')}
                 </Text>
 
@@ -94,20 +99,20 @@ export function EarthLoadingScreen({navigation}) {
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,
-                    {color: theme.PRIMARY_TEXT_COLOR},
+                    { color: theme.PRIMARY_TEXT_COLOR },
                   ]}>
                   {t('ImpactScreen.getStarted')}
                 </Text>
               </TouchableOpacity>
-            </View>
-            <View style={[styles.lowerView, {top: viewHeight}]}></View>
+            </ImageBackground>
+            <View style={[styles.lowerView, { top: viewHeight }]}></View>
           </View>
           <View style={styles.loadingContainer}>
             <Image
               source={require('../../resources/img/ic-logo-1.png')}
               style={styles.loadinImageStyle}
             />
-            <View style={{marginTop: hp('1%')}}>
+            <View style={{ marginTop: hp('1%') }}>
               <Text style={styles.earthLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
@@ -156,7 +161,7 @@ const getStyles = theme =>
       padding: hp('2%'),
       alignSelf: 'center',
     },
-    whiteTextStyle: {color: theme.WHITE, marginHorizontal: wp('1%')},
+    whiteTextStyle: { color: theme.WHITE, marginHorizontal: wp('1%') },
     linearGradientContainer: {
       padding: wp('3%'),
       alignItems: 'center',
@@ -282,7 +287,7 @@ const getStyles = theme =>
     lowerView: {
       height: 20,
       backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
-      width: '80%',
+      width: '75%',
       alignSelf: 'center',
       borderBottomLeftRadius: 12,
       borderBottomRightRadius: 12,
