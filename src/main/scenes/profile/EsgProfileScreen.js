@@ -23,7 +23,10 @@ import {
   insertESGProfileAnswer,
 } from '../../database/DatabaseConfig';
 import { RadioButtonWithTextNew } from '../../model/RadioButtons';
-import { FONT_SIZE_SMALL, FONT_SIZE_SMALL_15 } from 'resources/styles/typography';
+import {
+  FONT_SIZE_SMALL,
+  FONT_SIZE_SMALL_15,
+} from 'resources/styles/typography';
 import {
   questionFourOptions,
   questionOneOptions,
@@ -100,9 +103,9 @@ export function EsgProfileScreen({ navigation }) {
     if (questionTwoPoints != null && questionFourPoints != null) {
       setOverallPoints(
         questionOnePoints +
-        questionTwoPoints +
-        questionThreePoints +
-        questionFourPoints,
+          questionTwoPoints +
+          questionThreePoints +
+          questionFourPoints,
       );
     }
   }, [
@@ -300,7 +303,9 @@ export function EsgProfileScreen({ navigation }) {
 
   const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
     let updatedState = list.map(it =>
-      it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
+      it.id === item.id
+        ? { ...it, selected: true }
+        : { ...it, selected: false },
     );
     setList(updatedState);
     setPoints(item.points);
@@ -347,9 +352,75 @@ export function EsgProfileScreen({ navigation }) {
   const renderItem = ({ item }) => {
     return (
       <View style={styles.questionsContainer} key={`${item}`}>
-        {renderTitle(item)}
         <ScrollView key={generateKey(`scroll${item}`)}>
-          <View key={generateKey(`scrollView${item}`)} style={styles.modalContainer}>{renderOptionsList(item)}</View>
+          <View style={styles.subContainer}>
+            <Text style={styles.whiteTextStyle}>
+              {t('Profile.ESG.sustainability_profile')}
+            </Text>
+            <View style={styles.stepperContainer}>
+              <StepIndicator
+                customStyles={customStyles}
+                // labels={labels}
+                renderStepIndicator={renderStepIndicator}
+                currentPosition={stepperCurrentIndex}
+                direction="horizontal"
+                stepCount={listArray.length}
+              />
+            </View>
+          </View>
+
+          {renderTitle(item)}
+          <View
+            key={generateKey(`scrollView${item}`)}
+            style={styles.modalContainer}>
+            {renderOptionsList(item)}
+          </View>
+          <View style={styles.buttonContainer}>
+            {stepperCurrentIndex === 0 ? (
+              <View
+                style={[
+                  styles.nextButtonViewStyle,
+                  { backgroundColor: 'translucent' },
+                ]}
+              />
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex - 1);
+                }}
+                style={styles.backButtonViewStyle}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.ESG.backBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            {stepperCurrentIndex === listArray.length - 1 ? (
+              <TouchableOpacity
+                onPress={() => {
+                  var portfolioList = calculatePortfolio(overallPoints);
+                  scrollFlatListToPosition(0);
+                  navigation.navigate('EarthScreen', {
+                    esgScore: overallPoints,
+                    portfolioList: portfolioList,
+                  });
+                }}
+                style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.ESG.saveBTN')}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex + 1);
+                }}
+                style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.ESG.nextBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
         </ScrollView>
       </View>
     );
@@ -359,7 +430,8 @@ export function EsgProfileScreen({ navigation }) {
     switch (optionsItem) {
       case 1:
         return questionOneOptionsList.map((item, index) => (
-          <View key={generateKey(`renderOptions1${item}${optionsItem}${index}`)}>
+          <View
+            key={generateKey(`renderOptions1${item}${optionsItem}${index}`)}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               id={`${optionsItem}${item.id}`}
@@ -383,7 +455,8 @@ export function EsgProfileScreen({ navigation }) {
 
       case 2:
         return questionTwoOptionsList.map((item, index) => (
-          <View key={generateKey(`renderOptions2${item}${optionsItem}${index}`)}>
+          <View
+            key={generateKey(`renderOptions2${item}${optionsItem}${index}`)}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               id={`${optionsItem}${item.id}`}
@@ -404,7 +477,8 @@ export function EsgProfileScreen({ navigation }) {
         ));
       case 3:
         return questionThreeOptionsList.map((item, index) => (
-          <View key={generateKey(`renderOptions3${item}${optionsItem}${index}`)}>
+          <View
+            key={generateKey(`renderOptions3${item}${optionsItem}${index}`)}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               id={`${optionsItem}${item.id}`}
@@ -441,7 +515,8 @@ export function EsgProfileScreen({ navigation }) {
         ));
       case 4:
         return questionFourOptionsList.map((item, index) => (
-          <View key={generateKey(`renderOptions4${item}${optionsItem}${index}`)}>
+          <View
+            key={generateKey(`renderOptions4${item}${optionsItem}${index}`)}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               id={`${optionsItem}${item.id}`}
@@ -468,7 +543,13 @@ export function EsgProfileScreen({ navigation }) {
   const renderTitle = item => {
     const key = `Profile.ESG.Question${item}.q`;
 
-    return <Text key={generateKey(`renderTitle${item}`)} style={styles.questionTextStyle}>{t(key)}</Text>;
+    return (
+      <Text
+        key={generateKey(`renderTitle${item}`)}
+        style={styles.questionTextStyle}>
+        {t(key)}
+      </Text>
+    );
   };
 
   const onViewableItemsChanged = useRef(({ viewableItems, changed }) => {
@@ -515,22 +596,6 @@ export function EsgProfileScreen({ navigation }) {
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
         <View>
-          <View style={styles.subContainer}>
-            <Text style={styles.whiteTextStyle}>
-              {t('Profile.ESG.sustainability_profile')}
-            </Text>
-            <View style={styles.stepperContainer}>
-              <StepIndicator
-                customStyles={customStyles}
-                // labels={labels}
-                renderStepIndicator={renderStepIndicator}
-                currentPosition={stepperCurrentIndex}
-                direction="horizontal"
-                stepCount={listArray.length}
-              />
-            </View>
-          </View>
-
           <FlatList
             ref={flatListRef}
             style={styles.flatListStyle}
@@ -544,52 +609,6 @@ export function EsgProfileScreen({ navigation }) {
             data={listArray}
             renderItem={renderItem}
           />
-        </View>
-        <View style={styles.buttonContainer}>
-          {stepperCurrentIndex === 0 ? (
-            <View
-              style={[
-                styles.nextButtonViewStyle,
-                { backgroundColor: 'translucent' },
-              ]}
-            />
-          ) : (
-            <TouchableOpacity
-              onPress={() => {
-                scrollFlatListToPosition(stepperCurrentIndex - 1);
-              }}
-              style={styles.backButtonViewStyle}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.ESG.backBTN')}
-              </Text>
-            </TouchableOpacity>
-          )}
-          {stepperCurrentIndex === listArray.length - 1 ? (
-            <TouchableOpacity
-              onPress={() => {
-                var portfolioList = calculatePortfolio(overallPoints);
-                scrollFlatListToPosition(0);
-                navigation.navigate('EarthScreen', {
-                  esgScore: overallPoints,
-                  portfolioList: portfolioList,
-                });
-              }}
-              style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.ESG.saveBTN')}
-              </Text>
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity
-              onPress={() => {
-                scrollFlatListToPosition(stepperCurrentIndex + 1);
-              }}
-              style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
-              <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.ESG.nextBTN')}
-              </Text>
-            </TouchableOpacity>
-          )}
         </View>
       </View>
     </SafeAreaView>
@@ -666,16 +685,14 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonContainer: {
-      position: 'absolute',
-      bottom: 0,
       flexDirection: 'row',
       width: wp('95%'),
       alignSelf: 'center',
     },
     flatListStyle: {
-      height: hp('65%'),
       marginHorizontal: wp('2%'),
-      paddingBottom: hp('2%'),
+      paddingBottom: hp('10%'),
+      flexGrow:1,
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),
