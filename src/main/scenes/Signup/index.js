@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   SafeAreaView,
   Text,
@@ -15,6 +15,18 @@ import { useSelector } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
 import { BLACK } from "resources/styles/colours";
+// import PhoneInput from "react-native-phone-number-input";
+// import Icon from 'react-native-vector-icons/dist/FontAwesome'
+import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal'
+import {
+  FONT_SIZE_STANDARD,
+  FONT_SIZE_STANDARD_LARGE,
+  FONT_SIZE_LARGE,
+  FONT_SIZE_LOGO,
+  FONT_SIZE_SMALL,
+  FONT_WEIGHT_REGULAR,
+} from 'resources/styles/typography';
+import { FONT_SIZE_SMALL_10, FONT_SIZE_SMALL_12, FONT_SIZE_SMALL_13, FONT_SIZE_SMALL_15 } from "../../resources/styles/typography";
 
 export function Signup({ navigation }) {
   const [fname, setFName] = useState("");
@@ -26,10 +38,13 @@ export function Signup({ navigation }) {
   const [confirmPass, setConfirmPass] = useState("");
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
+  const [formattedText, setFormattedText] = useState(false);
+  const [pickr, setPickr] = useState({ "callingCode": ["49"], "cca2": "DE", "currency": ["EUR"], "flag": "flag-de", "name": "Germany", "region": "Europe", "subregion": "Western Europe" });
   const [isPasswordValid, setIsPasswordValid] = useState(false);
+  // const phoneInput = useRef(null);
+  const phonenos = /^\+?([0-9]{2})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
   const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const { t } = useTranslation();
@@ -56,6 +71,9 @@ export function Signup({ navigation }) {
       return false;
     } else if (createPassword !== confirmPass) {
       blanktoast.show("Password must match with confirm password", 1000);
+      return false;
+    } else if (!formattedText) {
+      blanktoast.show("Enter a valid phone number", 2000);
       return false;
     } else if (!isPasswordValid) {
       blanktoast.show("Choose strong password with minimum length of 8 characters containing 1 special character, 1 capital letter and a combination of alphanumeric characters.", 3000);
@@ -158,6 +176,12 @@ export function Signup({ navigation }) {
             ? require("resources/img/eye-close-active-pink.png")
             : require("resources/img/eye-close-active.png");
 
+  const countryPickerTheme = {
+    ...DARK_THEME,
+    onBackgroundTextColor: theme.ORANGE,
+    fontSize: FONT_SIZE_SMALL_15,
+  };
+
   return (
     <View style={styles.safeArea}>
       <ImageBackground
@@ -217,11 +241,31 @@ export function Signup({ navigation }) {
                 autoCapitalize="none"
               />
             </View>
-            <View style={styles.inputFieldContainer}>
+            <View style={[styles.inputFieldContainer, styles.secondContainer]}>
+              <CountryPicker 
+                theme={countryPickerTheme}
+                withCallingCode={true}
+                withCallingCodeButton={true}
+                withFilter={true}
+                withFlag={false}
+                withFlagButton={false}
+                countryCode={pickr.cca2}
+                containerButtonStyle={[
+                  styles.countryPickerButtonStyle,
+                  phoneNo == "" ?
+                    styles.countryNotSelected
+                    : styles.countrySelected
+                ]}
+                translation='eng'
+                onSelect={(data) => { setPickr(data) }} />
               <Inputfield
-                style={styles.inputStyle}
+                imageStyle={styles.imageStyle}
+                style={[styles.inputStyle, styles.phoneInput]}
                 value={phoneNo}
-                onChangeText={(val) => setPhoneNo(val)}
+                onChangeText={(val) => {
+                  setPhoneNo(val);
+                  setFormattedText(phonenos.test(val))
+                }}
                 labelText={t("Register.PhonePlaceholder")}
                 activeIcon={phoneActiveIcon}
                 inActiveIcon={require("resources/img/phone-inactive.png")}
