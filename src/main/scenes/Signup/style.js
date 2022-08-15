@@ -9,20 +9,18 @@ import {
 } from "resources/styles/typography";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 
-export const getStyles = (theme,themeColor) =>
+export const getStyles = (theme, themeColor) =>
   StyleSheet.create({
     safeArea: {
       flex: 1,
     },
     logoImageContainer: {
-      marginTop:hp('2%')
+      marginTop: hp('2%')
     },
     inputStyle: {
       borderBottomWidth: 0.6,
       borderColor: theme.PRIMARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO,
-      paddingRight: wp("20%"),
-      //paddingLeft: Platform.OS === "ios" ? wp("1%") : wp('1%'),
       paddingBottom: Platform.OS === "ios" ? 5 : 3,
       color: themeColor,
     },
@@ -67,4 +65,51 @@ export const getStyles = (theme,themeColor) =>
       width: wp("20%"),
       height: wp("20%"),
     },
+    noTextContainerStyle: {
+      backgroundColor: 'black',
+      borderBottomColor: theme.SECONDARY_BACKGROUND_COLOR,
+      borderBottomWidth: 1
+    },
+    textContainerStyle: {
+      backgroundColor: 'black',
+      borderColor: themeColor,
+      borderBottomWidth: 1
+    },
+    codeTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_BORDER_COLOR
+    },
+    containerStyle: {
+      width: wp('90%')
+    },
+    textInputProps: {
+      placeholderTextColor: theme.PRIMARY_BORDER_COLOR
+    },
+    textInputStyle: {
+      color: themeColor,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    countryPickerButtonStyle: {
+      top: wp('8%'),
+      width: wp('12%'),
+      paddingBottom: wp('1.2%')
+    },
+    countrySelected: {
+      borderBottomColor: theme.ORANGE,
+      borderBottomWidth: 0.5
+    },
+    countryNotSelected: {
+      borderBottomColor: theme.PRIMARY_BORDER_COLOR,
+      borderBottomWidth: 0.5
+    },
+    secondContainer: {
+      flexDirection: 'row',
+    },
+    phoneInput: {
+      width: wp('78%'),
+      paddingLeft: wp('3%')
+    },
+    imageStyle: {
+      left: wp('71%')
+    }
   });
