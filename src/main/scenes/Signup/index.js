@@ -18,6 +18,15 @@ import { BLACK } from "resources/styles/colours";
 // import PhoneInput from "react-native-phone-number-input";
 // import Icon from 'react-native-vector-icons/dist/FontAwesome'
 import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal'
+import {
+  FONT_SIZE_STANDARD,
+  FONT_SIZE_STANDARD_LARGE,
+  FONT_SIZE_LARGE,
+  FONT_SIZE_LOGO,
+  FONT_SIZE_SMALL,
+  FONT_WEIGHT_REGULAR,
+} from 'resources/styles/typography';
+import { FONT_SIZE_SMALL_10, FONT_SIZE_SMALL_12, FONT_SIZE_SMALL_13, FONT_SIZE_SMALL_15 } from "../../resources/styles/typography";
 
 export function Signup({ navigation }) {
   const [fname, setFName] = useState("");
@@ -167,6 +176,12 @@ export function Signup({ navigation }) {
             ? require("resources/img/eye-close-active-pink.png")
             : require("resources/img/eye-close-active.png");
 
+  const countryPickerTheme = {
+    ...DARK_THEME,
+    onBackgroundTextColor: theme.ORANGE,
+    fontSize: FONT_SIZE_SMALL_15,
+  };
+
   return (
     <View style={styles.safeArea}>
       <ImageBackground
@@ -227,35 +242,14 @@ export function Signup({ navigation }) {
               />
             </View>
             <View style={[styles.inputFieldContainer, styles.secondContainer]}>
-              {/* <PhoneInput
-                ref={phoneInput}
-                defaultValue={phoneNo}
-                defaultCode="DE"
-                layout="second"
-                onChangeFormattedText={(text) => {
-                  setPhoneNo(text);
-                  setFormattedText(phoneInput.current.isValidNumber(text))
-                }}
-                containerStyle={styles.containerStyle}
-                textInputProps={[styles.textInputProps, selectionColor="green"]}
-                textContainerStyle={phoneNo  == "" ? styles.noTextContainerStyle : styles.textContainerStyle}
-                flagButtonStyle={phoneNo  == "" ? styles.noTextContainerStyle : styles.textContainerStyle}
-                codeTextStyle={phoneNo  == "" ? styles.codeTextStyle : styles.textInputStyle}
-                textInputStyle={styles.textInputStyle}
-                countryPickerButtonStyle={styles.countryPickerButtonStyle}
-                withShadow
-                withDarkTheme
-                renderDropdownImage={
-                  <Icon name="angle-down"
-                    size={20}
-                    color={styles.codeTextStyle?.color}
-                  />
-                }
-              /> */}
-              <CountryPicker theme={DARK_THEME}
-                withFilter={true}
-                countryCode={pickr.cca2}
+              <CountryPicker 
+                theme={countryPickerTheme}
                 withCallingCode={true}
+                withCallingCodeButton={true}
+                withFilter={true}
+                withFlag={false}
+                withFlagButton={false}
+                countryCode={pickr.cca2}
                 containerButtonStyle={[
                   styles.countryPickerButtonStyle,
                   phoneNo == "" ?
