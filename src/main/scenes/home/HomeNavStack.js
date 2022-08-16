@@ -6,7 +6,7 @@ import { HomeScreen } from "./Home/HomeScreen";
 import { useTranslation } from "react-i18next";
 import { HomeWelcome } from "./HomeWelcome";
 import { Channel } from "./Channel";
-import VideoStream from "./VideoStream";
+import { VideoStream } from "./VideoStream";
 
 const HomeStack = createStackNavigator();
 
