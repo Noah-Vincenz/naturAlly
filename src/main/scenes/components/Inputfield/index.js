@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Image,
@@ -32,11 +32,14 @@ const Inputfield = ({
   onFocusdata,
   borderColorProp,
   autoCapitalize,
-  imageStyle
+  imageStyle,
+  isPhoneInput,
+  isFocused
 }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const dispatchTheme = useDispatch();
+  const [isThisPhoneInput, setIsThisPhoneInput] = useState(false)
   const [focusInput, setFocusInput] = useState(false);
   const [blurInput, setBlurInput] = useState(true);
   const handleFocus = () => {
@@ -48,9 +51,20 @@ const Inputfield = ({
     setBlurInput(true);
   };
 
+  useEffect(() => {
+    if (isPhoneInput) {
+      setIsThisPhoneInput(true)
+    }
+  }, [isPhoneInput])
+
+  useEffect(()=>{
+    if (isPhoneInput) {
+      return isFocused(focusInput)  
+    }
+  }, [focusInput])
   const labelTextStyleOne = {
     position: "absolute",
-    left: wp("0.75%"),
+    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-7%') : wp("0.75%"),
     top: value || focusInput ? 0 : 25,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -59,7 +73,7 @@ const Inputfield = ({
   };
   const labelTextStyleTwo = {
     position: "relative",
-    left: wp("1%"),
+    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-7%') : wp("1%"),
     top: value || focusInput ? 10 : 28,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -100,7 +114,7 @@ const Inputfield = ({
       />
       {focusInput || value ? (
         <TouchableOpacity onPress={onIconPress ? onIconPress : null}>
-          <Image source={activeIcon} style={[styles.icon, imageStyle == undefined ? styles.iconDistance : imageStyle ]} />
+          <Image source={activeIcon} style={[styles.icon, imageStyle == undefined ? styles.iconDistance : imageStyle]} />
         </TouchableOpacity>
       ) : (
         <TouchableOpacity>

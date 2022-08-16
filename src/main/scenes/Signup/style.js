@@ -90,9 +90,9 @@ export const getStyles = (theme, themeColor) =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     countryPickerButtonStyle: {
-      top: wp('8%'),
-      width: wp('12%'),
-      paddingBottom: wp('1.2%')
+      width: 30,
+      // right: wp('1%'),
+      borderBottomWidth: 1
     },
     countrySelected: {
       borderBottomColor: theme.ORANGE,
@@ -106,7 +106,7 @@ export const getStyles = (theme, themeColor) =>
       flexDirection: 'row',
     },
     phoneInput: {
-      width: wp('78%'),
+      width: wp('81%'),
       paddingLeft: wp('3%')
     },
     imageStyle: {
