@@ -8,6 +8,9 @@ import {
   ImageBackground,
   ScrollView,
 } from "react-native";
+import {
+  widthPercentageToDP as wp,
+} from "react-native-responsive-screen";
 import Toast, { DURATION } from "react-native-easy-toast";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTranslation } from "react-i18next";
@@ -39,17 +42,23 @@ export function Signup({ navigation }) {
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
   const [formattedText, setFormattedText] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const [pickr, setPickr] = useState({ "callingCode": ["49"], "cca2": "DE", "currency": ["EUR"], "flag": "flag-de", "name": "Germany", "region": "Europe", "subregion": "Western Europe" });
   const [isPasswordValid, setIsPasswordValid] = useState(false);
   // const phoneInput = useRef(null);
-  const phonenos = /^\+?([0-9]{2})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
+  const phonenos = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
   const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const { t } = useTranslation();
   const styles = getStyles(theme, themeColor);
-
+  const pickerStyle = {
+    top: isFocused ? wp('6%') : wp('4.4%'),
+  }
+  const inpuTopStyle = {
+    top: isFocused ? wp('1.7%') : 0,
+  }
   const handleSignUp = () => {
     if (fname === "") {
       blanktoast.show("First name cannot be empty", 1000);
@@ -245,27 +254,30 @@ export function Signup({ navigation }) {
               <CountryPicker 
                 theme={countryPickerTheme}
                 withCallingCode={true}
-                withCallingCodeButton={true}
+                // withCallingCodeButton={true}
                 withFilter={true}
-                withFlag={false}
-                withFlagButton={false}
+                withFlag={true}
+                withFlagButton={true}
                 countryCode={pickr.cca2}
                 containerButtonStyle={[
                   styles.countryPickerButtonStyle,
+                  pickerStyle,
                   phoneNo == "" ?
                     styles.countryNotSelected
                     : styles.countrySelected
                 ]}
                 translation='eng'
-                onSelect={(data) => { setPickr(data) }} />
+                onSelect={(data) => { setPickr(data);console.log('qwertyu',data.callingCode[0]); }} />
               <Inputfield
+                isPhoneInput={true}
                 imageStyle={styles.imageStyle}
-                style={[styles.inputStyle, styles.phoneInput]}
+                style={[styles.inputStyle, styles.phoneInput,inpuTopStyle]}
                 value={phoneNo}
                 onChangeText={(val) => {
-                  setPhoneNo(val);
-                  setFormattedText(phonenos.test(val))
+                  setPhoneNo('+'+pickr.callingCode[0]+val);
+                  setFormattedText(phonenos.test('+'+pickr.callingCode[0]+val))
                 }}
+                isFocused={(val) => { setIsFocused(val)}}
                 labelText={t("Register.PhonePlaceholder")}
                 activeIcon={phoneActiveIcon}
                 inActiveIcon={require("resources/img/phone-inactive.png")}
@@ -278,11 +290,11 @@ export function Signup({ navigation }) {
                 value={createPassword}
                 onChangeText={(val) => {
                   setCreatePassword(val)
-                  let validPass  = strongRegex.test(val)
+                  let validPass = strongRegex.test(val)
                   if (validPass) {
                     setIsPasswordValid(true)
                   }
-                  else{
+                  else {
                     setIsPasswordValid(false)
                   }
                 }}
