@@ -48,6 +48,7 @@ export const VideoComponentIOS = ({ navigation }) => {
     const [videoPlayPause, setVideoPlayPause] = useState(true)
     const styles = getStyles(theme);
     const player = useRef('')
+    const [duration, setDuration] = useState(0.1)
     const [disableFocus1, setDisableFocus1] = useState(false)
     const [fullScreen, setFullScreen] = useState(false)
     const [orientationType, setOrientation] = useState('PORTRAIT')
@@ -67,22 +68,18 @@ export const VideoComponentIOS = ({ navigation }) => {
             }
         }, 5000);
     }
-    const childBtn = () => {
-        alert('hello')
+    getTime = t => {
+        const digit = n => n < 10 ? `0${n}` : `${n}`;
+        // const t = Math.round(time);
+        const sec = digit(Math.floor(t % 60));
+        const min = digit(Math.floor((t / 60) % 60));
+        const hr = digit(Math.floor((t / 3600) % 60));
+        return hr + ':' + min + ':' + sec; // this will convert sec to timer string
+        // 33 -> 00:00:33
+        // this is done here
+        // ok now the theme is good to look
     }
-    const childBtn1 = () => {
-        alert('qwerty')
-
-        player.play
-    }
-    // useEffect(()=>{
-    //     if (fullScreen === true) {
-    //         setTimeout(() => {
-
-    //             setFullScreen(false)
-    //         }, 2000);
-    //     }
-    // },[fullScreen])
+    const load = ({ duration }) => setDuration(duration)
 
     const fullScreenFunc = () => {
         Orientation.getOrientation((err, orientation) => {
@@ -151,6 +148,7 @@ export const VideoComponentIOS = ({ navigation }) => {
                     accessible={true}
                     onError={videoError}
                     fullscreen={fullScreen}
+                    onLoad={load}
                     resizeMode="cover"
                     fullscreenOrientation="landscape"
                 />
@@ -265,13 +263,7 @@ const getStyles = (theme) =>
             padding: wp('3%')
         },
         backgroundVideo: {
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            bottom: 0,
-            right: 0,
-            height:'100%',
-            width: '100%',
+            ...StyleSheet.absoluteFill
         },
         fadingContainer: {
             paddingVertical: 5,

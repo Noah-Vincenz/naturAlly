@@ -15,7 +15,7 @@ export const HomeNavStack = ({ route, navigation }) => {
 
   return (
     <HomeStack.Navigator
-      initialRouteName="Welcome"
+      initialRouteName="VideoStream"
     >
       <HomeStack.Screen
         name="Welcome"
