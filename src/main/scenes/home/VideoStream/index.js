@@ -43,7 +43,7 @@ import VideoComponentAndroid, { VideoComponentIOS } from "../VideoComponent/";
 
 
 
-export const VideoStream = ({ navigation }) => {
+export const VideoStream = (props,{ navigation }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const { t } = useTranslation();
   const [videoPlayPause, setVideoPlayPause] = useState(true)
@@ -101,6 +101,8 @@ export const VideoStream = ({ navigation }) => {
     <View style={styles.SafeArea}>
       {Platform.OS == 'android' ?
         <VideoComponentAndroid
+        props={props}
+        orientationCheck={(val)=>setOrientation(val)}
         />
         :
         <VideoComponentIOS />

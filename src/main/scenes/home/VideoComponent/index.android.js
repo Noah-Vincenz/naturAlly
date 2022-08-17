@@ -91,15 +91,27 @@ export default class VideoComponentAndroid extends React.Component {
             this.overlayTimer = setTimeout(() => this.setState({ overlay: false }), 3000);
         })
     }
-
+    orientationCheck = () => {
+        const { fullscreen } = this.state;
+        if (fullscreen) {
+            return 'LANDSCAPE'
+        }
+        else {
+            return 'PORTRAIT'
+        }
+    }
     fullscreen = () => {
         const { fullscreen } = this.state;
         if (fullscreen) {
             Orientation.lockToPortrait();
+            this.setState({ fullscreen: false });
         } else {
             Orientation.lockToLandscape();
+            this.setState({ fullscreen: true });
+            this.props.props.navigation.getParent()?.setOptions({ tabBarStyle: { display: "none" }, headerShown: false });
+            this.props.props.navigation.setOptions({ headerShown: false });
+            return () => this.props.props.navigation.getParent()?.setOptions({ tabBarStyle: undefined, headerShown: false });
         }
-        this.setState({ fullscreen: !fullscreen });
     }
 
 
@@ -116,6 +128,7 @@ export default class VideoComponentAndroid extends React.Component {
                         style={{ ...StyleSheet.absoluteFill }}
                         resizeMode='cover'
                         onLoad={this.load}
+                        // orientationCheck={this.chckOrientation}
                         onProgress={this.progress}
                     // onVideoEnd={this.onEndVideo}
                     />
@@ -129,7 +142,9 @@ export default class VideoComponentAndroid extends React.Component {
                                 <View style={style.sliderCont}>
                                     <View style={style.timer}>
                                         <Text style={{ color: 'white' }}>{this.getTime(currentTime)}</Text>
-                                        <Text style={{ color: 'white' }}>{this.getTime(duration)}   <Icon onPress={this.fullscreen} name={fullscreen ? 'compress' : 'expand'} style={{ fontSize: 15 }} /></Text>
+                                        <Text style={{ color: 'white' }}>{this.getTime(duration)}
+                                            <Icon onPress={this.fullscreen} name={fullscreen ? 'compress' : 'expand'} style={{ fontSize: 15 }} />
+                                        </Text>
                                     </View>
                                     <Slider
                                         // we want to add some param here
@@ -181,10 +196,14 @@ const style = StyleSheet.create({
         justifyContent: 'space-between',
         paddingHorizontal: 5
     },
-    video: { width, height: width * .6, backgroundColor: 'black' },
+    video: { width, height: width * 0.8, backgroundColor: 'black' },
     fullscreenVideo: {
         backgroundColor: 'black',
-        ...StyleSheet.absoluteFill,
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        bottom: 0,
+        right: 0,
         elevation: 1
     }
 });
