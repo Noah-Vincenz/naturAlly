@@ -36,7 +36,7 @@ export const DarkTheme = {
 
   PRIMARY_BACKGROUND_COLOR: DARK_BACKGROUND,
   SECONDARY_BACKGROUND_COLOR: GREY_EXTRA_DARK, //used for Header,Menus,
-  TERTIARY_BACKGROUND_COLOR:GREY_EXTRA_DARK_1,
+  TERTIARY_BACKGROUND_COLOR: GREY_EXTRA_DARK_1,
 
   // RADIO_BUTTON_BACKGROUND_COLOR: GREY_EXTRA_LIGHT,//TODO REVIEW
   RADIO_BUTTON_BACKGROUND_COLOR: LIGHT_BLACK,
@@ -49,8 +49,8 @@ export const DarkTheme = {
   TERTIARY_TEXT_COLOR: GREY_DARK, //used for Placeholders, Buttons
   TEXT_COLOR_FOR_YELLOW_BUTTON: GREY_EXTRA_DARK_1, //yellow is the only colour where the close to white text colour does not work
   TERTIARY_BUTTON_COLOR: GREY_MEDIUM, //used for Placeholders, Buttons
-  PRIMARY_BORDER_COLOR:GREY_DARK, //used for visible Borders,Lines
-  SECONDARY_BORDER_COLOR:GREY_MEDIUM, //used for more visible Borders,Lines
+  PRIMARY_BORDER_COLOR: GREY_DARK, //used for visible Borders,Lines
+  SECONDARY_BORDER_COLOR: GREY_MEDIUM, //used for more visible Borders,Lines
 
   PRIMARY_TEXT_COLOR: WHITE_DARK, //used for all normal Texts,
   SECONDARY_TEXT_COLOR: GREY_MEDIUM,//used for less importend text like Remarks,
@@ -68,7 +68,7 @@ export const DarkTheme = {
 
   MENU_ITEM_COLOR_SELECTED: ORANGE_RISK_UNSELECTED, //used for Menu items when focused
   GREEN_MERCURY: "#68AA6D",
-  GREEN_URANUS : "#458A7B",
+  GREEN_URANUS: "#458A7B",
   YELLOW_VENUS: "#FFF34E",
   YELLOW_SATURN: "#F7BD58",
   BLUE_EARTH: "#5EBAFC",
@@ -83,7 +83,8 @@ export const DarkTheme = {
   SECONDARY_BLUE: "#5DA0BF",
   PRIMARY_RED: "#EA718B",
   DARK_GRADIENT: [DARK_GRADIENT1, DARK_GRADIENT2, DARK_GRADIENT3],
-  PINK: PINK
+  PINK: PINK,
+  DARK_GRADIENT_1: [GRAY_BLACK ,LIGHT_BLACK]
 };
 
 export const LightTheme = {
@@ -94,7 +95,7 @@ export const LightTheme = {
 
   PRIMARY_BACKGROUND_COLOR: WHITE, //used for all Major Backgrounds
   SECONDARY_BACKGROUND_COLOR: GREY_LIGHT, //used for Header,Menus,
-  TERTIARY_BACKGROUND_COLOR:GREY_LIGHT_NORMAL_1,
+  TERTIARY_BACKGROUND_COLOR: GREY_LIGHT_NORMAL_1,
 
   // RADIO_BUTTON_BACKGROUND_COLOR: GREY_EXTRA_LIGHT,//TODO REVIEW
   RADIO_BUTTON_BACKGROUND_COLOR: LIGHT_BLACK,
@@ -103,7 +104,7 @@ export const LightTheme = {
 
   PRIMARY_BORDER_COLOR: GREY_MEDIUM, //used for visible Borders,Lines
   SECONDARY_BORDER_COLOR: GREEN_DARK, //used for more visible Borders,Lines
-  
+
   PRIMARY_TEXT_COLOR: DARK_BACKGROUND, //used for all normal Texts,
   SECONDARY_TEXT_COLOR: GREY_DARK, //used for less importend text like Remarks,
   TERTIARY_TEXT_COLOR: GREY_MEDIUM, //used for Placeholders, Buttons
@@ -136,5 +137,6 @@ export const LightTheme = {
   SECONDARY_BLUE: "#5DA0BF",
   PRIMARY_RED: "#EA718B",
   DARK_GRADIENT: [WHITE, WHITE, WHITE],
-  PINK: PINK
+  PINK: PINK,
+  DARK_GRADIENT_1: [WHITE, WHITE]
 };

@@ -29,12 +29,12 @@ jobs:
       - name: Print Start        
         run: echo 'Starting pipeline' 
       - name: Install Node Dependencies
-        run: npm install
+        run: yarn install
       - name: Print Installation Finished  
         run: echo 'Successfully installed node dependencies'
       # TODO: to be re-enabled once tests are fixed
       # - name: Run Tests 
-      #   run: npm test
+      #   run: yarn test
       - name: Print End   
         run: |
           echo Tests were succesfully run
