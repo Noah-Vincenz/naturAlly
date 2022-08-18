@@ -3,10 +3,15 @@ import {createStackNavigator} from '@react-navigation/stack';
 import {Alert, StatusBar} from 'react-native';
 import {MyContext} from './src/main/util/Context';
 
-import { getAsyncStorage, setAsyncStorage } from "./src/main/util/StorageHelper.js";
-import { removeAsyncStorage } from "./src/main/util/StorageHelper";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getAsyncStorage, setAsyncStorage, removeAsyncStorage } from "./src/main/util/StorageHelper.js";
+
+import { reducer, initialState } from "./src/main/reducer.js";
 
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
+import { BanksApiUtils } from "./src/util/BanksApiUtils.js";
+import { joinPath, base_url, login } from "./src/util/BanksApiUtils";
+
 import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
 
@@ -15,6 +20,18 @@ import { switchTheme } from "./src/main/util/theme/ThemeAction";
 import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
 import MainNavigator from "./src/main/MainNav/MainNavigator";
 import { signInUser, signOutManagement, notLoading, signOutUser } from "./src/main/util/userReducerAction/userAction";
+import { Screens } from "src/scenes/Screens.js";
+import { ScreensTabNavigator, MyDrawer } from "./src/main/scenes/Screens";
+import {
+  setCustomTextInput,
+  setCustomText,
+  setCustomTouchableOpacity,
+  setCustomScrollView,
+  setCustomActivityIndicator,
+  setCustomView,
+} from "react-native-global-props";
+import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics'
+import TouchID from "react-native-touch-id";
 
 const Stack = createStackNavigator();
 const moment = require('moment');
