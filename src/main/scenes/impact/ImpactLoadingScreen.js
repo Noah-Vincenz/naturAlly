@@ -214,7 +214,7 @@ const getStyles = theme =>
       elevation: 10,
     },
     mainInnerCon: {
-      width: wp('90%'),
+      width: wp('100%'),
       alignSelf: 'center',
       position: 'absolute',
       elevation: 10,
