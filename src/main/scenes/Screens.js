@@ -1,195 +1,127 @@
-import React, { useEffect, useState, useContext } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View, Button, Image, TouchableOpacity } from 'react-native';
-import { Icon } from 'react-native-elements'
-import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStackNavigator } from '@react-navigation/stack';
-import { AddAccountScreen } from 'src/scenes/finances/AddAccountScreen.js';
-import { AddCategoryScreen } from 'src/scenes/goals/AddCategoryScreen.js';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getAsyncStorage } from '../util/StorageHelper';
-import { GREEN_MINT, GREEN_TARGETS, GREY_LIGHT } from 'resources/styles/colours';
-import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD } from 'resources/styles/typography';
-import { PayScreen } from './finances/PayScreen.js';
-import { StackActions } from '@react-navigation/native';
-import { DocsScreen } from './docs/DocsScreen';
-import { LeftHeader, RightHeader } from 'sections/Headers.js'
-import { AccountsScreen } from './finances/AccountsScreen';
-import { MyContext } from '../util/Context';
-import { Ionicons } from '@expo/vector-icons';
-import { FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
-import { TransactionDetailsScreen } from './finances/TransactionDetailsScreen';
-import { BLACK, GREY_DARK, GREY_EXTRA_LIGHT, GREY_MEDIUM, NEON_TURQUOISE, ORANGE_RISK, ORANGE_RISK_DARK, WHITE, WHITE_DARK } from '../resources/styles/colours';
-import { createDrawerNavigator, DrawerContentScrollView, DrawerItemList, DrawerItem } from '@react-navigation/drawer';
-import IOSIcon from "react-native-vector-icons/Ionicons";
-import { ProfileScreen } from './profile/ProfileScreen';
-import { HomeNavStack } from './home/HomeNavStack';
-import { FinancesNavStack } from './finances/navigators/FinancesNavStack';
-import { ImpactNavStack } from './impact/navigators/ImpactNavStack';
-import { ImpactScreen } from './impact/ImpactScreen';
-import { DocsNavStack } from './docs/navigators/DocsNavStack';
-import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
-import { PreferenceNavStack } from './preferences/PreferenceNavStack';
+import {
+  createDrawerNavigator,
+  DrawerContentScrollView,
+  DrawerItem,
+  DrawerItemList,
+} from '@react-navigation/drawer';
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
+import React, { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSelector,useDispatch } from 'react-redux';
-import {widthPercentageToDP as wp, heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily'
-import { GREY_NORMAL,BLUE,GREY_EXTRA_DARK,GREY_EXTRA_DARK_1,BLUE_DARK,PRIMARY_ORANGE_DARK,GREEN_DARK,YELLOW, BLUE_MEDIUM,PINK  } from 'resources/styles/colours';
+import { Image, StyleSheet, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import { MyContext } from '../util/Context';
+import { DocsNavStack } from './docs/navigators/DocsNavStack';
+import { ESGEarthNavStack } from './esgprofile/navigators/ESGEarthNavStack';
+import { FinancesNavStack } from './finances/navigators/FinancesNavStack';
+import { GoalsNavStack } from './goals/navigators/GoalsNavStack';
+import { HomeNavStack } from './home/HomeNavStack';
+import { CompleteRiskProfilingScreen } from './impact/CompleteRiskProfilingScreen';
+import {
+  ImpactNavStack,
+  RiskNavStack,
+} from './impact/navigators/ImpactNavStack';
+import { PreferenceNavStack } from './preferences/PreferenceNavStack';
+import { EsgProfileScreen } from './profile/EsgProfileScreen';
+import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
+import { RiskProfilingScreen } from './profile/RiskProfilingScreen';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
 
-
+// Tab navigator for all screens
 export function ScreensTabNavigator() {
   return (
     <Tab.Navigator
-    initialRouteName="Home"
-    screenOptions={{
-      tabBarStyle: {
-        backgroundColor: '#272727',
-        height: Platform.OS === "ios" ? hp("15%") : hp("12%"),
-      },
-    }}
-  >
-    <Tab.Screen
-      name="HomeScreen"
-      options={{
+      initialRouteName="Home1"
+      screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarLabel: ({ focused }) => {
-          return (
-            <View>
-              <Text
-                style={[
-                  styles.labelText,
-                  [
-                    focused
-                      ? { color: PRIMARY_ORANGE_DARK }
-                      : { color: GREY_NORMAL },
-                  ],
-                ]}
-              >
-                Home
-              </Text>
-            </View>
-          );
+        tabBarLabel: () => {
+          return null;
         },
-        tabBarIcon: ({ color, focused }) =>
-          focused ? (
-            <Image
-              source={require("resources/img/home-active.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ) : (
-            <Image
-              source={require("resources/img/home-inactive.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ),
-      }}
-      component={HomeNavStack}
-    />
-
-    <Tab.Screen
-      name="Finances"
-      options={{
-        headerShown: false,
-        tabBarLabel: ({ focused }) => {
-          return (
-            <View>
-              <Text
-                style={[
-                  styles.labelText,
-                  [
-                    focused
-                      ? { color: GREEN_DARK }
-                      : { color: GREY_NORMAL },
-                  ],
-                ]}
-              >
-                Finances
-              </Text>
-            </View>
-          );
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName;
+          if (route.name == 'Home1') {
+            iconName = focused
+              ? require('resources/img/home-dark.png')
+              : require('resources/img/home-dark-gr.png');
+          } else if (route.name == 'Finances') {
+            iconName = focused
+              ? require('resources/img/finances-dark.png')
+              : require('resources/img/finances-dark-gr.png');
+          } else if (route.name == 'ImpactLoadingScreen1') {
+            iconName = focused
+              ? require('resources/img/impact-dark.png')
+              : require('resources/img/impact-dark-gr.png');
+          } else if (route.name == 'Goals') {
+            iconName = focused
+              ? require('resources/img/goals-dark.png')
+              : require('resources/img/goals-dark-gr.png');
+          } else if (route.name == 'Docs') {
+            iconName = focused
+              ? require('resources/img/docs-dark.png')
+              : require('resources/img/docs-dark-gr.png');
+          }
+          return <Image source={iconName} style={styles.tabIconImg} />;
         },
-        tabBarIcon: ({ color, focused }) =>
-          focused ? (
-            <Image
-              source={require("resources/img/finances-active.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ) : (
-            <Image
-              source={require("resources/img/finances-inactive.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ),
-      }}
-      component={FinancesNavStack}
-    />
-
-
-    <Tab.Screen
-      name="Impact"
-      options={{
-        headerShown: false,
-        tabBarLabel: ({ focused }) => {
-          return (
-            <View>
-              <Text
-                style={[
-                  styles.labelText,
-                  [
-                    focused
-                      ? { color: BLUE }
-                      : { color: GREY_NORMAL },
-                  ],
-                ]}
-              >
-                Impact
-              </Text>
-            </View>
-          );
-        },
-        tabBarIcon: ({ color, focused }) =>
-          focused ? (
-            <Image
-              source={require("resources/img/impact-active.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ) : (
-            <Image
-              source={require("resources/img/impact-inactive.png")}
-              color={color}
-              style={styles.ICON_IMG}
-            />
-          ),
-      }}
-      component={ImpactNavStack}
-    />
-
-    
-  </Tab.Navigator>
-  )
+      })}>
+      <Tab.Screen name="Home1" component={HomeNavStack} />
+      <Tab.Screen name="Finances" component={FinancesNavStack} />
+      <Tab.Screen
+        name="ImpactLoadingScreen1"
+        component={ImpactNavStack}
+        options={({ route }) => ({
+          tabBarStyle: (route => isTabBarVisible(route))(route),
+        })}
+      />
+      <Tab.Screen name="Goals" component={GoalsNavStack} />
+      {/* <Tab.Screen name="Docs" component={DocsNavStack} /> */}
+      <Tab.Screen
+        name="Docs"
+        component={ESGEarthNavStack}
+        options={({ route }) => ({
+          tabBarStyle: (route => isTabBarVisible(route))(route),
+        })}
+      />
+    </Tab.Navigator>
+  );
 }
 
+const isTabBarVisible = route => {
+  const routeName = getFocusedRouteNameFromRoute(route) ?? route.name;
+  if (
+    routeName === 'ImpactLoadingScreen' ||
+    routeName === 'EarthLoadingScreen' ||
+    routeName === 'Docs'
+  ) {
+    return { display: 'none' };
+  }
+  return;
+};
+
 export function MyDrawer() {
-  const {signOut} = useContext(MyContext);
-  const {t} = useTranslation();
+  const { signOut } = useContext(MyContext);
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
+
   return (
-    <Drawer.Navigator 
-    
-      initialRouteName="Management" 
+    <Drawer.Navigator
+      initialRouteName="Management"
       // openByDefault
       // drawerType={'back'} // or 'permanent' -- back pushes outer contents to side
       // drawerStyle={{width: '75%'}}
       overlayColor="transparent"
       drawerContent={props => {
+        const { state, ...rest } = props;
+        const excludeNames = [
+          'RiskProfilingScreen',
+          'CompleteRiskProfilingScreen',
+          'EsgProfileScreen1',
+        ];
+        const newState = { ...state };
+        newState.routes = newState.routes.filter(
+          item => excludeNames.indexOf(item.name) === -1,
+        );
         return (
           <DrawerContentScrollView {...props} contentContainerStyle={{flex:1}}>
             <View style={styles.logoView}>
@@ -205,7 +137,8 @@ export function MyDrawer() {
                 />
               )}
             </View>
-            <DrawerItemList {...props} />
+            {/* <DrawerItemList {...props} /> */}
+            <DrawerItemList state={newState} {...rest} />
             <DrawerItem label="Watchlist" />
             <DrawerItem label="Discover" />
             <DrawerItem label="Groups" />
@@ -217,7 +150,7 @@ export function MyDrawer() {
         );
       }}>
       <Drawer.Screen
-        name="Profile"
+        name="Profile1"
         component={ProfileNavStack}
         options={{
           headerShown: false,
@@ -227,8 +160,18 @@ export function MyDrawer() {
       <Drawer.Screen
         name="Management"
         component={ScreensTabNavigator}
-        options={{drawerLabel: t('Drawer.Management')}}
+        options={{ drawerLabel: t('Drawer.Management') }}
       />
+
+      <Drawer.Screen
+        name="RiskProfilingScreen"
+        component={RiskProfilingScreen}
+      />
+      <Drawer.Screen
+        name="CompleteRiskProfilingScreen"
+        component={CompleteRiskProfilingScreen}
+      />
+      <Drawer.Screen name="EsgProfileScreen1" component={EsgProfileScreen} />
       <Drawer.Screen name="Preferences" component={PreferenceNavStack} />
     </Drawer.Navigator>
   );
@@ -254,18 +197,4 @@ const styles = StyleSheet.create({
     flex: 1,
     resizeMode: 'contain',
   },
-  ICON_IMG: {
-    width: wp("10%"),
-    height: wp("10%"),
-  },
-  labelText: {
-    position: "relative",
-    top: -hp("1.5%"),
-    fontFamily:FONT_FAMILY_NETTO_PRO
-  },
-  labelTextDot: {
-    textAlign: "center",
-    fontSize: FONT_SIZE_SMALL,
-    fontWeight:'bold'
-  },
-})
+});

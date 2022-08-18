@@ -5,6 +5,8 @@ export const OPTIONS_SCHEMA = 'OptionsSchema';
 export const CATEGORIES_SCHEMA = 'CategoriesSchema';
 export const PROFILE_ANSWERS_SCHEMA = 'ProfileAnswersSchema';
 export const RISK_PROFILE_ANSWERS_SCHEMA = 'RiskProfileAnswersSchema';
+export const COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA =
+  'CompleteRiskProfileAnswersSchema';
 export const ESG_PROFILE_ANSWERS_SCHEMA = 'ESGProfileAnswersSchema';
 
 class RiskProfileAnswerSchema extends Realm.Object {}
@@ -15,6 +17,21 @@ RiskProfileAnswerSchema = {
     questionNumber: 'int?',
     optionId: 'int?',
     optionName: 'string?',
+    points: 'int?',
+  },
+  primaryKey: 'id',
+};
+
+class CompleteRiskProfileAnswerSchema extends Realm.Object {}
+CompleteRiskProfileAnswerSchema = {
+  name: COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA,
+  properties: {
+    id: 'int',
+    questionNumber: 'int?',
+    optionId: 'int?',
+    optionName: 'string?',
+    type: 'string?',
+    value: 'int?',
     points: 'int?',
   },
   primaryKey: 'id',
@@ -52,6 +69,7 @@ let realm = new Realm({
     RiskProfileAnswerSchema,
     ESGProfileAnswerSchema,
     ProfileAnswerSchema,
+    CompleteRiskProfileAnswerSchema,
   ],
   schemaVersion: 4,
 });
@@ -159,6 +177,31 @@ let getAllProfileAnswer = () => {
   return realm.objects(PROFILE_ANSWERS_SCHEMA);
 };
 
+// Add a complete Risk Profile Answers using parameters
+let insertCompleteRiskProfileAnswer = data => {
+  realm.write(() => {
+    const res = realm.create(
+      COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA,
+      {
+        id: data.id,
+        questionNumber: data.questionNumber,
+        optionId: data.optionId,
+        optionName: data.optionName,
+        points: data.points,
+        type: data.type,
+        value: data.value,
+      },
+      Realm.UpdateMode.Modified,
+    );
+    return res;
+  });
+};
+
+// Return all Risk Profile Answers
+let getAllCompleteRiskProfileAnswer = () => {
+  return realm.objects(COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA);
+};
+
 export default realm;
 
 // Export other functions so other files can access it
@@ -172,4 +215,6 @@ export {
   fetchESGAnswerFromQuestionNumber,
   insertProfileAnswer,
   getAllProfileAnswer,
+  insertCompleteRiskProfileAnswer,
+  getAllCompleteRiskProfileAnswer,
 };
