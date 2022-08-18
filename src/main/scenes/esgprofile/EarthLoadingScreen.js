@@ -31,7 +31,6 @@ import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 
 export function EarthLoadingScreen({ navigation }) {
   const [isLoading, setLoading] = useState(false);
-  const [viewHeight, setViewHeight] = useState(0);
   const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -53,13 +52,8 @@ export function EarthLoadingScreen({ navigation }) {
               style={styles.mainContainer}
             />
             <ImageBackground
-              source={require('../../../../assets/images/MaskGroup.png')}
-              style={styles.mainInnerCon}
-              onLayout={event => {
-                var { x, y, width, height } = event.nativeEvent.layout;
-                console.log('height', height);
-                setViewHeight(height);
-              }}>
+              source={require('../../resources/img/square.png')}
+              style={styles.mainInnerCon}>
               <View style={styles.textMsgContainer}>
                 <Text style={styles.textHeadStyle}>
                   {t('EarthScreen.earth')}
@@ -68,7 +62,7 @@ export function EarthLoadingScreen({ navigation }) {
                 <Text
                   style={[
                     styles.textMessageHeadStyle,
-                    { marginTop: hp('2%') },
+                    {marginTop: hp('2%')},
                   ]}>
                   {t('EarthScreen.esgProfile')}
                 </Text>
@@ -92,7 +86,6 @@ export function EarthLoadingScreen({ navigation }) {
                 <Text style={styles.textMessageHeadStyle}>
                   {t('EarthScreen.personalMsg')}
                 </Text>
-              </View>
               <TouchableOpacity
                 style={[styles.assessButtonViewStyle]}
                 onPress={() => navigation.navigate('EarthScreen')}>
@@ -104,8 +97,8 @@ export function EarthLoadingScreen({ navigation }) {
                   {t('ImpactScreen.getStarted')}
                 </Text>
               </TouchableOpacity>
+              </View>
             </ImageBackground>
-            <View style={[styles.lowerView, { top: viewHeight }]}></View>
           </View>
           <View style={styles.loadingContainer}>
             <Image
@@ -201,7 +194,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: Platform.OS === 'android' ? hp('75%') : hp('70%'),
+      top: Platform.OS === 'android' ? hp('78%') : hp('70%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
@@ -234,8 +227,8 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textMsgContainer: {
-      marginTop: hp('10%'),
-      marginHorizontal: wp('5%'),
+      marginTop: Platform.OS === 'ios' ? hp('11%') : hp('14%'),
+      marginHorizontal: wp('8%'),
     },
     mainContainer: {
       width: wp('25%'),
@@ -254,16 +247,15 @@ const getStyles = theme =>
       elevation: 10,
     },
     mainInnerCon: {
-      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('90%'),
-      borderRadius: 10,
       alignSelf: 'center',
       position: 'absolute',
       elevation: 10,
       zIndex: 1,
+      paddingBottom: Platform.OS === 'ios' ? hp('4%') : hp('6%'),
     },
     mainTopCont: {
-      marginTop: hp('8%'),
+      marginTop: hp('7%'),
     },
     assessButtonViewStyle: {
       width: wp('53%'),
@@ -278,6 +270,8 @@ const getStyles = theme =>
     headerTextStyle: {
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: theme.PRIMARY_TEXT_COLOR,
+      textAlign: 'center',
+      paddingLeft: wp('7%'),
     },
     earthLoadingStyle: {
       color: theme.TERTIARY_TEXT_COLOR,
