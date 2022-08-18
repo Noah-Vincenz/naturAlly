@@ -23,6 +23,7 @@ import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 
 // create a component
 export function OptimiseProfileScreen({route, navigation}) {
@@ -56,9 +57,9 @@ export function OptimiseProfileScreen({route, navigation}) {
             {t('Profile.OptimiseProfile.benefitFromAttractiveText')}
           </Text>
           <TouchableOpacity
-            style={styles.communityTextStyle}
+            style={styles.completeProfileButtonViewStyle}
             onPress={() => setShareModalVisible(!isShareModalVisible)}>
-            <Text style={styles.orangeTextStyle}>
+            <Text style={styles.completeProfileButtonTextStyle}>
               {t('Profile.OptimiseProfile.strengthenText')}
             </Text>
           </TouchableOpacity>
@@ -176,12 +177,14 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
 
     optimiseProfileTextStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
       textAlign: 'center',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     orangeTextStyle: {
       color: theme.ORANGE,
@@ -200,6 +203,7 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     modalView: {
       width: wp('100%'),
@@ -227,26 +231,29 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('1.8%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     copyLinkContainer: {
       width: wp('92%'),
-      height: hp('5%'),
+      height: hp('7%'),
       marginVertical: hp('1%'),
       padding: wp('1%'),
       borderColor: theme.PRIMARY_BORDER_COLOR,
       borderRadius: 10,
       borderWidth: wp('0.2%'),
       flexDirection: 'row',
+      alignItems: 'center',
     },
     copyLinkTextStyle: {
       alignSelf: 'center',
       flex: 1,
       paddingHorizontal: wp('1%'),
       color: theme.PRIMARY_BORDER_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     copyIconStyle: {
-      width: wp('8%'),
-      height: wp('8%'),
+      width: wp('7%'),
+      height: wp('7%'),
       alignSelf: 'center',
     },
     socialContainer: {
