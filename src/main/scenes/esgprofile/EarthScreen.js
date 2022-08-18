@@ -251,7 +251,9 @@ export function EarthScreen({route, navigation}) {
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
-              onPress={() => navigation.navigate('EsgProfileScreen')}>
+              activeOpacity={1}
+              disabled={true}
+              onPress={() => {}}>
               <Text style={styles.investmentButtonTextStyle}>
                 {t('EarthScreen.CompleteSustainabilityProfile')}
               </Text>

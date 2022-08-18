@@ -1,6 +1,6 @@
-import { useFocusEffect } from '@react-navigation/native';
-import React, { useCallback, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import {useFocusEffect} from '@react-navigation/native';
+import React, {useCallback, useState} from 'react';
+import {useTranslation} from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
@@ -16,8 +16,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import { useSelector } from 'react-redux';
-import { MyAppBar } from '../../components/MyAppBar';
+import {useSelector} from 'react-redux';
+import {MyAppBar} from '../../components/MyAppBar';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_12,
@@ -25,12 +25,11 @@ import {
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
-export function ImpactLoadingScreen({ navigation }) {
+export function ImpactLoadingScreen({navigation}) {
   const [isLoading, setLoading] = useState(false);
-  const [viewHeight, setViewHeight] = useState(0);
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -51,18 +50,13 @@ export function ImpactLoadingScreen({ navigation }) {
               style={styles.mainContainer}
             />
             <ImageBackground
-              source={require('../../../../assets/images/MaskGroup.png')}
-              style={styles.mainInnerCon}
-              onLayout={event => {
-                var { x, y, width, height } = event.nativeEvent.layout;
-                console.log('height', height);
-                setViewHeight(height);
-              }}>
+              source={require('../../resources/img/square.png')}
+              style={[styles.mainInnerCon]}>
               <View style={styles.textMsgContainer}>
                 <Text
                   style={[
                     styles.textHeadStyle,
-                    { marginTop: Platform.OS === 'ios' ? hp('1%') : hp('5%') },
+                    {marginTop: Platform.OS === 'ios' ? hp('1%') : hp('5%')},
                   ]}>
                   {t('ImpactScreen.venus')}
                 </Text>
@@ -70,19 +64,18 @@ export function ImpactLoadingScreen({ navigation }) {
                 <Text style={styles.textMessageStyle}>
                   {t('ImpactScreen.message')}
                 </Text>
+                <TouchableOpacity
+                  style={[styles.assessButtonViewStyle]}
+                  onPress={() => navigation.navigate('ImpactScreen')}>
+                  <Text
+                    style={[
+                      styles.investmentButtonTextStyle,
+                      {color: theme.BUTTON_TEXT_COLOR},
+                    ]}>
+                    {t('ImpactScreen.getStarted')}
+                  </Text>
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                style={[styles.assessButtonViewStyle]}
-                onPress={() => navigation.navigate('ImpactScreen')}>
-                <Text
-                  style={[
-                    styles.investmentButtonTextStyle,
-                    { color: theme.BUTTON_TEXT_COLOR },
-                  ]}>
-                  {t('ImpactScreen.getStarted')}
-                </Text>
-              </TouchableOpacity>
-              <View style={[styles.lowerView, { top: viewHeight }]}></View>
             </ImageBackground>
           </View>
           <View style={styles.loadingContainer}>
@@ -90,7 +83,7 @@ export function ImpactLoadingScreen({ navigation }) {
               source={require('../../resources/img/ic-logo-1.png')}
               style={styles.loadingImageStyle}
             />
-            <View style={{ marginTop: hp('1%') }}>
+            <View style={{marginTop: hp('1%')}}>
               <Text style={styles.impactLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
@@ -139,7 +132,7 @@ const getStyles = theme =>
       padding: hp('2%'),
       alignSelf: 'center',
     },
-    whiteTextStyle: { color: theme.WHITE, marginHorizontal: wp('1%') },
+    whiteTextStyle: {color: theme.WHITE, marginHorizontal: wp('1%')},
     linearGradientContainer: {
       padding: wp('3%'),
       alignItems: 'center',
@@ -201,8 +194,8 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textMsgContainer: {
-      marginTop: hp('7%'),
-      marginHorizontal: wp('5%'),
+      marginTop: Platform.OS === 'ios' ? hp('11%') : hp('8%'),
+      marginHorizontal: wp('8%'),
     },
     mainContainer: {
       width: wp('25%'),
@@ -221,16 +214,15 @@ const getStyles = theme =>
       elevation: 10,
     },
     mainInnerCon: {
-      backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
       width: wp('90%'),
-      borderRadius: 10,
       alignSelf: 'center',
       position: 'absolute',
       elevation: 10,
       zIndex: 1,
+      paddingBottom: Platform.OS === 'ios' ? hp('4%') : hp('6%'),
     },
     mainTopCont: {
-      marginTop: hp('6%'),
+      marginTop: hp('5%'),
     },
     assessButtonViewStyle: {
       width: wp('53%'),
@@ -245,6 +237,8 @@ const getStyles = theme =>
     headerTextStyle: {
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: theme.PRIMARY_TEXT_COLOR,
+      textAlign: 'center',
+      paddingLeft: wp('7%'),
     },
     impactLoadingStyle: {
       color: theme.TERTIARY_TEXT_COLOR,
