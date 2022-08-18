@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { HomeWelcome } from "./HomeWelcome";
 import { Channel } from "./Channel";
 import { VideoStream } from "./VideoStream";
+import { EventsNavigation } from "./EventsNavigation/EventsNavigation";
 
 const HomeStack = createStackNavigator();
 
@@ -15,7 +16,7 @@ export const HomeNavStack = ({ route, navigation }) => {
 
   return (
     <HomeStack.Navigator
-      initialRouteName="VideoStream"
+      initialRouteName="Welcome"
     >
       <HomeStack.Screen
         name="Welcome"
@@ -60,6 +61,22 @@ export const HomeNavStack = ({ route, navigation }) => {
       <HomeStack.Screen
         name="VideoStream"
         component={VideoStream}
+        options={{
+          headerLeft: (props) => <LeftHeaderBackIcon {...props} showDrawer={true} navigation={navigation} />,
+          headerRight: RightHeader,
+          headerStyle: {
+            shadowColor: 'transparent',
+            elevation: 0,
+          },
+          headerTitleStyle: {
+            fontSize: FONT_SIZE_STANDARD_SMALL,
+            alignSelf: 'center'
+          }
+        }}
+      />
+      <HomeStack.Screen
+        name="EventsNavigation"
+        component={EventsNavigation}
         options={{
           headerLeft: (props) => <LeftHeaderBackIcon {...props} showDrawer={true} navigation={navigation} />,
           headerRight: RightHeader,

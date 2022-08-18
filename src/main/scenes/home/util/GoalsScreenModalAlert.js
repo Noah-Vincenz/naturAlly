@@ -31,7 +31,6 @@ export function OpenModal({ navigation, modalAlertEnabled, setModalAlertEnabled,
 }
 export function OpenModalTwoButton({ navigation, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen, modalText, buttonColor, buttonColor1, headerText, source }) {
     const { t } = useTranslation();
-    console.log('asdf',buttonColor);
     return (
         <TwoButtonAlertModalSupporter
             buttonColor={buttonColor}
