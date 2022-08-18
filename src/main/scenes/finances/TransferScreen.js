@@ -51,7 +51,7 @@ import {
   WHITE_DARK,
 } from '../../resources/styles/colours';
 
-var PickerItem = Picker.Item;
+// var PickerItem = Picker.Item;
 
 // for redirect
 const useMount = func => useEffect(() => func(), []);

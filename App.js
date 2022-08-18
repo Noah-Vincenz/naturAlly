@@ -3,26 +3,18 @@ import {createStackNavigator} from '@react-navigation/stack';
 import {Alert, StatusBar} from 'react-native';
 import {MyContext} from './src/main/util/Context';
 
-import {
-  getAsyncStorage,
-  setAsyncStorage,
-} from './src/main/util/StorageHelper.js';
-import {removeAsyncStorage} from './src/main/util/StorageHelper';
+import { getAsyncStorage, setAsyncStorage } from "./src/main/util/StorageHelper.js";
+import { removeAsyncStorage } from "./src/main/util/StorageHelper";
 
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
 import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
 
-import {useSelector, useDispatch} from 'react-redux';
-import {switchTheme} from './src/main/util/theme/ThemeAction';
-import {LightTheme, DarkTheme} from './src/main/util/theme/Themes';
-import MainNavigator from './src/main/MainNav/MainNavigator';
-import {
-  signInUser,
-  signOutManagement,
-  notLoading,
-  signOutUser,
-} from './src/main/util/userReducerAction/userAction';
+import { useSelector, useDispatch } from "react-redux";
+import { switchTheme } from "./src/main/util/theme/ThemeAction";
+import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
+import MainNavigator from "./src/main/MainNav/MainNavigator";
+import { signInUser, signOutManagement, notLoading, signOutUser } from "./src/main/util/userReducerAction/userAction";
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -36,7 +28,47 @@ export default App = () => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const userData = useSelector(state => state.userReducer.userToken);
   const dispatchTheme = useDispatch();
+  const rnBiometrics = new ReactNativeBiometrics({ allowDeviceCredentials: true })
 
+
+  const androidBiometric = async () => {
+    //android
+    const { available, biometryType } = await rnBiometrics.isSensorAvailable()
+    rnBiometrics.createKeys()
+      .then((resultObject) => {
+        const { publicKey } = resultObject
+        // console.log(publicKey)
+        //   sendPublicKeyToServer(publicKey)
+      })
+    if (available && biometryType === BiometryTypes.TouchID || available && biometryType === BiometryTypes.FaceID) {
+      return;
+    } else if (available && biometryType === BiometryTypes.Biometrics) {
+      dispatch(getBiometrictype(BiometryTypes.Biometrics))
+    }
+  }
+  const optionalConfigObject = {
+    title: 'Authentication', // Android
+    imageColor: '#c4c4c4', // Android
+    imageErrorColor: '#ff0000', // Android
+    sensorDescription: '', // Android
+    sensorErrorDescription: 'Failed', // Android
+    cancelText: 'Cancel', // Android
+    fallbackLabel: 'Show Passcode', // iOS (if empty, then label is hidden)
+    unifiedErrors: true, // use unified error messages (default false)
+    passcodeFallback: true, // iOS - allows the device to fall back to using the passcode, if faceid/touch is not available. this does not mean that if touchid/faceid fails the first few times it will revert to passcode, rather that if the former are not enrolled, then it will use the passcode.
+  };
+  const iosBiometric = () => {
+    //ios
+    TouchID.isSupported(optionalConfigObject)
+      .then(biometryType => {
+        if (biometryType === 'FaceID' || biometryType === "TouchID") {
+          dispatch(getBiometrictype("FaceID"))
+        }
+      })
+      .catch(error => {
+
+      });
+  }
   //
   useEffect(() => {
     /*const loadFonts = async () => {
@@ -132,6 +164,12 @@ export default App = () => {
     //     });
     // };
     // bootstrapAsync();
+    if (Platform.OS === "android") {
+      androidBiometric()
+    }
+    else {
+      iosBiometric()
+    }
   }, []);
 
   const authContext = useMemo(
