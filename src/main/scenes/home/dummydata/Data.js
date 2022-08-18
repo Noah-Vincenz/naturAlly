@@ -82,3 +82,42 @@ export const suggestions = [
         value: 'Promotional videos'
     },
 ]
+
+export const Events = [
+    {
+        title: 'naturAlly representatives explanatory events..',
+        date:'20, Jan 2022',
+        thumbnail: require('../../../resources/img/videoImage.png'),
+        qrcode:require('../../../resources/img/QRCode.png')
+    },
+    {
+        title: 'naturAlly representatives explanatory events..',
+        date:'20, Jan 2022',
+        thumbnail: require('../../../resources/img/videoImage.png'),
+        qrcode:require('../../../resources/img/QRCode.png')
+    },
+    {
+        title: 'naturAlly representatives explanatory events..',
+        date:'20, Jan 2022',
+        thumbnail: require('../../../resources/img/videoImage.png'),
+        qrcode:require('../../../resources/img/QRCode.png')
+    },
+    {
+        title: 'naturAlly representatives explanatory events..',
+        date:'20, Jan 2022',
+        thumbnail: require('../../../resources/img/videoImage.png'),
+        qrcode:require('../../../resources/img/QRCode.png')
+    },
+    {
+        title: 'naturAlly representatives explanatory events..',
+        date:'20, Jan 2022',
+        thumbnail: require('../../../resources/img/videoImage.png'),
+        qrcode:require('../../../resources/img/QRCode.png')
+    },
+    {
+        title: 'naturAlly representatives explanatory events..',
+        date:'20, Jan 2022',
+        thumbnail: require('../../../resources/img/videoImage.png'),
+        qrcode:require('../../../resources/img/QRCode.png')
+    },
+]

@@ -28,7 +28,7 @@ export const VideoList = ({ item, onPress }) => {
     const styles = getStyles(theme);
     return (
         <View style={styles.videoListContainer}>
-            <TouchableOpacity style={styles.button1} onPress={() =>onPress()}>
+            <TouchableOpacity style={styles.button1} onPress={() => onPress()}>
                 <View>
                     <Image style={{ width: wp('45%'), height: wp('30%') }} source={item.thumbnail} />
                     <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'flex-end', alignItems: 'flex-end' }}>
@@ -79,6 +79,30 @@ export const TopicSuggestion = ({ item, selected, onPress }) => {
     )
 }
 
+export const EventsList = ({ item }) => {
+    const theme = useSelector((state) => state.ThemeReducer.theme);
+    const { t } = useTranslation();
+    const styles = getStyles(theme);
+    return (
+        <View style={styles.eventsListContainer}>
+            <View>
+                <Image style={styles.eventThumbnail} source={item.thumbnail} />
+            </View>
+            <View style={[styles.button1, styles.textQrContainer]}
+            >
+                <View style={styles.eventsTextContainer}>
+                    <Text style={styles.eventDateText}>{item.date}</Text>
+                    <Text style={styles.eventTitleText}>{item.title}</Text>
+                </View>
+                <View style={styles.eventQrImageContainer}>
+                    <Image style={styles.evnetQrImage} source={item.qrcode} />
+                </View>
+            </View>
+
+        </View>
+    )
+}
+
 const getStyles = (theme) =>
     StyleSheet.create({
         topicSuggestionContainer: {
@@ -118,5 +142,53 @@ const getStyles = (theme) =>
         button2: {
             margin: wp('2%')
         },
-        
+
+        //// EventList styling
+        eventsListContainer: {
+            marginTop: '5%',
+            width: '100%',
+            borderWidth: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+        },
+        eventThumbnail: {
+            width: wp('95%'),
+            height: wp('40%'),
+            borderTopLeftRadius: 16,
+            borderTopRightRadius: 16
+        },
+        textQrContainer: {
+            width: '95%',
+            height: wp('30%'),
+            backgroundColor: '#383838',
+            borderBottomLeftRadius: 16,
+            borderBottomRightRadius: 16
+        },
+        eventsTextContainer: {
+            width: '70%',
+            paddingLeft: 20,
+            top: 5
+        },
+        eventDateText: {
+            color: theme.SECONDARY_TEXT_COLOR,
+            fontFamily: FONT_FAMILY_NETTO_PRO,
+            fontSize: FONT_SIZE_SMALL,
+            marginTop: wp('2%'),
+            marginVertical: 10
+        },
+        eventTitleText: {
+            color: theme.PRIMARY_TEXT_COLOR,
+            fontFamily: FONT_FAMILY_NETTO_PRO,
+            fontSize: FONT_SIZE_STANDARD_SMALL
+        },
+        eventQrImageContainer: {
+            width: '30%',
+            justifyContent: 'center',
+            flexWrap: 'wrap'
+        },
+        evnetQrImage: {
+            width: '80%',
+            height: '80%',
+            resizeMode: 'contain'
+        }
     });
