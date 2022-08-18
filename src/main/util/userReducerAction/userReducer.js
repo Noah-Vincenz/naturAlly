@@ -6,7 +6,8 @@ import {
     SIGN_OUT_USER,
     LOADING,
     NOT_LOADING,
-    UPDATE_USERDATA
+    UPDATE_USERDATA,
+    BIOMETRIC_TYPE
 } from "./userAction";
 
 export const userReducer = (state = userState, action) => {
@@ -21,6 +22,11 @@ export const userReducer = (state = userState, action) => {
                 ...state,
                 userToken: action.User_data,
                 isLoading: false,
+            };
+        case BIOMETRIC_TYPE:
+            return {
+                ...state,
+                biometricType: action.biometricType,
             };
         case UPDATE_USERDATA:
             return {

@@ -687,7 +687,12 @@
     "BottomLink":"Not received a code?",
     "BottomActiveLink":"Resend"
   },
-  
+  "FaceID":{
+    "WelComeHeadingTouchID":"Set up Touch ID",
+    "WelComeHeadingFaceID":"Set up Face ID",
+    "faceIdQue":"We have detected that your device has face identification capabilities. Would you like to enable face id to make future logins faster?",
+    "touchIdQue":"We have detected that your device has touch identification capabilities. Would you like to enable touch id to make future logins faster?"
+  },
   "ColorSelection": {
     "DobPlaceholder": "Date of birth",
     "DobParagraph": "Please enter your date of birth here, the hour of birth of your system.",

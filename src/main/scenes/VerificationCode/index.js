@@ -32,7 +32,9 @@ export function VerificationCode({navigation, route}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
-  const themeColor = useSelector(state => state.ThemeReducer.color);
+  const themeColor = useSelector((state) => state.ThemeReducer.color);
+  const states = useSelector(state => state.userReducer)
+    // console.log('state', states);
   const dispatch = useDispatch();
 
   const handleSubmit = () => {
@@ -78,15 +80,18 @@ export function VerificationCode({navigation, route}) {
     console.log('qwer');
     if (forgotPass) {
       console.log('here');
-      navigation.navigate('New Password');
-    } else {
-      getAsyncStorage('User_data').then(userTokenFromStorage => {
-        console.log('/////');
-        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-          dispatch(restoreUsertoken(userTokenFromStorage));
-          navigation.navigate('Color Selection');
-        }
-      });
+      navigation.navigate("New Password")
+    }
+    else {
+      getAsyncStorage('User_data')
+        .then((userTokenFromStorage) => {
+          console.log('/////',userTokenFromStorage);
+          if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+            dispatch(restoreUsertoken(userTokenFromStorage));
+            // navigation.navigate("Color Selection")
+            navigation.navigate("Face Id")
+          }
+        });
     }
   };
   return (

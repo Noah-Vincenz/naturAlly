@@ -546,7 +546,12 @@
     "BottomLink":"Keinen Code erhalten?",
     "BottomActiveLink":"Erneut senden"
   },
-
+  "FaceID":{
+    "WelComeHeadingTouchID":"Touch ID einrichten",
+    "WelComeHeadingFaceID":"Face ID einrichten",
+    "faceIdQue":"Wir haben erkannt dass dein Gerät Face ID Funktion hat. Würdest du gerne Face ID einrichten um zukünftige Logins zu vereinfachen?",
+    "touchIdQue":"Wir haben erkannt dass dein Gerät Touch ID Funktion hat. Würdest du gerne Touch ID einrichten um zukünftige Logins zu vereinfachen?"
+  },
   "ColorSelection": {
     "DobPlaceholder": "Geburtsdatum",
     "DobParagraph": "Bitte trage hier dein Geburtsdatum ein, die Geburtsstunde deines Systems.",
