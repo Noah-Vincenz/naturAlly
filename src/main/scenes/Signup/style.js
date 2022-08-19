@@ -90,13 +90,16 @@ export const getStyles = (theme, themeColor) =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     countryPickerButtonStyle: {
-      width: 30,
-      // right: wp('1%'),
-      borderBottomWidth: 1
+      // width: 30,
+      // // right: wp('1%'),
+      // borderBottomWidth: 1,
+      top: Platform.OS === 'ios' ? wp('9.22%') : wp('6.5%'),
+      minWidth: wp('12%'),
+      paddingHorizontal: wp('1.2%')
     },
     countrySelected: {
       borderBottomColor: theme.ORANGE,
-      borderBottomWidth: 0.5
+      borderBottomWidth: 1
     },
     countryNotSelected: {
       borderBottomColor: theme.PRIMARY_BORDER_COLOR,
@@ -106,7 +109,7 @@ export const getStyles = (theme, themeColor) =>
       flexDirection: 'row',
     },
     phoneInput: {
-      width: wp('81%'),
+      width: wp('78%'),
       paddingLeft: wp('3%')
     },
     imageStyle: {

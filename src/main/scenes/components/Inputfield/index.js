@@ -45,10 +45,16 @@ const Inputfield = ({
   const handleFocus = () => {
     setFocusInput(true);
     setBlurInput(false);
+    if (isPhoneInput && isFocused) {
+      return isFocused(true)
+    }
   };
   const handleBlur = () => {
     setFocusInput(false);
     setBlurInput(true);
+    if (isFocused) {
+      return isFocused(false)
+    }
   };
 
   useEffect(() => {
@@ -56,15 +62,10 @@ const Inputfield = ({
       setIsThisPhoneInput(true)
     }
   }, [isPhoneInput])
-
-  useEffect(()=>{
-    if (isPhoneInput) {
-      return isFocused(focusInput)  
-    }
-  }, [focusInput])
+  
   const labelTextStyleOne = {
     position: "absolute",
-    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-7%') : wp("0.75%"),
+    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-13%') : wp("0.75%"),
     top: value || focusInput ? 0 : 25,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -73,7 +74,7 @@ const Inputfield = ({
   };
   const labelTextStyleTwo = {
     position: "relative",
-    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-7%') : wp("1%"),
+    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-13%') : wp("1%"),
     top: value || focusInput ? 10 : 28,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,

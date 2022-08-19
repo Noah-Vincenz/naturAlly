@@ -54,7 +54,7 @@ export function Signup({ navigation }) {
   const { t } = useTranslation();
   const styles = getStyles(theme, themeColor);
   const pickerStyle = {
-    top: isFocused ? wp('6%') : wp('4.4%'),
+    top: isFocused ? wp('6.1%') : wp('4.4%'),
   }
   const inpuTopStyle = {
     top: isFocused ? wp('1.7%') : 0,
@@ -251,33 +251,38 @@ export function Signup({ navigation }) {
               />
             </View>
             <View style={[styles.inputFieldContainer, styles.secondContainer]}>
-              <CountryPicker 
+              <CountryPicker
                 theme={countryPickerTheme}
                 withCallingCode={true}
-                // withCallingCodeButton={true}
+                withCallingCodeButton={true}
                 withFilter={true}
-                withFlag={true}
-                withFlagButton={true}
+                withFlag={false}
+                withFlagButton={false}
                 countryCode={pickr.cca2}
                 containerButtonStyle={[
                   styles.countryPickerButtonStyle,
-                  pickerStyle,
-                  phoneNo == "" ?
-                    styles.countryNotSelected
-                    : styles.countrySelected
+                  // pickerStyle,
+                  phoneNo || isFocused ?
+                    styles.countrySelected
+                    : styles.countryNotSelected
                 ]}
                 translation='eng'
-                onSelect={(data) => { setPickr(data);console.log('qwertyu',data.callingCode[0]); }} />
+                onSelect={(data) => { setPickr(data) }} />
               <Inputfield
                 isPhoneInput={true}
                 imageStyle={styles.imageStyle}
-                style={[styles.inputStyle, styles.phoneInput,inpuTopStyle]}
+                style={[styles.inputStyle, styles.phoneInput]}
                 value={phoneNo}
                 onChangeText={(val) => {
-                  setPhoneNo('+'+pickr.callingCode[0]+val);
-                  setFormattedText(phonenos.test('+'+pickr.callingCode[0]+val))
+                  if (val) {
+                    setPhoneNo('+' + pickr.callingCode[0] + val);
+                    setFormattedText(phonenos.test('+' + pickr.callingCode[0] + val))
+                  } else {
+                    setPhoneNo("");
+                    setFormattedText(false)
+                  }
                 }}
-                isFocused={(val) => { setIsFocused(val)}}
+                isFocused={(val) => { setIsFocused(val) }}
                 labelText={t("Register.PhonePlaceholder")}
                 activeIcon={phoneActiveIcon}
                 inActiveIcon={require("resources/img/phone-inactive.png")}
