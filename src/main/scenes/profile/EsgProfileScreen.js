@@ -1,5 +1,5 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   FlatList,
   SafeAreaView,
@@ -15,15 +15,18 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import {
   deleteESGProfileAnswer,
   fetchESGAnswerFromQuestionNumber,
   getAllESGProfileAnswer,
   insertESGProfileAnswer,
 } from '../../database/DatabaseConfig';
-import {RadioButtonWithTextNew} from '../../model/RadioButtons';
-import {FONT_SIZE_SMALL, FONT_SIZE_SMALL_15} from 'resources/styles/typography';
+import { RadioButtonWithTextNew } from '../../model/RadioButtons';
+import {
+  FONT_SIZE_SMALL,
+  FONT_SIZE_SMALL_15,
+} from 'resources/styles/typography';
 import {
   questionFourOptions,
   questionOneOptions,
@@ -31,10 +34,12 @@ import {
   questionTwoOptions,
   weightingsDict,
 } from './util/EsgProfilingQuestionsData';
-import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
-import {MyAppBar} from '../../components/MyAppBar';
+import { WHITE, STEPPER_GRAY } from 'resources/styles/colours';
+import { MyAppBar } from '../../components/MyAppBar';
+import { setAsyncStorage } from '../../util/StorageHelper';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 
-export function EsgProfilingScreen({navigation}) {
+export function EsgProfileScreen({ navigation }) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
   const [questionOneOptionsList, setQuestionOneOptionsList] =
     useState(questionOneOptions);
@@ -49,7 +54,7 @@ export function EsgProfilingScreen({navigation}) {
     useState(questionFourOptions);
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [overallPoints, setOverallPoints] = useState(0);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const listArray = [1, 2, 3, 4];
@@ -60,7 +65,7 @@ export function EsgProfilingScreen({navigation}) {
     separatorStrokeWidth: 2,
     currentStepStrokeWidth: 4,
     stepStrokeCurrentColor: theme.BLUE_EARTH,
-    stepStrokeWidth: 4,
+    stepStrokeWidth: 2,
     separatorStrokeFinishedWidth: 4,
     stepStrokeFinishedColor: theme.BLUE_EARTH,
     stepStrokeUnFinishedColor: STEPPER_GRAY,
@@ -147,7 +152,7 @@ export function EsgProfilingScreen({navigation}) {
     }
   };
 
-  const setupInsertData = ({questionId, item}) => {
+  const setupInsertData = ({ questionId, item }) => {
     const riskAnswerObject = {
       id: generateUpcomingId(),
       questionNumber: questionId,
@@ -213,8 +218,8 @@ export function EsgProfilingScreen({navigation}) {
   const updateOptionsState = (optionList, element) => {
     return optionList.map(it =>
       it.id === element.optionId
-        ? {...it, selected: true}
-        : {...it, selected: false},
+        ? { ...it, selected: true }
+        : { ...it, selected: false },
     );
   };
 
@@ -278,7 +283,7 @@ export function EsgProfilingScreen({navigation}) {
     }
   };
 
-  const setupInsertDataForMultiSelect = ({questionId, item, selected}) => {
+  const setupInsertDataForMultiSelect = ({ questionId, item, selected }) => {
     const riskAnswerObject = {
       id: generateUpcomingId(),
       questionNumber: questionId,
@@ -298,7 +303,9 @@ export function EsgProfilingScreen({navigation}) {
 
   const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
     let updatedState = list.map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+      it.id === item.id
+        ? { ...it, selected: true }
+        : { ...it, selected: false },
     );
     setList(updatedState);
     setPoints(item.points);
@@ -338,13 +345,82 @@ export function EsgProfilingScreen({navigation}) {
 
     return portfolioList;
   };
+  const generateKey = pre => {
+    return `${pre}_${new Date().getTime()}`;
+  };
 
-  const renderItem = ({item}) => {
+  const renderItem = ({ item }) => {
     return (
-      <View style={styles.questionsContainer}>
-        {renderTitle(item)}
-        <ScrollView>
-          <View style={styles.modalContainer}>{renderOptionsList(item)}</View>
+      <View style={styles.questionsContainer} key={`${item}`}>
+        <ScrollView key={generateKey(`scroll${item}`)}>
+          <View style={styles.subContainer}>
+            <Text style={styles.whiteTextStyle}>
+              {t('Profile.ESG.sustainability_profile')}
+            </Text>
+            <View style={styles.stepperContainer}>
+              <StepIndicator
+                customStyles={customStyles}
+                // labels={labels}
+                renderStepIndicator={renderStepIndicator}
+                currentPosition={stepperCurrentIndex}
+                direction="horizontal"
+                stepCount={listArray.length}
+              />
+            </View>
+          </View>
+
+          {renderTitle(item)}
+          <View
+            key={generateKey(`scrollView${item}`)}
+            style={styles.modalContainer}>
+            {renderOptionsList(item)}
+          </View>
+          <View style={styles.buttonContainer}>
+            {stepperCurrentIndex === 0 ? (
+              <View
+                style={[
+                  styles.nextButtonViewStyle,
+                  { backgroundColor: 'translucent' },
+                ]}
+              />
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex - 1);
+                }}
+                style={styles.backButtonViewStyle}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.ESG.backBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            {stepperCurrentIndex === listArray.length - 1 ? (
+              <TouchableOpacity
+                onPress={() => {
+                  var portfolioList = calculatePortfolio(overallPoints);
+                  scrollFlatListToPosition(0);
+                  navigation.navigate('EarthScreen', {
+                    esgScore: overallPoints,
+                    portfolioList: portfolioList,
+                  });
+                }}
+                style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.ESG.saveBTN')}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  scrollFlatListToPosition(stepperCurrentIndex + 1);
+                }}
+                style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
+                <Text style={styles.nextButtonTextStyle}>
+                  {t('Profile.ESG.nextBTN')}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
         </ScrollView>
       </View>
     );
@@ -354,7 +430,8 @@ export function EsgProfilingScreen({navigation}) {
     switch (optionsItem) {
       case 1:
         return questionOneOptionsList.map((item, index) => (
-          <View>
+          <View
+            key={generateKey(`renderOptions1${item}${optionsItem}${index}`)}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               id={`${optionsItem}${item.id}`}
@@ -378,7 +455,8 @@ export function EsgProfilingScreen({navigation}) {
 
       case 2:
         return questionTwoOptionsList.map((item, index) => (
-          <View>
+          <View
+            key={generateKey(`renderOptions2${item}${optionsItem}${index}`)}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               id={`${optionsItem}${item.id}`}
@@ -389,7 +467,7 @@ export function EsgProfilingScreen({navigation}) {
                   setQuestionTwoOptionsList,
                   setQuestionTwoPoints,
                 );
-                setupInsertData({questionId: 2, item: item});
+                setupInsertData({ questionId: 2, item: item });
               }}
               selected={item.selected}
               key={item.id}>
@@ -399,7 +477,8 @@ export function EsgProfilingScreen({navigation}) {
         ));
       case 3:
         return questionThreeOptionsList.map((item, index) => (
-          <View>
+          <View
+            key={generateKey(`renderOptions3${item}${optionsItem}${index}`)}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               id={`${optionsItem}${item.id}`}
@@ -436,7 +515,8 @@ export function EsgProfilingScreen({navigation}) {
         ));
       case 4:
         return questionFourOptionsList.map((item, index) => (
-          <View>
+          <View
+            key={generateKey(`renderOptions4${item}${optionsItem}${index}`)}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               id={`${optionsItem}${item.id}`}
@@ -447,7 +527,7 @@ export function EsgProfilingScreen({navigation}) {
                   setQuestionFourOptionsList,
                   setQuestionFourPoints,
                 );
-                setupInsertData({questionId: 4, item: item});
+                setupInsertData({ questionId: 4, item: item });
               }}
               selected={item.selected}
               key={item.id}>
@@ -463,10 +543,16 @@ export function EsgProfilingScreen({navigation}) {
   const renderTitle = item => {
     const key = `Profile.ESG.Question${item}.q`;
 
-    return <Text style={styles.questionTextStyle}>{t(key)}</Text>;
+    return (
+      <Text
+        key={generateKey(`renderTitle${item}`)}
+        style={styles.questionTextStyle}>
+        {t(key)}
+      </Text>
+    );
   };
 
-  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
+  const onViewableItemsChanged = useRef(({ viewableItems, changed }) => {
     if (changed && changed.length > 0) {
       setStepperCurrentIndex(changed[0].index);
     }
@@ -480,14 +566,14 @@ export function EsgProfilingScreen({navigation}) {
   const scrollFlatListToPosition = position => {
     setStepperCurrentIndex(position);
     if (flatListRef.current) {
-      flatListRef.current.scrollToIndex({animated: true, index: position});
+      flatListRef.current.scrollToIndex({ animated: true, index: position });
     }
   };
 
-  const getStepIndicatorIconConfig = ({position, stepStatus}) => {
+  const getStepIndicatorIconConfig = ({ position, stepStatus }) => {
     const iconConfig = {
       name: 'check',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.BLUE_EARTH,
       size: 10,
     };
 
@@ -499,95 +585,30 @@ export function EsgProfilingScreen({navigation}) {
   );
 
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.container}>
         <MyAppBar
-          imageLeftStyle={{width: wp('12%')}}
-          titleName={'Impact'}
+          imageLeftStyle={{ width: wp('12%') }}
+          titleName={t('Profile.ESG.header')}
+          titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
         <View>
-          <View style={styles.subContainer}>
-            <Text style={styles.whiteTextStyle}>
-              {t('Profile.ESG.completeYourProfileText')}
-            </Text>
-            <Text style={styles.subHeaderTextStyle}>
-              {t('Profile.ESG.educationKnowledgeExperienceText')}
-            </Text>
-            <View style={styles.stepperContainer}>
-              <StepIndicator
-                customStyles={customStyles}
-                // labels={labels}
-                renderStepIndicator={renderStepIndicator}
-                currentPosition={stepperCurrentIndex}
-                direction="horizontal"
-                stepCount={listArray.length}
-              />
-            </View>
-          </View>
-
-          <View style={styles.flatListContainer}>
-            <FlatList
-              ref={flatListRef}
-              style={styles.flatListStyle}
-              persistentScrollbar={true}
-              onViewableItemsChanged={onViewableItemsChanged.current}
-              viewabilityConfig={viewabilityConfig}
-              horizontal={true}
-              scrollEventThrottle={0}
-              pagingEnabled={true}
-              scrollEnabled={false}
-              data={listArray}
-              renderItem={renderItem}
-            />
-          </View>
-          <View style={styles.buttonContainer}>
-            {stepperCurrentIndex === 0 ? (
-              <View
-                style={[
-                  styles.nextButtonViewStyle,
-                  {backgroundColor: 'translucent'},
-                ]}
-              />
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex - 1);
-                }}
-                style={styles.backButtonViewStyle}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.ESG.backBTN')}
-                </Text>
-              </TouchableOpacity>
-            )}
-            {stepperCurrentIndex === listArray.length - 1 ? (
-              <TouchableOpacity
-                onPress={() => {
-                  var portfolioList = calculatePortfolio(overallPoints);
-                  navigation.navigate('ESG Profiling Outcome', {
-                    esgScore: overallPoints,
-                    portfolioList: portfolioList,
-                  });
-                }}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.ESG.saveBTN')}
-                </Text>
-              </TouchableOpacity>
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex + 1);
-                }}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.ESG.nextBTN')}
-                </Text>
-              </TouchableOpacity>
-            )}
-          </View>
+          <FlatList
+            ref={flatListRef}
+            style={styles.flatListStyle}
+            persistentScrollbar={false}
+            onViewableItemsChanged={onViewableItemsChanged.current}
+            viewabilityConfig={viewabilityConfig}
+            horizontal={true}
+            scrollEventThrottle={0}
+            pagingEnabled={true}
+            scrollEnabled={false}
+            data={listArray}
+            renderItem={renderItem}
+          />
         </View>
       </View>
     </SafeAreaView>
@@ -612,8 +633,9 @@ const getStyles = theme =>
     },
     whiteTextStyle: {
       color: theme.WHITE,
-      fontSize: FONT_SIZE_SMALL,
+      fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     subHeaderTextStyle: {
       color: theme.SECONDARY_TEXT_COLOR,
@@ -650,6 +672,7 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     questionsContainer: {
       width: wp('96%'),
@@ -659,6 +682,7 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.8%'),
       padding: wp('1.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     buttonContainer: {
       flexDirection: 'row',
@@ -667,12 +691,15 @@ const getStyles = theme =>
     },
     flatListStyle: {
       marginHorizontal: wp('2%'),
-    },
-    flatListContainer: {
-      height: hp('65%'),
+      paddingBottom: hp('10%'),
+      flexGrow:1,
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),
       width: wp('95%'),
+    },
+    headerTextStyle: {
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
     },
   });

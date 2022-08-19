@@ -4,6 +4,7 @@ import {ORANGE_RISK} from '../resources/styles/colours';
 import {FONT_SIZE_STANDARD_SMALL} from '../resources/styles/typography';
 import {useSelector} from 'react-redux';
 import {widthPercentageToDP} from 'react-native-responsive-screen';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
 export const RadioButtonWithText = ({onPress, selected, children}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -22,11 +23,15 @@ export const RadioButtonWithText = ({onPress, selected, children}) => {
     </View>
   );
 };
+const generateKey = pre => {
+  return `${pre}_${new Date().getTime()}`;
+};
+
 export const RadioButtonWithTextNew = ({onPress, selected, children}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
-    <View style={styles.selectionContainer}>
+    <View style={styles.selectionContainer} key={generateKey('insideView')}>
       <TouchableOpacity onPress={onPress}>
         <Image
           source={
@@ -38,9 +43,28 @@ export const RadioButtonWithTextNew = ({onPress, selected, children}) => {
         />
       </TouchableOpacity>
 
-      <Text style={styles.selectionTextStyle} onPress={onPress}>
+      <Text style={[styles.selectionTextStyle]} onPress={onPress}>
         {children}
       </Text>
+    </View>
+  );
+};
+
+export const TableRadioButtonNew = ({onPress, selected}) => {
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  return (
+    <View style={styles.tableRadioButtonContainer}>
+      <TouchableOpacity onPress={onPress}>
+        <Image
+          source={
+            selected === true
+              ? require('../resources/img/ic-radio-check.png')
+              : require('../resources/img/ic-radio-uncheck.png')
+          }
+          style={styles.radioIconStyle}
+        />
+      </TouchableOpacity>
     </View>
   );
 };
@@ -119,5 +143,6 @@ const getStyles = theme =>
       marginHorizontal: 10,
       alignSelf: 'center',
       width: widthPercentageToDP('80%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
   });

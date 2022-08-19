@@ -20,7 +20,11 @@ import {
 } from 'react-native-responsive-screen';
 import {useSelector} from 'react-redux';
 import {MyAppBar} from '../../components/MyAppBar';
-import {BALTIC_SEA, EBONY} from '../../resources/styles/colours';
+import {
+  BALTIC_SEA,
+  EBONY,
+  DARK_BACKGROUND,
+} from '../../resources/styles/colours';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_12,
@@ -28,6 +32,7 @@ import {
 } from '../../resources/styles/typography';
 import {getAsyncStorage} from '../../util/StorageHelper';
 import {getSymbolUrl} from './util/CalculationUtil';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 export function ProfileScreen({navigation}) {
   // const { investorProfile } = route.params;
@@ -214,18 +219,18 @@ export function ProfileScreen({navigation}) {
   return (
     <SafeAreaView style={{flex: 1}}>
       <View style={styles.container}>
+        <MyAppBar
+          imageLeftStyle={{marginLeft: wp('2%')}}
+          titleName={'Profile'}
+          leftImage={require('../../resources/img/ic-logo-1.png')}
+          onLeftImagePress={() => navigation.openDrawer()}
+          rightFirstImage={require('../../resources/img/ic-chat.png')}
+        />
         {isLoading ? (
           <ActivityIndicator size="large" style={styles.activityIndicator} />
         ) : (
           <ScrollView contentContainerStyle={styles.scrollContainer}>
             <View style={styles.container}>
-              <MyAppBar
-                imageLeftStyle={{marginLeft: wp('2%')}}
-                titleName={'Profile'}
-                leftImage={require('../../resources/img/ic-logo-1.png')}
-                onLeftImagePress={() => navigation.openDrawer()}
-                rightFirstImage={require('../../resources/img/ic-chat.png')}
-              />
               <View style={styles.profileTopMainContainerView}>
                 <View style={styles.topContainer}>
                   <TouchableOpacity style={styles.avatarIconViewStyle}>
@@ -236,66 +241,71 @@ export function ProfileScreen({navigation}) {
                       style={styles.profilePictureImg}
                     />
                   </TouchableOpacity>
-                  <View
-                    style={styles.counterMainViewStyle}
-                    // onPress={() => navigation.navigate('Risk Profiling')}>
-                    // onPress={() => navigation.navigate('Risk New Profiling')}
-                  >
-                    {/* onPress={() => navigation.navigate('CompleteProfileQueAnsScreen')}> */}
-                    <Text style={styles.whiteTextStyle}>
-                      {t('Profile.Risk.header')}
-                    </Text>
-                    <View style={styles.roundDotViewStyle}>
-                      <LinearGradient
-                        style={styles.linearGradientContainer}
-                        angle={180}
-                        colors={[BALTIC_SEA, EBONY]}>
-                        <Text
-                          style={[
-                            styles.countTextStyle,
-                            {
-                              position: 'absolute',
-                              alignSelf: 'center',
-                              top: 2,
-                            },
-                          ]}>
-                          {riskProfileScore}
-                        </Text>
-                      </LinearGradient>
-                    </View>
-                  </View>
-
-                  <View
-                    style={styles.counterMainViewStyle}
-                    // onPress={() => navigation.navigate('CompleteProfileQueAnsScreen')}>
-                    // onPress={() => navigation.navigate('ESG Profiling')}>
-                    // onPress={() => navigation.navigate('ESG New Profiling')}
-                  >
-                    <Text style={styles.whiteTextStyle}>
-                      {t('Profile.sustainabilityProfile')}
-                    </Text>
-
-                    <View style={styles.roundDotViewStyle}>
-                      <LinearGradient
-                        style={styles.linearGradientContainer}
-                        angle={180}
-                        colors={[BALTIC_SEA, EBONY]}>
-                        <Text
-                          style={[
-                            styles.countTextStyle,
-                            {
-                              position: 'absolute',
-                              alignSelf: 'center',
-                              top: 2,
-                            },
-                          ]}>
-                          {esgProfileScore}
-                        </Text>
-                      </LinearGradient>
-                    </View>
+                  <View style={styles.counterMainViewStyle}>
+                    <Text style={styles.whiteTextStyle}>Max Mustermann</Text>
+                    <Text style={styles.whiteTextStyle}> Software Engineer</Text>
                   </View>
                 </View>
+
                 <View style={styles.secondViewContainer}>
+                  <View
+                    style={[
+                      styles.secondViewStyle,
+                      {backgroundColor: theme.PRIMARY_BORDER_COLOR},
+                    ]}>
+                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                      <Text style={styles.whiteTextStyle}>
+                        {t('Profile.Risk.header')}
+                      </Text>
+                      <View
+                        style={[
+                          styles.roundDotViewStyle,
+                          {marginLeft: wp('1%')},
+                        ]}>
+                        <LinearGradient
+                          style={styles.linearGradientContainer}
+                          angle={180}
+                          colors={[BALTIC_SEA, EBONY]}>
+                          <Text
+                            style={[
+                              styles.countTextStyle,
+                              {
+                                position: 'absolute',
+                                alignSelf: 'center',
+                              },
+                            ]}>
+                            {riskProfileScore}
+                          </Text>
+                        </LinearGradient>
+                      </View>
+                    </View>
+                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                      <Text style={styles.whiteTextStyle}>
+                        {t('Profile.sustainabilityProfile')}
+                      </Text>
+                      <View
+                        style={[
+                          styles.roundDotViewStyle,
+                          {marginLeft: wp('1%')},
+                        ]}>
+                        <LinearGradient
+                          style={styles.linearGradientContainer}
+                          angle={180}
+                          colors={[BALTIC_SEA, EBONY]}>
+                          <Text
+                            style={[
+                              styles.countTextStyle,
+                              {
+                                position: 'absolute',
+                                alignSelf: 'center',
+                              },
+                            ]}>
+                            {esgProfileScore}
+                          </Text>
+                        </LinearGradient>
+                      </View>
+                    </View>
+                  </View>
                   <View style={styles.secondViewStyle}>
                     <Text style={styles.whiteTextStyle}>
                       {t('Profile.dateOfBirth')}
@@ -445,9 +455,9 @@ const getStyles = theme =>
     },
     topContainer: {
       width: wp('95%'),
-      justifyContent: 'center',
+      alignItems: 'center',
       flexDirection: 'row',
-      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+      backgroundColor: DARK_BACKGROUND,
       borderRadius: 15,
       borderColor: theme.GREDIENT_GREY_BORDER,
     },
@@ -475,6 +485,7 @@ const getStyles = theme =>
     buttonTextStyle: {
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
 
     // TODO Revised
@@ -495,16 +506,17 @@ const getStyles = theme =>
       height: wp('15%'),
       overflow: 'hidden',
       margin: wp('2%'),
-      left: wp('-4%'),
+      left: wp('3%'),
       position: 'relative',
     },
     counterMainViewStyle: {
-      flexDirection: 'row',
       alignItems: 'center',
+      paddingHorizontal: wp('3%'),
     },
     countTextStyle: {
       color: theme.ORANGE,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
 
     secondViewStyle: {
@@ -513,8 +525,12 @@ const getStyles = theme =>
       paddingHorizontal: wp('3%'),
       paddingVertical: hp('1%'),
     },
-    whiteTextStyle: {color: theme.WHITE, marginHorizontal: wp('1%')},
-    orangeTextStyle: {color: theme.ORANGE},
+    whiteTextStyle: {
+      color: theme.WHITE,
+      marginHorizontal: wp('1%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    orangeTextStyle: {color: theme.ORANGE, fontFamily: FONT_FAMILY_NETTO_PRO,},
 
     profileTopSecondContainerView: {
       width: wp('95%'),
@@ -533,15 +549,18 @@ const getStyles = theme =>
     },
     starTextStyle: {
       color: theme.WHITE,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     starTotalStyle: {
       color: theme.ORANGE,
       fontSize: FONT_SIZE_SMALL_15,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
 
     userNameStyle: {
       color: theme.WHITE,
       alignSelf: 'center',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     esgViewContainer: {
       flexDirection: 'column',
@@ -552,6 +571,7 @@ const getStyles = theme =>
       color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_12,
       marginVertical: hp('0.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     avtartItemIconViewStyle: {
       borderRadius: 10,
@@ -590,12 +610,14 @@ const getStyles = theme =>
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
 
     friendHintStyle: {
       color: theme.WHITE,
       fontSize: FONT_SIZE_SMALL,
       marginLeft: wp('3%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     linearGradientContainer: {padding: wp('3%'), alignItems: 'center'},
     secondViewContainer: {
