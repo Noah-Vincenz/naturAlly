@@ -318,12 +318,12 @@ export function OtherStatusAssets({ navigation, route }) {
                     // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
                     var pensionSavingsSum = 0;
                     srriData.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0].content
-                            .filter(it => it.label == t("Goals.Status.pensionSavings"))
+                            .filter(it => it.type.label == t("Goals.Status.pensionSavings"))
                             .forEach(it => pensionSavingsSum = pensionSavingsSum + it.value);
                     console.log(`Calculated pension savings sum: ${pensionSavingsSum}`);
                     var propertySavingsSum = 0;
                     srriData.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0].content
-                            .filter(it => it.label == t("Goals.Status.propertySavings"))
+                            .filter(it => it.type.label == t("Goals.Status.propertySavings"))
                             .forEach(it => propertySavingsSum = propertySavingsSum + it.value);
                     console.log(`Calculated property savings sum: ${propertySavingsSum}`);
                     if (pensionSavingsSum != 0 || propertySavingsSum != 0) {
@@ -341,6 +341,7 @@ export function OtherStatusAssets({ navigation, route }) {
                       } else { // only pensionSavingsSum != 0
                         navigation.navigate(t("Goals.Screens.ExistingPensionContracts"), {
                           nextScreen: nextScreen,
+                          propertyAssetsAreBeingMoved: true // no existing property contracts
                         });
                       }
                     } else {

@@ -1,38 +1,71 @@
-import React, { useEffect, useState } from 'react';
-import { Text, View, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { Dimensions } from "react-native";
-import { formatAmount } from 'src/util/HelperFunctions';
-import { FlatList, TextInput } from 'react-native-gesture-handler';
-import { setAsyncStorage, getAsyncStorage } from 'src/util/StorageHelper';
-import { calculateGoalSuggestions, otherStatusEnum } from '../../util/GoalsCalculationUtil';
-import Accordion from 'react-native-collapsible/Accordion';
-import Icon from 'react-native-vector-icons/dist/FontAwesome';
-import DropDownPicker from 'react-native-dropdown-picker';
+import React, { useState } from 'react';
+import { Text, View, TouchableOpacity } from 'react-native';
 import { useSelector } from 'react-redux';
 import { getStyles } from "./styles";
 import { useTranslation } from 'react-i18next';
+import { RadioButtonWithText } from '../../../../model/RadioButtons';
+import { reCalculateGoalSuggestions } from '../../util/GoalsCalculationUtil';
 
 export function ExistingPensionContracts({ navigation, route }) {
   const { t } = useTranslation();
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
-  const { nextScreen } = route.params;
-  const [continueAsBefore, setContinueAsBefore] = useState(true);
+  const { nextScreen, propertyAssetsAreBeingMoved } = route.params;
+  const [moveIntoNaturAlly, setMoveIntoNaturAlly] = useState(true);
+  const [howToContinueList, setHowToContinueList] = useState([
+    { id: 1, name: t("Goals.ExistingContracts.moveIntoNaturAllySolution"), selected: true },
+    { id: 2, name: t("Goals.ExistingContracts.continueAsBefore"), selected: false }
+  ]);
+
+  const onRadioBtnClick = (item) => {
+    let updatedState = howToContinueList.map((it) =>
+      it.id === item.id
+        ? { ...it, selected: true }
+        : { ...it, selected: false }
+    );
+    setHowToContinueList(updatedState);
+    if (item.id === 1) {
+      setMoveIntoNaturAlly(true);
+    } else {
+      setMoveIntoNaturAlly(false);
+    }
+  };
+
+  const executeNavigation = () => {
+    navigation.navigate(nextScreen, {
+    });
+  }
 
   return (
     <View style={styles.mainContainer}>
       <View style={styles.explanationTextView}>
-        <Text style={styles.explanationText}>From your input we noticed you already have existing savings contracts towards the property goal.\n
-        Now you can decide if you want to continue to operate your existing contracts to achieve your goal as before 
-        OR if you want to integrate the contributions you have been investing into your naturAlly solution.\n
-        If you are unsure you can always consult a coach. It is possible that a termination of the current contract could be associated with disadvantages, 
-        so that you could, for example, lose certain entitlements or benefits you have been building up. 
-        In this case, you should arrange to meet with a qualified coach to help you find the best solution.</Text>
+        <Text style={styles.explanationText}>{t("Goals.ExistingContracts.existingPensionSavingsExplanationText")}</Text>
       </View>
-      <Text style>Existing property savings contracts:</Text>
+      <Text style>{t("Goals.ExistingContracts.existingPensionSavingsContractsHeader")}</Text>
+      {howToContinueList.map((item) => (
+        <RadioButtonWithText
+            onPress={() => onRadioBtnClick(item)}
+            selected={item.selected}
+            key={item.id}
+        >
+        {item.name}
+        </RadioButtonWithText>
+      ))}
       <TouchableOpacity style={styles.addAssetButton} onPress={() => {
-        navigation.navigate(nextScreen, {
-        });
+        if (moveIntoNaturAlly === true) {
+          console.debug('Moving existing pension savings into naturAlly');
+          executeNavigation();
+        } else {
+          // update goals calculation with existing pension assets set to 0
+          console.debug('NOT moving existing pension savings into naturAlly - recalculating goals with existing pension assets set to 0');
+          if (propertyAssetsAreBeingMoved == false) {
+            console.debug(`property assets are also not being moved into naturAlly - recalculating goals with existing pension assets set to 0 and existing property assets set to 0`);
+          }
+          return reCalculateGoalSuggestions(t, propertyAssetsAreBeingMoved ? null : 0, 0)
+          .then(_ => {
+            executeNavigation();
+          });
+        }
       }}>
         <Text style={styles.addAssetButtonText}>{t("done")}</Text>
       </TouchableOpacity>

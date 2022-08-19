@@ -181,7 +181,7 @@ export function SrriStatus({ navigation, route }) {
                         scrollViewProps={{ // only works for Android
                           persistentScrollbar: true
                         }}
-                        items={dropDownItems[section.index]}
+                        items={dropDownItems[section.index - 1]}
                         maxHeight={Dimensions.get("window").height / 8} // same as assetBodyView height
                         dropDownStyle={styles.dropDownDropDownStyle}
                         containerStyle={styles.dropDownContainerStyle}
