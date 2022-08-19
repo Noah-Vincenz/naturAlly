@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, {useState} from 'react';
 import {
   Text,
   View,
@@ -7,17 +7,18 @@ import {
   ScrollView,
   Image,
   ImageBackground,
-} from "react-native";
-import { PRIMARY_ORANGE_DARK, BLACK } from "resources/styles/colours";
-import { useTranslation } from "react-i18next";
-import { useSelector, useDispatch } from "react-redux";
-import Inputfield from "../components/Inputfield";
-import { getStyles } from "./style";
-import axios from "axios";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import Toast, { DURATION } from "react-native-easy-toast";
-import { setAsyncStorage } from "../../util/StorageHelper";
-import { restoreUsertoken } from "../../util/userReducerAction/userAction";
+} from 'react-native';
+import {PRIMARY_ORANGE_DARK, BLACK} from 'resources/styles/colours';
+import {useTranslation} from 'react-i18next';
+import {useSelector, useDispatch} from 'react-redux';
+import Inputfield from '../components/Inputfield';
+import {getStyles} from './style';
+import axios from 'axios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Toast, {DURATION} from 'react-native-easy-toast';
+import {setAsyncStorage} from '../../util/StorageHelper';
+import {restoreUsertoken} from '../../util/userReducerAction/userAction';
+
 
 export function SignIn({ navigation }) {
   const [email, setEmail] = useState("");
@@ -28,14 +29,14 @@ export function SignIn({ navigation }) {
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const styles = getStyles(theme, themeColor);
 
   const dispatch = useDispatch();
 
   const handleSignIn = () => {
-    if (email === "") {
-      blanktoast.show("Email cannot be empty", 1000);
+    if (email === '') {
+      blanktoast.show('Email cannot be empty', 1000);
       return false;
     } else if (!verifyEmail) {
       blanktoast.show("Enter valid email address", 1000);
@@ -43,13 +44,13 @@ export function SignIn({ navigation }) {
       blanktoast.show("Password cannot be empty", 1000);
       return false;
     } else {
-      AsyncStorage.getItem("User_data").then((User_data) => {
+      AsyncStorage.getItem('User_data').then(User_data => {
         if (User_data) {
           const userData = JSON.parse(User_data);
-          console.log("USER_DATA.email", userData);
-          console.log("email", email);
-          console.log("USER_DATA.password", userData.password);
-          console.log("password", password);
+          console.log('USER_DATA.email', userData);
+          console.log('email', email);
+          console.log('USER_DATA.password', userData.password);
+          console.log('password', password);
           if (userData.email === email && userData.password === password) {
             blanktoast.show("Login Success", 1000);
             userData.loggedIn = true
@@ -58,18 +59,17 @@ export function SignIn({ navigation }) {
               dispatch(restoreUsertoken(userData))
               setTimeout(() => {
                 if (userData.profileCompleted == false) {
-                  navigation.navigate("Color Selection");
-                }
-                else {
-                  navigation.navigate('RootNavigator', { screen: 'Main Tabs' })
+                  navigation.navigate('Color Selection');
+                } else {
+                  navigation.navigate('RootNavigator', {screen: 'Main Tabs'});
                 }
               }, 2000);
-            })
+            });
           } else {
-            blanktoast.show("Login Failed", 1000);
+            blanktoast.show('Login Failed', 1000);
           }
         } else {
-          blanktoast.show("Plzzz provide valid email", 1000);
+          blanktoast.show('Plzzz provide valid email', 1000);
         }
       });
     }
@@ -77,62 +77,61 @@ export function SignIn({ navigation }) {
 
   const messageActiveIcon =
     themeColor === theme.PRIMARY_GREEN
-      ? require("resources/img/message-active-green.png")
+      ? require('resources/img/message-active-green.png')
       : themeColor === theme.PRIMARY_YELLOW
-        ? require("resources/img/message-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
-          ? require("resources/img/message-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
-            ? require("resources/img/message-active-pink.png")
-            : require("resources/img/message-active.png");
+      ? require('resources/img/message-active-yellow.png')
+      : themeColor === theme.PRIMARY_BLUE
+      ? require('resources/img/message-active-blue.png')
+      : themeColor === theme.PRIMARY_RED
+      ? require('resources/img/message-active-pink.png')
+      : require('resources/img/message-active.png');
 
   const eyeActiveIcon =
     themeColor === theme.PRIMARY_GREEN
-      ? require("resources/img/eye-active-green.png")
+      ? require('resources/img/eye-active-green.png')
       : themeColor === theme.PRIMARY_YELLOW
-        ? require("resources/img/eye-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
-          ? require("resources/img/eye-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
-            ? require("resources/img/eye-active-pink.png")
-            : require("resources/img/eye-active.png");
+      ? require('resources/img/eye-active-yellow.png')
+      : themeColor === theme.PRIMARY_BLUE
+      ? require('resources/img/eye-active-blue.png')
+      : themeColor === theme.PRIMARY_RED
+      ? require('resources/img/eye-active-pink.png')
+      : require('resources/img/eye-active.png');
 
   const eyeInActiveIcon =
     themeColor === theme.PRIMARY_GREEN
-      ? require("resources/img/eye-close-active-green.png")
+      ? require('resources/img/eye-close-active-green.png')
       : themeColor === theme.PRIMARY_YELLOW
-        ? require("resources/img/eye-close-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
-          ? require("resources/img/eye-close-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
-            ? require("resources/img/eye-close-active-pink.png")
-            : require("resources/img/eye-close-active.png");
+      ? require('resources/img/eye-close-active-yellow.png')
+      : themeColor === theme.PRIMARY_BLUE
+      ? require('resources/img/eye-close-active-blue.png')
+      : themeColor === theme.PRIMARY_RED
+      ? require('resources/img/eye-close-active-pink.png')
+      : require('resources/img/eye-close-active.png');
 
   return (
     <View style={styles.safeArea}>
       <ImageBackground
-        source={require("resources/img/login-background.png")}
+        source={require('resources/img/login-background.png')}
         resizeMode="cover"
-        style={{ flex: 1 }}
-      >
+        style={{flex: 1}}>
         <ScrollView>
           <View style={styles.logoImageContainer}>
-            {theme.mode === "Dark" ? (
+            {theme.mode === 'Dark' ? (
               <Image
-                source={require("resources/img/naturAlly-logo-dark.png")}
+                source={require('resources/img/naturAlly-logo-dark.png')}
                 style={styles.imageLogo}
               />
             ) : (
               <Image
-                source={require("resources/img/naturAlly-logo-light.png")}
+                source={require('resources/img/naturAlly-logo-light.png')}
                 style={styles.imageLogo}
               />
             )}
             <Text style={styles.logoTextOne}>
-              {t("Login.HeadingTextPrimary")}
+              {t('Login.HeadingTextPrimary')}
             </Text>
             <Text style={styles.logoTextTwo}>
-              {t("Login.HeadingTextSecondry")}
+              {t('Login.HeadingTextSecondry')}
             </Text>
           </View>
           <View style={styles.formContainer}>
@@ -149,7 +148,7 @@ export function SignIn({ navigation }) {
                 }
                 labelText={t("Login.EmailPlaceholder")}
                 activeIcon={messageActiveIcon}
-                inActiveIcon={require("resources/img/message-inactive.png")}
+                inActiveIcon={require('resources/img/message-inactive.png')}
                 autoCapitalize="none"
               />
             </View>
@@ -157,45 +156,47 @@ export function SignIn({ navigation }) {
               <Inputfield
                 style={styles.inputStyle}
                 value={password}
-                onChangeText={(val) => setPassword(val)}
-                labelText={t("Login.PasswordPlaceholder")}
+                onChangeText={val => setPassword(val)}
+                labelText={t('Login.PasswordPlaceholder')}
                 activeIcon={closePassword ? eyeInActiveIcon : eyeActiveIcon}
-                inActiveIcon={require("resources/img/eye-close-inactive.png")}
+                inActiveIcon={require('resources/img/eye-close-inactive.png')}
                 secureTextEntry={closePassword}
                 onIconPress={() => setClosePassword(!closePassword)}
                 autoCapitalize="none"
               />
             </View>
-            <TouchableOpacity onPress={() => navigation.navigate("Forgot Password")} style={styles.fogotPassContainer}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('Forgot Password')}
+              style={styles.fogotPassContainer}>
               <Text style={styles.forgotPassText}>
-                {t("Login.ForgotPassword")}
+                {t('Login.ForgotPassword')}
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignIn}>
               {themeColor === theme.PRIMARY_GREEN ? (
                 <Image
-                  source={require("resources/img/next-btn-green-icon.png")}
+                  source={require('resources/img/next-btn-green-icon.png')}
                   style={styles.imageIcon}
                 />
               ) : themeColor === theme.PRIMARY_YELLOW ? (
                 <Image
-                  source={require("resources/img/next-btn-yellow-icon.png")}
+                  source={require('resources/img/next-btn-yellow-icon.png')}
                   style={styles.imageIcon}
                 />
               ) : themeColor === theme.PRIMARY_BLUE ? (
                 <Image
-                  source={require("resources/img/next-btn-blue-icon.png")}
+                  source={require('resources/img/next-btn-blue-icon.png')}
                   style={styles.imageIcon}
                 />
               ) : themeColor === theme.PRIMARY_RED ? (
                 <Image
-                  source={require("resources/img/next-btn-pink-icon.png")}
+                  source={require('resources/img/next-btn-pink-icon.png')}
                   style={styles.imageIcon}
                 />
               ) : (
                 <Image
-                  source={require("resources/img/next-btn-icon.png")}
+                  source={require('resources/img/next-btn-icon.png')}
                   style={styles.imageIcon}
                 />
               )}
@@ -203,21 +204,20 @@ export function SignIn({ navigation }) {
           </View>
           <TouchableOpacity
             style={styles.bottomLinkContainer}
-            onPress={() => navigation.navigate("Sign Up")}
-          >
+            onPress={() => navigation.navigate('Sign Up')}>
             <Text style={styles.bottomLinkText}>
-              {t("Login.BottomLink")}{" "}
-              <Text style={{ color: themeColor }}>
-                {t("Login.BottomActiveLink")}
+              {t('Login.BottomLink')}{' '}
+              <Text style={{color: themeColor}}>
+                {t('Login.BottomActiveLink')}
               </Text>
             </Text>
           </TouchableOpacity>
           <Toast
             position="center"
-            ref={(ref) => {
+            ref={ref => {
               blanktoast = ref;
             }}
-            style={{ backgroundColor: BLACK }}
+            style={{backgroundColor: BLACK}}
           />
         </ScrollView>
       </ImageBackground>

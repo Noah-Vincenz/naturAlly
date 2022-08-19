@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useReducer } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import React, {useState, useEffect, useReducer} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
 import {
   SafeAreaView,
   Text,
@@ -7,59 +7,55 @@ import {
   View,
   ImageBackground,
   StyleSheet,
-} from "react-native";
-import { getStyles } from "./style";
+} from 'react-native';
+import {getStyles} from './style';
 // import { reducer, initialState } from "../../reducer";
-import { getAsyncStorage, setAsyncStorage } from "../../util/StorageHelper";
-import { restoreUsertoken } from "../../util/userReducerAction/userAction";
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {restoreUsertoken} from '../../util/userReducerAction/userAction';
 
-export const Splash = ({ navigation }) => {
+export const Splash = ({navigation}) => {
   // const [state, dispatch] = useReducer(reducer, initialState);
-  const dispatch = useDispatch()
-  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const dispatch = useDispatch();
+  const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
   useEffect(() => {
     const bootstrapAsync = async () => {
-      getAsyncStorage('User_data')
-        .then((userTokenFromStorage) => {
-          if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-            dispatch(restoreUsertoken(userTokenFromStorage));
-            setTimeout(() => {
-              if (userTokenFromStorage.profileCompleted == false) {
-                navigation.navigate('RootNavigator',{screen:'LandingNavStack'})
-              }
-              else {
-                navigation.navigate('RootNavigator',{screen:'Main Tabs'})
-              }
-            }, 4000);
-          }
-          else{
-            setTimeout(() => {
-                navigation.navigate('RootNavigator',{screen:'LandingNavStack'})
-            }, 4000);
-          }
-        });
+      getAsyncStorage('User_data').then(userTokenFromStorage => {
+        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+          dispatch(restoreUsertoken(userTokenFromStorage));
+          setTimeout(() => {
+            if (userTokenFromStorage.profileCompleted == false) {
+              navigation.navigate('RootNavigator', {screen: 'LandingNavStack'});
+            } else {
+              navigation.navigate('RootNavigator', {screen: 'Main Tabs'});
+            }
+          }, 4000);
+        } else {
+          setTimeout(() => {
+            navigation.navigate('RootNavigator', {screen: 'LandingNavStack'});
+          }, 4000);
+        }
+      });
     };
     bootstrapAsync();
-  }, [])
-  
+  }, []);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ImageBackground
-        source={require("resources/img/splash-background.png")}
+        source={require('resources/img/splash-background.png')}
         resizeMode="cover"
-        style={{ flex: 1 }}
-      >
+        style={{flex: 1}}>
         <View style={styles.imageContainer}>
-          {theme.mode === "Dark" ? (
+          {theme.mode === 'Dark' ? (
             <Image
-              source={require("resources/img/naturAlly-logo-dark.png")}
+              source={require('resources/img/naturAlly-logo-dark.png')}
               style={styles.image}
             />
           ) : (
             <Image
-              source={require("resources/img/naturAlly-logo-light.png")}
+              source={require('resources/img/naturAlly-logo-light.png')}
               style={styles.image}
             />
           )}

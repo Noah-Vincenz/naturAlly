@@ -162,7 +162,7 @@
       "header": "Your Sharing of naturAlly AG Posts on your social media will earn you more stars.",
       "successfulRecommendationText": "Successful recommendations result in further stars.",
       "benefitFromAttractiveText": "Benefit from attractive and cheaper offers through many stars.",
-      "strengthenText": "Strengthen your community -->",
+      "strengthenText": "Strengthen your community",
       "optimisingYourProfileText": "Optimising your profile will not only help you achieve optimal results, but also fill your star account.",
       "completeProfileBTN": "Complete Your Profile",
       "shareText": "Share naturAlly",
@@ -170,10 +170,13 @@
     },
     "Risk": {
       "header": "Risk Profile",
+      "header_continue": "Risk Profile (Continued)",
+      "completeYourRiskProfile": "Complete your Risk profile",
+      "risk_bearing_capacity_income": "Risk-bearing capacity income",
       "completeYourProfileText": "Complete your profile and participate",
       "educationKnowledgeExperienceText": "Education, Knowledge & Experience",
       "backBTN": "Back",
-      "saveBTN": "Save",
+      "saveBTN": "Submit",
       "nextBTN": "Next",
       "Question1": {
         "q": "I plan to begin withdrawing money from my investments in:",
@@ -241,12 +244,183 @@
 
       "LowScoreMSG": "A score of less than 3 indicates a very short investment time horizon. For such a short time horizon, a relatively low-risk portfolio of 40% short-term (average maturity of five years or less) bonds or bond funds and 60% cash investments is suggested, as stock investments may be significantly more volatile in the short term."
     },
+    "CompleteRisk": {
+      "header": "Risk Profile (Continued)",
+      "completeYourRiskProfile": "Complete your Risk profile",
+      "risk_bearing_capacity_income": "Risk-bearing capacity income",
+      "risk_bearing_capacity_assets": "Risk-bearing capacity assets",
+      "risk_appetite": "Risk appetite",
+      "completeYourProfileText": "Complete your profile and participate",
+      "backBTN": "Back",
+      "saveBTN": "Submit",
+      "nextBTN": "Next",
+      "Question11": {
+        "q": "Which of the following statements best describes your current lifestyle?",
+        "a1": "Single with few financial burdens. Willing to accumulate assets for future short- and long term goals Household without children. Prepares for the future, with the aim of owning property if necessary. Expects or already has a high commitment for household and consumer goods.",
+        "a2": "Young household with property and a mortgage, childcare costs if applicable and have only a small cash balance",
+        "a3": "Solid household. In prime working age and mortgage under control. Both working, may have children growing up or have left home. Are ready to think about your retirement",
+        "a4": "Are preparing for retirement. Own property and have few financial burdens; Want to ensure that a comfortable retirement is achieved",
+        "a5": "In retirement. Focus on existing funds and investments to maintain lifestyle in retirement. Perhaps already a state pension and/or an occupational pension"
+      },
+      "Question12": {
+        "q": "How secure are your current and future sources of income such as salary, pensions or investment income?",
+        "a1": "Not sure",
+        "a2": "Somewhat sure",
+        "a3": "Fairly sure",
+        "a4": "Very sure"
+      },
+      "Question13": {
+        "q": "Is the main breadwinner:",
+        "a1": "In training",
+        "a2": "Not employed",
+        "a3": "Self-employed",
+        "a4": "Employed",
+        "a5": "Civil servant",
+        "a6": "Pensioner",
+        "a7": "Private",
+        "a8": "Individual"
+      },
+      "Question14": {
+        "q": "Household size in persons:",
+        "a1": "1 Person",
+        "a2": "2 Person",
+        "a3": "> 5 Person"
+      },
+      "Question15": {
+        "q": "Number of incomes in the household:",
+        "a1": "1 Income",
+        "a2": "2 Income",
+        "a3": "> 5 Income"
+      },
+      "Question16": {
+        "q": "Our net income is:",
+        "a1": "< 500€",
+        "a2": "2500€",
+        "a3": "> 5000€"
+      },
+      "Question17": {
+        "q": "Our regular financial obligations amount:",
+        "a1": "< 500€",
+        "a2": "2,500€",
+        "a3": "> 5,000€"
+      },
+      "Question18": {
+        "q": "After deducting regular financial obligations, more is left over in the month than:",
+        "a1": "< 500€",
+        "a2": "2,500€",
+        "a3": "> 5,000€"
+      },
+      "Question21": {
+        "q": "I have liquid ø assets in accounts and deposits:",
+        "a1": "Less than 25,000 ",
+        "a2": "25-50,000",
+        "a3": "50-100,000",
+        "a4": "100-250,000",
+        "a5": "250-500,000",
+        "a6": "More than 500,000"
+      },
+      "Question22": {
+        "q": "My short-term liabilities, such as instalment loans, etc., amount to a total of ø to:",
+        "a1": "Less than 5,000",
+        "a2": "5-10,000",
+        "a3": "10-20,000",
+        "a4": "20-50,000",
+        "a5": "50-100,000",
+        "a6": "More than 100,000"
+      },
+      "Question23": {
+        "q": "I have ø tied assets in real estate otherên tied investments etc.:",
+        "a1": "Less than 25,000",
+        "a2": "25-50,000",
+        "a3": "50-100,000",
+        "a4": "100-250,000",
+        "a5": "250-500,000",
+        "a6": "More than 500,000"
+      },
+      "Question24": {
+        "q": "My long-term liabilities, such as mortgages, etc., amount to a total of ø to:",
+        "a1": "Less than 25,000",
+        "a2": "25-50,000",
+        "a3": "50-100,000",
+        "a4": "100-250,000",
+        "a5": "250-500,000",
+        "a6": "More than 500,000"
+      },
+      "Question31": {
+        "q": "The risk of losing part of my assets weighs heavily on me",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
+      },
+      "Question32": {
+        "q": "The security of an investment is most important to me",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
+      },
+      "Question33": {
+        "q": "I am reluctant to take risks in money matters ",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
+      },
+      "Question34": {
+        "q": "Even small losses make me nervous",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
+      },
+      "Question35": {
+        "q": "I would like to achieve higher returns and am prepared to accept risks ",
+        "a1": "Do not agree at all",
+        "a2": "Rather disagree",
+        "a3": "Rather agree",
+        "a4": "Agree completely"
+      },
+      "Question36": {
+        "q": "When you think about your investments and make investment decisions, do you think about the impact of possible losses or possible gains?",
+        "a1": "I always worry about possible losses",
+        "a2": "I am a little worried about possible losses",
+        "a3": "I usually think of possible profits",
+        "a4": "I always think of possible profits"
+      },
+      "Question37": {
+        "q": "Suppose you had an investment portfolio worth €100,000 at the beginning. If, due to market conditions, your portfolio were to fall to 85,000 within a short period of time, say within one month, you would: (If your portfolio has experienced such a fall, please choose the answer that corresponds to your actual behaviour).",
+        "a1": "Sell all assets, you have no intention of taking risks",
+        "a2": "Sell part of your portfolio to limit your losses and invest in safer assets",
+        "a3": "Hold the investment and sell nothing in the expectation that performance will improve",
+        "a4": "Invest more funds to lower the average investment price"
+      },
+      "Question38": {
+        "q": "If the value of your investments were to fall to €60,000 in the next 12 months, you would:",
+        "a1": "Sell the entire remaining plant ",
+        "a2": "Sell part of the remaining plant",
+        "a3": "Hold my investments and sell nothing in the expectation that conditions will improve",
+        "a4": "Invest more money, I can accept short-term losses in anticipation of future growth"
+      },
+      "Question39": {
+        "q": "The following table shows the highest one-year gain and the highest one-year loss for five different hypothetical investments of €100,000. Given the possible profit or loss in any given year, where would you invest your money?"
+      },
+      "Question310": {
+        "q": "Which of the following statements describes your feeling when choosing an investment?",
+        "a1": "I would prefer investments that have no or only minor fluctuations in value and are associated with low risk. I am willing to accept the lower return associated with these investments",
+        "a2": "I prefer diversification with a mix of investments that focus on low risk. I agree to invest a small proportion of the portfolio in investments that have a higher risk in order to achieve a slightly higher return",
+        "a3": "I prefer a broad spread of investments in a balanced portfolio",
+        "a4": "I prefer to diversify my investments, focusing on investments with higher returns, but still have a small share of low-risk investments",
+        "a5": "I would choose investments that have a higher degree of price fluctuation so that I can achieve higher returns in the long term"
+      }
+    },
     "ESG": {
       "header": "ESG Profile",
+      "sustainability_profile": "Sustainability Profile",
       "completeYourProfileText": "Complete your profile and participate",
       "educationKnowledgeExperienceText": "Education, Knowledge & Experience",
       "backBTN": "Back",
-      "saveBTN": "Save",
+      "saveBTN": "Submit",
       "nextBTN": "Next",
       "Question1": {
         "q": "Which of these goals are most important for you (max 5)",
@@ -443,6 +617,28 @@
     "riskProfile": "Risk Profile:",
     "DoneBTN": "Evaluate"
   },
+  "EarthScreen": {
+    "Assess": "Assess",
+    "ReAssess": "Reassess",
+    "earth": "Earth",
+    "esgProfile": "ESG Profile",
+    "CompleteRiskProfile": "Complete Risk Profile",
+    "CompleteSustainabilityProfile": "Complete Sustainability Profile",
+    "esgMsg": "Influence and impact of money used on the environment (Ecology) as well as social, ethical and societal responsibility (Governance)",
+    "sdgProfile": "SDG Profile",
+    "sdgMsg": "Influence and impact of money invested in one or more of the 17 Social Development Goals defined by the UN",
+    "personalMsg": "Personal naturAlly sustainability profile",
+    "loading": "Loading...",
+    "reassessMsg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
+    "successSustainbilityProfile": "Congratulations! You have successfully assessed your sustainability profile:",
+    "sustainabilityProfile": "Sustainability Profile",
+    "outOf": "out of",
+    "sheetMsg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
+    "done": "Done",
+    "success": "Success",
+    "earthImpact": "Earth - Impact",
+    "impact": "Impact"
+  },
   "Managment": {},
   "Watchlist": {},
   "Discover": {},
@@ -549,5 +745,23 @@
     "SunPopupContent":"At the moment we are supporting UNICEF Europe. Contribute and get points."
   },
   "done": "Done",
-  "continue": "Continue"
+  "continue": "Continue",
+  "ImpactScreen": {
+    "Assess": "Assess",
+    "ReAssess": "Reassess",
+    "CompleteRiskProfile": "Complete Risk Profile",
+    "RiskProfile": "Risk Profile",
+    "venus": "venus",
+    "message": "Here you can find out what your risk tolerance is.\n\nThis allows you to better select your plants.\n\nYou will also live more comfortably because you will worry less about your money.\n \nDo it alone in any case, because if you have someone with you, you can often be influenced.\n \nThe important thing is that you feel comfortable.",
+    "loading": "Loading...",
+    "reassessMsg": "For investors who seek current income and stability and are less concerned about growth.",
+    "successRiskProfile": "Congratulations! You have successfully assessed your risk profile:",
+    "conservative": "Conservative",
+    "outOf": "out of",
+    "SRRI": "SRRI",
+    "done": "Done",
+    "getStarted": "Get Started",
+    "venusRisk": "Venus - Risk",
+    "venusSubText": "For investors who seek current income and stability and are less concerned about growth."
+  }
 }
