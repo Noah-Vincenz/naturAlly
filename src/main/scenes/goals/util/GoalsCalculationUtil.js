@@ -36,15 +36,7 @@ export const goalEnum = {
     MAX_SAVINGS_RATE_MONTHLY: 'MAX_SAVINGS_RATE_MONTHLY'
 }
 
-/**
- * Calculates all sugggestions.
- * @param {*} currentSrriData 
- * @param {*} currentOtherStatusAssetsData 
- * @param {*} currentOtherStatusPaymentsData 
- * @returns 
- */
-export const calculateGoalSuggestions = ({t}) => {
-    console.debug('calculating suggestions...'); 
+const doCalculation = (t, propertyAssets, pensionAssets) => {
     return getAsyncStorage('currentIncome')
     .then((currentIncomeFromStorage) => {
         return getAsyncStorage('currentSrriStatus')
@@ -78,8 +70,8 @@ export const calculateGoalSuggestions = ({t}) => {
                         console.debug(`Calculating safe goal details`);
                         const today = new Date();
                         const goalAmountSafe = newSrri1_2;
-                        const goalDateSafe = calculateGoalDate(today, 2); // goal date for safe is always 2 years from now if safe is not full yet
-                        const daysUntilGoalSafe = calculateDaysUntilGoal(goalDateSafe);
+                        var goalDateSafe = calculateGoalDate(today, 2); // goal date for safe is always 2 years from now if safe is not full yet
+                        var daysUntilGoalSafe = calculateDaysUntilGoal(goalDateSafe);
                         const liquidAssets = currentSrriStatusFromStorage.filter(it => it.type == srriEnum.ASSETS_SRRI_1_2)[0].overallValue;
                         const gapSafe = goalAmountSafe - liquidAssets;
                         const savingsRateDailySafe = gapSafe >= 0 ? (gapSafe / daysUntilGoalSafe) : 0;
@@ -91,8 +83,8 @@ export const calculateGoalSuggestions = ({t}) => {
                         // 2. "5 Years Goal" - medium term <5 years
                         console.debug(`Calculating 5 years goal details`);
                         const goalDate5Years = calculateGoalDate(today, 5); // goal date for this goal is always 5 years from now
-                        const daysUntilGoal5Years = calculateDaysUntilGoal(goalDate5Years);
-                        const goalAmount5Years = newSrri3;
+                        var daysUntilGoal5Years = calculateDaysUntilGoal(goalDate5Years);
+                        var goalAmount5Years = newSrri3;
                         const plannableAssets = currentSrriStatusFromStorage.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0];
                         const toFill5Years = gapSafe < 0 ? gapSafe * (-1) : 0;
                         const gap5Years = goalAmount5Years - plannableAssets.overallValue - toFill5Years;
@@ -109,11 +101,21 @@ export const calculateGoalSuggestions = ({t}) => {
                         console.debug('filtering plannable assets: ');
                         console.debug(plannableAssets);
                         var propertyAssetsSum = 0;
-                        plannableAssets.content.filter(it => it.label == t("Goals.Status.propertySavings"))
-                                               .forEach(it => propertyAssetsSum = propertyAssetsSum + it.value);
+                        if (propertyAssets == null) {
+                            console.debug('Adding up property savings');
+                            plannableAssets.content.filter(it => it.type.label == t("Goals.Status.propertySavings"))
+                            .forEach(it => propertyAssetsSum = propertyAssetsSum + it.value);
+                        } else {
+                            console.debug('Not adding up property savings because existing property savings have been identified which are not being moved into naturAlly solution');
+                        }
                         var pensionAssetsSum = 0;
-                        plannableAssets.content.filter(it => it.label == t("Goals.Status.pensionSavings"))
-                                               .forEach(it => pensionAssetsSum = pensionAssetsSum + it.value);
+                        if (pensionAssets == null) {
+                            console.debug('Adding up pension savings');
+                            plannableAssets.content.filter(it => it.type.label == t("Goals.Status.pensionSavings"))
+                            .forEach(it => pensionAssetsSum = pensionAssetsSum + it.value);
+                        } else {
+                            console.debug('Not adding up pension savings because existing pension savings have been identified which are not being moved into naturAlly solution');
+                        }
                         const additionalGoalsAfterNext5YearsSum = calculateGoalsAfterNext5YearsSum(0, additionalGoalsFromStorage);
                         const toFillProperty = gap5Years < 0 ? gap5Years * (-1) - propertyAssetsSum - pensionAssetsSum - additionalGoalsAfterNext5YearsSum : 0;
                         const gapProperty = requiredCapitalProperty - propertyAssetsSum - toFillProperty;
@@ -187,6 +189,24 @@ export const calculateGoalSuggestions = ({t}) => {
             });
         });
     });
+}
+
+/**
+ * Calculates all sugggestions.
+ * @returns 
+ */
+export const calculateGoalSuggestions = (t) => {
+    console.debug('calculating suggestions...'); 
+    return doCalculation(t, null, null);
+};
+
+/**
+ * Recalculates all sugggestions.
+ * @returns 
+ */
+ export const reCalculateGoalSuggestions = (t, propertyAssets, pensionAssets) => {
+    console.debug('Re-calculating suggestions...'); 
+    return doCalculation(t, propertyAssets, pensionAssets);
 };
 
 const calculateGoalsInNext2YearsSum = (startAmount, additionalGoals) => {
