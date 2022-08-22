@@ -90,20 +90,18 @@ export const getStyles = (theme, themeColor) =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     countryPickerButtonStyle: {
-      // width: 30,
-      // // right: wp('1%'),
-      // borderBottomWidth: 1,
-      top: Platform.OS === 'ios' ? wp('9.22%') : wp('6.5%'),
+      top: Platform.OS === 'ios' ? wp('8.7%') : wp('5.7%'),
       minWidth: wp('12%'),
-      paddingHorizontal: wp('1.2%')
+      paddingHorizontal: wp('1.2%'),
+      paddingBottom: Platform.OS === 'ios' ? 3 : 5
     },
     countrySelected: {
       borderBottomColor: theme.ORANGE,
-      borderBottomWidth: 1
+      borderBottomWidth: 0.6
     },
     countryNotSelected: {
       borderBottomColor: theme.PRIMARY_BORDER_COLOR,
-      borderBottomWidth: 0.5
+      borderBottomWidth: 0.6
     },
     secondContainer: {
       flexDirection: 'row',

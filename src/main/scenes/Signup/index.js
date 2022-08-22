@@ -28,8 +28,10 @@ import {
   FONT_SIZE_LOGO,
   FONT_SIZE_SMALL,
   FONT_WEIGHT_REGULAR,
+  FONT_FAMILY_NETTO_PRO,
+  FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_SMALL_15
 } from 'resources/styles/typography';
-import { FONT_SIZE_SMALL_10, FONT_SIZE_SMALL_12, FONT_SIZE_SMALL_13, FONT_SIZE_SMALL_15 } from "../../resources/styles/typography";
 
 export function Signup({ navigation }) {
   const [fname, setFName] = useState("");
@@ -53,12 +55,7 @@ export function Signup({ navigation }) {
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const { t } = useTranslation();
   const styles = getStyles(theme, themeColor);
-  const pickerStyle = {
-    top: isFocused ? wp('6.1%') : wp('4.4%'),
-  }
-  const inpuTopStyle = {
-    top: isFocused ? wp('1.7%') : 0,
-  }
+
   const handleSignUp = () => {
     if (fname === "") {
       blanktoast.show("First name cannot be empty", 1000);
@@ -188,7 +185,8 @@ export function Signup({ navigation }) {
   const countryPickerTheme = {
     ...DARK_THEME,
     onBackgroundTextColor: theme.ORANGE,
-    fontSize: FONT_SIZE_SMALL_15,
+    fontSize: FONT_SIZE_EXTRA_SMALL,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
   };
 
   return (
@@ -261,7 +259,7 @@ export function Signup({ navigation }) {
                 countryCode={pickr.cca2}
                 containerButtonStyle={[
                   styles.countryPickerButtonStyle,
-                  // pickerStyle,
+                  // {marginBottom:-2},
                   phoneNo || isFocused ?
                     styles.countrySelected
                     : styles.countryNotSelected
