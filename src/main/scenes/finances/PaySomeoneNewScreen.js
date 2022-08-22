@@ -8,10 +8,10 @@ import { base_url, joinPath, getChallengeTypes, initiateTransactionRequest, answ
 import { GREY_LIGHT, GREY_MEDIUM, GREY_DARK } from 'resources/styles/colours';
 import { StackActions, useNavigation } from '@react-navigation/native';
 import { getLogoSourcePath } from 'src/util/AccountUtils';
-import { BLACK, GREEN_FOREST, GREEN_HOME_DARK, GREEN_MINT, GREEN_TARGETS, GREEN_SACRAMENTO, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
+import { BLACK, GREEN_FOREST, GREEN_HOME_DARK, GREEN_MINT, GREEN_FINANCES, GREEN_SACRAMENTO, WHITE, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { createCounterParty } from '../../util/BanksApiUtils';
-import { GREEN_DARK, GREY_EXTRA_DARK, ORANGE_RISK, GREY_EXTRA_DARK_2, NEON_TURQUOISE, WHITE_DARK, ORANGE_RISK_DARK, DARK_BACKGROUND } from '../../resources/styles/colours';
+import { GREEN_DARK, GREY_EXTRA_DARK, ORANGE_RISK, GREY_EXTRA_DARK_2, NEON_TURQUOISE, WHITE_DARK, ORANGE_RISK_DARK } from '../../resources/styles/colours';
 import { FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
 
 export function PaySomeoneNewScreen({ route, navigation }) {
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     toggleButtonTextPressed: {
         alignSelf: 'center',
         fontSize: FONT_SIZE_STANDARD_SMALL,
-        color: DARK_BACKGROUND
+        color: BLACK
     },
     createButtonEnabled: {
         alignSelf: 'center',
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
         fontSize: FONT_SIZE_HEADING
     },
     createButtonEnabledText: {
-        color: DARK_BACKGROUND,
+        color: BLACK,
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING
     }
