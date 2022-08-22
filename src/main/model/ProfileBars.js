@@ -210,7 +210,7 @@ const getStyles = theme =>
       borderLeftColor: theme.PRIMARY_BACKGROUND_COLOR,
     },
     selected: {
-      backgroundColor: theme.ORANGE,
+      backgroundColor: theme.ORANGE_SUN,
     },
     nextToSelected: {
       backgroundColor: ORANGE_RISK_NEXT_TO_SELECTED,

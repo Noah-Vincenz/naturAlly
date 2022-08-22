@@ -75,6 +75,45 @@ export function ScreensTabNavigator() {
         })}
       />
       <Tab.Screen name="Goals" component={GoalsNavStack} />
+      {/* <Tab.Screen
+        name="Goals"
+        options={{
+          headerShown: false,
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: theme.RED_MARS }
+                        : { color: GREY_NORMAL },
+                    ],
+                  ]}
+                >
+                  Goals
+                </Text>
+              </View>
+            );
+          },
+          tabBarIcon: ({ color, focused }) =>
+            focused ? (
+              <Image
+                source={require("resources/img/goals-active.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ) : (
+              <Image
+                source={require("resources/img/goals-inactive.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ),
+        }}
+        component={GoalsNavStack}
+      /> */}
       {/* <Tab.Screen name="Docs" component={DocsNavStack} /> */}
       <Tab.Screen
         name="Docs"

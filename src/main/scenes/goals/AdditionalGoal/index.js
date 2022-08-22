@@ -1,0 +1,301 @@
+import React, { useState } from "react";
+import {
+  SafeAreaView,
+  Text,
+  Image,
+  View,
+  TouchableOpacity,
+  ScrollView,
+  Platform,
+} from "react-native";
+import Inputfield from "../../components/Inputfield";
+import { FONT_SIZE_SMALL, FONT_SIZE_EXTRA_SMALL } from "resources/styles/typography";
+import { BLACK } from "resources/styles/colours";
+import { useTranslation } from "react-i18next";
+import { useSelector, useDispatch } from "react-redux";
+import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+import CalendarPicker from "react-native-calendar-picker";
+import Toast, { DURATION } from "react-native-easy-toast";
+import { getAsyncStorage, setAsyncStorage } from "src/util/StorageHelper.js";
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from "react-native-responsive-screen";
+import moment from "moment";
+import { getStyles } from "./style";
+import Button from "../../components/Button";
+import { changeColor } from "../../util/theme/ThemeAction";
+import { formatAmount } from 'src/util/HelperFunctions';
+import { calculateGoalSuggestions } from "../util/GoalsCalculationUtil";
+
+export const AdditionalGoal = ({ navigation }) => {
+  const [select, setSelect] = useState(0);
+  const [selectedStartDate, setSelectedStartDate] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [showCalender, setShowCalender] = useState(false);
+  const [dateTextColor, setDateTextColor] = useState(false);
+  const [iconColor, setIconColor] = useState(false);
+  const [goalName, setGoalName] = useState("");
+  const [description, setDescription] = useState("");
+  const [goalAmount, setGoalAmount] = useState("");
+  const [monthlySavingsRate, setMonthlySavingsRate] = useState("");
+
+
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+
+  const dispatchColor = useDispatch();
+
+  const { t } = useTranslation();
+  const styles = getStyles(theme);
+
+  const onDateChange = (date) => {
+    const formattedDate = moment(date).format("DD/MM/YYYY");
+    setSelectedDate(formattedDate);
+    setSelectedStartDate(date);
+    setShowCalender(false);
+  };
+
+  const handleSubmit = () => {
+    if(!selectedDate){
+      blanktoast.show("Please select a goal date", 1000);
+      return false;
+    } else if (goalName === "") {
+      blanktoast.show("Goal name cannot be empty", 1000);
+      return false;
+    } else if (description === "") {
+      blanktoast.show("Description cannot be empty", 1000);
+      return false;
+    } else if (goalAmount === "") {
+      blanktoast.show("Goal amount cannot be empty", 1000);
+      return false;
+    } else if (monthlySavingsRate === "") {
+      blanktoast.show("Monthly savings rate cannot be empty", 1000);
+      return false;
+    } else {
+      // retrieve currently saved additional goals list
+      getAsyncStorage('additionalGoals')
+      .then((additionalGoalsFromStorage) => {
+        console.log(additionalGoalsFromStorage);
+        console.log('Create new goal: ');
+        // create new goal object to be stored
+        const newGoal = {
+          goalName: goalName,
+          goalDescription: description,
+          goalDate: selectedDate,
+          goalAmount: goalAmount,
+          goalMonthlySavingsRate: monthlySavingsRate,
+        };
+        console.log(newGoal);
+        // append to current additional goals list or create new single item list if empty
+        var currentAdditionalGoals;
+        if (additionalGoalsFromStorage == null) {
+          console.log('creating a new single item list for additional goals as no additional goals exist')
+          currentAdditionalGoals = [newGoal];
+        } else {
+          console.log('appending a new single item to the list of existing additional goals')
+          let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
+          let tempData = []; // Make a new array
+          tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+          tempData.push(newGoal);
+          currentAdditionalGoals = tempData; // need to use JSON.parse because AsyncStorage only accepts strings
+        }
+        setAsyncStorage('additionalGoals', JSON.stringify(currentAdditionalGoals)) // need to use JSON.stringify because AsyncStorage only accepts strings
+        .then(_ => {
+          return calculateGoalSuggestions(t)
+          .then(_ => {
+            console.log(`Completed goals calculation, navigating to Goals`);
+            navigation.navigate(t("Goals.Screens.Goals"));
+          });
+        });
+      });
+    }
+  };
+
+  const handlePressCalender = () => {
+    setShowCalender(true);
+    setDateTextColor(true);
+    setIconColor(true);
+  };
+
+  const dateActiveIcon = require("resources/img/date-active-pink.png");
+  const pastCodeActiveIcon = require("resources/img/post-code-active-pink.png");
+  const leftArrowActiveIcon = require("resources/img/left-arrow-pink.png");
+  const rightArrowActiveIcon = require("resources/img/right-arrow-pink.png");
+
+  const getValueTextInputChange = (numberAsText) => {
+    console.log(numberAsText);
+    let numberWithoutCommas = numberAsText.replaceAll(",", "").replaceAll(".", "");
+    console.log(formatAmount(Number(numberWithoutCommas)));
+    return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+  };
+
+  const startDate = selectedDate ? selectedDate.toString() : "";
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView>
+        <View style={styles.inputContainer}>
+          <Inputfield
+            style={styles.inputStyle}
+            themeColor={theme.RED_MARS}
+            value={goalName}
+            onChangeText={(val) => setGoalName(val)}
+            onFocusdata={(val) => console.log(val)}
+            autoCapitalize="none"
+            labelText={t("Goals.AdditionalGoal.goalNamePlaceholder")}
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <Inputfield
+            style={styles.inputStyle}
+            themeColor={theme.RED_MARS}
+            value={description}
+            onChangeText={(val) => setDescription(val)}
+            onFocusdata={(val) => console.log(val)}
+            autoCapitalize="none"
+            labelText={t("Goals.AdditionalGoal.descriptionPlaceholder")}
+          />
+        </View>
+        <View style={styles.calenderInputContainer}>
+          <TouchableOpacity
+            onPress={handlePressCalender}
+            style={[
+              styles.calenderInputContainer1,
+              dateTextColor ? { borderColor: theme.RED_MARS } : { borderColor: theme.PRIMARY_BORDER_COLOR },
+            ]}
+          >
+            <View style={{ justifyContent: "center" }}>
+              <Text
+                style={{
+                  color: dateTextColor ? theme.RED_MARS : theme.PRIMARY_BORDER_COLOR,
+                  fontFamily: FONT_FAMILY_NETTO_PRO,
+                  fontSize: FONT_SIZE_EXTRA_SMALL,
+                }}
+              >
+                {selectedDate
+                  ? selectedDate
+                  : t("Goals.AdditionalGoal.goalDatePlaceholder")}
+              </Text>
+            </View>
+            <View
+              style={{
+                justifyContent: "center",
+                paddingBottom: Platform.OS === "ios" ? hp("0.5%") : 0,
+              }}
+            >
+              <Image
+                source={
+                  iconColor
+                    ? dateActiveIcon
+                    : require("resources/img/date-inactive.png")
+                }
+                style={{
+                  width: wp("6%"),
+                  height: wp("6%"),
+                }}
+              />
+            </View>
+          </TouchableOpacity>
+        </View>
+        {showCalender ? (
+          <View style={styles.calenderContainer}>
+            <CalendarPicker
+              onDateChange={onDateChange}
+              selectedDayColor={theme.RED_MARS}
+              selectedDayTextColor={theme.PRIMARY_TEXT_COLOR}
+              todayBackgroundColor={'transparent'}
+              selectedStartDate={selectedStartDate}
+              textStyle={{
+                color: theme.PRIMARY_TEXT_COLOR,
+                fontFamily:FONT_FAMILY_NETTO_PRO
+              }}
+              width={wp('90%')}
+              weekdays={['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']}
+              previousComponent={
+                <Image
+                  source={leftArrowActiveIcon}
+                  style={{
+                    width: 28,
+                    height: 28,
+                    marginLeft: wp("10%"),
+                  }}
+                />
+              }
+              dayLabelsWrapper={{
+                borderTopWidth:0,
+                borderBottomWidth:0
+              }}
+              monthTitleStyle={{
+                fontFamily:FONT_FAMILY_NETTO_PRO,
+                fontSize:FONT_SIZE_SMALL
+              }}
+              yearTitleStyle={{
+                fontFamily:FONT_FAMILY_NETTO_PRO,
+                fontSize:FONT_SIZE_SMALL
+              }}
+              nextComponent={
+                <Image
+                  source={rightArrowActiveIcon}
+                  style={{
+                    width: 28,
+                    height: 28,
+                    marginRight: wp("10%"),
+                  }}
+                />
+              }
+            />
+          </View>
+        ) : null}
+        <View style={styles.inputParagraphContainer}>
+          <Text style={styles.inputParagraphText}>
+            {t("Goals.AdditionalGoal.goalDateExplanation")}
+          </Text>
+        </View>
+        <View style={styles.inputContainer}>
+          <Inputfield
+            style={styles.inputStyle}
+            themeColor={theme.RED_MARS}
+            labelText={t("Goals.AdditionalGoal.goalAmountPlaceholder")}
+            value={goalAmount}
+            onChangeText={(val) => setGoalAmount(val)}
+            onFocusdata={(val) => console.log(val)}
+            autoCapitalize="none"
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <Inputfield
+            style={styles.inputStyle}
+            themeColor={theme.RED_MARS}
+            labelText={t("Goals.AdditionalGoal.monthlySavingsRatePlaceholder")}
+            value={monthlySavingsRate}
+            onChangeText={(val) => setMonthlySavingsRate(val)}
+            onFocusdata={(val) => console.log(val)}
+            autoCapitalize="none"
+          />
+        </View>
+        <View style={styles.inputParagraphContainer}>
+          <Text style={styles.inputParagraphText}>
+            {t("Goals.AdditionalGoal.monthlySavingsRateExplanation")}{`${(monthlySavingsRate * 12 / 365).toFixed(2)}`}€
+          </Text>
+        </View>
+        <View style={styles.buttonContainer}>
+          <Button
+            backgroundColor={theme.RED_MARS}
+            btnTitle={t("create")}
+            navigation={navigation}
+            onPressData={() => handleSubmit()}
+            btnTextColor={theme.PRIMARY_TEXT_COLOR}
+            fontSize={FONT_SIZE_SMALL}
+            fontFamily={FONT_FAMILY_NETTO_PRO}
+          />
+        </View>
+        <Toast
+            position="center"
+            ref={(ref) => {
+              blanktoast = ref;
+            }}
+            style={{ backgroundColor: BLACK }}
+        />
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
