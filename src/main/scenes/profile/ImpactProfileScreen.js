@@ -39,7 +39,7 @@ import { MyAppBar } from '../../components/MyAppBar';
 import { setAsyncStorage } from '../../util/StorageHelper';
 import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 
-export function EsgProfileScreen({ navigation }) {
+export function ImpactProfileScreen({ navigation }) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
   const [questionOneOptionsList, setQuestionOneOptionsList] =
     useState(questionOneOptions);
@@ -399,7 +399,7 @@ export function EsgProfileScreen({ navigation }) {
                 onPress={() => {
                   var portfolioList = calculatePortfolio(overallPoints);
                   scrollFlatListToPosition(0);
-                  navigation.navigate('EarthScreen', {
+                  navigation.navigate('ImpactScreen', {
                     esgScore: overallPoints,
                     portfolioList: portfolioList,
                   });
