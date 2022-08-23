@@ -20,7 +20,7 @@ export const PortfolioCustomPieChart = ({ data, colours, accessor, absolute }) =
         [categories.WASSER_MEER]: theme.BLUE_EARTH, // BLUE COMMUNICATION
         [categories.ERNAEHRUNG_LANDWIRTSCHAFT]: theme.BLUE_NEPTUNE, // BLUE DOCUMENTS
         [categories.LEADERSHIP_SUSTAINABILITY]: theme.RED_MARS, // RED FINANCE
-        [categories.INNOVATION_TECHNOLOGIE]: theme.ORANGE, // ORANGE RISK
+        [categories.INNOVATION_TECHNOLOGIE]: theme.ORANGE_SUN, // ORANGE RISK
         [categories.ENERGIE_WENDE]: theme.YELLOW_VENUS, // YELLOW SCORE
         [categories.ROHSTOFFE_RESOURCEN]: theme.YELLOW_SATURN, // GOLD IMPACT
         [categories.VERANTWORTUNGSBEWUSSTSEIN]: theme.GREEN_URANUS // GREEN_HOME

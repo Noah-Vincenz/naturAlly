@@ -4,7 +4,9 @@ export const goalsReducer = (prevState, action) => {
             return {
                 ...prevState,
                 srriRecommendations: action.srriRecommendations,
-                personalGoals: action.personalGoals,
+                pensionRecommendations: action.pensionRecommendations,
+                propertyRecommendations: action.propertyRecommendations,
+                additionalGoals: action.additionalGoals,
                 isLoading: false,
                 isRefreshing: false
             };
@@ -12,7 +14,9 @@ export const goalsReducer = (prevState, action) => {
             return {
                 ...prevState,
                 srriRecommendations: null,
-                personalGoals: null,
+                pensionRecommendations: null,
+                propertyRecommendations: null,
+                additionalGoals: null,
                 isLoading: false,
                 isRefreshing: false
             };
@@ -26,7 +30,9 @@ export const goalsReducer = (prevState, action) => {
 
 export const initialState = {
     srriRecommendations: [],
-    personalGoals: [],
+    additionalGoals: [],
+    propertyRecommendations: [],
+    pensionRecommendations: [],
     isLoading: true,
     isRefreshing: false,
 };

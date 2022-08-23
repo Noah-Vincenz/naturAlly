@@ -6,7 +6,7 @@ import { WHITE, SECONDARY } from 'resources/styles/colours'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import { base_url, joinPath, getAccount, getBankIdsAndAccountIdsAndAccountTypesAndRoutings } from 'src/util/BanksApiUtils';
-import { BLACK, WHITE_DARK, GREY_EXTRA_DARK, GREEN_TARGETS, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
+import { BLACK, WHITE_DARK, GREY_EXTRA_DARK, GREEN_FINANCES, GREY_DARK, GREY_LIGHT, GREY_MEDIUM, GREY_EXTRA_LIGHT } from 'resources/styles/colours';
 import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD, FONT_WEIGHT_REGULAR } from 'resources/styles/typography';
 import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import { accountsReducer, initialState } from 'src/scenes/finances/reducers/AccountsReducer.js';
@@ -17,6 +17,7 @@ import { FONT_SIZE_STANDARD_LARGE } from '../../resources/styles/typography';
 import { DARK_BACKGROUND } from '../../resources/styles/colours';
 import { formatAmount } from '../../util/HelperFunctions';
 import { useTranslation } from "react-i18next";
+import {useSelector} from 'react-redux';
 
 // need to find way to not use FlatList inside ScrollView (if possible)
 LogBox.ignoreLogs(['VirtualizedLists should never be nested inside plain ScrollViews with the same orientation - use another VirtualizedList-backed container instead.']);
@@ -48,6 +49,7 @@ export function AccountsScreen({ navigation }) {
   const { url: initialUrl, processing } = useInitialURL();
   const [activeSections, setActiveSections] = useState([]);
   const { t } = useTranslation();
+  const theme = useSelector((state) => state.ThemeReducer.theme);
 
   // functions
   const onRefreshControlPulled = useCallback(() => {
@@ -161,14 +163,14 @@ export function AccountsScreen({ navigation }) {
               name='keyboard-arrow-up'
               color={WHITE_DARK}
               size={35}
-              style={{backgroundColor: DARK_BACKGROUND}}
+              style={{backgroundColor: theme.PRIMARY_BACKGROUND_COLOR}}
             />
           ) : (
             <Icon
               name='keyboard-arrow-down'
               color={WHITE_DARK}
               size={35}
-              style={{backgroundColor: DARK_BACKGROUND}}
+              style={{backgroundColor: theme.PRIMARY_BACKGROUND_COLOR}}
             />
           )}
         </View>
@@ -379,7 +381,7 @@ const styles = StyleSheet.create({
       alignSelf: 'center',
       width: '97%',
       marginVertical: '1%',
-      backgroundColor: DARK_BACKGROUND,
+      backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
     },
     accountContainerTop: {
       borderTopLeftRadius: 5,
@@ -438,7 +440,7 @@ const styles = StyleSheet.create({
     },
     addAccountButtonText: {
       textAlign: 'center',
-      color: DARK_BACKGROUND,
+      color: theme.PRIMARY_BACKGROUND_COLOR,
       fontSize: FONT_SIZE_HEADING,
     },
     payTransferButton: {
