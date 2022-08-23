@@ -11,7 +11,7 @@ import { RadioButtonWithText } from 'src/model/RadioButtons.js';
 //import Picker from '@gregfrench/react-native-wheel-picker'; TODO: Dont use deprecated -> find smth else
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
-import { DARK_BACKGROUND, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 // var PickerItem = Picker.Item;
 
@@ -397,7 +397,7 @@ const styles = StyleSheet.create({
     doneButtonEnabledText: {
         textAlign: 'center',
         fontSize: FONT_SIZE_HEADING,
-        color: DARK_BACKGROUND
+        color: BLACK
     },
     doneButtonDisabledText: {
         textAlign: 'center',

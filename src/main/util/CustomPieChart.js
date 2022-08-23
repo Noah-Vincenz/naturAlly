@@ -9,7 +9,7 @@ export const CustomPieChart = ({ data, colours, accessor, absolute }) => {
     const [isLoading, setLoading] = useState(true);
 
     const defaultColours = [
-        '#EF8C9F', // RED_FINANCE_DARK
+        '#EF8C9F', // RED_GOALS_DARK
         '#84D4F4', // BLUE_COMMUNICATION_DARK
         '#fdb492', // ORANGE_RISK_DARK
         '#A7D4AD', // GREEN_PROFILE_DARK

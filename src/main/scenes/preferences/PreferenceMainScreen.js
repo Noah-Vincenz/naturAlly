@@ -15,7 +15,7 @@ import {
   FONT_SIZE_STANDARD,
 } from "resources/styles/typography";
 import {
-  GREEN_TARGETS,
+  GREEN_FINANCES,
   GREY_LIGHT,
   BLACK,
   WHITE,
