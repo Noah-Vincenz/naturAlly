@@ -6,7 +6,7 @@ import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper';
 import { formatAmount } from 'src/util/HelperFunctions';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Slider } from '@miblanchard/react-native-slider';
-import { propertyPensionEnum } from 'src/scenes/goals/util/GoalsCalculationUtil';
+import { goalEnum } from 'src/scenes/goals/util/GoalsCalculationUtil';
 import { TwoButtonChangeRecommendationAlertModalDateTimePicker, TwoButtonChangeRecommendationAlertModalSlider } from 'src/util/AlertModal';
 import { PropertyMeasureExplanationModalAlertOK, PropertyPensionExplanationModalAlertOK, CapitalExplanationModalAlertOK } from '../PropertyRecommendationScreenModalAlert';
 import { useSelector } from 'react-redux';
@@ -61,19 +61,19 @@ export function PropertyRecommendation({ route, navigation }) {
     getAsyncStorage('propertyRecommendations')
     .then((propertyRecommendationsFromStorage) => {
       // need to use moment to avoid timezone issues
-      const goalDateFromStorage = moment(propertyRecommendationsFromStorage[propertyPensionEnum.GOAL_DATE]).format('DD MMM YYYY');
-      const daysUntilGoalFromStorage = propertyRecommendationsFromStorage[propertyPensionEnum.DAYS_UNTIL_GOAL];
-      const goalAmountFromStorage = propertyRecommendationsFromStorage[propertyPensionEnum.GOAL_AMOUNT];
-      const pensionPredictionFromStorage = propertyRecommendationsFromStorage[propertyPensionEnum.PENSION_PREDICTION];
-      const capitalRequiredFromStorage = propertyRecommendationsFromStorage[propertyPensionEnum.CAPITAL_REQUIRED];
-      const savingsRateDailyFromStorage = propertyRecommendationsFromStorage[propertyPensionEnum.SAVINGS_RATE_DAILY];
-      const savingsRateMonthlyFromStorage = propertyRecommendationsFromStorage[propertyPensionEnum.SAVINGS_RATE_MONTHLY];
-      setMaxDaysUntilGoal(propertyRecommendationsFromStorage[propertyPensionEnum.MAX_DAYS_UNTIL_GOAL]);
-      setMaxGoalAmount(propertyRecommendationsFromStorage[propertyPensionEnum.MAX_GOAL_AMOUNT]);
-      setMaxPensionPrediction(propertyRecommendationsFromStorage[propertyPensionEnum.MAX_PENSION_PREDICTION]);
-      setMaxCapitalRequired(propertyRecommendationsFromStorage[propertyPensionEnum.MAX_CAPITAL_REQUIRED]);
-      setMaxSavingsRateDaily(propertyRecommendationsFromStorage[propertyPensionEnum.MAX_SAVINGS_RATE_DAILY]);
-      setMaxSavingsRateMonthly(propertyRecommendationsFromStorage[propertyPensionEnum.MAX_SAVINGS_RATE_MONTHLY]);
+      const goalDateFromStorage = moment(propertyRecommendationsFromStorage[goalEnum.GOAL_DATE]).format('DD MMM YYYY');
+      const daysUntilGoalFromStorage = propertyRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
+      const goalAmountFromStorage = propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
+      const pensionPredictionFromStorage = propertyRecommendationsFromStorage[goalEnum.PENSION_PREDICTION];
+      const capitalRequiredFromStorage = propertyRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED];
+      const savingsRateDailyFromStorage = propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
+      const savingsRateMonthlyFromStorage = propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
+      setMaxDaysUntilGoal(propertyRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL]);
+      setMaxGoalAmount(propertyRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT]);
+      setMaxPensionPrediction(propertyRecommendationsFromStorage[goalEnum.MAX_PENSION_PREDICTION]);
+      setMaxCapitalRequired(propertyRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED]);
+      setMaxSavingsRateDaily(propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY]);
+      setMaxSavingsRateMonthly(propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY]);
       // set state values
       setGoalDate(goalDateFromStorage);
       setDaysUntilGoal(daysUntilGoalFromStorage);
@@ -101,7 +101,7 @@ export function PropertyRecommendation({ route, navigation }) {
         <View style={styles.mainContainer}>
           <View style={styles.sliderView}>
             <View style={styles.goalDateView}>
-              <Text style={styles.textHeader}>{t("Goals.Status.propertyPensionEnum.goalDate")}</Text>
+              <Text style={styles.textHeader}>{t("Goals.Status.goalEnum.goalDate")}</Text>
               <Text style={styles.goalDateText}>{goalDate}</Text>
             </View>
             <DateTimePicker
@@ -117,7 +117,7 @@ export function PropertyRecommendation({ route, navigation }) {
                 if (changeAlertAlreadyDisplayed) {
                   getAsyncStorage('propertyRecommendations')
                   .then(propertyRecommendationsFromStorage => {
-                    propertyRecommendationsFromStorage[propertyPensionEnum.GOAL_DATE] = selectedDate;
+                    propertyRecommendationsFromStorage[goalEnum.GOAL_DATE] = selectedDate;
                     setAsyncStorage('propertyRecommendations', propertyRecommendationsFromStorage)
                     .then(_ => {
                       onDateChange(event, selectedDate);
@@ -136,14 +136,14 @@ export function PropertyRecommendation({ route, navigation }) {
               setEditingRecommendationSliderAlertEnabled(true);
             }
           }}>
-            <Text style={styles.textHeader}>{t("Goals.Status.propertyPensionEnum.daysUntilGoal")}</Text>
+            <Text style={styles.textHeader}>{t("Goals.Status.goalEnum.daysUntilGoal")}</Text>
             <Slider
               disabled={!sliderOneEnabled}
               value={daysUntilGoal}
               onValueChange={sliderPosition => {
                 getAsyncStorage('propertyRecommendations')
                 .then(propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[propertyPensionEnum.DAYS_UNTIL_GOAL] = sliderPosition;
+                  propertyRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL] = sliderPosition;
                   setAsyncStorage('propertyRecommendations', propertyRecommendationsFromStorage)
                   .then(_ => {
                     setDaysUntilGoal(sliderPosition);
@@ -166,14 +166,14 @@ export function PropertyRecommendation({ route, navigation }) {
               setEditingRecommendationSliderAlertEnabled(true);
             }
           }}>
-            <Text style={styles.textHeader}>{t("Goals.Status.propertyPensionEnum.dailySavingsRate")}</Text>
+            <Text style={styles.textHeader}>{t("Goals.Status.goalEnum.dailySavingsRate")}</Text>
             <Slider
               disabled={!sliderTwoEnabled}
               value={savingsRateDaily}
               onValueChange={sliderPosition => {
                 getAsyncStorage('propertyRecommendations')
                 .then(propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[propertyPensionEnum.SAVINGS_RATE_DAILY] = sliderPosition;
+                  propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY] = sliderPosition;
                   setAsyncStorage('propertyRecommendations', propertyRecommendationsFromStorage)
                   .then(_ => {
                     setSavingsRateDaily(sliderPosition);
@@ -196,14 +196,14 @@ export function PropertyRecommendation({ route, navigation }) {
               setEditingRecommendationSliderAlertEnabled(true);
             }
           }}>
-            <Text style={styles.textHeader}>{t("Goals.Status.propertyPensionEnum.monthlySavingsRate")}</Text>
+            <Text style={styles.textHeader}>{t("Goals.Status.goalEnum.monthlySavingsRate")}</Text>
             <Slider
               disabled={!sliderThreeEnabled}
               value={savingsRateMonthly}
               onValueChange={sliderPosition => {
                 getAsyncStorage('propertyRecommendations')
                 .then(propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[propertyPensionEnum.SAVINGS_RATE_MONTHLY] = sliderPosition;
+                  propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY] = sliderPosition;
                   setAsyncStorage('propertyRecommendations', propertyRecommendationsFromStorage)
                   .then(_ => {
                     setSavingsRateMonthly(sliderPosition);
@@ -240,7 +240,7 @@ export function PropertyRecommendation({ route, navigation }) {
               onValueChange={sliderPosition => {
                 getAsyncStorage('propertyRecommendations')
                 .then(propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[propertyPensionEnum.PENSION_PREDICTION] = sliderPosition;
+                  propertyRecommendationsFromStorage[goalEnum.PENSION_PREDICTION] = sliderPosition;
                   setAsyncStorage('propertyRecommendations', propertyRecommendationsFromStorage)
                   .then(_ => {
                     setPensionPrediction(sliderPosition);
@@ -277,7 +277,7 @@ export function PropertyRecommendation({ route, navigation }) {
               onValueChange={sliderPosition => {
                 getAsyncStorage('propertyRecommendations')
                 .then(propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[propertyPensionEnum.GOAL_AMOUNT] = sliderPosition;
+                  propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT] = sliderPosition;
                   setAsyncStorage('propertyRecommendations', propertyRecommendationsFromStorage)
                   .then(_ => {
                     setGoalAmount(sliderPosition);
@@ -314,7 +314,7 @@ export function PropertyRecommendation({ route, navigation }) {
               onValueChange={sliderPosition => {
                 getAsyncStorage('propertyRecommendations')
                 .then(propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[propertyPensionEnum.CAPITAL_REQUIRED] = sliderPosition;
+                  propertyRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED] = sliderPosition;
                   setAsyncStorage('propertyRecommendations', propertyRecommendationsFromStorage)
                   .then(_ => {
                     setCapitalRequired(sliderPosition);

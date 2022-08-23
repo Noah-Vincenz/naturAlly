@@ -44,10 +44,8 @@ export const getStyles = (theme) => StyleSheet.create({
   
     },
     topZieleView: {
-      height: '50%'
     },
     bottomZieleView: {
-      height: '50%'
     },
     pieChartsContainer: {
       flexDirection: 'row',
