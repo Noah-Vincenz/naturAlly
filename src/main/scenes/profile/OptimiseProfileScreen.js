@@ -187,7 +187,7 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     orangeTextStyle: {
-      color: theme.ORANGE,
+      color: theme.ORANGE_SUN,
       fontSize: FONT_SIZE_SMALL,
     },
     completeProfileButtonViewStyle: {

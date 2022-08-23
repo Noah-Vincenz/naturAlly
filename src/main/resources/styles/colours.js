@@ -1,35 +1,22 @@
 export const BLACK = '#000000';
 export const WHITE = '#FFFFFF';
-export const PRIMARY_ORANGE_DARK = '#FF7035';
-export const PRIMARY_ORANGE_LIGHT = '#CA3F00';
-// DARK MODE
-// our home color background - from dark to light
-// export const DARK_BACKGROUND_0 = '#003329' // GREEN_HOME_DARK ish w 900
-// export const DARK_BACKGROUND_1 = '#004235' // GREEN_HOME_DARK w 900
-// export const DARK_BACKGROUND_2 = '#005D4F' // GREEN_HOME_DARK w 800
-// export const DARK_BACKGROUND_3 = '#7CC4BB' // GREEN_HOME_DARK w 200
-// export const DARK_BACKGROUND = '#272727' // grey = GREY_EXTRA_DARK_1
-
-export const DARK_BACKGROUND = BLACK;
-
-// example backgrounds
-// export const DARK_BACKGROUND_BLUE_1 = '#171F24' // tonal: 4BB2F9 w 900
-// export const DARK_BACKGROUND_BLUE_2 = '#18242B' // tonal: 84C9FB w 900
 
 // all original CI colors with 200 tonal
 // see https://material.io/design/color/the-color-system.html#tools-for-picking-colors
-export const GREEN_TARGETS_DARK = '#A9D5A1';
+export const GREEN_FINANCES_DARK = '#A9D5A1';
 export const GREEN_PROFILE_DARK = '#A7D4AD';
 export const BLUE_COMMUNICATION_DARK = '#84D4F4';
 export const BLUE_DOCUMENTS_DARK = '#97C5D8';
-export const RED_FINANCE_DARK = '#EF8C9F';
+export const RED_GOALS_DARK = '#EA718B';
 // export const ORANGE_RISK_DARK = '#FEB294'
 export const ORANGE_RISK_DARK = '#fdb492'; // this was created by ED unlike others
 export const YELLOW_SCORE_DARK = '#FBDB7A';
 export const GOLD_IMPACT_DARK = '#E2E299';
 export const GREEN_HOME_DARK = '#7EC3BB'; // standard color
+export const GREEN_DARK = '#68AA6D';
+export const GREEN_LIGHT = '#397A41'; 
 // non dark CI colors
-export const GREEN_TARGETS = '#4d9f39';
+export const GREEN_FINANCES = '#4d9f39';
 export const GREEN_PROFILE = '#397a41';
 export const ORANGE_RISK = '#fe6925';
 export const ORANGE_RISK_NEXT_TO_SELECTED = '#fe9d72';
@@ -54,7 +41,6 @@ export const GREY_EXTRA_DARK = '#404040' // lowest emphasis text items -- disabl
 export const GREY_EXTRA_DARK_1 = '#272727'
 
 
-// export const GREY_EXTRA_DARK_1 = '#272727' // = DARK_BACKGROUND
 export const GREY_EXTRA_DARK_2 = '#121212'; // almost black
 
 // actions
@@ -69,8 +55,6 @@ export const BLUE_DARK = '#003f5c';
 
 // red
 export const RED_DARK = '#FFA18A';
-// green
-export const GREEN_DARK = '#B7E3B2';
 
 export const GRANITE_GRAY = '#585858';
 
@@ -90,7 +74,25 @@ export const RISK_YELLOW = '#FFF34E';
 export const BLUE = "#5EBAFC"
 export const YELLOW = "#FFF34E";
 
-export const PINK = "#EA718B";
 export const DARK_GRADIENT1 = "#323539"
 export const DARK_GRADIENT2 = "#262727"
 export const DARK_GRADIENT3 = "#0D0D0D"
+
+// DARK MODE
+export const ORANGE_SUN_DARK = '#FF7035';
+export const GREEN_MERCURY_DARK = "#68AA6D";
+export const GREEN_URANUS_DARK = "#458A7B";
+export const YELLOW_VENUS_DARK = "#FFF34E";
+export const YELLOW_SATURN_DARK = "#F7BD58";
+export const RED_MARS_DARK = "#EA718B";
+export const BLUE_EARTH_DARK = "#5EBAFC";
+export const BLUE_NEPTUNE_DARK = "#5DA0BF";
+// LIGHT MODE
+export const ORANGE_SUN_LIGHT = '#CA3F00';
+export const GREEN_MERCURY_LIGHT = "#397A41";
+export const GREEN_URANUS_LIGHT = "#105C4F";
+export const YELLOW_VENUS_LIGHT = "#F9C100";
+export const YELLOW_SATURN_LIGHT = "#C18D28";
+export const RED_MARS_LIGHT = "#A01641";
+export const BLUE_EARTH_LIGHT = "#0D8AC9";
+export const BLUE_NEPTUNE_LIGHT = "#1A486A";

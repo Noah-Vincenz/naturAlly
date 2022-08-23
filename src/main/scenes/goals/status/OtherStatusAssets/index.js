@@ -4,7 +4,7 @@ import { Dimensions } from "react-native";
 import { formatAmount } from 'src/util/HelperFunctions';
 import { FlatList, TextInput } from 'react-native-gesture-handler';
 import { setAsyncStorage, getAsyncStorage } from 'src/util/StorageHelper';
-import { calculateGoalSuggestions, otherStatusEnum } from '../../util/GoalsCalculationUtil';
+import { calculateGoalSuggestions, srriEnum, otherStatusEnum } from '../../util/GoalsCalculationUtil';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import DropDownPicker from 'react-native-dropdown-picker';
@@ -17,7 +17,7 @@ const getValueTextInputChange = (numberAsText) => {
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
 
-export function OtherStatus({ navigation, route }) {
+export function OtherStatusAssets({ navigation, route }) {
   const { t } = useTranslation();
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
@@ -52,7 +52,7 @@ export function OtherStatus({ navigation, route }) {
     {
       title: t("Goals.Status.otherStatusEnum.otherLiabilities"),
       type: otherStatusEnum.OTHER_LIABILITIES,
-      'index': 4,
+      'index': 3,
       explanation: t("Goals.Status.otherLiabilitiesExplanation"),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: []
@@ -84,10 +84,10 @@ export function OtherStatus({ navigation, route }) {
   const updateSections = (activeSectionsIn) => setActiveSections(activeSectionsIn);
 
   useEffect(() => {
-    getAsyncStorage('currentOtherStatus')
-    .then((currentOtherStatusFromStorage) => {
-      if (currentOtherStatusFromStorage != null) {
-        setSections(currentOtherStatusFromStorage);
+    getAsyncStorage('currentOtherStatusAssets')
+    .then((currentOtherStatusAssetsFromStorage) => {
+      if (currentOtherStatusAssetsFromStorage != null) {
+        setSections(currentOtherStatusAssetsFromStorage);
       }
       setLoading(false);
     });
@@ -304,21 +304,51 @@ export function OtherStatus({ navigation, route }) {
             onChange={updateSections}
           />
           <TouchableOpacity style={styles.continueButton} onPress={() => { 
-            console.log('Pressing NEXT on continued status screen')
+            console.debug('Pressing NEXT on \'continued status assets\' screen');
             setAsyncStorage('currentIncome', netIncome)
             .then(_ => {
               setAsyncStorage('currentSrriStatus', srriData)
               .then(_ => {
-                setAsyncStorage('currentOtherStatus', sections)
+                setAsyncStorage('currentOtherStatusAssets', sections)
                 .then(_ => {
-                  return calculateGoalSuggestions(netIncome, 
-                    srriData,
-                    sections
-                  )
+                  console.log(`Starting goals calculation`);
+                  return calculateGoalSuggestions(t)
                   .then(_ => {
-                    navigation.navigate(nextScreen, {
-    
-                    });
+                    console.log(`Completed goals calculation, navigating to [${nextScreen}] screen if no existing property / pension savings have been identified`);
+                    // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
+                    var pensionSavingsSum = 0;
+                    srriData.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0].content
+                            .filter(it => it.type.label == t("Goals.Status.pensionSavings"))
+                            .forEach(it => pensionSavingsSum = pensionSavingsSum + it.value);
+                    console.log(`Calculated pension savings sum: ${pensionSavingsSum}`);
+                    var propertySavingsSum = 0;
+                    srriData.filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0].content
+                            .filter(it => it.type.label == t("Goals.Status.propertySavings"))
+                            .forEach(it => propertySavingsSum = propertySavingsSum + it.value);
+                    console.log(`Calculated property savings sum: ${propertySavingsSum}`);
+                    if (pensionSavingsSum != 0 || propertySavingsSum != 0) {
+                      console.log(`Not navigating directly to ${nextScreen}`);
+                      if (pensionSavingsSum != 0 && propertySavingsSum != 0) {
+                        navigation.navigate(t("Goals.Screens.ExistingPropertyContracts"), {
+                          showExistingPensionContractsScreen: true,
+                          nextScreen: nextScreen,
+                        });
+                      } else if (propertySavingsSum != 0) {
+                        navigation.navigate(t("Goals.Screens.ExistingPropertyContracts"), {
+                          showExistingPensionContractsScreen: false,
+                          nextScreen: nextScreen,
+                        });
+                      } else { // only pensionSavingsSum != 0
+                        navigation.navigate(t("Goals.Screens.ExistingPensionContracts"), {
+                          nextScreen: nextScreen,
+                          propertyAssetsAreBeingMoved: true // no existing property contracts
+                        });
+                      }
+                    } else {
+                      console.log(`Navigating directly to ${nextScreen}`);
+                      navigation.navigate(nextScreen, {
+                      });
+                    }
                   });
                 });
               });

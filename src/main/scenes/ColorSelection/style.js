@@ -33,11 +33,11 @@ export const getStyles = (theme,themeColor) =>
   },
   inputStyle: {
     borderBottomWidth: 0.6,
-    borderColor: theme.PRIMARY_TEXT_COLOR,
+    borderColor: theme.themeColor,
     color: themeColor,
     fontFamily: FONT_FAMILY_NETTO_PRO,
     paddingRight:wp('20%'),
-    paddingLeft:Platform.OS === 'ios' ? wp('1%'): 0,
+    // paddingLeft:Platform.OS === 'ios' ? wp('1%'): 0,
     paddingBottom:Platform.OS === 'ios' ? 5 : 3
   },
   inputParagraphContainer: {
