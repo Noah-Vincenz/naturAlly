@@ -69,16 +69,17 @@ export function SrriStatus({ navigation, route }) {
       {label: t("Goals.Status.otherMaxSrri2"), value: t("Goals.Status.otherMaxSrri2"), textStyle: styles.unselectedDropDownItemText}
     ],
     [
-      {label: t("Goals.Status.bonds"), value: t("Goals.Status.bonds"), textStyle: styles.unselectedDropDownItemText},
-      {label: t("Goals.Status.bondOrPensionFunds"), value: t("Goals.Status.bondOrPensionFunds"), textStyle: styles.unselectedDropDownItemText},
-      {label: t("Goals.Status.shortTermBondFunds"), value: t("Goals.Status.shortTermBondFunds"), textStyle: styles.unselectedDropDownItemText},
+      {label: t("Goals.Status.bondsFunds"), value: t("Goals.Status.bondsFunds"), textStyle: styles.unselectedDropDownItemText},
+      {label: t("Goals.Status.pensionSavings"), value: t("Goals.Status.pensionSavings"), textStyle: styles.unselectedDropDownItemText},
+      {label: t("Goals.Status.propertySavings"), value: t("Goals.Status.propertySavings"), textStyle: styles.unselectedDropDownItemText},
+      {label: t("Goals.Status.educationSavings"), value: t("Goals.Status.educationSavings"), textStyle: styles.unselectedDropDownItemText},
       {label: t("Goals.Status.otherMaxSrri3"), value: t("Goals.Status.otherMaxSrri3"), textStyle: styles.unselectedDropDownItemText}
     ],
     [
       {label: t("Goals.Status.mixedFunds"), value: t("Goals.Status.mixedFunds"), textStyle: styles.unselectedDropDownItemText},
       {label: t("Goals.Status.equityFunds"), value: t("Goals.Status.equityFunds"), textStyle: styles.unselectedDropDownItemText},
       {label: t("Goals.Status.otherFunds"), value: t("Goals.Status.otherFunds"), textStyle: styles.unselectedDropDownItemText},
-      {label: t("Goals.Status.otherMaxSrri4"), value: t("Goals.Status.otherMaxSrri4"), textStyle: styles.unselectedDropDownItemText}
+      {label: t("Goals.Status.otherMinSrri4"), value: t("Goals.Status.otherMinSrri4"), textStyle: styles.unselectedDropDownItemText}
     ]
   ]);
 
@@ -180,7 +181,7 @@ export function SrriStatus({ navigation, route }) {
                         scrollViewProps={{ // only works for Android
                           persistentScrollbar: true
                         }}
-                        items={dropDownItems[section.index]}
+                        items={dropDownItems[section.index - 1]}
                         maxHeight={Dimensions.get("window").height / 8} // same as assetBodyView height
                         dropDownStyle={styles.dropDownDropDownStyle}
                         containerStyle={styles.dropDownContainerStyle}
@@ -352,7 +353,7 @@ export function SrriStatus({ navigation, route }) {
             onChange={updateSections}
           ></Accordion>
           <TouchableOpacity style={styles.continueButton} onPress={() => {
-            navigation.navigate(t("Goals.Screens.StatusContinued"), {
+            navigation.navigate(t("Goals.Screens.StatusContinuedAssets"), {
               nextScreen: nextScreen,
               netIncome: netIncome,
               srriData: sections
