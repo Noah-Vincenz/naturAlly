@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {
   Text,
   View,
@@ -18,30 +18,48 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast, {DURATION} from 'react-native-easy-toast';
 import {setAsyncStorage} from '../../util/StorageHelper';
 import {restoreUsertoken} from '../../util/userReducerAction/userAction';
+import {useFocusEffect} from '@react-navigation/native';
+import {
+  clearLoginUserData,
+  getAllRegistrationData,
+  insertLoginUserData,
+} from '../../database/DatabaseConfig';
 
-
-export function SignIn({ navigation }) {
-  const [email, setEmail] = useState("");
+export function SignIn({navigation}) {
+  const [email, setEmail] = useState('');
   const [verifyEmail, setVerifyEmail] = useState(false);
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState('');
   const [closePassword, setClosePassword] = useState(true);
-  const theme = useSelector((state) => state.ThemeReducer.theme);
-  const themeColor = useSelector((state) => state.ThemeReducer.color);
+  const [signUpData, setSignUpData] = React.useState([]);
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const themeColor = useSelector(state => state.ThemeReducer.color);
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
+  let blanktoast = useRef(null);
   const {t} = useTranslation();
   const styles = getStyles(theme, themeColor);
 
   const dispatch = useDispatch();
 
+  useFocusEffect(
+    React.useCallback(() => {
+      const registrationData = getAllRegistrationData();
+      if (registrationData) {
+        setSignUpData(registrationData);
+      }
+    }, []),
+  );
+
   const handleSignIn = () => {
     if (email === '') {
       blanktoast.show('Email cannot be empty', 1000);
       return false;
+    } else if (password === '') {
+      blanktoast.show('Password cannot be empty', 1000);
     } else if (!verifyEmail) {
-      blanktoast.show("Enter valid email address", 1000);
-    } else if (password === "") {
-      blanktoast.show("Password cannot be empty", 1000);
+      blanktoast.show('Enter valid email address', 1000);
+    } else if (password === '') {
+      blanktoast.show('Password cannot be empty', 1000);
       return false;
     } else {
       AsyncStorage.getItem('User_data').then(User_data => {
@@ -51,23 +69,45 @@ export function SignIn({ navigation }) {
           console.log('email', email);
           console.log('USER_DATA.password', userData.password);
           console.log('password', password);
-          if (userData.email === email && userData.password === password) {
-            blanktoast.show("Login Success", 1000);
-            userData.loggedIn = true
-            userData.isBiometrySet = "No"
-            setAsyncStorage('User_data', userData).then((data) => {
-              dispatch(restoreUsertoken(userData))
-              setTimeout(() => {
-                if (userData.profileCompleted == false) {
-                  navigation.navigate('Color Selection');
-                } else {
-                  navigation.navigate('RootNavigator', {screen: 'Main Tabs'});
-                }
-              }, 2000);
-            });
-          } else {
-            blanktoast.show('Login Failed', 1000);
-          }
+          // if (userData.email === email && userData.password === password) {
+          signUpData.map(item => {
+            console.log('item', item);
+            if (item.userEmail == email && item.password == password) {
+              const data = {
+                userId: item.userId,
+                userFirstName: item.firstName,
+                userLastName: item.lastName,
+                userEmail: item.userEmail,
+                userPhoneNumber: item.phoneNumber,
+              };
+              try {
+                clearLoginUserData();
+                insertLoginUserData(data);
+                blanktoast.show('Login Success', 1000);
+                userData.loggedIn = true;
+                userData.isBiometrySet = 'No';
+
+                setAsyncStorage('User_data', userData).then(data => {
+                  dispatch(restoreUsertoken(userData));
+                });
+                setTimeout(() => {
+                  if (userData.profileCompleted == false) {
+                    navigation.navigate('Color Selection');
+                  } else {
+                    navigation.navigate('RootNavigator', {
+                      screen: 'Main Tabs',
+                    });
+                  }
+                }, 2000);
+              } catch (error) {
+                console.log('error', error);
+                blanktoast.show('Login Failed', 1000);
+              }
+            }
+          });
+          // } else {
+          //   blanktoast.show('Login Failed', 1000);
+          // }
         } else {
           blanktoast.show('Plzzz provide valid email', 1000);
         }
@@ -139,14 +179,13 @@ export function SignIn({ navigation }) {
               <Inputfield
                 style={styles.inputStyle}
                 value={email}
-                onChangeText={(val) => {
-                  setEmail(val)
+                onChangeText={val => {
+                  setEmail(val);
                   if (emailRegex.test(val)) {
-                    setVerifyEmail(emailRegex.test(val))
+                    setVerifyEmail(emailRegex.test(val));
                   }
-                }
-                }
-                labelText={t("Login.EmailPlaceholder")}
+                }}
+                labelText={t('Login.EmailPlaceholder')}
                 activeIcon={messageActiveIcon}
                 inActiveIcon={require('resources/img/message-inactive.png')}
                 autoCapitalize="none"

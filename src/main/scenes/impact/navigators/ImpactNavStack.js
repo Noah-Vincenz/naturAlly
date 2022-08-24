@@ -5,6 +5,7 @@ import { ImpactProfileScreen } from '../../profile/ImpactProfileScreen';
 import {ImpactLoadingScreen} from '../ImpactLoadingScreen';
 import {ImpactScreen} from '../ImpactScreen';
 const ImpactStack = createStackNavigator();
+const RiskStack = createStackNavigator();
 
 // Earth Screens
 export const ImpactNavStack = ({route}) => {

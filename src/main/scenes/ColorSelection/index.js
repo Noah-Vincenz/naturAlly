@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import {
   SafeAreaView,
   Text,
@@ -35,6 +35,7 @@ export const ColorSelection = ({ navigation, route }) => {
   const [dateTextColor, setDateTextColor] = useState(false);
   const [iconColor, setIconColor] = useState(false);
   const [postCode, setPostCode] = useState("");
+  let blanktoast = useRef(null);
   const [isBiometrySet, setIsBiometrySet] = useState("No")
   const [isBiometricAgreed, setIsBiometricAgreed] = useState("")
   const theme = useSelector((state) => state.ThemeReducer.theme);
