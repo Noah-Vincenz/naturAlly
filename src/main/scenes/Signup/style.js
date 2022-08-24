@@ -21,6 +21,8 @@ export const getStyles = (theme, themeColor) =>
       borderBottomWidth: 0.6,
       borderColor: theme.PRIMARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO,
+      paddingRight: wp("20%"),
+      //paddingLeft: Platform.OS === "ios" ? wp("1%") : wp('1%'),
       paddingBottom: Platform.OS === "ios" ? 5 : 3,
       color: themeColor,
     },
@@ -90,9 +92,10 @@ export const getStyles = (theme, themeColor) =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     countryPickerButtonStyle: {
-      top: wp('8%'),
+      top: wp('5%'),
       width: wp('12%'),
-      paddingBottom: wp('1.2%')
+      paddingBottom: wp('1.2%'),
+      // backgroundColor: 'red'
     },
     countrySelected: {
       borderBottomColor: theme.ORANGE,

@@ -27,6 +27,7 @@ import {
   EBONY_CLAY,
   GRAY_5,
   SWAMP,
+  GREY_MEDIUM,
 } from '../../resources/styles/colours';
 import {
   FONT_SIZE_SMALL_10,
