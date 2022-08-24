@@ -7,7 +7,6 @@ import {
 } from "resources/styles/typography";
 import { 
   WHITE_DARK,
-  PRIMARY_ORANGE_DARK,
   GREY_DARK,
   GREY_EXTRA_DARK_1 
 } from "resources/styles/colours";
@@ -55,13 +54,13 @@ export const HomeScreen = ({navigation}) => {
             <View style={styles.sideContentContainer}>
               <View style={styles.sideInnerContainer}>
                   <Text style={{color:theme.PRIMARY_TEXT_COLOR,fontSize:FONT_SIZE_EXTRA_SMALL,fontFamily:FONT_FAMILY_NETTO_PRO,opacity:0.6}}>naturAlly AG</Text>
-                  <Text style={{color:theme.ORANGE,fontFamily:FONT_FAMILY_NETTO_PRO,fontSize:FONT_SIZE_EXTRA_SMALL_2}}>256.031 Follower:innen</Text>
-                  <Text style={{color:theme.ORANGE,fontFamily:FONT_FAMILY_NETTO_PRO,fontSize:FONT_SIZE_EXTRA_SMALL_2}}>Heute 11:22</Text>
+                  <Text style={{color:theme.ORANGE_SUN,fontFamily:FONT_FAMILY_NETTO_PRO,fontSize:FONT_SIZE_EXTRA_SMALL_2}}>256.031 Follower:innen</Text>
+                  <Text style={{color:theme.ORANGE_SUN,fontFamily:FONT_FAMILY_NETTO_PRO,fontSize:FONT_SIZE_EXTRA_SMALL_2}}>Heute 11:22</Text>
               </View>
             </View>
         </View> 
         <View style={styles.InnerCardContainerTwo}>
-            <Text style={{color:theme.PRIMARY_TEXT_COLOR,fontSize:FONT_SIZE_EXTRA_SMALL_2,opacity:0.8}}>Welcome <Text style={{color:theme.ORANGE}}>Ally</Text> to the naturAlly universe. Learn more about our future together <Text style={{color:PRIMARY_ORANGE_DARK,textDecorationLine: 'underline'}}>HERE</Text>.</Text>
+            <Text style={{color:theme.PRIMARY_TEXT_COLOR,fontSize:FONT_SIZE_EXTRA_SMALL_2,opacity:0.8}}>Welcome <Text style={{color:theme.ORANGE_SUN}}>Ally</Text> to the naturAlly universe. Learn more about our future together <Text style={{color:theme.ORANGE_SUN,textDecorationLine: 'underline'}}>HERE</Text>.</Text>
         </View>   
       </View>
       </ScrollView>
@@ -99,7 +98,7 @@ const getStyles = (theme) =>
       alignSelf:'center'
     },
     CHANNELContainer:{
-      backgroundColor:theme.ORANGE,
+      backgroundColor:theme.ORANGE_SUN,
       height:hp('8%'),
       justifyContent:'center',
       borderRadius:10, 
@@ -111,7 +110,7 @@ const getStyles = (theme) =>
       fontSize:FONT_SIZE_SMALL
     },
     EVENTContainer:{
-     backgroundColor:theme.ORANGE,
+     backgroundColor:theme.ORANGE_SUN,
     // width:wp('45%'),
      marginTop:hp('1.5%'),
      height:hp('8%'),

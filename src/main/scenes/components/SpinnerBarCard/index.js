@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Image, Text, TouchableOpacity } from "react-native";
 import {
-  PINK,
+  RED_GOALS_DARK,
   WHITE_DARK,
   BLACK,
   GREY_MEDIUM,
@@ -50,9 +50,9 @@ const SpinnerBarCard = ({
             top:-hp('1.4%')
           }}
           progressValueStyle={{
-            color: PINK,
+            color: RED_GOALS_DARK,
           }}
-          activeStrokeColor={PINK}
+          activeStrokeColor={RED_GOALS_DARK}
           inActiveStrokeColor={theme.BLACK}
           progressValueFontSize={FONT_SIZE_STANDARD_SMALL_1}
           activeStrokeWidth={6}

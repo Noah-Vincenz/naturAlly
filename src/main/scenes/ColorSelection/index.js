@@ -106,46 +106,46 @@ export const ColorSelection = ({ navigation, route }) => {
 
 
   const dateActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/date-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/date-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
           ? require("resources/img/date-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
             ? require("resources/img/date-active-pink.png")
             : require("resources/img/date-active.png");
 
-  const pastCodeActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+  const postCodeActiveIcon =
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/post-code-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/post-code-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
           ? require("resources/img/post-code-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
             ? require("resources/img/post-code-active-pink.png")
             : require("resources/img/post-code-active.png");
 
   const leftArrowActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/left-arrow-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/left-arrow-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
           ? require("resources/img/left-arrow-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
             ? require("resources/img/left-arrow-pink.png")
             : require("resources/img/left-arrow.png");
 
   const rightArrowActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/right-arrow-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/right-arrow-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
           ? require("resources/img/right-arrow-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
             ? require("resources/img/right-arrow-pink.png")
             : require("resources/img/right-arrrow.png");
 
@@ -154,31 +154,31 @@ export const ColorSelection = ({ navigation, route }) => {
       key: "orange",
       tick_image_active: require("resources/img/tick_orange_active.png"),
       tick_image_inactive: require("resources/img/orange_inactive.png"),
-      active_color: theme.ORANGE
+      active_color: theme.ORANGE_SUN
     },
     {
       key: "green",
       tick_image_active: require("resources/img/tick_green_active.png"),
       tick_image_inactive: require("resources/img/green_inactive.png"),
-      active_color: theme.PRIMARY_GREEN
+      active_color: theme.GREEN_MERCURY
     },
     {
       key: "yellow",
       tick_image_active: require("resources/img/tick_yellow_active.png"),
       tick_image_inactive: require("resources/img/yellow_inactive.png"),
-      active_color: theme.PRIMARY_YELLOW
+      active_color: theme.YELLOW_VENUS
     },
     {
       key: "blue",
       tick_image_active: require("resources/img/tick_blue_active.png"),
       tick_image_inactive: require("resources/img/blue_inactive.png"),
-      active_color: theme.PRIMARY_BLUE
+      active_color: theme.BLUE_EARTH
     },
     {
       key: "red",
       tick_image_active: require("resources/img/tick_pink_active.png"),
       tick_image_inactive: require("resources/img/pink_inactive.png"),
-      active_color: theme.PRIMARY_RED
+      active_color: theme.RED_MARS
     },
   ];
 
@@ -254,7 +254,7 @@ export const ColorSelection = ({ navigation, route }) => {
             <CalendarPicker
               onDateChange={onDateChange}
               selectedDayColor={themeColor}
-              selectedDayTextColor={themeColor == theme.PRIMARY_YELLOW ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON : theme.PRIMARY_TEXT_COLOR}
+              selectedDayTextColor={themeColor == theme.YELLOW_VENUS ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON : theme.PRIMARY_TEXT_COLOR}
               todayBackgroundColor={'transparent'}
               selectedStartDate={selectedStartDate}
               textStyle={{
@@ -311,7 +311,7 @@ export const ColorSelection = ({ navigation, route }) => {
             value={postCode}
             onChangeText={(val) => setPostCode(val)}
             onFocusdata={(val) => console.log(val)}
-            activeIcon={pastCodeActiveIcon}
+            activeIcon={postCodeActiveIcon}
             inActiveIcon={require("resources/img/post-code-inactive.png")}
             autoCapitalize="none"
           />
@@ -354,7 +354,7 @@ export const ColorSelection = ({ navigation, route }) => {
               btnTitle={t("ColorSelection.SubmitBTN")}
               navigation={navigation}
               onPressData={() => handleSubmit()}
-              btnTextColor={themeColor == theme.PRIMARY_YELLOW ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON : theme.PRIMARY_TEXT_COLOR}
+              btnTextColor={themeColor == theme.YELLOW_VENUS ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON : theme.PRIMARY_TEXT_COLOR}
               fontSize={FONT_SIZE_SMALL}
               fontFamily={FONT_FAMILY_NETTO_PRO}
             />

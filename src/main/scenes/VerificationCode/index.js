@@ -175,22 +175,22 @@ export function VerificationCode({navigation, route}) {
             onPress={handleSubmit}
             // onPress={handleSignIn}
           >
-            {themeColor === theme.PRIMARY_GREEN ? (
+            {themeColor === theme.GREEN_MERCURY ? (
               <Image
                 source={require('resources/img/next-btn-green-icon.png')}
                 style={styles.imageIcon}
               />
-            ) : themeColor === theme.PRIMARY_YELLOW ? (
+            ) : themeColor === theme.YELLOW_VENUS ? (
               <Image
                 source={require('resources/img/next-btn-yellow-icon.png')}
                 style={styles.imageIcon}
               />
-            ) : themeColor === theme.PRIMARY_BLUE ? (
+            ) : themeColor === theme.BLUE_EARTH ? (
               <Image
                 source={require('resources/img/next-btn-blue-icon.png')}
                 style={styles.imageIcon}
               />
-            ) : themeColor === theme.PRIMARY_RED ? (
+            ) : themeColor === theme.RED_MARS ? (
               <Image
                 source={require('resources/img/next-btn-pink-icon.png')}
                 style={styles.imageIcon}
