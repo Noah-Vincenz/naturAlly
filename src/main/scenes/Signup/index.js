@@ -15,6 +15,7 @@ import { useSelector } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
 import { BLACK } from "resources/styles/colours";
+import { insertRegistrationData } from "../../database/DatabaseConfig";
 // import PhoneInput from "react-native-phone-number-input";
 // import Icon from 'react-native-vector-icons/dist/FontAwesome'
 import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal'
@@ -38,6 +39,8 @@ export function Signup({ navigation }) {
   const [confirmPass, setConfirmPass] = useState("");
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
+  let blanktoast = useRef(null);
+
   const [formattedText, setFormattedText] = useState(false);
   const [pickr, setPickr] = useState({ "callingCode": ["49"], "cca2": "DE", "currency": ["EUR"], "flag": "flag-de", "name": "Germany", "region": "Europe", "subregion": "Western Europe" });
   const [isPasswordValid, setIsPasswordValid] = useState(false);
@@ -89,10 +92,17 @@ export function Signup({ navigation }) {
         email: emailAdd,
         phoneNo: phoneNo,
         password: createPassword,
-        loggedIn: true,
-        profileCompleted: false,
-        isBiometricAgreed: "NoResponse"
+        loggedIn:true,
+        profileCompleted:false
       };
+      const userData = {
+        firstName: fname,
+        lastName: lname,
+        userEmail: emailAdd,
+        phoneNumber: phoneNo,
+        password: createPassword,
+      }
+      insertRegistrationData(userData);
       AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
         if (err) {
           console.log(err);
@@ -103,22 +113,22 @@ export function Signup({ navigation }) {
           },
           method: "POST",
           body: JSON.stringify({
-            toEmail: Userdata.email
+            toEmail:Userdata.email
           }),
         })
-          .then((response) => response.json())
-          .then((response2) => {
-            var msgstr = response2.msg.split(" ")
-            if (response2.data) {
-              blanktoast.show("User signup successful", 1000);
-              setTimeout(() => {
-                navigation.navigate("Verification Code", {
-                  otp: msgstr[5],
-                  toEmail: Userdata.email
-                });
-              }, 1000);
-            }
-          });
+        .then((response) => response.json())
+        .then((response2) => {
+          var msgstr = response2.msg.split(" ")
+          if(response2.data){
+            blanktoast.show("User signup successful", 1000);
+            setTimeout(() => {
+              navigation.navigate("Verification Code",{
+                otp:msgstr[5],
+                toEmail:Userdata.email
+              });
+            }, 1000);
+          }
+        });
       });
     }
   };
