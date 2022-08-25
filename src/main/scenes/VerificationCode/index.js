@@ -36,6 +36,7 @@ export function VerificationCode({navigation, route}) {
   const states = useSelector(state => state.userReducer)
     // console.log('state', states);
   const dispatch = useDispatch();
+  let blanktoast = useRef(null);
 
   const handleSubmit = () => {
     // if(otpcode === code){
