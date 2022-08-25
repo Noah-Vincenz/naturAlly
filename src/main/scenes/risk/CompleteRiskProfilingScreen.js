@@ -735,7 +735,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
                     //   'riskProfilingScore',
                     //   timeHorizonScore + '',
                     // );
-                    navigation.navigate('ImpactScreen');
+                    navigation.navigate('RiskScreen');
                   }}
                   style={[
                     styles.nextButtonViewStyle,
