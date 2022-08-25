@@ -32,6 +32,7 @@ import {
 } from "react-native-global-props";
 import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics'
 import TouchID from "react-native-touch-id";
+import { clearLoginUserData } from './src/main/database/DatabaseConfig';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -278,6 +279,7 @@ export default App = () => {
         });
       },
       signOut: () => {
+        clearLoginUserData()
         removeAsyncStorage('managementToken').then(bool => {
           console.log(`signed out management access: ${bool}`);
           dispatch(signOutManagement());

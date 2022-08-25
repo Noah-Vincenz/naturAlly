@@ -176,6 +176,7 @@ export function MyDrawer() {
               )}
             </View>
             {/* <DrawerItemList {...props} /> */}
+            <DrawerContentScrollView scrollEnabled={true} {...props}>
             <DrawerItemList state={newState} {...rest} />
             <DrawerItem label="Watchlist" />
             <DrawerItem label="Discover" />
@@ -185,6 +186,7 @@ export function MyDrawer() {
             <DrawerItem label="Invite Friends" />
             <DrawerItem label="Logout" onPress={signOut} />
           </DrawerContentScrollView>
+          </>
         );
       }}>
       <Drawer.Screen
