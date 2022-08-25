@@ -1,14 +1,12 @@
 import {createStackNavigator} from '@react-navigation/stack';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
-import {RiskProfilingScreen} from '../../profile/RiskProfilingScreen';
-import {CompleteRiskProfilingScreen} from '../CompleteRiskProfilingScreen';
+import { ImpactProfileScreen } from '../../profile/ImpactProfileScreen';
 import {ImpactLoadingScreen} from '../ImpactLoadingScreen';
 import {ImpactScreen} from '../ImpactScreen';
 const ImpactStack = createStackNavigator();
-const RiskStack = createStackNavigator();
 
-// Impact Screens
+// Earth Screens
 export const ImpactNavStack = ({route}) => {
   const {t} = useTranslation();
   return (
@@ -22,8 +20,7 @@ export const ImpactNavStack = ({route}) => {
         component={ImpactLoadingScreen}
       />
       <ImpactStack.Screen name="ImpactScreen" component={ImpactScreen} />
-      <ImpactStack.Screen name="RiskProfilingScreen" component={RiskProfilingScreen} />
-      <ImpactStack.Screen name="CompleteRiskProfilingScreen" component={CompleteRiskProfilingScreen} />
+      <ImpactStack.Screen name="ImpactProfileScreen" component={ImpactProfileScreen} />
     </ImpactStack.Navigator>
   );
 };
