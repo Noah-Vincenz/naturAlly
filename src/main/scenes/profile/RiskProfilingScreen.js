@@ -196,7 +196,9 @@ export function RiskProfilingScreen({route, navigation}) {
 
   const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
     let updatedState = list.map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+      it.id === item.id
+        ? { ...it, selected: true }
+        : { ...it, selected: false },
     );
     setList(updatedState);
     setPoints(item.points);
@@ -298,7 +300,10 @@ export function RiskProfilingScreen({route, navigation}) {
                       riskToleranceScore: riskToleranceScore,
                     });
                   }}
-                  style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+                  style={[
+                    styles.nextButtonViewStyle,
+                    { marginLeft: wp('2%') },
+                  ]}>
                   <Text style={styles.nextButtonTextStyle}>{'Submit'}</Text>
                 </TouchableOpacity>
               ) : (
