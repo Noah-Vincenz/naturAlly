@@ -8,7 +8,7 @@ import {
     Image,
     ImageBackground,
 } from "react-native";
-import { PRIMARY_ORANGE_DARK, BLACK } from "resources/styles/colours";
+import { BLACK } from "resources/styles/colours";
 import { useTranslation } from "react-i18next";
 import { useSelector, useDispatch } from "react-redux";
 import Inputfield from "../components/Inputfield";

@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from "react";
 import { View, Image, Text } from "react-native";
 import {
-  PINK,
+  RED_GOALS_DARK,
   WHITE_DARK,
   BLACK,
   GREY_MEDIUM,
@@ -98,7 +98,7 @@ const RangeSliderCard = ({ from, to, rangeTextKey, rangeTextValue }) => {
         }}
         onValuesChangeFinish={sliderOneValuesChangeFinish}
         markerStyle={{
-          backgroundColor: PINK,
+          backgroundColor: RED_GOALS_DARK,
           width: wp("5%"),
           height: wp("5%"),
           borderWidth: 2,
@@ -107,7 +107,7 @@ const RangeSliderCard = ({ from, to, rangeTextKey, rangeTextValue }) => {
         min={from}
         max={to}
         selectedStyle={{
-          backgroundColor: PINK,
+          backgroundColor: RED_GOALS_DARK,
         }}
         trackStyle={{
           height: hp("0.8%"),
