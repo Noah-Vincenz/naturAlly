@@ -41,9 +41,11 @@ export function Signup({ navigation }) {
   const [formattedText, setFormattedText] = useState(false);
   const [pickr, setPickr] = useState({ "callingCode": ["49"], "cca2": "DE", "currency": ["EUR"], "flag": "flag-de", "name": "Germany", "region": "Europe", "subregion": "Western Europe" });
   const [isPasswordValid, setIsPasswordValid] = useState(false);
-  // const phoneInput = useRef(null);
   const phonenos = /^\+?([0-9]{2})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
-  const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
+  const lowercaseLetterRegex = new RegExp("[a-z]+");
+  const uppercaseLetterRegex = new RegExp("[A-Z]+");
+  const digitRegex = new RegExp("[0-9]+");
+  const specialCharRegex = new RegExp("[!,@,#,%,&,-,_]+");
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
@@ -182,6 +184,21 @@ export function Signup({ navigation }) {
     fontSize: FONT_SIZE_SMALL_15,
   };
 
+  const isValidPassword = (password) => {
+    console.debug('------');
+    console.debug(password.length > 7);
+    console.debug(lowercaseLetterRegex.test(password));
+    console.debug(uppercaseLetterRegex.test(password));
+    console.debug(digitRegex.test(password));
+    console.debug(specialCharRegex.test(password));
+    console.debug('------');
+    return password.length > 7 &&
+      lowercaseLetterRegex.test(password) &&
+      uppercaseLetterRegex.test(password) &&
+      digitRegex.test(password) &&
+      specialCharRegex.test(password);
+  }
+
   return (
     <View style={styles.safeArea}>
       <ImageBackground
@@ -278,7 +295,7 @@ export function Signup({ navigation }) {
                 value={createPassword}
                 onChangeText={(val) => {
                   setCreatePassword(val)
-                  let validPass  = strongRegex.test(val)
+                  let validPass = isValidPassword(val)
                   if (validPass) {
                     setIsPasswordValid(true)
                   }
