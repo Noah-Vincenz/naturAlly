@@ -12,8 +12,8 @@ const RootStack = createStackNavigator();
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
-  const state = useSelector(state => state.userReducer.userToken);
-  const states = useSelector(state => state.userReducer);
+  const state = useSelector(state => state.authReducer.userToken);
+  const states = useSelector(state => state.authReducer);
   console.log('state', states);
   return (
     <RootStack.Navigator screenOptions={{headerShown: false}}>

@@ -24,7 +24,7 @@ import {
 import moment from "moment";
 import { getStyles } from "./style";
 import Button from "../../components/Button";
-import { changeColor } from "../../util/theme/ThemeAction";
+import { changeColor } from "../../../state/theme/action-creator";
 import { formatAmount } from 'src/util/HelperFunctions';
 import { calculateGoalSuggestions } from "../util/GoalsCalculationUtil";
 
