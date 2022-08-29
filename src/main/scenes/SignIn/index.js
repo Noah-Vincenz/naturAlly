@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {
   Text,
   View,
@@ -8,7 +8,7 @@ import {
   Image,
   ImageBackground,
 } from 'react-native';
-import {PRIMARY_ORANGE_DARK, BLACK} from 'resources/styles/colours';
+import {BLACK} from 'resources/styles/colours';
 import {useTranslation} from 'react-i18next';
 import {useSelector, useDispatch} from 'react-redux';
 import Inputfield from '../components/Inputfield';
@@ -18,32 +18,48 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast, {DURATION} from 'react-native-easy-toast';
 import {setAsyncStorage} from '../../util/StorageHelper';
 import {restoreUsertoken} from '../../util/userReducerAction/userAction';
+import {useFocusEffect} from '@react-navigation/native';
+import {
+  clearLoginUserData,
+  getAllRegistrationData,
+  insertLoginUserData,
+} from '../../database/DatabaseConfig';
 
-
-export function SignIn({ navigation }) {
-  const [email, setEmail] = useState("");
+export function SignIn({navigation}) {
+  const [email, setEmail] = useState('');
   const [verifyEmail, setVerifyEmail] = useState(false);
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState('');
   const [closePassword, setClosePassword] = useState(true);
-  const theme = useSelector((state) => state.ThemeReducer.theme);
-  const themes = useSelector((state) => state);
-  // console.log('themessssss', themes);
-  const themeColor = useSelector((state) => state.ThemeReducer.color);
+  const [signUpData, setSignUpData] = React.useState([]);
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const themeColor = useSelector(state => state.ThemeReducer.color);
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
+  let blanktoast = useRef(null);
   const {t} = useTranslation();
   const styles = getStyles(theme, themeColor);
 
   const dispatch = useDispatch();
 
+  useFocusEffect(
+    React.useCallback(() => {
+      const registrationData = getAllRegistrationData();
+      if (registrationData) {
+        setSignUpData(registrationData);
+      }
+    }, []),
+  );
+
   const handleSignIn = () => {
     if (email === '') {
       blanktoast.show('Email cannot be empty', 1000);
       return false;
+    } else if (password === '') {
+      blanktoast.show('Password cannot be empty', 1000);
     } else if (!verifyEmail) {
-      blanktoast.show("Enter valid email address", 1000);
-    } else if (password === "") {
-      blanktoast.show("Password cannot be empty", 1000);
+      blanktoast.show('Enter valid email address', 1000);
+    } else if (password === '') {
+      blanktoast.show('Password cannot be empty', 1000);
       return false;
     } else {
       AsyncStorage.getItem('User_data').then(User_data => {
@@ -53,60 +69,82 @@ export function SignIn({ navigation }) {
           console.log('email', email);
           console.log('USER_DATA.password', userData.password);
           console.log('password', password);
-          if (userData.email === email && userData.password === password) {
-            blanktoast.show("Login Success", 1000);
-            userData.loggedIn = true
-            userData.isBiometrySet = "No"
-            setAsyncStorage('User_data', userData).then((data) => {
-              dispatch(restoreUsertoken(userData))
-              setTimeout(() => {
-                if (userData.profileCompleted == false) {
-                  navigation.navigate('Color Selection');
-                } else {
-                  navigation.navigate('RootNavigator', {screen: 'Main Tabs'});
-                }
-              }, 2000);
-            });
-          } else {
-            blanktoast.show('Login Failed', 1000);
-          }
+          // if (userData.email === email && userData.password === password) {
+          signUpData.map(item => {
+            console.log('item', item);
+            if (item.userEmail == email && item.password == password) {
+              const data = {
+                userId: item.userId,
+                userFirstName: item.firstName,
+                userLastName: item.lastName,
+                userEmail: item.userEmail,
+                userPhoneNumber: item.phoneNumber,
+              };
+              try {
+                clearLoginUserData();
+                insertLoginUserData(data);
+                blanktoast.show('Login Success', 1000);
+                userData.loggedIn = true;
+                userData.isBiometrySet = 'No';
+
+                setAsyncStorage('User_data', userData).then(data => {
+                  dispatch(restoreUsertoken(userData));
+                });
+                setTimeout(() => {
+                  if (userData.profileCompleted == false) {
+                    navigation.navigate('Color Selection');
+                  } else {
+                    navigation.navigate('RootNavigator', {
+                      screen: 'Main Tabs',
+                    });
+                  }
+                }, 2000);
+              } catch (error) {
+                console.log('error', error);
+                blanktoast.show('Login Failed', 1000);
+              }
+            }
+          });
+          // } else {
+          //   blanktoast.show('Login Failed', 1000);
+          // }
         } else {
-          blanktoast.show('Plzzz provide valid email', 1000);
+          blanktoast.show('Please provide valid email address', 1000);
         }
       });
     }
   };
 
   const messageActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require('resources/img/message-active-green.png')
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
       ? require('resources/img/message-active-yellow.png')
-      : themeColor === theme.PRIMARY_BLUE
+      : themeColor === theme.BLUE_EARTH
       ? require('resources/img/message-active-blue.png')
-      : themeColor === theme.PRIMARY_RED
+      : themeColor === theme.RED_MARS
       ? require('resources/img/message-active-pink.png')
       : require('resources/img/message-active.png');
 
   const eyeActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require('resources/img/eye-active-green.png')
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
       ? require('resources/img/eye-active-yellow.png')
-      : themeColor === theme.PRIMARY_BLUE
+      : themeColor === theme.BLUE_EARTH
       ? require('resources/img/eye-active-blue.png')
-      : themeColor === theme.PRIMARY_RED
+      : themeColor === theme.RED_MARS
       ? require('resources/img/eye-active-pink.png')
       : require('resources/img/eye-active.png');
 
   const eyeInActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require('resources/img/eye-close-active-green.png')
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
       ? require('resources/img/eye-close-active-yellow.png')
-      : themeColor === theme.PRIMARY_BLUE
+      : themeColor === theme.BLUE_EARTH
       ? require('resources/img/eye-close-active-blue.png')
-      : themeColor === theme.PRIMARY_RED
+      : themeColor === theme.RED_MARS
       ? require('resources/img/eye-close-active-pink.png')
       : require('resources/img/eye-close-active.png');
 
@@ -141,14 +179,13 @@ export function SignIn({ navigation }) {
               <Inputfield
                 style={styles.inputStyle}
                 value={email}
-                onChangeText={(val) => {
-                  setEmail(val)
+                onChangeText={val => {
+                  setEmail(val);
                   if (emailRegex.test(val)) {
-                    setVerifyEmail(emailRegex.test(val))
+                    setVerifyEmail(emailRegex.test(val));
                   }
-                }
-                }
-                labelText={t("Login.EmailPlaceholder")}
+                }}
+                labelText={t('Login.EmailPlaceholder')}
                 activeIcon={messageActiveIcon}
                 inActiveIcon={require('resources/img/message-inactive.png')}
                 autoCapitalize="none"
@@ -158,6 +195,7 @@ export function SignIn({ navigation }) {
               <Inputfield
                 style={styles.inputStyle}
                 value={password}
+                // themeColor={themeColor}
                 onChangeText={val => setPassword(val)}
                 labelText={t('Login.PasswordPlaceholder')}
                 activeIcon={closePassword ? eyeInActiveIcon : eyeActiveIcon}
@@ -176,22 +214,22 @@ export function SignIn({ navigation }) {
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignIn}>
-              {themeColor === theme.PRIMARY_GREEN ? (
+              {themeColor === theme.GREEN_MERCURY ? (
                 <Image
                   source={require('resources/img/next-btn-green-icon.png')}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_YELLOW ? (
+              ) : themeColor === theme.YELLOW_VENUS ? (
                 <Image
                   source={require('resources/img/next-btn-yellow-icon.png')}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_BLUE ? (
+              ) : themeColor === theme.BLUE_EARTH ? (
                 <Image
                   source={require('resources/img/next-btn-blue-icon.png')}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_RED ? (
+              ) : themeColor === theme.RED_MARS ? (
                 <Image
                   source={require('resources/img/next-btn-pink-icon.png')}
                   style={styles.imageIcon}

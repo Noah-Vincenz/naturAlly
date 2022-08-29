@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -28,6 +28,7 @@ export function ForgotPasswordScreen({ navigation }) {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const styles = getStyles(theme, themeColor);
+  let blanktoast = useRef(null);
 
   const validateMail = (mail) => {
     let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;

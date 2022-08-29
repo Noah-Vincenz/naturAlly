@@ -41,7 +41,6 @@ import {
 import {
   WHITE,
   STEPPER_GRAY,
-  PRIMARY_ORANGE_DARK,
 } from 'resources/styles/colours';
 import { MyAppBar } from '../../components/MyAppBar';
 import { setAsyncStorage } from '../../util/StorageHelper';
@@ -736,7 +735,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
                     //   'riskProfilingScore',
                     //   timeHorizonScore + '',
                     // );
-                    navigation.navigate('ImpactScreen');
+                    navigation.navigate('RiskScreen');
                   }}
                   style={[
                     styles.nextButtonViewStyle,

@@ -15,6 +15,9 @@ import { useSelector } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
 import { BLACK } from "resources/styles/colours";
+import { insertRegistrationData } from "../../database/DatabaseConfig";
+// import PhoneInput from "react-native-phone-number-input";
+// import Icon from 'react-native-vector-icons/dist/FontAwesome'
 import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal'
 import {
   FONT_SIZE_STANDARD,
@@ -36,12 +39,16 @@ export function Signup({ navigation }) {
   const [confirmPass, setConfirmPass] = useState("");
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
+  let blanktoast = useRef(null);
+
   const [formattedText, setFormattedText] = useState(false);
   const [pickr, setPickr] = useState({ "callingCode": ["49"], "cca2": "DE", "currency": ["EUR"], "flag": "flag-de", "name": "Germany", "region": "Europe", "subregion": "Western Europe" });
   const [isPasswordValid, setIsPasswordValid] = useState(false);
-  // const phoneInput = useRef(null);
   const phonenos = /^\+?([0-9]{2})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
-  const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
+  const lowercaseLetterRegex = new RegExp("[a-z]+");
+  const uppercaseLetterRegex = new RegExp("[A-Z]+");
+  const digitRegex = new RegExp("[0-9]+");
+  const specialCharRegex = new RegExp("[!,@,#,%,&,-,_]+");
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
@@ -85,10 +92,17 @@ export function Signup({ navigation }) {
         email: emailAdd,
         phoneNo: phoneNo,
         password: createPassword,
-        loggedIn: true,
-        profileCompleted: false,
-        isBiometricAgreed: "NoResponse"
+        loggedIn:true,
+        profileCompleted:false
       };
+      const userData = {
+        firstName: fname,
+        lastName: lname,
+        userEmail: emailAdd,
+        phoneNumber: phoneNo,
+        password: createPassword,
+      }
+      insertRegistrationData(userData);
       AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
         if (err) {
           console.log(err);
@@ -99,78 +113,78 @@ export function Signup({ navigation }) {
           },
           method: "POST",
           body: JSON.stringify({
-            toEmail: Userdata.email
+            toEmail:Userdata.email
           }),
         })
-          .then((response) => response.json())
-          .then((response2) => {
-            var msgstr = response2.msg.split(" ")
-            if (response2.data) {
-              blanktoast.show("User signup successful", 1000);
-              setTimeout(() => {
-                navigation.navigate("Verification Code", {
-                  otp: msgstr[5],
-                  toEmail: Userdata.email
-                });
-              }, 1000);
-            }
-          });
+        .then((response) => response.json())
+        .then((response2) => {
+          var msgstr = response2.msg.split(" ")
+          if(response2.data){
+            blanktoast.show("User signup successful", 1000);
+            setTimeout(() => {
+              navigation.navigate("Verification Code",{
+                otp:msgstr[5],
+                toEmail:Userdata.email
+              });
+            }, 1000);
+          }
+        });
       });
     }
   };
 
   const userActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/user-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/user-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
           ? require("resources/img/user-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
             ? require("resources/img/user-active-pink.png")
             : require("resources/img/user-active.png");
 
   const messageActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/message-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/message-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
           ? require("resources/img/message-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
             ? require("resources/img/message-active-pink.png")
             : require("resources/img/message-active.png");
 
   const phoneActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/phone-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/phone-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
           ? require("resources/img/phone-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
             ? require("resources/img/phone-active-pink.png")
             : require("resources/img/phone-active.png");
 
   const eyeActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/eye-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/eye-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
           ? require("resources/img/eye-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
             ? require("resources/img/eye-active-pink.png")
             : require("resources/img/eye-active.png");
 
   const eyeInActiveIcon =
-    themeColor === theme.PRIMARY_GREEN
+    themeColor === theme.GREEN_MERCURY
       ? require("resources/img/eye-close-active-green.png")
-      : themeColor === theme.PRIMARY_YELLOW
+      : themeColor === theme.YELLOW_VENUS
         ? require("resources/img/eye-close-active-yellow.png")
-        : themeColor === theme.PRIMARY_BLUE
+        : themeColor === theme.BLUE_EARTH
           ? require("resources/img/eye-close-active-blue.png")
-          : themeColor === theme.PRIMARY_RED
+          : themeColor === theme.RED_MARS
             ? require("resources/img/eye-close-active-pink.png")
             : require("resources/img/eye-close-active.png");
 
@@ -179,6 +193,21 @@ export function Signup({ navigation }) {
     onBackgroundTextColor: theme.ORANGE,
     fontSize: FONT_SIZE_SMALL_15,
   };
+
+  const isValidPassword = (password) => {
+    console.debug('------');
+    console.debug(password.length > 7);
+    console.debug(lowercaseLetterRegex.test(password));
+    console.debug(uppercaseLetterRegex.test(password));
+    console.debug(digitRegex.test(password));
+    console.debug(specialCharRegex.test(password));
+    console.debug('------');
+    return password.length > 7 &&
+      lowercaseLetterRegex.test(password) &&
+      uppercaseLetterRegex.test(password) &&
+      digitRegex.test(password) &&
+      specialCharRegex.test(password);
+  }
 
   return (
     <View style={styles.safeArea}>
@@ -276,7 +305,7 @@ export function Signup({ navigation }) {
                 value={createPassword}
                 onChangeText={(val) => {
                   setCreatePassword(val)
-                  let validPass  = strongRegex.test(val)
+                  let validPass = isValidPassword(val)
                   if (validPass) {
                     setIsPasswordValid(true)
                   }
@@ -315,22 +344,22 @@ export function Signup({ navigation }) {
               />
             </View>
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignUp}>
-              {themeColor === theme.PRIMARY_GREEN ? (
+              {themeColor === theme.GREEN_MERCURY ? (
                 <Image
                   source={require("resources/img/next-btn-green-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_YELLOW ? (
+              ) : themeColor === theme.YELLOW_VENUS ? (
                 <Image
                   source={require("resources/img/next-btn-yellow-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_BLUE ? (
+              ) : themeColor === theme.BLUE_EARTH ? (
                 <Image
                   source={require("resources/img/next-btn-blue-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.PRIMARY_RED ? (
+              ) : themeColor === theme.RED_MARS ? (
                 <Image
                   source={require("resources/img/next-btn-pink-icon.png")}
                   style={styles.imageIcon}
