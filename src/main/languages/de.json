@@ -3,7 +3,17 @@
   "Home": {
     "header": "Home",
     "post": "Was willst du teilen?",
-    "postBTN": "Teilen"
+    "postBTN": "Teilen",
+    "Recommended": "Empfohlen",
+    "Followers": "Follower:innen",
+    "Today": "Heute",
+    "NAturAllyAG": "naturAlly AG",
+    "WelcomeText": {
+      "Welcome": "Willkommen",
+      "Ally": "Ally",
+      "LongText": "zum naturAlly-Universum. Erfahren Sie mehr über unsere gemeinsame Zukunft",
+      "Here": "Hier"
+    }
   },
   "Finances": {
     "header": "Finanzen",
@@ -595,6 +605,14 @@
     "PreferenceProfile": "Profil",
     "PreferenceDesignTest": "Design sign"
   },
+  "Sun":{
+    "SunHeading":"SUN",
+    "SunWelcomeDescription":"Willkommen bei naturAlly.app im naturAlly-Universum. Sie werden Teil eines stetig wachsenden Systems, das für mehr Nachhaltigkeit im Finanzsektor sorgt. Im naturAlly-Universum erschaffen Sie Ihr eigenes Sonnensystem. Während Ihr System wächst und immer heller leuchtet, lernen Sie, wie Sie Ihr Geld nachhaltig und zukunftsorientiert anlegen können. Du erweiterst dein Wissen über Finanzen und lernst Gleichgesinnte kennen. naturAlly wird dich immer als treuer Verbündeter begleiten.",
+    "CongratulationsMarsMessage":"Herzlichen Glückwunsch! Sie haben Ihre ersten 100 naturAlly-Punkte (NP) gesammelt",
+    "SunPopupHeading":"Werden Sie Unterstützer",
+    "SunPopupContent":"Zurzeit unterstützen wir UNICEF Europa. Beitrag leisten und Punkte erhalten.",
+    "HomePlaceholder": "Was möchten Sie teilen?"
+  },
   "done": "Fertig",
   "continue": "Weiter",
   "ImpactScreen": {
@@ -614,5 +632,12 @@
     "getStarted": "Loslegen",
     "venusRisk": "Venus - Risiko",
     "venusSubText": "Für Anleger, die laufende Erträge und Stabilität suchen und weniger auf Wachstum bedacht sind."
+  },
+  "dummyData": {
+    "All":"Alle",
+    "ExplainerVideos":"Erklärende Videos",
+    "Documentaries": "Dokumentarfilme",
+    "PromotionalVideos": "Videos für Werbezwecke"
   }
+
 }
