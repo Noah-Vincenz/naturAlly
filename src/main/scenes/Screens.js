@@ -12,17 +12,14 @@ import { Image, StyleSheet, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { MyContext } from '../util/Context';
 import { DocsNavStack } from './docs/navigators/DocsNavStack';
-import { ESGEarthNavStack } from './esgprofile/navigators/ESGEarthNavStack';
+import { ImpactNavStack } from './impact/navigators/ImpactNavStack';
 import { FinancesNavStack } from './finances/navigators/FinancesNavStack';
 import { GoalsNavStack } from './goals/navigators/GoalsNavStack';
 import { HomeNavStack } from './home/HomeNavStack';
-import { CompleteRiskProfilingScreen } from './impact/CompleteRiskProfilingScreen';
-import {
-  ImpactNavStack,
-  RiskNavStack,
-} from './impact/navigators/ImpactNavStack';
+import { CompleteRiskProfilingScreen } from './risk/CompleteRiskProfilingScreen';
+import { RiskNavStack } from './risk/navigators/RiskNavStack';
 import { PreferenceNavStack } from './preferences/PreferenceNavStack';
-import { EsgProfileScreen } from './profile/EsgProfileScreen';
+import { ImpactProfileScreen } from './profile/ImpactProfileScreen';
 import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
 import { RiskProfilingScreen } from './profile/RiskProfilingScreen';
 
@@ -49,7 +46,7 @@ export function ScreensTabNavigator() {
             iconName = focused
               ? require('resources/img/finances-dark.png')
               : require('resources/img/finances-dark-gr.png');
-          } else if (route.name == 'ImpactLoadingScreen1') {
+          } else if (route.name == 'RiskLoadingScreen1') {
             iconName = focused
               ? require('resources/img/impact-dark.png')
               : require('resources/img/impact-dark-gr.png');
@@ -68,17 +65,56 @@ export function ScreensTabNavigator() {
       <Tab.Screen name="Home1" component={HomeNavStack} />
       <Tab.Screen name="Finances" component={FinancesNavStack} />
       <Tab.Screen
-        name="ImpactLoadingScreen1"
-        component={ImpactNavStack}
+        name="RiskLoadingScreen1"
+        component={RiskNavStack}
         options={({ route }) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
       />
       <Tab.Screen name="Goals" component={GoalsNavStack} />
+      {/* <Tab.Screen
+        name="Goals"
+        options={{
+          headerShown: false,
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    [
+                      focused
+                        ? { color: theme.RED_MARS }
+                        : { color: GREY_NORMAL },
+                    ],
+                  ]}
+                >
+                  Goals
+                </Text>
+              </View>
+            );
+          },
+          tabBarIcon: ({ color, focused }) =>
+            focused ? (
+              <Image
+                source={require("resources/img/goals-active.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ) : (
+              <Image
+                source={require("resources/img/goals-inactive.png")}
+                color={color}
+                style={styles.ICON_IMG}
+              />
+            ),
+        }}
+        component={GoalsNavStack}
+      /> */}
       {/* <Tab.Screen name="Docs" component={DocsNavStack} /> */}
       <Tab.Screen
         name="Docs"
-        component={ESGEarthNavStack}
+        component={ImpactNavStack}
         options={({ route }) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
@@ -90,8 +126,8 @@ export function ScreensTabNavigator() {
 const isTabBarVisible = route => {
   const routeName = getFocusedRouteNameFromRoute(route) ?? route.name;
   if (
+    routeName === 'RiskLoadingScreen' ||
     routeName === 'ImpactLoadingScreen' ||
-    routeName === 'EarthLoadingScreen' ||
     routeName === 'Docs'
   ) {
     return { display: 'none' };
@@ -116,14 +152,16 @@ export function MyDrawer() {
         const excludeNames = [
           'RiskProfilingScreen',
           'CompleteRiskProfilingScreen',
-          'EsgProfileScreen1',
+          'ImpactProfileScreen1',
         ];
         const newState = { ...state };
         newState.routes = newState.routes.filter(
           item => excludeNames.indexOf(item.name) === -1,
         );
         return (
-          <DrawerContentScrollView {...props} contentContainerStyle={{flex:1}}>
+          <DrawerContentScrollView
+            {...props}
+            contentContainerStyle={{ flex: 1 }}>
             <View style={styles.logoView}>
               {theme.mode === 'dark' ? (
                 <Image
@@ -138,6 +176,7 @@ export function MyDrawer() {
               )}
             </View>
             {/* <DrawerItemList {...props} /> */}
+            <DrawerContentScrollView scrollEnabled={true} {...props}>
             <DrawerItemList state={newState} {...rest} />
             <DrawerItem label="Watchlist" />
             <DrawerItem label="Discover" />
@@ -147,6 +186,7 @@ export function MyDrawer() {
             <DrawerItem label="Invite Friends" />
             <DrawerItem label="Logout" onPress={signOut} />
           </DrawerContentScrollView>
+          </>
         );
       }}>
       <Drawer.Screen
@@ -171,7 +211,7 @@ export function MyDrawer() {
         name="CompleteRiskProfilingScreen"
         component={CompleteRiskProfilingScreen}
       />
-      <Drawer.Screen name="EsgProfileScreen1" component={EsgProfileScreen} />
+      <Drawer.Screen name="ImpactProfileScreen1" component={ImpactProfileScreen} />
       <Drawer.Screen name="Preferences" component={PreferenceNavStack} />
     </Drawer.Navigator>
   );

@@ -29,7 +29,7 @@ export function InvestmentDetailsScreen({ route, navigation }) {
     backgroundGradientTo: "#08130D",
     backgroundGradientToOpacity: 0.5,
     decimalPlaces: 2, // optional, defaults to 2dp
-    // color: (opacity = 0) => GREEN_TARGETS,
+    // color: (opacity = 0) => GREEN_FINANCES,
     color: (opacity = 1) => `rgba(26, 255, 146, ${opacity})`,
     labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
     strokeWidth: 2, // optional, default 3

@@ -27,10 +27,14 @@
     "Screens": {
       "Goals": "Goals",
       "Status": "Status",
-      "StatusContinued": "Status (Continued)",
+      "StatusContinuedAssets": "Status (Assets)",
+      "StatusContinuedPayments": "Status (Payments)",
+      "ExistingPropertyContracts": "Property Savings Contracts",
+      "ExistingPensionContracts": "Pension Savings Contracts",
       "Safe": "Safe",
       "Property": "Property",
-      "Pension": "Pension"
+      "Pension": "Pension",
+      "AdditionalGoal": "Additional Goal"
     },
     "noActiveGoals": "No active goals",
     "initialExplanationNoGoals": "Dear user, you have not created any goals yet. Create your first goals here in order to achieve greater financial security for your future.",
@@ -68,16 +72,43 @@
     "safeExplanationModalText": "Your safety net. This is about liquid assets that you should have ready in case \"something comes up\". You know: back payment for energy consumption, repair of your e-bike, broken washing machine, annual holiday or skiing trip, or a reward that was simply due.",
     "propertyExplanationModalText": "Ownership is a goal for halfway through your professional life. Even if you do not want to own a house, this goal is definitely worth striving for. In addition to monetary assets, you should also accumulate tangible assets. If you do not use property yourself, you can rent it out and thus generate secure income. In addition, as inflation rises, you gain back what you lose with monetary assets.",
     "pensionExplanationModalText": "Sure, it's still a long way to go. But the earlier you start, the less it will cost you when you might need it most. You can ensure today that when you need it later, you will have enough assets to maintain your previous standard of living. The best way to do this is to invest in productive values here. This way you spread your money effectively.",
-    "realEstatePensionPrediction": "Real Estate Pension Prediction (monthly)",
-    "realEstateMeasure": "Real Estate Measure",
+    "realEstatePensionPrediction": "Real estate pension prediction (monthly)",
+    "realEstateMeasure": "Real estate measure",
     "equity": "Equity",
-    "pensionStart": "Pension Start",
-    "pensionValuePrediction": "Pension Value Prediction",
+    "pensionStart": "Pension start",
+    "pensionValuePrediction": "Expected pension value",
+    "other": "Other",
+    "AdditionalGoal": {
+      "goalDatePlaceholder": "Goal Date",
+      "goalNamePlaceholder": "Goal Name",
+      "descriptionPlaceholder": "Description",
+      "goalAmountPlaceholder": "Goal Amount",
+      "monthlySavingsRatePlaceholder": "Monthly Savings Rate",
+      "goalDateExplanation": "Please enter the date by which you want to have reached your goal",
+      "monthlySavingsRateExplanation": "daily savings rate of "
+    },
     "Status": {
       "propertyCapitalExplanation": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
       "otherCapitalExplanation": "Everything that you could not allocate to other credits before belongs here",
       "propertyFinancingExplanation": "There are usually one or more loans that were used to finance the property. You may be able to reduce your costs here by providing information.",
       "otherLiabilitiesExplanation": "Everything that you could not assign to other liabilities before belongs here.",
+      "monthlyRatePropertyExplanation": "Do you pay rent for your housing or do you own your own property? If you are a tenant, please enter your total monthly rent here. If you live in your own property, please enter your monthly contribution for your property financing here.",
+      "propertySavingsExplanation": "Perhaps you are already saving into a building savings contract, perhaps you have already concluded another contract with regular payments in order to achieve your property goal.",
+      "pensionSavingsExplanation": "Do you already have a life or pension insurance policy? Or have you taken out a fund savings plan for your old-age provision?",
+      "educationSavingsExplanation": "Do you already have an education insurance policy? Or have you taken out a fund savings plan for your childrens' education?",
+      "consumptionExplanation": "Maybe finAlly has already recognised your savings amounts or credit instalments. If not, please enter these here. Consumption is defined as processes involving travel, cars, electronics, your hobbies or other purchases.",
+      "buildingSocietyContract": "Building Society Contract",
+      "savingsContract": "Savings Contract",
+      "lifePensionInsurance": "Life/Pension Insurance",
+      "savings": "Savings",
+      "loan": "Loan",
+      "bondsFunds": "Bonds/Funds",
+      "pensionSavings": "Pension Savings",
+      "propertySavings": "Property Savings",
+      "educationSavings": "Education Savings",
+      "car": "Car",
+      "trip": "Trip",
+      "house": "House",
       "singleFamilyHome": "Single Family Home",
       "multipleFamilyHome": "Multi Family Home",
       "condominium": "Condominium",
@@ -108,7 +139,7 @@
       "mixedFunds": "Mixed Funds",
       "equityFunds": "Equity Funds",
       "otherFunds": "Other Funds",
-      "otherMaxSrri4": "Other (max SRRI 4)",
+      "otherMinSrri4": "Other (min SRRI 4)",
       "srriEnum": {
         "monthlyNetIncome": "Monthly Net Income",
         "liquidAssets": "Liquid Assets (SRRI 1-2)",
@@ -119,9 +150,15 @@
         "realEstateAssets": "Real Estate Assets",
         "otherAssets": "Other Assets",
         "realEstateFinancing": "Real estate financing",
-        "otherLiabilities": "Other Liabilities"
+        "otherLiabilities": "Other Liabilities",
+        "monthlyRateProperty": "Monthly Rate Property (= \"Warm rent\")",
+        "propertySavings": "Property Savings (monthly)",
+        "pensionSavings": "Pension Savings (monthly)",
+        "educationSavings": "Education Savings (monthly)",
+        "consumptionLoan": "Consumption Credit / Loan (monthly)",
+        "consumptionSavings": "Consumption Savings (monthly)"
       },
-      "propertyPensionEnum": {
+      "goalEnum": {
         "goalDate": "Goal Date",
         "daysUntilGoal": "Days until goal",
         "goalAmount": "Goal Amount",
@@ -136,6 +173,14 @@
         "maxDailySavingsRate": "Maximum daily savings rate",
         "maxMonthlySavingsRate": "Maximum monthly savings rate"
       }
+    },
+    "ExistingContracts": {
+      "moveIntoNaturAllySolution": "Move into naturAlly solution",
+      "continueAsBefore": "Continue as before",
+      "existingPropertySavingsExplanationText": "From your input we noticed you already have existing savings contracts towards the property goal. Now you can decide if you want to continue to operate your existing contracts to achieve your goal as before OR if you want to integrate the contributions you have been investing into your naturAlly solution. If you are unsure you can always consult a coach. It is possible that a termination of the current contract could be associated with disadvantages, so that you could, for example, lose certain entitlements or benefits you have been building up. In this case, you should arrange to meet with a qualified coach to help you find the best solution.",
+      "existingPensionSavingsExplanationText": "From your input we noticed you already have existing savings contracts towards the pension goal. Now you can decide if you want to continue to operate your existing contracts to achieve your goal as before OR if you want to integrate the contributions you have been investing into your naturAlly solution. If you are unsure you can always consult a coach. It is possible that a termination of the current contract could be associated with disadvantages, so that you could, for example, lose certain entitlements or benefits you have been building up. In this case, you should arrange to meet with a qualified coach to help you find the best solution.",
+      "existingPropertySavingsContractsHeader": "Existing property savings contracts:",
+      "existingPensionSavingsContractsHeader": "Existing pension savings contracts:"
     }
   },
   "spinnerBarCard": {
@@ -747,6 +792,7 @@
   },
   "done": "Done",
   "continue": "Continue",
+  "create": "Fertig",
   "ImpactScreen": {
     "Assess": "Assess",
     "ReAssess": "Reassess",

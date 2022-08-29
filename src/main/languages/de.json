@@ -27,10 +27,14 @@
     "Screens": {
       "Goals": "Ziele",
       "Status": "Status",
-      "StatusContinued": "Status (Erweitert)",
+      "StatusContinuedAssets": "Status (Vermögen)",
+      "StatusContinuedPayments": "Status (Zahlungen)",
+      "ExistingPropertyContracts": "Bestehende Immobilien Spartverträge",
+      "ExistingPensionContracts": "Bestehende Renten Spartverträge",
       "Safe": "Safe",
       "Property": "Eigentum",
-      "Pension": "Rente"
+      "Pension": "Rente",
+      "AdditionalGoal": "Weiteres Ziel"
     },
     "noActiveGoals": "Keine aktiven Ziele",
     "initialExplanationNoGoals": "Liebe(r) Nutzer(in), du hast noch keine aktiven Ziele erstellt. Verfasse hier deine ersten Ziele um mit diesen für mehr finanzielle Sicherheit deiner Zukunft zu sorgen.",
@@ -73,11 +77,38 @@
     "equity": "Eigenkapital",
     "pensionStart": "Rentenbeginn",
     "pensionValuePrediction": "Voraussichtlicher Rentenwert",
+    "other": "Andere",
+    "AdditionalGoal": {
+      "goalDatePlaceholder": "Ziel Datum",
+      "goalNamePlaceholder": "Ziel Name",
+      "descriptionPlaceholder": "Beschreibung",
+      "goalAmountPlaceholder": "Ziel Betrag",
+      "monthlySavingsRatePlaceholder": "Monatliche Sparrate",
+      "goalDateExplanation": "Bitte gib hier das Datum an, bis zu welchem du dein Ziel erreicht haben möchtest",
+      "monthlySavingsRateExplanation": "Tägliche Sparrate von "
+    },
     "Status": {
       "propertyCapitalExplanation": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
       "otherCapitalExplanation": "Hier gehört alles hinein, was du vorher anderen Guthaben nicht zuordnen konntest",
       "propertyFinancingExplanation": "Meist gibt es ein oder mehrere Darlehen, die zur Finanzierung der Immobilie dienten. Durch deine Angaben kannst du hier vielleicht deine Kosten reduzieren.",
       "otherLiabilitiesExplanation": "Hier gehört alles hinein, was du vorher anderen Verbindlichkeiten nicht zuordnen konntest",
+      "monthlyRatePropertyExplanation": "Zahlst Du Miete für Dein Wohnen oder hast Du etwas eigenes? Falls Du Mieter bist, trage bitte hier Deine monatliche Gesamtmiete ein. Falls Du in Deinem Eigentum lebst, trage hier bitte Deine monatliche Belastung für Deine Immobilienfinanzierung ein.",
+      "propertySavingsExplanation": "Vielleicht sparst Du schon in einen Bausparvertrag, vielleicht hast Du schon anderweitig einen Vertrag mit regelmässigen Zahlungen geschlossen, um Dein Immobilienziel zu erreichen.",
+      "pensionSavingsExplanation": "Eine Lebens- oder Rentenversicherung hast Du bereits? Oder hast Du einen Fondssparplan für Deine Altersversorgung abgeschlossen?",
+      "educationSavingsExplanation": "Eine Ausbildungs-Versicherung hast Du bereits? Oder hast Du einen Fondssparplan für Die Ausbildung Deiner Kinder abgeschlossen?",
+      "consumptionExplanation": "Vielleicht hat finAlly Deine Sparbeträge oder Kreditraten bereits erkannt. Falls nicht, trage sie hier bitte ein. Als Konsum gelten Vorgänge, die Reisen, Auto, Elektronik, Deine Hobbys oder andere Anschaffungen betreffen",
+      "buildingSocietyContract": "Bausparvertrag",
+      "savingsContract": "Sparvertrag",
+      "lifePensionInsurance": "Lebens-/Rentenversicherung",
+      "savings": "Sparen",
+      "loan": "Darlehen",
+      "bondsFunds": "Anleihen/-Fonds",
+      "pensionSavings": "Rentensparen",
+      "propertySavings": "Immosparen",
+      "educationSavings": "Ausbildungssparen",
+      "car": "Auto",
+      "trip": "Reise",
+      "house": "Haus",
       "singleFamilyHome": "Einfamilienhaus",
       "multipleFamilyHome": "Mehrfamilienhaus",
       "condominium": "Eigentumswohnung",
@@ -108,7 +139,7 @@
       "mixedFunds": "Mischfonds",
       "equityFunds": "Aktienfonds",
       "otherFunds": "Sonstige Fonds",
-      "otherMaxSrri4": "Sonstiges (max SRRI 4)",
+      "otherMinSrri4": "Sonstiges (min SRRI 4)",
       "srriEnum": {
         "monthlyNetIncome": "Monatliches Nettoeinkommen",
         "liquidAssets": "Liquide Anlagen (SRRI 1-2)",
@@ -119,9 +150,15 @@
         "realEstateAssets": "Immobilien Vermögen",
         "otherAssets": "Sonstiges Vermögen",
         "realEstateFinancing": "Immobilien Finanzierung",
-        "otherLiabilities": "Sonstige Verbindlichkeiten"
+        "otherLiabilities": "Sonstige Verbindlichkeiten",
+        "monthlyRateProperty": "Monatliche Rate Immobilie (= \"Warmmiete\")",
+        "propertySavings": "Immobilien Sparen (monatlich)",
+        "pensionSavings": "Renten Sparen (monatlich)",
+        "educationSavings": "Ausbildung Sparen (monatlich)",
+        "consumptionLoan": "Konsum Darlehen (monatlich)",
+        "consumptionSavings": "Konsum Sparen (monatlich)"
       },
-      "propertyPensionEnum": {
+      "goalEnum": {
         "goalDate": "Ziel Datum",
         "daysUntilGoal": "Tage zum Ziel",
         "goalAmount": "Ziel Betrag",
@@ -136,6 +173,14 @@
         "maxDailySavingsRate": "Maximum Tägliche Sparrate",
         "maxMonthlySavingsRate": "Maximum Monatliche Sparrate"
       }
+    },
+    "ExistingContracts": {
+      "moveIntoNaturAllySolution": "In die naturAlly Lösung verschieben",
+      "continueAsBefore": "Weiter wie bisher",
+      "existingPropertySavingsExplanationText": "Anhand Deiner Angaben haben wir gemerkt, dass du bereits bestehende Immobiliensparverträge besitzt. Hier musst Du entscheiden, ob Du Deinen bisherigen Vertrag zur Erreichung Deines Zieles weiter betreiben möchtest wie bisher, oder, ob Du den bisher dafür regelmässig aufgewandten Betrag mit in Deiner naturAlly Lösung integrieren möchtest. Falls Du nicht sicher bist, was Du möchtest, macht es vielleicht auch Sinn einen Coach zu befragen. Möglicherweise könnte eine Auflösung des bisherigen Vertrages mit Nachteilen verbunden sein, so dass Du z.B. gewisse Anwartschaften oder aufgebaute Leistungen verlieren könntest. Dann solltest Du Dir einen qualifizierten Coach dazu buchen, damit er dir hilft Deine optimale Lösung im Umgang mit dem bestehenden Vertrag zu finden.",
+      "existingPensionSavingsExplanationText": "Anhand Deiner Angaben haben wir gemerkt, dass du bereits bestehende Rentensparverträge besitzt. Hier musst Du entscheiden, ob Du Deinen bisherigen Vertrag zur Erreichung Deines Zieles weiter betreiben möchtest wie bisher, oder, ob Du den bisher dafür regelmässig aufgewandten Betrag mit in Deiner naturAlly Lösung integrieren möchtest. Falls Du nicht sicher bist, was Du möchtest, macht es vielleicht auch Sinn einen Coach zu befragen. Möglicherweise könnte eine Auflösung des bisherigen Vertrages mit Nachteilen verbunden sein, so dass Du z.B. gewisse Anwartschaften oder aufgebaute Leistungen verlieren könntest. Dann solltest Du Dir einen qualifizierten Coach dazu buchen, damit er dir hilft Deine optimale Lösung im Umgang mit dem bestehenden Vertrag zu finden.",
+      "existingPropertySavingsContractsHeader": "Bestehende Immobiliensparverträge:",
+      "existingPensionSavingsContractsHeader": "Bestehende Rentensparverträge:"
     }
   },
  
@@ -615,6 +660,7 @@
   },
   "done": "Fertig",
   "continue": "Weiter",
+  "create": "Fertig",
   "ImpactScreen": {
     "Assess": "Bewerten Sie",
     "ReAssess": "Neu bewerten",

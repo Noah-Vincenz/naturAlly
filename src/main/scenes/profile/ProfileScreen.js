@@ -514,7 +514,7 @@ const getStyles = theme =>
       paddingHorizontal: wp('3%'),
     },
     countTextStyle: {
-      color: theme.ORANGE,
+      color: theme.ORANGE_SUN,
       fontSize: FONT_SIZE_SMALL_15,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
@@ -530,7 +530,7 @@ const getStyles = theme =>
       marginHorizontal: wp('1%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    orangeTextStyle: {color: theme.ORANGE, fontFamily: FONT_FAMILY_NETTO_PRO,},
+    orangeTextStyle: {color: theme.ORANGE_SUN, fontFamily: FONT_FAMILY_NETTO_PRO,},
 
     profileTopSecondContainerView: {
       width: wp('95%'),
@@ -552,7 +552,7 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     starTotalStyle: {
-      color: theme.ORANGE,
+      color: theme.ORANGE_SUN,
       fontSize: FONT_SIZE_SMALL_15,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },

@@ -41,8 +41,7 @@ import {
 } from './util/CompletProfileQuestionsData';
 import {
   WHITE,
-  STEPPER_GRAY,
-  PRIMARY_ORANGE_DARK,
+  STEPPER_GRAY
 } from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
@@ -510,7 +509,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'check',
-      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE,
+      color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE_SUN,
       size: 10,
     };
 
