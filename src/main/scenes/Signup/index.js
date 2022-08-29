@@ -15,8 +15,6 @@ import { useSelector } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
 import { BLACK } from "resources/styles/colours";
-// import PhoneInput from "react-native-phone-number-input";
-// import Icon from 'react-native-vector-icons/dist/FontAwesome'
 import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal'
 import {
   FONT_SIZE_STANDARD,

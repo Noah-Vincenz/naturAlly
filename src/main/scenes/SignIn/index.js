@@ -26,6 +26,8 @@ export function SignIn({ navigation }) {
   const [password, setPassword] = useState("");
   const [closePassword, setClosePassword] = useState(true);
   const theme = useSelector((state) => state.ThemeReducer.theme);
+  const themes = useSelector((state) => state);
+  // console.log('themessssss', themes);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 

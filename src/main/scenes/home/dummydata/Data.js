@@ -3,64 +3,73 @@ export const Videosdata = [
         title: 'Heart Touching today naturAlly explanatory...',
         channelName: 'NaturAlly',
         viewsCount: '5.5M',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        videoUrl:require('../../../resources/shortVideo.mp4')
+        thumbnail: require('resources/img/videoImage.png'),
+        videoUrl:require('resources/shortVideo.mp4'),
+        time:"1:14"
     },
     {
         title: 'Heart Touching today naturAlly explanatory...',
         channelName: 'NaturAlly',
         viewsCount: '5.5M',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        videoUrl:require('../../../resources/shortVideo.mp4')
+        thumbnail: require('resources/img/videoImage.png'),
+        videoUrl:require('resources/shortVideo.mp4'),
+        time:"1:14"
     },
     {
         title: 'Heart Touching today naturAlly explanatory...',
         channelName: 'NaturAlly',
         viewsCount: '5.5M',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        videoUrl:require('../../../resources/shortVideo.mp4')
+        thumbnail: require('resources/img/videoImage.png'),
+        videoUrl:require('resources/shortVideo.mp4'),
+        time:"1:14"
     },
     {
         title: 'Heart Touching today naturAlly explanatory...',
         channelName: 'NaturAlly',
         viewsCount: '5.5M',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        videoUrl:require('../../../resources/shortVideo.mp4')
+        thumbnail: require('resources/img/videoImage.png'),
+        videoUrl:require('resources/shortVideo.mp4'),
+        time:"1:14"
     },
     {
         title: 'Heart Touching today naturAlly explanatory...',
         channelName: 'NaturAlly',
         viewsCount: '5.5M',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        videoUrl:require('../../../resources/shortVideo.mp4')
+        thumbnail: require('resources/img/videoImage.png'),
+        videoUrl:require('resources/shortVideo.mp4'),
+        time:"1:14"
     },
     {
         title: 'Heart Touching today naturAlly explanatory...',
         channelName: 'NaturAlly',
         viewsCount: '5.5M',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        videoUrl:require('../../../resources/shortVideo.mp4')
+        thumbnail: require('resources/img/videoImage.png'),
+        videoUrl:require('resources/shortVideo.mp4'),
+        time:"1:14"
     },
     {
         title: 'Heart Touching today naturAlly explanatory...',
         channelName: 'NaturAlly',
         viewsCount: '5.5M',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        videoUrl:require('../../../resources/shortVideo.mp4')
+        thumbnail: require('resources/img/videoImage.png'),
+        videoUrl:require('resources/shortVideo.mp4'),
+        time:"1:14"
     },
     {
         title: 'Heart Touching today naturAlly explanatory...',
         channelName: 'NaturAlly',
         viewsCount: '5.5M',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        videoUrl:require('../../../resources/shortVideo.mp4')
+        thumbnail: require('resources/img/videoImage.png'),
+        videoUrl:require('resources/shortVideo.mp4'),
+        time:"1:14"
     },
     {
         title: 'Heart Touching today naturAlly explanatory...',
         channelName: 'NaturAlly',
         viewsCount: '5.5M',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        videoUrl:require('../../../resources/shortVideo.mp4')
+        thumbnail: require('resources/img/videoImage.png'),
+        videoUrl:require('resources/shortVideo.mp4'),
+        time:"1:14"
     },
 ];
 
@@ -87,37 +96,37 @@ export const Events = [
     {
         title: 'naturAlly representatives explanatory events..',
         date:'20, Jan 2022',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        qrcode:require('../../../resources/img/QRCode.png')
+        thumbnail: require('resources/img/videoImage.png'),
+        qrcode:require('resources/img/QRCode.png')
     },
     {
         title: 'naturAlly representatives explanatory events..',
         date:'20, Jan 2022',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        qrcode:require('../../../resources/img/QRCode.png')
+        thumbnail: require('resources/img/videoImage.png'),
+        qrcode:require('resources/img/QRCode.png')
     },
     {
         title: 'naturAlly representatives explanatory events..',
         date:'20, Jan 2022',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        qrcode:require('../../../resources/img/QRCode.png')
+        thumbnail: require('resources/img/videoImage.png'),
+        qrcode:require('resources/img/QRCode.png')
     },
     {
         title: 'naturAlly representatives explanatory events..',
         date:'20, Jan 2022',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        qrcode:require('../../../resources/img/QRCode.png')
+        thumbnail: require('resources/img/videoImage.png'),
+        qrcode:require('resources/img/QRCode.png')
     },
     {
         title: 'naturAlly representatives explanatory events..',
         date:'20, Jan 2022',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        qrcode:require('../../../resources/img/QRCode.png')
+        thumbnail: require('resources/img/videoImage.png'),
+        qrcode:require('resources/img/QRCode.png')
     },
     {
         title: 'naturAlly representatives explanatory events..',
         date:'20, Jan 2022',
-        thumbnail: require('../../../resources/img/videoImage.png'),
-        qrcode:require('../../../resources/img/QRCode.png')
+        thumbnail: require('resources/img/videoImage.png'),
+        qrcode:require('resources/img/QRCode.png')
     },
 ]

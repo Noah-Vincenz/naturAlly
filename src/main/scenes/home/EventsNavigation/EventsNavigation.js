@@ -3,6 +3,9 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { UpcomingEvents } from "../UpcomingEvents";
 import { PastEvents } from "../PastEvents";
 import { heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import {
+    FONT_SIZE_SMALL_15,
+  } from "resources/styles/typography";
 
 const EventsNavigationStack = createMaterialTopTabNavigator();
 
@@ -10,7 +13,7 @@ export const EventsNavigation = () => {
     return (
         <EventsNavigationStack.Navigator
             screenOptions={{
-                tabBarLabelStyle: { fontSize: 15 },
+                tabBarLabelStyle: { fontSize: FONT_SIZE_SMALL_15 },
                 tabBarItemStyle: { height: hp('10%') },
             }}
         >

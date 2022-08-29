@@ -1,30 +1,30 @@
-import React, { useEffect, useState } from "react";
-import { View, Text, Image, TouchableOpacity } from "react-native";
-import { useSelector } from "react-redux";
-import { useTranslation } from "react-i18next";
-import { getStyles } from "./styles";
+import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+    ActivityIndicator,
+    Image,
+    ImageBackground,
+    Platform,
+    SafeAreaView,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+import {
+    heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import { useSelector } from 'react-redux';
+import { MyAppBar } from '../../../components/MyAppBar';
 import { OpenModal } from '../util/GoalsScreenModalAlert';
 import { setAsyncStorage } from 'src/util/StorageHelper';
-
-const HeaderTitle = ({ title, style }) => {
-    return (
-        <View>
-            <Text style={style.headerTitle}>{title}</Text>
-        </View>)
-}
-
-const HeaderImage = ({ imageurl, style }) => {
-    return (
-        <View style={style.imageContainer}>
-            <Image source={imageurl} style={{ width: 100, height: 100, marginTop: -50 }} />
-        </View>
-    )
-}
+import { getStyles } from "./styles";
 
 export function HomeWelcome({ navigation }) {
-    const theme = useSelector((state) => state.ThemeReducer.theme);
+    const [isLoading, setLoading] = useState(false);
     const { t } = useTranslation();
+    const theme = useSelector(state => state.ThemeReducer.theme);
     const styles = getStyles(theme);
+
     const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(true);
 
     useEffect(() => {
@@ -39,34 +39,66 @@ export function HomeWelcome({ navigation }) {
     }
 
     return (
-        <View style={styles.container}>
-            <View style={styles.headerContainer}>
-                <View style={styles.cardContainer}>
-                    <HeaderImage
-                        imageurl={require("resources/img/sun_welcome.png")}
-                        style={styles}
+        <SafeAreaView style={{
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center'
+        }}>
+            {isLoading ? (
+                <ActivityIndicator size="large" style={styles.activityIndicator} />
+            ) : (
+                <View style={styles.container}>
+                    <MyAppBar
+                        titleName={t('Sun.SunHeading')}
+                        titleNameStyle={styles.headerTextStyle}
                     />
-                    <View style={styles.allTextContainer}>
-                        <HeaderTitle
-                            title={t('Sun.SunHeading')}
-                            style={styles}
+
+                    <View style={styles.mainTopCont}>
+                        <Image
+                            source={require('resources/img/sun_welcome.png')}
+                            style={styles.mainContainer}
                         />
-                        <Text style={styles.initialExplanationGoals}>{t('Sun.SunWelcomeDescription')}</Text>
-                        <View style={styles.buttonContainer}>
-                            <TouchableOpacity style={styles.btnStyle} onPress={() => {
-                                welcomePageAgrred()
-                            }}
-                            >
-                                <Text style={styles.btnText}>GET STARTED</Text>
-                            </TouchableOpacity>
+                        <ImageBackground
+                            source={require('resources/img/square.png')}
+                            style={[styles.mainInnerCon]}>
+                            <View style={styles.textMsgContainer}>
+                                <Text
+                                    style={[
+                                        styles.textHeadStyle,
+                                        { marginTop: Platform.OS === 'ios' ? hp('1%') : hp('5%') },
+                                    ]}>
+                                    {t('Sun.SunHeading')}
+                                </Text>
+
+                                <Text style={styles.textMessageStyle}>
+                                    {t('Sun.SunWelcomeDescription')}
+                                </Text>
+                                <TouchableOpacity
+                                    style={[styles.assessButtonViewStyle]}
+                                    onPress={() => welcomePageAgrred()}>
+                                    <Text
+                                        style={[
+                                            styles.investmentButtonTextStyle,
+                                        ]}>
+                                        {t('ImpactScreen.getStarted')}
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+                        </ImageBackground>
+                    </View>
+                    <View style={styles.loadingContainer}>
+                        <Image
+                            source={require('resources/img/ic-logo-1.png')}
+                            style={styles.loadingImageStyle}
+                        />
+                        <View style={{ marginTop: hp('1%') }}>
+                            <Text style={styles.impactLoadingStyle}>
+                                {t('ImpactScreen.loading')}
+                            </Text>
                         </View>
                     </View>
                 </View>
-                <View style={styles.bottomImageContainer}>
-                    <Image source={require('resources/img/naturAlly-logo-dark.png')} style={styles.bottomImage} blurRadius={3} />
-                    <Text style={styles.bottomText}>Loading...</Text>
-                </View>
-            </View>
+            )}
             {openModalAlertEnabled && (
                 <OpenModal
                     buttonColor={{ backgroundColor: theme.PRIMARY_BUTTON_COLOR }}
@@ -76,7 +108,8 @@ export function HomeWelcome({ navigation }) {
                     setModalAlertEnabled={setOpenModalAlertEnabled}
                 />
             )}
-        </View>
-
-    )
+        </SafeAreaView>
+    );
 }
+
+

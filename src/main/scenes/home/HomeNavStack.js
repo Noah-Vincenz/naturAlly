@@ -2,7 +2,7 @@ import React from "react";
 import { createStackNavigator } from "@react-navigation/stack";
 import { LeftHeader, RightHeader, MiddleHeader, LeftHeaderIcon, LeftHeaderBackIcon } from "sections/Headers.js";
 import { FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from "../../resources/styles/typography";
-import { HomeScreen } from "./Home/HomeScreen";
+import { HomeScreen } from "./Home";
 import { useTranslation } from "react-i18next";
 import { HomeWelcome } from "./HomeWelcome";
 import { Channel } from "./Channel";
@@ -22,12 +22,7 @@ export const HomeNavStack = ({ route, navigation }) => {
         name="Welcome"
         component={HomeWelcome}
         options={{
-          headerLeft: (props) => <LeftHeaderIcon {...props} showDrawer={true} navigation={navigation} />,
-          headerRight: RightHeader,
-          headerTitleStyle: {
-            fontSize: FONT_SIZE_STANDARD_SMALL,
-            alignSelf: 'center'
-          }
+          headerShown: false,
         }}
       />
       <HomeStack.Screen

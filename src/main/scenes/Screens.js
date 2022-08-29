@@ -142,7 +142,7 @@ export function MyDrawer() {
             <DrawerItem label="Watchlist" />
             <DrawerItem label="Discover" />
             <DrawerItem label="Groups" />
-            {/* <DrawerItem label="Events" /> */}
+            <DrawerItem label="Events" />
             <DrawerItem label="Copy People" />
             <DrawerItem label="Invite Friends" />
             <DrawerItem label="Logout" onPress={signOut} />

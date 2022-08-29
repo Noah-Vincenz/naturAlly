@@ -3,16 +3,18 @@ import {
     View,
     Text,
     StyleSheet,
-    Dimensions,
     Slider,
     TouchableNativeFeedback
 } from 'react-native';
 import Video from 'react-native-video'; /// alreadyimported this
 import Icon from 'react-native-vector-icons/dist/Ionicons'; // and this
 import Orientation from 'react-native-orientation';
+import { styles } from "./styles";
+import {
+    WHITE,
+  } from "resources/styles/colours";
 
-const { width } = Dimensions.get('window');
-const samplevideo = require('../../../resources/longVideo.mp4');
+const samplevideo = require('resources/longVideo.mp4');
 
 export default class VideoComponentAndroid extends React.Component {
     constructor(p) {
@@ -20,7 +22,7 @@ export default class VideoComponentAndroid extends React.Component {
         this.state = {
             currentTime: 0,
             duration: 0.1,
-            paused: false,
+            paused: true,
             overlay: false,
             fullscreen: false
         };
@@ -41,6 +43,7 @@ export default class VideoComponentAndroid extends React.Component {
         }
     }
 
+    ///// this function shows current time and total time on slider
     getTime = t => {
         const digit = n => n < 10 ? `0${n}` : `${n}`;
         // const t = Math.round(time);
@@ -118,8 +121,8 @@ export default class VideoComponentAndroid extends React.Component {
     render = () => {
         const { currentTime, duration, paused, overlay, fullscreen } = this.state;
         return (
-            <View style={style.container}>
-                <View style={fullscreen ? style.fullscreenVideo : style.video}>
+            <View style={styles.container}>
+                <View style={fullscreen ? styles.fullscreenVideo : styles.video}>
                     <Video
                         fullscreen={fullscreen}
                         paused={paused} // this will manage the pause and play
@@ -132,32 +135,33 @@ export default class VideoComponentAndroid extends React.Component {
                         onProgress={this.progress}
                     // onVideoEnd={this.onEndVideo}
                     />
-                    <View style={style.overlay}>
+                    <View style={styles.overlay}>
                         {/* now we can remove this not */}
-                        {overlay ?
-                            <View style={{ ...style.overlaySet, backgroundColor: '#0006' }}>
-                                <Icon name='ios-play-skip-back-sharp' style={style.icon} onPress={this.backward} />
-                                <Icon name={paused ? 'play' : 'pause'} style={style.icon} onPress={() => this.setState({ paused: !paused })} />
-                                <Icon name='ios-play-skip-forward-sharp' style={style.icon} onPress={this.forward} />
-                                <View style={style.sliderCont}>
-                                    <View style={style.timer}>
-                                        <Text style={{ color: 'white' }}>{this.getTime(currentTime)}</Text>
-                                        <Text style={{ color: 'white' }}>{this.getTime(duration)}
+                        {overlay
+                            ? <View style={{ ...styles.overlaySet, backgroundColor: '#0006' }}>
+                                <Icon name='ios-play-skip-back-sharp' style={styles.icon} onPress={this.backward} />
+                                <Icon name={paused ? 'play' : 'pause'} style={styles.icon} onPress={() => this.setState({ paused: !paused })} />
+                                <Icon name='ios-play-skip-forward-sharp' style={styles.icon} onPress={this.forward} />
+                                <View style={styles.sliderCont}>
+                                    <View style={styles.timer}>
+                                        <Text style={styles.textColor}>{this.getTime(currentTime)}</Text>
+                                        <Text style={styles.textColor}>{this.getTime(duration)}
                                             <Icon onPress={this.fullscreen} name={fullscreen ? 'compress' : 'expand'} style={{ fontSize: 15 }} />
                                         </Text>
                                     </View>
                                     <Slider
                                         // we want to add some param here
-                                        maximumTrackTintColor='white'
-                                        minimumTrackTintColor='white'
-                                        thumbTintColor='white' // now the slider and the time will work
+                                        maximumTrackTintColor={WHITE}
+                                        minimumTrackTintColor={WHITE}
+                                        thumbTintColor={WHITE} // now the slider and the time will work
                                         value={currentTime / duration} // slier input is 0 - 1 only so we want to convert sec to 0 - 1
                                         onValueChange={this.onslide}
                                     />
                                 </View>
-                            </View> : <View style={style.overlaySet}>
-                                <TouchableNativeFeedback onPress={this.youtubeSeekLeft}><View style={{ flex: 1 }} /></TouchableNativeFeedback>
-                                <TouchableNativeFeedback onPress={this.youtubeSeekRight}><View style={{ flex: 1 }} /></TouchableNativeFeedback>
+                            </View>
+                            : <View style={styles.overlaySet}>
+                                <TouchableNativeFeedback onPress={this.youtubeSeekLeft}><View style={styles.container} /></TouchableNativeFeedback>
+                                <TouchableNativeFeedback onPress={this.youtubeSeekRight}><View style={styles.container} /></TouchableNativeFeedback>
                             </View>}
                     </View>
                 </View>
@@ -165,45 +169,3 @@ export default class VideoComponentAndroid extends React.Component {
         );
     }
 }
-
-const style = StyleSheet.create({
-    container: {
-        flex: 1
-    },
-    overlay: {
-        ...StyleSheet.absoluteFillObject
-    },
-    overlaySet: {
-        flex: 1,
-        flexDirection: 'row',
-    },
-    icon: {
-        color: 'white',
-        flex: 1,
-        textAlign: 'center',
-        textAlignVertical: 'center',
-        fontSize: 25
-    },
-    sliderCont: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 0
-    },
-    timer: {
-        width: '100%',
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        paddingHorizontal: 5
-    },
-    video: { width, height: width * 0.8, backgroundColor: 'black' },
-    fullscreenVideo: {
-        backgroundColor: 'black',
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        bottom: 0,
-        right: 0,
-        elevation: 1
-    }
-});

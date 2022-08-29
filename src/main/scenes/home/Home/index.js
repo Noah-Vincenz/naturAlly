@@ -1,0 +1,80 @@
+import React, { useState } from "react";
+import { Text, Image, View, TextInput, TouchableOpacity, ScrollView } from "react-native";
+import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
+import { OpenModalTwoButton } from '../util/GoalsScreenModalAlert';
+import { getStyles } from "./styles";
+
+
+export const HomeScreen = ({ navigation }) => {
+  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const { t } = useTranslation();
+  const styles = getStyles(theme);
+  const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(true);
+
+  const supportModal = () => {
+    setOpenModalAlertEnabled(false)
+    navigation.getParent()?.setOptions({ tabBarStyle: { display: "flex" } });
+    return () => navigation.getParent()?.setOptions({ tabBarStyle: undefined });
+  }
+  return (
+    <View style={styles.SafeArea}>
+      <ScrollView>
+        <View style={styles.TextAreaContainer}>
+          <TextInput
+            multiline={true}
+            numberOfLines={4}
+            style={styles.TextArea}
+            placeholder={t("Sun.HomePlaceholder")}
+            placeholderTextColor={theme.PRIMARY_TEXT_COLOR}
+            textAlignVertical='top'
+          />
+        </View>
+        <View style={styles.buttonToggleContainer}>
+          <TouchableOpacity style={styles.channelContainer} onPress={()=>navigation.navigate('Channel')}>
+            <Text style={styles.channelText}>CHANNEL</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.eventContainer}
+          onPress={()=>navigation.navigate('EventsNavigation')}
+          >
+            <Text style={styles.eventText}>EVENTS</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.cardContainer}>
+          <View style={styles.innerCardContainer}>
+            <View style={styles.imageContainer}>
+              <Image
+                source={require("resources/img/naturAlly-logo-dark.png")}
+                style={styles.image}
+              />
+            </View>
+            <View style={styles.sideContentContainer}>
+              <View style={styles.sideInnerContainer}>
+                <Text style={styles.textContainer1}>{t('Home.NaturAllyAG')}</Text>
+                <Text style={styles.textContainer2}>256,031 {t('Home.Followers')}</Text>
+                <Text style={styles.textContainer3}>{t('Home.Today')} 11:22</Text>
+              </View>
+            </View>
+          </View>
+          <View style={styles.innerCardContainerTwo}>
+            <Text style={styles.lineContainer1}>{t('Home.WelcomeText.Welcome')} <Text style={styles.specialText}>{t('Home.WelcomeText.Ally')}</Text> {t('Home.WelcomeText.LongText')} <Text style={styles.lineContainer2}>{t('Home.WelcomeText.Here')}</Text>.</Text>
+          </View>
+        </View>
+      </ScrollView>
+      {openModalAlertEnabled && (
+        <OpenModalTwoButton
+          // buttonColor={{ backgroundColor: theme.PRIMARY_BUTTON_COLOR }}
+          navigation={navigation}
+          buttonColor={{backgroundColor:theme.TERTIARY_BACKGROUND_COLOR}}
+          buttonColor1={{backgroundColor:theme.PINK}}
+          headerText={t("Sun.SunPopupHeading")}
+          source={require('resources/img/unicef.png')}
+          modalText={t("Sun.SunPopupContent")}
+          modalAlertEnabled={openModalAlertEnabled}
+          setModalAlertEnabled={() => supportModal()}
+        />
+      )}
+    </View>
+  );
+}
