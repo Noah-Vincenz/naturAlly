@@ -44,7 +44,7 @@ import {FONT_SIZE_STANDARD_SMALL} from '../resources/styles/typography';
 import {useTranslation} from 'react-i18next';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import {useSelector, useDispatch} from 'react-redux';
-import {switchTheme} from '../util/theme/ThemeAction';
+import {switchTheme} from '../state/theme/action-creator';
 import {LightTheme, DarkTheme} from '../util/theme/Themes';
 
 export function SignInScreen({navigation}) {

@@ -11,7 +11,7 @@ import {
 import {getStyles} from './style';
 // import { reducer, initialState } from "../../reducer";
 import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {restoreUsertoken} from '../../util/userReducerAction/userAction';
+import {restoreUsertoken} from '../../state/auth/action-creator';
 
 export const Splash = ({navigation}) => {
   // const [state, dispatch] = useReducer(reducer, initialState);
