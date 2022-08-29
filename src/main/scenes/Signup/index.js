@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   ImageBackground,
   ScrollView,
+  Platform,
 } from "react-native";
 import {
   widthPercentageToDP as wp,
@@ -47,6 +48,7 @@ export function Signup({ navigation }) {
   const [isFocused, setIsFocused] = useState(false);
   const [pickr, setPickr] = useState({ "callingCode": ["49"], "cca2": "DE", "currency": ["EUR"], "flag": "flag-de", "name": "Germany", "region": "Europe", "subregion": "Western Europe" });
   const [isPasswordValid, setIsPasswordValid] = useState(false);
+  const [newWidth, setNewWidth] = useState(false)
   // const phoneInput = useRef(null);
   const phonenos = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
   const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
@@ -54,7 +56,7 @@ export function Signup({ navigation }) {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const { t } = useTranslation();
-  const styles = getStyles(theme, themeColor);
+  const styles = getStyles(theme, themeColor, newWidth);
 
   const handleSignUp = () => {
     if (fname === "") {
@@ -188,6 +190,15 @@ export function Signup({ navigation }) {
     fontSize: FONT_SIZE_EXTRA_SMALL,
     fontFamily: FONT_FAMILY_NETTO_PRO,
   };
+  useEffect(()=>{
+    if (pickr.callingCode[0].length === 4) {
+      console.log('value length',  pickr.callingCode[0].length)
+      setNewWidth(true)
+    }
+    else {
+      setNewWidth(false)
+    }
+  },[pickr])
 
   return (
     <View style={styles.safeArea}>
@@ -269,7 +280,7 @@ export function Signup({ navigation }) {
               <Inputfield
                 isPhoneInput={true}
                 imageStyle={styles.imageStyle}
-                style={[styles.inputStyle, styles.phoneInput]}
+                style={[styles.inputStyle, Platform.OS === 'ios' ? styles.phoneInputIos: styles.phoneInputAndroid]}
                 value={phoneNo}
                 onChangeText={(val) => {
                   if (val) {

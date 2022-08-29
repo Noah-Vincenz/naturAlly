@@ -9,7 +9,7 @@ import {
 } from "resources/styles/typography";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 
-export const getStyles = (theme, themeColor) =>
+export const getStyles = (theme, themeColor, newWidth) =>
   StyleSheet.create({
     safeArea: {
       flex: 1,
@@ -106,8 +106,12 @@ export const getStyles = (theme, themeColor) =>
     secondContainer: {
       flexDirection: 'row',
     },
-    phoneInput: {
-      width: wp('78%'),
+    phoneInputIos: {
+      width: newWidth ? wp('76.9') : wp('78%'),
+      paddingLeft: wp('3%')
+    },
+    phoneInputAndroid: {
+      width: newWidth ? wp('77.5') : wp('78%'),
       paddingLeft: wp('3%')
     },
     imageStyle: {
