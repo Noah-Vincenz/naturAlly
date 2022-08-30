@@ -467,7 +467,7 @@ const getStyles = theme =>
       flex: 1,
     },
     countTextStyle: {
-      color: theme.ORANGE,
+      color: theme.ORANGE_SUN,
       fontSize: FONT_SIZE_SMALL_15
     },
     hintTextStyle: {
@@ -480,7 +480,7 @@ const getStyles = theme =>
       paddingVertical: '2%',
     },
     whiteTextStyle: { color: theme.WHITE },
-    orangeTextStyle: { color: theme.ORANGE },
+    orangeTextStyle: { color: theme.ORANGE_SUN },
 
     profileTopSecondContainerView: {
       width: '95%',
@@ -501,11 +501,11 @@ const getStyles = theme =>
       color: theme.WHITE,
     },
     starTotalStyle: {
-      color: theme.ORANGE,
+      color: theme.ORANGE_SUN,
       fontSize: FONT_SIZE_SMALL_15,
     },
     hintTextStyle: {
-      color: theme.ORANGE,
+      color: theme.ORANGE_SUN,
       fontSize: FONT_SIZE_SMALL_15,
     },
     userNameStyle: {

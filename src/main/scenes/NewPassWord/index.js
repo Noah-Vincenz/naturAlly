@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
     Text,
     View,
@@ -8,7 +8,7 @@ import {
     Image,
     ImageBackground,
 } from "react-native";
-import { PRIMARY_ORANGE_DARK, BLACK } from "resources/styles/colours";
+import { BLACK } from "resources/styles/colours";
 import { useTranslation } from "react-i18next";
 import { useSelector, useDispatch } from "react-redux";
 import Inputfield from "../components/Inputfield";
@@ -26,6 +26,7 @@ export function NewPasswordScreen({ navigation }) {
     const [closePassword1, setClosePassword1] = useState(true);
     const theme = useSelector((state) => state.ThemeReducer.theme);
     const themeColor = useSelector((state) => state.ThemeReducer.color);
+    let blanktoast = useRef(null);
 
     const { t } = useTranslation();
     const styles = getStyles(theme, themeColor);
