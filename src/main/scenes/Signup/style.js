@@ -91,7 +91,7 @@ export const getStyles = (theme, themeColor, newWidth) =>
     },
     countryPickerButtonStyle: {
       top: Platform.OS === 'ios' ? wp('8.7%') : wp('5.7%'),
-      Width: wp('12%'),
+      minWidth: wp('12%'),
       paddingHorizontal: wp('1.2%'),
       paddingBottom: Platform.OS === 'ios' ? 3 : 5
     },
