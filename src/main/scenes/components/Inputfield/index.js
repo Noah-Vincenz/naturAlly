@@ -37,7 +37,7 @@ const Inputfield = ({
   isFocused
 }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
-  const themeColor = useSelector((state) => state.ThemeReducer.color);
+  const themeColor = useSelector((state) => state.ThemeReducer.color); //
   const dispatchTheme = useDispatch();
   const [isThisPhoneInput, setIsThisPhoneInput] = useState(false)
   const [focusInput, setFocusInput] = useState(false);

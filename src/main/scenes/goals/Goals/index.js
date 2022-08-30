@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, useReducer } from 'react';
-import { RefreshControl, Text, View, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { RefreshControl, Text, View, TouchableOpacity, ActivityIndicator, FlatList } from 'react-native';
 import { WHITE_DARK } from 'resources/styles/colours';
 import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper';
 import { GoalsProgressChart } from '../util/components/GoalProgressChart';
@@ -9,7 +9,9 @@ import { goalsReducer, initialState } from '../util/GoalsReducer';
 import { useSelector } from 'react-redux';
 import { getStyles } from "./styles";
 import { useTranslation } from 'react-i18next';
+import { goalEnum } from '../util/GoalsCalculationUtil';
 
+// TODO: the below need to be retrieved from storage
 const safeData = {
   labels: [], // optional, not being used currently
   data: [0.25]
@@ -22,21 +24,28 @@ const renteData = {
   labels: [], // optional, not being used currently
   data: [0]
 }
+const additionalGoalData = {
+  labels: [], // optional, not being used currently
+  data: [0]
+}
 
 const resetForDemo = () => { // for resetting for demo purpose
   setAsyncStorage('currentSrriStatus', null)
   .then(_ => {
-    setAsyncStorage('currentOtherStatus', null)
+    setAsyncStorage('currentOtherStatusAssets', null)
     .then(_ => {
       setAsyncStorage('srriRecommendations', null)
       .then(_ => {
-        setAsyncStorage('propertyRecommendations', null)
+        setAsyncStorage('safeRecommendations', null)
         .then(_ => {
-          setAsyncStorage('pensionRecommendations', null)
+          setAsyncStorage('propertyRecommendations', null)
           .then(_ => {
-            setAsyncStorage('personalGoals', null)
+            setAsyncStorage('pensionRecommendations', null)
             .then(_ => {
-              return;
+              rsetAsyncStorage('additionalGoals', null)
+              .then(_ => {
+                return;
+              })
             })
           })
         })
@@ -50,8 +59,11 @@ export function Goals({ navigation }) {
   const styles = getStyles(theme)
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(goalsReducer, initialState);
-  const [personalGoals, setPersonalGoals] = useState(null);
+  const [additionalGoals, setAdditionalGoals] = useState(null);
   const [srriRecommendations, setSrriRecommendations] = useState(null);
+  const [safeRecommendations, setSafeRecommendations] = useState(null);
+  const [propertyRecommendations, setPropertyRecommendations] = useState(null);
+  const [pensionRecommendations, setPensionRecommendations] = useState(null);
   const [isLoading, setLoading] = useState(true);
   const [changesModalAlertEnabled, setChangesModalAlertEnabled] = useState(false);
   const [changesModalAlertNextScreen, setChangesModalAlertNextScreen] = useState(null);
@@ -73,10 +85,33 @@ export function Goals({ navigation }) {
     getAsyncStorage('srriRecommendations')
     .then((srriRecommendationsFromStorage) => {
       setSrriRecommendations(srriRecommendationsFromStorage);
-      getAsyncStorage('personalGoals')
-      .then((personalGoalsFromStorage) => {
-        setPersonalGoals(personalGoalsFromStorage);
-        dispatch({ type: 'LOAD_RECOMMENDATIONS', srriRecommendations: srriRecommendationsFromStorage, personalGoals: personalGoalsFromStorage }); // sets loading to false and sets states
+      getAsyncStorage('safeRecommendations')
+      .then((safeRecommendationsFromStorage) => {
+        setSafeRecommendations(safeRecommendationsFromStorage);
+        getAsyncStorage('pensionRecommendations')
+        .then((pensionRecommendationsFromStorage) => {
+          setPensionRecommendations(pensionRecommendationsFromStorage);
+          getAsyncStorage('propertyRecommendations')
+          .then((propertyRecommendationsFromStorage) => {
+            setPropertyRecommendations(propertyRecommendationsFromStorage);
+            getAsyncStorage('additionalGoals')
+            .then((additionalGoalsFromStorage) => {
+              console.debug('additionalGoalsFromStorage');
+              let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
+              let tempData = []; // Make a new array
+              if (additionalGoalsParsed != null) tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+              setAdditionalGoals(tempData);
+              console.debug(tempData);
+              dispatch({ 
+                type: 'LOAD_RECOMMENDATIONS', 
+                srriRecommendations: srriRecommendationsFromStorage, 
+                pensionRecommendations: pensionRecommendationsFromStorage, 
+                propertyRecommendations: propertyRecommendationsFromStorage, 
+                additionalGoals: tempData 
+              }); // sets loading to false and sets states
+            });
+          });
+        });
       });
     });
   }
@@ -136,6 +171,8 @@ export function Goals({ navigation }) {
                 <View style={styles.pieChartsContainer}>
                   <View style={styles.pieChartContainer}>
                     <TouchableOpacity onPress={() => {
+                      console.debug(`---state---`);
+                      console.debug(state);
                       if (state.srriRecommendations == null) {
                         setSafeExplanationModalAlertEnabled(true);
                       } else {
@@ -196,20 +233,27 @@ export function Goals({ navigation }) {
                   </View>
                 </View>
               </View>
-              {state.personalGoals != null && (
+              {state.additionalGoals != null && (
                 <View style={styles.bottomZieleView}>
-                  <Text>{t("Goals.additionalGoals")}:</Text>
-                  <View style={styles.pieChartContainer}>
-                    <Text>{t("Goals.boat")}</Text>
-                  </View>
-                  <View style={styles.pieChartContainer}>
-                    <Text>{t("Goals.house")}</Text>
-                  </View>
+                  <Text style={styles.sichereZukunftTextHeader}>{t("Goals.other")}:</Text>
+                  {
+                    state.additionalGoals.map((item, index) => 
+                      <View style={styles.pieChartContainer} key={index}>
+                        <TouchableOpacity onPress={() => {
+                        }}>
+                          <GoalsProgressChart data={additionalGoalData}></GoalsProgressChart>
+                        </TouchableOpacity>
+                        <View style={styles.subtitleView}>
+                          <Text style={styles.subTitleText}>{item.goalName}</Text>
+                        </View>
+                      </View>
+                    )
+                  }
                 </View>
               )}
               {state.srriRecommendations != null && (
                 <TouchableOpacity style={styles.addGoalButton} onPress={() => {
-                  // TODO: navigate to 'add new personal goal' screen
+                  navigation.navigate(t("Goals.Screens.AdditionalGoal"));
                 }}>
                   <Text style={styles.addGoalButtonText}>+</Text>
                 </TouchableOpacity>

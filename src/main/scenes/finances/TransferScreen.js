@@ -34,7 +34,7 @@ import {
   BLACK,
   GREY_MEDIUM,
   GREY_DARK,
-  GREEN_TARGETS,
+  GREEN_FINANCES,
   WHITE,
   GREEN_SACRAMENTO,
   GREY_EXTRA_LIGHT,
@@ -46,7 +46,6 @@ import {RadioButtonWithText} from 'src/model/RadioButtons.js';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
 import {
-  DARK_BACKGROUND,
   GREY_EXTRA_DARK,
   WHITE_DARK,
 } from '../../resources/styles/colours';
@@ -517,7 +516,7 @@ const styles = StyleSheet.create({
   doneButtonEnabledText: {
     textAlign: 'center',
     fontSize: FONT_SIZE_HEADING,
-    color: DARK_BACKGROUND,
+    color: BLACK,
   },
   doneButtonDisabledText: {
     textAlign: 'center',
