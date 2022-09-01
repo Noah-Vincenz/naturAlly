@@ -2,7 +2,7 @@ import axios from '../../util/axios';
 import {
   UserLoginModel,
   OptionsModel,
-} from '../models.definations/auth.defination';
+} from '../models.definitions/auth.definition';
 
 const {POST, GET, PATCH} = axios;
 
