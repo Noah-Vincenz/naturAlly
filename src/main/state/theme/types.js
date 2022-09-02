@@ -1,0 +1,2 @@
+export const SWITCH_THEME = "SWITCH_THEME";
+export const CHANGE_COLOR = "CHANGE_COLOR";

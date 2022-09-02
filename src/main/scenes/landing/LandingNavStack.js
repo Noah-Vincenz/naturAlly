@@ -20,7 +20,7 @@ const LandingStack = createStackNavigator();
 
 // Home Screens
 export const LandingNavStack = ({navigation}) => {
-  const state = useSelector(state => state.userReducer.userToken);
+  const state = useSelector(state => state.authReducer.userToken);
   return (
     <LandingStack.Navigator initialRouteName="Sign In">
       {state == null || state.loggedIn == false ? (
