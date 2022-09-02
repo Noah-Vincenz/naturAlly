@@ -17,7 +17,7 @@ import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Toast, { DURATION } from "react-native-easy-toast";
 import { setAsyncStorage, getAsyncStorage } from "../../util/StorageHelper";
-import { restoreUsertoken } from "../../util/userReducerAction/userAction";
+import { restoreUsertoken } from "../../state/auth/action-creator";
 
 export function NewPasswordScreen({ navigation }) {
     const [password, setPassword] = useState("");
