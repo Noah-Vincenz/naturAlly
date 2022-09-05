@@ -3,9 +3,11 @@ import { Provider } from 'react-redux';
 import { applyMiddleware, combineReducers, createStore } from 'redux';
 import thunk from 'redux-thunk';
 import App from './App';
-import { ThemeReducer } from './src/main/util/theme/ThemeReducer';
-import { userReducer } from './src/main/util/userReducerAction/userReducer';
+import { ThemeReducer } from './src/main/state/theme/reducer';
+import { authReducer } from './src/main/state/auth/reducer';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
+import { PersistGate } from 'redux-persist/integration/react';
+import { persistor, store } from './src/main/store';
 
 Icon.loadFont();
 
@@ -14,15 +16,17 @@ Icon.loadFont();
 // the environment is set up appropriately
 //registerRootComponent(index);
 
-const store = createStore(
-  combineReducers({ ThemeReducer, userReducer }),
-  applyMiddleware(thunk),
-);
+// const store = createStore(
+//   combineReducers({ ThemeReducer, authReducer }),
+//   applyMiddleware(thunk),
+// );
 
 export default Start = () => {
   return (
     <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
       <App />
+      </PersistGate>
     </Provider>
   );
 };

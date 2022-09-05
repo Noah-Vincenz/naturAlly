@@ -186,7 +186,6 @@ export function MyDrawer() {
             <DrawerItem label="Invite Friends" />
             <DrawerItem label="Logout" onPress={signOut} />
           </DrawerContentScrollView>
-          // </>
         );
       }}>
       <Drawer.Screen
