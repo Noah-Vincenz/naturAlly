@@ -62,7 +62,7 @@ const Inputfield = ({
       setIsThisPhoneInput(true)
     }
   }, [isPhoneInput])
-  
+
   const labelTextStyleOne = {
     position: "absolute",
     left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-11.8%') : wp("0.75%"),
@@ -74,7 +74,7 @@ const Inputfield = ({
   };
   const labelTextStyleTwo = {
     position: "relative",
-    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-10.8%') : wp("1%"),
+    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-10.9%') : wp("1%"),
     top: value || focusInput ? 10 : 28,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
