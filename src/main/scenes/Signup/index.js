@@ -190,15 +190,15 @@ export function Signup({ navigation }) {
     fontSize: FONT_SIZE_EXTRA_SMALL,
     fontFamily: FONT_FAMILY_NETTO_PRO,
   };
-  useEffect(()=>{
+  useEffect(() => {
     if (pickr.callingCode[0].length === 4) {
-      console.log('value length',  pickr.callingCode[0].length)
+      console.log('value length', pickr.callingCode[0].length)
       setNewWidth(true)
     }
     else {
       setNewWidth(false)
     }
-  },[pickr])
+  }, [pickr])
 
   return (
     <View style={styles.safeArea}>
@@ -279,8 +279,9 @@ export function Signup({ navigation }) {
                 onSelect={(data) => { setPickr(data) }} />
               <Inputfield
                 isPhoneInput={true}
+                isValueLengthFour={newWidth}
                 imageStyle={styles.imageStyle}
-                style={[styles.inputStyle, Platform.OS === 'ios' ? styles.phoneInputIos: styles.phoneInputAndroid]}
+                style={[styles.inputStyle, Platform.OS === 'ios' ? styles.phoneInputIos : styles.phoneInputAndroid]}
                 value={phoneNo}
                 onChangeText={(val) => {
                   if (val) {
