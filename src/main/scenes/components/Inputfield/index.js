@@ -34,7 +34,8 @@ const Inputfield = ({
   autoCapitalize,
   imageStyle,
   isPhoneInput,
-  isFocused
+  isFocused,
+  isValueLengthFour
 }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color); //
@@ -63,6 +64,7 @@ const Inputfield = ({
     }
   }, [isPhoneInput])
 
+  const valueLengthFour = isValueLengthFour ? wp("-12.1%") : wp("-10.9%");
   const labelTextStyleOne = {
     position: "absolute",
     left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-11.8%') : wp("0.75%"),
@@ -74,7 +76,7 @@ const Inputfield = ({
   };
   const labelTextStyleTwo = {
     position: "relative",
-    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-10.9%') : wp("1%"),
+    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? valueLengthFour : wp("1%"),
     top: value || focusInput ? 10 : 28,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
