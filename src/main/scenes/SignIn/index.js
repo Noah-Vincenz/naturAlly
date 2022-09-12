@@ -31,24 +31,24 @@ export function SignIn({navigation}) {
   const [password, setPassword] = useState('');
   const [closePassword, setClosePassword] = useState(true);
   const [signUpData, setSignUpData] = React.useState([]);
-  const theme = useSelector(state => state.ThemeReducer.theme);
-  const themeColor = useSelector(state => state.ThemeReducer.color);
+  // const theme = useSelector(state => state.ThemeReducer.theme);
+  // const themeColor = useSelector(state => state.ThemeReducer.color);
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
   let blanktoast = useRef(null);
   const {t} = useTranslation();
-  const styles = getStyles(theme, themeColor);
+  // const styles = getStyles(theme, themeColor);
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
-  useFocusEffect(
-    React.useCallback(() => {
-      const registrationData = getAllRegistrationData();
-      if (registrationData) {
-        setSignUpData(registrationData);
-      }
-    }, []),
-  );
+  // useFocusEffect(
+  //   React.useCallback(() => {
+  //     const registrationData = getAllRegistrationData();
+  //     if (registrationData) {
+  //       setSignUpData(registrationData);
+  //     }
+  //   }, []),
+  // );
 
   const handleSignIn = () => {
     if (email === '') {
@@ -115,47 +115,47 @@ export function SignIn({navigation}) {
     }
   };
 
-  const messageActiveIcon =
-    themeColor === theme.GREEN_MERCURY
-      ? require('resources/img/message-active-green.png')
-      : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/message-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/message-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/message-active-pink.png')
-      : require('resources/img/message-active.png');
+  // const messageActiveIcon =
+  //   themeColor === theme.GREEN_MERCURY
+  //     ? require('resources/img/message-active-green.png')
+  //     : themeColor === theme.YELLOW_VENUS
+  //     ? require('resources/img/message-active-yellow.png')
+  //     : themeColor === theme.BLUE_EARTH
+  //     ? require('resources/img/message-active-blue.png')
+  //     : themeColor === theme.RED_MARS
+  //     ? require('resources/img/message-active-pink.png')
+  //     : require('resources/img/message-active.png');
 
-  const eyeActiveIcon =
-    themeColor === theme.GREEN_MERCURY
-      ? require('resources/img/eye-active-green.png')
-      : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/eye-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/eye-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/eye-active-pink.png')
-      : require('resources/img/eye-active.png');
+  // const eyeActiveIcon =
+  //   themeColor === theme.GREEN_MERCURY
+  //     ? require('resources/img/eye-active-green.png')
+  //     : themeColor === theme.YELLOW_VENUS
+  //     ? require('resources/img/eye-active-yellow.png')
+  //     : themeColor === theme.BLUE_EARTH
+  //     ? require('resources/img/eye-active-blue.png')
+  //     : themeColor === theme.RED_MARS
+  //     ? require('resources/img/eye-active-pink.png')
+  //     : require('resources/img/eye-active.png');
 
-  const eyeInActiveIcon =
-    themeColor === theme.GREEN_MERCURY
-      ? require('resources/img/eye-close-active-green.png')
-      : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/eye-close-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/eye-close-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/eye-close-active-pink.png')
-      : require('resources/img/eye-close-active.png');
+  // const eyeInActiveIcon =
+  //   themeColor === theme.GREEN_MERCURY
+  //     ? require('resources/img/eye-close-active-green.png')
+  //     : themeColor === theme.YELLOW_VENUS
+  //     ? require('resources/img/eye-close-active-yellow.png')
+  //     : themeColor === theme.BLUE_EARTH
+  //     ? require('resources/img/eye-close-active-blue.png')
+  //     : themeColor === theme.RED_MARS
+  //     ? require('resources/img/eye-close-active-pink.png')
+  //     : require('resources/img/eye-close-active.png');
 
   return (
-    <View style={styles.safeArea}>
+    <View>
       <ImageBackground
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
         style={{flex: 1}}>
         <ScrollView>
-          <View style={styles.logoImageContainer}>
+          {/* <View style={styles.logoImageContainer}>
             {theme.mode === 'Dark' ? (
               <Image
                 source={require('resources/img/naturAlly-logo-dark.png')}
@@ -173,8 +173,8 @@ export function SignIn({navigation}) {
             <Text style={styles.logoTextTwo}>
               {t('Login.HeadingTextSecondry')}
             </Text>
-          </View>
-          <View style={styles.formContainer}>
+          </View> */}
+          {/* <View style={styles.formContainer}>
             <View style={styles.inputFieldContainer}>
               <Inputfield
                 style={styles.inputStyle}
@@ -241,8 +241,8 @@ export function SignIn({navigation}) {
                 />
               )}
             </TouchableOpacity>
-          </View>
-          <TouchableOpacity
+          </View> */}
+          {/* <TouchableOpacity
             style={styles.bottomLinkContainer}
             onPress={() => navigation.navigate('Sign Up')}>
             <Text style={styles.bottomLinkText}>
@@ -251,7 +251,7 @@ export function SignIn({navigation}) {
                 {t('Login.BottomActiveLink')}
               </Text>
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <Toast
             position="center"
             ref={ref => {

@@ -56,27 +56,27 @@ export default App = () => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const userData = useSelector(state => state.authReducer.userToken);
   const dispatchTheme = useDispatch();
-  const rnBiometrics = new ReactNativeBiometrics({
-    allowDeviceCredentials: true,
-  });
+  // const rnBiometrics = new ReactNativeBiometrics({
+  //   allowDeviceCredentials: true,
+  // });
 
-  const androidBiometric = async () => {
-    //android
-    const {available, biometryType} = await rnBiometrics.isSensorAvailable();
-    rnBiometrics.createKeys().then(resultObject => {
-      const {publicKey} = resultObject;
-      // console.log(publicKey)
-      //   sendPublicKeyToServer(publicKey)
-    });
-    if (
-      (available && biometryType === BiometryTypes.TouchID) ||
-      (available && biometryType === BiometryTypes.FaceID)
-    ) {
-      return;
-    } else if (available && biometryType === BiometryTypes.Biometrics) {
-      dispatch(getBiometrictype(BiometryTypes.Biometrics));
-    }
-  };
+  // const androidBiometric = async () => {
+  //   //android
+  //   const {available, biometryType} = await rnBiometrics.isSensorAvailable();
+  //   rnBiometrics.createKeys().then(resultObject => {
+  //     const {publicKey} = resultObject;
+  //     // console.log(publicKey)
+  //     //   sendPublicKeyToServer(publicKey)
+  //   });
+  //   if (
+  //     (available && biometryType === BiometryTypes.TouchID) ||
+  //     (available && biometryType === BiometryTypes.FaceID)
+  //   ) {
+  //     return;
+  //   } else if (available && biometryType === BiometryTypes.Biometrics) {
+  //     dispatch(getBiometrictype(BiometryTypes.Biometrics));
+  //   }
+  // };
   const optionalConfigObject = {
     title: 'Authentication', // Android
     imageColor: '#c4c4c4', // Android
@@ -193,11 +193,11 @@ export default App = () => {
     //     });
     // };
     // bootstrapAsync();
-    if (Platform.OS === 'android') {
-      androidBiometric();
-    } else {
-      iosBiometric();
-    }
+    // if (Platform.OS === 'android') {
+    //   androidBiometric();
+    // } else {
+    //   iosBiometric();
+    // }
   }, []);
 
   const authContext = useMemo(
