@@ -86,7 +86,7 @@ export function SignIn({navigation}) {
                 blanktoast.show('Login Success', 1000);
                 userData.loggedIn = true;
                 userData.isBiometrySet = 'No';
-
+                userData.isMarsModalVisible = false;
                 setAsyncStorage('User_data', userData).then(data => {
                   dispatch(restoreUsertoken(userData));
                 });

@@ -1,10 +1,31 @@
-import { StyleSheet, Dimensions } from "react-native";
-import { FONT_SIZE_HEADING, FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE } from 'resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+import { StyleSheet, Dimensions } from 'react-native';
+import {
+  FONT_SIZE_HEADING,
+  FONT_SIZE_SMALL,
+  FONT_SIZE_STANDARD_LARGE,
+} from 'resources/styles/typography';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+import {
+  FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_SMALL_16,
+  FONT_SIZE_STANDARD,
+} from '../../../resources/styles/typography';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import {
+  GREY_DARK_EXTRA,
+  GREY_EXTRA_DARK_1,
+  GREY_LIGHT,
+  GREY_MEDIUM,
+  RED_MARS_DARK,
+} from '../../../resources/styles/colours';
 
-export const getStyles = (theme) => StyleSheet.create({
+export const getStyles = theme =>
+  StyleSheet.create({
     activityIndicator: {
-      marginTop: '5%'
+      marginTop: '5%',
     },
     container: {
       flex: 1,
@@ -21,32 +42,28 @@ export const getStyles = (theme) => StyleSheet.create({
       marginBottom: '2%',
       fontSize: FONT_SIZE_STANDARD_LARGE,
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     sichereZukunftTextHeader: {
       marginVertical: '2%',
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     viewInitialExplanation: {
       margin: '1%',
       padding: '2%',
       borderRadius: 20,
       borderWidth: 1,
-      borderColor: theme.SECONDARY_BORDER_COLOR
+      borderColor: theme.SECONDARY_BORDER_COLOR,
     },
     textInitialExplanation: {
       fontSize: FONT_SIZE_SMALL,
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    zieleView: {
-  
-    },
-    topZieleView: {
-    },
-    bottomZieleView: {
-    },
+    zieleView: {},
+    topZieleView: {},
+    bottomZieleView: {},
     pieChartsContainer: {
       flexDirection: 'row',
       backgroundColor: 'transparent',
@@ -57,16 +74,16 @@ export const getStyles = (theme) => StyleSheet.create({
     },
     subtitleView: {
       flexDirection: 'row',
-      justifyContent: 'center'
+      justifyContent: 'center',
     },
     subTitleText: {
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     infoButton: {
       alignSelf: 'center',
-      width: Dimensions.get("window").width / 15,
-      height: Dimensions.get("window").width / 15,
+      width: Dimensions.get('window').width / 15,
+      height: Dimensions.get('window').width / 15,
       marginLeft: '3%',
       borderRadius: 50,
       borderWidth: 1,
@@ -77,11 +94,11 @@ export const getStyles = (theme) => StyleSheet.create({
       alignSelf: 'center',
       fontSize: FONT_SIZE_SMALL,
       color: theme.PRIMARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     addGoalButton: {
-      width: Dimensions.get("window").width / 5,
-      height: Dimensions.get("window").width / 5,
+      width: Dimensions.get('window').width / 5,
+      height: Dimensions.get('window').width / 5,
       alignSelf: 'center',
       backgroundColor: 'transparent',
       borderColor: theme.RED_MARS,
@@ -89,13 +106,125 @@ export const getStyles = (theme) => StyleSheet.create({
       borderRadius: 50,
       padding: '2%',
       marginTop: '10%',
-      marginBottom: '5%'
+      marginBottom: '5%',
     },
     addGoalButtonText: {
       alignSelf: 'center',
       color: theme.RED_MARS,
       fontSize: FONT_SIZE_HEADING,
-      fontFamily: FONT_FAMILY_NETTO_PRO
-    }
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    mainContainer: {
+      flex: 1,
+      marginHorizontal: wp('4%'),
+      marginVertical: hp('3%'),
+    },
+    label: {
+      fontSize: FONT_SIZE_SMALL_16,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    block: {
+      backgroundColor: GREY_DARK_EXTRA,
+      borderRadius: 10,
+      marginVertical: hp('1.5%'),
+      justifyContent: 'center',
+      borderWidth: 1,
+      borderColor: GREY_EXTRA_DARK_1,
+    },
+    labelText: {
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: GREY_MEDIUM,
+    },
+    rawContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      margin: 10,
+    },
+    underLine: {
+      borderBottomWidth: 1,
+      borderBottomColor: theme.GREY_PRIMARY,
+      width: wp('25%'),
+      justifyContent: 'flex-end',
+      flexDirection: 'row',
+    },
+    marsTextColor: {
+      color: RED_MARS_DARK,
+    },
+    height10: {
+      height: hp('10%'),
+    },
+    height: {
+      height: hp('5%'),
+    },
+    separator: {
+      borderWidth: 1,
+      borderColor: GREY_MEDIUM,
+      marginVertical: hp('3%'),
+      opacity: 0.2,
+    },
+    fontSmall: {
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+    },
+    progressBlock: {
+      width: Dimensions.get('window').width / 2.3,
+      marginVertical: hp('2%'),
+      borderWidth: 1,
+      borderColor: GREY_EXTRA_DARK_1,
+      borderRadius: 15,
+      flex: 1,
+      marginHorizontal: 5,
+    },
+    progressContainer: {
+      backgroundColor: GREY_DARK_EXTRA,
+      borderTopLeftRadius: 15,
+      borderTopRightRadius: 15,
+    },
+    centerView: { alignItems: 'center', justifyContent: 'center' },
+    ringView: {
+      height: 60,
+      width: 60,
+      borderRadius: 30,
+      borderWidth: 5,
+      borderColor: GREY_MEDIUM,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    roundView: {
+      backgroundColor: theme.RED_MARS,
+      height: 40,
+      width: 40,
+      borderRadius: 20,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    plusContainer: { position: 'absolute', bottom: 7 },
+    plusText: { color: theme.PRIMARY_TEXT_COLOR, fontSize: FONT_SIZE_STANDARD },
+    primaryTextColor: {
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    rawView: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingHorizontal: 5,
+      paddingVertical: 10,
+    },
+    dataContainer: {
+      // backgroundColor: '#0E0E0E'
+    },
+    line: {
+      borderWidth: 1,
+      borderColor: GREY_EXTRA_DARK_1,
+    },
+    buttonView: {
+      height: hp('6%'),
+      backgroundColor: theme.RED_MARS,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 10,
+    },
+    upperCase: {
+      textTransform: 'uppercase',
+    },
   });
-  

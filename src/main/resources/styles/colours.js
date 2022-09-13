@@ -3,6 +3,7 @@ export const WHITE = '#FFFFFF';
 
 // all original CI colors with 200 tonal
 // see https://material.io/design/color/the-color-system.html#tools-for-picking-colors
+export const GRAY_DARK = '#242424';
 export const GREEN_FINANCES_DARK = '#A9D5A1';
 export const GREEN_PROFILE_DARK = '#A7D4AD';
 export const BLUE_COMMUNICATION_DARK = '#84D4F4';
@@ -39,6 +40,8 @@ export const GREY_MEDIUM = '#c4c4c4' // medium low emphasis text items
 export const GREY_DARK = '#4f4f4f' // low emphasis text items
 export const GREY_EXTRA_DARK = '#404040' // lowest emphasis text items -- disabled
 export const GREY_EXTRA_DARK_1 = '#272727'
+export const GREY_DARK_EXTRA = '#181818'
+export const GREY_DARK_EXTRA_1 = '#282828'
 
 
 export const GREY_EXTRA_DARK_2 = '#121212'; // almost black

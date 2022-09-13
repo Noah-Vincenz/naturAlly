@@ -137,6 +137,7 @@ export const AdditionalGoal = ({ navigation }) => {
           <Inputfield
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
+            borderColorProp={theme.RED_MARS}
             value={goalName}
             onChangeText={(val) => setGoalName(val)}
             onFocusdata={(val) => console.log(val)}
@@ -148,6 +149,7 @@ export const AdditionalGoal = ({ navigation }) => {
           <Inputfield
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
+            borderColorProp={theme.RED_MARS}
             value={description}
             onChangeText={(val) => setDescription(val)}
             onFocusdata={(val) => console.log(val)}
@@ -254,6 +256,7 @@ export const AdditionalGoal = ({ navigation }) => {
           <Inputfield
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
+            borderColorProp={theme.RED_MARS}
             labelText={t("Goals.AdditionalGoal.goalAmountPlaceholder")}
             value={goalAmount}
             onChangeText={(val) => setGoalAmount(val)}
@@ -265,6 +268,7 @@ export const AdditionalGoal = ({ navigation }) => {
           <Inputfield
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
+            borderColorProp={theme.RED_MARS}
             labelText={t("Goals.AdditionalGoal.monthlySavingsRatePlaceholder")}
             value={monthlySavingsRate}
             onChangeText={(val) => setMonthlySavingsRate(val)}
@@ -280,7 +284,7 @@ export const AdditionalGoal = ({ navigation }) => {
         <View style={styles.buttonContainer}>
           <Button
             backgroundColor={theme.RED_MARS}
-            btnTitle={t("create")}
+            btnTitle={t("create").toUpperCase()}
             navigation={navigation}
             onPressData={() => handleSubmit()}
             btnTextColor={theme.PRIMARY_TEXT_COLOR}
