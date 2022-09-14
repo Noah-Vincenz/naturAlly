@@ -1,7 +1,7 @@
 import 'react-native-gesture-handler/jestSetup';
 import React from 'react';
 import renderer from 'react-test-renderer';
-import { SignIn } from '../src/main/scenes/SignIn';
+import {SignIn} from '../src/main/scenes/SignIn';
 import {Provider} from 'react-redux';
 import {store} from '../src/main/store';
 
