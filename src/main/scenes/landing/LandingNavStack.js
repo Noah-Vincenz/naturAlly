@@ -106,33 +106,33 @@ export const LandingNavStack = ({navigation}) => {
             }}
           />
         </>
-      ) : state.loggedIn == true && state.isBiometricAgreed == 'NoResponse' ? (
+      ) : state.loggedIn == true && state.isBiometricAgreed == "Yes" ? (
         <>
           <LandingStack.Screen
-            name="Face Id"
-            component={FaceIdTouchId}
+            name="Color Selection"
+            component={ColorSelection}
             options={{
-              title: '',
-              headerBackTitle: 'null',
-              headerBackTitleVisible: false,
-              headerShown: false,
+              title: 'naturAlly',
+              headerLeft: LeftHeaderIcon,
+              headerTitleAlign: 'center',
+              headerStyle: {
+                shadowColor: 'transparent',
+              },
+              headerTitleStyle: {
+                fontFamily: FONT_FAMILY_NETTO_PRO,
+              },
             }}
           />
         </>
       ) : (
         <LandingStack.Screen
-          name="Color Selection"
-          component={ColorSelection}
+          name="Face Id"
+          component={FaceIdTouchId}
           options={{
-            title: 'naturAlly',
-            headerLeft: LeftHeaderIcon,
-            headerTitleAlign: 'center',
-            headerStyle: {
-              shadowColor: 'transparent',
-            },
-            headerTitleStyle: {
-              fontFamily: FONT_FAMILY_NETTO_PRO,
-            },
+            title: '',
+            headerBackTitle: 'null',
+            headerBackTitleVisible: false,
+            headerShown: false,
           }}
         />
       )}
