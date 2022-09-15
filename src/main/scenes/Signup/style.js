@@ -9,7 +9,7 @@ import {
 } from "resources/styles/typography";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 
-export const getStyles = (theme, themeColor) =>
+export const getStyles = (theme, themeColor, newWidth) =>
   StyleSheet.create({
     safeArea: {
       flex: 1,
@@ -21,8 +21,6 @@ export const getStyles = (theme, themeColor) =>
       borderBottomWidth: 0.6,
       borderColor: theme.PRIMARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO,
-      paddingRight: wp("20%"),
-      //paddingLeft: Platform.OS === "ios" ? wp("1%") : wp('1%'),
       paddingBottom: Platform.OS === "ios" ? 5 : 3,
       color: themeColor,
     },
@@ -92,24 +90,28 @@ export const getStyles = (theme, themeColor) =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     countryPickerButtonStyle: {
-      top: wp('5%'),
-      width: wp('12%'),
-      paddingBottom: wp('1.2%'),
-      // backgroundColor: 'red'
+      top: Platform.OS === 'ios' ? wp('8.7%') : wp('5.7%'),
+      minWidth: wp('12%'),
+      paddingHorizontal: wp('1.2%'),
+      paddingBottom: Platform.OS === 'ios' ? 3 : 5
     },
     countrySelected: {
       borderBottomColor: theme.ORANGE,
-      borderBottomWidth: 0.5
+      borderBottomWidth: 0.6
     },
     countryNotSelected: {
       borderBottomColor: theme.PRIMARY_BORDER_COLOR,
-      borderBottomWidth: 0.5
+      borderBottomWidth: 0.6
     },
     secondContainer: {
       flexDirection: 'row',
     },
-    phoneInput: {
-      width: wp('78%'),
+    phoneInputIos: {
+      width: newWidth ? wp('76.9') : wp('78%'),
+      paddingLeft: wp('3%')
+    },
+    phoneInputAndroid: {
+      width: newWidth ? wp('77.5') : wp('78%'),
       paddingLeft: wp('3%')
     },
     imageStyle: {
