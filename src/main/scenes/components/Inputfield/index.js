@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Image,
@@ -32,25 +32,42 @@ const Inputfield = ({
   onFocusdata,
   borderColorProp,
   autoCapitalize,
-  imageStyle
+  imageStyle,
+  isPhoneInput,
+  isFocused,
+  isValueLengthFour
 }) => {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color); //
   const dispatchTheme = useDispatch();
+  const [isThisPhoneInput, setIsThisPhoneInput] = useState(false)
   const [focusInput, setFocusInput] = useState(false);
   const [blurInput, setBlurInput] = useState(true);
   const handleFocus = () => {
     setFocusInput(true);
     setBlurInput(false);
+    if (isPhoneInput && isFocused) {
+      return isFocused(true)
+    }
   };
   const handleBlur = () => {
     setFocusInput(false);
     setBlurInput(true);
+    if (isFocused) {
+      return isFocused(false)
+    }
   };
 
+  useEffect(() => {
+    if (isPhoneInput) {
+      setIsThisPhoneInput(true)
+    }
+  }, [isPhoneInput])
+
+  const valueLengthFour = isValueLengthFour ? wp("-12.1%") : wp("-10.9%");
   const labelTextStyleOne = {
     position: "absolute",
-    left: wp("0.75%"),
+    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? wp('-11.8%') : wp("0.75%"),
     top: value || focusInput ? 0 : 25,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -59,7 +76,7 @@ const Inputfield = ({
   };
   const labelTextStyleTwo = {
     position: "relative",
-    left: wp("1%"),
+    left: isThisPhoneInput && focusInput || value && isThisPhoneInput ? valueLengthFour : wp("1%"),
     top: value || focusInput ? 10 : 28,
     height: hp("3%"),
     fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -100,7 +117,7 @@ const Inputfield = ({
       />
       {focusInput || value ? (
         <TouchableOpacity onPress={onIconPress ? onIconPress : null}>
-          <Image source={activeIcon} style={[styles.icon, imageStyle == undefined ? styles.iconDistance : imageStyle ]} />
+          <Image source={activeIcon} style={[styles.icon, imageStyle == undefined ? styles.iconDistance : imageStyle]} />
         </TouchableOpacity>
       ) : (
         <TouchableOpacity>
