@@ -174,16 +174,17 @@ export function MyDrawer() {
               )}
             </View>
             {/* <DrawerItemList {...props} /> */}
-            {/* <DrawerContentScrollView scrollEnabled={true} {...props}> */}
-            <DrawerItemList state={newState} {...rest} />
-            <DrawerItem label="Watchlist" />
-            <DrawerItem label="Discover" />
-            <DrawerItem label="Groups" />
-            <DrawerItem label="Events" />
-            <DrawerItem label="Copy People" />
-            <DrawerItem label="Invite Friends" />
-            <DrawerItem label="Logout" onPress={signOut} />
-          </DrawerContentScrollView>
+            <DrawerContentScrollView scrollEnabled={true} {...props}>
+              <DrawerItemList state={newState} {...rest} />
+              <DrawerItem label="Watchlist" />
+              <DrawerItem label="Discover" />
+              <DrawerItem label="Groups" />
+              <DrawerItem label="Events" />
+              <DrawerItem label="Copy People" />
+              <DrawerItem label="Invite Friends" />
+              <DrawerItem label="Logout" onPress={signOut} />
+            </DrawerContentScrollView>
+          </>
         );
       }}>
       <Drawer.Screen
