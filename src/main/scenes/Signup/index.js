@@ -7,7 +7,11 @@ import {
   TouchableOpacity,
   ImageBackground,
   ScrollView,
+  Platform,
 } from "react-native";
+import {
+  widthPercentageToDP as wp,
+} from "react-native-responsive-screen";
 import Toast, { DURATION } from "react-native-easy-toast";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTranslation } from "react-i18next";
@@ -15,7 +19,6 @@ import { useSelector } from "react-redux";
 import Inputfield from "../components/Inputfield";
 import { getStyles } from "./style";
 import { BLACK } from "resources/styles/colours";
-import { insertRegistrationData } from "../../database/DatabaseConfig";
 // import PhoneInput from "react-native-phone-number-input";
 // import Icon from 'react-native-vector-icons/dist/FontAwesome'
 import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal'
@@ -26,8 +29,10 @@ import {
   FONT_SIZE_LOGO,
   FONT_SIZE_SMALL,
   FONT_WEIGHT_REGULAR,
+  FONT_FAMILY_NETTO_PRO,
+  FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_SMALL_15
 } from 'resources/styles/typography';
-import { FONT_SIZE_SMALL_10, FONT_SIZE_SMALL_12, FONT_SIZE_SMALL_13, FONT_SIZE_SMALL_15 } from "../../resources/styles/typography";
 
 export function Signup({ navigation }) {
   const [fname, setFName] = useState("");
@@ -39,12 +44,13 @@ export function Signup({ navigation }) {
   const [confirmPass, setConfirmPass] = useState("");
   const [closePassword1, setClosePassword1] = useState(false);
   const [closePassword2, setClosePassword2] = useState(false);
-  let blanktoast = useRef(null);
-
   const [formattedText, setFormattedText] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const [pickr, setPickr] = useState({ "callingCode": ["49"], "cca2": "DE", "currency": ["EUR"], "flag": "flag-de", "name": "Germany", "region": "Europe", "subregion": "Western Europe" });
   const [isPasswordValid, setIsPasswordValid] = useState(false);
-  const phonenos = /^\+?([0-9]{2})\)?[-. ]?([0-9]{4})[-. ]?([0-9]{4})$/;
+  const [newWidth, setNewWidth] = useState(false)
+  // const phoneInput = useRef(null);
+  const phonenos = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
   const lowercaseLetterRegex = new RegExp("[a-z]+");
   const uppercaseLetterRegex = new RegExp("[A-Z]+");
   const digitRegex = new RegExp("[0-9]+");
@@ -53,7 +59,7 @@ export function Signup({ navigation }) {
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
   const { t } = useTranslation();
-  const styles = getStyles(theme, themeColor);
+  const styles = getStyles(theme, themeColor, newWidth);
 
   const handleSignUp = () => {
     if (fname === "") {
@@ -92,17 +98,10 @@ export function Signup({ navigation }) {
         email: emailAdd,
         phoneNo: phoneNo,
         password: createPassword,
-        loggedIn:true,
-        profileCompleted:false
+        loggedIn: true,
+        profileCompleted: false,
+        isBiometricAgreed: "NoResponse"
       };
-      const userData = {
-        firstName: fname,
-        lastName: lname,
-        userEmail: emailAdd,
-        phoneNumber: phoneNo,
-        password: createPassword,
-      }
-      insertRegistrationData(userData);
       AsyncStorage.setItem("User_data", JSON.stringify(Userdata), (err) => {
         if (err) {
           console.log(err);
@@ -113,22 +112,22 @@ export function Signup({ navigation }) {
           },
           method: "POST",
           body: JSON.stringify({
-            toEmail:Userdata.email
+            toEmail: Userdata.email
           }),
         })
-        .then((response) => response.json())
-        .then((response2) => {
-          var msgstr = response2.msg.split(" ")
-          if(response2.data){
-            blanktoast.show("User signup successful", 1000);
-            setTimeout(() => {
-              navigation.navigate("Verification Code",{
-                otp:msgstr[5],
-                toEmail:Userdata.email
-              });
-            }, 1000);
-          }
-        });
+          .then((response) => response.json())
+          .then((response2) => {
+            var msgstr = response2.msg.split(" ")
+            if (response2.data) {
+              blanktoast.show("User signup successful", 1000);
+              setTimeout(() => {
+                navigation.navigate("Verification Code", {
+                  otp: msgstr[5],
+                  toEmail: Userdata.email
+                });
+              }, 1000);
+            }
+          });
       });
     }
   };
@@ -191,23 +190,33 @@ export function Signup({ navigation }) {
   const countryPickerTheme = {
     ...DARK_THEME,
     onBackgroundTextColor: theme.ORANGE,
-    fontSize: FONT_SIZE_SMALL_15,
+    fontSize: FONT_SIZE_EXTRA_SMALL,
+    fontFamily: FONT_FAMILY_NETTO_PRO,
   };
 
   const isValidPassword = (password) => {
-    console.debug('------');
-    console.debug(password.length > 7);
-    console.debug(lowercaseLetterRegex.test(password));
-    console.debug(uppercaseLetterRegex.test(password));
-    console.debug(digitRegex.test(password));
-    console.debug(specialCharRegex.test(password));
-    console.debug('------');
+    console.debug('Validating password strength');
+    console.debug(`password.length > 7: ${password.length > 7}`);
+    console.debug(`lowercaseLetterRegex.test(password): ${lowercaseLetterRegex.test(password)}`);
+    console.debug(`uppercaseLetterRegex.test(password): ${uppercaseLetterRegex.test(password)}`);
+    console.debug(`digitRegex.test(password): ${digitRegex.test(password)}`);
+    console.debug(`specialCharRegex.test(password): ${specialCharRegex.test(password)}`);
     return password.length > 7 &&
-      lowercaseLetterRegex.test(password) &&
-      uppercaseLetterRegex.test(password) &&
-      digitRegex.test(password) &&
-      specialCharRegex.test(password);
+        lowercaseLetterRegex.test(password) &&
+        uppercaseLetterRegex.test(password) &&
+        digitRegex.test(password) &&
+        specialCharRegex.test(password);
   }
+
+  useEffect(() => {
+    if (pickr.callingCode[0].length === 4) {
+      console.log('value length', pickr.callingCode[0].length)
+      setNewWidth(true)
+    }
+    else {
+      setNewWidth(false)
+    }
+  }, [pickr])
 
   return (
     <View style={styles.safeArea}>
@@ -269,7 +278,7 @@ export function Signup({ navigation }) {
               />
             </View>
             <View style={[styles.inputFieldContainer, styles.secondContainer]}>
-              <CountryPicker 
+              <CountryPicker
                 theme={countryPickerTheme}
                 withCallingCode={true}
                 withCallingCodeButton={true}
@@ -279,20 +288,29 @@ export function Signup({ navigation }) {
                 countryCode={pickr.cca2}
                 containerButtonStyle={[
                   styles.countryPickerButtonStyle,
-                  phoneNo == "" ?
-                    styles.countryNotSelected
-                    : styles.countrySelected
+                  // {marginBottom:-2},
+                  phoneNo || isFocused ?
+                    styles.countrySelected
+                    : styles.countryNotSelected
                 ]}
                 translation='eng'
                 onSelect={(data) => { setPickr(data) }} />
               <Inputfield
+                isPhoneInput={true}
+                isValueLengthFour={newWidth}
                 imageStyle={styles.imageStyle}
-                style={[styles.inputStyle, styles.phoneInput]}
+                style={[styles.inputStyle, Platform.OS === 'ios' ? styles.phoneInputIos : styles.phoneInputAndroid]}
                 value={phoneNo}
                 onChangeText={(val) => {
-                  setPhoneNo(val);
-                  setFormattedText(phonenos.test(val))
+                  if (val) {
+                    setPhoneNo('+' + pickr.callingCode[0] + val);
+                    setFormattedText(phonenos.test('+' + pickr.callingCode[0] + val))
+                  } else {
+                    setPhoneNo("");
+                    setFormattedText(false)
+                  }
                 }}
+                isFocused={(val) => { setIsFocused(val) }}
                 labelText={t("Register.PhonePlaceholder")}
                 activeIcon={phoneActiveIcon}
                 inActiveIcon={require("resources/img/phone-inactive.png")}
@@ -309,7 +327,7 @@ export function Signup({ navigation }) {
                   if (validPass) {
                     setIsPasswordValid(true)
                   }
-                  else{
+                  else {
                     setIsPasswordValid(false)
                   }
                 }}
@@ -344,22 +362,22 @@ export function Signup({ navigation }) {
               />
             </View>
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignUp}>
-              {themeColor === theme.GREEN_MERCURY ? (
+              {themeColor === theme.PRIMARY_GREEN ? (
                 <Image
                   source={require("resources/img/next-btn-green-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.YELLOW_VENUS ? (
+              ) : themeColor === theme.PRIMARY_YELLOW ? (
                 <Image
                   source={require("resources/img/next-btn-yellow-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.BLUE_EARTH ? (
+              ) : themeColor === theme.PRIMARY_BLUE ? (
                 <Image
                   source={require("resources/img/next-btn-blue-icon.png")}
                   style={styles.imageIcon}
                 />
-              ) : themeColor === theme.RED_MARS ? (
+              ) : themeColor === theme.PRIMARY_RED ? (
                 <Image
                   source={require("resources/img/next-btn-pink-icon.png")}
                   style={styles.imageIcon}
