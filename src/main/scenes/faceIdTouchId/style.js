@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet,Platform } from "react-native";
 import {
     FONT_SIZE_EXTRA_SMALL,
     FONT_SIZE_STANDARD_LARGE,
