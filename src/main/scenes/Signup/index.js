@@ -51,7 +51,10 @@ export function Signup({ navigation }) {
   const [newWidth, setNewWidth] = useState(false)
   // const phoneInput = useRef(null);
   const phonenos = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
-  const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
+  const lowercaseLetterRegex = new RegExp("[a-z]+");
+  const uppercaseLetterRegex = new RegExp("[A-Z]+");
+  const digitRegex = new RegExp("[0-9]+");
+  const specialCharRegex = new RegExp("[!,@,#,%,&,-,_]+");
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
   const theme = useSelector((state) => state.ThemeReducer.theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
@@ -190,6 +193,21 @@ export function Signup({ navigation }) {
     fontSize: FONT_SIZE_EXTRA_SMALL,
     fontFamily: FONT_FAMILY_NETTO_PRO,
   };
+
+  const isValidPassword = (password) => {
+    console.debug('Validating password strength');
+    console.debug(`password.length > 7: ${password.length > 7}`);
+    console.debug(`lowercaseLetterRegex.test(password): ${lowercaseLetterRegex.test(password)}`);
+    console.debug(`uppercaseLetterRegex.test(password): ${uppercaseLetterRegex.test(password)}`);
+    console.debug(`digitRegex.test(password): ${digitRegex.test(password)}`);
+    console.debug(`specialCharRegex.test(password): ${specialCharRegex.test(password)}`);
+    return password.length > 7 &&
+        lowercaseLetterRegex.test(password) &&
+        uppercaseLetterRegex.test(password) &&
+        digitRegex.test(password) &&
+        specialCharRegex.test(password);
+  }
+
   useEffect(() => {
     if (pickr.callingCode[0].length === 4) {
       console.log('value length', pickr.callingCode[0].length)
@@ -305,7 +323,7 @@ export function Signup({ navigation }) {
                 value={createPassword}
                 onChangeText={(val) => {
                   setCreatePassword(val)
-                  let validPass = strongRegex.test(val)
+                  let validPass = isValidPassword(val)
                   if (validPass) {
                     setIsPasswordValid(true)
                   }
