@@ -21,7 +21,7 @@ import {
 import {BLACK} from 'resources/styles/colours';
 import {FONT_SIZE_STANDARD_LARGE} from 'resources/styles/typography';
 import {getAsyncStorage} from '../../util/StorageHelper';
-import {restoreUsertoken} from '../../util/userReducerAction/userAction';
+import {restoreUsertoken} from '../../state/auth/action-creator';
 
 export function VerificationCode({navigation, route}) {
   // console.log("route.params.otpppp==>",route.params.otp)
@@ -33,7 +33,7 @@ export function VerificationCode({navigation, route}) {
   const {t} = useTranslation();
   const styles = getStyles(theme);
   const themeColor = useSelector((state) => state.ThemeReducer.color);
-  const states = useSelector(state => state.userReducer)
+  const states = useSelector(state => state.authReducer)
     // console.log('state', states);
   const dispatch = useDispatch();
   let blanktoast = useRef(null);

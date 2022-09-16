@@ -3,25 +3,34 @@ import {createStackNavigator} from '@react-navigation/stack';
 import {Alert, StatusBar} from 'react-native';
 import {MyContext} from './src/main/util/Context';
 
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getAsyncStorage, setAsyncStorage, removeAsyncStorage } from "./src/main/util/StorageHelper.js";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  getAsyncStorage,
+  setAsyncStorage,
+  removeAsyncStorage,
+} from './src/main/util/StorageHelper.js';
 
-import { reducer, initialState } from "./src/main/reducer.js";
+import {reducer, initialState} from './src/main/reducer.js';
 
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
-import { BanksApiUtils } from "./src/util/BanksApiUtils.js";
-import { joinPath, base_url, login } from "./src/util/BanksApiUtils";
+import {BanksApiUtils} from './src/util/BanksApiUtils.js';
+import {joinPath, base_url, login} from './src/util/BanksApiUtils';
 
 import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
 
-import { useSelector, useDispatch } from "react-redux";
-import { switchTheme } from "./src/main/util/theme/ThemeAction";
-import { LightTheme, DarkTheme } from "./src/main/util/theme/Themes";
-import MainNavigator from "./src/main/MainNav/MainNavigator";
-import { signInUser, signOutManagement, notLoading, signOutUser } from "./src/main/util/userReducerAction/userAction";
-import { Screens } from "src/scenes/Screens.js";
-import { ScreensTabNavigator, MyDrawer } from "./src/main/scenes/Screens";
+import {useSelector, useDispatch} from 'react-redux';
+import {switchTheme} from './src/main/state/theme/action-creator';
+import {LightTheme, DarkTheme} from './src/main/util/theme/Themes';
+import MainNavigator from './src/main/MainNav/MainNavigator';
+import {
+  signInUser,
+  signOutManagement,
+  notLoading,
+  signOutUser,
+} from './src/main/state/auth/action-creator';
+import {Screens} from 'src/scenes/Screens.js';
+import {ScreensTabNavigator, MyDrawer} from './src/main/scenes/Screens';
 import {
   setCustomTextInput,
   setCustomText,
@@ -29,10 +38,11 @@ import {
   setCustomScrollView,
   setCustomActivityIndicator,
   setCustomView,
-} from "react-native-global-props";
-import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics'
-import TouchID from "react-native-touch-id";
-import { clearLoginUserData } from './src/main/database/DatabaseConfig';
+} from 'react-native-global-props';
+import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
+import TouchID from 'react-native-touch-id';
+import {clearLoginUserData} from './src/main/database/DatabaseConfig';
+import {getBiometrictype} from './src/main/state/auth/action-creator';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -44,26 +54,29 @@ export default App = () => {
   const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed
   const [themeLoading, setThemeLoading] = useState(true);
   const theme = useSelector(state => state.ThemeReducer.theme);
-  const userData = useSelector(state => state.userReducer.userToken);
+  const userData = useSelector(state => state.authReducer.userToken);
   const dispatchTheme = useDispatch();
-  const rnBiometrics = new ReactNativeBiometrics({ allowDeviceCredentials: true })
-
+  const rnBiometrics = new ReactNativeBiometrics({
+    allowDeviceCredentials: true,
+  });
 
   const androidBiometric = async () => {
     //android
-    const { available, biometryType } = await rnBiometrics.isSensorAvailable()
-    rnBiometrics.createKeys()
-      .then((resultObject) => {
-        const { publicKey } = resultObject
-        // console.log(publicKey)
-        //   sendPublicKeyToServer(publicKey)
-      })
-    if (available && biometryType === BiometryTypes.TouchID || available && biometryType === BiometryTypes.FaceID) {
+    const {available, biometryType} = await rnBiometrics.isSensorAvailable();
+    rnBiometrics.createKeys().then(resultObject => {
+      const {publicKey} = resultObject;
+      // console.log(publicKey)
+      //   sendPublicKeyToServer(publicKey)
+    });
+    if (
+      (available && biometryType === BiometryTypes.TouchID) ||
+      (available && biometryType === BiometryTypes.FaceID)
+    ) {
       return;
     } else if (available && biometryType === BiometryTypes.Biometrics) {
-      dispatch(getBiometrictype(BiometryTypes.Biometrics))
+      dispatch(getBiometrictype(BiometryTypes.Biometrics));
     }
-  }
+  };
   const optionalConfigObject = {
     title: 'Authentication', // Android
     imageColor: '#c4c4c4', // Android
@@ -79,14 +92,12 @@ export default App = () => {
     //ios
     TouchID.isSupported(optionalConfigObject)
       .then(biometryType => {
-        if (biometryType === 'FaceID' || biometryType === "TouchID") {
-          dispatch(getBiometrictype("FaceID"))
+        if (biometryType === 'FaceID' || biometryType === 'TouchID') {
+          dispatch(getBiometrictype('FaceID'));
         }
       })
-      .catch(error => {
-
-      });
-  }
+      .catch(error => {});
+  };
   //
   useEffect(() => {
     /*const loadFonts = async () => {
@@ -182,11 +193,10 @@ export default App = () => {
     //     });
     // };
     // bootstrapAsync();
-    if (Platform.OS === "android") {
-      androidBiometric()
-    }
-    else {
-      iosBiometric()
+    if (Platform.OS === 'android') {
+      androidBiometric();
+    } else {
+      iosBiometric();
     }
   }, []);
 
@@ -279,7 +289,7 @@ export default App = () => {
         });
       },
       signOut: () => {
-        clearLoginUserData()
+        clearLoginUserData();
         removeAsyncStorage('managementToken').then(bool => {
           console.log(`signed out management access: ${bool}`);
           dispatch(signOutManagement());
