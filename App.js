@@ -13,8 +13,6 @@ import {
 import {reducer, initialState} from './src/main/reducer.js';
 
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
-import {BanksApiUtils} from './src/util/BanksApiUtils.js';
-import {joinPath, base_url, login} from './src/util/BanksApiUtils';
 
 import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
@@ -56,27 +54,27 @@ export default App = () => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const userData = useSelector(state => state.authReducer.userToken);
   const dispatchTheme = useDispatch();
-  // const rnBiometrics = new ReactNativeBiometrics({
-  //   allowDeviceCredentials: true,
-  // });
+  const rnBiometrics = new ReactNativeBiometrics({
+    allowDeviceCredentials: true,
+  });
 
-  // const androidBiometric = async () => {
-  //   //android
-  //   const {available, biometryType} = await rnBiometrics.isSensorAvailable();
-  //   rnBiometrics.createKeys().then(resultObject => {
-  //     const {publicKey} = resultObject;
-  //     // console.log(publicKey)
-  //     //   sendPublicKeyToServer(publicKey)
-  //   });
-  //   if (
-  //     (available && biometryType === BiometryTypes.TouchID) ||
-  //     (available && biometryType === BiometryTypes.FaceID)
-  //   ) {
-  //     return;
-  //   } else if (available && biometryType === BiometryTypes.Biometrics) {
-  //     dispatch(getBiometrictype(BiometryTypes.Biometrics));
-  //   }
-  // };
+  const androidBiometric = async () => {
+    //android
+    const {available, biometryType} = await rnBiometrics.isSensorAvailable();
+    rnBiometrics.createKeys().then(resultObject => {
+      const {publicKey} = resultObject;
+      // console.log(publicKey)
+      //   sendPublicKeyToServer(publicKey)
+    });
+    if (
+      (available && biometryType === BiometryTypes.TouchID) ||
+      (available && biometryType === BiometryTypes.FaceID)
+    ) {
+      return;
+    } else if (available && biometryType === BiometryTypes.Biometrics) {
+      dispatch(getBiometrictype(BiometryTypes.Biometrics));
+    }
+  };
   const optionalConfigObject = {
     title: 'Authentication', // Android
     imageColor: '#c4c4c4', // Android
@@ -130,9 +128,9 @@ export default App = () => {
         }
       );
     };
-    
+
     TODO: needs to be changes to smth else than expo
-    
+
     */
 
     const loadTheme = async () => {
@@ -193,11 +191,11 @@ export default App = () => {
     //     });
     // };
     // bootstrapAsync();
-    // if (Platform.OS === 'android') {
-    //   androidBiometric();
-    // } else {
-    //   iosBiometric();
-    // }
+    if (Platform.OS === 'android') {
+      androidBiometric();
+    } else {
+      iosBiometric();
+    }
   }, []);
 
   const authContext = useMemo(
