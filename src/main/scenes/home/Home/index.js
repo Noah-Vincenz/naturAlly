@@ -35,7 +35,7 @@ export const HomeScreen = ({ navigation }) => {
             <Text style={styles.channelText}>CHANNEL</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.eventContainer}
-          onPress={()=>navigation.navigate('EventsNavigation')}
+          onPress={()=>navigation.navigate('Events')}
           >
             <Text style={styles.eventText}>EVENTS</Text>
           </TouchableOpacity>

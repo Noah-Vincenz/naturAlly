@@ -70,7 +70,7 @@ export const HomeNavStack = ({ route, navigation }) => {
         }}
       />
       <HomeStack.Screen
-        name="EventsNavigation"
+        name="Events"
         component={EventsNavigation}
         options={{
           headerLeft: (props) => <LeftHeaderBackIcon {...props} showDrawer={true} navigation={navigation} />,
