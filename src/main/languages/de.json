@@ -11,7 +11,7 @@
     "WelcomeText": {
       "Welcome": "Willkommen",
       "Ally": "Ally",
-      "LongText": "zum naturAlly-Universum. Erfahren Sie mehr über unsere gemeinsame Zukunft",
+      "LongText": "zum naturAlly Universum. Erfahre mehr über unsere gemeinsame Zukunft",
       "Here": "Hier"
     }
   },
@@ -183,7 +183,7 @@
       "existingPensionSavingsContractsHeader": "Bestehende Rentensparverträge:"
     }
   },
- 
+
   "spinnerBarCard":{
     "statusText":"Status",
     "savingContributionText":"Ersparnisse\nBeitrag"
@@ -193,7 +193,7 @@
     "header": "Has to be added"
   },
 
- 
+
 
   "Drawer": {
     "Profile": "Profil",
@@ -651,12 +651,12 @@
     "PreferenceDesignTest": "Design sign"
   },
   "Sun":{
-    "SunHeading":"SUN",
-    "SunWelcomeDescription":"Willkommen bei naturAlly.app im naturAlly-Universum. Sie werden Teil eines stetig wachsenden Systems, das für mehr Nachhaltigkeit im Finanzsektor sorgt. Im naturAlly-Universum erschaffen Sie Ihr eigenes Sonnensystem. Während Ihr System wächst und immer heller leuchtet, lernen Sie, wie Sie Ihr Geld nachhaltig und zukunftsorientiert anlegen können. Du erweiterst dein Wissen über Finanzen und lernst Gleichgesinnte kennen. naturAlly wird dich immer als treuer Verbündeter begleiten.",
-    "CongratulationsMarsMessage":"Herzlichen Glückwunsch! Sie haben Ihre ersten 100 naturAlly-Punkte (NP) gesammelt",
-    "SunPopupHeading":"Werden Sie Unterstützer",
+    "SunHeading":"SONNE",
+    "SunWelcomeDescription":"Willkommen bei der naturAlly.app im naturAlly Universum. Du wirst Teil eines stetig wachsenden Systems, das für mehr Nachhaltigkeit im Finanzsektor sorgt. Im naturAlly Universum erschaffst Du dein eigenes Sonnensystem. Während dein System wächst und immer heller leuchtet, lernst Du, wie Du dein Geld nachhaltig und zukunftsorientiert anlegen kannst. Du erweiterst dein Wissen über Finanzen und lernst Gleichgesinnte kennen. naturAlly wird dich immer als treuer Verbündeter begleiten.",
+    "CongratulationsMarsMessage":"Herzlichen Glückwunsch! Du hast deine ersten 100 naturAlly Punkte (NP) gesammelt",
+    "SunPopupHeading":"Werde Unterstützer",
     "SunPopupContent":"Zurzeit unterstützen wir UNICEF Europa. Beitrag leisten und Punkte erhalten.",
-    "HomePlaceholder": "Was möchten Sie teilen?"
+    "HomePlaceholder": "Was möchtest Du teilen?"
   },
   "done": "Fertig",
   "continue": "Weiter",

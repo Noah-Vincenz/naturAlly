@@ -784,10 +784,10 @@
   },
   "Sun": {
     "SunHeading": "SUN",
-    "SunWelcomeDescription": "Welcome to naturAlly.app in the naturAlly universe. You will become part of a constantly growing system that provides for more sustainability in the financial sector. Within the naturAlly universe you create your own solar system. While your system grows and shines brighter and brighter, you will learn how to invest your money in a sustainable and futureoriented way. You increase your knowledge of finances and get to know like-minded people. naturAlly will always accompany you as your faithful ally.",
+    "SunWelcomeDescription": "Welcome to naturAlly.app in the naturAlly universe. You will become part of a constantly growing system that provides for more sustainability in the financial sector. Within the naturAlly universe you create your own solar system. While your system grows and shines brighter and brighter, you will learn how to invest your money in a sustainable and future-oriented way. You increase your knowledge of finances and get to know like-minded people. naturAlly will always accompany you as your faithful ally.",
     "CongratulationsMarsMessage": "Congratulations! You have collected your first 100 naturAlly points (NP)",
     "SunPopupHeading": "Become a supporter",
-    "SunPopupContent": "At the moment we are supporting UNICEF Europe. Contribute and get points.",
+    "SunPopupContent": "At the moment we are supporting UNICEF Europe. Contribute and collect points.",
     "HomePlaceholder": "What would you like to share?"
   },
   "done": "Done",
@@ -813,10 +813,10 @@
   },
   "dummyData":{
     "ALL": "All",
-    "ExplainerVideos": "Explainer videos",
+    "ExplainerVideos": "Explaination videos",
     "Documentaries": "Documentaries",
     "PromotionalVideos": "Promotional videos"
-    } 
-    
+    }
+
 
 }

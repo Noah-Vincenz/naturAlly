@@ -12,7 +12,7 @@ const RootStack = createStackNavigator();
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
-    const state = useSelector(state => state.userReducer.userToken)
+    const state = useSelector(state => state.authReducer.userToken)
     return (
         <RootStack.Navigator screenOptions={{ headerShown: false }}>
             {state == null || state?.profileCompleted == false || state?.loggedIn == false ?
