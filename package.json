@@ -83,9 +83,9 @@
       "./app/utils/vendor"
     ],
     "moduleNameMapper": {
-      "\\.(css)$": "identity-obj-proxy",
-      "\\.(jpg|jpeg|png)$": "identity-obj-proxy"
-    },
+        "^.+\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__tests__/__mocks__/fileMock.js",
+      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__tests__/__mocks__/assetsTransformer.js", "\\.(css|less)$": "<rootDir>/__tests__/__mocks__/assetsTransformer.js" 
+    },  
     "coverageThreshold": {
       "global": {
         "statements": 80
@@ -93,6 +93,6 @@
     },
     "transformIgnorePatterns": [
       "node_modules/(?!@react-native|react-native)"
-    ]
+      ]
   }
 }
