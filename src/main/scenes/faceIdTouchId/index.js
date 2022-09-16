@@ -17,7 +17,7 @@ import { getStyles } from "./style";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 // import Toast, { DURATION } from "react-native-easy-toast";
 import { setAsyncStorage } from "../../util/StorageHelper";
-import { restoreUsertoken } from "../../util/userReducerAction/userAction";
+import { restoreUsertoken } from "../../state/auth/action-creator";
 import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics'
 import TouchID from "react-native-touch-id";
 import RadioGroup from 'react-native-radio-buttons-group'
@@ -27,8 +27,8 @@ import { getAsyncStorage } from "../../util/StorageHelper";
 export function FaceIdTouchId({ navigation }) {
 
     const theme = useSelector((state) => state.ThemeReducer.theme);
-    const biometric = useSelector((state) => state.userReducer.biometricType);
-    const themeColor = useSelector((state) => state.ThemeReducer.color);
+    const biometric = useSelector((state) => state.authReducer.biometricType);
+    const themeColor = useSelector((state) => state.authReducer.color);
     const dispatch = useDispatch();
 
     const { t } = useTranslation();

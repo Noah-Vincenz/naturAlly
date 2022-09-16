@@ -23,9 +23,9 @@ import {
 import moment from "moment";
 import { getStyles } from "./style";
 import Button from "../components/Button";
-import { changeColor } from "../../util/theme/ThemeAction";
+import { changeColor } from "../../state/theme/action-creator";
 import { getAsyncStorage, setAsyncStorage } from "../../util/StorageHelper";
-import { updateUser } from "../../util/userReducerAction/userAction";
+import { updateUser } from "../../state/auth/action-creator";
 
 export const ColorSelection = ({ navigation, route }) => {
   const [select, setSelect] = useState(0);

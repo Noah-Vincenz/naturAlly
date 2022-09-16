@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from 'uuid';
-import { loadingFunc } from "../util/userReducerAction/userAction";
+import { loadingFunc } from "../state/auth/action-creator";
 
 export const joinPath = (...paths) => paths.map(it=> it.replace(/^\/|\/$/g, '')).join('/')
 

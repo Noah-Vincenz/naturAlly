@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { RadioButtonWithText } from "../../../model/RadioButtons";
 import { useSelector, useDispatch } from "react-redux";
-import { switchTheme } from "../../../util/theme/ThemeAction";
+import { switchTheme } from "../../../state/theme/action-creator";
 import { LightTheme, DarkTheme } from "../../../util/theme/Themes";
 import { View, StyleSheet, TouchableOpacity, Text } from "react-native";
 import { useTranslation } from "react-i18next";

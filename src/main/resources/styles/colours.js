@@ -97,3 +97,6 @@ export const YELLOW_SATURN_LIGHT = "#C18D28";
 export const RED_MARS_LIGHT = "#A01641";
 export const BLUE_EARTH_LIGHT = "#0D8AC9";
 export const BLUE_NEPTUNE_LIGHT = "#1A486A";
+
+export const PRIMARY_ORANGE_DARK = '#FF7035';
+export const PRIMARY_ORANGE_LIGHT = '#CA3F00';
