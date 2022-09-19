@@ -1,0 +1,465 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renders correctly 1`] = `
+<RCTSafeAreaView
+  emulateUnlessSupported={true}
+  style={
+    Object {
+      "flex": 1,
+    }
+  }
+>
+  <RCTScrollView>
+    <View>
+      <View
+        style={
+          Object {
+            "alignSelf": "center",
+            "marginTop": 66.5,
+          }
+        }
+      >
+        <Image
+          source="test-file-stub"
+          style={
+            Object {
+              "height": 375,
+              "width": 375,
+            }
+          }
+        />
+      </View>
+      <View
+        style={
+          Object {
+            "alignSelf": "center",
+            "marginTop": 53.5,
+            "width": 675,
+          }
+        }
+      >
+        <View
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            Object {
+              "borderBottomWidth": 0.6,
+              "borderColor": "#4f4f4f",
+              "flexDirection": "row",
+              "height": 40,
+              "justifyContent": "space-between",
+              "opacity": 1,
+              "paddingRight": 15,
+            }
+          }
+        >
+          <View
+            style={
+              Object {
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              style={
+                Object {
+                  "color": "#4f4f4f",
+                  "fontFamily": "nettoPro",
+                  "fontSize": 14,
+                }
+              }
+            >
+              ColorSelection.DobPlaceholder
+            </Text>
+          </View>
+          <View
+            style={
+              Object {
+                "justifyContent": "center",
+                "paddingBottom": 6.5,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 45,
+                  "width": 45,
+                }
+              }
+            />
+          </View>
+        </View>
+      </View>
+      <View
+        style={
+          Object {
+            "alignSelf": "center",
+            "marginTop": 13.5,
+            "width": 675,
+          }
+        }
+      >
+        <Text
+          style={
+            Object {
+              "color": "#c4c4c4",
+              "fontSize": 14,
+              "opacity": 0.6,
+            }
+          }
+        >
+          ColorSelection.DobParagraph
+        </Text>
+      </View>
+      <View
+        style={
+          Object {
+            "alignSelf": "center",
+            "marginTop": 26.5,
+            "width": 675,
+          }
+        }
+      >
+        <View
+          style={Object {}}
+        >
+          <TextInput
+            autoCapitalize="none"
+            onBlur={[Function]}
+            onChangeText={[Function]}
+            onFocus={[Function]}
+            placeholder="ColorSelection.PostcodePlaceholder"
+            placeholderTextColor="#4f4f4f"
+            style={
+              Array [
+                Object {
+                  "borderBottomWidth": 0.6,
+                  "borderColor": undefined,
+                  "color": "#FF7035",
+                  "fontFamily": "nettoPro",
+                  "paddingBottom": 5,
+                  "paddingRight": 150,
+                },
+                Object {
+                  "borderBottomColor": "#4f4f4f",
+                },
+              ]
+            }
+          />
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Array [
+                  Object {
+                    "height": 45,
+                    "position": "absolute",
+                    "top": -41.5,
+                    "width": 45,
+                  },
+                  Object {
+                    "left": 622.5,
+                  },
+                ]
+              }
+            />
+          </View>
+        </View>
+      </View>
+      <View>
+        <View
+          style={
+            Object {
+              "alignSelf": "center",
+              "marginTop": 40,
+              "width": 675,
+            }
+          }
+        >
+          <Text
+            style={
+              Object {
+                "color": "#F7F7F7",
+                "fontFamily": "nettoPro",
+                "fontSize": 17,
+              }
+            }
+          >
+            ColorSelection.ColorSelectionHeading
+          </Text>
+        </View>
+        <View
+          style={
+            Object {
+              "alignSelf": "center",
+              "marginTop": 13.5,
+              "width": 675,
+            }
+          }
+        >
+          <Text
+            style={
+              Object {
+                "color": "#c4c4c4",
+                "fontFamily": "nettoPro",
+                "fontSize": 14,
+                "opacity": 0.6,
+              }
+            }
+          >
+            ColorSelection.ColorSelectionParagraph
+          </Text>
+        </View>
+        <View
+          style={
+            Object {
+              "alignSelf": "center",
+              "flexDirection": "row",
+              "marginTop": 26.5,
+              "width": 675,
+            }
+          }
+        >
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+                "paddingRight": 22.5,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 60,
+                  "width": 60,
+                }
+              }
+            />
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+                "paddingRight": 22.5,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 60,
+                  "width": 60,
+                }
+              }
+            />
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+                "paddingRight": 22.5,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 60,
+                  "width": 60,
+                }
+              }
+            />
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+                "paddingRight": 22.5,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 60,
+                  "width": 60,
+                }
+              }
+            />
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+                "paddingRight": 22.5,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 60,
+                  "width": 60,
+                }
+              }
+            />
+          </View>
+        </View>
+        <View
+          style={
+            Object {
+              "alignSelf": "center",
+              "marginTop": 40,
+              "width": 675,
+            }
+          }
+        >
+          <View
+            style={Object {}}
+          >
+            <View
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onClick={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                Object {
+                  "backgroundColor": "#FF7035",
+                  "borderColor": undefined,
+                  "borderRadius": 10,
+                  "borderWidth": undefined,
+                  "height": 93.5,
+                  "justifyContent": "center",
+                  "opacity": 1,
+                }
+              }
+            >
+              <View
+                style={
+                  Object {
+                    "alignSelf": "center",
+                    "flexDirection": "row",
+                  }
+                }
+              >
+                <View
+                  style={
+                    Object {
+                      "justifyContent": "center",
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      Array [
+                        Object {
+                          "textAlign": "center",
+                        },
+                        Object {
+                          "color": "#F7F7F7",
+                          "fontFamily": "nettoPro",
+                          "fontSize": 17,
+                        },
+                      ]
+                    }
+                  >
+                    ColorSelection.SubmitBTN
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+  </RCTScrollView>
+</RCTSafeAreaView>
+`;

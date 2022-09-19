@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { SafeAreaView, Text, Image, View, TextInput, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
+import { Platform, Text, Image, View, TextInput, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 import { 
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL,

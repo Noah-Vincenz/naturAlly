@@ -55,7 +55,7 @@
     "react-native-vector-icons": "^9.1.0",
     "react-native-web": "latest",
     "react-redux": "latest",
-    "realm": "10.20.0-beta.2",
+    "realm": "^10.21.0",
     "redux": "latest",
     "redux-persist": "^6.0.0",
     "redux-thunk": "latest",
@@ -70,11 +70,30 @@
     "babel-plugin-transform-class-properties": "latest",
     "babel-plugin-transform-inline-environment-variables": "latest",
     "eslint": "7.14.0",
+    "identity-obj-proxy": "^3.0.0",
     "jest": "^26.6.3",
+    "jest-transform-stub": "^2.0.0",
     "metro-react-native-babel-preset": "^0.66.2",
     "react-test-renderer": "17.0.2"
   },
   "jest": {
-    "preset": "react-native"
+    "preset": "react-native",
+    "cacheDirectory": "./cache",
+    "testEnvironment": "jsdom",
+    "coveragePathIgnorePatterns": [
+      "./app/utils/vendor"
+    ],
+    "moduleNameMapper": {
+        "^.+\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__tests__/__mocks__/fileMock.js",
+      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__tests__/__mocks__/assetsTransformer.js", "\\.(css|less)$": "<rootDir>/__tests__/__mocks__/assetsTransformer.js" 
+    },  
+    "coverageThreshold": {
+      "global": {
+        "statements": 80
+      }
+    },
+    "transformIgnorePatterns": [
+      "node_modules/(?!@react-native|react-native)"
+      ]
   }
 }
