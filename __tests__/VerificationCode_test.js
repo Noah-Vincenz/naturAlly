@@ -1,0 +1,21 @@
+import 'react-native-gesture-handler/jestSetup';
+import React from 'react';
+import renderer from 'react-test-renderer';
+import {VerificationCode} from '../src/main/scenes/VerificationCode';
+import {Provider} from 'react-redux';
+import {store} from '../src/main/store';
+
+jest.mock('@react-navigation/native', () => ({
+  useFocusEffect: jest.fn(),
+}));
+
+test('renders correctly', () => {
+  const verificationCode = renderer
+    .create(
+      <Provider store={store}>
+        <VerificationCode />
+      </Provider>,
+    )
+    .toJSON();
+  expect(verificationCode).toMatchSnapshot();
+});
