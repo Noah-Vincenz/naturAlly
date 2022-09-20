@@ -24,18 +24,24 @@ jobs:
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v2
-      
+
       # Runs a set of commands using the runners shell
-      - name: Print Start        
-        run: echo 'Starting pipeline' 
+      - name: Print Start
+        run: echo 'Starting pipeline'
       - name: Install Node Dependencies
         run: yarn install
-      - name: Print Installation Finished  
+      - name: Print Installation Finished
         run: echo 'Successfully installed node dependencies'
-      # TODO: to be re-enabled once tests are fixed
-      # - name: Run Tests 
-      #   run: yarn test
-      - name: Print End   
+      - name: Run Tests
+        run: |
+          yarn test App-test.js
+          yarn test FaceIdTouchId_test.js
+          yarn test HomeNavStack_test.js
+          yarn test signIn_test.js
+          yarn test signUp_test.js
+          yarn test Splash_test.js
+          yarn test VerificationCode_test.js
+      - name: Print End
         run: |
           echo Tests were succesfully run
           echo Pipeline finished
