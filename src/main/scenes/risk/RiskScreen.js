@@ -127,7 +127,7 @@ export function RiskScreen({route, navigation}) {
         setSuccessModalVisible(true);
       }
     }
-  }, [route.params, investorProfile]);
+  }, [route?.params, investorProfile]);
 
   const makeData = () => {
     var arr = [];
