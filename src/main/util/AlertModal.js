@@ -224,9 +224,9 @@ export const SingleButtonAlertModalLetsGo = ({
           style={styles.modalButtonSingle}
           onPress={() => {
             setModalAlertEnabled(false);
-            navigation.navigate('Status', {
-              nextScreen: modalAlertNextScreen,
-            });
+            // navigation.navigate('Status', {
+            //   nextScreen: modalAlertNextScreen,
+            // });
           }}>
           <Text style={[styles.modalButtonText, styles.uppercase]}>
             {t('ok')}

@@ -261,18 +261,313 @@ export function Goals({navigation}) {
     return unsubscribe;
   }, [navigation]);
 
-  return (
-    <ScrollView
-      contentContainerStyle={{flexGrow: 1}}
-      keyboardShouldPersistTaps="handled"
-      refreshControl={
-        <RefreshControl
-          tintColor={WHITE_DARK}
-          refreshing={state.isRefreshing}
-          value={state.srriRecommendations}
-          onRefresh={onRefreshControlPulled}
+  const renderActiveGoals = ({item, index}) => {
+    return (
+      <TouchableOpacity
+        key={index}
+        style={styles.progressBlock}
+        onPress={() => onPressGoal(item.name)}>
+        <View style={styles.progressContainer}>
+          <GoalsProgressChart
+            onPress={() => onPressIcon(item.name)}
+            data={safeData}
+            title={index != 0 ? item.name : ''}
+          />
+        </View>
+
+        <View style={styles.dataContainer}>
+          <View style={[styles.rawView, styles.line]}>
+            <Text style={styles.labelText}>
+              {t('Goals.Status.goalEnum.goalAmount')}
+            </Text>
+            <Text style={[styles.labelText, styles.primaryTextColor]}>
+              {`${item.goalAmount}€`}
+            </Text>
+          </View>
+          <View style={[styles.rawView, styles.line]}>
+            <Text style={styles.labelText}>
+              {t('Goals.GoalScreen.balance')}
+            </Text>
+            <Text style={[styles.labelText, styles.primaryTextColor]}>
+              {`${item.balance}€`}
+            </Text>
+          </View>
+          <View style={[styles.twoLineContainer, {paddingBottom: 25}]}>
+            <View style={styles.secondRowContainer}>
+              <Text style={[styles.labelText]}>
+                {t('Goals.MarsLoadingScreen.MonthlyContribution')}
+              </Text>
+            </View>
+            <Text style={[styles.labelText, styles.primaryTextColor]}>
+              {`${item.monthlyContribution}€`}
+            </Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  const listHeaderComponent = () => {
+    return (
+      <View>
+        <Text style={styles.label}>
+          {t('Goals.GoalScreen.naturAllyRecommend')}:
+        </Text>
+        <View style={[styles.block, styles.height10]}>
+          <View style={styles.rawContainer}>
+            <Text style={styles.labelText}>
+              {t('Goals.GoalScreen.liquidAsset')}
+            </Text>
+            <View style={styles.underLine}>
+              <TextInput
+                style={[styles.labelText, styles.marsTextColor]}
+                value={`7500\u20AC`}
+              />
+              {/* <Text style={[styles.labelText, styles.marsTextColor]}>
+                  7500{'\u20AC'}
+                </Text> */}
+            </View>
+          </View>
+
+          <View style={styles.rawContainer}>
+            <Text style={styles.labelText}>
+              {t('Goals.GoalScreen.plannsbleAsset')}
+            </Text>
+            <View style={styles.underLine}>
+              <TextInput
+                style={[styles.labelText, styles.marsTextColor]}
+                value={`15,000\u20AC`}
+              />
+            </View>
+          </View>
+        </View>
+
+        <Text style={[styles.label, {textAlign: 'center'}]}>
+          {t('Goals.GoalScreen.my')}
+          <Text style={[styles.marsTextColor, {textTransform: 'lowercase'}]}>
+            {' '}
+            {t('Preference.Names.Security')}
+          </Text>{' '}
+          {t('Goals.GoalScreen.moneyValues')}
+        </Text>
+
+        <View style={[styles.block, styles.height]}>
+          <View style={styles.rawContainer}>
+            <Text style={styles.labelText}>
+              {t('Goals.GoalScreen.securitiesAccount')}
+            </Text>
+            <View style={styles.underLine}>
+              <TextInput
+                style={[styles.labelText, styles.marsTextColor]}
+                value={`97,500\u20AC`}
+              />
+            </View>
+          </View>
+        </View>
+
+        <Text style={[styles.label, {textAlign: 'center'}]}>
+          {t('Goals.GoalScreen.my')}{' '}
+          <Text style={styles.marsTextColor}>
+            {t('Goals.GoalScreen.opportunities')}
+          </Text>{' '}
+          {t('Goals.GoalScreen.productiveValues')}
+        </Text>
+
+        <View style={styles.separator} />
+
+        <Text style={styles.label}>{t('Goals.GoalScreen.activeGoals')}:</Text>
+        <Text style={[styles.label, styles.fontSmall]}>
+          {t('Goals.GoalScreen.secureFuture')}:
+        </Text>
+
+        <FlatList
+          data={secureGoalsData}
+          horizontal
+          extraData={secureGoalsData}
+          contentContainerStyle={{flexGrow: 1}}
+          keyExtractor={(item, index) => `list-item-${index}`}
+          renderItem={renderActiveGoals}
         />
-      }>
+
+        <Text style={[styles.label, styles.fontSmall]}>
+          {t('Goals.other')}:
+        </Text>
+
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <View>
+            <View style={styles.progressBlock}>
+              <View style={styles.progressContainer}>
+                <GoalsProgressChart
+                  onPress={() => onPressIcon()}
+                  data={safeData}
+                />
+              </View>
+
+              <View style={styles.dataContainer}>
+                <View style={[styles.rawView, styles.line]}>
+                  <Text style={styles.labelText}>
+                    {t('Goals.Status.goalEnum.goalAmount')}
+                  </Text>
+                  <Text style={[styles.labelText, styles.primaryTextColor]}>
+                    55,000€
+                  </Text>
+                </View>
+                <View style={[styles.rawView, styles.line]}>
+                  <Text style={styles.labelText}>
+                    {t('Goals.GoalScreen.balance')}
+                  </Text>
+                  <Text style={[styles.labelText, styles.primaryTextColor]}>
+                    0€
+                  </Text>
+                </View>
+                <View style={styles.twoLineContainer}>
+                  <View style={[styles.secondRowContainer, {paddingBottom: 5}]}>
+                    <Text style={[styles.labelText]}>
+                      {t('Goals.MarsLoadingScreen.MonthlyContribution')}
+                    </Text>
+                  </View>
+                  <Text style={[styles.labelText, styles.primaryTextColor]}>
+                    7,500€
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          <View>
+            <View
+              style={[
+                styles.progressBlock,
+                styles.progressContainer,
+                styles.centerView,
+              ]}>
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate(t('Goals.Screens.AdditionalGoal'))
+                }
+                style={styles.ringView}>
+                <View style={styles.roundView}>
+                  <View style={styles.plusContainer}>
+                    <Text style={styles.plusText}>+</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </View>
+    );
+  };
+
+  const renderGoalsItem = ({item, index}) => {
+    const isEnd = index === state.additionalGoals.length - 1;
+    return (
+      <View
+        style={[
+          styles.progressBlock,
+          isEnd
+            ? {
+                flex: 0.4,
+              }
+            : {},
+        ]}>
+        <View style={styles.progressContainer}>
+          <GoalsProgressChart onPress={() => onPressIcon()} data={safeData} />
+        </View>
+
+        <View style={styles.dataContainer}>
+          <View style={[styles.rawView, styles.line]}>
+            <Text style={styles.labelText}>
+              {t('Goals.Status.goalEnum.goalAmount')}
+            </Text>
+            <Text style={[styles.labelText, styles.primaryTextColor]}>
+              {item.goalAmount}
+            </Text>
+          </View>
+          <View style={[styles.rawView, styles.line]}>
+            <Text style={styles.labelText}>
+              {t('Goals.GoalScreen.balance')}
+            </Text>
+            <Text style={[styles.labelText, styles.primaryTextColor]}>0€</Text>
+          </View>
+          <View style={styles.twoLineContainer}>
+            <View style={[styles.secondRowContainer, {paddingBottom: 5}]}>
+              <Text style={[styles.labelText]}>
+                {t('Goals.MarsLoadingScreen.MonthlyContribution')}
+              </Text>
+            </View>
+            <Text style={[styles.labelText, styles.primaryTextColor]}>
+              7,500€
+            </Text>
+          </View>
+        </View>
+      </View>
+    );
+  };
+
+  const listFooterComponent = () => {
+    return (
+      <View>
+        <View style={styles.separator} />
+        <Text style={styles.label}>
+          {t('Goals.GoalScreen.prioritiseGoals')}:
+        </Text>
+
+        <View style={{marginVertical: 10}}>
+          {prioritiesData && prioritiesData.length > 0
+            ? prioritiesData.map((item, index) => (
+                <TouchableOpacity
+                  key={index.toString()}
+                  onPress={() => setSelectedIndex(index)}
+                  style={[
+                    styles.block,
+                    styles.height,
+                    {
+                      marginVertical: 5,
+                      borderColor:
+                        selectedIndex == index ? theme.RED_MARS : null,
+                    },
+                  ]}>
+                  <View style={styles.rawContainer}>
+                    <Text style={styles.labelText}>{item.name}</Text>
+                    <Text style={styles.labelText}>{item.value}</Text>
+                  </View>
+                </TouchableOpacity>
+              ))
+            : null}
+          <TouchableOpacity
+            style={styles.buttonView}
+            onPress={() => {
+              // setChangesModalAlertNextScreen(
+              //   t('Goals.Screens.Pension'),
+              // );
+              // setChangesModalAlertEnabled(true);
+              // setChangesModalAlertEnabled(true);
+              // navigation.navigate('Status', {
+              //   nextScreen: changesModalAlertNextScreen,
+              // })
+            }}>
+            <Text style={[styles.label, styles.upperCase]}>
+              {t('Goals.GoalScreen.implement')}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    );
+  };
+  return (
+    <View
+      style={{flexGrow: 1}}
+      // keyboardShouldPersistTaps="handled"
+      // refreshControl={
+      //   <RefreshControl
+      //     tintColor={WHITE_DARK}
+      //     refreshing={state.isRefreshing}
+      //     value={state.srriRecommendations}
+      //     onRefresh={onRefreshControlPulled}
+      //   />
+      // }
+    >
       {false ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : !isNewDesign ? (
@@ -484,321 +779,21 @@ export function Goals({navigation}) {
         </View>
       ) : (
         <View style={styles.mainContainer}>
-          <Text style={styles.label}>
-            {t('Goals.GoalScreen.naturAllyRecommend')}:
-          </Text>
-          <View style={[styles.block, styles.height10]}>
-            <View style={styles.rawContainer}>
-              <Text style={styles.labelText}>
-                {t('Goals.GoalScreen.liquidAsset')}
-              </Text>
-              <View style={styles.underLine}>
-                <TextInput
-                  style={[styles.labelText, styles.marsTextColor]}
-                  value={`7500\u20AC`}
-                />
-                {/* <Text style={[styles.labelText, styles.marsTextColor]}>
-                  7500{'\u20AC'}
-                </Text> */}
-              </View>
-            </View>
-
-            <View style={styles.rawContainer}>
-              <Text style={styles.labelText}>
-                {t('Goals.GoalScreen.plannsbleAsset')}
-              </Text>
-              <View style={styles.underLine}>
-                <TextInput
-                  style={[styles.labelText, styles.marsTextColor]}
-                  value={`15,000\u20AC`}
-                />
-              </View>
-            </View>
-          </View>
-
-          <Text style={[styles.label, {textAlign: 'center'}]}>
-            {t('Goals.GoalScreen.my')}
-            <Text style={[styles.marsTextColor, {textTransform: 'lowercase'}]}>
-              {' '}
-              {t('Preference.Names.Security')}
-            </Text>{' '}
-            {t('Goals.GoalScreen.moneyValues')}
-          </Text>
-
-          <View style={[styles.block, styles.height]}>
-            <View style={styles.rawContainer}>
-              <Text style={styles.labelText}>
-                {t('Goals.GoalScreen.securitiesAccount')}
-              </Text>
-              <View style={styles.underLine}>
-                <TextInput
-                  style={[styles.labelText, styles.marsTextColor]}
-                  value={`97,500\u20AC`}
-                />
-              </View>
-            </View>
-          </View>
-
-          <Text style={[styles.label, {textAlign: 'center'}]}>
-            {t('Goals.GoalScreen.my')}{' '}
-            <Text style={styles.marsTextColor}>
-              {t('Goals.GoalScreen.opportunities')}
-            </Text>{' '}
-            {t('Goals.GoalScreen.productiveValues')}
-          </Text>
-
-          <View style={styles.separator} />
-
-          <Text style={styles.label}>{t('Goals.GoalScreen.activeGoals')}:</Text>
-          <Text style={[styles.label, styles.fontSmall]}>
-            {t('Goals.GoalScreen.secureFuture')}:
-          </Text>
-
-          <FlatList
-            data={secureGoalsData}
-            horizontal
-            extraData={secureGoalsData}
-            contentContainerStyle={{flexGrow: 1}}
-            keyExtractor={(item, index) => `list-item-${index}`}
-            renderItem={({item, index}) => {
-              return (
-                <TouchableOpacity
-                  key={index}
-                  style={styles.progressBlock}
-                  onPress={() => onPressGoal(item.name)}>
-                  <View style={styles.progressContainer}>
-                    <GoalsProgressChart
-                      onPress={() => onPressIcon(item.name)}
-                      data={safeData}
-                      title={index != 0 ? item.name : ''}
-                    />
-                  </View>
-
-                  <View style={styles.dataContainer}>
-                    <View style={[styles.rawView, styles.line]}>
-                      <Text style={styles.labelText}>
-                        {t('Goals.Status.goalEnum.goalAmount')}
-                      </Text>
-                      <Text style={[styles.labelText, styles.primaryTextColor]}>
-                        {`${item.goalAmount}€`}
-                      </Text>
-                    </View>
-                    <View style={[styles.rawView, styles.line]}>
-                      <Text style={styles.labelText}>
-                        {t('Goals.GoalScreen.balance')}
-                      </Text>
-                      <Text style={[styles.labelText, styles.primaryTextColor]}>
-                        {`${item.balance}€`}
-                      </Text>
-                    </View>
-                    <View style={styles.rawView}>
-                      <Text style={styles.labelText}>
-                        {t('Goals.MarsLoadingScreen.MonthlyContribution')}
-                      </Text>
-                      <Text style={[styles.labelText, styles.primaryTextColor]}>
-                        {`${item.monthlyContribution}€`}
-                      </Text>
-                    </View>
-                  </View>
-                </TouchableOpacity>
-              );
-            }}
-          />
-
-          {/* <View style={styles.progressBlock}>
-            <View style={styles.progressContainer}>
-              <GoalsProgressChart
-                onPress={() => onPressIcon()}
-                data={safeData}
-              />
-            </View>
-
-            <View style={styles.dataContainer}>
-              <View style={[styles.rawView, styles.line]}>
-                <Text style={styles.labelText}>
-                  {t('Goals.Status.goalEnum.goalAmount')}
-                </Text>
-                <Text style={[styles.labelText, styles.primaryTextColor]}>
-                  55,000€
-                </Text>
-              </View>
-              <View style={[styles.rawView, styles.line]}>
-                <Text style={styles.labelText}>
-                  {t('Goals.GoalScreen.balance')}
-                </Text>
-                <Text style={[styles.labelText, styles.primaryTextColor]}>
-                  0€
-                </Text>
-              </View>
-              <View style={styles.rawView}>
-                <Text style={styles.labelText}>
-                  {t('Goals.MarsLoadingScreen.MonthlyContribution')}
-                </Text>
-                <Text style={[styles.labelText, styles.primaryTextColor]}>
-                  7,500€
-                </Text>
-              </View>
-            </View>
-          </View> */}
-
-          <Text style={[styles.label, styles.fontSmall]}>
-            {t('Goals.other')}:
-          </Text>
-
-          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-            <View>
-              <View style={styles.progressBlock}>
-                <View style={styles.progressContainer}>
-                  <GoalsProgressChart
-                    onPress={() => onPressIcon()}
-                    data={safeData}
-                  />
-                </View>
-
-                <View style={styles.dataContainer}>
-                  <View style={[styles.rawView, styles.line]}>
-                    <Text style={styles.labelText}>
-                      {t('Goals.Status.goalEnum.goalAmount')}
-                    </Text>
-                    <Text style={[styles.labelText, styles.primaryTextColor]}>
-                      55,000€
-                    </Text>
-                  </View>
-                  <View style={[styles.rawView, styles.line]}>
-                    <Text style={styles.labelText}>
-                      {t('Goals.GoalScreen.balance')}
-                    </Text>
-                    <Text style={[styles.labelText, styles.primaryTextColor]}>
-                      0€
-                    </Text>
-                  </View>
-                  <View style={styles.rawView}>
-                    <Text style={[styles.labelText]}>
-                      {t('Goals.MarsLoadingScreen.MonthlyContribution')}
-                    </Text>
-                    <Text style={[styles.labelText, styles.primaryTextColor]}>
-                      7,500€
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            </View>
-
-            <View>
-              <View
-                style={[
-                  styles.progressBlock,
-                  styles.progressContainer,
-                  styles.centerView,
-                ]}>
-                <TouchableOpacity
-                  onPress={() =>
-                    navigation.navigate(t('Goals.Screens.AdditionalGoal'))
-                  }
-                  style={styles.ringView}>
-                  <View style={styles.roundView}>
-                    <View style={styles.plusContainer}>
-                      <Text style={styles.plusText}>+</Text>
-                    </View>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-
           {state.additionalGoals != null && (
             <View style={styles.bottomZieleView}>
               <FlatList
                 data={state.additionalGoals}
                 numColumns={2}
                 extraData={state.additionalGoals}
-                scrollEnabled={false}
                 contentContainerStyle={{flexGrow: 1}}
                 keyExtractor={(item, index) => `list-item-${index}`}
-                renderItem={({item, index}) => {
-                  const isEnd = index === state.additionalGoals.length - 1;
-                  return (
-                    <View
-                      style={[
-                        styles.progressBlock,
-                        isEnd
-                          ? {
-                              flex: 0.4,
-                            }
-                          : {},
-                      ]}>
-                      <View style={styles.progressContainer}>
-                        <GoalsProgressChart
-                          onPress={() => onPressIcon()}
-                          data={safeData}
-                        />
-                      </View>
-
-                      <View style={styles.dataContainer}>
-                        <View style={[styles.rawView, styles.line]}>
-                          <Text style={styles.labelText}>
-                            {t('Goals.Status.goalEnum.goalAmount')}
-                          </Text>
-                          <Text
-                            style={[styles.labelText, styles.primaryTextColor]}>
-                            {item.goalAmount}
-                          </Text>
-                        </View>
-                        <View style={[styles.rawView, styles.line]}>
-                          <Text style={styles.labelText}>
-                            {t('Goals.GoalScreen.balance')}
-                          </Text>
-                          <Text
-                            style={[styles.labelText, styles.primaryTextColor]}>
-                            0€
-                          </Text>
-                        </View>
-                        <View style={styles.rawView}>
-                          <Text style={[styles.labelText]}>
-                            {t('Goals.MarsLoadingScreen.MonthlyContribution')}
-                          </Text>
-                          <Text
-                            style={[styles.labelText, styles.primaryTextColor]}>
-                            7,500€
-                          </Text>
-                        </View>
-                      </View>
-                    </View>
-                  );
-                }}
+                ListHeaderComponent={listHeaderComponent}
+                renderItem={renderGoalsItem}
+                ListFooterComponent={listFooterComponent}
               />
             </View>
           )}
-          <View style={styles.separator} />
-          <Text style={styles.label}>
-            {t('Goals.GoalScreen.prioritiseGoals')}:
-          </Text>
 
-          <FlatList
-            data={prioritiesData}
-            extraData={prioritiesData}
-            scrollEnabled={false}
-            style={{marginVertical: 10}}
-            keyExtractor={(item, index) => `list-item-${index}`}
-            renderItem={({item, index}) => (
-              <TouchableOpacity
-                key={index.toString()}
-                onPress={() => setSelectedIndex(index)}
-                style={[
-                  styles.block,
-                  styles.height,
-                  {
-                    marginVertical: 5,
-                    borderColor: selectedIndex == index ? theme.RED_MARS : null,
-                  },
-                ]}>
-                <View style={styles.rawContainer}>
-                  <Text style={styles.labelText}>{item.name}</Text>
-                  <Text style={styles.labelText}>{item.value}</Text>
-                </View>
-              </TouchableOpacity>
-            )}
-          />
           {changesModalAlertEnabled && (
             <ChangesModal
               navigation={navigation}
@@ -837,24 +832,8 @@ export function Goals({navigation}) {
               setModalAlertEnabled={setSafeInitialExplanationModalAlertEnabled}
             />
           )}
-          <TouchableOpacity
-            style={styles.buttonView}
-            onPress={() => {
-              // setChangesModalAlertNextScreen(
-              //   t('Goals.Screens.Pension'),
-              // );
-              // setChangesModalAlertEnabled(true);
-              // setChangesModalAlertEnabled(true);
-              // navigation.navigate('Status', {
-              //   nextScreen: changesModalAlertNextScreen,
-              // })
-            }}>
-            <Text style={[styles.label, styles.upperCase]}>
-              {t('Goals.GoalScreen.implement')}
-            </Text>
-          </TouchableOpacity>
         </View>
       )}
-    </ScrollView>
+    </View>
   );
 }
