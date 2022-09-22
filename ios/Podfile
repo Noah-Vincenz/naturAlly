@@ -17,6 +17,8 @@ target 'naturally' do
   pod 'RealmJS', :path => '../node_modules/realm'
   pod 'TouchID', :path => "../node_modules/react-native-touch-id"
 
+  pod 'react-native-video', :path => '../node_modules/react-native-video'
+
   target 'naturallyTests' do
     inherit! :complete
     # Pods for testing
