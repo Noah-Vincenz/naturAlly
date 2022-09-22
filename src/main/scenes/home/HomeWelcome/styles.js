@@ -1,0 +1,177 @@
+
+import {
+    Platform,
+    StyleSheet,
+} from 'react-native';
+import {
+    heightPercentageToDP as hp,
+    widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import {
+    FONT_SIZE_SMALL,
+    FONT_SIZE_SMALL_13,
+    FONT_SIZE_SMALL_15,
+    FONT_SIZE_STANDARD_SMALL,
+} from 'resources/styles/typography';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+
+export const getStyles = theme =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.BLACK,
+            flexDirection: 'column',
+        },
+        scrollContainer: {
+            paddingBottom: hp('2%'),
+        },
+        activityIndicator: {
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: 0,
+            alignItems: 'center',
+            justifyContent: 'center',
+        },
+        profileTopMainContainerView: {
+            width: wp('95%'),
+            alignSelf: 'center',
+            flexDirection: 'column',
+            borderColor: theme.PRIMARY_BORDER_COLOR,
+            borderRadius: 15,
+            borderWidth: wp('0.4%'),
+            overflow: 'hidden',
+        },
+        topContainer: {
+            width: wp('95%'),
+            flexDirection: 'row',
+            backgroundColor: theme.PRIMARY_BORDER_COLOR,
+            borderRadius: 10,
+            borderColor: theme.GREDIENT_GREY_BORDER,
+            padding: hp('2%'),
+            alignSelf: 'center',
+        },
+        whiteTextStyle: { color: theme.WHITE, marginHorizontal: wp('1%') },
+        linearGradientContainer: {
+            padding: wp('3%'),
+            alignItems: 'center',
+        },
+        roundDotViewStyle: {
+            borderRadius: 15,
+            borderWidth: wp('0.4%'),
+            borderColor: theme.PRIMARY_BORDER_COLOR,
+            overflow: 'hidden',
+        },
+        counterMainViewStyle: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+        },
+        countTextStyle: {
+            color: theme.YELLOW_VENUS,
+            fontSize: FONT_SIZE_SMALL_15,
+        },
+        investmentButtonViewStyle: {
+            width: wp('93%'),
+            alignSelf: 'center',
+            borderRadius: 8,
+            alignItems: 'center',
+            backgroundColor: theme.YELLOW_VENUS,
+            padding: wp('3.5%'),
+            marginVertical: hp('1.5%'),
+        },
+        investmentButtonTextStyle: {
+            color: theme.WHITE,
+            fontSize: FONT_SIZE_SMALL_15,
+            textTransform: 'uppercase',
+            fontFamily: FONT_FAMILY_NETTO_PRO,
+        },
+        buttonDisabled: {
+            backgroundColor: theme.SECONDARY_BUTTON_COLOR,
+        },
+        loadingContainer: {
+            position: 'absolute',
+            top: Platform.OS === 'ios' ? hp('65%') : hp('73%'),
+            alignSelf: 'center',
+            alignContent: 'center',
+            alignItems: 'center',
+        },
+        loadingImageStyle: {
+            width: wp('20%'),
+            height: wp('20%'),
+        },
+        textMessageStyle: {
+            fontSize: FONT_SIZE_SMALL_13,
+            color: theme.WHITE,
+            marginTop: hp('2%'),
+            fontFamily: FONT_FAMILY_NETTO_PRO,
+        },
+        textHeadStyle: {
+            fontSize: FONT_SIZE_STANDARD_SMALL,
+            color: theme.WHITE,
+            textTransform: 'uppercase',
+            fontFamily: FONT_FAMILY_NETTO_PRO,
+        },
+        textMsgContainer: {
+            marginTop: Platform.OS === 'ios' ? hp('11%') : hp('8%'),
+            marginHorizontal: wp('8%'),
+        },
+        mainContainer: {
+            width: wp('25%'),
+            height: wp('25%'),
+            position: 'absolute',
+            zIndex: 888,
+            overflow: 'hidden',
+            alignSelf: 'center',
+            top: hp('-6%'),
+        },
+        mainOuterCon: {
+            backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
+            width: wp('75%'),
+            borderRadius: 10,
+            alignSelf: 'center',
+            elevation: 10,
+        },
+        mainInnerCon: {
+            width: wp('100%'),
+            alignSelf: 'center',
+            position: 'absolute',
+            elevation: 10,
+            zIndex: 1,
+            paddingBottom: Platform.OS === 'ios' ? hp('4%') : hp('6%'),
+        },
+        mainTopCont: {
+            marginTop: hp('5%'),
+        },
+        assessButtonViewStyle: {
+            width: wp('53%'),
+            alignSelf: 'center',
+            borderRadius: 10,
+            alignItems: 'center',
+            backgroundColor: theme.PRIMARY_BUTTON_COLOR,
+            padding: wp('2%'),
+            marginBottom: hp('1.5%'),
+            marginTop: hp('1.5%'),
+        },
+        headerTextStyle: {
+            fontFamily: FONT_FAMILY_NETTO_PRO,
+            color: theme.PRIMARY_TEXT_COLOR,
+            textAlign: 'center',
+            paddingLeft: wp('7%'),
+        },
+        impactLoadingStyle: {
+            color: theme.TERTIARY_TEXT_COLOR,
+            fontSize: FONT_SIZE_SMALL,
+            fontFamily: FONT_FAMILY_NETTO_PRO,
+        },
+        lowerView: {
+            height: 20,
+            backgroundColor: theme.RADIO_BUTTON_BACKGROUND_COLOR,
+            width: '80%',
+            alignSelf: 'center',
+            borderBottomLeftRadius: 12,
+            borderBottomRightRadius: 12,
+            position: 'absolute',
+        },
+    });
