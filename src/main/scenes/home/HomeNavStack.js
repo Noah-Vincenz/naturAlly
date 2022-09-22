@@ -41,7 +41,12 @@ export const HomeNavStack = ({ route, navigation }) => {
         name="Channel"
         component={Channel}
         options={{
-          headerLeft: (props) => <LeftHeaderBackIcon {...props} showDrawer={true} navigation={navigation} />,
+          headerLeft: (props) => <LeftHeaderBackIcon
+            {...props}
+            showDrawer={true}
+            navigation={navigation}
+            navigationScreen="Home"
+          />,
           headerRight: RightHeader,
           headerStyle: {
             shadowColor: 'transparent',
@@ -57,7 +62,12 @@ export const HomeNavStack = ({ route, navigation }) => {
         name="VideoStream"
         component={VideoStream}
         options={{
-          headerLeft: (props) => <LeftHeaderBackIcon {...props} showDrawer={true} navigation={navigation} />,
+          headerLeft: (props) => <LeftHeaderBackIcon
+            {...props}
+            showDrawer={true}
+            navigation={navigation}
+            navigationScreen="Channel"
+          />,
           headerRight: RightHeader,
           headerStyle: {
             shadowColor: 'transparent',
@@ -73,7 +83,12 @@ export const HomeNavStack = ({ route, navigation }) => {
         name="Events"
         component={EventsNavigation}
         options={{
-          headerLeft: (props) => <LeftHeaderBackIcon {...props} showDrawer={true} navigation={navigation} />,
+          headerLeft: (props) => <LeftHeaderBackIcon
+            {...props}
+            showDrawer={true}
+            navigation={navigation}
+            navigationScreen="Home"
+          />,
           headerRight: RightHeader,
           headerStyle: {
             shadowColor: 'transparent',
