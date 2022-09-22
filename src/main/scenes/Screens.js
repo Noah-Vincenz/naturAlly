@@ -50,7 +50,7 @@ export function ScreensTabNavigator() {
             iconName = focused
               ? require('resources/img/impact-dark.png')
               : require('resources/img/impact-dark-gr.png');
-          } else if (route.name == 'Goals') {
+          } else if (route.name == 'Goal') {
             iconName = focused
               ? require('resources/img/goals-dark.png')
               : require('resources/img/goals-dark-gr.png');
@@ -72,7 +72,7 @@ export function ScreensTabNavigator() {
         })}
       />
       <Tab.Screen
-        name="Goals"
+        name="Goal"
         component={GoalsNavStack}
         options={({route}) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
@@ -134,7 +134,7 @@ const isTabBarVisible = route => {
   if (
     routeName === 'RiskLoadingScreen1' ||
     routeName === 'ImpactLoadingScreen' ||
-    routeName === 'GoalsLoadingScreen'
+    routeName === 'Goal'
   ) {
     return {display: 'none'};
   }

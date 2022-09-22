@@ -227,4 +227,12 @@ export const getStyles = theme =>
     upperCase: {
       textTransform: 'uppercase',
     },
+    twoLineContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingHorizontal: 5,
+      paddingVertical: 5,
+      alignItems: 'center'
+    },
+    secondRowContainer: {width: '70%', justifyContent: 'flex-start'},
   });
