@@ -77,6 +77,7 @@ export const YELLOW = "#FFF34E";
 export const DARK_GRADIENT1 = "#323539"
 export const DARK_GRADIENT2 = "#262727"
 export const DARK_GRADIENT3 = "#0D0D0D"
+export const BG_BLACK_OPACITY = "#20202080"
 
 // DARK MODE
 export const ORANGE_SUN_DARK = '#FF7035';

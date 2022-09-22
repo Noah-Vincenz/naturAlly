@@ -3,7 +3,17 @@
   "Home": {
     "header": "Home",
     "post": "Was willst du teilen?",
-    "postBTN": "Teilen"
+    "postBTN": "Teilen",
+    "Recommended": "Empfohlen",
+    "Followers": "Follower:innen",
+    "Today": "Heute",
+    "NAturAllyAG": "naturAlly AG",
+    "WelcomeText": {
+      "Welcome": "Willkommen",
+      "Ally": "Ally",
+      "LongText": "zum naturAlly Universum. Erfahre mehr über unsere gemeinsame Zukunft",
+      "Here": "Hier"
+    }
   },
   "Finances": {
     "header": "Finanzen",
@@ -173,7 +183,7 @@
       "existingPensionSavingsContractsHeader": "Bestehende Rentensparverträge:"
     }
   },
- 
+
   "spinnerBarCard":{
     "statusText":"Status",
     "savingContributionText":"Ersparnisse\nBeitrag"
@@ -183,7 +193,7 @@
     "header": "Has to be added"
   },
 
- 
+
 
   "Drawer": {
     "Profile": "Profil",
@@ -640,6 +650,17 @@
     "PreferenceProfile": "Profil",
     "PreferenceDesignTest": "Design sign"
   },
+  "Sun":{
+    "SunHeading":"SONNE",
+    "SunWelcomeDescription":"Willkommen bei der naturAlly.app im naturAlly Universum. Du wirst Teil eines stetig wachsenden Systems, das für mehr Nachhaltigkeit im Finanzsektor sorgt. Im naturAlly Universum erschaffst Du dein eigenes Sonnensystem. Während dein System wächst und immer heller leuchtet, lernst Du, wie Du dein Geld nachhaltig und zukunftsorientiert anlegen kannst. Du erweiterst dein Wissen über Finanzen und lernst Gleichgesinnte kennen. naturAlly wird dich immer als treuer Verbündeter begleiten.",
+    "CongratulationsMarsMessage":"Herzlichen Glückwunsch! Du hast deine ersten 100 naturAlly Punkte (NP) gesammelt",
+    "SunPopupHeading":"Werde Unterstützer",
+    "SunPopupContent":"Zurzeit unterstützen wir UNICEF Europa. Beitrag leisten und Punkte erhalten.",
+    "HomePlaceholder": "Was möchtest Du teilen?"
+  },
+  "done": "Fertig",
+  "continue": "Weiter",
+  "create": "Fertig",
   "ImpactScreen": {
     "Assess": "Bewerten Sie",
     "ReAssess": "Neu bewerten",
@@ -658,7 +679,11 @@
     "venusRisk": "Venus - Risiko",
     "venusSubText": "Für Anleger, die laufende Erträge und Stabilität suchen und weniger auf Wachstum bedacht sind."
   },
-  "done": "Fertig",
-  "continue": "Weiter",
-  "create": "Fertig"
+  "dummyData": {
+    "All":"Alle",
+    "ExplainerVideos":"Erklärende Videos",
+    "Documentaries": "Dokumentarfilme",
+    "PromotionalVideos": "Videos für Werbezwecke"
+  }
+
 }
