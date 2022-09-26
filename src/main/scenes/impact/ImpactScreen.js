@@ -129,7 +129,7 @@ export function ImpactScreen({route, navigation}) {
         });
       }
     }
-  }, [route.params, investorProfile, esgProfileScore]);
+  }, [route?.params, investorProfile, esgProfileScore]);
 
   const makeData = () => {
     var arr = [];

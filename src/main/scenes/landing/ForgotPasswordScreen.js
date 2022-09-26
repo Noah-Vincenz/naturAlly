@@ -5,6 +5,7 @@ import {
   View,
   TouchableOpacity,
   Image,
+  Platform,
 } from "react-native";
 import {
   FONT_SIZE_SMALL,

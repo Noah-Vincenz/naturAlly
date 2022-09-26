@@ -1,0 +1,95 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renders correctly 1`] = `
+<RCTSafeAreaView
+  emulateUnlessSupported={true}
+  style={
+    Object {
+      "flex": 1,
+    }
+  }
+>
+  <View
+    accessibilityIgnoresInvertColors={true}
+    style={
+      Object {
+        "flex": 1,
+      }
+    }
+  >
+    <Image
+      resizeMode="cover"
+      source="test-file-stub"
+      style={
+        Array [
+          Object {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          Object {
+            "height": undefined,
+            "width": undefined,
+          },
+          undefined,
+        ]
+      }
+    />
+    <View
+      style={
+        Object {
+          "marginTop": 267,
+        }
+      }
+    >
+      <Image
+        source="test-file-stub"
+        style={
+          Object {
+            "alignSelf": "center",
+            "height": 375,
+            "position": "relative",
+            "width": 375,
+          }
+        }
+      />
+    </View>
+    <View
+      style={
+        Object {
+          "position": "relative",
+        }
+      }
+    >
+      <Text
+        style={
+          Object {
+            "color": "#F7F7F7",
+            "fontFamily": "nettoPro",
+            "fontSize": 35,
+            "marginTop": 37.5,
+            "textAlign": "center",
+          }
+        }
+      >
+        naturAlly
+      </Text>
+      <Text
+        style={
+          Object {
+            "color": "#F7F7F7",
+            "fontFamily": "nettoPro",
+            "fontSize": 17,
+            "opacity": 0.7,
+            "textAlign": "center",
+          }
+        }
+      >
+        Aktiengesellschaft
+      </Text>
+    </View>
+  </View>
+</RCTSafeAreaView>
+`;

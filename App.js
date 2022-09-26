@@ -13,8 +13,6 @@ import {
 import {reducer, initialState} from './src/main/reducer.js';
 
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
-import {BanksApiUtils} from './src/util/BanksApiUtils.js';
-import {joinPath, base_url, login} from './src/util/BanksApiUtils';
 
 import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
@@ -130,9 +128,9 @@ export default App = () => {
         }
       );
     };
-    
+
     TODO: needs to be changes to smth else than expo
-    
+
     */
 
     const loadTheme = async () => {

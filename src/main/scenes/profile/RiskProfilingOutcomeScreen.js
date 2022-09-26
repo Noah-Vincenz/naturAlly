@@ -22,7 +22,10 @@ import {
   isSrri5,
 } from './util/RiskProfilingCalculation';
 export function RiskProfilingOutcomeScreen({route, navigation}) {
-  const {timeHorizonScore, riskToleranceScore} = route.params;
+  const {timeHorizonScore, riskToleranceScore} = (route && route.params) || {
+    timeHorizonScore: '',
+    riskToleranceScore: '',
+  };
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
   const [riskOneColourTone, setRiskOneColourTone] = useState(1);

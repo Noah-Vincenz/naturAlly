@@ -37,7 +37,6 @@ const UserProfileSchema = {
   primaryKey: 'userId',
 };
 
-
 class RiskProfileAnswerSchema extends Realm.Object {}
 RiskProfileAnswerSchema = {
   name: RISK_PROFILE_ANSWERS_SCHEMA,
@@ -132,9 +131,11 @@ let insertRiskProfileAnswer = data => {
 // Return all Risk Profile Answers
 let getAllRiskProfileAnswer = () => {
   const userId = getUserId();
-  return realm
-    .objects(RISK_PROFILE_ANSWERS_SCHEMA)
-    .filtered("userId == '" + userId + "'");
+  if (userId) {
+    return realm
+      .objects(RISK_PROFILE_ANSWERS_SCHEMA)
+      .filtered("userId == '" + userId + "'");
+  }
 };
 
 // Add a ESG Profile Answers using parameters
@@ -160,9 +161,11 @@ let insertESGProfileAnswer = data => {
 // Return all ESG Profile Answers
 let getAllESGProfileAnswer = () => {
   const userId = getUserId();
-  return realm
-    .objects(ESG_PROFILE_ANSWERS_SCHEMA)
-    .filtered("userId == '" + userId + "'");
+  if (userId) {
+    return realm
+      .objects(ESG_PROFILE_ANSWERS_SCHEMA)
+      .filtered("userId == '" + userId + "'");
+  }
 };
 
 // Delete ESG Profile Answer
@@ -228,9 +231,11 @@ let insertProfileAnswer = data => {
 // Return all Risk Profile Answers
 let getAllProfileAnswer = () => {
   const userId = getUserId();
-  return realm
-    .objects(PROFILE_ANSWERS_SCHEMA)
-    .filtered("userId == '" + userId + "'");
+  if (userId) {
+    return realm
+      .objects(PROFILE_ANSWERS_SCHEMA)
+      .filtered("userId == '" + userId + "'");
+  }
 };
 
 // Add a complete Risk Profile Answers using parameters
@@ -279,7 +284,6 @@ let getAllRegistrationData = () => {
   return realm.objects(REGISTRATION_SCHEMA);
 };
 
-
 // Return all Risk Profile Answers
 let getAllCompleteRiskProfileAnswer = () => {
   const userId = getUserId();
@@ -298,7 +302,7 @@ let clearLoginUserData = () => {
   realm.write(() => {
     realm.delete(realm.objects(USER_PROFILE_SCHEMA));
   });
-}
+};
 
 // insert login user data for auth
 let insertLoginUserData = data => {
@@ -318,15 +322,14 @@ let insertLoginUserData = data => {
   });
 };
 
-
 let getUserId = () => {
   const data = getUserProfileData();
   let userId;
-  if(data && data[0] && data[0].userId) {
-    userId = data[0].userId
+  if (data && data[0] && data[0].userId) {
+    userId = data[0].userId;
   }
-  return userId
-}
+  return userId;
+};
 
 export default realm;
 

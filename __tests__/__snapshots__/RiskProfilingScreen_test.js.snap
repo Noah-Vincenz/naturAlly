@@ -1,0 +1,3334 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renders correctly 1`] = `
+<RCTSafeAreaView
+  emulateUnlessSupported={true}
+  style={
+    Object {
+      "flex": 1,
+    }
+  }
+>
+  <View
+    style={
+      Object {
+        "flex": 1,
+      }
+    }
+  >
+    <View
+      style={
+        Object {
+          "flexDirection": "row",
+          "height": 93.5,
+          "marginBottom": 19,
+          "marginTop": 0,
+        }
+      }
+    >
+      <View
+        style={
+          Array [
+            Object {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "height": 93.5,
+              "width": 750,
+            },
+            Object {},
+          ]
+        }
+      >
+        <View
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            Object {
+              "alignItems": "center",
+              "opacity": 1,
+            }
+          }
+        >
+          <Image
+            source="test-file-stub"
+            style={
+              Array [
+                Object {
+                  "height": 75,
+                  "width": 75,
+                },
+                Object {
+                  "width": 90,
+                },
+              ]
+            }
+          />
+        </View>
+        <View
+          style={
+            Object {
+              "flex": 1,
+            }
+          }
+        >
+          <Text
+            allowFontScaling={false}
+            numberOfLines={1}
+            style={
+              Array [
+                Object {
+                  "alignSelf": "center",
+                  "color": "#FFFFFF",
+                  "fontSize": 35,
+                  "top": 1.4,
+                },
+                Object {
+                  "color": "#F7F7F7",
+                  "fontFamily": "nettoPro",
+                },
+              ]
+            }
+          >
+            Profile.Risk.header
+          </Text>
+        </View>
+        <View
+          style={
+            Object {
+              "flexDirection": "row",
+              "justifyContent": "space-evenly",
+            }
+          }
+        >
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+                "padding": 7.5,
+                "paddingRight": 15,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 67.5,
+                  "width": 67.5,
+                }
+              }
+            />
+          </View>
+        </View>
+      </View>
+    </View>
+    <View>
+      <RCTScrollView
+        ListHeaderComponent={[Function]}
+        data={
+          Array [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+          ]
+        }
+        getItem={[Function]}
+        getItemCount={[Function]}
+        horizontal={false}
+        keyExtractor={[Function]}
+        onContentSizeChange={[Function]}
+        onLayout={[Function]}
+        onMomentumScrollBegin={[Function]}
+        onMomentumScrollEnd={[Function]}
+        onScroll={[Function]}
+        onScrollBeginDrag={[Function]}
+        onScrollEndDrag={[Function]}
+        pagingEnabled={false}
+        persistentScrollbar={true}
+        removeClippedSubviews={false}
+        renderItem={[Function]}
+        scrollEnabled={true}
+        scrollEventThrottle={50}
+        stickyHeaderIndices={Array []}
+        style={
+          Object {
+            "height": 1067,
+            "marginHorizontal": 15,
+            "paddingBottom": 66.5,
+          }
+        }
+        viewabilityConfigCallbackPairs={Array []}
+      >
+        <View>
+          <View
+            onLayout={[Function]}
+          >
+            <View
+              style={
+                Object {
+                  "paddingHorizontal": 13.5,
+                  "paddingVertical": 22.5,
+                }
+              }
+            >
+              <Text
+                allowFontScaling={false}
+                style={
+                  Object {
+                    "color": "#FFFFFF",
+                    "fontFamily": "nettoPro",
+                    "fontSize": 17,
+                    "marginVertical": 6.5,
+                  }
+                }
+              >
+                Profile.Risk.header
+              </Text>
+            </View>
+          </View>
+          <View
+            onLayout={[Function]}
+            style={null}
+          >
+            <RCTScrollView>
+              <View>
+                <View
+                  style={
+                    Object {
+                      "width": 720,
+                    }
+                  }
+                >
+                  <View>
+                    <View
+                      style={
+                        Object {
+                          "flexDirection": "row",
+                        }
+                      }
+                    >
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Object {
+                            "color": "#FFFFFF",
+                            "fontFamily": "nettoPro",
+                            "fontSize": 15,
+                            "marginVertical": 10.5,
+                            "padding": 11.5,
+                          }
+                        }
+                      >
+                        1.
+                      </Text>
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Array [
+                            Object {
+                              "color": "#FFFFFF",
+                              "fontFamily": "nettoPro",
+                              "fontSize": 15,
+                              "marginVertical": 10.5,
+                              "padding": 11.5,
+                            },
+                            Object {
+                              "flex": 1,
+                            },
+                          ]
+                        }
+                      >
+                        Profile.Risk.Question1.q
+                      </Text>
+                    </View>
+                    <View />
+                  </View>
+                  <View
+                    style={
+                      Object {
+                        "backgroundColor": "#2D2C2C",
+                        "borderColor": "#c4c4c4",
+                        "borderRadius": 10,
+                        "padding": 7.5,
+                      }
+                    }
+                  >
+                    <View>
+                      <View />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question1.a1
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question1.a2
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question1.a3
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question1.a4
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </RCTScrollView>
+          </View>
+          <View
+            onLayout={[Function]}
+            style={null}
+          >
+            <RCTScrollView>
+              <View>
+                <View
+                  style={
+                    Object {
+                      "width": 720,
+                    }
+                  }
+                >
+                  <View>
+                    <View
+                      style={
+                        Object {
+                          "flexDirection": "row",
+                        }
+                      }
+                    >
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Object {
+                            "color": "#FFFFFF",
+                            "fontFamily": "nettoPro",
+                            "fontSize": 15,
+                            "marginVertical": 10.5,
+                            "padding": 11.5,
+                          }
+                        }
+                      >
+                        2.
+                      </Text>
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Array [
+                            Object {
+                              "color": "#FFFFFF",
+                              "fontFamily": "nettoPro",
+                              "fontSize": 15,
+                              "marginVertical": 10.5,
+                              "padding": 11.5,
+                            },
+                            Object {
+                              "flex": 1,
+                            },
+                          ]
+                        }
+                      >
+                        Profile.Risk.Question2.q
+                      </Text>
+                    </View>
+                    <View />
+                  </View>
+                  <View
+                    style={
+                      Object {
+                        "backgroundColor": "#2D2C2C",
+                        "borderColor": "#c4c4c4",
+                        "borderRadius": 10,
+                        "padding": 7.5,
+                      }
+                    }
+                  >
+                    <View>
+                      <View />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question2.a1
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question2.a2
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question2.a3
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question2.a4
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </RCTScrollView>
+          </View>
+          <View
+            onLayout={[Function]}
+            style={null}
+          >
+            <RCTScrollView>
+              <View>
+                <View
+                  style={
+                    Object {
+                      "width": 720,
+                    }
+                  }
+                >
+                  <View>
+                    <View
+                      style={
+                        Object {
+                          "flexDirection": "row",
+                        }
+                      }
+                    >
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Object {
+                            "color": "#FFFFFF",
+                            "fontFamily": "nettoPro",
+                            "fontSize": 15,
+                            "marginVertical": 10.5,
+                            "padding": 11.5,
+                          }
+                        }
+                      >
+                        3.
+                      </Text>
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Array [
+                            Object {
+                              "color": "#FFFFFF",
+                              "fontFamily": "nettoPro",
+                              "fontSize": 15,
+                              "marginVertical": 10.5,
+                              "padding": 11.5,
+                            },
+                            Object {
+                              "flex": 1,
+                            },
+                          ]
+                        }
+                      >
+                        Profile.Risk.Question3.q
+                      </Text>
+                    </View>
+                    <View />
+                  </View>
+                  <View
+                    style={
+                      Object {
+                        "backgroundColor": "#2D2C2C",
+                        "borderColor": "#c4c4c4",
+                        "borderRadius": 10,
+                        "padding": 7.5,
+                      }
+                    }
+                  >
+                    <View>
+                      <View />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question3.a1
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question3.a2
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question3.a3
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question3.a4
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </RCTScrollView>
+          </View>
+          <View
+            onLayout={[Function]}
+            style={null}
+          >
+            <RCTScrollView>
+              <View>
+                <View
+                  style={
+                    Object {
+                      "width": 720,
+                    }
+                  }
+                >
+                  <View>
+                    <View
+                      style={
+                        Object {
+                          "flexDirection": "row",
+                        }
+                      }
+                    >
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Object {
+                            "color": "#FFFFFF",
+                            "fontFamily": "nettoPro",
+                            "fontSize": 15,
+                            "marginVertical": 10.5,
+                            "padding": 11.5,
+                          }
+                        }
+                      >
+                        4.
+                      </Text>
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Array [
+                            Object {
+                              "color": "#FFFFFF",
+                              "fontFamily": "nettoPro",
+                              "fontSize": 15,
+                              "marginVertical": 10.5,
+                              "padding": 11.5,
+                            },
+                            Object {
+                              "flex": 1,
+                            },
+                          ]
+                        }
+                      >
+                        Profile.Risk.Question4.q
+                      </Text>
+                    </View>
+                    <View />
+                  </View>
+                  <View
+                    style={
+                      Object {
+                        "backgroundColor": "#2D2C2C",
+                        "borderColor": "#c4c4c4",
+                        "borderRadius": 10,
+                        "padding": 7.5,
+                      }
+                    }
+                  >
+                    <View>
+                      <View />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question4.a1
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question4.a2
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question4.a3
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </RCTScrollView>
+          </View>
+          <View
+            onLayout={[Function]}
+            style={null}
+          >
+            <RCTScrollView>
+              <View>
+                <View
+                  style={
+                    Object {
+                      "width": 720,
+                    }
+                  }
+                >
+                  <View>
+                    <View
+                      style={
+                        Object {
+                          "flexDirection": "row",
+                        }
+                      }
+                    >
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Object {
+                            "color": "#FFFFFF",
+                            "fontFamily": "nettoPro",
+                            "fontSize": 15,
+                            "marginVertical": 10.5,
+                            "padding": 11.5,
+                          }
+                        }
+                      >
+                        5.
+                      </Text>
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Array [
+                            Object {
+                              "color": "#FFFFFF",
+                              "fontFamily": "nettoPro",
+                              "fontSize": 15,
+                              "marginVertical": 10.5,
+                              "padding": 11.5,
+                            },
+                            Object {
+                              "flex": 1,
+                            },
+                          ]
+                        }
+                      >
+                        Profile.Risk.Question5.q
+                      </Text>
+                    </View>
+                    <View />
+                  </View>
+                  <View
+                    style={
+                      Object {
+                        "backgroundColor": "#2D2C2C",
+                        "borderColor": "#c4c4c4",
+                        "borderRadius": 10,
+                        "padding": 7.5,
+                      }
+                    }
+                  >
+                    <View>
+                      <View />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question5.a1
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question5.a2
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question5.a3
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </RCTScrollView>
+          </View>
+          <View
+            onLayout={[Function]}
+            style={null}
+          >
+            <RCTScrollView>
+              <View>
+                <View
+                  style={
+                    Object {
+                      "width": 720,
+                    }
+                  }
+                >
+                  <View>
+                    <View
+                      style={
+                        Object {
+                          "flexDirection": "row",
+                        }
+                      }
+                    >
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Object {
+                            "color": "#FFFFFF",
+                            "fontFamily": "nettoPro",
+                            "fontSize": 15,
+                            "marginVertical": 10.5,
+                            "padding": 11.5,
+                          }
+                        }
+                      >
+                        6.
+                      </Text>
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Array [
+                            Object {
+                              "color": "#FFFFFF",
+                              "fontFamily": "nettoPro",
+                              "fontSize": 15,
+                              "marginVertical": 10.5,
+                              "padding": 11.5,
+                            },
+                            Object {
+                              "flex": 1,
+                            },
+                          ]
+                        }
+                      >
+                        Profile.Risk.Question6.q
+                      </Text>
+                    </View>
+                    <View />
+                  </View>
+                  <View
+                    style={
+                      Object {
+                        "backgroundColor": "#2D2C2C",
+                        "borderColor": "#c4c4c4",
+                        "borderRadius": 10,
+                        "padding": 7.5,
+                      }
+                    }
+                  >
+                    <View>
+                      <View />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question6.a1
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question6.a2
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question6.a3
+                        </Text>
+                      </View>
+                    </View>
+                    <View>
+                      <View
+                        style={
+                          Object {
+                            "alignSelf": "center",
+                            "backgroundColor": "#303030",
+                            "height": 2,
+                            "width": "96%",
+                          }
+                        }
+                      />
+                      <View
+                        style={
+                          Object {
+                            "flexDirection": "row",
+                            "padding": "3%",
+                          }
+                        }
+                      >
+                        <View
+                          accessible={true}
+                          collapsable={false}
+                          focusable={true}
+                          onClick={[Function]}
+                          onResponderGrant={[Function]}
+                          onResponderMove={[Function]}
+                          onResponderRelease={[Function]}
+                          onResponderTerminate={[Function]}
+                          onResponderTerminationRequest={[Function]}
+                          onStartShouldSetResponder={[Function]}
+                          style={
+                            Object {
+                              "opacity": 1,
+                            }
+                          }
+                        >
+                          <Image
+                            source="test-file-stub"
+                            style={
+                              Object {
+                                "height": 45,
+                                "width": 45,
+                              }
+                            }
+                          />
+                        </View>
+                        <Text
+                          allowFontScaling={false}
+                          onPress={[Function]}
+                          style={
+                            Array [
+                              Object {
+                                "alignSelf": "center",
+                                "color": "#FFFFFF",
+                                "fontFamily": "nettoPro",
+                                "marginHorizontal": 10,
+                                "width": 600,
+                              },
+                            ]
+                          }
+                        >
+                          Profile.Risk.Question6.a4
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </RCTScrollView>
+          </View>
+          <View
+            onLayout={[Function]}
+            style={null}
+          >
+            <RCTScrollView>
+              <View>
+                <View
+                  style={
+                    Object {
+                      "width": 720,
+                    }
+                  }
+                >
+                  <View>
+                    <View
+                      style={
+                        Object {
+                          "flexDirection": "row",
+                        }
+                      }
+                    >
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Object {
+                            "color": "#FFFFFF",
+                            "fontFamily": "nettoPro",
+                            "fontSize": 15,
+                            "marginVertical": 10.5,
+                            "padding": 11.5,
+                          }
+                        }
+                      >
+                        7.
+                      </Text>
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Array [
+                            Object {
+                              "color": "#FFFFFF",
+                              "fontFamily": "nettoPro",
+                              "fontSize": 15,
+                              "marginVertical": 10.5,
+                              "padding": 11.5,
+                            },
+                            Object {
+                              "flex": 1,
+                            },
+                          ]
+                        }
+                      >
+                        Profile.Risk.Question7.q
+                      </Text>
+                    </View>
+                    <View
+                      style={
+                        Object {
+                          "flexDirection": "row",
+                        }
+                      }
+                    >
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Object {
+                            "color": "#FFFFFF",
+                            "fontFamily": "nettoPro",
+                            "fontSize": 15,
+                            "marginVertical": 10.5,
+                            "padding": 11.5,
+                          }
+                        }
+                      >
+                             
+                      </Text>
+                      <Text
+                        allowFontScaling={false}
+                        style={
+                          Array [
+                            Object {
+                              "color": "#c4c4c4",
+                              "fontFamily": "nettoPro",
+                            },
+                            Object {
+                              "flex": 1,
+                            },
+                          ]
+                        }
+                      >
+                        Profile.Risk.Question7.note
+                      </Text>
+                    </View>
+                  </View>
+                  <View
+                    style={
+                      Object {
+                        "backgroundColor": "#2D2C2C",
+                        "borderColor": "#c4c4c4",
+                        "borderRadius": 10,
+                        "padding": 7.5,
+                      }
+                    }
+                  >
+                    <RCTScrollView>
+                      <View>
+                        <View
+                          style={
+                            Array [
+                              Object {
+                                "flexDirection": "column",
+                              },
+                              Object {
+                                "borderBottomWidth": 1,
+                                "borderColor": "#000",
+                                "borderLeftWidth": 1,
+                              },
+                            ]
+                          }
+                        >
+                          <View
+                            style={
+                              Array [
+                                undefined,
+                                0,
+                                Object {
+                                  "flexDirection": "row",
+                                  "overflow": "hidden",
+                                },
+                                Object {},
+                              ]
+                            }
+                          >
+                            <View
+                              style={
+                                Array [
+                                  Object {
+                                    "borderColor": "#000",
+                                    "borderRightWidth": 1,
+                                    "borderTopWidth": 1,
+                                  },
+                                  Object {
+                                    "justifyContent": "center",
+                                  },
+                                  undefined,
+                                  undefined,
+                                  Object {
+                                    "flex": 0.8,
+                                  },
+                                  false,
+                                  undefined,
+                                ]
+                              }
+                            >
+                              <Text
+                                allowFontScaling={false}
+                                onPress={[Function]}
+                                style={
+                                  Array [
+                                    Array [
+                                      undefined,
+                                      Object {
+                                        "alignSelf": "center",
+                                        "color": "#F7F7F7",
+                                        "fontSize": 15,
+                                        "justifyContent": "center",
+                                        "margin": 7.5,
+                                        "textAlign": "center",
+                                      },
+                                    ],
+                                    Object {
+                                      "backgroundColor": "transparent",
+                                    },
+                                  ]
+                                }
+                              >
+                                
+                              </Text>
+                            </View>
+                            <View
+                              style={
+                                Array [
+                                  Object {
+                                    "borderColor": "#000",
+                                    "borderRightWidth": 1,
+                                    "borderTopWidth": 1,
+                                  },
+                                  Object {
+                                    "justifyContent": "center",
+                                  },
+                                  undefined,
+                                  undefined,
+                                  Object {
+                                    "flex": 1.2,
+                                  },
+                                  false,
+                                  undefined,
+                                ]
+                              }
+                            >
+                              <Text
+                                allowFontScaling={false}
+                                onPress={[Function]}
+                                style={
+                                  Array [
+                                    Array [
+                                      undefined,
+                                      Object {
+                                        "alignSelf": "center",
+                                        "color": "#F7F7F7",
+                                        "fontSize": 15,
+                                        "justifyContent": "center",
+                                        "margin": 7.5,
+                                        "textAlign": "center",
+                                      },
+                                    ],
+                                    Object {
+                                      "backgroundColor": "transparent",
+                                    },
+                                  ]
+                                }
+                              >
+                                Average Annual Return
+                              </Text>
+                            </View>
+                            <View
+                              style={
+                                Array [
+                                  Object {
+                                    "borderColor": "#000",
+                                    "borderRightWidth": 1,
+                                    "borderTopWidth": 1,
+                                  },
+                                  Object {
+                                    "justifyContent": "center",
+                                  },
+                                  undefined,
+                                  undefined,
+                                  Object {
+                                    "flex": 1.2,
+                                  },
+                                  false,
+                                  undefined,
+                                ]
+                              }
+                            >
+                              <Text
+                                allowFontScaling={false}
+                                onPress={[Function]}
+                                style={
+                                  Array [
+                                    Array [
+                                      undefined,
+                                      Object {
+                                        "alignSelf": "center",
+                                        "color": "#F7F7F7",
+                                        "fontSize": 15,
+                                        "justifyContent": "center",
+                                        "margin": 7.5,
+                                        "textAlign": "center",
+                                      },
+                                    ],
+                                    Object {
+                                      "backgroundColor": "transparent",
+                                    },
+                                  ]
+                                }
+                              >
+                                Best Case
+                              </Text>
+                            </View>
+                            <View
+                              style={
+                                Array [
+                                  Object {
+                                    "borderColor": "#000",
+                                    "borderRightWidth": 1,
+                                    "borderTopWidth": 1,
+                                  },
+                                  Object {
+                                    "justifyContent": "center",
+                                  },
+                                  undefined,
+                                  undefined,
+                                  Object {
+                                    "flex": 1.2,
+                                  },
+                                  false,
+                                  undefined,
+                                ]
+                              }
+                            >
+                              <Text
+                                allowFontScaling={false}
+                                onPress={[Function]}
+                                style={
+                                  Array [
+                                    Array [
+                                      undefined,
+                                      Object {
+                                        "alignSelf": "center",
+                                        "color": "#F7F7F7",
+                                        "fontSize": 15,
+                                        "justifyContent": "center",
+                                        "margin": 7.5,
+                                        "textAlign": "center",
+                                      },
+                                    ],
+                                    Object {
+                                      "backgroundColor": "transparent",
+                                    },
+                                  ]
+                                }
+                              >
+                                Worst Case
+                              </Text>
+                            </View>
+                          </View>
+                          <View
+                            style={
+                              Object {
+                                "flex": 1,
+                              }
+                            }
+                          >
+                            <View
+                              style={
+                                Array [
+                                  Object {
+                                    "flexDirection": "row",
+                                  },
+                                  0,
+                                ]
+                              }
+                            >
+                              <View
+                                style={
+                                  Array [
+                                    Object {
+                                      "flex": 1,
+                                    },
+                                    Object {
+                                      "flex": 0.8,
+                                    },
+                                    undefined,
+                                  ]
+                                }
+                              >
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <View
+                                    style={
+                                      Object {
+                                        "alignItems": "center",
+                                        "padding": "2%",
+                                        "width": "100%",
+                                      }
+                                    }
+                                  >
+                                    <View
+                                      accessible={true}
+                                      collapsable={false}
+                                      focusable={true}
+                                      onClick={[Function]}
+                                      onResponderGrant={[Function]}
+                                      onResponderMove={[Function]}
+                                      onResponderRelease={[Function]}
+                                      onResponderTerminate={[Function]}
+                                      onResponderTerminationRequest={[Function]}
+                                      onStartShouldSetResponder={[Function]}
+                                      style={
+                                        Object {
+                                          "opacity": 1,
+                                        }
+                                      }
+                                    >
+                                      <Image
+                                        source="test-file-stub"
+                                        style={
+                                          Object {
+                                            "height": 45,
+                                            "width": 45,
+                                          }
+                                        }
+                                      />
+                                    </View>
+                                  </View>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <View
+                                    style={
+                                      Object {
+                                        "alignItems": "center",
+                                        "padding": "2%",
+                                        "width": "100%",
+                                      }
+                                    }
+                                  >
+                                    <View
+                                      accessible={true}
+                                      collapsable={false}
+                                      focusable={true}
+                                      onClick={[Function]}
+                                      onResponderGrant={[Function]}
+                                      onResponderMove={[Function]}
+                                      onResponderRelease={[Function]}
+                                      onResponderTerminate={[Function]}
+                                      onResponderTerminationRequest={[Function]}
+                                      onStartShouldSetResponder={[Function]}
+                                      style={
+                                        Object {
+                                          "opacity": 1,
+                                        }
+                                      }
+                                    >
+                                      <Image
+                                        source="test-file-stub"
+                                        style={
+                                          Object {
+                                            "height": 45,
+                                            "width": 45,
+                                          }
+                                        }
+                                      />
+                                    </View>
+                                  </View>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <View
+                                    style={
+                                      Object {
+                                        "alignItems": "center",
+                                        "padding": "2%",
+                                        "width": "100%",
+                                      }
+                                    }
+                                  >
+                                    <View
+                                      accessible={true}
+                                      collapsable={false}
+                                      focusable={true}
+                                      onClick={[Function]}
+                                      onResponderGrant={[Function]}
+                                      onResponderMove={[Function]}
+                                      onResponderRelease={[Function]}
+                                      onResponderTerminate={[Function]}
+                                      onResponderTerminationRequest={[Function]}
+                                      onStartShouldSetResponder={[Function]}
+                                      style={
+                                        Object {
+                                          "opacity": 1,
+                                        }
+                                      }
+                                    >
+                                      <Image
+                                        source="test-file-stub"
+                                        style={
+                                          Object {
+                                            "height": 45,
+                                            "width": 45,
+                                          }
+                                        }
+                                      />
+                                    </View>
+                                  </View>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <View
+                                    style={
+                                      Object {
+                                        "alignItems": "center",
+                                        "padding": "2%",
+                                        "width": "100%",
+                                      }
+                                    }
+                                  >
+                                    <View
+                                      accessible={true}
+                                      collapsable={false}
+                                      focusable={true}
+                                      onClick={[Function]}
+                                      onResponderGrant={[Function]}
+                                      onResponderMove={[Function]}
+                                      onResponderRelease={[Function]}
+                                      onResponderTerminate={[Function]}
+                                      onResponderTerminationRequest={[Function]}
+                                      onStartShouldSetResponder={[Function]}
+                                      style={
+                                        Object {
+                                          "opacity": 1,
+                                        }
+                                      }
+                                    >
+                                      <Image
+                                        source="test-file-stub"
+                                        style={
+                                          Object {
+                                            "height": 45,
+                                            "width": 45,
+                                          }
+                                        }
+                                      />
+                                    </View>
+                                  </View>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <View
+                                    style={
+                                      Object {
+                                        "alignItems": "center",
+                                        "padding": "2%",
+                                        "width": "100%",
+                                      }
+                                    }
+                                  >
+                                    <View
+                                      accessible={true}
+                                      collapsable={false}
+                                      focusable={true}
+                                      onClick={[Function]}
+                                      onResponderGrant={[Function]}
+                                      onResponderMove={[Function]}
+                                      onResponderRelease={[Function]}
+                                      onResponderTerminate={[Function]}
+                                      onResponderTerminationRequest={[Function]}
+                                      onStartShouldSetResponder={[Function]}
+                                      style={
+                                        Object {
+                                          "opacity": 1,
+                                        }
+                                      }
+                                    >
+                                      <Image
+                                        source="test-file-stub"
+                                        style={
+                                          Object {
+                                            "height": 45,
+                                            "width": 45,
+                                          }
+                                        }
+                                      />
+                                    </View>
+                                  </View>
+                                </View>
+                              </View>
+                              <View
+                                style={
+                                  Array [
+                                    Object {
+                                      "flex": 1,
+                                    },
+                                    Object {
+                                      "flex": 1.2,
+                                    },
+                                    undefined,
+                                  ]
+                                }
+                              >
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    7.2%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    9.0%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    10.4%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    11.7%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    12.5%
+                                  </Text>
+                                </View>
+                              </View>
+                              <View
+                                style={
+                                  Array [
+                                    Object {
+                                      "flex": 1,
+                                    },
+                                    Object {
+                                      "flex": 1.2,
+                                    },
+                                    undefined,
+                                  ]
+                                }
+                              >
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    16.3%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    25.0%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    33.6%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    42.8%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    50.0%
+                                  </Text>
+                                </View>
+                              </View>
+                              <View
+                                style={
+                                  Array [
+                                    Object {
+                                      "flex": 1,
+                                    },
+                                    Object {
+                                      "flex": 1.2,
+                                    },
+                                    undefined,
+                                  ]
+                                }
+                              >
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    -5.6%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    -12.1%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    -18.2%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    -24.0%
+                                  </Text>
+                                </View>
+                                <View
+                                  style={
+                                    Array [
+                                      Object {
+                                        "borderColor": "#000",
+                                        "borderRightWidth": 1,
+                                        "borderTopWidth": 1,
+                                      },
+                                      Object {
+                                        "justifyContent": "center",
+                                      },
+                                      undefined,
+                                      Object {
+                                        "height": 40,
+                                      },
+                                      undefined,
+                                      false,
+                                      undefined,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={
+                                      Array [
+                                        Object {
+                                          "alignSelf": "center",
+                                          "color": "#F7F7F7",
+                                          "fontSize": 17,
+                                        },
+                                        Object {
+                                          "backgroundColor": "transparent",
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    -28.2%
+                                  </Text>
+                                </View>
+                              </View>
+                            </View>
+                          </View>
+                        </View>
+                      </View>
+                    </RCTScrollView>
+                  </View>
+                  <View
+                    style={
+                      Object {
+                        "alignSelf": "center",
+                        "flexDirection": "row",
+                        "paddingBottom": 40,
+                        "width": 712.5,
+                      }
+                    }
+                  >
+                    <View
+                      style={
+                        Array [
+                          Object {
+                            "alignItems": "center",
+                            "backgroundColor": "#FFF34E",
+                            "borderRadius": 8,
+                            "flex": 1,
+                            "marginVertical": 24,
+                            "padding": 26.5,
+                          },
+                          Object {
+                            "backgroundColor": "translucent",
+                            "marginLeft": 15,
+                          },
+                        ]
+                      }
+                    />
+                  </View>
+                </View>
+              </View>
+            </RCTScrollView>
+          </View>
+        </View>
+      </RCTScrollView>
+    </View>
+  </View>
+</RCTSafeAreaView>
+`;

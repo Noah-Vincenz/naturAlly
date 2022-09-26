@@ -1,0 +1,573 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renders correctly 1`] = `
+<RCTSafeAreaView
+  emulateUnlessSupported={true}
+  style={
+    Object {
+      "flex": 1,
+    }
+  }
+>
+  <View
+    style={
+      Object {
+        "flex": 1,
+      }
+    }
+  >
+    <View
+      style={
+        Object {
+          "flexDirection": "row",
+          "height": 93.5,
+          "marginBottom": 19,
+          "marginTop": 0,
+        }
+      }
+    >
+      <View
+        style={
+          Array [
+            Object {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "height": 93.5,
+              "width": 750,
+            },
+            Object {},
+          ]
+        }
+      >
+        <View
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            Object {
+              "alignItems": "center",
+              "opacity": 1,
+            }
+          }
+        >
+          <Image
+            source="test-file-stub"
+            style={
+              Array [
+                Object {
+                  "height": 75,
+                  "width": 75,
+                },
+                Object {
+                  "width": 90,
+                },
+              ]
+            }
+          />
+        </View>
+        <View
+          style={
+            Object {
+              "flex": 1,
+            }
+          }
+        >
+          <Text
+            allowFontScaling={false}
+            numberOfLines={1}
+            style={
+              Array [
+                Object {
+                  "alignSelf": "center",
+                  "color": "#FFFFFF",
+                  "fontSize": 35,
+                  "top": 1.4,
+                },
+                undefined,
+              ]
+            }
+          >
+            naturAlly
+          </Text>
+        </View>
+        <View
+          style={
+            Object {
+              "flexDirection": "row",
+              "justifyContent": "space-evenly",
+            }
+          }
+        >
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={false}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+                "padding": 7.5,
+                "paddingRight": 15,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 67.5,
+                  "width": 67.5,
+                }
+              }
+            />
+          </View>
+        </View>
+      </View>
+    </View>
+    <View
+      style={
+        Object {
+          "padding": 26.5,
+        }
+      }
+    >
+      <Text
+        style={
+          Object {
+            "color": "#FFFFFF",
+            "fontFamily": "nettoPro",
+            "fontSize": 15,
+            "marginVertical": 6.5,
+          }
+        }
+      >
+        Profile.OptimiseProfile.header
+      </Text>
+      <Text
+        style={
+          Object {
+            "color": "#FFFFFF",
+            "fontFamily": "nettoPro",
+            "fontSize": 15,
+            "marginVertical": 6.5,
+          }
+        }
+      >
+        Profile.OptimiseProfile.successfulRecommendationText
+      </Text>
+      <Text
+        style={
+          Object {
+            "color": "#FFFFFF",
+            "fontFamily": "nettoPro",
+            "fontSize": 15,
+            "marginVertical": 6.5,
+          }
+        }
+      >
+        Profile.OptimiseProfile.benefitFromAttractiveText
+      </Text>
+      <View
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          Object {
+            "alignItems": "center",
+            "alignSelf": "center",
+            "backgroundColor": "#FF7035",
+            "borderRadius": 8,
+            "marginVertical": 26.5,
+            "opacity": 1,
+            "padding": 26.5,
+            "width": 712.5,
+          }
+        }
+      >
+        <Text
+          style={
+            Object {
+              "color": "#FFFFFF",
+              "fontFamily": "nettoPro",
+              "fontSize": 15,
+              "textTransform": "uppercase",
+            }
+          }
+        >
+          Profile.OptimiseProfile.strengthenText
+        </Text>
+      </View>
+      <View
+        style={
+          Object {
+            "marginTop": 26.5,
+          }
+        }
+      >
+        <Text
+          style={
+            Object {
+              "color": "#c4c4c4",
+              "fontFamily": "nettoPro",
+              "fontSize": 15,
+              "textAlign": "center",
+            }
+          }
+        >
+          Profile.OptimiseProfile.optimisingYourProfileText
+        </Text>
+      </View>
+      <View
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          Object {
+            "alignItems": "center",
+            "alignSelf": "center",
+            "backgroundColor": "#FF7035",
+            "borderRadius": 8,
+            "marginVertical": 26.5,
+            "opacity": 1,
+            "padding": 26.5,
+            "width": 712.5,
+          }
+        }
+      >
+        <Text
+          style={
+            Object {
+              "color": "#FFFFFF",
+              "fontFamily": "nettoPro",
+              "fontSize": 15,
+              "textTransform": "uppercase",
+            }
+          }
+        >
+          Profile.OptimiseProfile.completeProfileBTN
+        </Text>
+      </View>
+    </View>
+    <View
+      collapsable={false}
+      style={
+        Object {
+          "borderRadius": 16,
+          "bottom": -250,
+          "height": 250,
+          "position": "absolute",
+          "width": "100%",
+          "zIndex": 1,
+        }
+      }
+    >
+      <BVLinearGradient
+        colors={
+          Array [
+            4281480505,
+            4280690471,
+            4279045389,
+          ]
+        }
+        endPoint={
+          Object {
+            "x": 0.5,
+            "y": 1,
+          }
+        }
+        locations={null}
+        startPoint={
+          Object {
+            "x": 0.5,
+            "y": 0,
+          }
+        }
+        style={
+          Object {
+            "alignItems": "center",
+            "borderTopLeftRadius": 30,
+            "borderTopRightRadius": 30,
+            "bottom": 0,
+            "elevation": 5,
+            "padding": 30,
+            "position": "absolute",
+            "shadowOffset": Object {
+              "height": 2,
+              "width": 0,
+            },
+            "shadowOpacity": 0.25,
+            "shadowRadius": 4,
+            "width": 750,
+          }
+        }
+      >
+        <Text
+          style={
+            Object {
+              "alignSelf": "flex-start",
+              "color": "#FFFFFF",
+              "fontFamily": "nettoPro",
+              "fontSize": 15,
+              "marginVertical": 24,
+            }
+          }
+        >
+          Profile.OptimiseProfile.shareText
+        </Text>
+        <View
+          style={
+            Object {
+              "flexDirection": "row",
+              "marginVertical": 9.5,
+              "width": 690,
+            }
+          }
+        >
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 75,
+                  "marginRight": 15,
+                  "width": 75,
+                }
+              }
+            />
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 75,
+                  "marginRight": 15,
+                  "width": 75,
+                }
+              }
+            />
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 75,
+                  "marginRight": 15,
+                  "width": 75,
+                }
+              }
+            />
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 75,
+                  "marginRight": 15,
+                  "width": 75,
+                }
+              }
+            />
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 75,
+                  "marginRight": 15,
+                  "width": 75,
+                }
+              }
+            />
+          </View>
+        </View>
+        <Text
+          style={
+            Array [
+              Object {
+                "alignSelf": "flex-start",
+                "color": "#FFFFFF",
+                "fontFamily": "nettoPro",
+                "fontSize": 15,
+                "marginVertical": 24,
+              },
+              Object {
+                "marginVertical": 13.5,
+              },
+            ]
+          }
+        >
+          Profile.OptimiseProfile.recommendText
+        </Text>
+        <View
+          style={
+            Object {
+              "alignItems": "center",
+              "borderColor": "#4f4f4f",
+              "borderRadius": 10,
+              "borderWidth": 1.5,
+              "flexDirection": "row",
+              "height": 93.5,
+              "marginVertical": 13.5,
+              "padding": 7.5,
+              "width": 690,
+            }
+          }
+        >
+          <Text
+            style={
+              Object {
+                "alignSelf": "center",
+                "color": "#4f4f4f",
+                "flex": 1,
+                "fontFamily": "nettoPro",
+                "paddingHorizontal": 7.5,
+              }
+            }
+          >
+            https://www.naturally.app/profilename
+          </Text>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "opacity": 1,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "alignSelf": "center",
+                  "height": 52.5,
+                  "width": 52.5,
+                }
+              }
+            />
+          </View>
+        </View>
+      </BVLinearGradient>
+    </View>
+  </View>
+</RCTSafeAreaView>
+`;
