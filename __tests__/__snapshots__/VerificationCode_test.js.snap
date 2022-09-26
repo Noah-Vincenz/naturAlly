@@ -1,0 +1,365 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renders correctly 1`] = `
+<View
+  style={
+    Object {
+      "flex": 1,
+    }
+  }
+>
+  <View
+    accessibilityIgnoresInvertColors={true}
+    style={
+      Object {
+        "flex": 1,
+      }
+    }
+  >
+    <Image
+      resizeMode="cover"
+      source="test-file-stub"
+      style={
+        Array [
+          Object {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          Object {
+            "height": undefined,
+            "width": undefined,
+          },
+          undefined,
+        ]
+      }
+    />
+    <RCTScrollView>
+      <View>
+        <View
+          style={
+            Object {
+              "marginTop": 40,
+            }
+          }
+        >
+          <Image
+            source="test-file-stub"
+            style={
+              Object {
+                "alignSelf": "center",
+                "height": 187.5,
+                "marginTop": 133.5,
+                "width": 187.5,
+              }
+            }
+          />
+        </View>
+        <Text
+          style={
+            Object {
+              "color": "#F7F7F7",
+              "fontFamily": "nettoPro",
+              "fontSize": 20,
+              "marginTop": 106.5,
+              "textAlign": "center",
+            }
+          }
+        >
+          VerificationCode.HeadingText
+        </Text>
+        <View
+          style={
+            Object {
+              "alignSelf": "center",
+              "marginTop": 53.5,
+              "width": 525,
+            }
+          }
+        >
+          <Text
+            style={
+              Object {
+                "color": "#c4c4c4",
+                "fontFamily": "nettoPro",
+                "fontSize": 17,
+                "opacity": 0.6,
+                "textAlign": "center",
+              }
+            }
+          >
+            VerificationCode.ParagraphText
+          </Text>
+        </View>
+        <View
+          style={
+            Object {
+              "alignSelf": "center",
+              "marginTop": 40,
+            }
+          }
+        >
+          <View
+            collapsable={false}
+            forwardedRef={[Function]}
+            style={
+              Object {
+                "alignItems": "stretch",
+                "flexDirection": "row",
+                "height": 48,
+                "justifyContent": "center",
+                "position": "relative",
+                "width": 204,
+              }
+            }
+          >
+            <View
+              style={
+                Object {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "height": "100%",
+                  "margin": 0,
+                  "position": "absolute",
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                forwardedRef={[Function]}
+                style={
+                  Object {
+                    "alignItems": "center",
+                    "borderBottomWidth": 2,
+                    "borderColor": "#4f4f4f",
+                    "flexDirection": "row",
+                    "height": 48,
+                    "justifyContent": "center",
+                    "marginLeft": 15,
+                    "marginRight": 15,
+                    "width": 48,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    Array [
+                      Object {
+                        "color": "#FF7035",
+                        "fontFamily": "nettoPro",
+                        "fontSize": 30,
+                      },
+                      Object {},
+                    ]
+                  }
+                >
+                  
+                </Text>
+              </View>
+              <View
+                collapsable={false}
+                forwardedRef={[Function]}
+                style={
+                  Object {
+                    "alignItems": "center",
+                    "borderBottomWidth": 2,
+                    "borderColor": "#4f4f4f",
+                    "flexDirection": "row",
+                    "height": 48,
+                    "justifyContent": "center",
+                    "marginLeft": 15,
+                    "marginRight": 15,
+                    "width": 48,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    Array [
+                      Object {
+                        "color": "#FF7035",
+                        "fontFamily": "nettoPro",
+                        "fontSize": 30,
+                      },
+                      Object {},
+                    ]
+                  }
+                >
+                  
+                </Text>
+              </View>
+              <View
+                collapsable={false}
+                forwardedRef={[Function]}
+                style={
+                  Object {
+                    "alignItems": "center",
+                    "borderBottomWidth": 2,
+                    "borderColor": "#4f4f4f",
+                    "flexDirection": "row",
+                    "height": 48,
+                    "justifyContent": "center",
+                    "marginLeft": 15,
+                    "marginRight": 15,
+                    "width": 48,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    Array [
+                      Object {
+                        "color": "#FF7035",
+                        "fontFamily": "nettoPro",
+                        "fontSize": 30,
+                      },
+                      Object {},
+                    ]
+                  }
+                >
+                  
+                </Text>
+              </View>
+              <View
+                collapsable={false}
+                forwardedRef={[Function]}
+                style={
+                  Object {
+                    "alignItems": "center",
+                    "borderBottomWidth": 2,
+                    "borderColor": "#4f4f4f",
+                    "flexDirection": "row",
+                    "height": 48,
+                    "justifyContent": "center",
+                    "marginLeft": 15,
+                    "marginRight": 15,
+                    "width": 48,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    Array [
+                      Object {
+                        "color": "#FF7035",
+                        "fontFamily": "nettoPro",
+                        "fontSize": 30,
+                      },
+                      Object {},
+                    ]
+                  }
+                >
+                  
+                </Text>
+              </View>
+            </View>
+            <TextInput
+              autoFocus={false}
+              caretHidden={true}
+              disableFullscreenUI={true}
+              editable={true}
+              keyboardType="numeric"
+              maxLength={4}
+              numberOfLines={1}
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              onFocus={[Function]}
+              onKeyPress={[Function]}
+              selection={
+                Object {
+                  "end": 0,
+                  "start": 0,
+                }
+              }
+              spellCheck={false}
+              style={
+                Object {
+                  "flex": 1,
+                  "opacity": 0,
+                  "textAlign": "center",
+                }
+              }
+              value=""
+            />
+          </View>
+        </View>
+        <View
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            Object {
+              "alignSelf": "center",
+              "marginTop": 53.5,
+              "opacity": 1,
+              "width": 375,
+            }
+          }
+        >
+          <Text
+            style={
+              Object {
+                "color": "#4f4f4f",
+                "fontFamily": "nettoPro",
+                "textAlign": "center",
+              }
+            }
+          >
+            VerificationCode.BottomLink
+             
+            <Text
+              style={
+                Object {
+                  "color": "#FF7035",
+                }
+              }
+            >
+              VerificationCode.BottomActiveLink
+            </Text>
+          </Text>
+        </View>
+        <View
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            Object {
+              "alignSelf": "center",
+              "height": 150,
+              "marginTop": 66.5,
+              "opacity": 1,
+              "width": 150,
+            }
+          }
+        >
+          <Image
+            source="test-file-stub"
+            style={
+              Object {
+                "height": 150,
+                "width": 150,
+              }
+            }
+          />
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;

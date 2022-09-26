@@ -1,0 +1,339 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renders correctly 1`] = `
+<View
+  style={
+    Object {
+      "flex": 1,
+    }
+  }
+>
+  <View
+    accessibilityIgnoresInvertColors={true}
+    style={
+      Object {
+        "flex": 1,
+      }
+    }
+  >
+    <Image
+      resizeMode="cover"
+      source="test-file-stub"
+      style={
+        Array [
+          Object {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          Object {
+            "height": undefined,
+            "width": undefined,
+          },
+          undefined,
+        ]
+      }
+    />
+    <RCTScrollView>
+      <View>
+        <View
+          style={
+            Object {
+              "marginTop": 80,
+            }
+          }
+        >
+          <Image
+            source="test-file-stub"
+            style={
+              Object {
+                "alignSelf": "center",
+                "height": 187.5,
+                "marginTop": 66.5,
+                "width": 187.5,
+              }
+            }
+          />
+          <Text
+            style={
+              Object {
+                "color": "#F7F7F7",
+                "fontFamily": "nettoPro",
+                "fontSize": 30,
+                "marginTop": 53.5,
+                "textAlign": "center",
+              }
+            }
+          >
+            FaceID.WelComeHeadingFaceID
+          </Text>
+        </View>
+        <View
+          style={
+            Object {
+              "marginHorizontal": 90,
+            }
+          }
+        >
+          <Text
+            style={
+              Object {
+                "color": "#F7F7F7",
+                "fontFamily": "nettoPro",
+                "fontSize": 17,
+                "marginTop": 53.5,
+                "textAlign": "center",
+              }
+            }
+          >
+            FaceID.faceIdQue
+          </Text>
+          <View
+            style={
+              Object {
+                "backgroundColor": undefined,
+                "borderRadius": 10,
+                "height": "auto",
+                "marginTop": 26.5,
+                "width": 675,
+              }
+            }
+          >
+            <BVLinearGradient
+              colors={
+                Array [
+                  4281348144,
+                  4281150508,
+                ]
+              }
+              endPoint={
+                Object {
+                  "x": 0.5,
+                  "y": 1,
+                }
+              }
+              locations={null}
+              startPoint={
+                Object {
+                  "x": 0.5,
+                  "y": 0,
+                }
+              }
+              style={
+                Object {
+                  "backgroundColor": undefined,
+                  "borderRadius": 10,
+                  "height": "auto",
+                  "width": 600,
+                }
+              }
+            >
+              <View
+                style={
+                  Array [
+                    Object {
+                      "alignItems": "center",
+                    },
+                    Object {
+                      "flexDirection": "column",
+                    },
+                    Object {
+                      "alignItems": "flex-start",
+                      "marginLeft": 15,
+                      "paddingVertical": 26.5,
+                    },
+                  ]
+                }
+              >
+                <View
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    Array [
+                      Object {
+                        "alignItems": "center",
+                        "marginHorizontal": 10,
+                        "marginVertical": 5,
+                      },
+                      Object {
+                        "flexDirection": "row",
+                      },
+                      Object {
+                        "opacity": 1,
+                      },
+                      Object {
+                        "alignItems": "flex-start",
+                        "marginVertical": "5%",
+                      },
+                    ]
+                  }
+                >
+                  <View
+                    style={
+                      Array [
+                        Object {
+                          "alignItems": "center",
+                          "justifyContent": "center",
+                        },
+                        Object {
+                          "borderColor": "#fff",
+                          "borderRadius": 12,
+                          "borderWidth": 2.5,
+                          "height": 24,
+                          "width": 24,
+                        },
+                      ]
+                    }
+                  >
+                    <View
+                      style={
+                        Object {
+                          "backgroundColor": "#fff",
+                          "borderRadius": 12,
+                          "height": 12,
+                          "width": 12,
+                        }
+                      }
+                    />
+                  </View>
+                  <Text
+                    style={
+                      Array [
+                        Object {
+                          "marginLeft": 10,
+                        },
+                        undefined,
+                      ]
+                    }
+                  >
+                    <Text
+                      style={
+                        Object {
+                          "color": "#F7F7F7",
+                        }
+                      }
+                    >
+                      Yes
+                    </Text>
+                  </Text>
+                </View>
+                <View
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    Array [
+                      Object {
+                        "alignItems": "center",
+                        "marginHorizontal": 10,
+                        "marginVertical": 5,
+                      },
+                      Object {
+                        "flexDirection": "row",
+                      },
+                      Object {
+                        "opacity": 1,
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  <View
+                    style={
+                      Array [
+                        Object {
+                          "alignItems": "center",
+                          "justifyContent": "center",
+                        },
+                        Object {
+                          "borderColor": "#fff",
+                          "borderRadius": 12,
+                          "borderWidth": 2.5,
+                          "height": 24,
+                          "width": 24,
+                        },
+                      ]
+                    }
+                  />
+                  <Text
+                    style={
+                      Array [
+                        Object {
+                          "marginLeft": 10,
+                        },
+                        undefined,
+                      ]
+                    }
+                  >
+                    <Text
+                      style={
+                        Object {
+                          "color": "#F7F7F7",
+                        }
+                      }
+                    >
+                      No
+                    </Text>
+                  </Text>
+                </View>
+              </View>
+            </BVLinearGradient>
+          </View>
+          <View
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              Object {
+                "alignSelf": "center",
+                "height": 150,
+                "marginTop": 66.5,
+                "opacity": 1,
+                "width": 150,
+              }
+            }
+          >
+            <Image
+              source="test-file-stub"
+              style={
+                Object {
+                  "height": 150,
+                  "width": 150,
+                }
+              }
+            />
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;

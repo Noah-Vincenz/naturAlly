@@ -109,7 +109,7 @@ export function SignIn({navigation}) {
           //   blanktoast.show('Login Failed', 1000);
           // }
         } else {
-          blanktoast.show('No user data present', 1000);
+          blanktoast.show('Please provide valid email address', 1000);
         }
       });
     }

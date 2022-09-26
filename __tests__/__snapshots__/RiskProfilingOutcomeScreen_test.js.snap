@@ -1,0 +1,23 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renders correctly 1`] = `
+<View
+  style={
+    Object {
+      "alignItems": "center",
+      "flex": 1,
+      "padding": "3%",
+      "width": "100%",
+    }
+  }
+>
+  <ActivityIndicator
+    size="large"
+    style={
+      Object {
+        "marginTop": "5%",
+      }
+    }
+  />
+</View>
+`;

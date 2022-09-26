@@ -32,9 +32,9 @@ export function VerificationCode({navigation, route}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
-  const themeColor = useSelector((state) => state.ThemeReducer.color);
-  const states = useSelector(state => state.authReducer)
-    // console.log('state', states);
+  const themeColor = useSelector(state => state.ThemeReducer.color);
+  const states = useSelector(state => state.authReducer);
+  // console.log('state', states);
   const dispatch = useDispatch();
   let blanktoast = useRef(null);
 
@@ -51,7 +51,6 @@ export function VerificationCode({navigation, route}) {
   };
 
   useEffect(() => {
-    console.log('otpcode', otpcode);
     if (route?.params?.forgotPass == true) {
       setForgotPass(true);
     }
@@ -81,18 +80,16 @@ export function VerificationCode({navigation, route}) {
     console.log('qwer');
     if (forgotPass) {
       console.log('here');
-      navigation.navigate("New Password")
-    }
-    else {
-      getAsyncStorage('User_data')
-        .then((userTokenFromStorage) => {
-          console.log('/////',userTokenFromStorage);
-          if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-            dispatch(restoreUsertoken(userTokenFromStorage));
-            // navigation.navigate("Color Selection")
-            navigation.navigate("Face Id")
-          }
-        });
+      navigation.navigate('New Password');
+    } else {
+      getAsyncStorage('User_data').then(userTokenFromStorage => {
+        console.log('/////', userTokenFromStorage);
+        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+          dispatch(restoreUsertoken(userTokenFromStorage));
+          // navigation.navigate("Color Selection")
+          navigation.navigate('Face Id');
+        }
+      });
     }
   };
   return (

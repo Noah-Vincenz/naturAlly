@@ -127,7 +127,7 @@ export function RiskScreen({route, navigation}) {
         setSuccessModalVisible(true);
       }
     }
-  }, [route.params, investorProfile]);
+  }, [route?.params, investorProfile]);
 
   const makeData = () => {
     var arr = [];
@@ -242,7 +242,11 @@ export function RiskScreen({route, navigation}) {
                 onPress={() =>
                   navigation.navigate('CompleteRiskProfilingScreen')
                 }>
-                <Text style={[styles.investmentButtonTextStyle, {color: allAnswerCheck ? theme.BLACK : theme.WHITE}]}>
+                <Text
+                  style={[
+                    styles.investmentButtonTextStyle,
+                    {color: allAnswerCheck ? theme.BLACK : theme.WHITE},
+                  ]}>
                   {t('ImpactScreen.CompleteRiskProfile')}
                 </Text>
               </TouchableOpacity>
@@ -516,5 +520,5 @@ const getStyles = theme =>
     },
     yellowColor: {
       backgroundColor: theme.YELLOW_VENUS,
-    }
+    },
   });
