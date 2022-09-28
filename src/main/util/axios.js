@@ -23,14 +23,14 @@ class restapi {
         return axios.post(url, params, {
           headers,
           timeout: 15000,
-          transformRequest: (data) => {
+          transformRequest: (data) => { 
             return data;
           },
         });
       }
 
       default: {
-        return axios[method](url, params, { headers, timeout: 15000 });
+        return axios[method](url, params, { headers, timeout: 15000 })
       }
     }
   };
@@ -79,9 +79,9 @@ class restapi {
       platform: Platform.OS,
     };
     // headers['encoded-auth-fb-token'] = (await getAppCheckToken()) || '';
-    const token = useSelector(state => state.authReducer.userToken);
-    console.log('token', token)
-    headers['encoded-auth-fb-token'] = token;
+    // const token = await getAppCheckToken();
+    // console.log('token', token)
+    // headers['encoded-auth-fb-token'] = token;
 
     if (extraHeaders) {
       headers = {
@@ -98,7 +98,7 @@ class restapi {
       store.dispatch(silentLoading());
     }
 
-    // console.log(method, url, params, headers);
+    console.log("==============",method, url, params, headers);
     this.request({
       method,
       url,
@@ -106,6 +106,7 @@ class restapi {
       params,
     })
       .then((response) => {
+        console.log('response------>', response)
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
         }
@@ -161,6 +162,8 @@ class restapi {
   };
 
   POST = (url: String, params: Object, options: Object, extraHeaders: Object) => {
+    console.log('url', url)
+    console.log('options', options)
     this.fetch({
       method: 'post',
       endPoint: url,

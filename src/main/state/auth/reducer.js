@@ -9,12 +9,78 @@ import {
   NOT_LOADING,
   UPDATE_USERDATA,
   BIOMETRIC_TYPE,
+  SIGN_UP_SUCCESS,
+  SIGN_UP_FAILURE,
+  OTP_VERIFY_SUCCESS,
+  OTP_VERIFY_FAILURE,
+  RESEND_OTP_SUCCESS,
+  RESEND_OTP_FAILURE,
+  LOGIN_SUCCESS,
+  LOGIN_FAILURE,
 } from './types';
 
 export const authReducer = (state = AuthInitialState, action) => {
   const type = action.type;
   const response = action.payload;
   switch (type) {
+    case SIGN_UP_SUCCESS:
+      return {
+        ...state,
+        error: '',
+        isSignup: true,
+        isLoading: false,
+      };
+    case SIGN_UP_FAILURE:
+      return {
+        ...state,
+        isLoading: false,
+        signupError: response,
+        isSignup: false,
+      };
+    case LOGIN_SUCCESS:
+      return {
+        ...state,
+        error: '',
+        isLogin: true,
+        isLoading: false,
+        userToken: response.token,
+      };
+    case LOGIN_FAILURE:
+      return {
+        ...state,
+        isLoading: false,
+        loginError: response,
+        isLogin: false,
+      };
+    case OTP_VERIFY_SUCCESS:
+      return {
+        ...state,
+        error: '',
+        isVerify: true,
+        isLoading: false,
+        userToken: response.token,
+      };
+    case OTP_VERIFY_FAILURE:
+      return {
+        ...state,
+        isLoading: false,
+        otpError: response,
+        isVerify: false,
+      };
+    case RESEND_OTP_SUCCESS:
+      return {
+        ...state,
+        error: '',
+        isResendOtp: true,
+        isLoading: false,
+      };
+    case RESEND_OTP_FAILURE:
+      return {
+        ...state,
+        isLoading: false,
+        resendOtpError: response,
+        isResendOtp: false,
+      };
     case RESTORE_MANAGEMENTTOKEN:
       return {
         ...state,

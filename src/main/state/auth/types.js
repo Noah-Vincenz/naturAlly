@@ -12,3 +12,11 @@ export const START_LOADING = '[UI] Application is loading Data';
 export const STOP_LOADING = '[UI] Application is Active';
 
 export const START_SILENT_LOADING = '[UI] Application is loading data silent';
+export const SIGN_UP_SUCCESS = "SIGN_UP_SUCCESS"
+export const SIGN_UP_FAILURE= "SIGN_UP_FAILURE"
+export const LOGIN_SUCCESS = "LOGIN_SUCCESS"
+export const LOGIN_FAILURE= "LOGIN_FAILURE"
+export const OTP_VERIFY_SUCCESS = "SIGN_UP_SUCCESS"
+export const OTP_VERIFY_FAILURE= "SIGN_UP_FAILURE"
+export const RESEND_OTP_SUCCESS = "RESEND_OTP_SUCCESS"
+export const RESEND_OTP_FAILURE= "RESEND_OTP_FAILURE"
