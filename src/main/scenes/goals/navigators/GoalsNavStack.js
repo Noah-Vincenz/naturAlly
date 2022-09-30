@@ -30,6 +30,7 @@ export const GoalsNavStack = () => {
       <GoalsStack.Screen name={t("Goals.Screens.Status")} component={SrriStatus} options={{
         headerRight: RightHeader,
         headerTitleStyle: styles.headerStyle,
+        headerLeft: null,
       }}/>
       <GoalsStack.Screen name={t("Goals.Screens.StatusContinuedAssets")} component={OtherStatusAssets} options={{
         headerRight: RightHeader,

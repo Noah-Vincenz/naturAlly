@@ -1,10 +1,10 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import {StyleSheet, Dimensions, Platform} from 'react-native';
 import {
   FONT_SIZE_HEADING,
   FONT_SIZE_STANDARD_SMALL,
   FONT_SIZE_SMALL,
 } from 'resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_16,
@@ -19,7 +19,7 @@ import {
   GREY_EXTRA_DARK_1,
 } from '../../../../resources/styles/colours';
 
-export const getStyles = theme =>
+export const getStyles = (theme, themeColor) =>
   StyleSheet.create({
     activityIndicator: {
       marginTop: '5%',
@@ -118,7 +118,7 @@ export const getStyles = theme =>
       width: '100%',
       justifyContent: 'center',
     },
-    assetView: { marginVertical: hp('1%'), width: '95%', alignSelf: 'center' },
+    assetView: {marginVertical: hp('1%'), width: '95%', alignSelf: 'center'},
     textLabel: {
       color: theme.PRIMARY_TEXT_COLOR,
       opacity: 0.6,
@@ -135,7 +135,7 @@ export const getStyles = theme =>
       color: theme.RED_MARS,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    rowColum: { flex: 0.5, margin: 5, marginHorizontal: 10 },
+    rowColum: {flex: 0.5, margin: 5, marginHorizontal: 10},
     assetValueTextInputView: {
       flex: 1,
       backgroundColor: theme.TERTIARY_TEXT_COLOR,
@@ -256,5 +256,45 @@ export const getStyles = theme =>
     },
     marginContainer: {
       marginHorizontal: wp('2%'),
+    },
+    calenderContainer: {
+      width: wp('92%'),
+      paddingBottom: 10,
+      paddingTop: 10,
+      alignSelf: 'center',
+      backgroundColor: GREY_EXTRA_DARK_1,
+      borderWidth: 2,
+      //borderColor:theme.PRIMARY_BORDER_COLOR
+    },
+    calenderInputContainer1: {
+      borderBottomWidth: 0.6,
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingRight: wp('2%'),
+      height: Platform.OS === 'ios' ? hp('3%') : hp('5%'),
+    },
+    calenderInputContainer: {
+      width: wp('90%'),
+      alignSelf: 'center',
+      marginTop: hp('4%'),
+    },
+    inputStyle: {
+      borderBottomWidth: 0.6,
+      borderColor: theme.themeColor,
+      color: themeColor,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      paddingRight: wp('20%'),
+      // paddingLeft:Platform.OS === 'ios' ? wp('1%'): 0,
+      paddingBottom: Platform.OS === 'ios' ? 5 : 3,
+    },
+    inputParagraphContainer: {
+      width: wp('90%'),
+      alignSelf: 'center',
+      marginTop: hp('1%'),
+    },
+    inputParagraphText: {
+      color: theme.SECONDARY_TEXT_COLOR,
+      opacity: 0.6,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
     },
   });
