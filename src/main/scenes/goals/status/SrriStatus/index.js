@@ -1,18 +1,36 @@
-import React, { useEffect, useState } from 'react';
-import { Text, View, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { Dimensions } from 'react-native';
-import { Slider } from '@miblanchard/react-native-slider';
-import { formatAmount } from 'src/util/HelperFunctions';
-import { FlatList, ScrollView, TextInput } from 'react-native-gesture-handler';
-import { getAsyncStorage } from 'src/util/StorageHelper';
+import React, {useEffect, useState} from 'react';
+import {
+  Text,
+  View,
+  TouchableOpacity,
+  ActivityIndicator,
+  Platform,
+  Image,
+} from 'react-native';
+import {Dimensions} from 'react-native';
+import {Slider} from '@miblanchard/react-native-slider';
+import {formatAmount} from 'src/util/HelperFunctions';
+import {FlatList, ScrollView, TextInput} from 'react-native-gesture-handler';
+import {getAsyncStorage} from 'src/util/StorageHelper';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DropDownPicker from 'react-native-dropdown-picker';
-import { useSelector } from 'react-redux';
-import { getStyles } from './styles';
-import { useTranslation } from 'react-i18next';
-import { srriEnum } from '../../util/GoalsCalculationUtil';
-import { GREY_DARK_EXTRA_1 } from '../../../../resources/styles/colours';
+import {useSelector} from 'react-redux';
+import {getStyles} from './styles';
+import {useTranslation} from 'react-i18next';
+import {srriEnum} from '../../util/GoalsCalculationUtil';
+import {GREY_DARK_EXTRA_1} from '../../../../resources/styles/colours';
+import CalendarPicker from 'react-native-calendar-picker';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {FONT_FAMILY_NETTO_PRO} from '../../../../resources/styles/fontfamily';
+import {
+  FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_SMALL,
+} from '../../../../resources/styles/typography';
+import moment from 'moment';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText
@@ -21,12 +39,18 @@ const getValueTextInputChange = numberAsText => {
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
 
-export function SrriStatus({ navigation, route }) {
+export function SrriStatus({navigation, route}) {
   const isNewDesign = true;
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
-  const styles = getStyles(theme);
-  const { nextScreen } = route.params;
+  const themeColor = theme.RED_MARS;
+  const [selectedStartDate, setSelectedStartDate] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [dateTextColor, setDateTextColor] = useState(false);
+  const [showCalender, setShowCalender] = useState(false);
+  const [iconColor, setIconColor] = useState(false);
+  const styles = getStyles(theme, themeColor);
+  const {nextScreen} = route.params;
   const [isLoading, setLoading] = useState(true);
   const [netIncome, setNetIncome] = useState(3600); // TODO: taken from DB (or if possible calculate from open banking API AI)
   const [activeSections, setActiveSections] = useState([
@@ -228,6 +252,49 @@ export function SrriStatus({ navigation, route }) {
     );
   };
 
+  const handlePressCalender = () => {
+    setShowCalender(true);
+    setDateTextColor(true);
+    setIconColor(true);
+  };
+
+  const onDateChange = date => {
+    const formattedDate = moment(date).format('DD/MM/YYYY');
+    setSelectedDate(formattedDate);
+    setSelectedStartDate(date);
+    setShowCalender(false);
+  };
+
+  const onChangeDate = (section, item) => {
+    // 1. Make a shallow copy of the sections
+    let sectionsCopy = [...sections];
+    // 2. Make a shallow copy of the item you want to mutate
+    let itemCopy = {
+      ...sectionsCopy[section.index].content[item.index],
+    };
+    // 3. Mutate the item
+    itemCopy.date = selectedDate;
+    // 4. Put item back into our array (copy)
+    sectionsCopy[section.index].content[item.index] = itemCopy;
+    // 5. Set the state to our new copy
+    setSections(sectionsCopy);
+  };
+
+  const dateActiveIcon =
+    themeColor === theme.RED_MARS
+      ? require('resources/img/date-active-pink.png')
+      : require('resources/img/date-active.png');
+
+  const leftArrowActiveIcon =
+    themeColor === theme.RED_MARS
+      ? require('resources/img/left-arrow-pink.png')
+      : require('resources/img/left-arrow.png');
+
+  const rightArrowActiveIcon =
+    themeColor === theme.RED_MARS
+      ? require('resources/img/right-arrow-pink.png')
+      : require('resources/img/right-arrrow.png');
+
   const renderContent = section => {
     return (
       <View>
@@ -240,8 +307,8 @@ export function SrriStatus({ navigation, route }) {
               style={styles.sectionContent}
               data={section.content}
               scrollEnabled={false}
-              keyExtractor={(item, index) => `list-item-${index}`}
-              renderItem={({ item, index }) => (
+              listKey={(item, index) => `list-item-${index}`}
+              renderItem={({item, index}) => (
                 <View key={index.toString()}>
                   <View style={styles.assetView}>
                     <View style={styles.dropDownPickerView}>
@@ -368,7 +435,9 @@ export function SrriStatus({ navigation, route }) {
                         </View>
 
                         <View style={styles.rowColum}>
-                          <Text style={styles.textLabel}>{t('Goals.Status.amount')}</Text>
+                          <Text style={styles.textLabel}>
+                            {t('Goals.Status.amount')}
+                          </Text>
                           <TextInput
                             style={styles.assetTitleTextInputView}
                             keyboardType="numeric"
@@ -427,73 +496,18 @@ export function SrriStatus({ navigation, route }) {
                       </View>
                       <View style={styles.assetContentView}>
                         <View style={styles.rowColum}>
-                          <Text style={styles.textLabel}>{t('Goals.Status.monthlyPayment')}</Text>
+                          <Text style={styles.textLabel}>
+                            {t('Goals.Status.monthlyPayment')}
+                          </Text>
                           <TextInput
                             style={styles.assetTitleTextInputView}
                             keyboardType="numeric"
                             maxLength={8}
                             placeholder={'0€'}
                             placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                            value={getValueTextInputChange(
-                              item.value.toString(),
-                            )}
-                            onChangeText={numberAsText => {
-                              // UPDATE SINGLE ITEM VALUE
-                              // 1. Make a shallow copy of the sections
-                              let sectionsCopy = [...sections];
-                              // 2. Make a shallow copy of the item you want to mutate
-                              let itemCopy = {
-                                ...sectionsCopy[section.index].content[
-                                  item.index
-                                ],
-                              };
-                              // 3. Mutate the item
-                              itemCopy.value = Number(
-                                numberAsText
-                                  .replaceAll(',', '')
-                                  .replaceAll('.', ''),
-                              ); // getValueTextInputChange(numberAsText);
-                              const itemTitle =
-                                itemCopy.type == ''
-                                  ? dropDownItems[itemCopy.index + 1][0].value
-                                  : itemCopy.type.label;
-                              if (
-                                (itemTitle == 'Kreditkarte' ||
-                                  itemTitle == 'Überziehung' ||
-                                  itemTitle == 'Privatdarlehen') &&
-                                itemCopy.value > 0
-                              ) {
-                                console.log(
-                                  'Item has been updated to be either Kreditkarte, Überziehung, or Privatdarlehen so we are negating the amount',
-                                );
-                                itemCopy.value = -itemCopy.value;
-                                console.log('Amount is now ' + itemCopy.value);
-                              }
-                              // 4. Put item back into our array (copy)
-                              sectionsCopy[section.index].content[item.index] =
-                                itemCopy;
-                              // 5. Set the state to our new copy
-                              setSections(sectionsCopy);
-                              // 6. Update overall value
-                              let content = sections[section.index].content;
-                              sectionsCopy[section.index].overallValue = content
-                                .map(it => it.value)
-                                .reduce((x, y) => x + y);
-                              setSections(sectionsCopy);
-                            }}
-                          />
-                        </View>
-
-                        <View style={styles.rowColum}>
-                          <Text style={styles.textLabel}>{t('Goals.Status.fixedUntil')}</Text>
-                          <TextInput
-                            style={styles.assetTitleTextInputView}
-                            // placeholder={t(
-                            //   'Goals.Status.placeHolderDescription',
-                            // )}
-                            placeholderTextColor={theme.RED_MARS}
                             value={
-                              sections[section.index].content[item.index].name
+                              sections[section.index].content[item.index]
+                                .payment
                             }
                             onChangeText={newName => {
                               // 1. Make a shallow copy of the sections
@@ -505,7 +519,7 @@ export function SrriStatus({ navigation, route }) {
                                 ],
                               };
                               // 3. Mutate the item
-                              itemCopy.name = newName;
+                              itemCopy.payment = newName;
                               // 4. Put item back into our array (copy)
                               sectionsCopy[section.index].content[item.index] =
                                 itemCopy;
@@ -514,6 +528,119 @@ export function SrriStatus({ navigation, route }) {
                             }}
                           />
                         </View>
+
+                        <View style={styles.rowColum}>
+                          <Text style={styles.inputParagraphText}>
+                            {t('Goals.Status.fixedUntil')}
+                          </Text>
+                          <TouchableOpacity
+                            onPress={handlePressCalender}
+                            style={[
+                              styles.calenderInputContainer1,
+                              dateTextColor
+                                ? {borderColor: themeColor}
+                                : {borderColor: theme.PRIMARY_BORDER_COLOR},
+                            ]}>
+                            <View style={{justifyContent: 'center'}}>
+                              <Text
+                                style={{
+                                  color: dateTextColor
+                                    ? themeColor
+                                    : theme.PRIMARY_BORDER_COLOR,
+                                  fontFamily: FONT_FAMILY_NETTO_PRO,
+                                  fontSize: FONT_SIZE_EXTRA_SMALL,
+                                }}>
+                                {selectedDate
+                                  ? sections[section.index].content[item.index]
+                                      .date
+                                  : t('Goals.Status.fixedUntil')}
+                              </Text>
+                            </View>
+                            <View
+                              style={{
+                                justifyContent: 'center',
+                                paddingBottom:
+                                  Platform.OS === 'ios' ? hp('0.5%') : 0,
+                              }}>
+                              <Image
+                                source={
+                                  iconColor
+                                    ? dateActiveIcon
+                                    : require('resources/img/date-inactive.png')
+                                }
+                                style={{
+                                  width: wp('6%'),
+                                  height: wp('6%'),
+                                }}
+                              />
+                            </View>
+                          </TouchableOpacity>
+                        </View>
+
+                        {showCalender ? (
+                          <View style={styles.calenderContainer}>
+                            <CalendarPicker
+                              onDateChange={() => {
+                                onDateChange();
+                                onChangeDate(section, item, index);
+                              }}
+                              selectedDayColor={themeColor}
+                              selectedDayTextColor={
+                                themeColor == theme.RED_MARS
+                                  ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
+                                  : theme.PRIMARY_TEXT_COLOR
+                              }
+                              todayBackgroundColor={'transparent'}
+                              selectedStartDate={selectedStartDate}
+                              textStyle={{
+                                color: theme.PRIMARY_TEXT_COLOR,
+                                fontFamily: FONT_FAMILY_NETTO_PRO,
+                              }}
+                              width={wp('90%')}
+                              weekdays={[
+                                'SUN',
+                                'MON',
+                                'TUE',
+                                'WED',
+                                'THU',
+                                'FRI',
+                                'SAT',
+                              ]}
+                              previousComponent={
+                                <Image
+                                  source={leftArrowActiveIcon}
+                                  style={{
+                                    width: 28,
+                                    height: 28,
+                                    marginLeft: wp('10%'),
+                                  }}
+                                />
+                              }
+                              dayLabelsWrapper={{
+                                borderTopWidth: 0,
+                                borderBottomWidth: 0,
+                              }}
+                              monthTitleStyle={{
+                                fontFamily: FONT_FAMILY_NETTO_PRO,
+                                fontSize: FONT_SIZE_SMALL,
+                              }}
+                              yearTitleStyle={{
+                                fontFamily: FONT_FAMILY_NETTO_PRO,
+                                fontSize: FONT_SIZE_SMALL,
+                              }}
+                              nextComponent={
+                                <Image
+                                  source={rightArrowActiveIcon}
+                                  style={{
+                                    width: 28,
+                                    height: 28,
+                                    marginRight: wp('10%'),
+                                  }}
+                                />
+                              }
+                            />
+                          </View>
+                        ) : null}
                       </View>
                       <TouchableOpacity
                         style={styles.removeAssetButton}
@@ -586,13 +713,79 @@ export function SrriStatus({ navigation, route }) {
     );
   };
 
+  const listHeaderComponent = () => {
+    return (
+      <View>
+        <View style={styles.rawContainer}>
+          <Text style={styles.textLabel}>{t('Goals.Status.netIncome')}</Text>
+          <Text style={styles.textLabel}>
+            {formatAmount(Number(netIncome)) + '€'}
+          </Text>
+        </View>
+
+        <View style={styles.sliderView}>
+          <Slider
+            value={netIncome}
+            onValueChange={sliderPosition => {
+              setNetIncome(sliderPosition);
+            }}
+            minimumValue={0}
+            maximumValue={15000}
+            maximumTrackTintColor={GREY_DARK_EXTRA_1}
+            minimumTrackTintColor={theme.RED_MARS}
+            thumbTintColor={theme.RED_MARS}
+            step={500}
+            trackStyle={{height: 8, borderRadius: 6}}
+            thumbStyle={styles.sliderThumbStyle}
+          />
+        </View>
+      </View>
+    );
+  };
+
+  const renderItem = ({item, index}) => {
+    return (
+      <View key={index.toString()}>
+        <Text style={[styles.textLabel, styles.marginContainer]}>
+          {t('Goals.Status.myAssets')}
+        </Text>
+        <View style={{width: '100%'}}>
+          <Accordion
+            containerStyle={styles.accordion}
+            sections={sections}
+            activeSections={activeSections}
+            renderHeader={renderHeader}
+            renderContent={renderContent}
+            onChange={updateSections}
+          />
+        </View>
+      </View>
+    );
+  };
+
+  const listFooterComponent = () => {
+    return (
+      <TouchableOpacity
+        style={styles.continueButton}
+        onPress={() => {
+          navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
+            nextScreen: nextScreen,
+            netIncome: netIncome,
+            srriData: sections,
+          });
+        }}>
+        <Text style={styles.continueButtonText}>{t('continue')}</Text>
+      </TouchableOpacity>
+    );
+  };
+
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <View contentContainerStyle={styles.container}>
       {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : !isNewDesign ? (
         <View
-          contentContainerStyle={{ flexGrow: 1 }}
+          contentContainerStyle={{flexGrow: 1}}
           keyboardShouldPersistTaps="handled"
           style={styles.mainContainer}>
           <Accordion
@@ -615,56 +808,18 @@ export function SrriStatus({ navigation, route }) {
           </TouchableOpacity>
         </View>
       ) : (
-        <View style={{ marginVertical: 10 }}>
-          <View style={styles.rawContainer}>
-            <Text style={styles.textLabel}>{t('Goals.Status.netIncome')}</Text>
-            <Text style={styles.textLabel}>
-              {formatAmount(Number(netIncome)) + '€'}
-            </Text>
-          </View>
-
-          <View style={styles.sliderView}>
-            <Slider
-              value={netIncome}
-              onValueChange={sliderPosition => {
-                setNetIncome(sliderPosition);
-              }}
-              minimumValue={0}
-              maximumValue={15000}
-              maximumTrackTintColor={GREY_DARK_EXTRA_1}
-              minimumTrackTintColor={theme.RED_MARS}
-              thumbTintColor={theme.RED_MARS}
-              step={500}
-              trackStyle={{ height: 8, borderRadius: 6 }}
-              thumbStyle={styles.sliderThumbStyle}
-            />
-          </View>
-
-          <Text style={[styles.textLabel, styles.marginContainer]}>
-            {t('Goals.Status.myAssets')}
-          </Text>
-          <View style={{ width: '100%' }}>
-            <Accordion
-              containerStyle={styles.accordion}
-              sections={sections}
-              activeSections={activeSections}
-              renderHeader={renderHeader}
-              renderContent={renderContent}
-              onChange={updateSections}></Accordion>
-            <TouchableOpacity
-              style={styles.continueButton}
-              onPress={() => {
-                navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
-                  nextScreen: nextScreen,
-                  netIncome: netIncome,
-                  srriData: sections,
-                });
-              }}>
-              <Text style={styles.continueButtonText}>{t('continue')}</Text>
-            </TouchableOpacity>
-          </View>
+        <View style={{marginVertical: 10}}>
+          <FlatList
+            style={styles.sectionContent}
+            data={[0]}
+            scrollEnabled={true}
+            listKey={(item, index) => `list-item-${index}`}
+            ListHeaderComponent={listHeaderComponent}
+            renderItem={renderItem}
+            ListFooterComponent={listFooterComponent}
+          />
         </View>
       )}
-    </ScrollView>
+    </View>
   );
 }

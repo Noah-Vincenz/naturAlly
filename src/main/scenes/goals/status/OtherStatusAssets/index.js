@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Text,
   View,
@@ -6,10 +6,10 @@ import {
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
-import { Dimensions } from 'react-native';
-import { formatAmount } from 'src/util/HelperFunctions';
-import { FlatList, TextInput } from 'react-native-gesture-handler';
-import { setAsyncStorage, getAsyncStorage } from 'src/util/StorageHelper';
+import {Dimensions} from 'react-native';
+import {formatAmount} from 'src/util/HelperFunctions';
+import {FlatList, TextInput} from 'react-native-gesture-handler';
+import {setAsyncStorage, getAsyncStorage} from 'src/util/StorageHelper';
 import {
   calculateGoalSuggestions,
   srriEnum,
@@ -18,9 +18,9 @@ import {
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DropDownPicker from 'react-native-dropdown-picker';
-import { useSelector } from 'react-redux';
-import { getStyles } from './styles';
-import { useTranslation } from 'react-i18next';
+import {useSelector} from 'react-redux';
+import {getStyles} from './styles';
+import {useTranslation} from 'react-i18next';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText
@@ -29,11 +29,11 @@ const getValueTextInputChange = numberAsText => {
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
 
-export function OtherStatusAssets({ navigation, route }) {
-  const { t } = useTranslation();
+export function OtherStatusAssets({navigation, route}) {
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const { nextScreen, netIncome, srriData } = route.params;
+  const {nextScreen, netIncome, srriData} = route.params;
   const [isLoading, setLoading] = useState(true);
   const [activeSections, setActiveSections] = useState([]);
   const [sections, setSections] = useState([
@@ -195,8 +195,8 @@ export function OtherStatusAssets({ navigation, route }) {
             style={styles.sectionContent}
             data={section.content}
             scrollEnabled={false}
-            keyExtractor={(item, index) => `list-item-${index}`}
-            renderItem={({ item, index }) => (
+            listKey={(item, index) => `list-item-${index}`}
+            renderItem={({item, index}) => (
               <View>
                 <View style={styles.assetView}>
                   <View style={styles.dropDownPickerView}>
@@ -390,131 +390,145 @@ export function OtherStatusAssets({ navigation, route }) {
     );
   };
 
+  const listHeaderComponent = () => {
+    return (
+      <View>
+        <Text style={[styles.textLabel, styles.verticalSpacing]}>
+          {t('Goals.Status.myAssetsContinued')}
+        </Text>
+      </View>
+    );
+  };
+
+  const renderItem = ({item, index}) => {
+    return (
+      <View key={index.toString()}>
+        <Accordion
+          containerStyle={styles.accordion}
+          sections={sections}
+          activeSections={activeSections}
+          renderHeader={renderHeader}
+          renderContent={renderContent}
+          onChange={updateSections}
+        />
+      </View>
+    );
+  };
+
+  const listFooterComponent = () => {
+    return (
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={[styles.continueButton, styles.bgColor]}
+          onPress={() => navigation.goBack()}>
+          <Text style={styles.continueButtonText}>{t('back')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.continueButton}
+          onPress={() => {
+            console.debug("Pressing NEXT on 'continued status assets' screen");
+            setAsyncStorage('currentIncome', netIncome).then(_ => {
+              setAsyncStorage('currentSrriStatus', srriData).then(_ => {
+                setAsyncStorage('currentOtherStatusAssets', sections).then(
+                  _ => {
+                    console.log(`Starting goals calculation`);
+                    return calculateGoalSuggestions(t).then(_ => {
+                      console.log(
+                        `Completed goals calculation, navigating to [${nextScreen}] screen if no existing property / pension savings have been identified`,
+                      );
+                      // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
+                      var pensionSavingsSum = 0;
+                      srriData
+                        .filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0]
+                        .content.filter(
+                          it =>
+                            it.type.label == t('Goals.Status.pensionSavings'),
+                        )
+                        .forEach(
+                          it =>
+                            (pensionSavingsSum = pensionSavingsSum + it.value),
+                        );
+                      console.log(
+                        `Calculated pension savings sum: ${pensionSavingsSum}`,
+                      );
+                      var propertySavingsSum = 0;
+                      srriData
+                        .filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0]
+                        .content.filter(
+                          it =>
+                            it.type.label == t('Goals.Status.propertySavings'),
+                        )
+                        .forEach(
+                          it =>
+                            (propertySavingsSum =
+                              propertySavingsSum + it.value),
+                        );
+                      console.log(
+                        `Calculated property savings sum: ${propertySavingsSum}`,
+                      );
+                      if (pensionSavingsSum != 0 || propertySavingsSum != 0) {
+                        console.log(`Not navigating directly to ${nextScreen}`);
+                        if (pensionSavingsSum != 0 && propertySavingsSum != 0) {
+                          navigation.navigate(
+                            t('Goals.Screens.ExistingPropertyContracts'),
+                            {
+                              showExistingPensionContractsScreen: true,
+                              nextScreen: nextScreen,
+                            },
+                          );
+                        } else if (propertySavingsSum != 0) {
+                          navigation.navigate(
+                            t('Goals.Screens.ExistingPropertyContracts'),
+                            {
+                              showExistingPensionContractsScreen: false,
+                              nextScreen: nextScreen,
+                            },
+                          );
+                        } else {
+                          // only pensionSavingsSum != 0
+                          navigation.navigate(
+                            t('Goals.Screens.ExistingPensionContracts'),
+                            {
+                              nextScreen: nextScreen,
+                              propertyAssetsAreBeingMoved: true, // no existing property contracts
+                            },
+                          );
+                        }
+                      } else {
+                        console.log(`Navigating directly to ${nextScreen}`);
+                        navigation.navigate(nextScreen);
+                      }
+                    });
+                  },
+                );
+              });
+            });
+          }}>
+          <Text style={styles.continueButtonText}>{t('continue')}</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
   return (
     <View style={styles.container}>
       {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
-        <ScrollView
-          contentContainerStyle={{ flexGrow: 1 }}
+        <View
+          contentContainerStyle={{flexGrow: 1}}
           keyboardShouldPersistTaps="handled"
           style={styles.mainContainer}>
-          <Text style={[styles.textLabel, styles.verticalSpacing]}>
-            {t('Goals.Status.myAssetsContinued')}
-          </Text>
-          <Accordion
-            containerStyle={styles.accordion}
-            sections={sections}
-            activeSections={activeSections}
-            renderHeader={renderHeader}
-            renderContent={renderContent}
-            onChange={updateSections}
+          <FlatList
+            style={styles.sectionContent}
+            data={[0]}
+            scrollEnabled={true}
+            listKey={(item, index) => `list-item-${index}`}
+            ListHeaderComponent={listHeaderComponent}
+            renderItem={renderItem}
+            ListFooterComponent={listFooterComponent}
           />
-
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity
-              style={[styles.continueButton, styles.bgColor]}
-              onPress={() => navigation.goBack()}>
-              <Text style={styles.continueButtonText}>{t('back')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.continueButton}
-              onPress={() => {
-                console.debug(
-                  "Pressing NEXT on 'continued status assets' screen",
-                );
-                setAsyncStorage('currentIncome', netIncome).then(_ => {
-                  setAsyncStorage('currentSrriStatus', srriData).then(_ => {
-                    setAsyncStorage('currentOtherStatusAssets', sections).then(
-                      _ => {
-                        console.log(`Starting goals calculation`);
-                        return calculateGoalSuggestions(t).then(_ => {
-                          console.log(
-                            `Completed goals calculation, navigating to [${nextScreen}] screen if no existing property / pension savings have been identified`,
-                          );
-                          // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
-                          var pensionSavingsSum = 0;
-                          srriData
-                            .filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0]
-                            .content.filter(
-                              it =>
-                                it.type.label ==
-                                t('Goals.Status.pensionSavings'),
-                            )
-                            .forEach(
-                              it =>
-                                (pensionSavingsSum =
-                                  pensionSavingsSum + it.value),
-                            );
-                          console.log(
-                            `Calculated pension savings sum: ${pensionSavingsSum}`,
-                          );
-                          var propertySavingsSum = 0;
-                          srriData
-                            .filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0]
-                            .content.filter(
-                              it =>
-                                it.type.label ==
-                                t('Goals.Status.propertySavings'),
-                            )
-                            .forEach(
-                              it =>
-                                (propertySavingsSum =
-                                  propertySavingsSum + it.value),
-                            );
-                          console.log(
-                            `Calculated property savings sum: ${propertySavingsSum}`,
-                          );
-                          if (
-                            pensionSavingsSum != 0 ||
-                            propertySavingsSum != 0
-                          ) {
-                            console.log(
-                              `Not navigating directly to ${nextScreen}`,
-                            );
-                            if (
-                              pensionSavingsSum != 0 &&
-                              propertySavingsSum != 0
-                            ) {
-                              navigation.navigate(
-                                t('Goals.Screens.ExistingPropertyContracts'),
-                                {
-                                  showExistingPensionContractsScreen: true,
-                                  nextScreen: nextScreen,
-                                },
-                              );
-                            } else if (propertySavingsSum != 0) {
-                              navigation.navigate(
-                                t('Goals.Screens.ExistingPropertyContracts'),
-                                {
-                                  showExistingPensionContractsScreen: false,
-                                  nextScreen: nextScreen,
-                                },
-                              );
-                            } else {
-                              // only pensionSavingsSum != 0
-                              navigation.navigate(
-                                t('Goals.Screens.ExistingPensionContracts'),
-                                {
-                                  nextScreen: nextScreen,
-                                  propertyAssetsAreBeingMoved: true, // no existing property contracts
-                                },
-                              );
-                            }
-                          } else {
-                            console.log(`Navigating directly to ${nextScreen}`);
-                            navigation.navigate(nextScreen, {});
-                          }
-                        });
-                      },
-                    );
-                  });
-                });
-              }}>
-              <Text style={styles.continueButtonText}>{t('continue')}</Text>
-            </TouchableOpacity>
-          </View>
-        </ScrollView>
+        </View>
       )}
     </View>
   );
