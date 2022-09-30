@@ -32,7 +32,8 @@ build/
 .gradle
 local.properties
 *.iml
-
+cache
+/__tests__/__snap*
 # node.js
 #
 node_modules/
