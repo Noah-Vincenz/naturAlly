@@ -34,7 +34,6 @@ jobs:
         run: echo 'Successfully installed node dependencies'
       - name: Run Tests
         run: |
-          yarn test App-test.js
           yarn test FaceIdTouchId_test.js
           yarn test HomeNavStack_test.js
           yarn test signIn_test.js
