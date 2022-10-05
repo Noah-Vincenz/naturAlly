@@ -56,6 +56,9 @@ export const getStyles = (theme, themeColor) =>
       fontSize: FONT_SIZE_EXTRA_SMALL,
       marginBottom: 5,
     },
+    greyTextColor: {
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
     sectionHeaderAmountText: {
       fontSize: FONT_SIZE_EXTRA_SMALL,
       color: theme.RED_MARS,
@@ -296,5 +299,6 @@ export const getStyles = (theme, themeColor) =>
       color: theme.SECONDARY_TEXT_COLOR,
       opacity: 0.6,
       fontSize: FONT_SIZE_EXTRA_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
   });

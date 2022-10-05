@@ -8,7 +8,6 @@ import {
   Image,
 } from 'react-native';
 import {Dimensions} from 'react-native';
-import {Slider} from '@miblanchard/react-native-slider';
 import {formatAmount} from 'src/util/HelperFunctions';
 import {FlatList, ScrollView, TextInput} from 'react-native-gesture-handler';
 import {getAsyncStorage} from 'src/util/StorageHelper';
@@ -31,6 +30,7 @@ import {
   FONT_SIZE_SMALL,
 } from '../../../../resources/styles/typography';
 import moment from 'moment';
+import SliderComponent from './component/SliderComponent';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText
@@ -39,6 +39,8 @@ const getValueTextInputChange = numberAsText => {
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
 
+let setIndex;
+let latestNetIncome;
 export function SrriStatus({navigation, route}) {
   const isNewDesign = true;
   const {t} = useTranslation();
@@ -62,10 +64,12 @@ export function SrriStatus({navigation, route}) {
   const [sections, setSections] = useState([
     {
       title: t('Goals.Status.srriEnum.monthlyNetIncome'),
+      subtitle: '',
       index: 0,
     },
     {
       title: t('Goals.Status.srriEnum.liquidAssets'),
+      subtitle: t('Goals.Status.srriEnum.srri_12'),
       type: srriEnum.ASSETS_SRRI_1_2,
       index: 1,
       explanation: t('Goals.Status.srri1_2Explanation'),
@@ -74,6 +78,7 @@ export function SrriStatus({navigation, route}) {
     },
     {
       title: t('Goals.Status.srriEnum.plannableAssets'),
+      subtitle: t('Goals.Status.srriEnum.srri_2'),
       type: srriEnum.ASSETS_SRRI_3,
       index: 2,
       explanation: t('Goals.Status.srri3Explanation'),
@@ -82,6 +87,7 @@ export function SrriStatus({navigation, route}) {
     },
     {
       title: t('Goals.Status.srriEnum.individualAssets'),
+      subtitle: t('Goals.Status.srriEnum.srri_37'),
       type: srriEnum.ASSETS_SRRI_3_7,
       index: 3,
       explanation: t('Goals.Status.srri3_7Explanation'),
@@ -210,6 +216,7 @@ export function SrriStatus({navigation, route}) {
         getAsyncStorage('currentIncome').then(currentIncomeFromStorage => {
           if (currentIncomeFromStorage != null) {
             setNetIncome(currentIncomeFromStorage);
+            latestNetIncome = currentIncomeFromStorage;
           }
         });
       }
@@ -223,10 +230,17 @@ export function SrriStatus({navigation, route}) {
     return (
       <View style={styles.sectionHeader}>
         <View>
-          <Text style={styles.sectionHeaderTitleText}>{section.title}</Text>
+          <View style={{flexDirection: 'row'}}>
+            <Text style={styles.sectionHeaderTitleText}>{section.title}</Text>
+            <Text
+              style={[
+                styles.sectionHeaderTitleText,
+                styles.greyTextColor,
+              ]}>{` ${section.subtitle}`}</Text>
+          </View>
           <Text style={styles.sectionHeaderAmountText}>
             {section.index == 0
-              ? formatAmount(Number(netIncome))
+              ? formatAmount(Number(latestNetIncome))
               : getValueTextInputChange(section.overallValue.toString())}{' '}
             €
           </Text>
@@ -252,14 +266,27 @@ export function SrriStatus({navigation, route}) {
     );
   };
 
-  const handlePressCalender = () => {
+  const handlePressCalender = index => {
+    setIndex = index;
     setShowCalender(true);
     setDateTextColor(true);
     setIconColor(true);
   };
 
-  const onDateChange = date => {
+  const onDateChange = (date, sectionIndex, itemIndex) => {
+    console.log({sectionIndex, itemIndex, setIndex});
     const formattedDate = moment(date).format('DD/MM/YYYY');
+    let sectionsCopy = [...sections];
+    // 2. Make a shallow copy of the item you want to mutate
+    let itemCopy = {
+      ...sectionsCopy[sectionIndex].content[setIndex],
+    };
+    // 3. Mutate the item
+    itemCopy.date = formattedDate;
+    // 4. Put item back into our array (copy)
+    sectionsCopy[sectionIndex].content[setIndex] = itemCopy;
+    // 5. Set the state to our new copy
+    setSections(sectionsCopy);
     setSelectedDate(formattedDate);
     setSelectedStartDate(date);
     setShowCalender(false);
@@ -273,7 +300,7 @@ export function SrriStatus({navigation, route}) {
       ...sectionsCopy[section.index].content[item.index],
     };
     // 3. Mutate the item
-    itemCopy.date = selectedDate;
+    itemCopy.date = selectedStartDate;
     // 4. Put item back into our array (copy)
     sectionsCopy[section.index].content[item.index] = itemCopy;
     // 5. Set the state to our new copy
@@ -303,6 +330,7 @@ export function SrriStatus({navigation, route}) {
             <View style={styles.explanationTextView}>
               <Text style={styles.explanationText}>{section.explanation}</Text>
             </View>
+
             <FlatList
               style={styles.sectionContent}
               data={section.content}
@@ -402,7 +430,7 @@ export function SrriStatus({navigation, route}) {
                     <View style={styles.assetBodyView}>
                       <View style={styles.assetContentView}>
                         <View style={styles.rowColum}>
-                          <Text style={styles.textLabel}>
+                          <Text style={styles.inputParagraphText}>
                             {t('Goals.Status.placeHolderDescription')}
                           </Text>
                           <TextInput
@@ -435,7 +463,7 @@ export function SrriStatus({navigation, route}) {
                         </View>
 
                         <View style={styles.rowColum}>
-                          <Text style={styles.textLabel}>
+                          <Text style={styles.inputParagraphText}>
                             {t('Goals.Status.amount')}
                           </Text>
                           <TextInput
@@ -496,7 +524,7 @@ export function SrriStatus({navigation, route}) {
                       </View>
                       <View style={styles.assetContentView}>
                         <View style={styles.rowColum}>
-                          <Text style={styles.textLabel}>
+                          <Text style={styles.inputParagraphText}>
                             {t('Goals.Status.monthlyPayment')}
                           </Text>
                           <TextInput
@@ -505,10 +533,11 @@ export function SrriStatus({navigation, route}) {
                             maxLength={8}
                             placeholder={'0€'}
                             placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                            value={
-                              sections[section.index].content[item.index]
-                                .payment
-                            }
+                            value={getValueTextInputChange(
+                              sections[section.index].content[
+                                item.index
+                              ].payment.toString(),
+                            )}
                             onChangeText={newName => {
                               // 1. Make a shallow copy of the sections
                               let sectionsCopy = [...sections];
@@ -534,7 +563,7 @@ export function SrriStatus({navigation, route}) {
                             {t('Goals.Status.fixedUntil')}
                           </Text>
                           <TouchableOpacity
-                            onPress={handlePressCalender}
+                            onPress={() => handlePressCalender(index)}
                             style={[
                               styles.calenderInputContainer1,
                               dateTextColor
@@ -576,71 +605,6 @@ export function SrriStatus({navigation, route}) {
                             </View>
                           </TouchableOpacity>
                         </View>
-
-                        {showCalender ? (
-                          <View style={styles.calenderContainer}>
-                            <CalendarPicker
-                              onDateChange={() => {
-                                onDateChange();
-                                onChangeDate(section, item, index);
-                              }}
-                              selectedDayColor={themeColor}
-                              selectedDayTextColor={
-                                themeColor == theme.RED_MARS
-                                  ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
-                                  : theme.PRIMARY_TEXT_COLOR
-                              }
-                              todayBackgroundColor={'transparent'}
-                              selectedStartDate={selectedStartDate}
-                              textStyle={{
-                                color: theme.PRIMARY_TEXT_COLOR,
-                                fontFamily: FONT_FAMILY_NETTO_PRO,
-                              }}
-                              width={wp('90%')}
-                              weekdays={[
-                                'SUN',
-                                'MON',
-                                'TUE',
-                                'WED',
-                                'THU',
-                                'FRI',
-                                'SAT',
-                              ]}
-                              previousComponent={
-                                <Image
-                                  source={leftArrowActiveIcon}
-                                  style={{
-                                    width: 28,
-                                    height: 28,
-                                    marginLeft: wp('10%'),
-                                  }}
-                                />
-                              }
-                              dayLabelsWrapper={{
-                                borderTopWidth: 0,
-                                borderBottomWidth: 0,
-                              }}
-                              monthTitleStyle={{
-                                fontFamily: FONT_FAMILY_NETTO_PRO,
-                                fontSize: FONT_SIZE_SMALL,
-                              }}
-                              yearTitleStyle={{
-                                fontFamily: FONT_FAMILY_NETTO_PRO,
-                                fontSize: FONT_SIZE_SMALL,
-                              }}
-                              nextComponent={
-                                <Image
-                                  source={rightArrowActiveIcon}
-                                  style={{
-                                    width: 28,
-                                    height: 28,
-                                    marginRight: wp('10%'),
-                                  }}
-                                />
-                              }
-                            />
-                          </View>
-                        ) : null}
                       </View>
                       <TouchableOpacity
                         style={styles.removeAssetButton}
@@ -679,6 +643,69 @@ export function SrriStatus({navigation, route}) {
                         </Text>
                       </TouchableOpacity>
                     </View>
+                    {showCalender ? (
+                      <View style={styles.calenderContainer}>
+                        <CalendarPicker
+                          onDateChange={date =>
+                            onDateChange(date, section.index, index)
+                          }
+                          selectedDayColor={themeColor}
+                          selectedDayTextColor={
+                            themeColor == theme.RED_MARS
+                              ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
+                              : theme.PRIMARY_TEXT_COLOR
+                          }
+                          todayBackgroundColor={'transparent'}
+                          selectedStartDate={selectedStartDate}
+                          textStyle={{
+                            color: theme.PRIMARY_TEXT_COLOR,
+                            fontFamily: FONT_FAMILY_NETTO_PRO,
+                          }}
+                          width={wp('90%')}
+                          weekdays={[
+                            'SUN',
+                            'MON',
+                            'TUE',
+                            'WED',
+                            'THU',
+                            'FRI',
+                            'SAT',
+                          ]}
+                          previousComponent={
+                            <Image
+                              source={leftArrowActiveIcon}
+                              style={{
+                                width: 28,
+                                height: 28,
+                                marginLeft: wp('10%'),
+                              }}
+                            />
+                          }
+                          dayLabelsWrapper={{
+                            borderTopWidth: 0,
+                            borderBottomWidth: 0,
+                          }}
+                          monthTitleStyle={{
+                            fontFamily: FONT_FAMILY_NETTO_PRO,
+                            fontSize: FONT_SIZE_SMALL,
+                          }}
+                          yearTitleStyle={{
+                            fontFamily: FONT_FAMILY_NETTO_PRO,
+                            fontSize: FONT_SIZE_SMALL,
+                          }}
+                          nextComponent={
+                            <Image
+                              source={rightArrowActiveIcon}
+                              style={{
+                                width: 28,
+                                height: 28,
+                                marginRight: wp('10%'),
+                              }}
+                            />
+                          }
+                        />
+                      </View>
+                    ) : null}
                   </View>
                 </View>
               )}
@@ -697,6 +724,8 @@ export function SrriStatus({navigation, route}) {
                   name: '',
                   value: 0,
                   open: false,
+                  payment: 0,
+                  date: '',
                 });
                 // 4. Put item back into our array (copy)
                 sectionsCopy[section.index].content = contentCopy;
@@ -716,29 +745,12 @@ export function SrriStatus({navigation, route}) {
   const listHeaderComponent = () => {
     return (
       <View>
-        <View style={styles.rawContainer}>
-          <Text style={styles.textLabel}>{t('Goals.Status.netIncome')}</Text>
-          <Text style={styles.textLabel}>
-            {formatAmount(Number(netIncome)) + '€'}
-          </Text>
-        </View>
-
-        <View style={styles.sliderView}>
-          <Slider
-            value={netIncome}
-            onValueChange={sliderPosition => {
-              setNetIncome(sliderPosition);
-            }}
-            minimumValue={0}
-            maximumValue={15000}
-            maximumTrackTintColor={GREY_DARK_EXTRA_1}
-            minimumTrackTintColor={theme.RED_MARS}
-            thumbTintColor={theme.RED_MARS}
-            step={500}
-            trackStyle={{height: 8, borderRadius: 6}}
-            thumbStyle={styles.sliderThumbStyle}
-          />
-        </View>
+        <SliderComponent
+          onSlidingComplete={data => (latestNetIncome = data[0])}
+          minimumValue={0}
+          maximumValue={15000}
+          step={500}
+        />
       </View>
     );
   };
@@ -770,7 +782,7 @@ export function SrriStatus({navigation, route}) {
         onPress={() => {
           navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
             nextScreen: nextScreen,
-            netIncome: netIncome,
+            netIncome: latestNetIncome,
             srriData: sections,
           });
         }}>
@@ -800,7 +812,7 @@ export function SrriStatus({navigation, route}) {
             onPress={() => {
               navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
                 nextScreen: nextScreen,
-                netIncome: netIncome,
+                netIncome: latestNetIncome,
                 srriData: sections,
               });
             }}>

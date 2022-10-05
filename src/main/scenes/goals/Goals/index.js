@@ -27,24 +27,6 @@ import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {goalEnum} from '../util/GoalsCalculationUtil';
 
-// TODO: the below need to be retrieved from storage
-const safeData = {
-  labels: [], // optional, not being used currently
-  data: [0.25],
-};
-const eigentumData = {
-  labels: [], // optional, not being used currently
-  data: [0],
-};
-const renteData = {
-  labels: [], // optional, not being used currently
-  data: [0],
-};
-const additionalGoalData = {
-  labels: [], // optional, not being used currently
-  data: [0],
-};
-
 const resetForDemo = () => {
   // for resetting for demo purpose
   setAsyncStorage('currentSrriStatus', null).then(_ => {
@@ -77,6 +59,7 @@ export function Goals({navigation}) {
   const [pensionRecommendations, setPensionRecommendations] = useState(null);
   const [isLoading, setLoading] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [viewHight, setViewHeight] = useState(250);
   const [changesModalAlertEnabled, setChangesModalAlertEnabled] =
     useState(false);
   const [changesModalAlertNextScreen, setChangesModalAlertNextScreen] =
@@ -113,6 +96,28 @@ export function Goals({navigation}) {
     unloadRecommendations(); // for demo purposes
     // loadRecommendations();
   }, []);
+
+  // TODO: the below need to be retrieved from storage
+  const safeData = {
+    labels: [], // optional, not being used currently
+    data: [0.25],
+    colors: [theme.RED_MARS],
+  };
+  const eigentumData = {
+    labels: [], // optional, not being used currently
+    data: [0],
+    colors: [theme.RED_MARS],
+  };
+  const renteData = {
+    labels: [], // optional, not being used currently
+    data: [0],
+    colors: [theme.RED_MARS],
+  };
+  const additionalGoalData = {
+    labels: [], // optional, not being used currently
+    data: [0],
+    colors: [theme.RED_MARS],
+  };
 
   const secureGoalsData = [
     {
@@ -392,117 +397,87 @@ export function Goals({navigation}) {
         <Text style={[styles.label, styles.fontSmall]}>
           {t('Goals.other')}:
         </Text>
-
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-          <View>
-            <View style={styles.progressBlock}>
-              <View style={styles.progressContainer}>
-                <GoalsProgressChart
-                  onPress={() => onPressIcon()}
-                  data={safeData}
-                />
-              </View>
-
-              <View style={styles.dataContainer}>
-                <View style={[styles.rawView, styles.line]}>
-                  <Text style={styles.labelText}>
-                    {t('Goals.Status.goalEnum.goalAmount')}
-                  </Text>
-                  <Text style={[styles.labelText, styles.primaryTextColor]}>
-                    55,000€
-                  </Text>
-                </View>
-                <View style={[styles.rawView, styles.line]}>
-                  <Text style={styles.labelText}>
-                    {t('Goals.GoalScreen.balance')}
-                  </Text>
-                  <Text style={[styles.labelText, styles.primaryTextColor]}>
-                    0€
-                  </Text>
-                </View>
-                <View style={styles.twoLineContainer}>
-                  <View style={[styles.secondRowContainer, {paddingBottom: 5}]}>
-                    <Text style={[styles.labelText]}>
-                      {t('Goals.MarsLoadingScreen.MonthlyContribution')}
-                    </Text>
-                  </View>
-                  <Text style={[styles.labelText, styles.primaryTextColor]}>
-                    7,500€
-                  </Text>
-                </View>
-              </View>
-            </View>
-          </View>
-
-          <View>
-            <View
-              style={[
-                styles.progressBlock,
-                styles.progressContainer,
-                styles.centerView,
-              ]}>
-              <TouchableOpacity
-                onPress={() =>
-                  navigation.navigate(t('Goals.Screens.AdditionalGoal'))
-                }
-                style={styles.ringView}>
-                <View style={styles.roundView}>
-                  <View style={styles.plusContainer}>
-                    <Text style={styles.plusText}>+</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
       </View>
     );
   };
 
   const renderGoalsItem = ({item, index}) => {
     const isEnd = index === state.additionalGoals.length - 1;
-    return (
-      <View
-        style={[
-          styles.progressBlock,
-          isEnd
-            ? {
-                flex: 0.4,
-              }
-            : {},
-        ]}>
-        <View style={styles.progressContainer}>
-          <GoalsProgressChart onPress={() => onPressIcon()} data={safeData} />
+    if (item && item.type == 'add') {
+      return (
+        <View
+          style={[
+            styles.progressBlock,
+            styles.progressContainer,
+            styles.centerView,
+            {
+              flex: 0.5,
+              height: viewHight,
+            },
+          ]}>
+          <TouchableOpacity
+            onPress={() =>
+              navigation.navigate(t('Goals.Screens.AdditionalGoal'))
+            }
+            style={styles.ringView}>
+            <View style={styles.roundView}>
+              <View style={styles.plusContainer}>
+                <Text style={styles.plusText}>+</Text>
+              </View>
+            </View>
+          </TouchableOpacity>
         </View>
+      );
+    } else {
+      return (
+        <View
+          onLayout={event => {
+            const {x, y, height, width} = event.nativeEvent.layout;
+            setViewHeight(height);
+          }}
+          style={[
+            styles.progressBlock,
+            isEnd
+              ? {
+                  flex: 0.5,
+                }
+              : {},
+          ]}>
+          <View style={styles.progressContainer}>
+            <GoalsProgressChart onPress={() => onPressIcon()} data={safeData} title={item.goalName}/>
+          </View>
 
-        <View style={styles.dataContainer}>
-          <View style={[styles.rawView, styles.line]}>
-            <Text style={styles.labelText}>
-              {t('Goals.Status.goalEnum.goalAmount')}
-            </Text>
-            <Text style={[styles.labelText, styles.primaryTextColor]}>
-              {item.goalAmount}
-            </Text>
-          </View>
-          <View style={[styles.rawView, styles.line]}>
-            <Text style={styles.labelText}>
-              {t('Goals.GoalScreen.balance')}
-            </Text>
-            <Text style={[styles.labelText, styles.primaryTextColor]}>0€</Text>
-          </View>
-          <View style={styles.twoLineContainer}>
-            <View style={[styles.secondRowContainer, {paddingBottom: 5}]}>
-              <Text style={[styles.labelText]}>
-                {t('Goals.MarsLoadingScreen.MonthlyContribution')}
+          <View style={styles.dataContainer}>
+            <View style={[styles.rawView, styles.line]}>
+              <Text style={styles.labelText}>
+                {t('Goals.Status.goalEnum.goalAmount')}
+              </Text>
+              <Text style={[styles.labelText, styles.primaryTextColor]}>
+                {item.goalAmount}
               </Text>
             </View>
-            <Text style={[styles.labelText, styles.primaryTextColor]}>
-              7,500€
-            </Text>
+            <View style={[styles.rawView, styles.line]}>
+              <Text style={styles.labelText}>
+                {t('Goals.GoalScreen.balance')}
+              </Text>
+              <Text style={[styles.labelText, styles.primaryTextColor]}>
+                0€
+              </Text>
+            </View>
+            <View style={styles.twoLineContainer}>
+              <View style={[styles.secondRowContainer, {paddingBottom: 5}]}>
+                <Text style={[styles.labelText]}>
+                  {t('Goals.MarsLoadingScreen.MonthlyContribution')}
+                </Text>
+              </View>
+              <Text style={[styles.labelText, styles.primaryTextColor]}>
+                7,500€
+              </Text>
+            </View>
           </View>
         </View>
-      </View>
-    );
+      );
+    }
   };
 
   const listFooterComponent = () => {
@@ -782,7 +757,7 @@ export function Goals({navigation}) {
           {state.additionalGoals != null && (
             <View style={styles.bottomZieleView}>
               <FlatList
-                data={state.additionalGoals}
+                data={[...state.additionalGoals, {type: 'add'}]}
                 numColumns={2}
                 extraData={state.additionalGoals}
                 contentContainerStyle={{flexGrow: 1}}
