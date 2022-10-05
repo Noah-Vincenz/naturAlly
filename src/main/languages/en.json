@@ -3,7 +3,17 @@
   "Home": {
     "header": "Home",
     "post": "Share with your Network!",
-    "postBTN": "Share"
+    "postBTN": "Share",
+    "Recommended": "Recommended",
+    "Followers": "Followers",
+    "Today": "Today",
+    "NaturAllyAG": "naturAlly AG",
+    "WelcomeText": {
+      "Welcome": "Welcome",
+      "Ally": "Ally",
+      "LongText": "to the naturAlly universe. Learn more about our future together",
+      "Here": "Here"
+    }
   },
   "Finances": {
     "header": "Finances",
@@ -12,7 +22,6 @@
   "Impact": {
     "header": "Has to be added"
   },
- 
   "Goals": {
     "header": "Goals",
     "Screens": {
@@ -88,7 +97,7 @@
     "myOpportunitiesWithProductiveValues": "My Opportunities With PRODUCTIVE VALUES",
     "personalRiskProfile": "Personal Risk Profile",
     "personalSustainabilityProfile": "Personal Sustainability Profile",
-    "distributionRecommendation": "This is a recommendation for the distribution of your monetary values & productive assets. If you wish, we can offer you a coach and detailed wealth planning.", 
+    "distributionRecommendation": "This is a recommendation for the distribution of your monetary values & productive assets. If you wish, we can offer you a coach and detailed wealth planning.",
     "changeRecommendationWarningText": "Attention, you are about to change your recommended securities and determine the distribution of the investments yourself. This is possible but contrary to our recommendation and you may jeopardise your financial security.",
     "changesModalText": "Have your details about your income, assets or liabilities changed?",
     "safeExplanationModalText": "Your safety net. This is about liquid assets that you should have ready in case \"something comes up\". You know: back payment for energy consumption, repair of your e-bike, broken washing machine, annual holiday or skiing trip, or a reward that was simply due.",
@@ -216,12 +225,10 @@
       "existingPensionSavingsContractsHeader": "Existing pension savings contracts:"
     }
   },
-
-  "spinnerBarCard":{
-    "statusText":"Status",
-    "savingContributionText":"Savings\ncontribution"
+  "spinnerBarCard": {
+    "statusText": "Status",
+    "savingContributionText": "Savings\ncontribution"
   },
-
   "Docs": {
     "header": "Has to be added"
   },
@@ -310,7 +317,7 @@
         "s1": "Selection",
         "s2": "Annual result",
         "s3": "Best year",
-        "s4": "Worst year",        
+        "s4": "Worst year",
         "note": "The figures are hypothetical and do not represent the performance of any particular investment."
       },
       "RiskOut": {
@@ -328,7 +335,6 @@
         },
         "successMSG": "Congratulations! You have successfully assessed your risk profile:"
       },
-
       "LowScoreMSG": "A score of less than 3 indicates a very short investment time horizon. For such a short time horizon, a relatively low-risk portfolio of 40% short-term (average maturity of five years or less) bonds or bond funds and 60% cash investments is suggested, as stock investments may be significantly more volatile in the short term."
     },
     "CompleteRisk": {
@@ -574,7 +580,6 @@
       },
       "ESGout": {
         "successMSG": "Congratulations! You successfully calculated your ESG Profile.",
-
         "points": "Points:",
         "rendite": "WOW, impressive! Change is your top priority. With your investments, you ensure the greatest possible impact that you could have with naturAlly. Achieving the 17 UN Sustainable Development Goals (SDGs) is a top priority to you, and you place particular emphasis on the BLI and BLUB sectors. An impressive ESG profile, keep it up! Together we create change!",
         "ausschluss": "Convincing! You make an important contribution to change. You place a high priority on high impact and achieving the 17 UN Sustainable Development Goals. The BLI and BLUB sectors in particularly stand out in your ESG profile according to the survey. Keep up the good work, together we can create change!",
@@ -587,7 +592,6 @@
         "ERFOLG": "SUCCESS",
         "IMPACT": "IMPACT"
       },
-
       "ESGCategories": {
         "Wohlstand & Gesundheit": "Prosperity & Health",
         "Umwelt & Planet": "Environment & Planet",
@@ -600,18 +604,18 @@
         "Verantwortungsbewusstsein": "Sense of responsibility"
       }
     },
-    "CommunityScreenText":{
-      "share_naturAlly":"Share naturAlly",
-      "recommend_naturAlly":"Recommend naturAlly"
+    "CommunityScreenText": {
+      "share_naturAlly": "Share naturAlly",
+      "recommend_naturAlly": "Recommend naturAlly"
     },
-    "CompleteProfile":{
-      "complete_your_profile":"Complete your profile",
-      "education_knowledge_and_experience":"Education, Knowledge & Experience",
-      "education_qualification":"Education Qualification",
-      "professional_experience":"Professional Experience",
-      "experience_with_investment_services":"Experience with investment services",
-      "experience_with_securities_investments":"Experience with securities investments",
-      "knowledge_with_securities_investments":"Knowledge with securities investments",
+    "CompleteProfile": {
+      "complete_your_profile": "Complete your profile",
+      "education_knowledge_and_experience": "Education, Knowledge & Experience",
+      "education_qualification": "Education Qualification",
+      "professional_experience": "Professional Experience",
+      "experience_with_investment_services": "Experience with investment services",
+      "experience_with_securities_investments": "Experience with securities investments",
+      "knowledge_with_securities_investments": "Knowledge with securities investments",
       "Question1": {
         "q": "What is your educational qualification?",
         "a1": "No degree",
@@ -732,29 +736,28 @@
   "Groups": {},
   "Events": {},
   "Copy People": {},
-
   "Login": {
-    "HeadingTextPrimary":"Welcome back!",
-    "HeadingTextSecondry":"Please sign into your account",
+    "HeadingTextPrimary": "Welcome back!",
+    "HeadingTextSecondry": "Please sign into your account",
     "UsernamePlaceholder": "Username",
-    "EmailPlaceholder":"Email",
+    "EmailPlaceholder": "Email",
     "PasswordPlaceholder": "Password",
     "ForgotPassword": "Forgot Password?",
     "SignInBTN": "Sign In",
     "SignUpBTN": "Sign Up",
     "LoginError": "",
-    "BottomLink":"Don't have an account?",
-    "BottomActiveLink":"Sign up"
+    "BottomLink": "Don't have an account?",
+    "BottomActiveLink": "Sign up"
   },
   "Register": {
     "FirstnamePlaceholder": "First Name",
     "LastnamePlaceholder": "Last Name",
-    "EmailPlaceholder":"Email Address",
+    "EmailPlaceholder": "Email Address",
     "PhonePlaceholder": "Phone Number",
     "CreatePasswordPlaceholder": "Create Password",
     "ConfirmPasswordPlaceholder": "Confirm Password",
-    "BottomLink":"Already have an account?",
-    "BottomActiveLink":"Sign in"
+    "BottomLink": "Already have an account?",
+    "BottomActiveLink": "Sign in"
   },
   "ForgotPassword": {
     "h1": "You forgot your password?",
@@ -764,31 +767,29 @@
     "ResetButton": "Reset password now",
     "ViaPhone": "Reset via phone number",
     "ViaEmail": "Reset via email",
-    "NewPassword":"New Password",
-    "ConfirmPassword":"Confirm Password"
+    "NewPassword": "New Password",
+    "ConfirmPassword": "Confirm Password"
   },
-
   "VerificationCode": {
     "HeadingText": "Verification Code",
     "ParagraphText": "We have sent a verification code to your registered email address",
-    "BottomLink":"Not received a code?",
-    "BottomActiveLink":"Resend"
+    "BottomLink": "Not received a code?",
+    "BottomActiveLink": "Resend"
   },
-  "FaceID":{
-    "WelComeHeadingTouchID":"Set up Touch ID",
-    "WelComeHeadingFaceID":"Set up Face ID",
-    "faceIdQue":"We have detected that your device has face identification capabilities. Would you like to enable face id to make future logins faster?",
-    "touchIdQue":"We have detected that your device has touch identification capabilities. Would you like to enable touch id to make future logins faster?"
+  "FaceID": {
+    "WelComeHeadingTouchID": "Set up Touch ID",
+    "WelComeHeadingFaceID": "Set up Face ID",
+    "faceIdQue": "We have detected that your device has face identification capabilities. Would you like to enable face id to make future logins faster?",
+    "touchIdQue": "We have detected that your device has touch identification capabilities. Would you like to enable touch id to make future logins faster?"
   },
   "ColorSelection": {
     "DobPlaceholder": "Date of birth",
     "DobParagraph": "Please enter your date of birth here, the hour of birth of your system.",
     "PostcodePlaceholder": "Postcode",
     "ColorSelectionHeading": "Color selection",
-    "ColorSelectionParagraph":  "Please choose your favourite colour here, which will accompany you on your journey with finAlly and represent the colour of your planet and profile.",
+    "ColorSelectionParagraph": "Please choose your favourite colour here, which will accompany you on your journey with finAlly and represent the colour of your planet and profile.",
     "SubmitBTN": "SUBMIT"
   },
-
   "Preference": {
     "Main": {
       "Search": "search"
@@ -811,7 +812,6 @@
       "EN": "English"
     }
   },
-
   "Header": {
     "ESG Profiling": "ESG Profiling",
     "ESG Profiling Outcome": "Your ESG Profile",
@@ -824,6 +824,17 @@
     "PreferenceProfile": "Profile",
     "PreferenceDesignTest": "Design"
   },
+  "Sun": {
+    "SunHeading": "SUN",
+    "SunWelcomeDescription": "Welcome to naturAlly.app in the naturAlly universe. You will become part of a constantly growing system that provides for more sustainability in the financial sector. Within the naturAlly universe you create your own solar system. While your system grows and shines brighter and brighter, you will learn how to invest your money in a sustainable and future-oriented way. You increase your knowledge of finances and get to know like-minded people. naturAlly will always accompany you as your faithful ally.",
+    "CongratulationsMarsMessage": "Congratulations! You have collected your first 100 naturAlly points (NP)",
+    "SunPopupHeading": "Become a supporter",
+    "SunPopupContent": "At the moment we are supporting UNICEF Europe. Contribute and collect points.",
+    "HomePlaceholder": "What would you like to share?"
+  },
+  "done": "Done",
+  "continue": "Continue",
+  "create": "Fertig",
   "ImpactScreen": {
     "Assess": "Assess",
     "ReAssess": "Reassess",
@@ -842,9 +853,14 @@
     "venusRisk": "Venus - Risk",
     "venusSubText": "For investors who seek current income and stability and are less concerned about growth."
   },
-  "done": "Done",
-  "continue": "Continue",
-  "create": "Create",
   "back": "Back",
-  "ok": "ok"
+  "ok": "ok",
+  "dummyData":{
+    "ALL": "All",
+    "ExplainerVideos": "Explaination videos",
+    "Documentaries": "Documentaries",
+    "PromotionalVideos": "Promotional videos"
+    }
+
+
 }
