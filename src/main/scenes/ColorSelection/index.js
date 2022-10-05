@@ -74,7 +74,6 @@ export const ColorSelection = ({navigation, route}) => {
       return false;
     } else {
       getAsyncStorage('User_data').then(userTokenFromStorage => {
-        console.log(`isBiometrySet: '${isBiometrySet}'`);
         if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
           userTokenFromStorage.profileCompleted = true;
           userTokenFromStorage.dob = selectedDate;

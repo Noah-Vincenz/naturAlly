@@ -80,6 +80,7 @@ export const YELLOW = "#FFF34E";
 export const DARK_GRADIENT1 = "#323539"
 export const DARK_GRADIENT2 = "#262727"
 export const DARK_GRADIENT3 = "#0D0D0D"
+export const BG_BLACK_OPACITY = "#20202080"
 
 // DARK MODE
 export const ORANGE_SUN_DARK = '#FF7035';
@@ -99,3 +100,6 @@ export const YELLOW_SATURN_LIGHT = "#C18D28";
 export const RED_MARS_LIGHT = "#A01641";
 export const BLUE_EARTH_LIGHT = "#0D8AC9";
 export const BLUE_NEPTUNE_LIGHT = "#1A486A";
+
+export const PRIMARY_ORANGE_DARK = '#FF7035';
+export const PRIMARY_ORANGE_LIGHT = '#CA3F00';
