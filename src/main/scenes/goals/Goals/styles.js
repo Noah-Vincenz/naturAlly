@@ -1,10 +1,10 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import {StyleSheet, Dimensions} from 'react-native';
 import {
   FONT_SIZE_HEADING,
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,
 } from 'resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_16,
@@ -181,7 +181,7 @@ export const getStyles = theme =>
       borderTopLeftRadius: 15,
       borderTopRightRadius: 15,
     },
-    centerView: { alignItems: 'center', justifyContent: 'center' },
+    centerView: {alignItems: 'center', justifyContent: 'center', height: 200},
     ringView: {
       height: 60,
       width: 60,
@@ -199,8 +199,8 @@ export const getStyles = theme =>
       justifyContent: 'center',
       alignItems: 'center',
     },
-    plusContainer: { position: 'absolute', bottom: 7 },
-    plusText: { color: theme.PRIMARY_TEXT_COLOR, fontSize: FONT_SIZE_STANDARD },
+    plusContainer: {position: 'absolute', bottom: 7},
+    plusText: {color: theme.PRIMARY_TEXT_COLOR, fontSize: FONT_SIZE_STANDARD},
     primaryTextColor: {
       color: theme.PRIMARY_TEXT_COLOR,
     },
@@ -232,7 +232,7 @@ export const getStyles = theme =>
       justifyContent: 'space-between',
       paddingHorizontal: 5,
       paddingVertical: 5,
-      alignItems: 'center'
+      alignItems: 'center',
     },
     secondRowContainer: {width: '70%', justifyContent: 'flex-start'},
   });

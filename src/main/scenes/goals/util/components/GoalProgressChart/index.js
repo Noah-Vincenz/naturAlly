@@ -22,21 +22,23 @@ export const GoalsProgressChart = ({data, onPress, title}) => {
           backgroundColor: 'red',
           width: Dimensions.get('window').width / 3,
         }}
+        withCustomBarColorFromData={true}
         chartConfig={{
           backgroundColor: 'transparent',
           backgroundGradientFrom: GREY_DARK_EXTRA,
           backgroundGradientTo: GREY_DARK_EXTRA,
           decimalPlaces: 2, // optional, defaults to 2dp
-          color: (opacity = 1) => `rgba(234, 113, 139, ${opacity})`, // dark RED_MARS
+          color: () => theme.BLACK,
           style: {},
         }}
+        hasLegend={false}
         hideLegend={true}
       />
       <Text style={styles.percentageText}>{`${data.data[0] * 100}%`}</Text>
       {title ? (
-        <Text style={styles.textColor}>{`\n${title}`}</Text>
+        <Text style={[styles.textColor, {left: title.length && title.length > 5 ? '38%' : '43%'}]}>{`\n${title}`}</Text>
       ) : (
-        <Text style={[styles.textColor, {left: '42%'}]}>{`\n${t(
+        <Text style={[styles.textColor, {left: '43%'}]}>{`\n${t(
           'Goals.Screens.Safe',
         )}`}</Text>
       )}

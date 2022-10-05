@@ -172,9 +172,12 @@
       "otherMinSrri4": "Other (min SRRI 4)",
       "srriEnum": {
         "monthlyNetIncome": "Monthly Net Income",
-        "liquidAssets": "Liquid Assets (SRRI 1-2)",
-        "plannableAssets": "Plannable Assets (SRRI 3)",
-        "individualAssets": "Individual Assets (SRRI 3-7)"
+        "liquidAssets": "Liquid Assets",
+        "srri_12": "(SRRI 1-2)",
+        "plannableAssets": "Plannable Assets",
+        "srri_2": "(SRRI 3)",
+        "individualAssets": "Individual Assets",
+        "srri_37": "(SRRI 3-7)"
       },
       "otherStatusEnum": {
         "realEstateAssets": "Real Estate Assets",

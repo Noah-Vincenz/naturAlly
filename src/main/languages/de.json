@@ -172,8 +172,11 @@
       "srriEnum": {
         "monthlyNetIncome": "Monatliches Nettoeinkommen",
         "liquidAssets": "Liquide Anlagen (SRRI 1-2)",
+        "srri_12": "(SRRI 1-2)",
         "plannableAssets": "Planbare Anlagen (SRRI 3)",
-        "individualAssets": "Individuelle Anlagen (SRRI 3-7)"
+        "srri_2": "(SRRI 3)",
+        "individualAssets": "Individuelle Anlagen (SRRI 3-7)",
+        "srri_37": "(SRRI 3-7)"
       },
       "otherStatusEnum": {
         "realEstateAssets": "Immobilien Vermögen",

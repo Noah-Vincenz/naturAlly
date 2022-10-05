@@ -164,7 +164,7 @@ export function PropertyRecommendation({ route, navigation }) {
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
       onScroll={handleScroll}>
-      {!isLoading ? (
+      {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
         <View style={styles.mainContainer}>
