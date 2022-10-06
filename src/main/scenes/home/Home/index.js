@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, Image, View, TextInput, TouchableOpacity, ScrollView } from "react-native";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { OpenModalTwoButton } from '../util/GoalsScreenModalAlert';
 import { getStyles } from "./styles";
+import { getUserDetailAction } from "../../../state/home/action-creator";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 
 export const HomeScreen = ({ navigation }) => {
@@ -11,12 +13,41 @@ export const HomeScreen = ({ navigation }) => {
   const { t } = useTranslation();
   const styles = getStyles(theme);
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(true);
+  const dispatch = useDispatch();
 
   const supportModal = () => {
     setOpenModalAlertEnabled(false)
     navigation.getParent()?.setOptions({ tabBarStyle: { display: "flex" } });
     return () => navigation.getParent()?.setOptions({ tabBarStyle: undefined });
   }
+
+  useEffect(() => {
+    dispatch(
+      getUserDetailAction({}, result => {
+        if (result && result.data) {
+          saveUserDetail(result.data)
+        }
+      }),
+    );
+  }, [])
+
+  const saveUserDetail = (data) => {
+    const userData = {
+      first_name: data.firstName,
+      last_name: data.lastName,
+      email: data.email,
+      phoneNo: data.phoneNumber,
+      userId: data._id,
+      dob: data.dob,
+      postCode: data.postCode,
+    };
+    AsyncStorage.setItem('User_data', JSON.stringify(userData), err => {
+      if (err) {
+        console.log(err);
+      }
+    });
+  }
+
   return (
     <View style={styles.SafeArea}>
       <ScrollView>

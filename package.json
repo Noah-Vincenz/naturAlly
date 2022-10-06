@@ -28,7 +28,7 @@
     "react": "17.0.2",
     "react-dom": "latest",
     "react-i18next": "latest",
-    "react-native": "^0.70.1",
+    "react-native": "^0.67.3",
     "react-native-biometrics": "^3.0.1",
     "react-native-calendar-picker": "^6.1.5",
     "react-native-chart-kit": "latest",

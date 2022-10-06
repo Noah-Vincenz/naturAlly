@@ -1,41 +1,45 @@
 import axios from 'axios';
-import { I18nManager, Platform, ToastAndroid } from 'react-native';
-import { baseurl } from '../config/authConfig';
-import { silentLoading, startLoading, stopLoading } from '../state/ui/action-creator';
-import { store } from '../store';
+import {I18nManager, Platform, ToastAndroid} from 'react-native';
+import {baseurl} from '../config/authConfig';
+import {
+  silentLoading,
+  startLoading,
+  stopLoading,
+} from '../state/ui/action-creator';
+import {store} from '../store';
 import {useSelector} from 'react-redux';
-
+import {getAppToken} from './appToken';
 
 class restapi {
   faildRequests = [];
 
   generateTokenRequestFlag = false;
 
-  request = (options) => {
-    const { method, url, headers, params } = options;
+  request = options => {
+    const {method, url, headers, params} = options;
 
     switch (method) {
       case 'get': {
-        return axios.get(url, { headers, timeout: 15000 });
+        return axios.get(url, {headers, timeout: 15000});
       }
 
       case 'post-image': {
         return axios.post(url, params, {
           headers,
           timeout: 15000,
-          transformRequest: (data) => {
+          transformRequest: data => {
             return data;
           },
         });
       }
 
       default: {
-        return axios[method](url, params, { headers, timeout: 15000 });
+        return axios[method](url, params, {headers, timeout: 15000});
       }
     }
   };
 
-  returnMessage = (response) => {
+  returnMessage = response => {
     if (response?.status) {
       switch (response.status) {
         case 498: {
@@ -69,19 +73,19 @@ class restapi {
   };
 
   fetch = async (options = Object) => {
-    const { method, endPoint, extraHeaders, params } = options;
+    const {method, endPoint, extraHeaders, params} = options;
     const isRTL = I18nManager.isRTL;
 
     let url = `${baseurl}${endPoint}`;
     let headers = {
       'Content-Type': 'application/json',
-      language: isRTL ? 'ar' : 'en',
+      language: isRTL ? 'de' : 'en',
       platform: Platform.OS,
     };
     // headers['encoded-auth-fb-token'] = (await getAppCheckToken()) || '';
-    const token = useSelector(state => state.authReducer.userToken);
-    console.log('token', token)
-    headers['encoded-auth-fb-token'] = token;
+    const token = await getAppToken();
+    const discardAPI = ['login', 'register', 'otpVerification', 'resendOtp', 'forgotPassword', 'resetPassword']
+    if (token && !discardAPI.includes(endPoint)) headers['Authorization'] = token;
 
     if (extraHeaders) {
       headers = {
@@ -98,45 +102,46 @@ class restapi {
       store.dispatch(silentLoading());
     }
 
-    // console.log(method, url, params, headers);
+    console.log('==============', method, url, params, headers);
     this.request({
       method,
       url,
       headers,
       params,
     })
-      .then((response) => {
+      .then(response => {
+        console.log('response--in--api-->', response.data);
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
         }
         if (options.success) {
           try {
-            const { data, status } = response;
+            const {data, status} = response;
             // console.log(data);
             options.success(data, status);
           } catch (error) {}
         }
       })
-      .catch(async (error) => {
-        console.log('error', error);
+      .catch(async error => {
+        console.log('error--in--api-->', error)
         const message = this.returnMessage(error?.response);
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
         }
         if (error && error.response && error.response.status === 401) {
-          const { data, status } = error.response;
+          const {data, status} = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 404) {
-          const { data, status } = error.response;
+          const {data, status} = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 452) {
-          const { data, status } = error.response;
+          const {data, status} = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 453) {
-          const { data, status } = error.response;
+          const {data, status} = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 403) {
-          const { data, status } = response;
+          const {data, status} = response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 500) {
           // .. other error
@@ -160,7 +165,14 @@ class restapi {
     });
   };
 
-  POST = (url: String, params: Object, options: Object, extraHeaders: Object) => {
+  POST = (
+    url: String,
+    params: Object,
+    options: Object,
+    extraHeaders: Object,
+  ) => {
+    console.log('url', url);
+    console.log('options', options);
     this.fetch({
       method: 'post',
       endPoint: url,
@@ -170,7 +182,12 @@ class restapi {
     });
   };
 
-  POST_IMAGE = (url: String, params: Object, options: Object, extraHeaders: Object) => {
+  POST_IMAGE = (
+    url: String,
+    params: Object,
+    options: Object,
+    extraHeaders: Object,
+  ) => {
     this.fetch({
       method: 'post-image',
       endPoint: url,
@@ -180,7 +197,12 @@ class restapi {
     });
   };
 
-  PATCH = (url: String, params: Object, options: Object, extraHeaders: Object) => {
+  PATCH = (
+    url: String,
+    params: Object,
+    options: Object,
+    extraHeaders: Object,
+  ) => {
     this.fetch({
       method: 'patch',
       endPoint: url,
@@ -190,7 +212,12 @@ class restapi {
     });
   };
 
-  PUT = (url: String, params: Object, options: Object, extraHeaders: Object) => {
+  PUT = (
+    url: String,
+    params: Object,
+    options: Object,
+    extraHeaders: Object,
+  ) => {
     this.fetch({
       method: 'put',
       endPoint: url,

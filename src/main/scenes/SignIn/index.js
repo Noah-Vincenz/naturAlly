@@ -17,7 +17,11 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast, {DURATION} from 'react-native-easy-toast';
 import {setAsyncStorage} from '../../util/StorageHelper';
-import {restoreUsertoken} from '../../state/auth/action-creator';
+import {
+  login,
+  restoreUsertoken,
+  signInUser,
+} from '../../state/auth/action-creator';
 import {useFocusEffect} from '@react-navigation/native';
 import {
   clearLoginUserData,
@@ -58,61 +62,120 @@ export function SignIn({navigation}) {
       blanktoast.show('Password cannot be empty', 1000);
     } else if (!verifyEmail) {
       blanktoast.show('Enter valid email address', 1000);
-    } else if (password === '') {
-      blanktoast.show('Password cannot be empty', 1000);
-      return false;
     } else {
-      AsyncStorage.getItem('User_data').then(User_data => {
-        if (User_data) {
-          const userData = JSON.parse(User_data);
-          console.log('USER_DATA.email', userData);
-          console.log('email', email);
-          console.log('USER_DATA.password', userData.password);
-          console.log('password', password);
-          // if (userData.email === email && userData.password === password) {
-          signUpData.map(item => {
-            console.log('item', item);
-            if (item.userEmail == email && item.password == password) {
-              const data = {
-                userId: item.userId,
-                userFirstName: item.firstName,
-                userLastName: item.lastName,
-                userEmail: item.userEmail,
-                userPhoneNumber: item.phoneNumber,
-              };
-              try {
-                clearLoginUserData();
-                insertLoginUserData(data);
-                blanktoast.show('Login Success', 1000);
-                userData.loggedIn = true;
-                userData.isBiometrySet = 'No';
+      const loginData = {
+        email: email,
+        password: password,
+      };
+      dispatch(
+        login(loginData, result => {
+          if (result && result.token) {
+            dispatch(signInUser(result.token));
+            setAsyncStorage('token', `Bearer ${result.token}`).then(res =>
+              console.log('res', res),
+            );
+            blanktoast.show('Login Success', 1000);
+            saveDataToLocal(result.user);
+          } else {
+            blanktoast.show(
+              result.message ? result.message : 'Login Failed',
+              1000,
+            );
+          }
+        }),
+      );
+      // AsyncStorage.getItem('User_data').then(User_data => {
+      //   if (User_data) {
+      //     const userData = JSON.parse(User_data);
+      //     console.log('USER_DATA.email', userData);
+      //     console.log('email', email);
+      //     console.log('USER_DATA.password', userData.password);
+      //     console.log('password', password);
+      //     // if (userData.email === email && userData.password === password) {
+      //     signUpData.map(item => {
+      //       console.log('item', item);
+      //       if (item.userEmail == email && item.password == password) {
+      //         const data = {
+      //           userId: item.userId,
+      //           userFirstName: item.firstName,
+      //           userLastName: item.lastName,
+      //           userEmail: item.userEmail,
+      //           userPhoneNumber: item.phoneNumber,
+      //         };
+      //         try {
+      //           clearLoginUserData();
+      //           insertLoginUserData(data);
+      //           blanktoast.show('Login Success', 1000);
+      //           userData.loggedIn = true;
+      //           userData.isBiometrySet = 'No';
 
-                setAsyncStorage('User_data', userData).then(data => {
-                  dispatch(restoreUsertoken(userData));
-                });
-                setTimeout(() => {
-                  if (userData.profileCompleted == false) {
-                    navigation.navigate('Color Selection');
-                  } else {
-                    navigation.navigate('RootNavigator', {
-                      screen: 'Main Tabs',
-                    });
-                  }
-                }, 2000);
-              } catch (error) {
-                console.log('error', error);
-                blanktoast.show('Login Failed', 1000);
-              }
-            }
-          });
-          // } else {
-          //   blanktoast.show('Login Failed', 1000);
-          // }
-        } else {
-          blanktoast.show('No user data present', 1000);
+      //           setAsyncStorage('User_data', userData).then(data => {
+      //             dispatch(restoreUsertoken(userData));
+      //           });
+      //           setTimeout(() => {
+      //              if (userData.profileCompleted == false) {
+      //                navigation.navigate('Color Selection');
+      //              } else {
+      //                navigation.navigate('RootNavigator', {
+      //                  screen: 'Main Tabs',
+      //                });
+      //              }
+      //           }, 2000);
+      //         } catch (error) {
+      //           console.log('error', error);
+      //           blanktoast.show('Login Failed', 1000);
+      //         }
+      //       }
+      //     });
+      //     // } else {
+      //     //   blanktoast.show('Login Failed', 1000);
+      //     // }
+      //   } else {
+      //     blanktoast.show('No user data present', 1000);
+      //   }
+      // });
+    }
+  };
+
+  const saveDataToLocal = user => {
+    const userData = {
+      first_name: user.firstName,
+      last_name: user.lastName,
+      email: user.email,
+      phoneNo: user.phoneNumber,
+      loggedIn: true,
+      profileCompleted: false,
+      isBiometricAgreed: 'No',
+      userId: user._id,
+    };
+    const data = {
+      userId: parseInt(user._id),
+      userFirstName: user.firstName,
+      userLastName: user.lastName,
+      userEmail: user.email,
+      userPhoneNumber: user.phoneNumber,
+    };
+    clearLoginUserData();
+    insertLoginUserData(data);
+    AsyncStorage.getItem('User_data').then(User_data => {
+      AsyncStorage.setItem('User_data', JSON.stringify(userData), err => {
+        if (err) {
+          console.log(err);
         }
       });
-    }
+      if (User_data) {
+        const usersData = JSON.parse(User_data);
+        setTimeout(() => {
+          if (usersData.profileCompleted == false) {
+            navigation.navigate('Color Selection');
+          } else {
+            navigation.navigate('RootNavigator', {
+              screen: 'Main Tabs',
+            });
+          }
+        }, 2000);
+      }
+    });
   };
 
   const messageActiveIcon =

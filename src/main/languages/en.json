@@ -728,6 +728,9 @@
     "NewPassword": "New Password",
     "ConfirmPassword": "Confirm Password"
   },
+  "ResetPassword": {
+    "LabelResetPassword": "Reset Password"
+  },
   "VerificationCode": {
     "HeadingText": "Verification Code",
     "ParagraphText": "We have sent a verification code to your registered email address",
@@ -746,6 +749,14 @@
     "PostcodePlaceholder": "Postcode",
     "ColorSelectionHeading": "Color selection",
     "ColorSelectionParagraph": "Please choose your favourite colour here, which will accompany you on your journey with finAlly and represent the colour of your planet and profile.",
+    "SubmitBTN": "SUBMIT"
+  },
+  "MyFamily": {
+    "MyFamilyLabel": "My Family",
+    "Partner": "Partner",
+    "Dob": "Date of birth",
+    "Children": "Children",
+    "AddAnother": "Add Another",
     "SubmitBTN": "SUBMIT"
   },
   "Preference": {
