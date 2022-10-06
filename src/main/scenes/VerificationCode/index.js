@@ -20,8 +20,12 @@ import {
 } from 'react-native-responsive-screen';
 import {BLACK} from 'resources/styles/colours';
 import {FONT_SIZE_STANDARD_LARGE} from 'resources/styles/typography';
-import {getAsyncStorage} from '../../util/StorageHelper';
-import {restoreUsertoken} from '../../state/auth/action-creator';
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {
+  resendOTP,
+  restoreUsertoken,
+  verifyOTP,
+} from '../../state/auth/action-creator';
 
 export function VerificationCode({navigation, route}) {
   // console.log("route.params.otpppp==>",route.params.otp)
@@ -32,67 +36,82 @@ export function VerificationCode({navigation, route}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
-  const themeColor = useSelector((state) => state.ThemeReducer.color);
-  const states = useSelector(state => state.authReducer)
-    // console.log('state', states);
+  const themeColor = useSelector(state => state.ThemeReducer.color);
+  const states = useSelector(state => state.authReducer);
+  // console.log('state', states);
   const dispatch = useDispatch();
   let blanktoast = useRef(null);
 
   const handleSubmit = () => {
-    // if(otpcode === code){
-    //   navigation.navigate("Color Selection")
-    // }
-    // else
-    // {
-    //   console.log("otpcode",otpcode)
-    //   console.log("code",code)
-    //   blanktoast.show("Invalid Otp", 1000);
-    // }
+    const otpData = {
+      email: route.params.toEmail,
+      otpCode: Number(code),
+    };
+    console.log('otpData', otpData);
+    dispatch(
+      verifyOTP(otpData, result => {
+        if (result && result.token) {
+          blanktoast.show('Otp verified successfully', 1000);
+          setAsyncStorage('token', `Bearer ${result.token}`).then(res => console.log('res', res))
+          // navigation.navigate('Color Selection');
+          bootstrapAsync()
+        } else {
+          blanktoast.show('Invalid Otp', 1000);
+        }
+      }),
+    );
   };
 
   useEffect(() => {
-    console.log('otpcode', otpcode);
     if (route?.params?.forgotPass == true) {
       setForgotPass(true);
     }
   }, [route]);
 
   const handleLinkPress = () => {
-    fetch('http://18.192.197.167:3001/api/send-email', {
-      headers: {
-        'Content-type': 'application/json',
-      },
-      method: 'POST',
-      body: JSON.stringify({
-        toEmail: route.params.toEmail,
-      }),
-    })
-      .then(response => response.json())
-      .then(response2 => {
-        console.log('asdasdsa');
-        var msgstr = response2.msg.split(' ');
-        if (response2.data) {
-          setOtpCode(msgstr[5]);
-          bootstrapAsync();
+    const otpData = {
+      email: route.params.toEmail,
+    };
+    dispatch(
+      resendOTP(otpData, result => {
+        if (result && result.message) {
+          blanktoast.show(result.message.toString(), 1000);
         }
-      });
+      }),
+    );
+    // fetch('http://18.192.197.167:3001/api/send-email', {
+    //   headers: {
+    //     'Content-type': 'application/json',
+    //   },
+    //   method: 'POST',
+    //   body: JSON.stringify({
+    //     toEmail: route.params.toEmail,
+    //   }),
+    // })
+    //   .then(response => response.json())
+    //   .then(response2 => {
+    //     console.log('asdasdsa');
+    //     var msgstr = response2.msg.split(' ');
+    //     if (response2.data) {
+    //       setOtpCode(msgstr[5]);
+    //       bootstrapAsync();
+    //     }
+    //   });
   };
   const bootstrapAsync = async () => {
     console.log('qwer');
     if (forgotPass) {
       console.log('here');
-      navigation.navigate("New Password")
-    }
-    else {
-      getAsyncStorage('User_data')
-        .then((userTokenFromStorage) => {
-          console.log('/////',userTokenFromStorage);
-          if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-            dispatch(restoreUsertoken(userTokenFromStorage));
-            // navigation.navigate("Color Selection")
-            navigation.navigate("Face Id")
-          }
-        });
+      navigation.navigate('New Password');
+    } else {
+      getAsyncStorage('User_data').then(userTokenFromStorage => {
+        console.log('/////', userTokenFromStorage);
+        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+          dispatch(restoreUsertoken(userTokenFromStorage));
+          // navigation.navigate("Color Selection")
+          navigation.navigate('Face Id');
+        }
+      });
     }
   };
   return (
@@ -151,7 +170,7 @@ export function VerificationCode({navigation, route}) {
                   // navigation.navigate("Color Selection")
                 } else {
                   if (codedata.length == 4) {
-                    blanktoast.show('Invalid Otp', 1000);
+                    // blanktoast.show('Invalid Otp', 1000);
                   }
                 }
               }}
