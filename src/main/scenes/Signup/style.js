@@ -96,7 +96,7 @@ export const getStyles = (theme, themeColor, newWidth) =>
       paddingBottom: Platform.OS === 'ios' ? 3 : 5
     },
     countrySelected: {
-      borderBottomColor: theme.ORANGE,
+      borderBottomColor: themeColor,
       borderBottomWidth: 0.6
     },
     countryNotSelected: {

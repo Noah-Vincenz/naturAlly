@@ -43,14 +43,16 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
         .then((currentSrriStatusFromStorage) => {
             return getAsyncStorage('currentOtherStatusAssets')
             .then((currentOtherStatusAssetsFromStorage) => {
-                return getAsyncStorage('dateOfBirth')
-                .then((dateOfBirthFromStorage) => {
-                    console.debug(`dateOfBirthFromStorage: ${dateOfBirthFromStorage}`);
+                return getAsyncStorage('User_data')
+                .then((data) => {
+                    console.debug(`dateOfBirthFromStorage: ${data.dob}`);
                     return getAsyncStorage('additionalGoals')
                     .then((additionalGoalsFromStorage) => {
+                        if(data.dob) {
                         // prepare calculations
                         console.debug(`Preparing calculations`);
-                        const [day, month, year] = dateOfBirthFromStorage.split('/');
+                        const [day, month, year] = data.dob.split('/');
+                        console.log('day', day, month, year)
                         const dobAsDate = new Date(Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(day)));
                         console.debug(`Transformed user DOB ${dobAsDate}`);
                         const goalDateProperty = calculateGoalDate(dobAsDate, 45); 
@@ -184,6 +186,7 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
                                 });
                             });
                         });
+                        }
                     });
                 }); 
             });

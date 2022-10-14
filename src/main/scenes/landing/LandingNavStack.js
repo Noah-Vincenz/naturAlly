@@ -15,6 +15,7 @@ import {NewPasswordScreen} from '../NewPassWord';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import {useSelector} from 'react-redux';
 import {FaceIdTouchId} from '../faceIdTouchId';
+import MyFamily from '../MyFamily';
 
 const LandingStack = createStackNavigator();
 
@@ -120,21 +121,38 @@ export const LandingNavStack = ({navigation}) => {
           />
         </>
       ) : (
-        <LandingStack.Screen
-          name="Color Selection"
-          component={ColorSelection}
-          options={{
-            title: 'naturAlly',
-            headerLeft: LeftHeaderIcon,
-            headerTitleAlign: 'center',
-            headerStyle: {
-              shadowColor: 'transparent',
-            },
-            headerTitleStyle: {
-              fontFamily: FONT_FAMILY_NETTO_PRO,
-            },
-          }}
-        />
+        <>
+          <LandingStack.Screen
+            name="Color Selection"
+            component={ColorSelection}
+            options={{
+              title: 'naturAlly',
+              headerLeft: LeftHeaderIcon,
+              headerTitleAlign: 'center',
+              headerStyle: {
+                shadowColor: 'transparent',
+              },
+              headerTitleStyle: {
+                fontFamily: FONT_FAMILY_NETTO_PRO,
+              },
+            }}
+          />
+          <LandingStack.Screen
+            name="My Family"
+            component={MyFamily}
+            options={{
+              title: 'naturAlly',
+              headerLeft: LeftHeaderIcon,
+              headerTitleAlign: 'center',
+              headerStyle: {
+                shadowColor: 'transparent',
+              },
+              headerTitleStyle: {
+                fontFamily: FONT_FAMILY_NETTO_PRO,
+              },
+            }}
+          />
+        </>
       )}
     </LandingStack.Navigator>
   );
