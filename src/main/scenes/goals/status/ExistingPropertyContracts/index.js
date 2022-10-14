@@ -1,27 +1,33 @@
-import React, { useState } from 'react';
-import { Text, View, TouchableOpacity } from 'react-native';
-import { useSelector } from 'react-redux';
-import { getStyles } from "./styles";
-import { useTranslation } from 'react-i18next';
-import { RadioButtonWithText } from '../../../../model/RadioButtons';
-import { reCalculateGoalSuggestions } from '../../util/GoalsCalculationUtil';
+import React, {useState} from 'react';
+import {Text, View, TouchableOpacity} from 'react-native';
+import {useSelector} from 'react-redux';
+import {getStyles} from './styles';
+import {useTranslation} from 'react-i18next';
+import {RadioButtonWithText} from '../../../../model/RadioButtons';
+import {reCalculateGoalSuggestions} from '../../util/GoalsCalculationUtil';
 
-export function ExistingPropertyContracts({ navigation, route }) {
-  const { t } = useTranslation();
-  const theme = useSelector((state) => state.ThemeReducer.theme)
-  const styles = getStyles(theme)
-  const { nextScreen, showExistingPensionContractsScreen } = route.params;
+export function ExistingPropertyContracts({navigation, route}) {
+  const {t} = useTranslation();
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  const {nextScreen, showExistingPensionContractsScreen} = route.params;
   const [moveIntoNaturAlly, setMoveIntoNaturAlly] = useState(true);
   const [howToContinueList, setHowToContinueList] = useState([
-    { id: 1, name: t("Goals.ExistingContracts.moveIntoNaturAllySolution"), selected: true },
-    { id: 2, name: t("Goals.ExistingContracts.continueAsBefore"), selected: false }
+    {
+      id: 1,
+      name: t('Goals.ExistingContracts.moveIntoNaturAllySolution'),
+      selected: true,
+    },
+    {
+      id: 2,
+      name: t('Goals.ExistingContracts.continueAsBefore'),
+      selected: false,
+    },
   ]);
 
-  const onRadioBtnClick = (item) => {
-    let updatedState = howToContinueList.map((it) =>
-      it.id === item.id
-        ? { ...it, selected: true }
-        : { ...it, selected: false }
+  const onRadioBtnClick = item => {
+    let updatedState = howToContinueList.map(it =>
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     setHowToContinueList(updatedState);
     if (item.id === 1) {
@@ -31,47 +37,54 @@ export function ExistingPropertyContracts({ navigation, route }) {
     }
   };
 
-  const executeNavigation = (propertyAssetsAreBeingMoved) => {
+  const executeNavigation = propertyAssetsAreBeingMoved => {
     if (showExistingPensionContractsScreen) {
-      navigation.navigate(t("Goals.Screens.ExistingPensionContracts"), {
+      navigation.navigate(t('Goals.Screens.ExistingPensionContracts'), {
         nextScreen: nextScreen,
-        propertyAssetsAreBeingMoved: propertyAssetsAreBeingMoved
+        propertyAssetsAreBeingMoved: propertyAssetsAreBeingMoved,
       });
     } else {
-      navigation.navigate(nextScreen, {
-      });
+      navigation.navigate(nextScreen, {});
     }
-  }
+  };
 
   return (
     <View style={styles.mainContainer}>
       <View style={styles.explanationTextView}>
-        <Text style={styles.explanationText}>{t("Goals.ExistingContracts.existingPropertySavingsExplanationText")}</Text>
+        <Text style={styles.explanationText}>
+          {t('Goals.ExistingContracts.existingPropertySavingsExplanationText')}
+        </Text>
       </View>
-      <Text style>{t("Goals.ExistingContracts.existingPropertySavingsContractsHeader")}</Text>
-      {howToContinueList.map((item) => (
-        <RadioButtonWithText
+      <Text style={[styles.explanationText, styles.fontSize16]}>
+        {t('Goals.ExistingContracts.existingPropertySavingsContractsHeader')}
+      </Text>
+      <View style={styles.block}>
+        {howToContinueList.map(item => (
+          <RadioButtonWithText
             onPress={() => onRadioBtnClick(item)}
             selected={item.selected}
-            key={item.id}
-        >
-        {item.name}
-        </RadioButtonWithText>
-      ))}
-      <TouchableOpacity style={styles.addAssetButton} onPress={() => {
-        if (moveIntoNaturAlly === true) {
-          console.debug('Moving existing property savings into naturAlly');
-          executeNavigation(true);
-        } else {
-          // update goals calculation with existing property assets set to 0
-          console.debug('NOT moving existing property savings into naturAlly - recalculating goals with existing property assets set to 0');
-          return reCalculateGoalSuggestions(t, 0, null)
-          .then(_ => {
-            executeNavigation(false);
-          });
-        }
-      }}>
-        <Text style={styles.addAssetButtonText}>{t("done")}</Text>
+            key={item.id}>
+            {item.name}
+          </RadioButtonWithText>
+        ))}
+      </View>
+      <TouchableOpacity
+        style={styles.buttonView}
+        onPress={() => {
+          if (moveIntoNaturAlly === true) {
+            console.debug('Moving existing property savings into naturAlly');
+            executeNavigation(true);
+          } else {
+            // update goals calculation with existing property assets set to 0
+            console.debug(
+              'NOT moving existing property savings into naturAlly - recalculating goals with existing property assets set to 0',
+            );
+            return reCalculateGoalSuggestions(t, 0, null).then(_ => {
+              executeNavigation(false);
+            });
+          }
+        }}>
+        <Text style={styles.addAssetButtonText}>{t('done').toUpperCase()}</Text>
       </TouchableOpacity>
     </View>
   );

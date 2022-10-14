@@ -1,112 +1,144 @@
-import { StyleSheet, Dimensions } from "react-native";
-import { FONT_SIZE_HEADING, FONT_SIZE_STANDARD_SMALL, FONT_SIZE_SMALL } from 'resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+import {StyleSheet, Dimensions, Platform} from 'react-native';
+import {
+  FONT_SIZE_HEADING,
+  FONT_SIZE_STANDARD_SMALL,
+  FONT_SIZE_SMALL,
+} from 'resources/styles/typography';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import {
+  FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_SMALL_16,
+} from '../../../../resources/styles/typography';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import {
+  GREY_DARK_EXTRA,
+  GREY_DARK_EXTRA_1,
+  GREY_EXTRA_DARK_1,
+} from '../../../../resources/styles/colours';
 
-export const getStyles = (theme) => StyleSheet.create({
+export const getStyles = (theme, themeColor) =>
+  StyleSheet.create({
     activityIndicator: {
-      marginTop: '5%'
+      marginTop: '5%',
     },
     container: {
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
+      flexGrow: 1,
+      // alignItems: 'center',
+      // justifyContent: 'center',
     },
     mainContainer: {
       width: '100%',
       height: '100%',
-      paddingVertical: '1%'
+      paddingVertical: '1%',
     },
     mainView: {
       height: '90%',
     },
     accordion: {
-      width: '100%'
+      width: '100%',
+      marginVertical: hp('1%'),
     },
     sectionHeader: {
-      padding: '1%',
+      padding: '4%',
       flexDirection: 'row',
-      marginTop: '0.5%',
-      borderColor: theme.PRIMARY_BORDER_COLOR,
-      borderWidth: 0.5,
-      borderBottomWidth: 0
+      backgroundColor: GREY_DARK_EXTRA_1,
+      marginVertical: hp('0.5%'),
+      alignItems: 'center',
+      // borderWidth: 0.5,
+      // borderBottomWidth: 5,
     },
     sectionHeaderTitleText: {
       color: theme.PRIMARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      marginBottom: 5,
+    },
+    greyTextColor: {
+      color: theme.SECONDARY_TEXT_COLOR,
     },
     sectionHeaderAmountText: {
-      fontSize: FONT_SIZE_STANDARD_SMALL,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
       color: theme.RED_MARS,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     sectionHeaderIcon: {
       alignSelf: 'center',
       position: 'absolute',
-      right: 1,
+      right: 10,
     },
-    sectionContent: {
-    },
-    statusView: {
-    },
+    sectionContent: {},
+    statusView: {},
     selectedLabelStyle: {
-      color: theme.SECONDARY_TEXT_COLOR, 
-      backgroundColor: 'transparent'
+      color: theme.SECONDARY_TEXT_COLOR,
+      backgroundColor: 'transparent',
     },
     explanationTextView: {
-      paddingHorizontal: '1%',
-      borderColor: theme.PRIMARY_BORDER_COLOR,
-      borderLeftWidth: 0.5,
-      borderRightWidth: 0.5
+      paddingHorizontal: wp('4%'),
+      // borderColor: theme.PRIMARY_BORDER_COLOR,
+      // borderLeftWidth: 0.5,
+      // borderRightWidth: 0.5,
     },
     explanationText: {
       textAlign: 'justify',
       color: theme.SECONDARY_TEXT_COLOR,
-      fontSize: FONT_SIZE_SMALL,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
       paddingBottom: '1%',
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      opacity: 0.6,
     },
     textHeader: {
       fontSize: FONT_SIZE_STANDARD_SMALL,
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     sliderView: {
-      borderColor: theme.PRIMARY_BACKGROUND_COLOR,
-      borderLeftWidth: 0.5,
-      borderRightWidth: 0.5,
+      marginVertical: hp('1%'),
       width: '90%',
-      alignSelf: 'center'
+      alignSelf: 'center',
     },
     sliderStyle: {
       alignSelf: 'center',
-      width: '80%'
+      width: '80%',
     },
     sliderFooterText: {
       fontSize: FONT_SIZE_STANDARD_SMALL,
       color: theme.RED_MARS,
       marginTop: '1%',
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     sliderThumbStyle: {
       borderRadius: 100,
-      width: Dimensions.get("window").height / 30,
-      height: Dimensions.get("window").height / 30,
+      width: Dimensions.get('window').height / 40,
+      height: Dimensions.get('window').height / 40,
+      borderColor: theme.WHITE,
+      borderWidth: 3,
     },
     statusViewIncome: {
       flex: 1,
       width: '100%',
-      justifyContent: 'center'
+      justifyContent: 'center',
     },
-    assetView: {
+    assetView: {marginVertical: hp('1%'), width: '95%', alignSelf: 'center'},
+    textLabel: {
+      color: theme.PRIMARY_TEXT_COLOR,
+      opacity: 0.6,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     assetTitleTextInputView: {
       flex: 2.2,
-      marginVertical: '4%',
-      marginRight: '1%',
-      fontSize: FONT_SIZE_STANDARD_SMALL,
-      color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      borderBottomWidth: 1,
+      borderBottomColor: theme.RED_MARS,
+      marginVertical: '3%',
+      // marginRight: '1%',
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      color: theme.RED_MARS,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
+    rowColum: {flex: 0.5, margin: 5, marginHorizontal: 10},
     assetValueTextInputView: {
       flex: 1,
       backgroundColor: theme.TERTIARY_TEXT_COLOR,
@@ -116,28 +148,34 @@ export const getStyles = (theme) => StyleSheet.create({
       marginTop: '1.5%',
       marginBottom: '1%',
       color: theme.RED_MARS,
-      height: Dimensions.get("window").height / 20
+      height: Dimensions.get('window').height / 20,
     },
     addAssetButton: {
-      width: '100%',
-      backgroundColor: theme.TERTIARY_TEXT_COLOR,
-      padding: '3%'
+      width: '92%',
+      backgroundColor: theme.RED_MARS,
+      padding: '3%',
+      alignItems: 'center',
+      justifyContent: 'center',
+      alignSelf: 'center',
+      borderRadius: 10,
+      marginVertical: hp('1%'),
     },
     addAssetButtonText: {
       alignSelf: 'center',
       fontSize: FONT_SIZE_SMALL,
-      color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      textTransform: 'uppercase',
     },
     assetBodyView: {
-      borderColor: theme.SECONDARY_TEXT_COLOR,
+      borderColor: GREY_EXTRA_DARK_1,
       marginHorizontal: '1%',
-      paddingHorizontal: '1%',
-      borderBottomLeftRadius: 5,
-      borderBottomRightRadius: 5,
+      // paddingHorizontal: '1%',
+      borderBottomLeftRadius: 10,
+      borderBottomRightRadius: 10,
       borderWidth: 1,
       borderTopWidth: 0,
-      height: Dimensions.get("window").height / 8,
+      // height: Dimensions.get('window').height / 8,
       marginBottom: '1%',
     },
     assetContentView: {
@@ -145,32 +183,35 @@ export const getStyles = (theme) => StyleSheet.create({
     },
     removeAssetButton: {
       backgroundColor: theme.TERTIARY_TEXT_COLOR,
-      alignSelf: 'center',
-      marginTop: '1%',
-      padding: '2%',
-      borderRadius: 10
+      // alignSelf: 'center',
+      // marginTop: '1%',
+      paddingVertical: '2%',
+      borderBottomLeftRadius: 10,
+      borderBottomRightRadius: 10,
+      // borderRadius: 10,
     },
     removeAssetButtonText: {
       textAlign: 'center',
       fontSize: FONT_SIZE_SMALL,
-      color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      textTransform: 'uppercase',
     },
     dropDownPickerView: {
       zIndex: 10,
     },
     dropDownStyle: {
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
-      borderColor: theme.SECONDARY_TEXT_COLOR,
+      backgroundColor: GREY_DARK_EXTRA,
+      borderColor: GREY_EXTRA_DARK_1,
       borderWidth: 1,
       borderBottomLeftRadius: 0,
-      borderBottomRightRadius: 0
+      borderBottomRightRadius: 0,
     },
     dropDownDropDownStyle: {
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+      backgroundColor: GREY_DARK_EXTRA,
       borderWidth: 0,
       borderRadius: 0,
-      alignSelf: 'center'
+      alignSelf: 'center',
     },
     dropDownContainerStyle: {
       paddingHorizontal: '1%',
@@ -178,32 +219,86 @@ export const getStyles = (theme) => StyleSheet.create({
     },
     dropDownItem: {
       justifyContent: 'flex-start',
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+      backgroundColor: GREY_DARK_EXTRA,
       borderColor: theme.PRIMARY_BORDER_COLOR,
       borderBottomWidth: 0.5,
     },
     selectedDropDownItemText: {
       fontSize: FONT_SIZE_SMALL,
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+      backgroundColor: GREY_DARK_EXTRA,
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     unselectedDropDownItemText: {
       fontSize: FONT_SIZE_SMALL,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     continueButton: {
       alignSelf: 'center',
-      marginVertical: '8%',
+      marginVertical: '4%',
       width: '60%',
       borderRadius: 10,
-      backgroundColor: theme.RED_MARS
+      backgroundColor: theme.RED_MARS,
     },
     continueButtonText: {
-      paddingVertical: '2%',
+      paddingVertical: '4%',
       textAlign: 'center',
-      color: theme.PRIMARY_BACKGROUND_COLOR,
-      fontSize: FONT_SIZE_HEADING,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_STANDARD_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    textLabel: {
+      fontSize: FONT_SIZE_SMALL_16,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    rawContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginHorizontal: wp('2%'),
+    },
+    marginContainer: {
+      marginHorizontal: wp('2%'),
+    },
+    calenderContainer: {
+      width: wp('92%'),
+      paddingBottom: 10,
+      paddingTop: 10,
+      alignSelf: 'center',
+      backgroundColor: GREY_EXTRA_DARK_1,
+      borderWidth: 2,
+      //borderColor:theme.PRIMARY_BORDER_COLOR
+    },
+    calenderInputContainer1: {
+      borderBottomWidth: 0.6,
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingRight: wp('2%'),
+      height: Platform.OS === 'ios' ? hp('3%') : hp('5%'),
+    },
+    calenderInputContainer: {
+      width: wp('90%'),
+      alignSelf: 'center',
+      marginTop: hp('4%'),
+    },
+    inputStyle: {
+      borderBottomWidth: 0.6,
+      borderColor: theme.themeColor,
+      color: themeColor,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      paddingRight: wp('20%'),
+      // paddingLeft:Platform.OS === 'ios' ? wp('1%'): 0,
+      paddingBottom: Platform.OS === 'ios' ? 5 : 3,
+    },
+    inputParagraphContainer: {
+      width: wp('90%'),
+      alignSelf: 'center',
+      marginTop: hp('1%'),
+    },
+    inputParagraphText: {
+      color: theme.SECONDARY_TEXT_COLOR,
+      opacity: 0.6,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
   });

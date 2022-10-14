@@ -1,0 +1,467 @@
+import {
+  View,
+  Text,
+  SafeAreaView,
+  FlatList,
+  Image,
+  Platform,
+  TouchableOpacity,
+} from 'react-native';
+import React, {useState} from 'react';
+import {getStyles} from './style';
+import {useDispatch, useSelector} from 'react-redux';
+import {
+  FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_SMALL,
+} from '../../resources/styles/typography';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import Button from '../components/Button';
+import {useTranslation} from 'react-i18next';
+import Inputfield from '../components/Inputfield';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import moment from 'moment';
+import CalendarPicker from 'react-native-calendar-picker';
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {updateUser} from '../../state/auth/action-creator';
+import {myFamilyProfileDetailsAction} from '../../state/home/action-creator';
+import Toast from 'react-native-toast-message';
+
+// let setIndex;
+let setParentIndex = 0;
+export default function MyFamily({navigation, route}) {
+  // const {navigationData} = route.params
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const themeColor = useSelector(state => state.ThemeReducer.color);
+  const styles = getStyles(theme, themeColor);
+  const [partner, setPartner] = useState('');
+  const [setIndex, setNewIndex] = useState();
+  const [partnerDob, setPartnerDob] = useState('');
+  const [children, setChildren] = useState('');
+  const [childrenDob, setChildrenDob] = useState('');
+  const {t} = useTranslation();
+  const data = {
+    partnerData: {partnerName: '', dateOfBirth: ''},
+    childrens: [{childName: '', dateOfBirth: ''}],
+  };
+  const [familyData, setFamilyData] = useState(data);
+
+  const [selectedStartDate, setSelectedStartDate] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(null);
+  // const [showCalender, setShowCalender] = useState(false);
+  const [dateTextColor, setDateTextColor] = useState(false);
+  const [iconColor, setIconColor] = useState(false);
+
+  const [selectedChildStartDate, setSelectedChildStartDate] = useState(null);
+  const [selectedChildDate, setSelectedChildDate] = useState(null);
+  const [showChildCalender, setShowChildCalender] = useState(false);
+  const [dateChildTextColor, setDateChildTextColor] = useState(false);
+  const [iconChildColor, setChildIconColor] = useState(false);
+  const dispatch = useDispatch();
+
+  const handleSubmit = () => {
+    const params = {
+      myFamily: familyData,
+    };
+    dispatch(
+      myFamilyProfileDetailsAction(params, result => {
+        Toast.show({
+          type: 'customToast',
+          text1: result.message
+            ? result.message.toString()
+            : 'Something Went wrong',
+        });
+        if (result.type !== 'error') {
+          updateUserData();
+        }
+      }),
+    );
+  };
+
+  const updateUserData = () => {
+    getAsyncStorage('User_data').then(userTokenFromStorage => {
+      if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+        userTokenFromStorage.profileCompleted = true;
+        setAsyncStorage('User_data', userTokenFromStorage).then(data => {
+          dispatch(updateUser(userTokenFromStorage));
+        });
+      }
+    });
+  };
+
+  const listHeaderComponent = () => {
+    return (
+      <View>
+        <Text style={styles.colorSelectionText}>
+          {t('MyFamily.MyFamilyLabel')}
+        </Text>
+      </View>
+    );
+  };
+
+  const handlePressCalender = () => {
+    setShowChildCalender(true);
+    setDateTextColor(true);
+    setIconColor(true);
+    setDateChildTextColor(false);
+    setChildIconColor(false);
+  };
+
+  const onDateChildChange = date => {
+    const formattedDate = moment(date).format('DD/MM/YYYY');
+    let tempData = {...familyData};
+
+    if (dateTextColor) {
+      tempData.partnerData.dateOfBirth = formattedDate;
+      setFamilyData(tempData);
+    } else {
+      console.log({date, setIndex});
+
+      let itemCopy = {
+        ...tempData.childrens[setIndex],
+      };
+      itemCopy.dateOfBirth = formattedDate;
+      tempData.childrens[setIndex] = itemCopy;
+    }
+    setFamilyData(tempData);
+    setSelectedChildDate(formattedDate);
+    setSelectedChildStartDate(date);
+    setShowChildCalender(false);
+  };
+
+  const handleChildPressCalender = index => {
+    console.log('index', index);
+    setNewIndex(index);
+    setShowChildCalender(true);
+    setDateChildTextColor(true);
+    setChildIconColor(true);
+    setDateTextColor(false);
+    setIconColor(false);
+  };
+
+  const setPartnerName = (val, index) => {
+    console.log({val, index});
+    let tempData = {...familyData};
+    tempData.partnerData.partnerName = val;
+    setFamilyData(tempData);
+  };
+
+  const renderItem = ({item, index}) => {
+    return (
+      <View>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <Inputfield
+            style={styles.inputStyle}
+            value={partner}
+            onChangeText={val => {
+              setPartnerName(val, index);
+            }}
+            labelText={t('MyFamily.Partner')}
+            autoCapitalize="none"
+          />
+          <View>
+            <View
+              style={[
+                styles.calenderInputContainer,
+                {marginTop: selectedDate ? hp('1.5%') : hp('3%')},
+              ]}>
+              {selectedDate && (
+                <Text style={styles.inputParagraphText}>
+                  {t('ColorSelection.DobPlaceholder')}
+                </Text>
+              )}
+              <TouchableOpacity
+                onPress={handlePressCalender}
+                style={[
+                  styles.calenderInputContainer1,
+                  dateTextColor
+                    ? {borderColor: themeColor}
+                    : {borderColor: theme.PRIMARY_BORDER_COLOR},
+                ]}>
+                <View style={{justifyContent: 'center'}}>
+                  <Text
+                    style={{
+                      color: dateTextColor
+                        ? themeColor
+                        : theme.PRIMARY_BORDER_COLOR,
+                      fontFamily: FONT_FAMILY_NETTO_PRO,
+                      fontSize: FONT_SIZE_EXTRA_SMALL,
+                    }}>
+                    {familyData.partnerData.dateOfBirth
+                      ? familyData.partnerData.dateOfBirth
+                      : t('ColorSelection.DobPlaceholder')}
+                  </Text>
+                </View>
+                <View
+                  style={{
+                    justifyContent: 'center',
+                    paddingBottom: Platform.OS === 'ios' ? hp('0.5%') : 0,
+                  }}>
+                  <Image
+                    source={
+                      iconColor
+                        ? dateActiveIcon
+                        : require('resources/img/date-inactive.png')
+                    }
+                    style={{
+                      width: wp('6%'),
+                      height: wp('6%'),
+                    }}
+                  />
+                </View>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+
+        <FlatList
+          data={familyData.childrens}
+          keyExtractor={(item, index) => `list-item-${index}`}
+          renderItem={renderChildren}
+        />
+      </View>
+    );
+  };
+
+  const openChildCalendar = () => {
+    if (showChildCalender) {
+      return (
+        <View style={styles.calenderContainer}>
+          <CalendarPicker
+            onDateChange={date => onDateChildChange(date)}
+            selectedDayColor={themeColor}
+            selectedDayTextColor={
+              themeColor == theme.YELLOW_VENUS
+                ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
+                : theme.PRIMARY_TEXT_COLOR
+            }
+            todayBackgroundColor={'transparent'}
+            selectedStartDate={selectedChildStartDate}
+            textStyle={{
+              color: theme.PRIMARY_TEXT_COLOR,
+              fontFamily: FONT_FAMILY_NETTO_PRO,
+            }}
+            width={wp('90%')}
+            weekdays={['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']}
+            previousComponent={
+              <Image
+                source={leftArrowActiveIcon}
+                style={{
+                  width: 28,
+                  height: 28,
+                  marginLeft: wp('10%'),
+                }}
+              />
+            }
+            dayLabelsWrapper={{
+              borderTopWidth: 0,
+              borderBottomWidth: 0,
+            }}
+            monthTitleStyle={{
+              fontFamily: FONT_FAMILY_NETTO_PRO,
+              fontSize: FONT_SIZE_SMALL,
+            }}
+            yearTitleStyle={{
+              fontFamily: FONT_FAMILY_NETTO_PRO,
+              fontSize: FONT_SIZE_SMALL,
+            }}
+            nextComponent={
+              <Image
+                source={rightArrowActiveIcon}
+                style={{
+                  width: 28,
+                  height: 28,
+                  marginRight: wp('10%'),
+                }}
+              />
+            }
+          />
+        </View>
+      );
+    } else {
+      return null;
+    }
+  };
+
+  const setInputValue = (val, index) => {
+    let tempData = {...familyData};
+    let itemCopy = {
+      ...tempData.childrens[index],
+    };
+    itemCopy.childName = val;
+    tempData.childrens[index] = itemCopy;
+    setFamilyData(tempData);
+  };
+
+  const renderChildren = ({item, index}) => {
+    return (
+      <View>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <Inputfield
+            style={styles.inputStyle}
+            value={item.childName}
+            onChangeText={val => {
+              setInputValue(val, index);
+            }}
+            labelText={t('MyFamily.Children')}
+            autoCapitalize="none"
+          />
+          <View>
+            <View
+              style={[
+                styles.calenderInputContainer,
+                {
+                  marginTop:
+                    index == setIndex && selectedChildDate
+                      ? hp('1%')
+                      : hp('3%'),
+                },
+              ]}>
+              {index == setIndex && selectedChildDate && (
+                <Text style={styles.inputParagraphText}>
+                  {t('ColorSelection.DobPlaceholder')}
+                </Text>
+              )}
+              <TouchableOpacity
+                onPress={() => handleChildPressCalender(index)}
+                style={[
+                  styles.calenderInputContainer1,
+                  index == setIndex && dateChildTextColor
+                    ? {borderColor: themeColor}
+                    : {borderColor: theme.PRIMARY_BORDER_COLOR},
+                ]}>
+                <View style={{justifyContent: 'center'}}>
+                  <Text
+                    style={{
+                      color:
+                        index == setIndex && dateChildTextColor
+                          ? themeColor
+                          : theme.PRIMARY_BORDER_COLOR,
+                      fontFamily: FONT_FAMILY_NETTO_PRO,
+                      fontSize: FONT_SIZE_EXTRA_SMALL,
+                    }}>
+                    {item.dateOfBirth
+                      ? item.dateOfBirth
+                      : t('ColorSelection.DobPlaceholder')}
+                  </Text>
+                </View>
+                <View
+                  style={{
+                    justifyContent: 'center',
+                    paddingBottom: Platform.OS === 'ios' ? hp('0.5%') : 0,
+                  }}>
+                  <Image
+                    source={
+                      index == setIndex && iconChildColor
+                        ? dateActiveIcon
+                        : require('resources/img/date-inactive.png')
+                    }
+                    style={{
+                      width: wp('6%'),
+                      height: wp('6%'),
+                    }}
+                  />
+                </View>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </View>
+    );
+  };
+
+  const addAnotherChild = () => {
+    let data = {...familyData};
+    data.childrens.push({childName: '', dateOfBirth: ''});
+
+    setFamilyData(data);
+  };
+
+  const listFooterComponent = () => {
+    return (
+      <View>
+        {openChildCalendar()}
+
+        <View style={styles.buttonContainer}>
+          <Button
+            backgroundColor={theme.TERTIARY_TEXT_COLOR}
+            btnTitle={`+ ${t('MyFamily.AddAnother').toUpperCase()}`}
+            navigation={navigation}
+            onPressData={() => addAnotherChild()}
+            btnTextColor={
+              themeColor == theme.YELLOW_VENUS
+                ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
+                : theme.PRIMARY_TEXT_COLOR
+            }
+            fontSize={FONT_SIZE_SMALL}
+            fontFamily={FONT_FAMILY_NETTO_PRO}
+          />
+        </View>
+        <View style={styles.buttonContainer}>
+          <Button
+            backgroundColor={themeColor}
+            btnTitle={t('ColorSelection.SubmitBTN')}
+            navigation={navigation}
+            onPressData={() => handleSubmit()}
+            btnTextColor={
+              themeColor == theme.YELLOW_VENUS
+                ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
+                : theme.PRIMARY_TEXT_COLOR
+            }
+            fontSize={FONT_SIZE_SMALL}
+            fontFamily={FONT_FAMILY_NETTO_PRO}
+          />
+        </View>
+      </View>
+    );
+  };
+
+  const dateActiveIcon =
+    themeColor === theme.GREEN_MERCURY
+      ? require('resources/img/date-active-green.png')
+      : themeColor === theme.YELLOW_VENUS
+      ? require('resources/img/date-active-yellow.png')
+      : themeColor === theme.BLUE_EARTH
+      ? require('resources/img/date-active-blue.png')
+      : themeColor === theme.RED_MARS
+      ? require('resources/img/date-active-pink.png')
+      : require('resources/img/date-active.png');
+
+  const leftArrowActiveIcon =
+    themeColor === theme.GREEN_MERCURY
+      ? require('resources/img/left-arrow-green.png')
+      : themeColor === theme.YELLOW_VENUS
+      ? require('resources/img/left-arrow-yellow.png')
+      : themeColor === theme.BLUE_EARTH
+      ? require('resources/img/left-arrow-blue.png')
+      : themeColor === theme.RED_MARS
+      ? require('resources/img/left-arrow-pink.png')
+      : require('resources/img/left-arrow.png');
+
+  const rightArrowActiveIcon =
+    themeColor === theme.GREEN_MERCURY
+      ? require('resources/img/right-arrow-green.png')
+      : themeColor === theme.YELLOW_VENUS
+      ? require('resources/img/right-arrow-yellow.png')
+      : themeColor === theme.BLUE_EARTH
+      ? require('resources/img/right-arrow-blue.png')
+      : themeColor === theme.RED_MARS
+      ? require('resources/img/right-arrow-pink.png')
+      : require('resources/img/right-arrrow.png');
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.headerContainer}>
+        <FlatList
+          data={[0]}
+          keyExtractor={(item, index) => `list-item-${index}`}
+          ListHeaderComponent={listHeaderComponent}
+          renderItem={renderItem}
+          ListFooterComponent={listFooterComponent}
+        />
+      </View>
+    </SafeAreaView>
+  );
+}

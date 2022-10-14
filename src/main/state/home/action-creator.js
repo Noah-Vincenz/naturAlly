@@ -1,0 +1,83 @@
+import {getUserDetails, myFamilyProfileDetails, updateUserDetails} from '../../services';
+import {
+  MY_FAMILY_DETAIL_FAILURE,
+  MY_FAMILY_DETAIL_SUCCESS,
+  UPDATE_USER_DETAIL_FAILURE,
+  UPDATE_USER_DETAIL_SUCCESS,
+  USER_DETAIL_FAILURE,
+  USER_DETAIL_SUCCESS,
+} from './types';
+
+export const getUserDetailAction = (params, callback) => {
+  return dispatch => {
+    getUserDetails(params, {
+      success: async result => {
+        if (callback) {
+          callback(result);
+        }
+
+        dispatch({type: USER_DETAIL_SUCCESS, payload: result});
+      },
+      error: error => {
+        dispatch({
+          type: USER_DETAIL_FAILURE,
+          payload: error.message
+            ? {message: error.message}
+            : {message: 'error user detail'},
+        });
+      },
+      showLoading: true,
+    });
+  };
+};
+
+export const updateUserDetailAction = (params, callback) => {
+  return dispatch => {
+    updateUserDetails(params, {
+      success: async result => {
+        if (callback) {
+          callback(result);
+        }
+
+        dispatch({type: UPDATE_USER_DETAIL_SUCCESS, payload: result});
+      },
+      error: error => {
+        dispatch({
+          type: UPDATE_USER_DETAIL_FAILURE,
+          payload: error.message
+            ? {message: error.message}
+            : {message: 'error user detail'},
+        });
+      },
+      showLoading: true,
+    });
+  };
+};
+
+export const myFamilyProfileDetailsAction = (params, callback) => {
+  return dispatch => {
+    myFamilyProfileDetails(params, {
+      success: async result => {
+        if (callback) {
+          callback(result);
+        }
+
+        dispatch({type: MY_FAMILY_DETAIL_SUCCESS, payload: result});
+      },
+      error: error => {
+        console.log('error', error.message)
+        if (callback) {
+          error.type = 'error'
+          callback(error);
+        }
+        dispatch({
+          type: MY_FAMILY_DETAIL_FAILURE,
+          payload: error.message
+            ? {message: error.message, status: error.status}
+            : {message: 'error my family detail'},
+        });
+      },
+      showLoading: true,
+    });
+  };
+};

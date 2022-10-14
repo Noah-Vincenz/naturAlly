@@ -15,7 +15,6 @@ import { useSelector, useDispatch } from "react-redux";
 import { getStyles } from "./style";
 // import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-// import Toast, { DURATION } from "react-native-easy-toast";
 import { setAsyncStorage } from "../../util/StorageHelper";
 import { restoreUsertoken } from "../../state/auth/action-creator";
 import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics'
