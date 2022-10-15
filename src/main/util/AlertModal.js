@@ -315,6 +315,7 @@ export const SingleButtonAlertModalWelcomeLarge = ({
   modalAlertEnabled,
   setModalAlertEnabled,
   buttonColor,
+  onPressOK,
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -332,6 +333,7 @@ export const SingleButtonAlertModalWelcomeLarge = ({
             style={[styles.modalButtonWelcome, buttonColor]}
             onPress={() => {
               setModalAlertEnabled(false);
+              onPressOK()
             }}>
             <Text style={styles.modalButtonText}>OK</Text>
           </TouchableOpacity>

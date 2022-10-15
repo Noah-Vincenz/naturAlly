@@ -7,6 +7,9 @@ export interface UserUpdateModel {
   dateOfBirth: String;
   postCode: String;
 }
+export interface NaturallyPointsModel {
+  naturallyPoints: Number;
+}
 export interface MyFamilyDataModel {
   myFamily: {
     spouse: {

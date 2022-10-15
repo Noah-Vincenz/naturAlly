@@ -3,6 +3,7 @@ import {
   UserUpdateModel,
   OptionsModel,
   MyFamilyDataModel,
+  NaturallyPointsModel,
 } from '../models.definitions/home.definition';
 
 const {POST, GET, PATCH} = axios;
@@ -15,8 +16,23 @@ const updateUserDetails = (params: UserUpdateModel, options: OptionsModel) => {
   POST('userBasicInfoUpdate', params, options);
 };
 
-const myFamilyProfileDetails = (params: MyFamilyDataModel, options: OptionsModel) => {
+const myFamilyProfileDetails = (
+  params: MyFamilyDataModel,
+  options: OptionsModel,
+) => {
   POST('userProfileCompleteForm', params, options);
 };
 
-export {getUserDetails, updateUserDetails, myFamilyProfileDetails};
+const naturallyPointsData = (
+  params: NaturallyPointsModel,
+  options: OptionsModel,
+) => {
+  POST('naturallyPoints', params, options);
+};
+
+export {
+  getUserDetails,
+  updateUserDetails,
+  myFamilyProfileDetails,
+  naturallyPointsData,
+};

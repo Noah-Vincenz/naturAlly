@@ -6,6 +6,8 @@ import {
   USER_DETAIL_SUCCESS,
   MY_FAMILY_DETAIL_SUCCESS,
   MY_FAMILY_DETAIL_FAILURE,
+  NATURALLY_POINTS_SUCCESS,
+  NATURALLY_POINTS_FAILURE,
 } from './types';
 
 export const homeReducer = (state = HomeInitialState, action) => {
@@ -53,6 +55,20 @@ export const homeReducer = (state = HomeInitialState, action) => {
         isLoading: false,
         myFamilyDetailsError: response,
         myFamilyDetails: {},
+      };
+    case NATURALLY_POINTS_SUCCESS:
+      return {
+        ...state,
+        error: '',
+        naturallyPointsData: response,
+        isLoading: false,
+      };
+    case NATURALLY_POINTS_FAILURE:
+      return {
+        ...state,
+        isLoading: false,
+        naturallyPointsDataError: response,
+        naturallyPointsData: {},
       };
     default: {
       return state;
