@@ -1,7 +1,9 @@
-import {getUserDetails, myFamilyProfileDetails, updateUserDetails} from '../../services';
+import {getUserDetails, myFamilyProfileDetails, naturallyPointsData, updateUserDetails} from '../../services';
 import {
   MY_FAMILY_DETAIL_FAILURE,
   MY_FAMILY_DETAIL_SUCCESS,
+  NATURALLY_POINTS_FAILURE,
+  NATURALLY_POINTS_SUCCESS,
   UPDATE_USER_DETAIL_FAILURE,
   UPDATE_USER_DETAIL_SUCCESS,
   USER_DETAIL_FAILURE,
@@ -72,6 +74,34 @@ export const myFamilyProfileDetailsAction = (params, callback) => {
         }
         dispatch({
           type: MY_FAMILY_DETAIL_FAILURE,
+          payload: error.message
+            ? {message: error.message, status: error.status}
+            : {message: 'error my family detail'},
+        });
+      },
+      showLoading: true,
+    });
+  };
+};
+
+export const naturallyPointsAction = (params, callback) => {
+  return dispatch => {
+    naturallyPointsData(params, {
+      success: async result => {
+        if (callback) {
+          callback(result);
+        }
+
+        dispatch({type: NATURALLY_POINTS_SUCCESS, payload: result});
+      },
+      error: error => {
+        console.log('error', error.message)
+        if (callback) {
+          error.type = 'error'
+          callback(error);
+        }
+        dispatch({
+          type: NATURALLY_POINTS_FAILURE,
           payload: error.message
             ? {message: error.message, status: error.status}
             : {message: 'error my family detail'},

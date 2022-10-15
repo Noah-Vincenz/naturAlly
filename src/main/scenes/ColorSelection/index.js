@@ -97,12 +97,15 @@ export const ColorSelection = ({navigation, route}) => {
   const updateUserData = () => {
     getAsyncStorage('User_data').then(userTokenFromStorage => {
       if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-        userTokenFromStorage.profileCompleted = false;
-        userTokenFromStorage.dob = selectedDate;
-        userTokenFromStorage.postCode = postCode;
-        userTokenFromStorage.isBiometrySet = isBiometrySet;
-        userTokenFromStorage.isBiometricAgreed = isBiometricAgreed;
-        setAsyncStorage('User_data', userTokenFromStorage).then(data => {
+        const setData = {
+          ...userTokenFromStorage,
+          profileCompleted: false,
+          dob: selectedDate,
+          postCode: postCode,
+          isBiometrySet: isBiometrySet,
+          isBiometricAgreed: isBiometricAgreed,
+        };
+        setAsyncStorage('User_data', setData).then(data => {
           dispatch(updateUser(userTokenFromStorage));
           navigation.navigate('My Family');
         });

@@ -3,6 +3,7 @@ interface HomeState {
     error: String,
     updatedUserDetails: String,
     myFamilyDetails: Object,
+    naturallyPointsData: Object,
   }
   
   const HomeInitialState: HomeState = {
@@ -10,6 +11,7 @@ interface HomeState {
     error: '',
     updatedUserDetails: {},
     myFamilyDetails: {},
+    naturallyPointsData: {},
   };
   
   export { HomeInitialState };

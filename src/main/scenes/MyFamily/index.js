@@ -83,8 +83,11 @@ export default function MyFamily({navigation, route}) {
   const updateUserData = () => {
     getAsyncStorage('User_data').then(userTokenFromStorage => {
       if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-        userTokenFromStorage.profileCompleted = true;
-        setAsyncStorage('User_data', userTokenFromStorage).then(data => {
+        const setData = {
+          ...userTokenFromStorage,
+          profileCompleted: true,
+        };
+        setAsyncStorage('User_data', setData).then(data => {
           dispatch(updateUser(userTokenFromStorage));
         });
       }

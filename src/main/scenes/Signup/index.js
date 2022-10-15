@@ -179,7 +179,6 @@ export function Signup({navigation}) {
       last_name: lname,
       email: emailAdd,
       phoneNo: phoneNo,
-      password: createPassword,
       loggedIn: false,
       profileCompleted: false,
       isBiometricAgreed: 'NoResponse',

@@ -16,7 +16,7 @@ import {getStyles} from './style';
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
-import {setAsyncStorage} from '../../util/StorageHelper';
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
 import {
   login,
   restoreUsertoken,
@@ -155,16 +155,6 @@ export function SignIn({navigation}) {
   };
 
   const saveDataToLocal = user => {
-    const userData = {
-      first_name: user.firstName,
-      last_name: user.lastName,
-      email: user.email,
-      phoneNo: user.phoneNumber,
-      loggedIn: true,
-      profileCompleted: false,
-      isBiometricAgreed: 'No',
-      userId: user._id,
-    };
     const data = {
       userId: parseInt(user._id),
       userFirstName: user.firstName,
@@ -174,16 +164,25 @@ export function SignIn({navigation}) {
     };
     clearLoginUserData();
     insertLoginUserData(data);
-    AsyncStorage.getItem('User_data').then(User_data => {
-      AsyncStorage.setItem('User_data', JSON.stringify(userData), err => {
-        if (err) {
-          console.log(err);
-        }
+    getAsyncStorage('User_data').then(User_data => {
+      const setData = {
+        ...User_data,
+        first_name: user.firstName,
+        last_name: user.lastName,
+        email: user.email,
+        phoneNo: user.phoneNumber,
+        loggedIn: true,
+        isBiometricAgreed: 'No',
+        userId: user._id,
+        isMarsModalVisible: false,
+        isFinanceModalVisible: false,
+      };
+      setAsyncStorage('User_data', setData).then(data => {
+        console.log('data', data);
       });
       if (User_data) {
-        const usersData = JSON.parse(User_data);
         setTimeout(() => {
-          if (usersData.profileCompleted == false) {
+          if (User_data.profileCompleted == false) {
             navigation.navigate('Color Selection');
           } else {
             navigation.navigate('RootNavigator', {
