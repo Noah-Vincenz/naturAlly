@@ -1,6 +1,6 @@
 import React, {useEffect, useState, useMemo} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
-import {Alert, StatusBar} from 'react-native';
+import {Alert, StatusBar, Text, View} from 'react-native';
 import {MyContext} from './src/main/util/Context';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,7 +9,7 @@ import {
   setAsyncStorage,
   removeAsyncStorage,
 } from './src/main/util/StorageHelper.js';
-
+import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
 import {reducer, initialState} from './src/main/reducer.js';
 
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
@@ -43,6 +43,8 @@ import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
 import TouchID from 'react-native-touch-id';
 import {clearLoginUserData} from './src/main/database/DatabaseConfig';
 import {getBiometrictype} from './src/main/state/auth/action-creator';
+import {FONT_FAMILY_NETTO_PRO} from './src/main/resources/styles/fontfamily';
+import {FONT_SIZE_EXTRA_SMALL} from './src/main/resources/styles/typography';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -344,6 +346,60 @@ export default App = () => {
     },
   };
 
+  const toastConfig = {
+    /*
+      Overwrite 'success' type,
+      by modifying the existing `BaseToast` component
+    */
+    success: props => (
+      <BaseToast
+        {...props}
+        // style={{borderLeftColor: 'green'}}
+        contentContainerStyle={{paddingHorizontal: 15}}
+        text1Style={{
+          fontSize: FONT_SIZE_EXTRA_SMALL,
+          color: theme.PRIMARY_TEXT_COLOR,
+          fontFamily: FONT_FAMILY_NETTO_PRO,
+        }}
+      />
+    ),
+    /*
+      Overwrite 'error' type,
+      by modifying the existing `ErrorToast` component
+    */
+    error: props => (
+      <ErrorToast
+        {...props}
+        text1Style={{
+          fontSize: FONT_SIZE_EXTRA_SMALL,
+          color: theme.PRIMARY_TEXT_COLOR,
+          fontFamily: FONT_FAMILY_NETTO_PRO,
+        }}
+        text2Style={{}}
+        style={{
+          backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
+          borderLeftColor: 'red',
+        }}
+      />
+    ),
+    customToast: ({text1, props}) => (
+      <View
+        style={{
+          backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
+          padding: 10,
+        }}>
+        <Text
+          style={{
+            fontSize: FONT_SIZE_EXTRA_SMALL,
+            color: theme.PRIMARY_TEXT_COLOR,
+            fontFamily: FONT_FAMILY_NETTO_PRO,
+          }}>
+          {text1}
+        </Text>
+      </View>
+    ),
+  };
+
   return (
     <MyContext.Provider value={authContext}>
       <StatusBar
@@ -371,6 +427,7 @@ export default App = () => {
         </Stack.Navigator>
       </NavigationContainer> */}
       <MainNavigator />
+      <Toast visibilityTime={1500} position={'bottom'} config={toastConfig} />
     </MyContext.Provider>
   );
 };

@@ -1,9 +1,9 @@
 import React from 'react';
 import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
 import {ORANGE_RISK} from '../resources/styles/colours';
-import {FONT_SIZE_STANDARD_SMALL} from '../resources/styles/typography';
+import {FONT_SIZE_EXTRA_SMALL, FONT_SIZE_STANDARD_SMALL} from '../resources/styles/typography';
 import {useSelector} from 'react-redux';
-import {widthPercentageToDP} from 'react-native-responsive-screen';
+import {heightPercentageToDP, widthPercentageToDP} from 'react-native-responsive-screen';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
 export const RadioButtonWithText = ({onPress, selected, children}) => {
@@ -14,8 +14,8 @@ export const RadioButtonWithText = ({onPress, selected, children}) => {
       <TouchableOpacity
         testID={'RadioButtonCircel'}
         onPress={onPress}
-        style={styles.radioButton}>
-        {selected ? <View style={styles.radioButtonIcon} /> : null}
+        style={selected ? styles.radioButtonNew : [styles.radioButtonNew, styles.borderColorGray]}>
+        {selected ? <View style={styles.radioButtonIconNew} /> : <View style={[styles.radioButtonIconNew, styles.bgColorGray]} />}
       </TouchableOpacity>
       <TouchableOpacity onPress={onPress} style={styles.radioButtonTextButton}>
         <Text style={styles.radioButtonText}>{children}</Text>
@@ -90,9 +90,19 @@ const getStyles = theme =>
       width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
-      padding: '2%',
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+      padding: '1%',
+      // backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
       marginVertical: -1,
+    },
+    radioButtonNew: {
+      height: 18,
+      width: 18,
+      // backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+      borderRadius: 9,
+      borderWidth: 2,
+      borderColor: theme.PRIMARY_TEXT_COLOR,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     radioButton: {
       height: 30,
@@ -110,14 +120,28 @@ const getStyles = theme =>
       borderRadius: 20,
       backgroundColor: ORANGE_RISK,
     },
+    radioButtonIconNew: {
+      height: '60%',
+      width: '60%',
+      borderRadius: 20,
+      backgroundColor: theme.PRIMARY_TEXT_COLOR,
+    },
+    bgColorGray: {
+      backgroundColor: theme.PRIMARY_BORDER_COLOR,
+    },
+    borderColorGray: {
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+    },
     radioButtonTextButton: {
       flex: 1,
+      marginVertical: heightPercentageToDP('0.4%')
     },
     radioButtonText: {
-      backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
+      // backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
       paddingLeft: '2.5%',
-      fontSize: FONT_SIZE_STANDARD_SMALL,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
       color: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     tableRadioButtonContainer: {
       width: '100%',

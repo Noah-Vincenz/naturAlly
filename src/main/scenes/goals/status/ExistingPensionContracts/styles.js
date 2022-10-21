@@ -1,6 +1,12 @@
 import { StyleSheet, Dimensions } from "react-native";
 import { FONT_SIZE_HEADING, FONT_SIZE_STANDARD_SMALL, FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+import { FONT_SIZE_EXTRA_SMALL, FONT_SIZE_SMALL_16 } from "../../../../resources/styles/typography";
+import { GREY_DARK_EXTRA, GREY_EXTRA_DARK_1 } from "../../../../resources/styles/colours";
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 
 export const getStyles = (theme) => StyleSheet.create({
     activityIndicator: {
@@ -53,17 +59,31 @@ export const getStyles = (theme) => StyleSheet.create({
       backgroundColor: 'transparent'
     },
     explanationTextView: {
-      paddingHorizontal: '1%',
-      borderColor: theme.PRIMARY_BORDER_COLOR,
-      borderLeftWidth: 0.5,
-      borderRightWidth: 0.5
+      padding: '1%',
+      // borderColor: theme.PRIMARY_BORDER_COLOR,
+      // borderLeftWidth: 0.5,
+      // borderRightWidth: 0.5
     },
     explanationText: {
       textAlign: 'justify',
-      color: theme.SECONDARY_TEXT_COLOR,
-      fontSize: FONT_SIZE_SMALL,
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
       paddingBottom: '1%',
       fontFamily: FONT_FAMILY_NETTO_PRO
+    },
+    fontSize16: {
+      fontSize: FONT_SIZE_SMALL_16,
+      marginVertical: 10,
+      marginLeft: 4,
+    },
+    block: {
+      backgroundColor: GREY_DARK_EXTRA,
+      borderRadius: 10,
+      marginVertical: hp('1.5%'),
+      justifyContent: 'center',
+      borderWidth: 1,
+      borderColor: GREY_EXTRA_DARK_1,
+      padding:10
     },
     textHeader: {
       fontSize: FONT_SIZE_STANDARD_SMALL,
@@ -116,11 +136,19 @@ export const getStyles = (theme) => StyleSheet.create({
       backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
       padding: '3%'
     },
+    buttonView: {
+      height: hp('6%'),
+      backgroundColor: theme.RED_MARS,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 10,
+      marginVertical: hp('2%'),
+    },
     addAssetButtonText: {
       alignSelf: 'center',
       fontSize: FONT_SIZE_SMALL,
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     assetBodyView: {
       borderColor: theme.SECONDARY_BORDER_COLOR,

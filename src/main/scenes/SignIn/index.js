@@ -15,9 +15,13 @@ import Inputfield from '../components/Inputfield';
 import {getStyles} from './style';
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Toast, {DURATION} from 'react-native-easy-toast';
-import {setAsyncStorage} from '../../util/StorageHelper';
-import {restoreUsertoken} from '../../state/auth/action-creator';
+import Toast from 'react-native-toast-message';
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {
+  login,
+  restoreUsertoken,
+  signInUser,
+} from '../../state/auth/action-creator';
 import {useFocusEffect} from '@react-navigation/native';
 import {
   clearLoginUserData,
@@ -35,7 +39,6 @@ export function SignIn({navigation}) {
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
-  let blanktoast = useRef(null);
   const {t} = useTranslation();
   const styles = getStyles(theme, themeColor);
 
@@ -52,67 +55,143 @@ export function SignIn({navigation}) {
 
   const handleSignIn = () => {
     if (email === '') {
-      blanktoast.show('Email cannot be empty', 1000);
-      return false;
-    } else if (password === '') {
-      blanktoast.show('Password cannot be empty', 1000);
-    } else if (!verifyEmail) {
-      blanktoast.show('Enter valid email address', 1000);
-    } else if (password === '') {
-      blanktoast.show('Password cannot be empty', 1000);
-      return false;
-    } else {
-      AsyncStorage.getItem('User_data').then(User_data => {
-        if (User_data) {
-          const userData = JSON.parse(User_data);
-          console.log('USER_DATA.email', userData);
-          console.log('email', email);
-          console.log('USER_DATA.password', userData.password);
-          console.log('password', password);
-          // if (userData.email === email && userData.password === password) {
-          signUpData.map(item => {
-            console.log('item', item);
-            if (item.userEmail == email && item.password == password) {
-              const data = {
-                userId: item.userId,
-                userFirstName: item.firstName,
-                userLastName: item.lastName,
-                userEmail: item.userEmail,
-                userPhoneNumber: item.phoneNumber,
-              };
-              try {
-                clearLoginUserData();
-                insertLoginUserData(data);
-                blanktoast.show('Login Success', 1000);
-                userData.loggedIn = true;
-                userData.isBiometrySet = 'No';
-
-                setAsyncStorage('User_data', userData).then(data => {
-                  dispatch(restoreUsertoken(userData));
-                });
-                setTimeout(() => {
-                  if (userData.profileCompleted == false) {
-                    navigation.navigate('Color Selection');
-                  } else {
-                    navigation.navigate('RootNavigator', {
-                      screen: 'Main Tabs',
-                    });
-                  }
-                }, 2000);
-              } catch (error) {
-                console.log('error', error);
-                blanktoast.show('Login Failed', 1000);
-              }
-            }
-          });
-          // } else {
-          //   blanktoast.show('Login Failed', 1000);
-          // }
-        } else {
-          blanktoast.show('No user data present', 1000);
-        }
+      Toast.show({
+        type: 'customToast',
+        text1: 'Email cannot be empty',
       });
+      return false;
+    } else if (password === '') {
+      Toast.show({
+        type: 'customToast',
+        text1: 'Password cannot be empty',
+      });
+    } else if (!verifyEmail) {
+      Toast.show({
+        type: 'customToast',
+        text1: 'Enter valid email address',
+      });
+    } else {
+      const loginData = {
+        email: email,
+        password: password,
+      };
+      dispatch(
+        login(loginData, result => {
+          if (result && result.token) {
+            dispatch(signInUser(result.token));
+            setAsyncStorage('token', `Bearer ${result.token}`).then(res =>
+              console.log('res', res),
+            );
+            Toast.show({
+              type: 'customToast',
+              text1: 'Login Success',
+            });
+            saveDataToLocal(result.user);
+          } else {
+            Toast.show({
+              type: 'customToast',
+              text1: result.message ? result.message : 'Login Failed',
+            });
+          }
+        }),
+      );
+      // AsyncStorage.getItem('User_data').then(User_data => {
+      //   if (User_data) {
+      //     const userData = JSON.parse(User_data);
+      //     console.log('USER_DATA.email', userData);
+      //     console.log('email', email);
+      //     console.log('USER_DATA.password', userData.password);
+      //     console.log('password', password);
+      //     // if (userData.email === email && userData.password === password) {
+      //     signUpData.map(item => {
+      //       console.log('item', item);
+      //       if (item.userEmail == email && item.password == password) {
+      //         const data = {
+      //           userId: item.userId,
+      //           userFirstName: item.firstName,
+      //           userLastName: item.lastName,
+      //           userEmail: item.userEmail,
+      //           userPhoneNumber: item.phoneNumber,
+      //         };
+      //         try {
+      //           clearLoginUserData();
+      //           insertLoginUserData(data);
+      //          Toast.show({
+      //            type: 'customToast',
+      //            text1: 'Login Success',
+      //          });
+      //           userData.loggedIn = true;
+      //           userData.isBiometrySet = 'No';
+
+      //           setAsyncStorage('User_data', userData).then(data => {
+      //             dispatch(restoreUsertoken(userData));
+      //           });
+      //           setTimeout(() => {
+      //              if (userData.profileCompleted == false) {
+      //                navigation.navigate('Color Selection');
+      //              } else {
+      //                navigation.navigate('RootNavigator', {
+      //                  screen: 'Main Tabs',
+      //                });
+      //              }
+      //           }, 2000);
+      //         } catch (error) {
+      //           console.log('error', error);
+      //            Toast.show({
+      //              type: 'customToast',
+      //              text1: 'Login Failed',
+      //            });
+      //         }
+      //       }
+      //     });
+      //   } else {
+      // Toast.show({
+      //   type: 'customToast',
+      //   text1: 'No user data present',
+      // });
+      //   }
+      // });
     }
+  };
+
+  const saveDataToLocal = user => {
+    const data = {
+      userId: parseInt(user._id),
+      userFirstName: user.firstName,
+      userLastName: user.lastName,
+      userEmail: user.email,
+      userPhoneNumber: user.phoneNumber,
+    };
+    clearLoginUserData();
+    insertLoginUserData(data);
+    getAsyncStorage('User_data').then(User_data => {
+      const setData = {
+        ...User_data,
+        first_name: user.firstName,
+        last_name: user.lastName,
+        email: user.email,
+        phoneNo: user.phoneNumber,
+        loggedIn: true,
+        isBiometricAgreed: 'No',
+        userId: user._id,
+        isMarsModalVisible: false,
+        isFinanceModalVisible: false,
+      };
+      setAsyncStorage('User_data', setData).then(data => {
+        console.log('data', data);
+      });
+      if (User_data) {
+        setTimeout(() => {
+          if (User_data.profileCompleted == false) {
+            navigation.navigate('Color Selection');
+          } else {
+            navigation.navigate('RootNavigator', {
+              screen: 'Main Tabs',
+            });
+          }
+        }, 2000);
+      }
+    });
   };
 
   const messageActiveIcon =
@@ -252,13 +331,6 @@ export function SignIn({navigation}) {
               </Text>
             </Text>
           </TouchableOpacity>
-          <Toast
-            position="center"
-            ref={ref => {
-              blanktoast = ref;
-            }}
-            style={{backgroundColor: BLACK}}
-          />
         </ScrollView>
       </ImageBackground>
     </View>
