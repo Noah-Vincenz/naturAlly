@@ -49,7 +49,7 @@ export function SafeRecommendation({ navigation }) {
     <ScrollView 
       contentContainerStyle={{flexGrow: 1}} 
       keyboardShouldPersistTaps='handled'>
-      {isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
+      {!isLoading ? <ActivityIndicator size='large' style={styles.activityIndicator}/> : (
         <View style={styles.mainContainer}>
           <Text style={styles.textHeader}>{t("Goals.ourRecommendationHeaderSafe")}</Text>
           <View style={styles.mainView}>
@@ -74,7 +74,7 @@ export function SafeRecommendation({ navigation }) {
                     pointerEvents="none"
                     keyboardType='numeric'
                     maxLength={8}
-                    value={getValueTextInputChange(newInvestment1.toString())}
+                    value={getValueTextInputChange(newInvestment1 ? newInvestment1.toString(): '')}
                     onChangeText={numberAsText => {
                       getAsyncStorage('srriRecommendations')
                       .then(srriRecommendationsFromStorage => {
@@ -107,7 +107,7 @@ export function SafeRecommendation({ navigation }) {
                     pointerEvents="none"
                     keyboardType='numeric'
                     maxLength={8}
-                    value={getValueTextInputChange(newInvestment2.toString())}
+                    value={getValueTextInputChange(newInvestment2 ? newInvestment2.toString() : '')}
                     onChangeText={numberAsText => {
                       getAsyncStorage('srriRecommendations')
                       .then(srriRecommendationsFromStorage => {
@@ -143,8 +143,8 @@ export function SafeRecommendation({ navigation }) {
                     pointerEvents="none"
                     keyboardType='numeric'
                     maxLength={8}
-                    value={getValueTextInputChange(newInvestment3.toString())}
-                    onChangeText={numberAsText => {
+                    value={getValueTextInputChange(newInvestment3? newInvestment3.toString() : '')}
+                    onChan  geText={numberAsText => {
                       getAsyncStorage('srriRecommendations')
                       .then(srriRecommendationsFromStorage => {
                         srriRecommendationsFromStorage[srriEnum.ASSETS_SRRI_3_7] = numberAsText;

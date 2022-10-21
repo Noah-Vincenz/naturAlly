@@ -29,11 +29,11 @@ export const getStyles = (theme) =>
   calenderInputContainer: {
     width:wp('90%'),
     alignSelf:'center',
-    marginTop:hp('4%')
+    marginTop:hp('3%')
   },
   inputStyle: {
     borderBottomWidth: 0.6,
-    borderColor: theme.PRIMARY_TEXT_COLOR,
+    borderColor: theme.RED_MARS,
     color: theme.RED_MARS,
     fontFamily: FONT_FAMILY_NETTO_PRO,
     paddingRight:wp('20%'),
@@ -90,7 +90,6 @@ export const getStyles = (theme) =>
     marginTop: hp('3%'),
   },
   inputContainer:{
-    marginTop: hp('2%'),
     width: wp('90%'),
     alignSelf: "center",
   },
