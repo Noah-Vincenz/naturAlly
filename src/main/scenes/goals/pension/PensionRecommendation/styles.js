@@ -1,28 +1,40 @@
-import { StyleSheet, Dimensions } from "react-native";
-import { FONT_SIZE_HEADING, FONT_SIZE_STANDARD_SMALL, FONT_SIZE_SMALL } from 'resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+import { StyleSheet, Dimensions } from 'react-native';
+import {
+  FONT_SIZE_HEADING,
+  FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_SMALL,
+  FONT_SIZE_SMALL_16,
+} from 'resources/styles/typography';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 
-export const getStyles = (theme) => StyleSheet.create({
+export const getStyles = theme =>
+  StyleSheet.create({
     activityIndicator: {
-      marginTop: '5%'
+      marginTop: '5%',
     },
     container: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
-    dateTimePicker: {
-    },
+    dateTimePicker: {},
     mainContainer: {
       width: '100%',
       height: '100%',
-      padding: '2%'
+      padding: '2%',
     },
-    goalDateView: {
+    rowContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
     },
     goalDateText: {
       color: theme.RED_MARS,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     anlageTitleView: {
       flexDirection: 'row',
@@ -31,60 +43,69 @@ export const getStyles = (theme) => StyleSheet.create({
     },
     infoButton: {
       alignSelf: 'center',
-      width: Dimensions.get("window").width / 15,
-      height: Dimensions.get("window").width / 15,
+      width: Dimensions.get('window').width / 20,
+      height: Dimensions.get('window').width / 20,
       marginLeft: '2%',
-      borderRadius: 50,
+      borderRadius: Dimensions.get('window').width / 10,
       borderWidth: 1,
       borderColor: theme.SECONDARY_BORDER_COLOR,
       backgroundColor: 'transparent',
     },
     infoButtonText: {
       alignSelf: 'center',
-      fontSize: FONT_SIZE_SMALL,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
       color: theme.PRIMARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     sliderView: {
       marginVertical: '2%',
-      backgroundColor: theme.PRIMARY_BACKGROUND_COLOR
+      backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
     },
+    trackStyle: { height: 8, borderRadius: 6 },
     sliderStyle: {
       width: '80%',
       alignSelf: 'center',
-      marginTop: '2%'
+      marginTop: '2%',
     },
     sliderThumbStyle: {
-  
+      borderRadius: 100,
+      width: Dimensions.get('window').height / 40,
+      height: Dimensions.get('window').height / 40,
+      borderColor: theme.WHITE,
+      borderWidth: 3,
+    },
+    textWhite: {
+      fontSize: FONT_SIZE_SMALL_16,
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     textHeader: {
-      fontSize: FONT_SIZE_STANDARD_SMALL,
+      fontSize: FONT_SIZE_SMALL_16,
       color: theme.SECONDARY_TEXT_COLOR,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      opacity: 0.6,
     },
+    centerText: { textAlign: 'center' },
     textFooter: {
-      fontSize: FONT_SIZE_STANDARD_SMALL,
-      paddingBottom: '1%',
-      color: theme.RED_MARS,
-      alignSelf: 'center',
-      marginTop: '-3%',
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontSize: FONT_SIZE_SMALL_16,
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     continueButtonView: {
-      height: '10%',
-      alignItems: 'center',
-      marginBottom: '10%'
+      marginVertical: hp('2%'),
     },
     continueButton: {
-      width: '60%',
-      borderRadius: 10,
+      height: hp('6%'),
       backgroundColor: theme.RED_MARS,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 10,
     },
     continueButtonText: {
       paddingVertical: '2%',
       textAlign: 'center',
       color: theme.PRIMARY_BACKGROUND_COLOR,
       fontSize: FONT_SIZE_HEADING,
-      fontFamily: FONT_FAMILY_NETTO_PRO
+      fontFamily: FONT_FAMILY_NETTO_PRO,
     },
   });
