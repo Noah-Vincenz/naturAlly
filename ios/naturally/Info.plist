@@ -34,6 +34,13 @@
 				<true/>
 			</dict>
 		</dict>
+		<dict>
+			<key>REDACTED_IP</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
 		<key>NSAllowsArbitraryLoads</key>
   		<true/>
 		<key>NSAllowsArbitraryLoadsInWebContent</key>
