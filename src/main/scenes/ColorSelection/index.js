@@ -106,7 +106,7 @@ export const ColorSelection = ({navigation, route}) => {
           isBiometricAgreed: isBiometricAgreed,
         };
         setAsyncStorage('User_data', setData).then(data => {
-          dispatch(updateUser(userTokenFromStorage));
+          dispatch(updateUser(setData));
           navigation.navigate('My Family');
         });
         console.log('userTokenFromStorage', userTokenFromStorage);

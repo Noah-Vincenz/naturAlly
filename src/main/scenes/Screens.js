@@ -42,7 +42,7 @@ export function ScreensTabNavigator() {
             iconName = focused
               ? require('resources/img/home-dark.png')
               : require('resources/img/home-dark-gr.png');
-          } else if (route.name == 'Finances') {
+          } else if (route.name == 'Finance') {
             iconName = focused
               ? require('resources/img/finances-dark.png')
               : require('resources/img/finances-dark-gr.png');
@@ -63,7 +63,13 @@ export function ScreensTabNavigator() {
         },
       })}>
       <Tab.Screen name="Home1" component={HomeNavStack} />
-      <Tab.Screen name="Finances" component={FinancesNavStack} />
+      <Tab.Screen
+        name="Finance"
+        component={FinancesNavStack}
+        options={({route}) => ({
+          tabBarStyle: (route => isTabBarVisible(route))(route),
+        })}
+      />
       <Tab.Screen
         name="RiskLoadingScreen1"
         component={RiskNavStack}
@@ -134,7 +140,8 @@ const isTabBarVisible = route => {
   if (
     routeName === 'RiskLoadingScreen1' ||
     routeName === 'ImpactLoadingScreen' ||
-    routeName === 'Goal'
+    routeName === 'Goal' ||
+    routeName === 'Finance'
   ) {
     return {display: 'none'};
   }

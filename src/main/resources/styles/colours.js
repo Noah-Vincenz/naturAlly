@@ -15,7 +15,7 @@ export const YELLOW_SCORE_DARK = '#FBDB7A';
 export const GOLD_IMPACT_DARK = '#E2E299';
 export const GREEN_HOME_DARK = '#7EC3BB'; // standard color
 export const GREEN_DARK = '#68AA6D';
-export const GREEN_LIGHT = '#397A41'; 
+export const GREEN_LIGHT = '#397A41';
 // non dark CI colors
 export const GREEN_FINANCES = '#4d9f39';
 export const GREEN_PROFILE = '#397a41';
@@ -31,18 +31,17 @@ export const NEON_TURQUOISE = '#03DAC5'; // used for header buttons
 export const WHITE_DARK = '#F7F7F7'; // highest emphasis text items
 // grey
 
-export const GREY_NORMAL = '#737373'
-export const GREY_EXTRA_LIGHT = '#f3f3f3' // high emphasis text items
-export const GREY_LIGHT_NORMAL_1 = '#e6e6e6'
+export const GREY_NORMAL = '#737373';
+export const GREY_EXTRA_LIGHT = '#f3f3f3'; // high emphasis text items
+export const GREY_LIGHT_NORMAL_1 = '#e6e6e6';
 
-export const GREY_LIGHT = '#F7F7F7' // medium emphasis text items
-export const GREY_MEDIUM = '#c4c4c4' // medium low emphasis text items
-export const GREY_DARK = '#4f4f4f' // low emphasis text items
-export const GREY_EXTRA_DARK = '#404040' // lowest emphasis text items -- disabled
-export const GREY_EXTRA_DARK_1 = '#272727'
-export const GREY_DARK_EXTRA = '#181818'
-export const GREY_DARK_EXTRA_1 = '#282828'
-
+export const GREY_LIGHT = '#F7F7F7'; // medium emphasis text items
+export const GREY_MEDIUM = '#c4c4c4'; // medium low emphasis text items
+export const GREY_DARK = '#4f4f4f'; // low emphasis text items
+export const GREY_EXTRA_DARK = '#404040'; // lowest emphasis text items -- disabled
+export const GREY_EXTRA_DARK_1 = '#272727';
+export const GREY_DARK_EXTRA = '#181818';
+export const GREY_DARK_EXTRA_1 = '#282828';
 
 export const GREY_EXTRA_DARK_2 = '#121212'; // almost black
 
@@ -74,32 +73,34 @@ export const GRAY_BLACK = '#303030';
 
 export const IMPACT_BLUE = '#5EBAFC';
 export const RISK_YELLOW = '#FFF34E';
-export const BLUE = "#5EBAFC"
-export const YELLOW = "#FFF34E";
+export const BLUE = '#5EBAFC';
+export const YELLOW = '#FFF34E';
 
-export const DARK_GRADIENT1 = "#323539"
-export const DARK_GRADIENT2 = "#262727"
-export const DARK_GRADIENT3 = "#0D0D0D"
-export const BG_BLACK_OPACITY = "#20202080"
+export const DARK_GRADIENT1 = '#323539';
+export const DARK_GRADIENT2 = '#262727';
+export const DARK_GRADIENT3 = '#0D0D0D';
+export const BG_BLACK_OPACITY = '#20202080';
 
 // DARK MODE
 export const ORANGE_SUN_DARK = '#FF7035';
-export const GREEN_MERCURY_DARK = "#68AA6D";
-export const GREEN_URANUS_DARK = "#458A7B";
-export const YELLOW_VENUS_DARK = "#FFF34E";
-export const YELLOW_SATURN_DARK = "#F7BD58";
-export const RED_MARS_DARK = "#EA718B";
-export const BLUE_EARTH_DARK = "#5EBAFC";
-export const BLUE_NEPTUNE_DARK = "#5DA0BF";
+export const GREEN_MERCURY_DARK = '#68AA6D';
+export const GREEN_URANUS_DARK = '#458A7B';
+export const YELLOW_VENUS_DARK = '#FFF34E';
+export const YELLOW_SATURN_DARK = '#F7BD58';
+export const RED_MARS_DARK = '#EA718B';
+export const BLUE_EARTH_DARK = '#5EBAFC';
+export const BLUE_NEPTUNE_DARK = '#5DA0BF';
 // LIGHT MODE
 export const ORANGE_SUN_LIGHT = '#CA3F00';
-export const GREEN_MERCURY_LIGHT = "#397A41";
-export const GREEN_URANUS_LIGHT = "#105C4F";
-export const YELLOW_VENUS_LIGHT = "#F9C100";
-export const YELLOW_SATURN_LIGHT = "#C18D28";
-export const RED_MARS_LIGHT = "#A01641";
-export const BLUE_EARTH_LIGHT = "#0D8AC9";
-export const BLUE_NEPTUNE_LIGHT = "#1A486A";
+export const GREEN_MERCURY_LIGHT = '#397A41';
+export const GREEN_URANUS_LIGHT = '#105C4F';
+export const YELLOW_VENUS_LIGHT = '#F9C100';
+export const YELLOW_SATURN_LIGHT = '#C18D28';
+export const RED_MARS_LIGHT = '#A01641';
+export const BLUE_EARTH_LIGHT = '#0D8AC9';
+export const BLUE_NEPTUNE_LIGHT = '#1A486A';
 
 export const PRIMARY_ORANGE_DARK = '#FF7035';
 export const PRIMARY_ORANGE_LIGHT = '#CA3F00';
+export const RED_ERROR = '#F43737';
+export const GREEN_SUCCESS = '#68AA6D';
