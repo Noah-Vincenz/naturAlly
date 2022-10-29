@@ -17,7 +17,20 @@
   },
   "Finances": {
     "header": "Finances",
-    "addBTN": "Add Account"
+    "addBTN": "Add Account",
+    "Screens": {
+      "FinanceLoadingScreen": "FinanceLoadingScreen",
+      "FinanceAccountScreen": "Finances"
+    },
+    "MercuryFinances": "Mercury - Finances",
+    "Mercury": "Mercury",
+    "mercuryPointContent": "Congratulations! Your first planet Mercury has been attached to your solar system. You have collected 100 naturAlly points (NP)",
+    "description": "Here you can optimally protect your financial data from misuse.",
+    "points": "Your data is only visible to you and only you decide who should have your data.",
+    "mercuryDescription": "You only need one financial app for all your accounts, regardless of which bank and country you have your accounts with.",
+    "mercuryDescription1": "If your bank is not yet included, just let us know and we will integrate it as soon as possible.",
+    "Pay": "Pay",
+    "Transfer": "Transfer"
   },
   "Impact": {
     "header": "Has to be added"
