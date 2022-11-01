@@ -45,6 +45,7 @@ export function SrriStatus({navigation, route}) {
   const isNewDesign = true;
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
+  const goalNetIncome = useSelector(state => state.goalReducer.goalNetIncome);
   const themeColor = theme.RED_MARS;
   const [selectedStartDate, setSelectedStartDate] = useState(null);
   const [selectedDate, setSelectedDate] = useState(null);
@@ -522,90 +523,94 @@ export function SrriStatus({navigation, route}) {
                           />
                         </View>
                       </View>
-                      <View style={styles.assetContentView}>
-                        <View style={styles.rowColum}>
-                          <Text style={styles.inputParagraphText}>
-                            {t('Goals.Status.monthlyPayment')}
-                          </Text>
-                          <TextInput
-                            style={styles.assetTitleTextInputView}
-                            keyboardType="numeric"
-                            maxLength={8}
-                            placeholder={'0€'}
-                            placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                            value={getValueTextInputChange(
-                              sections[section.index].content[
-                                item.index
-                              ].payment.toString(),
-                            )}
-                            onChangeText={newName => {
-                              // 1. Make a shallow copy of the sections
-                              let sectionsCopy = [...sections];
-                              // 2. Make a shallow copy of the item you want to mutate
-                              let itemCopy = {
-                                ...sectionsCopy[section.index].content[
+                      {section.index == 2 ? (
+                        <View style={styles.assetContentView}>
+                          <View style={styles.rowColum}>
+                            <Text style={styles.inputParagraphText}>
+                              {t('Goals.Status.monthlyPayment')}
+                            </Text>
+                            <TextInput
+                              style={styles.assetTitleTextInputView}
+                              keyboardType="numeric"
+                              maxLength={8}
+                              placeholder={'0€'}
+                              placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
+                              value={getValueTextInputChange(
+                                sections[section.index].content[
                                   item.index
-                                ],
-                              };
-                              // 3. Mutate the item
-                              itemCopy.payment = newName;
-                              // 4. Put item back into our array (copy)
-                              sectionsCopy[section.index].content[item.index] =
-                                itemCopy;
-                              // 5. Set the state to our new copy
-                              setSections(sectionsCopy);
-                            }}
-                          />
-                        </View>
+                                ].payment.toString(),
+                              )}
+                              onChangeText={newName => {
+                                // 1. Make a shallow copy of the sections
+                                let sectionsCopy = [...sections];
+                                // 2. Make a shallow copy of the item you want to mutate
+                                let itemCopy = {
+                                  ...sectionsCopy[section.index].content[
+                                    item.index
+                                  ],
+                                };
+                                // 3. Mutate the item
+                                itemCopy.payment = newName;
+                                // 4. Put item back into our array (copy)
+                                sectionsCopy[section.index].content[
+                                  item.index
+                                ] = itemCopy;
+                                // 5. Set the state to our new copy
+                                setSections(sectionsCopy);
+                              }}
+                            />
+                          </View>
 
-                        <View style={styles.rowColum}>
-                          <Text style={styles.inputParagraphText}>
-                            {t('Goals.Status.fixedUntil')}
-                          </Text>
-                          <TouchableOpacity
-                            onPress={() => handlePressCalender(index)}
-                            style={[
-                              styles.calenderInputContainer1,
-                              dateTextColor
-                                ? {borderColor: themeColor}
-                                : {borderColor: theme.PRIMARY_BORDER_COLOR},
-                            ]}>
-                            <View style={{justifyContent: 'center'}}>
-                              <Text
+                          <View style={styles.rowColum}>
+                            <Text style={styles.inputParagraphText}>
+                              {t('Goals.Status.fixedUntil')}
+                            </Text>
+                            <TouchableOpacity
+                              onPress={() => handlePressCalender(index)}
+                              style={[
+                                styles.calenderInputContainer1,
+                                dateTextColor
+                                  ? {borderColor: themeColor}
+                                  : {borderColor: theme.PRIMARY_BORDER_COLOR},
+                              ]}>
+                              <View style={{justifyContent: 'center'}}>
+                                <Text
+                                  style={{
+                                    color: dateTextColor
+                                      ? themeColor
+                                      : theme.PRIMARY_BORDER_COLOR,
+                                    fontFamily: FONT_FAMILY_NETTO_PRO,
+                                    fontSize: FONT_SIZE_EXTRA_SMALL,
+                                  }}>
+                                  {selectedDate
+                                    ? sections[section.index].content[
+                                        item.index
+                                      ].date
+                                    : t('Goals.Status.fixedUntil')}
+                                </Text>
+                              </View>
+                              <View
                                 style={{
-                                  color: dateTextColor
-                                    ? themeColor
-                                    : theme.PRIMARY_BORDER_COLOR,
-                                  fontFamily: FONT_FAMILY_NETTO_PRO,
-                                  fontSize: FONT_SIZE_EXTRA_SMALL,
+                                  justifyContent: 'center',
+                                  paddingBottom:
+                                    Platform.OS === 'ios' ? hp('0.5%') : 0,
                                 }}>
-                                {selectedDate
-                                  ? sections[section.index].content[item.index]
-                                      .date
-                                  : t('Goals.Status.fixedUntil')}
-                              </Text>
-                            </View>
-                            <View
-                              style={{
-                                justifyContent: 'center',
-                                paddingBottom:
-                                  Platform.OS === 'ios' ? hp('0.5%') : 0,
-                              }}>
-                              <Image
-                                source={
-                                  iconColor
-                                    ? dateActiveIcon
-                                    : require('resources/img/date-inactive.png')
-                                }
-                                style={{
-                                  width: wp('6%'),
-                                  height: wp('6%'),
-                                }}
-                              />
-                            </View>
-                          </TouchableOpacity>
+                                <Image
+                                  source={
+                                    iconColor
+                                      ? dateActiveIcon
+                                      : require('resources/img/date-inactive.png')
+                                  }
+                                  style={{
+                                    width: wp('6%'),
+                                    height: wp('6%'),
+                                  }}
+                                />
+                              </View>
+                            </TouchableOpacity>
+                          </View>
                         </View>
-                      </View>
+                      ) : null}
                       <TouchableOpacity
                         style={styles.removeAssetButton}
                         onPress={() => {
@@ -750,6 +755,7 @@ export function SrriStatus({navigation, route}) {
           minimumValue={0}
           maximumValue={15000}
           step={500}
+          goalNetIncome={goalNetIncome}
         />
       </View>
     );
@@ -782,7 +788,7 @@ export function SrriStatus({navigation, route}) {
         onPress={() => {
           navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
             nextScreen: nextScreen,
-            netIncome: latestNetIncome,
+            netIncome: goalNetIncome,
             srriData: sections,
           });
         }}>
@@ -812,7 +818,7 @@ export function SrriStatus({navigation, route}) {
             onPress={() => {
               navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
                 nextScreen: nextScreen,
-                netIncome: latestNetIncome,
+                netIncome: goalNetIncome,
                 srriData: sections,
               });
             }}>

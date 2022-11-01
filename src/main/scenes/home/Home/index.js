@@ -6,6 +6,8 @@ import { OpenModalTwoButton } from '../util/GoalsScreenModalAlert';
 import { getStyles } from "./styles";
 import { getUserDetailAction } from "../../../state/home/action-creator";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { setAsyncStorage } from "../../../util/StorageHelper";
+import moment from "moment";
 
 
 export const HomeScreen = ({ navigation }) => {
@@ -38,13 +40,11 @@ export const HomeScreen = ({ navigation }) => {
       email: data.email,
       phoneNo: data.phoneNumber,
       userId: data._id,
-      dob: data.dob,
+      dob: moment(data.dateOfBirth).format('L'),
       postCode: data.postCode,
     };
-    AsyncStorage.setItem('User_data', JSON.stringify(userData), err => {
-      if (err) {
-        console.log(err);
-      }
+    setAsyncStorage('User_data', userData).then(data => {
+      console.log('user_data', data);
     });
   }
 

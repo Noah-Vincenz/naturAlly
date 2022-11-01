@@ -264,61 +264,93 @@ export function OtherStatusAssets({navigation, route}) {
                   </View>
                   <View style={styles.assetBodyView}>
                     <View style={styles.assetContentView}>
-                      <TextInput
-                        style={styles.assetTitleTextInputView}
-                        placeholder={t('Goals.Status.placeHolderDescription')}
-                        placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                        value={sections[section.index].content[item.index].name}
-                        onChangeText={newName => {
-                          // 1. Make a shallow copy of the sections
-                          let sectionsCopy = [...sections];
-                          // 2. Make a shallow copy of the item you want to mutate
-                          let itemCopy = {
-                            ...sectionsCopy[section.index].content[item.index],
-                          };
-                          // 3. Mutate the item
-                          itemCopy.name = newName;
-                          // 4. Put item back into our array (copy)
-                          sectionsCopy[section.index].content[item.index] =
-                            itemCopy;
-                          // 5. Set the state to our new copy
-                          setSections(sectionsCopy);
-                        }}
-                      />
-                      <TextInput
-                        style={styles.assetValueTextInputView}
-                        keyboardType="numeric"
-                        maxLength={8}
-                        placeholder={'0'}
-                        placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                        value={getValueTextInputChange(item.value.toString())}
-                        onChangeText={numberAsText => {
-                          // UPDATE SINGLE ITEM VALUE
-                          // 1. Make a shallow copy of the sections
-                          let sectionsCopy = [...sections];
-                          // 2. Make a shallow copy of the item you want to mutate
-                          let itemCopy = {
-                            ...sectionsCopy[section.index].content[item.index],
-                          };
-                          // 3. Mutate the item
-                          itemCopy.value = Number(
-                            numberAsText
-                              .replaceAll(',', '')
-                              .replaceAll('.', ''),
-                          );
-                          // 4. Put item back into our array (copy)
-                          sectionsCopy[section.index].content[item.index] =
-                            itemCopy;
-                          // 5. Set the state to our new copy
-                          setSections(sectionsCopy);
-                          // UPDATE OVERALL VALUE
-                          let content = sections[section.index].content;
-                          sectionsCopy[section.index].overallValue = content
-                            .map(it => it.value)
-                            .reduce((x, y) => x + y);
-                          setSections(sectionsCopy);
-                        }}
-                      />
+                      <View style={styles.rowColum}>
+                        <Text style={styles.inputParagraphText}>
+                          {t('Goals.Status.placeHolderDescription')}
+                        </Text>
+                        <TextInput
+                          style={styles.assetTitleTextInputView}
+                          placeholder={t('Goals.Status.placeHolderDescription')}
+                          placeholderTextColor={theme.RED_MARS}
+                          value={
+                            sections[section.index].content[item.index].name
+                          }
+                          onChangeText={newName => {
+                            // 1. Make a shallow copy of the sections
+                            let sectionsCopy = [...sections];
+                            // 2. Make a shallow copy of the item you want to mutate
+                            let itemCopy = {
+                              ...sectionsCopy[section.index].content[
+                                item.index
+                              ],
+                            };
+                            // 3. Mutate the item
+                            itemCopy.name = newName;
+                            // 4. Put item back into our array (copy)
+                            sectionsCopy[section.index].content[item.index] =
+                              itemCopy;
+                            // 5. Set the state to our new copy
+                            setSections(sectionsCopy);
+                          }}
+                        />
+                      </View>
+                      <View style={styles.rowColum}>
+                        <Text style={styles.inputParagraphText}>
+                          {t('Goals.Status.amount')}
+                        </Text>
+                        <TextInput
+                          style={styles.assetTitleTextInputView}
+                          keyboardType="numeric"
+                          maxLength={8}
+                          placeholder={'0€'}
+                          placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
+                          value={getValueTextInputChange(item.value.toString())}
+                          onChangeText={numberAsText => {
+                            // UPDATE SINGLE ITEM VALUE
+                            // 1. Make a shallow copy of the sections
+                            let sectionsCopy = [...sections];
+                            // 2. Make a shallow copy of the item you want to mutate
+                            let itemCopy = {
+                              ...sectionsCopy[section.index].content[
+                                item.index
+                              ],
+                            };
+                            // 3. Mutate the item
+                            itemCopy.value = Number(
+                              numberAsText
+                                .replaceAll(',', '')
+                                .replaceAll('.', ''),
+                            ); // getValueTextInputChange(numberAsText);
+                            const itemTitle =
+                              itemCopy.type == ''
+                                ? dropDownItems[itemCopy.index + 1][0].value
+                                : itemCopy.type.label;
+                            if (
+                              (itemTitle == 'Kreditkarte' ||
+                                itemTitle == 'Überziehung' ||
+                                itemTitle == 'Privatdarlehen') &&
+                              itemCopy.value > 0
+                            ) {
+                              console.log(
+                                'Item has been updated to be either Kreditkarte, Überziehung, or Privatdarlehen so we are negating the amount',
+                              );
+                              itemCopy.value = -itemCopy.value;
+                              console.log('Amount is now ' + itemCopy.value);
+                            }
+                            // 4. Put item back into our array (copy)
+                            sectionsCopy[section.index].content[item.index] =
+                              itemCopy;
+                            // 5. Set the state to our new copy
+                            setSections(sectionsCopy);
+                            // 6. Update overall value
+                            let content = sections[section.index].content;
+                            sectionsCopy[section.index].overallValue = content
+                              .map(it => it.value)
+                              .reduce((x, y) => x + y);
+                            setSections(sectionsCopy);
+                          }}
+                        />
+                      </View>
                     </View>
                     <TouchableOpacity
                       style={styles.removeAssetButton}
@@ -495,8 +527,10 @@ export function OtherStatusAssets({navigation, route}) {
                           );
                         }
                       } else {
-                        console.log(`Navigating directly to ${nextScreen}`);
-                        navigation.navigate(nextScreen);
+                        setAsyncStorage('goalStatusComplete', true).then(_ => {
+                          console.log(`Navigating directly to ${nextScreen}`);
+                          navigation.navigate(nextScreen);
+                        });
                       }
                     });
                   },

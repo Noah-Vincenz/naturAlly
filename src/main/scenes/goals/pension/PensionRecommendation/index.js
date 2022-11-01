@@ -151,9 +151,9 @@ export function PensionRecommendation({ route, navigation }) {
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
       onScroll={handleScroll}>
-      {!isLoading ? (
+      {/* {!isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
-      ) : (
+      ) : ( */}
         <View style={styles.mainContainer}>
           <View style={styles.sliderView}>
             <View style={styles.rowContainer}>
@@ -502,7 +502,7 @@ export function PensionRecommendation({ route, navigation }) {
             />
           )}
         </View>
-      )}
+      {/* )} */}
     </ScrollView>
   );
 }

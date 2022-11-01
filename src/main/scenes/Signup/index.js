@@ -33,6 +33,7 @@ import {
 } from 'resources/styles/typography';
 import {signUp} from '../../state/auth/action-creator';
 import {SIGN_UP_FAILURE} from '../../state/auth/types';
+import { setAsyncStorage } from '../../util/StorageHelper';
 
 export function Signup({navigation}) {
   const [fname, setFName] = useState('');
@@ -184,11 +185,7 @@ export function Signup({navigation}) {
       isBiometricAgreed: 'NoResponse',
       userId,
     };
-    AsyncStorage.setItem('User_data', JSON.stringify(userData), err => {
-      if (err) {
-        console.log(err);
-      }
-    });
+    setAsyncStorage('User_data', userData).then(_ => {});
     setTimeout(() => {
       navigation.navigate('Verification Code', {
         otp: '',

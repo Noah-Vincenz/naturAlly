@@ -116,10 +116,13 @@ export function VerificationCode({navigation, route}) {
       getAsyncStorage('User_data').then(userTokenFromStorage => {
         console.log('/////', userTokenFromStorage);
         if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-          userTokenFromStorage.loggedIn = true,
-          dispatch(restoreUsertoken(userTokenFromStorage));
+          const setData = {
+            ...userTokenFromStorage,
+            loggedIn: true,
+          };
+          dispatch(restoreUsertoken(setData));
           // navigation.navigate("Color Selection")
-          setAsyncStorage('User_data', userTokenFromStorage).then(data => {
+          setAsyncStorage('User_data', setData).then(_ => {
             navigation.navigate('Face Id');
           });
         }

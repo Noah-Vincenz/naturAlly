@@ -47,9 +47,12 @@ export function GoalsLoadingScreen({navigation}) {
         setIsModalVisible(false);
       } else {
         setIsModalVisible(true);
-        data.isMarsModalVisible = true;
-        setAsyncStorage('User_data', data).then(data => {
-          console.log('data', data);
+        const setData = {
+          ...data,
+          isMarsModalVisible: true,
+        };
+        setAsyncStorage('User_data', setData).then(getData => {
+          console.log('getData', getData);
           // dispatch(updateUser(userTokenFromStorage));
           // // navigation.navigate("Color Selection")
           // navigation.navigate('RootNavigator', { screen: 'Main Tabs' })
@@ -114,11 +117,17 @@ export function GoalsLoadingScreen({navigation}) {
 
                 <TouchableOpacity
                   style={styles.assessButtonViewStyle}
-                  onPress={() =>
+                  onPress={() => {
+                    getAsyncStorage('goalStatusComplete').then(val => {
+                    if (!val) {
                     navigation.navigate('Status', {
-                      nextScreen: t("Goals.Screens.Goals"),
-                    })
-                  }>
+                      nextScreen: t('Goals.Screens.Goals'),
+                    });
+                    } else {
+                      navigation.navigate(t('Goals.Screens.Goals'));
+                    }
+                    });
+                  }}>
                   <Text
                     style={[
                       styles.investmentButtonTextStyle,

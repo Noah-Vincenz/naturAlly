@@ -246,6 +246,7 @@ export const getStyles = (theme, themeColor) =>
       color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_STANDARD_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
+      textTransform: 'uppercase',
     },
     textLabel: {
       fontSize: FONT_SIZE_SMALL_16,

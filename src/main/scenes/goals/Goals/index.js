@@ -26,6 +26,7 @@ import {useSelector} from 'react-redux';
 import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {goalEnum} from '../util/GoalsCalculationUtil';
+import {formatAmount} from 'src/util/HelperFunctions';
 
 const resetForDemo = () => {
   // for resetting for demo purpose
@@ -93,7 +94,7 @@ export function Goals({navigation}) {
 
   const onRefreshControlPulled = useCallback(() => {
     dispatch({type: 'REFRESH'}); // sets refreshing to true
-    unloadRecommendations(); // for demo purposes
+    // unloadRecommendations(); // for demo purposes
     // loadRecommendations();
   }, []);
 
@@ -122,19 +123,19 @@ export function Goals({navigation}) {
   const secureGoalsData = [
     {
       name: t('Goals.Screens.Safe'),
-      goalAmount: 20000,
+      goalAmount: safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0,
       balance: 5,
       monthlyContribution: 500,
     },
     {
       name: t('Goals.Screens.Property'),
-      goalAmount: 50000,
+      goalAmount: propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0,
       balance: 25,
       monthlyContribution: 100,
     },
     {
       name: t('Goals.Screens.Pension'),
-      goalAmount: 40000,
+      goalAmount: pensionRecommendations ? pensionRecommendations.GOAL_AMOUNT : 0,
       balance: 65,
       monthlyContribution: 300,
     },
@@ -143,42 +144,42 @@ export function Goals({navigation}) {
   const prioritiesData = [
     {
       name: t('Goals.GoalScreen.optimum'),
-      value: '37,500€',
+      value: '37500',
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Safe'),
-      value: '7,500€',
+      value: '7500',
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Property'),
-      value: '5,000€',
+      value: '5000',
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Pension'),
-      value: '7,500€',
+      value: '7500',
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Property')}`,
-      value: '12,500€',
+      value: '12500',
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Property')} & ${t('Goals.Screens.Pension')}`,
-      value: '12,500€',
+      value: '12500',
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Pension')}`,
-      value: '15,000€',
+      value: '15000',
       isSelected: false,
     },
     {
       name: t('Goals.GoalScreen.otherGoals'),
-      value: '17,500€',
+      value: '17500',
       isSelected: false,
     },
   ];
@@ -252,6 +253,8 @@ export function Goals({navigation}) {
     );
   };
 
+
+
   const unloadRecommendations = () => {
     console.log('unloading Recommendations');
     resetForDemo(); // to be removed
@@ -261,7 +264,7 @@ export function Goals({navigation}) {
   useEffect(() => {
     // to run whenever screen is loading
     const unsubscribe = navigation.addListener('focus', () => {
-      loadRecommendations();
+      loadRecommendations()
     });
     return unsubscribe;
   }, [navigation]);
@@ -286,7 +289,7 @@ export function Goals({navigation}) {
               {t('Goals.Status.goalEnum.goalAmount')}
             </Text>
             <Text style={[styles.labelText, styles.primaryTextColor]}>
-              {`${item.goalAmount}€`}
+              {`${formatAmount(item.goalAmount)}€`}
             </Text>
           </View>
           <View style={[styles.rawView, styles.line]}>
@@ -294,7 +297,7 @@ export function Goals({navigation}) {
               {t('Goals.GoalScreen.balance')}
             </Text>
             <Text style={[styles.labelText, styles.primaryTextColor]}>
-              {`${item.balance}€`}
+              {`${formatAmount(item.balance)}€`}
             </Text>
           </View>
           <View style={[styles.twoLineContainer, {paddingBottom: 25}]}>
@@ -304,7 +307,7 @@ export function Goals({navigation}) {
               </Text>
             </View>
             <Text style={[styles.labelText, styles.primaryTextColor]}>
-              {`${item.monthlyContribution}€`}
+              {`${formatAmount(item.monthlyContribution)}€`}
             </Text>
           </View>
         </View>
@@ -326,11 +329,8 @@ export function Goals({navigation}) {
             <View style={styles.underLine}>
               <TextInput
                 style={[styles.labelText, styles.marsTextColor]}
-                value={`7500\u20AC`}
+                value={`${formatAmount(7500)}\u20AC`}
               />
-              {/* <Text style={[styles.labelText, styles.marsTextColor]}>
-                  7500{'\u20AC'}
-                </Text> */}
             </View>
           </View>
 
@@ -341,7 +341,7 @@ export function Goals({navigation}) {
             <View style={styles.underLine}>
               <TextInput
                 style={[styles.labelText, styles.marsTextColor]}
-                value={`15,000\u20AC`}
+                value={`${formatAmount(15000)}\u20AC`}
               />
             </View>
           </View>
@@ -364,7 +364,7 @@ export function Goals({navigation}) {
             <View style={styles.underLine}>
               <TextInput
                 style={[styles.labelText, styles.marsTextColor]}
-                value={`97,500\u20AC`}
+                value={`${formatAmount(97500)}\u20AC`}
               />
             </View>
           </View>
@@ -505,7 +505,7 @@ export function Goals({navigation}) {
                   ]}>
                   <View style={styles.rawContainer}>
                     <Text style={styles.labelText}>{item.name}</Text>
-                    <Text style={styles.labelText}>{item.value}</Text>
+                    <Text style={styles.labelText}>{formatAmount(item.value)+ '€'}</Text>
                   </View>
                 </TouchableOpacity>
               ))

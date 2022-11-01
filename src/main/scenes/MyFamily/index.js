@@ -88,7 +88,7 @@ export default function MyFamily({navigation, route}) {
           profileCompleted: true,
         };
         setAsyncStorage('User_data', setData).then(data => {
-          dispatch(updateUser(userTokenFromStorage));
+          dispatch(updateUser(setData));
         });
       }
     });
