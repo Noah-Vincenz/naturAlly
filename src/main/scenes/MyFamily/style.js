@@ -49,7 +49,7 @@ inputParagraphText: {
     width:wp('90%'),
     paddingBottom:10,
     paddingTop:10,
-    backgroundColor: GREY_EXTRA_DARK_1,
+    backgroundColor: theme.TERTIARY_BACKGROUND_COLOR ,
     borderWidth:2,
   },
   calenderInputContainer1:{

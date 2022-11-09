@@ -98,7 +98,7 @@ export const getStyles = (theme) =>
     paddingBottom:10,
     paddingTop:10,
     alignSelf:'center',
-    backgroundColor: GREY_EXTRA_DARK_1,
+    backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
     borderWidth:2,
   },
   calenderInputContainer1:{

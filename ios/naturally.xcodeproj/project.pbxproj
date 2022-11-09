@@ -15,7 +15,6 @@
 		7898D410A74E4E209AC1AA35 /* nettoPro.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 165252BCA73C426D97658AF2 /* nettoPro.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A6ACDC5A6E00FC26D3BACD6C /* libPods-naturally-naturallyTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2621A866D6CCB2ED4A32606B /* libPods-naturally-naturallyTests.a */; };
-		C6B2FD9928F964CF009F4A54 /* hermes.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6B2FD9828F964CF009F4A54 /* hermes.xcframework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,7 +44,6 @@
 		6E87B7730EDBBF2A7C0F6620 /* Pods-naturally.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-naturally.debug.xcconfig"; path = "Target Support Files/Pods-naturally/Pods-naturally.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = naturally/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		BB138C01992CDED13E5D1CF5 /* libPods-naturally.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-naturally.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		C6B2FD9828F964CF009F4A54 /* hermes.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = hermes.xcframework; path = "Pods/hermes-engine/destroot/Library/Frameworks/universal/hermes.xcframework"; sourceTree = "<group>"; };
 		DEB38D2284CED5AFAB9AEFBF /* Pods-naturally.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-naturally.release.xcconfig"; path = "Target Support Files/Pods-naturally/Pods-naturally.release.xcconfig"; sourceTree = "<group>"; };
 		E03073501B461E36B209F7BC /* Pods-naturally-naturallyTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-naturally-naturallyTests.release.xcconfig"; path = "Target Support Files/Pods-naturally-naturallyTests/Pods-naturally-naturallyTests.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -64,7 +62,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C6B2FD9928F964CF009F4A54 /* hermes.xcframework in Frameworks */,
 				13A9CEC63597199B68416753 /* libPods-naturally.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -105,7 +102,6 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				C6B2FD9828F964CF009F4A54 /* hermes.xcframework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				BB138C01992CDED13E5D1CF5 /* libPods-naturally.a */,
 				2621A866D6CCB2ED4A32606B /* libPods-naturally-naturallyTests.a */,

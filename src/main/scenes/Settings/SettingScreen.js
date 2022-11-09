@@ -1,0 +1,389 @@
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  SafeAreaView,
+  TouchableOpacity,
+  Image,
+} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {styles} from '../components/Inputfield/style';
+import {useDispatch, useSelector} from 'react-redux';
+import {useTranslation} from 'react-i18next';
+import {
+  FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_MEDIUM_18,
+  FONT_SIZE_SMALL_15,
+  FONT_SIZE_SMALL_16,
+  FONT_SIZE_STANDARD_SMALL,
+} from '../../resources/styles/typography';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
+import {
+  GREY_DARK_EXTRA,
+  GREY_EXTRA_DARK_1,
+  GREY_MEDIUM,
+  WHITE_DARK,
+} from '../../resources/styles/colours';
+import {MyAppBar} from '../../components/MyAppBar';
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {Icon} from 'react-native-elements';
+import Popover, {
+  PopoverMode,
+  PopoverPlacement,
+} from 'react-native-popover-view';
+import {Switch} from 'react-native-switch';
+import {switchTheme} from '../../state/theme/action-creator';
+import {DarkTheme, LightTheme} from '../../util/theme/Themes';
+import '../../../main/util/i18n.config';
+
+export default function SettingScreen({navigation}) {
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  const {t, i18n} = useTranslation();
+  const [userData, setUserData] = useState();
+  const ENGLISH_LANGUAGE = 'en_GB';
+  const GERMAN_LANGUAGE = 'de_DE';
+  const [selectedLanguage, setSelectedLanguage] = useState(
+    i18n && i18n.language ? i18n.language : ENGLISH_LANGUAGE,
+  );
+  const [toggle, setToggle] = useState(false);
+  const [notificationEnabled, setNotificationEnabled] = useState(false);
+  const toggleNotificationSwitch = () =>
+    setNotificationEnabled(previousState => !previousState);
+  const [themeEnabled, setThemeEnabled] = useState(false);
+  const toggleThemeSwitch = () =>
+    setThemeEnabled(previousState => !previousState);
+  const themeColor = useSelector(state => state.ThemeReducer.color);
+  const dispatchTheme = useDispatch();
+
+  useEffect(() => {
+    getAsyncStorage('User_data').then(user => {
+      setUserData(user);
+    });
+    getAsyncStorage('themeMode').then(theme => {
+      if (theme == 'Light') {
+        setThemeEnabled(false);
+      } else {
+        setThemeEnabled(true);
+      }
+    });
+  }, []);
+
+  const onChangeTheme = async val => {
+    toggleThemeSwitch(val);
+    console.log('val', val);
+    if (val) {
+      dispatchTheme(switchTheme(DarkTheme));
+      setAsyncStorage('themeMode', 'Dark');
+    } else {
+      dispatchTheme(switchTheme(LightTheme));
+      setAsyncStorage('themeMode', 'Light');
+    }
+  };
+
+  const onChangeLanguage = language => {
+    i18n
+      .changeLanguage(language)
+      .then(() => {
+        setSelectedLanguage(language);
+        setAsyncStorage('Languages', language);
+      })
+      .catch(err => console.log(err));
+  };
+
+  const onChangeNotification = val => {
+    toggleNotificationSwitch(val);
+  };
+
+  const displayLanguage = key => {
+    switch (key) {
+      case ENGLISH_LANGUAGE:
+        return t('Preference.Language.EN');
+      case GERMAN_LANGUAGE:
+        return t('Preference.Language.DE');
+        break;
+
+      default:
+        break;
+    }
+  };
+  return (
+    <SafeAreaView style={{flex: 1}}>
+      <MyAppBar
+        imageLeftStyle={{marginLeft: wp('2%')}}
+        titleName={t('Drawer.Settings')}
+        titleNameStyle={styles.headerLabel}
+        leftImage={require('../../resources/img/ic-logo-1.png')}
+        onLeftImagePress={() => navigation.openDrawer()}
+      />
+
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <View style={styles.container}>
+          <TouchableOpacity style={styles.avatarIconViewStyle}>
+            <Image
+              source={{
+                uri: 'https://www.gravatar.com/avatar/205e460b479e2e5b48aec07710c08d50',
+              }}
+              style={styles.profilePictureImg}
+            />
+          </TouchableOpacity>
+          <Text style={styles.label}>{`${
+            userData && userData.first_name ? userData.first_name : ''
+          } ${userData && userData.last_name ? userData.last_name : ''}`}</Text>
+          <Text style={[styles.labelText, {fontSize: FONT_SIZE_SMALL_16}]}>{`${
+            userData && userData.email ? userData.email : ''
+          }`}</Text>
+        </View>
+        <View style={{marginTop: hp('4%')}}>
+          <TouchableOpacity style={styles.topContainer}>
+            <Text style={styles.label}>
+              {t('SettingScreen.AccountSettings')}
+            </Text>
+          </TouchableOpacity>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>{t('SettingScreen.EditProfile')}</Text>
+            <TouchableOpacity style={styles.rightContainer}>
+              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>
+              {t('SettingScreen.ChangePassword')}
+            </Text>
+            <TouchableOpacity style={styles.rightContainer}>
+              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>{t('SettingScreen.Language')}</Text>
+            <Popover
+              isVisible={toggle}
+              popoverStyle={{
+                backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+                borderRadius: 12,
+                width: 117,
+                height: 70,
+              }}
+              placement={PopoverPlacement.BOTTOM}
+              onRequestClose={() => setToggle(false)}
+              from={
+                <TouchableOpacity
+                  onPress={() => setToggle(true)}
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}>
+                  <Text style={styles.label}>
+                    {displayLanguage(selectedLanguage)}
+                  </Text>
+                  <Icon
+                    name={!toggle ? 'keyboard-arrow-down' : 'keyboard-arrow-up'}
+                    color={theme.PRIMARY_TEXT_COLOR}
+                    size={25}
+                  />
+                </TouchableOpacity>
+              }>
+              <TouchableOpacity
+                onPress={() => {
+                  onChangeLanguage(ENGLISH_LANGUAGE);
+                  //   setSelectedLanguage(ENGLISH_LANGUAGE);
+                  setToggle(false);
+                }}
+                style={[
+                  styles.columView,
+                  selectedLanguage == ENGLISH_LANGUAGE
+                    ? {backgroundColor: theme.GREY_PRIMARY}
+                    : {},
+                ]}>
+                <Text style={styles.label}>
+                  {displayLanguage(ENGLISH_LANGUAGE)}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  onChangeLanguage(GERMAN_LANGUAGE);
+                  //   setSelectedLanguage(GERMAN_LANGUAGE);
+                  setToggle(false);
+                }}
+                style={[
+                  styles.columView,
+                  selectedLanguage == GERMAN_LANGUAGE
+                    ? {backgroundColor: theme.GREY_PRIMARY}
+                    : {},
+                ]}>
+                <Text style={styles.label}>
+                  {displayLanguage(GERMAN_LANGUAGE)}
+                </Text>
+              </TouchableOpacity>
+            </Popover>
+          </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>
+              {t('SettingScreen.PushNotifications')}
+            </Text>
+            <Switch
+              value={notificationEnabled}
+              onValueChange={val => onChangeNotification(val)}
+              circleSize={25}
+              barHeight={25}
+              backgroundActive={themeColor}
+              backgroundInactive={GREY_EXTRA_DARK_1}
+              circleActiveColor={theme.PRIMARY_TEXT_COLOR}
+              circleInActiveColor={theme.GREY_PRIMARY}
+              changeValueImmediately={true}
+              innerCircleStyle={styles.switchCircle}
+              renderActiveText={false}
+              renderInActiveText={false}
+              switchLeftPx={3}
+              switchRightPx={3}
+              switchWidthMultiplier={2}
+              switchBorderRadius={50}
+            />
+          </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>{t('SettingScreen.DarkMode')}</Text>
+            <Switch
+              value={themeEnabled}
+              onValueChange={val => {
+                onChangeTheme(val);
+              }}
+              circleSize={25}
+              barHeight={25}
+              backgroundActive={themeColor}
+              backgroundInactive={GREY_EXTRA_DARK_1}
+              circleActiveColor={theme.PRIMARY_TEXT_COLOR}
+              circleInActiveColor={theme.GREY_PRIMARY}
+              changeValueImmediately={true}
+              innerCircleStyle={styles.switchCircle}
+              renderActiveText={false}
+              renderInActiveText={false}
+              switchLeftPx={3}
+              switchRightPx={3}
+              switchWidthMultiplier={2}
+              switchBorderRadius={50}
+            />
+          </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>{t('SettingScreen.AboutUs')}</Text>
+            <TouchableOpacity style={styles.rightContainer}>
+              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>{t('SettingScreen.PrivacyPolicy')}</Text>
+            <TouchableOpacity style={styles.rightContainer}>
+              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>
+              {t('SettingScreen.TermsConditions')}
+            </Text>
+            <TouchableOpacity style={styles.rightContainer}>
+              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+            </TouchableOpacity>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const getStyles = theme =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      alignItems: 'center',
+    },
+    scrollContainer: {
+      paddingBottom: hp('2%'),
+    },
+    label: {
+      fontSize: FONT_SIZE_MEDIUM_18,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    headerLabel: {
+      fontSize: FONT_SIZE_STANDARD_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    block: {
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      borderRadius: 10,
+      marginVertical: hp('1.5%'),
+      justifyContent: 'center',
+      borderWidth: 1,
+      borderColor: GREY_EXTRA_DARK_1,
+    },
+    labelText: {
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    upperCase: {
+      textTransform: 'uppercase',
+    },
+    avatarIconViewStyle: {
+      borderRadius: 10,
+      borderWidth: wp('0.3%'),
+      borderColor: theme.WHITE,
+      width: wp('15%'),
+      height: wp('15%'),
+      overflow: 'hidden',
+      margin: wp('2%'),
+      position: 'relative',
+    },
+    profilePictureImg: {
+      flex: 1,
+      width: null,
+      height: null,
+      resizeMode: 'contain',
+    },
+    topContainer: {
+      backgroundColor: theme.GREY_EXTRA_DARK_COLOR,
+      height: hp('6%'),
+      justifyContent: 'center',
+      paddingLeft: wp('5%'),
+      marginBottom: hp('1.5%'),
+    },
+    rowContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      height: hp('6%'),
+      paddingHorizontal: wp('5%'),
+      justifyContent: 'space-between',
+    },
+    rightContainer: {
+      flex: 0.2,
+      alignItems: 'flex-end',
+      justifyContent: 'flex-end',
+    },
+    columView: {
+      flex: 0.5,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    switchCircle: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: 20,
+      width: 20,
+      borderRadius: 10,
+      borderWidth: 0,
+    },
+  });
