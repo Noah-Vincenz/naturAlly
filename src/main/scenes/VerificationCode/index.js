@@ -116,10 +116,12 @@ export function VerificationCode({navigation, route}) {
       getAsyncStorage('User_data').then(userTokenFromStorage => {
         console.log('/////', userTokenFromStorage);
         if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-          userTokenFromStorage.loggedIn = true,
-          dispatch(restoreUsertoken(userTokenFromStorage));
-          // navigation.navigate("Color Selection")
-          setAsyncStorage('User_data', userTokenFromStorage).then(data => {
+          const setData = {
+            ...userTokenFromStorage,
+            loggedIn: true,
+          };
+          dispatch(restoreUsertoken(setData));
+          setAsyncStorage('User_data', setData).then(data => {
             navigation.navigate('Face Id');
           });
         }
@@ -183,10 +185,7 @@ export function VerificationCode({navigation, route}) {
               </Text>
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity
-            disabled={code.length < 3}
-            style={styles.iconBtn}
-            onPress={handleSubmit}>
+          <TouchableOpacity style={styles.iconBtn} onPress={handleSubmit}>
             {themeColor === theme.GREEN_MERCURY ? (
               <Image
                 source={require('resources/img/next-btn-green-icon.png')}

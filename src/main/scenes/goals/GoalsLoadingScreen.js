@@ -47,12 +47,12 @@ export function GoalsLoadingScreen({navigation}) {
         setIsModalVisible(false);
       } else {
         setIsModalVisible(true);
-        data.isMarsModalVisible = true;
+        const setData = {
+          ...data,
+          isMarsModalVisible: true,
+        };
         setAsyncStorage('User_data', data).then(data => {
           console.log('data', data);
-          // dispatch(updateUser(userTokenFromStorage));
-          // // navigation.navigate("Color Selection")
-          // navigation.navigate('RootNavigator', { screen: 'Main Tabs' })
         });
       }
     });
@@ -116,14 +116,10 @@ export function GoalsLoadingScreen({navigation}) {
                   style={styles.assessButtonViewStyle}
                   onPress={() =>
                     navigation.navigate('Status', {
-                      nextScreen: t("Goals.Screens.Goals"),
+                      nextScreen: t('Goals.Screens.Goals'),
                     })
                   }>
-                  <Text
-                    style={[
-                      styles.investmentButtonTextStyle,
-                      {color: theme.PRIMARY_TEXT_COLOR},
-                    ]}>
+                  <Text style={styles.investmentButtonTextStyle}>
                     {t('ImpactScreen.getStarted')}
                   </Text>
                 </TouchableOpacity>
@@ -164,7 +160,7 @@ const getStyles = theme =>
       justifyContent: 'center',
     },
     investmentButtonTextStyle: {
-      color: theme.WHITE,
+      color: theme.WHITE_DARK,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
       fontFamily: FONT_FAMILY_NETTO_PRO,

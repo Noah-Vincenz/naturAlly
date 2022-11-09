@@ -174,7 +174,7 @@ const getStyles = theme =>
       alignSelf: 'flex-start',
     },
     whiteTextStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,

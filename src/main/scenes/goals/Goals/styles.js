@@ -15,9 +15,6 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import {
-  GREY_DARK_EXTRA,
-  GREY_EXTRA_DARK_1,
-  GREY_LIGHT,
   GREY_MEDIUM,
   RED_MARS_DARK,
 } from '../../../resources/styles/colours';
@@ -125,17 +122,17 @@ export const getStyles = theme =>
       color: theme.PRIMARY_TEXT_COLOR,
     },
     block: {
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderRadius: 10,
       marginVertical: hp('1.5%'),
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: GREY_EXTRA_DARK_1,
+      borderColor: theme.TERTIARY_BACKGROUND_COLOR,
     },
     labelText: {
       fontSize: FONT_SIZE_EXTRA_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
-      color: GREY_MEDIUM,
+      color: theme.SECONDARY_TEXT_COLOR,
     },
     rawContainer: {
       flexDirection: 'row',
@@ -160,7 +157,7 @@ export const getStyles = theme =>
     },
     separator: {
       borderWidth: 1,
-      borderColor: GREY_MEDIUM,
+      borderColor: theme.TERTIARY_TEXT_COLOR,
       marginVertical: hp('3%'),
       opacity: 0.2,
     },
@@ -171,13 +168,13 @@ export const getStyles = theme =>
       width: Dimensions.get('window').width / 2.3,
       marginVertical: hp('2%'),
       borderWidth: 1,
-      borderColor: GREY_EXTRA_DARK_1,
+      borderColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderRadius: 15,
       flex: 1,
       marginHorizontal: 5,
     },
     progressContainer: {
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderTopLeftRadius: 15,
       borderTopRightRadius: 15,
     },
@@ -187,7 +184,7 @@ export const getStyles = theme =>
       width: 60,
       borderRadius: 30,
       borderWidth: 5,
-      borderColor: GREY_MEDIUM,
+      borderColor: theme.SECONDARY_TEXT_COLOR,
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -200,7 +197,7 @@ export const getStyles = theme =>
       alignItems: 'center',
     },
     plusContainer: {position: 'absolute', bottom: 7},
-    plusText: {color: theme.PRIMARY_TEXT_COLOR, fontSize: FONT_SIZE_STANDARD},
+    plusText: {color: theme.BUTTON_TEXT_COLOR, fontSize: FONT_SIZE_STANDARD},
     primaryTextColor: {
       color: theme.PRIMARY_TEXT_COLOR,
     },
@@ -215,7 +212,7 @@ export const getStyles = theme =>
     },
     line: {
       borderWidth: 1,
-      borderColor: GREY_EXTRA_DARK_1,
+      borderColor: theme.TERTIARY_BACKGROUND_COLOR,
     },
     buttonView: {
       height: hp('6%'),

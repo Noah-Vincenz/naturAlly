@@ -14,8 +14,6 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import {
-  GREY_DARK_EXTRA,
-  GREY_DARK_EXTRA_1,
   GREY_EXTRA_DARK_1,
 } from '../../../../resources/styles/colours';
 
@@ -44,7 +42,7 @@ export const getStyles = (theme, themeColor) =>
     sectionHeader: {
       padding: '4%',
       flexDirection: 'row',
-      backgroundColor: GREY_DARK_EXTRA_1,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       marginVertical: hp('0.5%'),
       alignItems: 'center',
       // borderWidth: 0.5,
@@ -163,7 +161,7 @@ export const getStyles = (theme, themeColor) =>
     addAssetButtonText: {
       alignSelf: 'center',
       fontSize: FONT_SIZE_SMALL,
-      color: theme.PRIMARY_TEXT_COLOR,
+      color: theme.WHITE_DARK,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       textTransform: 'uppercase',
     },
@@ -201,14 +199,14 @@ export const getStyles = (theme, themeColor) =>
       zIndex: 10,
     },
     dropDownStyle: {
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderColor: GREY_EXTRA_DARK_1,
       borderWidth: 1,
       borderBottomLeftRadius: 0,
       borderBottomRightRadius: 0,
     },
     dropDownDropDownStyle: {
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderWidth: 0,
       borderRadius: 0,
       alignSelf: 'center',
@@ -219,13 +217,13 @@ export const getStyles = (theme, themeColor) =>
     },
     dropDownItem: {
       justifyContent: 'flex-start',
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderColor: theme.PRIMARY_BORDER_COLOR,
       borderBottomWidth: 0.5,
     },
     selectedDropDownItemText: {
       fontSize: FONT_SIZE_SMALL,
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       color: theme.SECONDARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
@@ -243,7 +241,7 @@ export const getStyles = (theme, themeColor) =>
     continueButtonText: {
       paddingVertical: '4%',
       textAlign: 'center',
-      color: theme.PRIMARY_TEXT_COLOR,
+      color: theme.WHITE_DARK,
       fontSize: FONT_SIZE_STANDARD_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
@@ -265,7 +263,7 @@ export const getStyles = (theme, themeColor) =>
       paddingBottom: 10,
       paddingTop: 10,
       alignSelf: 'center',
-      backgroundColor: GREY_EXTRA_DARK_1,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderWidth: 2,
       //borderColor:theme.PRIMARY_BORDER_COLOR
     },
