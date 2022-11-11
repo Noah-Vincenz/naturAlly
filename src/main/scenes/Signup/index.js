@@ -183,8 +183,6 @@ export function Signup({navigation}) {
       profileCompleted: false,
       isBiometricAgreed: 'NoResponse',
       userId,
-      isFinanceModalVisible: false,
-      isMarsModalVisible: false,
     };
     AsyncStorage.setItem('User_data', JSON.stringify(userData), err => {
       if (err) {

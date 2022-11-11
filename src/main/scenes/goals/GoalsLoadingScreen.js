@@ -47,12 +47,12 @@ export function GoalsLoadingScreen({navigation}) {
         setIsModalVisible(false);
       } else {
         setIsModalVisible(true);
-        const setData = {
-          ...data,
-          isMarsModalVisible: true,
-        };
+        data.isMarsModalVisible = true;
         setAsyncStorage('User_data', data).then(data => {
           console.log('data', data);
+          // dispatch(updateUser(userTokenFromStorage));
+          // // navigation.navigate("Color Selection")
+          // navigation.navigate('RootNavigator', { screen: 'Main Tabs' })
         });
       }
     });
@@ -116,7 +116,7 @@ export function GoalsLoadingScreen({navigation}) {
                   style={styles.assessButtonViewStyle}
                   onPress={() =>
                     navigation.navigate('Status', {
-                      nextScreen: t('Goals.Screens.Goals'),
+                      nextScreen: t("Goals.Screens.Goals"),
                     })
                   }>
                   <Text style={styles.investmentButtonTextStyle}>

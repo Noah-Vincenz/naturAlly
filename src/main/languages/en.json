@@ -304,7 +304,10 @@
     "Copy": "Copy People",
     "Settings": "Settings",
     "InviteFriends": "Invite Friends",
-    "Logout": "Logout"
+    "Logout": "Logout",
+    "Community": "Community",
+    "Balance": "Balance",
+    "Imprint": "Imprint"
   },
   "Profile": {
     "header": "Your Profile",

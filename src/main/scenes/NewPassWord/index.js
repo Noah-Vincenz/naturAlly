@@ -55,10 +55,7 @@ export function NewPasswordScreen({navigation}) {
       AsyncStorage.getItem('User_data').then(User_data => {
         if (User_data) {
           const userData = JSON.parse(User_data);
-          const setData = {
-            ...userData,
-            password: password,
-          };
+          userData.password = password;
           setAsyncStorage('User_data', userData).then(data => {
             console.log('qwert', data);
             dispatch(restoreUsertoken(userData));

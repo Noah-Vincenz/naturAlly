@@ -109,6 +109,7 @@ export default function SettingScreen({navigation}) {
         break;
 
       default:
+        t('Preference.Language.EN');
         break;
     }
   };
@@ -149,7 +150,11 @@ export default function SettingScreen({navigation}) {
           <View style={styles.rowContainer}>
             <Text style={styles.label}>{t('SettingScreen.EditProfile')}</Text>
             <TouchableOpacity style={styles.rightContainer}>
-              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+              <Icon
+                name="keyboard-arrow-right"
+                color={theme.PRIMARY_TEXT_COLOR}
+                size={24}
+              />
             </TouchableOpacity>
           </View>
 
@@ -158,7 +163,11 @@ export default function SettingScreen({navigation}) {
               {t('SettingScreen.ChangePassword')}
             </Text>
             <TouchableOpacity style={styles.rightContainer}>
-              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+              <Icon
+                name="keyboard-arrow-right"
+                color={theme.PRIMARY_TEXT_COLOR}
+                size={24}
+              />
             </TouchableOpacity>
           </View>
 
@@ -182,8 +191,10 @@ export default function SettingScreen({navigation}) {
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}>
-                  <Text style={styles.label}>
-                    {displayLanguage(selectedLanguage)}
+                  <Text style={[styles.label]}>
+                    {displayLanguage(selectedLanguage)
+                      ? displayLanguage(selectedLanguage)
+                      : t('Preference.Language.EN')}
                   </Text>
                   <Icon
                     name={!toggle ? 'keyboard-arrow-down' : 'keyboard-arrow-up'}
@@ -278,14 +289,22 @@ export default function SettingScreen({navigation}) {
           <View style={styles.rowContainer}>
             <Text style={styles.label}>{t('SettingScreen.AboutUs')}</Text>
             <TouchableOpacity style={styles.rightContainer}>
-              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+              <Icon
+                name="keyboard-arrow-right"
+                color={theme.PRIMARY_TEXT_COLOR}
+                size={24}
+              />
             </TouchableOpacity>
           </View>
 
           <View style={styles.rowContainer}>
             <Text style={styles.label}>{t('SettingScreen.PrivacyPolicy')}</Text>
             <TouchableOpacity style={styles.rightContainer}>
-              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+              <Icon
+                name="keyboard-arrow-right"
+                color={theme.PRIMARY_TEXT_COLOR}
+                size={24}
+              />
             </TouchableOpacity>
           </View>
 
@@ -294,7 +313,11 @@ export default function SettingScreen({navigation}) {
               {t('SettingScreen.TermsConditions')}
             </Text>
             <TouchableOpacity style={styles.rightContainer}>
-              <Icon name="keyboard-arrow-right" color={theme.PRIMARY_TEXT_COLOR} size={24} />
+              <Icon
+                name="keyboard-arrow-right"
+                color={theme.PRIMARY_TEXT_COLOR}
+                size={24}
+              />
             </TouchableOpacity>
           </View>
         </View>
