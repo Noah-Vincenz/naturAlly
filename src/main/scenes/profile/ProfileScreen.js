@@ -342,6 +342,7 @@ export function ProfileScreen({navigation}) {
                   </Text>
                 </TouchableOpacity>
               </View>
+
               <View style={styles.friendListContainer}>
                 <Text style={styles.friendHintStyle}>
                   {t('Profile.friends')}
@@ -419,6 +420,7 @@ export function ProfileScreen({navigation}) {
                   )}
                 />
               </View>
+
               <TouchableOpacity
                 style={styles.investmentButtonViewStyle}
                 onPress={() =>

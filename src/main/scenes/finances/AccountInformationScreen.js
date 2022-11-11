@@ -93,6 +93,8 @@ export function AccountInformationScreen({route, navigation}) {
     ],
   };
 
+export function AccountInformationScreen({ route, navigation }) {
+  const { fromAccount } = route.params;
   return (
     <ScrollView contentContainerStyle={{flex: 1}}>
       <View style={{marginHorizontal: 5}}>
@@ -256,19 +258,61 @@ export function AccountInformationScreen({route, navigation}) {
           </View>
         </TouchableOpacity>
       </View>
-    </ScrollView>
+      <TouchableOpacity style={styles.buttonContainer} onPress={() => { 
+        navigation.navigate('Transactions', { 
+          screen: 'Transactions', // this needs to be specifically stated to allow passing of params into nested navigator
+          params: {
+            fromAccount: fromAccount
+          }
+        })
+      }}>
+        <Text style={styles.buttonText}>Transactions</Text>
+        <View style={styles.buttonIcon}>
+            <Icon
+              name='keyboard-arrow-right'
+              color={WHITE_DARK}
+              size={35}
+            />
+        </View>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.buttonContainer} onPress={() => { 
+        navigation.navigate('Standing Orders', {
+          fromAccount: fromAccount
+        });
+      }}>
+        <Text style={styles.buttonText}>Standing Orders</Text>
+        <View style={styles.buttonIcon}>
+            <Icon
+            name='keyboard-arrow-right'
+            color={WHITE_DARK}
+            size={35}
+            />
+        </View>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.buttonContainer} onPress={() => { 
+        navigation.navigate('Direct Debits', {
+          fromAccount: fromAccount
+        });
+      }}>
+        <Text style={styles.buttonText}>Direct Debits</Text>
+        <View style={styles.buttonIcon}>
+            <Icon
+            name='keyboard-arrow-right'
+            color={WHITE_DARK}
+            size={35}
+            />
+        </View>
+      </TouchableOpacity>
+    </View>
   );
-}
+};
 
-const getStyles = theme =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
       alignItems: 'center',
     },
-    buttonContainer: {
-      backgroundColor: GREY_EXTRA_DARK,
-      alignSelf: 'center',
+    accountsContainer: {
       width: '100%',
       margin: '0.5%',
       borderColor: GREY_DARK,
@@ -318,64 +362,56 @@ const getStyles = theme =>
       borderBottomLeftRadius: 10,
       backgroundColor: theme.GREEN_MERCURY,
     },
-    smallButton: {
-      flex: 0.5,
-      alignItems: 'center',
-      height: 30,
-      justifyContent: 'center',
-    },
-    rightButton: {
-      borderBottomRightRadius: 10,
-      backgroundColor: theme.GREY_PRIMARY,
-    },
-    rowContainer: {
+    accountContainerTop: {
       flexDirection: 'row',
-      // alignItems: 'center',
-      justifyContent: 'center',
-      padding: 10,
-      borderRadius: 10,
+      padding: '2%',
     },
-    rowLine: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+    bankLogo: {
+      flex: 1,
+      width: null,
+      height: null,
+      resizeMode: 'contain',
+      marginRight: '1%'
     },
-    imageContainer: {
-      flex: 0.2,
-      justifyContent: 'center',
-      alignItems: 'center',
+    labelAndBankIdContainer: {
+      flex: 10
     },
-    buttonView: {
-      height: hp('6%'),
-      backgroundColor: theme.GREEN_MERCURY,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 10,
+    schemesContainer: {
+      alignItems: 'flex-start',
+      padding: '1%',
+      marginBottom: '2%'
     },
-    upperCase: {
-      textTransform: 'uppercase',
+    schemesContainerText: {
+      fontSize: FONT_SIZE_SMALL,
+      color: GREY_MEDIUM
     },
-    footerMargin: {
-      marginBottom: hp('8%'),
-      marginTop: hp('1%'),
+    accountContainerMiddle: {
+      alignItems: 'flex-start',
+      padding: '1%',
     },
-    rowStyle: {flexDirection: 'row', alignItems: 'center'},
-    row: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      padding: 10,
+    accountContainerTopText: {
+      color: GREY_EXTRA_LIGHT
     },
-    roundView: {
-      backgroundColor: theme.GREY_PRIMARY,
-      height: 24,
-      width: 24,
-      borderRadius: 12,
-      justifyContent: 'center',
-      alignItems: 'center',
+    accountContainerMiddleText: {
+      fontSize: FONT_SIZE_SMALL,
+      color: GREY_MEDIUM
     },
-    separator: {borderBottomWidth: 1, borderColor: GRAY_BLACK},
-    bottomView: {
+    buttonContainer: {
+      backgroundColor: GREY_EXTRA_DARK,
+      alignSelf: 'center',
+      width: '100%',
+      margin: '0.5%',
+      borderColor: GREY_DARK,
+      borderBottomWidth: 0.5,
+      borderTopWidth: 0.5,
+      paddingVertical: '4%',
+      paddingLeft: '2%',
+      flexDirection: 'row'
+    },
+    buttonText: {
+    },
+    buttonIcon: {
+      alignSelf: 'center',
       position: 'absolute',
       bottom: 0,
       right: 0,
@@ -393,4 +429,4 @@ const getStyles = theme =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-  });
+});

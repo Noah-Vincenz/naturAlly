@@ -1,23 +1,12 @@
 import React from 'react';
 import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
 import {ORANGE_RISK} from '../resources/styles/colours';
-import {
-  FONT_SIZE_EXTRA_SMALL,
-  FONT_SIZE_STANDARD_SMALL,
-} from '../resources/styles/typography';
+import {FONT_SIZE_EXTRA_SMALL, FONT_SIZE_STANDARD_SMALL} from '../resources/styles/typography';
 import {useSelector} from 'react-redux';
-import {
-  heightPercentageToDP,
-  widthPercentageToDP,
-} from 'react-native-responsive-screen';
+import {heightPercentageToDP, widthPercentageToDP} from 'react-native-responsive-screen';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
-export const RadioButtonWithText = ({
-  onPress,
-  selected,
-  children,
-  unSelectedTextColor = false,
-}) => {
+export const RadioButtonWithText = ({onPress, selected, children}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
@@ -25,25 +14,11 @@ export const RadioButtonWithText = ({
       <TouchableOpacity
         testID={'RadioButtonCircel'}
         onPress={onPress}
-        style={
-          selected
-            ? styles.radioButtonNew
-            : [styles.radioButtonNew, styles.borderColorGray]
-        }>
-        {selected ? (
-          <View style={styles.radioButtonIconNew} />
-        ) : (
-          <View style={[styles.radioButtonIconNew, styles.bgColorGray]} />
-        )}
+        style={selected ? styles.radioButtonNew : [styles.radioButtonNew, styles.borderColorGray]}>
+        {selected ? <View style={styles.radioButtonIconNew} /> : <View style={[styles.radioButtonIconNew, styles.bgColorGray]} />}
       </TouchableOpacity>
       <TouchableOpacity onPress={onPress} style={styles.radioButtonTextButton}>
-        <Text
-          style={[
-            styles.radioButtonText,
-            !selected && unSelectedTextColor ? {color: theme.TERTIARY_TEXT_COLOR} : {},
-          ]}>
-          {children}
-        </Text>
+        <Text style={styles.radioButtonText}>{children}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -159,7 +134,7 @@ const getStyles = theme =>
     },
     radioButtonTextButton: {
       flex: 1,
-      marginVertical: heightPercentageToDP('0.4%'),
+      marginVertical: heightPercentageToDP('0.4%')
     },
     radioButtonText: {
       // backgroundColor: theme.SECONDARY_BACKGROUND_COLOR,
