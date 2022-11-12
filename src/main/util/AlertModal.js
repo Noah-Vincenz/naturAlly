@@ -46,7 +46,8 @@ export const TwoButtonAlertModal = ({
           style={styles.modalButtonLeft}
           onPress={() => {
             setModalAlertEnabled(false);
-            navigation.navigate(modalAlertNextScreen, {});
+            if (modalAlertNextScreen)
+              navigation.navigate(modalAlertNextScreen, {});
           }}>
           <Text style={[styles.modalButtonText, styles.uppercase]}>
             {t('Goals.GoalScreen.yes')}
@@ -316,7 +317,7 @@ export const SingleButtonAlertModalOKLarge = ({
         ]}
         onPress={() => {
           setModalAlertEnabled(false);
-          if(navigation) navigation.navigate(screenName);
+          if (navigation && screenName) navigation.navigate(screenName);
         }}>
         <Text style={styles.modalButtonText}>OK</Text>
       </TouchableOpacity>
