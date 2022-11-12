@@ -43,6 +43,12 @@ import {RadioButtonWithText} from 'src/model/RadioButtons.js';
 import Toast from 'react-native-toast-message';
 import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
 
+const getValueTextInputChange = numberAsText => {
+  let numberWithoutCommas = numberAsText
+    .replaceAll(',', '')
+    .replaceAll('.', '');
+  return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+};
 export default function MakePayment({route, navigation}) {
   const {fromAccount} = route.params;
   const {fromAccountInfo} = route.params;
@@ -207,8 +213,8 @@ export default function MakePayment({route, navigation}) {
         <View style={{alignItems: 'center'}}>
           <Inputfield
             style={styles.inputStyle}
-            onChangeText={text => setAmount(text)}
-            value={amount}
+            onChangeText={text => setAmount(text.toString())}
+            value={amount ? getValueTextInputChange(amount.toString()) : ''}
             labelText="Amount"
             autoCapitalize="none"
             borderColorProp={theme.GREEN_MERCURY}

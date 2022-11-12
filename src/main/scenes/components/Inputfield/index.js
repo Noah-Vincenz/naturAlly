@@ -115,6 +115,7 @@ const Inputfield = ({
               : {borderBottomColor: themeColor}
             : {borderBottomColor: theme.TERTIARY_TEXT_COLOR},
         ]}
+        value={value}
         onFocus={handleFocus}
         onBlur={handleBlur}
         onChangeText={onChangeText}

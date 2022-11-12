@@ -114,8 +114,8 @@ export default function PaySomeoneNew({navigation}) {
       }
       dispatch(
         saveRecipientData(finalRecipientData, result => {
-          if(result) {
-            navigation.navigate('Select Recipient')
+          if (result) {
+            navigation.navigate('CurrentSavingScreen');
           }
         }),
       );
