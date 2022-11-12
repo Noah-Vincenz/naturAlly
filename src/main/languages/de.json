@@ -111,6 +111,7 @@
     "pensionStart": "Rentenbeginn",
     "pensionValuePrediction": "Voraussichtlicher Rentenwert",
     "other": "Andere",
+    "goalStatusAlertText": "Wenn Sie sich dafür entscheiden, wie bisher weiterzumachen, erhalten Sie kein ganzheitliches Bild Ihrer finanziellen Situation. Das ist sogar wichtig, denn Ihre gesamte Situation sollte in Ihre persönliche Finanzplanung einfließen. Wir empfehlen Ihnen, einen Berater zu konsultieren oder Ihre Entscheidung bezüglich dieses Ausschlusses zu überdenken.",
     "AdditionalGoal": {
       "goalDatePlaceholder": "Ziel Datum",
       "goalNamePlaceholder": "Ziel Name",

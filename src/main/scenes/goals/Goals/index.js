@@ -20,6 +20,7 @@ import {
   SafeExplanationModalAlertOK,
   PropertyExplanationModalAlertOK,
   PensionExplanationModalAlertOK,
+  ChangesGoalModal,
 } from '../util/GoalsScreenModalAlert';
 import {goalsReducer, initialState} from '../util/GoalsReducer';
 import {useSelector} from 'react-redux';
@@ -63,6 +64,7 @@ export function Goals({navigation}) {
   const [viewHight, setViewHeight] = useState(250);
   const [changesModalAlertEnabled, setChangesModalAlertEnabled] =
     useState(false);
+  const [goalModelAlertEnabled, setGoalModelAlertEnabled] = useState(false);
   const [changesModalAlertNextScreen, setChangesModalAlertNextScreen] =
     useState(null);
   const [
@@ -129,13 +131,17 @@ export function Goals({navigation}) {
     },
     {
       name: t('Goals.Screens.Property'),
-      goalAmount: propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0,
+      goalAmount: propertyRecommendations
+        ? propertyRecommendations.GOAL_AMOUNT
+        : 0,
       balance: 25,
       monthlyContribution: 100,
     },
     {
       name: t('Goals.Screens.Pension'),
-      goalAmount: pensionRecommendations ? pensionRecommendations.GOAL_AMOUNT : 0,
+      goalAmount: pensionRecommendations
+        ? pensionRecommendations.GOAL_AMOUNT
+        : 0,
       balance: 65,
       monthlyContribution: 300,
     },
@@ -253,7 +259,9 @@ export function Goals({navigation}) {
     );
   };
 
-
+  const openPopupFromNoPress = data => {
+    setGoalModelAlertEnabled(true);
+  };
 
   const unloadRecommendations = () => {
     console.log('unloading Recommendations');
@@ -264,7 +272,7 @@ export function Goals({navigation}) {
   useEffect(() => {
     // to run whenever screen is loading
     const unsubscribe = navigation.addListener('focus', () => {
-      loadRecommendations()
+      loadRecommendations();
     });
     return unsubscribe;
   }, [navigation]);
@@ -285,10 +293,15 @@ export function Goals({navigation}) {
 
         <View style={styles.dataContainer}>
           <View style={[styles.rawView, styles.line]}>
-            <Text style={styles.labelText}>
+            <Text style={[styles.labelText, {flex: 0.5}]}>
               {t('Goals.Status.goalEnum.goalAmount')}
             </Text>
-            <Text style={[styles.labelText, styles.primaryTextColor]}>
+            <Text
+              style={[
+                styles.labelText,
+                styles.primaryTextColor,
+                {flex: 0.5, textAlign: 'right'},
+              ]}>
               {`${formatAmount(item.goalAmount)}€`}
             </Text>
           </View>
@@ -437,23 +450,33 @@ export function Goals({navigation}) {
           }}
           style={[
             styles.progressBlock,
-            isEnd
-              ? {
-                  flex: 0.5,
-                }
-              : {},
+            {
+              flex: 0.5,
+            },
           ]}>
           <View style={styles.progressContainer}>
-            <GoalsProgressChart onPress={() => onPressIcon()} data={safeData} title={item.goalName}/>
+            <GoalsProgressChart
+              onPress={() => onPressIcon()}
+              data={safeData}
+              title={item.goalName}
+            />
           </View>
 
           <View style={styles.dataContainer}>
             <View style={[styles.rawView, styles.line]}>
-              <Text style={styles.labelText}>
+              <Text style={[styles.labelText, {flex: 0.5}]}>
                 {t('Goals.Status.goalEnum.goalAmount')}
               </Text>
-              <Text style={[styles.labelText, styles.primaryTextColor]}>
-                {item.goalAmount}
+              <Text
+                style={[
+                  styles.labelText,
+                  styles.primaryTextColor,
+                  {
+                    flex: 0.5,
+                    textAlign: 'right',
+                  },
+                ]}>
+                {item.goalAmount + '€'}
               </Text>
             </View>
             <View style={[styles.rawView, styles.line]}>
@@ -505,7 +528,9 @@ export function Goals({navigation}) {
                   ]}>
                   <View style={styles.rawContainer}>
                     <Text style={styles.labelText}>{item.name}</Text>
-                    <Text style={styles.labelText}>{formatAmount(item.value)+ '€'}</Text>
+                    <Text style={styles.labelText}>
+                      {formatAmount(item.value) + '€'}
+                    </Text>
                   </View>
                 </TouchableOpacity>
               ))
@@ -706,6 +731,7 @@ export function Goals({navigation}) {
               modalAlertEnabled={changesModalAlertEnabled}
               setModalAlertEnabled={setChangesModalAlertEnabled}
               modalAlertNextScreen={changesModalAlertNextScreen}
+              openPopupFromNoPress={openPopupFromNoPress}
             />
           )}
           {safeExplanationModalAlertEnabled && (
@@ -775,6 +801,15 @@ export function Goals({navigation}) {
               modalAlertEnabled={changesModalAlertEnabled}
               setModalAlertEnabled={setChangesModalAlertEnabled}
               modalAlertNextScreen={changesModalAlertNextScreen}
+              openPopupFromNoPress={openPopupFromNoPress}
+            />
+          )}
+
+          {goalModelAlertEnabled && (
+            <ChangesGoalModal
+              navigation={navigation}
+              modalAlertEnabled={goalModelAlertEnabled}
+              setModalAlertEnabled={setGoalModelAlertEnabled}
             />
           )}
 

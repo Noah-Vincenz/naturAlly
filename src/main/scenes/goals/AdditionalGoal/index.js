@@ -31,6 +31,12 @@ import {changeColor} from '../../../state/theme/action-creator';
 import {formatAmount} from 'src/util/HelperFunctions';
 import {calculateGoalSuggestions} from '../util/GoalsCalculationUtil';
 
+const getValueTextInputChange = numberAsText => {
+  let numberWithoutCommas = numberAsText
+    .replaceAll(',', '')
+    .replaceAll('.', '');
+  return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+};
 export const AdditionalGoal = ({navigation}) => {
   const [select, setSelect] = useState(0);
   const [selectedStartDate, setSelectedStartDate] = useState(null);
@@ -85,7 +91,7 @@ export const AdditionalGoal = ({navigation}) => {
     } else if (monthlySavingsRate === '') {
       Toast.show({
         type: 'customToast',
-        text1: "Monthly savings rate cannot be empty",
+        text1: 'Monthly savings rate cannot be empty',
       });
       return false;
     } else {
@@ -144,15 +150,6 @@ export const AdditionalGoal = ({navigation}) => {
   const leftArrowActiveIcon = require('resources/img/left-arrow-pink.png');
   const rightArrowActiveIcon = require('resources/img/right-arrow-pink.png');
 
-  const getValueTextInputChange = numberAsText => {
-    console.log(numberAsText);
-    let numberWithoutCommas = numberAsText
-      .replaceAll(',', '')
-      .replaceAll('.', '');
-    console.log(formatAmount(Number(numberWithoutCommas)));
-    return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
-  };
-
   const startDate = selectedDate ? selectedDate.toString() : '';
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -163,10 +160,10 @@ export const AdditionalGoal = ({navigation}) => {
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
             value={goalName}
-            onChangeText={(val) => setGoalName(val)}
-            onFocusdata={(val) => console.log(val)}
+            onChangeText={val => setGoalName(val)}
+            onFocusdata={val => console.log(val)}
             autoCapitalize="none"
-            labelText={t("Goals.AdditionalGoal.goalNamePlaceholder")}
+            labelText={t('Goals.AdditionalGoal.goalNamePlaceholder')}
           />
         </View>
         <View style={styles.inputContainer}>
@@ -175,10 +172,10 @@ export const AdditionalGoal = ({navigation}) => {
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
             value={description}
-            onChangeText={(val) => setDescription(val)}
-            onFocusdata={(val) => console.log(val)}
+            onChangeText={val => setDescription(val)}
+            onFocusdata={val => console.log(val)}
             autoCapitalize="none"
-            labelText={t("Goals.AdditionalGoal.descriptionPlaceholder")}
+            labelText={t('Goals.AdditionalGoal.descriptionPlaceholder')}
           />
         </View>
         <View style={styles.calenderInputContainer}>
@@ -278,15 +275,20 @@ export const AdditionalGoal = ({navigation}) => {
           </Text>
         </View>
         <View style={styles.inputContainer}>
+          {console.log(
+            'getValueTextInputChange----->',
+            getValueTextInputChange(goalAmount),
+          )}
           <Inputfield
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
-            labelText={t("Goals.AdditionalGoal.goalAmountPlaceholder")}
-            value={goalAmount}
-            onChangeText={(val) => setGoalAmount(val)}
-            onFocusdata={(val) => console.log(val)}
+            labelText={t('Goals.AdditionalGoal.goalAmountPlaceholder')}
+            value={goalAmount ? getValueTextInputChange(goalAmount.toString()) : ''}
+            onChangeText={val => setGoalAmount(val.toString())}
+            onFocusdata={val => console.log(val)}
             autoCapitalize="none"
+            keyboardType={'numeric'}
           />
         </View>
         <View style={styles.inputContainer}>
@@ -294,22 +296,24 @@ export const AdditionalGoal = ({navigation}) => {
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
-            labelText={t("Goals.AdditionalGoal.monthlySavingsRatePlaceholder")}
-            value={monthlySavingsRate}
-            onChangeText={(val) => setMonthlySavingsRate(val)}
-            onFocusdata={(val) => console.log(val)}
+            labelText={t('Goals.AdditionalGoal.monthlySavingsRatePlaceholder')}
+            value={monthlySavingsRate ? getValueTextInputChange(monthlySavingsRate.toString()) : ''}
+            onChangeText={val => setMonthlySavingsRate(val.toString())}
+            onFocusdata={val => console.log(val)}
             autoCapitalize="none"
+            keyboardType={'numeric'}
           />
         </View>
         <View style={styles.inputParagraphContainer}>
           <Text style={styles.inputParagraphText}>
-            {t("Goals.AdditionalGoal.monthlySavingsRateExplanation")}{`${(monthlySavingsRate * 12 / 365).toFixed(2)}`}€
+            {t('Goals.AdditionalGoal.monthlySavingsRateExplanation')}
+            {`${((monthlySavingsRate * 12) / 365).toFixed(2)}`}€
           </Text>
         </View>
         <View style={styles.buttonContainer}>
           <Button
             backgroundColor={theme.RED_MARS}
-            btnTitle={t("create").toUpperCase()}
+            btnTitle={t('create').toUpperCase()}
             navigation={navigation}
             onPressData={() => handleSubmit()}
             btnTextColor={theme.PRIMARY_TEXT_COLOR}

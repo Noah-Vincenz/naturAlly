@@ -26,6 +26,7 @@ export const TwoButtonAlertModal = ({
   setModalAlertEnabled,
   modalAlertNextScreen,
   modalAlertIntermediaryScreen,
+  openPopupFromNoPress = false,
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -64,12 +65,58 @@ export const TwoButtonAlertModal = ({
           style={styles.modalButtonRight}
           onPress={() => {
             setModalAlertEnabled(false);
+            if (openPopupFromNoPress) {
+              openPopupFromNoPress(true)
+            }
             // navigation.navigate(modalAlertIntermediaryScreen, {
             //   nextScreen: modalAlertNextScreen,
             // });
           }}>
           <Text style={[styles.modalButtonText, styles.uppercase]}>
             {t('Goals.GoalScreen.no')}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </Modal>
+  );
+};
+
+export const TwoButtonAlertGoalModal = ({
+  modalText,
+  modalAlertEnabled,
+  setModalAlertEnabled,
+}) => {
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  const {t} = useTranslation();
+
+  return (
+    <Modal
+      style={styles.bottomModal}
+      position={'bottom'}
+      entry={'bottom'}
+      isOpen={modalAlertEnabled}
+      coverScreen
+      isDisabled={!modalAlertEnabled}
+      onClosed={() => setModalAlertEnabled(false)}>
+      <Text style={styles.singleButtonModalText}>{modalText}</Text>
+      <View style={styles.modalButtonsView}>
+        <TouchableOpacity
+          style={styles.modalButtonLeft}
+          onPress={() => {
+            setModalAlertEnabled(false);
+          }}>
+          <Text style={[styles.modalButtonText, styles.uppercase]}>
+            {t('Goals.GoalScreen.no')}
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.modalButtonRight}
+          onPress={() => {
+            setModalAlertEnabled(false);
+          }}>
+          <Text style={[styles.modalButtonText, styles.uppercase]}>
+            {t('ok')}
           </Text>
         </TouchableOpacity>
       </View>

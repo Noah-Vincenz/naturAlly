@@ -111,6 +111,7 @@
     "pensionStart": "Pension start",
     "pensionValuePrediction": "Expected pension value",
     "other": "Other",
+    "goalStatusAlertText": "If you choose to continue as before, you will not get a holistic picture of your financial situation. This is actually important, as your entire situation should be included in your personal financial planning. We recommend that you consult an advisor or reconsider your decision regarding this exclusion.",
     "AdditionalGoal": {
       "goalDatePlaceholder": "Goal Date",
       "goalNamePlaceholder": "Goal Name",
@@ -842,7 +843,7 @@
   },
   "done": "Done",
   "continue": "Continue",
-  "create": "Fertig",
+  "create": "create",
   "ImpactScreen": {
     "Assess": "Assess",
     "ReAssess": "Reassess",
