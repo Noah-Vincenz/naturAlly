@@ -48,7 +48,7 @@ export const getStyles = theme =>
     },
     textColor: {
       fontFamily: FONT_FAMILY_NETTO_PRO,
-      color: GREY_MEDIUM,
+      color: theme.SECONDARY_TEXT_COLOR,
       fontSize: FONT_SIZE_EXTRA_SMALL,
       position: 'absolute',
       top: '34%',

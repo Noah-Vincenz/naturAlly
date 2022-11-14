@@ -163,7 +163,7 @@ const getStyles = theme =>
       height: 40,
     },
     selectionTextStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       marginHorizontal: 10,
       alignSelf: 'center',
       width: widthPercentageToDP('80%'),

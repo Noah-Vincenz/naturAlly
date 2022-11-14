@@ -522,7 +522,7 @@ export function Goals({navigation}) {
               //   nextScreen: changesModalAlertNextScreen,
               // })
             }}>
-            <Text style={[styles.label, styles.upperCase]}>
+            <Text style={[styles.label, styles.upperCase, {color: theme.WHITE_DARK}]}>
               {t('Goals.GoalScreen.implement')}
             </Text>
           </TouchableOpacity>

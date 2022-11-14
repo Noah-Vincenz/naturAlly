@@ -78,7 +78,7 @@ export const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     block: {
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderRadius: 10,
       marginVertical: hp('1.5%'),
       justifyContent: 'center',

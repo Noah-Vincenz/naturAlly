@@ -421,7 +421,7 @@ export function OtherStatusAssets({navigation, route}) {
         <TouchableOpacity
           style={[styles.continueButton, styles.bgColor]}
           onPress={() => navigation.goBack()}>
-          <Text style={styles.continueButtonText}>{t('back')}</Text>
+          <Text style={[styles.continueButtonText, {color: theme.PRIMARY_TEXT_COLOR}]}>{t('back')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.continueButton}
