@@ -1,6 +1,6 @@
-import { useFocusEffect } from '@react-navigation/native';
-import React, { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import {useFocusEffect} from '@react-navigation/native';
+import React, {useCallback, useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
@@ -16,8 +16,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import { useSelector } from 'react-redux';
-import { MyAppBar } from '../../components/MyAppBar';
+import {useSelector} from 'react-redux';
+import {MyAppBar} from '../../components/MyAppBar';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_10,
@@ -27,11 +27,11 @@ import {
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
-export function ImpactLoadingScreen({ navigation }) {
+export function ImpactLoadingScreen({navigation}) {
   const [isLoading, setLoading] = useState(false);
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -60,10 +60,7 @@ export function ImpactLoadingScreen({ navigation }) {
                 </Text>
 
                 <Text
-                  style={[
-                    styles.textMessageHeadStyle,
-                    {marginTop: hp('2%')},
-                  ]}>
+                  style={[styles.textMessageHeadStyle, {marginTop: hp('2%')}]}>
                   {t('EarthScreen.esgProfile')}
                 </Text>
 
@@ -86,17 +83,13 @@ export function ImpactLoadingScreen({ navigation }) {
                 <Text style={styles.textMessageHeadStyle}>
                   {t('EarthScreen.personalMsg')}
                 </Text>
-              <TouchableOpacity
-                style={[styles.assessButtonViewStyle]}
-                onPress={() => navigation.navigate('ImpactScreen')}>
-                <Text
-                  style={[
-                    styles.investmentButtonTextStyle,
-                    { color: theme.PRIMARY_TEXT_COLOR },
-                  ]}>
-                  {t('ImpactScreen.getStarted')}
-                </Text>
-              </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.assessButtonViewStyle]}
+                  onPress={() => navigation.navigate('ImpactScreen')}>
+                  <Text style={styles.investmentButtonTextStyle}>
+                    {t('ImpactScreen.getStarted')}
+                  </Text>
+                </TouchableOpacity>
               </View>
             </ImageBackground>
           </View>
@@ -105,7 +98,7 @@ export function ImpactLoadingScreen({ navigation }) {
               source={require('../../resources/img/ic-logo-1.png')}
               style={styles.loadinImageStyle}
             />
-            <View style={{ marginTop: hp('1%') }}>
+            <View style={{marginTop: hp('1%')}}>
               <Text style={styles.earthLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
@@ -154,7 +147,7 @@ const getStyles = theme =>
       padding: hp('2%'),
       alignSelf: 'center',
     },
-    whiteTextStyle: { color: theme.WHITE, marginHorizontal: wp('1%') },
+    whiteTextStyle: {color: theme.WHITE, marginHorizontal: wp('1%')},
     linearGradientContainer: {
       padding: wp('3%'),
       alignItems: 'center',
@@ -184,7 +177,7 @@ const getStyles = theme =>
       marginVertical: hp('1.5%'),
     },
     investmentButtonTextStyle: {
-      color: theme.WHITE,
+      color: theme.WHITE_DARK,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
       fontFamily: FONT_FAMILY_NETTO_PRO,

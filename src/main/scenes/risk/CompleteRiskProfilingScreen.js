@@ -932,7 +932,7 @@ const getStyles = theme =>
       padding: wp('3.5%'),
     },
     whiteTextStyle: {
-      color: theme.WHITE,
+      color: theme. PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
@@ -945,7 +945,7 @@ const getStyles = theme =>
       alignSelf: 'center',
       marginTop: '2%',
     },
-    sliderThumbStyle: { borderColor: theme.WHITE, borderWidth: 3 },
+    sliderThumbStyle: { borderColor: theme.PRIMARY_TEXT_COLOR, borderWidth: 3 },
     trackStyle: { height: 8, borderRadius: 10 },
     sliderViewStyle: {
       flexDirection: 'row',
@@ -980,7 +980,7 @@ const getStyles = theme =>
       marginVertical: hp('1.8%'),
     },
     backButtonTextStyle: {
-      color: theme.WHITE,
+      color: theme.WHITE_DARK,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
       fontFamily: FONT_FAMILY_NETTO_PRO,
@@ -993,7 +993,7 @@ const getStyles = theme =>
     },
 
     questionTextStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.8%'),
       padding: wp('1.5%'),

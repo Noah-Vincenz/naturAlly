@@ -119,7 +119,7 @@ const getStyles = (theme) =>
     },
     EVENTText:{
       textAlign:'center',
-      color:theme.PRIMARY_TEXT_COLOR,
+      color: theme.WHITE_DARK,
       fontFamily:'nettoPro',
       fontSize:FONT_SIZE_SMALL
     },

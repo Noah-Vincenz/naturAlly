@@ -632,7 +632,7 @@ const getStyles = theme =>
       padding: wp('3.5%'),
     },
     whiteTextStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
@@ -678,7 +678,7 @@ const getStyles = theme =>
       width: wp('96%'),
     },
     questionTextStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.8%'),
       padding: wp('1.5%'),

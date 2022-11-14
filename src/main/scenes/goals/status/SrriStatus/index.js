@@ -571,7 +571,7 @@ export function SrriStatus({navigation, route}) {
                                 : {borderColor: theme.PRIMARY_BORDER_COLOR},
                             ]}>
                             <View style={{justifyContent: 'center'}}>
-                              <Text
+                              <Text 
                                 style={{
                                   color: dateTextColor
                                     ? themeColor
@@ -653,7 +653,7 @@ export function SrriStatus({navigation, route}) {
                           selectedDayTextColor={
                             themeColor == theme.RED_MARS
                               ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
-                              : theme.PRIMARY_TEXT_COLOR
+                              : theme.WHITE_DARK
                           }
                           todayBackgroundColor={'transparent'}
                           selectedStartDate={selectedStartDate}
@@ -786,7 +786,7 @@ export function SrriStatus({navigation, route}) {
             srriData: sections,
           });
         }}>
-        <Text style={styles.continueButtonText}>{t('continue')}</Text>
+        <Text style={styles.continueButtonText}>{t('continue').toUpperCase()}</Text>
       </TouchableOpacity>
     );
   };
