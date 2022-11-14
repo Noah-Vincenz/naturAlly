@@ -449,7 +449,7 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     reassessBottomMsgStyle: {
-      color: theme.SECONDARY_TEXT_COLOR,
+      color: theme.GREY_TEXT,
       fontSize: FONT_SIZE_SMALL_13,
       marginVertical: hp('0.5%'),
       width: wp('92%'),
@@ -463,7 +463,7 @@ const getStyles = theme =>
     },
     conservativeTextStyle: {
       alignSelf: 'flex-start',
-      color: theme.SECONDARY_TEXT_COLOR,
+      color: theme.GREY_TEXT,
       fontSize: FONT_SIZE_SMALL_15,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },

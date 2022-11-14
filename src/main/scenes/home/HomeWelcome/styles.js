@@ -19,7 +19,7 @@ export const getStyles = theme =>
     StyleSheet.create({
         container: {
             flex: 1,
-            backgroundColor: theme.BLACK,
+            backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,
             flexDirection: 'column',
         },
         scrollContainer: {
