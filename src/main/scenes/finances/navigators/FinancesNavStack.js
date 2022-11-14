@@ -37,7 +37,16 @@ export const FinancesNavStack = ({route}) => {
       }}
     >
       <FinancesStack.Screen
-        name="Finances"
+        name={'FinanceTabNavStack'}
+        component={FinanceTabNavStack}
+        options={{
+          // headerShown: false,
+          headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Finances.Screens.Finances')
+        }}
+      />
+      <FinancesStack.Screen
+        name="Finances1"
         component={AccountsScreen}
        /* options={{
           style: {
@@ -51,9 +60,33 @@ export const FinancesNavStack = ({route}) => {
         name="Add Account"
         component={AddAccountScreen}
         options={{
-          headerTitleStyle: {
-            fontSize: FONT_SIZE_STANDARD_SMALL,
-          },
+          headerLeft: props => (
+            <LeftHeaderBackIcon
+              {...props}
+              showDrawer={true}
+              navigation={navigation}
+              navigationScreen="FinanceTabNavStack"
+            />
+          ),
+          headerRight: RightHeader,
+          headerTitleStyle: styles.headerStyle,
+        }}
+      />
+      <FinancesStack.Screen
+        name="Investment Details"
+        component={InvestmentDetails}
+        options={{
+          headerLeft: props => (
+            <LeftHeaderBackIcon
+              {...props}
+              showDrawer={true}
+              navigation={navigation}
+              navigationScreen="FinanceTabNavStack"
+            />
+          ),
+          headerRight: RightHeader,
+          headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Finances.InvestmentDetails')
         }}
       />
       <FinancesStack.Screen
@@ -68,8 +101,77 @@ export const FinancesNavStack = ({route}) => {
       />
       <FinancesStack.Screen
         name="Account Information"
-        component={AccountInformationNavStack}
-        options={{ headerShown: false }}
+        component={AccountInformationScreen}
+        options={{
+          headerShown: true,
+          headerTitle: t('Finances.Screens.AccountInformation'),
+          headerLeft: props => (
+            <LeftHeaderBackIcon
+              {...props}
+              showDrawer={true}
+              navigation={navigation}
+              navigationScreen="FinanceTabNavStack"
+            />
+          ),
+          headerRight: RightHeader,
+          headerTitleStyle: styles.headerStyle,
+        }}
+      />
+      {/* <FinancesStack.Screen
+        name="Transactions"
+        component={TransactionsNavStack}
+        options={{
+          headerShown: false,
+        }}
+      /> */}
+      <FinancesStack.Screen
+        name="Transaction Detail"
+        component={TransactionDetail}
+        options={{
+          headerLeft: props => (
+            <LeftHeaderBackIcon
+              {...props}
+              showDrawer={true}
+              navigation={navigation}
+              navigationScreen="FinanceTabNavStack"
+            />
+          ),
+          headerRight: RightHeader,
+          headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Finances.Screens.TransactionDetails')
+        }}
+      />
+      <FinancesStack.Screen
+        name="Direct Debits"
+        component={DirectDebitsScreen}
+        options={{
+          headerLeft: props => (
+            <LeftHeaderBackIcon
+              {...props}
+              showDrawer={true}
+              navigation={navigation}
+              navigationScreen="FinanceTabNavStack"
+            />
+          ),
+          headerRight: RightHeader,
+          headerTitleStyle: styles.headerStyle,
+        }}
+      />
+      <FinancesStack.Screen
+        name="Standing Orders"
+        component={StandingOrdersScreen}
+        options={{
+          headerLeft: props => (
+            <LeftHeaderBackIcon
+              {...props}
+              showDrawer={true}
+              navigation={navigation}
+              navigationScreen="FinanceTabNavStack"
+            />
+          ),
+          headerRight: RightHeader,
+          headerTitleStyle: styles.headerStyle,
+        }}
       />
       <FinancesStack.Screen
         name="Depot Information"

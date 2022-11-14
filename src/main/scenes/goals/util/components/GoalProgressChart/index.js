@@ -3,7 +3,6 @@ import {useTranslation} from 'react-i18next';
 import {View, Text, Dimensions, TouchableOpacity} from 'react-native';
 import {ProgressChart} from 'react-native-chart-kit';
 import {useSelector} from 'react-redux';
-import {GREY_DARK_EXTRA} from '../../../../../resources/styles/colours';
 import {getStyles} from './styles';
 
 export const GoalsProgressChart = ({data, onPress, title}) => {
@@ -19,16 +18,15 @@ export const GoalsProgressChart = ({data, onPress, title}) => {
         strokeWidth={7}
         radius={50}
         style={{
-          backgroundColor: 'red',
           width: Dimensions.get('window').width / 3,
         }}
         withCustomBarColorFromData={true}
         chartConfig={{
           backgroundColor: 'transparent',
-          backgroundGradientFrom: GREY_DARK_EXTRA,
-          backgroundGradientTo: GREY_DARK_EXTRA,
+          backgroundGradientFrom: theme.TERTIARY_BACKGROUND_COLOR,
+          backgroundGradientTo: theme.TERTIARY_BACKGROUND_COLOR,
           decimalPlaces: 2, // optional, defaults to 2dp
-          color: () => theme.BLACK,
+          color: () => theme.BUTTON_TEXT_COLOR,
           style: {},
         }}
         hasLegend={false}

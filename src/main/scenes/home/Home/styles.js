@@ -57,7 +57,7 @@ export const getStyles = (theme) =>
         },
         eventText: {
             textAlign: 'center',
-            color: theme.PRIMARY_TEXT_COLOR,
+            color: theme.WHITE_DARK,
             fontFamily: 'nettoPro',
             fontSize: FONT_SIZE_SMALL
         },
@@ -71,7 +71,7 @@ export const getStyles = (theme) =>
         },
         innerCardContainer: {
             flexDirection: 'row',
-            backgroundColor: GREY_EXTRA_DARK_1,
+            backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
             padding: wp('3%'),
             borderTopLeftRadius: 10,
             borderTopRightRadius: 10
