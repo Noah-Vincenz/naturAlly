@@ -710,7 +710,7 @@ const getStyles = theme =>
       padding: wp('3.5%'),
     },
     whiteTextStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL,
       marginVertical: hp('0.5%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
@@ -742,13 +742,13 @@ const getStyles = theme =>
       marginVertical: hp('1.8%'),
     },
     nextButtonTextStyle: {
-      color: theme.WHITE,
+      color: theme.WHITE_DARK,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     questionTextStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.8%'),
       padding: wp('1.5%'),

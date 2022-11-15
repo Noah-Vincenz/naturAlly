@@ -455,7 +455,7 @@ const getStyles = theme =>
       marginVertical: hp('1.5%'),
     },
     labelStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_11,
       marginHorizontal: 4,
       flex: 1,
@@ -516,7 +516,7 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     reassessBottomMsgStyle: {
-      color: theme.SECONDARY_TEXT_COLOR,
+      color: theme.GREY_TEXT,
       fontSize: FONT_SIZE_SMALL_13,
       marginVertical: hp('0.5%'),
       width: wp('92%'),
@@ -530,7 +530,7 @@ const getStyles = theme =>
     },
     conservativeTextStyle: {
       alignSelf: 'flex-start',
-      color: theme.SECONDARY_TEXT_COLOR,
+      color: theme.GREY_TEXT,
       fontSize: FONT_SIZE_SMALL_15,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },

@@ -20,7 +20,15 @@
     "addBTN": "Add Account",
     "Screens": {
       "FinanceLoadingScreen": "FinanceLoadingScreen",
-      "FinanceAccountScreen": "Finances"
+      "FinanceAccountScreen": "Finances",
+      "CurrentSaving": "Current & Savings",
+      "Investment": "Investment",
+      "AccountInformation": "Account Information",
+      "TransactionDetails": "Transaction Details",
+      "Finances": "Finances",
+      "SelectRecipient": "Select Recipient",
+      "PaySomeoneNew": "Pay Someone New",
+      "MakePayment": "Make payment"
     },
     "MercuryFinances": "Mercury - Finances",
     "Mercury": "Mercury",
@@ -30,7 +38,48 @@
     "mercuryDescription": "You only need one financial app for all your accounts, regardless of which bank and country you have your accounts with.",
     "mercuryDescription1": "If your bank is not yet included, just let us know and we will integrate it as soon as possible.",
     "Pay": "Pay",
-    "Transfer": "Transfer"
+    "Transfer": "Transfer",
+    "YourBalance": "Your balance",
+    "Performance": "Performance",
+    "PastWeek": "Past week",
+    "PastMonth": "Past month",
+    "PastYear": "Past year",
+    "Assets": "Assets",
+    "AddAccountModalText": "Your account has been successfully authorised.\n\nCongratulations! You have collected 50 naturAlly points (NP)",
+    "InvestmentDetails": "Investment Details",
+    "MarketStats": "Market stats",
+    "MarketCap": "Market cap",
+    "Volume": "Volume",
+    "Transactions": "Transactions",
+    "AllPayments": "All payments",
+    "PaidIn": "Paid in",
+    "PaidOut": "Paid out",
+    "StandingOrders": "Standing Orders",
+    "DirectDebits": "Direct Debits",
+    "Sender": "Sender",
+    "Amount": "Amount",
+    "Reference": "Reference",
+    "Category": "Category",
+    "DatePosted": "Date posted",
+    "TransactionDate": "Transaction date",
+    "PaySomeoneNew": "Pay someone new",
+    "FirstName": "First Name",
+    "LastName": "Last Name",
+    "IBAN": "IBAN",
+    "AccountNumber": "Account Number",
+    "Currency": "Currency",
+    "UKSortCode": "UK Sort code"
+  },
+  "SettingScreen": {
+    "AccountSettings": "Account Settings",
+    "EditProfile": "Edit profile",
+    "ChangePassword": "Change password",
+    "Language": "Language",
+    "PushNotifications": "Push notifications",
+    "DarkMode": "Dark mode",
+    "AboutUs": "About us",
+    "PrivacyPolicy": "Privacy policy",
+    "TermsConditions": "Terms and conditions"
   },
   "Impact": {
     "header": "Has to be added"
@@ -252,7 +301,13 @@
     "Discover": "Discover",
     "Groups": "Groups",
     "Events": "Events",
-    "Copy": "Copy People"
+    "Copy": "Copy People",
+    "Settings": "Settings",
+    "InviteFriends": "Invite Friends",
+    "Logout": "Logout",
+    "Community": "Community",
+    "Balance": "Balance",
+    "Imprint": "Imprint"
   },
   "Profile": {
     "header": "Your Profile",
@@ -813,7 +868,7 @@
   },
   "Preference": {
     "Main": {
-      "Search": "search"
+      "Search": "Search"
     },
     "Names": {
       "Main": "Preferences",
@@ -829,7 +884,7 @@
       "Light": "Light Theme"
     },
     "Language": {
-      "DE": "Deutsch",
+      "DE": "German",
       "EN": "English"
     }
   },
@@ -851,7 +906,8 @@
     "CongratulationsMarsMessage": "Congratulations! You have collected your first 100 naturAlly points (NP)",
     "SunPopupHeading": "Become a supporter",
     "SunPopupContent": "At the moment we are supporting UNICEF Europe. Contribute and collect points.",
-    "HomePlaceholder": "What would you like to share?"
+    "HomePlaceholder": "What would you like to share?",
+    "Channel": "Channel" 
   },
   "done": "Done",
   "continue": "Continue",

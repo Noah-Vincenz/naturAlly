@@ -18,6 +18,7 @@ import {
 } from '../resources/styles/colours';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import LinearGradient from 'react-native-linear-gradient';
+import {FONT_SIZE_SMALL_16} from '../resources/styles/typography';
 
 export const TwoButtonAlertModal = ({
   navigation,
@@ -317,7 +318,7 @@ export const SingleButtonAlertModalOKLarge = ({
         ]}
         onPress={() => {
           setModalAlertEnabled(false);
-          if (navigation && screenName) navigation.navigate(screenName);
+          if (screenName) navigation.navigate(screenName);
         }}>
         <Text style={styles.modalButtonText}>OK</Text>
       </TouchableOpacity>
@@ -427,14 +428,26 @@ export const TwoButtonAlertModalSupporter = ({
             onPress={() => {
               setModalAlertEnabled(false);
             }}>
-            <Text style={styles.modalButtonText}>NO THANKS</Text>
+            <Text
+              style={[
+                styles.modalButtonText,
+                {color: theme.PRIMARY_TEXT_COLOR},
+              ]}>
+              NO THANKS
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.modalButtonSupport, buttonColor1]}
             onPress={() => {
               setModalAlertEnabled(false);
             }}>
-            <Text style={styles.modalButtonText}>CONTRIBUTE</Text>
+            <Text
+              style={[
+                styles.modalButtonText,
+                {color: theme.PRIMARY_TEXT_COLOR},
+              ]}>
+              CONTRIBUTE
+            </Text>
           </TouchableOpacity>
         </View>
       </LinearGradient>
@@ -535,13 +548,13 @@ const getStyles = theme =>
       // borderWidth: 0.25
     },
     modalButtonText: {
-      color: theme.WHITE,
+      color: theme.WHITE_DARK,
       alignSelf: 'center',
       fontSize: FONT_SIZE_SMALL_16,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     modalButtonText1: {
-      color: WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       alignSelf: 'center',
       fontSize: FONT_SIZE_SMALL,
     },
@@ -549,7 +562,7 @@ const getStyles = theme =>
       justifyContent: 'center',
       alignItems: 'center',
       height: 'auto',
-      backgroundColor: GRAY_DARK,
+      backgroundColor: theme.GRAY_SECONDARY,
       borderTopLeftRadius: 40,
       borderTopRightRadius: 40,
       paddingVertical: 10,

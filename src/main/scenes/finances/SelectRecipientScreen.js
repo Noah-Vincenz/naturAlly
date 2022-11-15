@@ -64,7 +64,7 @@ export function SelectRecipientScreen({ route, navigation }) {
                 <View style={styles.paySomeoneNewIcon}>
                     <Icon
                     name='keyboard-arrow-right'
-                    color={WHITE_DARK}
+                    color={theme.PRIMARY_TEXT_COLOR}
                     size={35}
                     />
                 </View>
