@@ -163,7 +163,7 @@ export default function MakePayment({route, navigation}) {
                 {fromAccountInfo.subTitle}
               </Text>
               <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
-                {fromAccountInfo.amount + '€'}
+                {fromAccountInfo.amount ? formatAmount(fromAccountInfo.amount) : 0 + '€'}
               </Text>
             </View>
           </View>
@@ -218,6 +218,7 @@ export default function MakePayment({route, navigation}) {
             labelText="Amount"
             autoCapitalize="none"
             borderColorProp={theme.GREEN_MERCURY}
+            keyboardType={'numeric'}
           />
           <Inputfield
             style={styles.inputStyle}

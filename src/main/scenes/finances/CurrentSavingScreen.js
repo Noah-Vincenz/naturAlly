@@ -25,6 +25,7 @@ import {
 } from '../../resources/styles/colours';
 import {useTranslation} from 'react-i18next';
 import {getImageSourcePath} from '../../util/AccountUtils';
+import {formatAmount} from '../../util/HelperFunctions';
 
 export default function CurrentSavingScreen({navigation}) {
   const data = [
@@ -85,7 +86,9 @@ export default function CurrentSavingScreen({navigation}) {
           <View style={{flex: 0.6}}>
             <Text style={styles.label}>{item.title}</Text>
             <Text style={styles.labelText}>{item.subTitle}</Text>
-            <Text style={styles.labelText}>{item.amount + '€'}</Text>
+            <Text style={styles.labelText}>
+              {formatAmount(item.amount) + '€'}
+            </Text>
           </View>
           <TouchableOpacity style={styles.imageContainer}>
             <Image
@@ -142,7 +145,6 @@ export default function CurrentSavingScreen({navigation}) {
 
 const getStyles = theme =>
   StyleSheet.create({
-    
     mainContainer: {
       width: wp('12%'),
       height: wp('12%'),

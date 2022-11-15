@@ -37,6 +37,7 @@ const Inputfield = ({
   isFocused,
   isValueLengthFour,
   pointerEvents,
+  keyboardType,
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color); //
@@ -122,6 +123,7 @@ const Inputfield = ({
         placeholder={placeholder}
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
+        keyboardType={keyboardType ? keyboardType : undefined}
       />
       {focusInput || value ? (
         <TouchableOpacity onPress={onIconPress ? onIconPress : null}>
