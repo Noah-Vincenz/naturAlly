@@ -40,18 +40,20 @@ export function FaceIdTouchId({ navigation }) {
         label: (
             <Text style={{ color: theme.PRIMARY_TEXT_COLOR }}>Yes</Text>
         ),
-        color: '#fff',
+        color: theme.PRIMARY_TEXT_COLOR,
         value: 'Yes',
         "selected": true,
-        containerStyle: { marginVertical: '5%', alignItems: 'flex-start' }
+        containerStyle: { marginVertical: '5%', alignItems: 'flex-start' },
+        borderColor: theme.PRIMARY_TEXT_COLOR,
     },
     {
         id: '2',
         label: (
             <Text style={{ color: theme.PRIMARY_TEXT_COLOR }}>No</Text>
         ),
-        color: '#fff',
-        value: 'No'
+        color: theme.PRIMARY_TEXT_COLOR,
+        value: 'No',
+        borderColor: theme.PRIMARY_TEXT_COLOR
     }]
 
     const optionalConfigObject = {

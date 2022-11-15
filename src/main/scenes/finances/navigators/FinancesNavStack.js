@@ -26,7 +26,7 @@ import {StandingOrdersScreen} from '../StandingOrdersScreen';
 import {AccountInformationScreen} from '../AccountInformationScreen';
 import {DirectDebitsScreen} from 'src/scenes/finances/DirectDebitsScreen.js';
 import TransactionDetail from '../TransactionDetail';
-import { PaymentNavStack } from './PaymentNavStack';
+import {PaymentNavStack} from './PaymentNavStack';
 
 const FinancesStack = createStackNavigator();
 
@@ -64,7 +64,7 @@ export const FinancesNavStack = ({route}) => {
         options={{
           // headerShown: false,
           headerTitleStyle: styles.headerStyle,
-          headerTitle: 'Finances'
+          headerTitle: t('Finances.Screens.Finances'),
         }}
       />
       <FinancesStack.Screen
@@ -108,6 +108,7 @@ export const FinancesNavStack = ({route}) => {
           ),
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Finances.InvestmentDetails'),
         }}
       />
       <FinancesStack.Screen
@@ -135,6 +136,7 @@ export const FinancesNavStack = ({route}) => {
         component={AccountInformationScreen}
         options={{
           headerShown: true,
+          headerTitle: t('Finances.Screens.AccountInformation'),
           headerLeft: props => (
             <LeftHeaderBackIcon
               {...props}
@@ -168,6 +170,7 @@ export const FinancesNavStack = ({route}) => {
           ),
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Finances.Screens.TransactionDetails'),
         }}
       />
       <FinancesStack.Screen

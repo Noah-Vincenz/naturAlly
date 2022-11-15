@@ -238,7 +238,7 @@ export default function MyFamily({navigation, route}) {
             selectedDayTextColor={
               themeColor == theme.YELLOW_VENUS
                 ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
-                : theme.PRIMARY_TEXT_COLOR
+                : theme.WHITE_DARK
             }
             todayBackgroundColor={'transparent'}
             selectedStartDate={selectedChildStartDate}
@@ -396,7 +396,7 @@ export default function MyFamily({navigation, route}) {
             btnTextColor={
               themeColor == theme.YELLOW_VENUS
                 ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
-                : theme.PRIMARY_TEXT_COLOR
+                : theme.WHITE_DARK
             }
             fontSize={FONT_SIZE_SMALL}
             fontFamily={FONT_FAMILY_NETTO_PRO}
@@ -411,7 +411,7 @@ export default function MyFamily({navigation, route}) {
             btnTextColor={
               themeColor == theme.YELLOW_VENUS
                 ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
-                : theme.PRIMARY_TEXT_COLOR
+                : theme.WHITE_DARK
             }
             fontSize={FONT_SIZE_SMALL}
             fontFamily={FONT_FAMILY_NETTO_PRO}

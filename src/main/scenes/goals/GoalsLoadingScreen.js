@@ -119,11 +119,7 @@ export function GoalsLoadingScreen({navigation}) {
                       nextScreen: t('Goals.Screens.Goals'),
                     })
                   }>
-                  <Text
-                    style={[
-                      styles.investmentButtonTextStyle,
-                      {color: theme.PRIMARY_TEXT_COLOR},
-                    ]}>
+                  <Text style={styles.investmentButtonTextStyle}>
                     {t('ImpactScreen.getStarted')}
                   </Text>
                 </TouchableOpacity>
@@ -164,7 +160,7 @@ const getStyles = theme =>
       justifyContent: 'center',
     },
     investmentButtonTextStyle: {
-      color: theme.WHITE,
+      color: theme.WHITE_DARK,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
       fontFamily: FONT_FAMILY_NETTO_PRO,

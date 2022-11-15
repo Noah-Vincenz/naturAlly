@@ -73,12 +73,16 @@ export const HomeScreen = ({navigation}) => {
           <TouchableOpacity
             style={styles.channelContainer}
             onPress={() => navigation.navigate('Channel')}>
-            <Text style={styles.channelText}>CHANNEL</Text>
+            <Text style={styles.channelText}>
+              {t('Sun.Channel').toUpperCase()}
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.eventContainer}
             onPress={() => navigation.navigate('Events')}>
-            <Text style={styles.eventText}>EVENTS</Text>
+            <Text style={styles.eventText}>
+              {t('Drawer.Events').toUpperCase()}
+            </Text>
           </TouchableOpacity>
         </View>
 

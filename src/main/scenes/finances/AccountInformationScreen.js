@@ -18,7 +18,6 @@ import {
   GREY_EXTRA_DARK,
   WHITE_DARK,
   GREY_EXTRA_DARK_1,
-  GREY_DARK_EXTRA,
   GREEN_SUCCESS,
   RED_ERROR,
   GRAY_BLACK,
@@ -44,8 +43,8 @@ export function AccountInformationScreen({route, navigation}) {
   const styles = getStyles(theme);
   const {t} = useTranslation();
   const [toggle, setToggle] = useState(false);
-  const PAID_IN = 'Paid in';
-  const PAID_OUT = 'Paid out';
+  const PAID_IN = t('Finances.PaidIn');
+  const PAID_OUT = t('Finances.PaidOut');
   const [selectPaid, setSelectPaid] = useState(PAID_IN);
   const transactionData = {
     Today: [
@@ -134,12 +133,12 @@ export function AccountInformationScreen({route, navigation}) {
         </TouchableOpacity>
 
         <View style={styles.rowLine}>
-          <Text style={styles.label}>Transactions</Text>
+          <Text style={styles.label}>{t('Finances.Transactions')}</Text>
           <View style={styles.rowStyle}>
             <Popover
               isVisible={toggle}
               popoverStyle={{
-                backgroundColor: GREY_EXTRA_DARK_1,
+                backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
                 borderRadius: 12,
                 width: 117,
                 height: 70,
@@ -153,10 +152,10 @@ export function AccountInformationScreen({route, navigation}) {
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}>
-                  <Text style={styles.label}>All payments</Text>
+                  <Text style={styles.label}>{t('Finances.AllPayments')}</Text>
                   <Icon
                     name={!toggle ? 'keyboard-arrow-down' : 'keyboard-arrow-up'}
-                    color={WHITE_DARK}
+                    color={theme.PRIMARY_TEXT_COLOR}
                     size={25}
                   />
                 </TouchableOpacity>
@@ -172,7 +171,7 @@ export function AccountInformationScreen({route, navigation}) {
                     ? {backgroundColor: theme.GREY_PRIMARY}
                     : {},
                 ]}>
-                <Text style={styles.label}>Paid in</Text>
+                <Text style={styles.label}>{PAID_IN}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
@@ -185,7 +184,7 @@ export function AccountInformationScreen({route, navigation}) {
                     ? {backgroundColor: theme.GREY_PRIMARY}
                     : {},
                 ]}>
-                <Text style={styles.label}>Paid out</Text>
+                <Text style={styles.label}>{PAID_OUT}</Text>
               </TouchableOpacity>
             </Popover>
           </View>
@@ -226,6 +225,44 @@ export function AccountInformationScreen({route, navigation}) {
             </View>
           );
         })}
+      </View>
+
+      <View style={styles.bottomView}>
+        <TouchableOpacity
+          onPress={() => {
+            navigation.navigate('Standing Orders', {
+              fromAccount: fromAccount,
+            });
+          }}
+          style={styles.row}>
+          <Text style={styles.label}>{t('Finances.StandingOrders')}</Text>
+          <View style={styles.roundView}>
+            <Icon
+              name="keyboard-arrow-right"
+              color={theme.PRIMARY_TEXT_COLOR}
+              size={20}
+            />
+          </View>
+        </TouchableOpacity>
+
+        <View style={styles.separator} />
+
+        <TouchableOpacity
+          onPress={() => {
+            navigation.navigate('Direct Debits', {
+              fromAccount: fromAccount,
+            });
+          }}
+          style={styles.row}>
+          <Text style={styles.label}>{t('Finances.DirectDebits')}</Text>
+          <View style={styles.roundView}>
+            <Icon
+              name="keyboard-arrow-right"
+              color={theme.PRIMARY_TEXT_COLOR}
+              size={20}
+            />
+          </View>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.bottomView}>
@@ -283,6 +320,41 @@ const getStyles = theme =>
       width: wp('12%'),
       height: wp('12%'),
       borderRadius: wp('6%'),
+    },
+    refreshImg: {
+      width: wp('6%'),
+      height: wp('6%'),
+    },
+    label: {
+      fontSize: FONT_SIZE_SMALL_16,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    block: {
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      borderRadius: 10,
+      marginVertical: hp('1.5%'),
+      justifyContent: 'center',
+      borderWidth: 1,
+      borderColor: GREY_EXTRA_DARK_1,
+    },
+    block1: {
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      borderRadius: 10,
+      marginVertical: hp('0.8%'),
+      justifyContent: 'center',
+      borderWidth: 1,
+      borderColor: GREY_EXTRA_DARK_1,
+      padding: 10,
+    },
+    labelText: {
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    leftButton: {
+      borderBottomLeftRadius: 10,
+      backgroundColor: theme.GREEN_MERCURY,
     },
     refreshImg: {
       width: wp('6%'),
@@ -381,7 +453,7 @@ const getStyles = theme =>
       bottom: 0,
       right: 0,
       left: 0,
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderTopLeftRadius: 18,
       borderTopRightRadius: 18,
       padding: 10,
