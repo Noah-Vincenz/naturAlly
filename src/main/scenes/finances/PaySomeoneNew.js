@@ -32,7 +32,7 @@ import Toast from 'react-native-toast-message';
 import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
 import {saveRecipientData} from '../../state/finance/action-creator';
 
-export default function PaySomeoneNew({navigation}) {
+export default function PaySomeoneNew({navigation, route}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
@@ -51,6 +51,7 @@ export default function PaySomeoneNew({navigation}) {
     state => state.financeReducer.recipientData,
   );
   const currencyData = ['GBP', 'EUR', 'CHF', 'DKK'];
+  const fromAccountInfo = route.params ? route.params.fromAccountInfo : {};
 
   const onContinue = () => {
     console.log(
@@ -115,7 +116,7 @@ export default function PaySomeoneNew({navigation}) {
       dispatch(
         saveRecipientData(finalRecipientData, result => {
           if (result) {
-            navigation.navigate('CurrentSavingScreen');
+            navigation.navigate('Select Recipient', {fromAccountInfo: fromAccountInfo});
           }
         }),
       );

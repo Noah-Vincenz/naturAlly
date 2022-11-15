@@ -43,7 +43,7 @@ export const FinanceTabNavStack = ({route, navigation}) => {
           const state = navigation.getState();
           const isFocused = state.routes[state.index].key === route.key;
           return {
-            tabBarLabel: 'Current & Savings',
+            tabBarLabel: 'Investment',
             tabBarIndicatorStyle: {
               backgroundColor: isFocused
                 ? theme.PRIMARY_TEXT_COLOR

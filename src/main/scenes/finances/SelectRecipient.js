@@ -29,13 +29,17 @@ export default function SelectRecipient({route, navigation}) {
   const recipientData = useSelector(
     state => state.financeReducer.recipientData,
   );
-  const fromAccountInfo = route.params ? route.params.fromAccountInfo : {}
+  const fromAccountInfo = route.params ? route.params.fromAccountInfo : {};
 
   const listHeaderComponent = () => {
     return (
       <View>
         <TouchableOpacity
-          onPress={() => navigation.navigate('Pay Someone New')}
+          onPress={() =>
+            navigation.navigate('Pay Someone New', {
+              fromAccountInfo: fromAccountInfo,
+            })
+          }
           style={[styles.block, styles.rowContainer]}>
           <Text style={styles.label}>Pay someone new</Text>
           <Icon name="keyboard-arrow-right" color={WHITE_DARK} size={20} />
