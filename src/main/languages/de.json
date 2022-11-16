@@ -7,7 +7,7 @@
     "Recommended": "Empfohlen",
     "Followers": "Follower:innen",
     "Today": "Heute",
-    "NaturAllyAG": "naturAlly AG",
+    "NAturAllyAG": "naturAlly AG",
     "WelcomeText": {
       "Welcome": "Willkommen",
       "Ally": "Ally",
@@ -17,69 +17,7 @@
   },
   "Finances": {
     "header": "Finanzen",
-    "addBTN": "Konto hinzufügen",
-    "Screens": {
-      "FinanceLoadingScreen": "FinanzenLadebildschirm",
-      "FinanceAccountScreen": "Finanzen",
-      "CurrentSaving": "Strom & Einsparungen",
-      "Investment": "Investition",
-      "AccountInformation": "Kontoinformationen",
-      "TransactionDetails": "Transaktionsdetails",
-      "Finances": "Finanzen",
-      "SelectRecipient": "Empfänger auswählen",
-      "PaySomeoneNew": "Jemanden neu bezahlen",
-      "MakePayment": "Zahlung vollenden"
-    },
-    "MercuryFinances": "Merkur - Finanzen",
-    "Mercury": "Merkur",
-    "mercuryPointContent": "Herzlichen Glückwunsch! Dein erster Planet Merkur wurde an Dein Sonnensystem angeschlossen. Du hast 100 naturAlly Punkte (NP) gesammelt",
-    "description": "Hier kannst Du Deine Finanzdaten optimal vor Missbrauch schützen.",
-    "points": "Deine Daten sind nur für Dich sichtbar und nur Du entscheidest, wer Deine Daten haben soll.",
-    "mercuryDescription": "Du benötigst nur eine Finanz-App für alle Deine Konten, unabhängig davon, bei welcher Bank und in welchem Land Du Deine Konten hast.",
-    "mercuryDescription1": "Sollte Deine Bank noch nicht dabei sein, teile uns dies einfach mit und wir integrieren diese schnellstmöglich.",
-    "Pay": "Zahlen",
-    "Transfer": "Übertragung",
-    "YourBalance": "Dein Kontostand",
-    "Performance": "Leistung",
-    "PastWeek": "Letzte Woche",
-    "PastMonth": "Letzten Monat",
-    "PastYear": "Vergangenes Jahr",
-    "Assets": "Vermögenswerte",
-    "AddAccountModalText": "Dein Konto wurde erfolgreich autorisiert.\n\nHerzlichen Glückwunsch! Du hast 50 naturAlly Punkte (NP) gesammelt",
-    "InvestmentDetails": "Investitionsdetails",
-    "MarketStats": "Marktstatistiken",
-    "MarketCap": "Marktkapitalisierung",
-    "Volume": "Volumen",
-    "Transactions": "Transaktionen",
-    "AllPayments": "Alle Zahlungen",
-    "PaidIn": "Eingezahlt",
-    "PaidOut": "Ausgezahlt",
-    "StandingOrders": "Daueraufträge",
-    "DirectDebits": "Lastschriften",
-    "Sender": "Absender",
-    "Amount": "Betrag",
-    "Reference": "Referenz",
-    "Category": "Kategorie",
-    "DatePosted": "Datum der Veröffentlichung",
-    "TransactionDate": "Transaktionsdatum",
-    "PaySomeoneNew": "Jemanden neu bezahlen",
-    "FirstName": "Vorname",
-    "LastName": "Nachname",
-    "IBAN": "IBAN",
-    "AccountNumber": "Kontonummer",
-    "Currency": "Währung",
-    "UKSortCode": "UK Sort Code"
-  },
-  "SettingScreen": {
-    "AccountSettings": "Account Einstellungen",
-    "EditProfile": "Profil bearbeiten",
-    "ChangePassword": "Passwort ändern",
-    "Language": "Sprache",
-    "PushNotifications": "Push Mitteilungen",
-    "DarkMode": "Dunkler Modus",
-    "AboutUs": "Über uns",
-    "PrivacyPolicy": "Datenschutz-Bestimmungen",
-    "TermsConditions": "Geschäftsbedingungen"
+    "addBTN": "Konto hinzufügen"
   },
   "Impact": {
     "header": "Has to be added"
@@ -88,7 +26,7 @@
     "header": "Ziele",
     "Screens": {
       "Goals": "Ziele",
-      "GoalsLoadingScreen": "ToreLadebildschirm",
+      "GoalsLoadingScreen": "Ziele",
       "Status": "Status",
       "StatusContinuedAssets": "Status (Vermögen)",
       "StatusContinuedPayments": "Status (Zahlungen)",
@@ -100,17 +38,17 @@
       "AdditionalGoal": "Weiteres Ziel"
     },
     "MarsLoadingScreen": {
-      "header": "Mars - Tore",
+      "header": "Mars - Ziele",
       "mars": "Mars",
-      "description": "Basierend auf Ihren Angaben werden Ihre persönlichen Ziele definiert. Bevor Sie sie bearbeiten oder bestätigen, nehmen Sie sich Zeit, sie anzusehen. Klicken Sie auf das jeweilige Ziel, um sich Ihre Empfehlungen erklären zu lassen. Um Ihr Geld nachhaltig und zukunftssicher anzulegen, gehen Sie 3 Wege:",
-      "points" : " 1. Der sichere, monetäre Wert für mehr Liquidität \n 2. Die Immobilie, Sachwert für Ihren Lebensstandard \n 3. Die Rente, ergiebiger Wert für Ihre Zukunftsvorsorge",
-      "marsDescription" : "Dann setzen Sie sich Ihre persönlichen Ziele, steigern Sie Ihre Wirkung und sorgen Sie für die finanzielle Sicherheit Ihrer Zukunft.:",
-      "Status": " = wie viel Geld Sie zu diesem Zeitpunkt bereits zum Ziel beigetragen haben",
-      "MonthlyContributionDescription": " = wie viel Geld Sie monatlich einzahlen sollten",
+      "description": "Basierend auf Deinen Angaben werden Deine persönlichen Ziele definiert. Bevor Du sie bearbeitest oder bestätigst, nimm dir Zeit, sie anzusehen. Klicke auf das jeweilige Ziel, um Deine Empfehlungen erklären zu lassen. Um Dein Geld nachhaltig und zukunftssicher anzulegen, gehe 3 Wege:",
+      "points" : " 1. Der sichere, monetäre Wert für mehr Liquidität \n 2. Die Immobilie, Sachwert für Deinen Lebensstandard \n 3. Die Rente, ergiebiger Wert für Deine Zukunftsvorsorge",
+      "marsDescription" : "Dann setzt Du dir deinen persönlichen Ziele, steigerst Du Deine Wirkung und sorgst für Deine finanzielle Sicherheit Deiner Zukunft.:",
+      "Status": " = wie viel Geld Du zu diesem Zeitpunkt bereits zum Ziel beigetragen hast",
+      "MonthlyContributionDescription": " = wie viel Geld Du monatlich einzahlen solltest",
       "MonthlyContribution": "Monatlicher Beitrag"
     },
     "GoalScreen": {
-      "naturAllyRecommend": "natürliche Empfehlungen für mich",
+      "naturAllyRecommend": "naturAlly Empfehlungen für mich",
       "liquidAsset": "Flüssige Mittel (SRRI 1-2)",
       "plannsbleAsset": "Planbares Vermögen (SRRI 3)",
       "my": "mein",
@@ -124,7 +62,7 @@
       "prioritiseGoals": "Ziele priorisieren und umsetzen",
       "implement": "implementieren",
       "optimum": "Optimal: Starte alle Ziele",
-      "otherGoals": "Nur andere Tore",
+      "otherGoals": "Weitere Ziele",
       "yes": "Ja",
       "no": "Nein"
     },
@@ -147,11 +85,11 @@
     "propertyPensionExplanation": "Nettomietertrag berechnet mit 3% p.a.",
     "propertyMeasureExplanation": "Du solltest nicht mehr als 50% des Einkommens für Wohnen (Zins & Tilgung – derzeit mit 6% berechnet) ausgeben.",
     "capitalExplanation": "Du solltest 20% Eigenkapital zum Erwerb zur Verfügung haben.",
-    "srri1_2AlertExplanation": "Dein SAFE ist dein Sicherheits-Netz mit 3 Monatseinkommen als liquide, verfügbare Reserven. Evtl. Verbindlichkeiten wie Kreditkartensalden oder Überziehungen solltest du ausgleichen, denn da diese Zinsen kosten, sorgen sie für Verringerung deines Vermögens und könnten es aufzerren. Die Empfehlung erfolgt auch so, weil du auf liquides Vermögen wenig/keine Zinsen erhältst oder gar Strafzinsen zahlst. Daher sollte dort nur der absolute Notfallteil liegen.",
-    "srri3AlertExplanation": "Planbare Vermögenswerte dienen dazu alle mittelfristigen Pläne oder Ziele zu erfüllen. Das betrifft den Zeitraum der nächsten 5 Jahre. Sie bilden auch die Brücke vom SAFE zum Übergang dein Vermögen individuell optimiert mit deinem Risikoprofil und natürlich deinen Nachhaltigkeits-Profil zu vermehren.",
+    "srri1_2AlertExplanation": "Dein SAFE ist dein Sicherheits-Netz mit 3 Monatseinkommen als liquide, verfügbare Reserven. Evtl. Verbindlichkeiten wie Kreditkartensalden oder Überziehungen solltest du ausgleichen, denn da diese Zinsen kosten, sorge für Verringerung deines Vermögens und könnten es aufzerren. Die Empfehlung erfolgt auch so, weil du auf liquides Vermögen wenig/keine Zinsen erhältst oder gar Strafzinsen zahlst. Daher sollte dort nur der absolute Notfallteil liegen.",
+    "srri3AlertExplanation": "Planbare Vermögenswerte dienen dazu alle mittelfristigen Pläne oder Ziele zu erfüllen. Das betrifft den Zeitraum der nächsten 5 Jahre. Du bildest auch die Brücke vom SAFE zum Übergang dein Vermögen individuell optimiert mit deinem Risikoprofil und natürlich deinen Nachhaltigkeits-Profil zu vermehren.",
     "portfolioAlertExplanation": "Dein DEPOT ist dein PRODUKTIVVERMÖGEN. Im Gegensatz zu Geldvermögen kannst du Inflation ausgleichen, Wachstum erzielen und damit dein Vermögen erhöhen. Da aber bei höheren Chancen auch höhere Risiken entstehen, ist es wichtig dein persönliches Risikoprofil zu ermitteln. Damit du entspannt mit Schwankungen und Krisen umgehen kannst. Da es dir wichtig ist was mit deinem Geld geschieht, wo es für dich arbeitet und was es bewirkt, wird außerdem dein persönliches Nachhaltigkeitsprofil berücksichtigt.",
     "ourRecommendationHeaderSafe": "Unsere Empfehlung deiner Anlagen für deinen Safe",
-    "marsPointContent": "Herzliche Glückwünsche! Ihr vierter Planet Mars wurde an Ihr Sonnensystem angeschlossen. Sie haben 100 naturAlly Punkte (NP) gesammelt",
+    "marsPointContent": "Herzlichen Glückwunsch! Dein vierter Planet Mars wurde an Dein Sonnensystem angeschlossen. Du hast 100 naturAlly Punkte (NP) gesammelt",
     "liquid": "Liquide",
     "plannable": "Planbar",
     "mySecurityInMoneyValues": "Meine Sicherheit in GELDWERTEN",
@@ -166,8 +104,8 @@
     "propertyExplanationModalText": "Eigentum ist ein Ziel für die Mitte deines Berufslebens. Auch wenn du kein eigenes Haus haben möchtest, ist dieses Ziel unbedingt erstrebenswert. Neben Geldwerten sollte man Vermögen auch in Sachwerten sammeln. Wenn du Eigentum nicht selber nutzt, kannst du es vermieten und damit sichere Einnahmen generieren. Außerdem gewinnst du mit steigender Inflation zurück, was du bei Geldwerten verlierst.",
     "pensionExplanationModalText": "Klar, ist noch lange hin. Aber je früher du beginnst, desto weniger wird es dich dann kosten, wenn du es möglicherweise am meisten brauchst. Du kannst heute bereits sicherstellen, dass später, wenn du es benötigst, ausreichend Vermögen zur Verfügung steht, um deinen vorherigen Lebensstandard aufrecht zu erhalten. Das erreichst du am besten, indem du hier in Produktivwerte investierst. So machst du alles richtig, weil du dein Geld streust.",
     "realEstatePensionPrediction": "Voraussichtliche Immorente (monatlich)",
-    "propertyDecision": "Perfekt! Ihre Entscheidung für Ihr Immobilienziel",
-    "pensionDecision":"Perfekt! Ihre Entscheidung für Ihre Altersvorsorge",
+    "propertyDecision": "Perfekt! Deine Entscheidung für Dein Immobilienziel",
+    "pensionDecision":"Perfekt! Deine Entscheidung für Deine Altersvorsorge",
     "realEstateMeasure": "Mass Immobilie",
     "equity": "Eigenkapital",
     "pensionStart": "Rentenbeginn",
@@ -243,11 +181,11 @@
       "otherMinSrri4": "Sonstiges (min SRRI 4)",
       "srriEnum": {
         "monthlyNetIncome": "Monatliches Nettoeinkommen",
-        "liquidAssets": "Liquide Anlagen",
+        "liquidAssets": "Liquide Anlagen (SRRI 1-2)",
         "srri_12": "(SRRI 1-2)",
-        "plannableAssets": "Planbare Anlagen",
+        "plannableAssets": "Planbare Anlagen (SRRI 3)",
         "srri_2": "(SRRI 3)",
-        "individualAssets": "Individuelle Anlagen",
+        "individualAssets": "Individuelle Anlagen (SRRI 3-7)",
         "srri_37": "(SRRI 3-7)"
       },
       "otherStatusEnum": {
@@ -302,17 +240,11 @@
   "Drawer": {
     "Profile": "Profil",
     "Management": "Management",
-    "Watchlist": "Beobachtungsliste",
+    "Watchlist": "Watchlist",
     "Discover": "Endecke",
     "Groups": "Gruppen",
-    "Events": "Veranstaltungen",
-    "Copy": "Leute kopieren",
-    "Settings": "Einstellungen",
-    "InviteFriends": "Freunde einladen",
-    "Logout": "Ausloggen",
-    "Community": "Gemeinschaft",
-    "Balance": "Gleichgewicht",
-    "Imprint": "Impressum"
+    "Events": "Events",
+    "Copy": "Leute kopieren"
   },
   "Profile": {
     "header": "Dein Profil",
@@ -322,25 +254,25 @@
     "collectedStarText": "Gesammelte Sterne :",
     "collectMoreStarText": "Mehr Sterne sammeln",
     "friends": "Freunde",
-    "yourSustainabilityInvestmentsText": "Ihre Investitionen in die Nachhaltigkeit",
+    "yourSustainabilityInvestmentsText": "Deine Investitionen in die Nachhaltigkeit",
     "esgText": "ESG",
     "riskText": "Risk",
     "OptimiseProfile": {
-      "header": "Wenn Sie die Beiträge der naturAlly AG auf Ihren sozialen Medien teilen, erhalten Sie mehr Sterne.",
+      "header": "Wenn du die Beiträge der naturAlly AG auf Deinen sozialen Medien teilst, erhälst Du mehr Sterne.",
       "successfulRecommendationText": "Erfolgreiche Empfehlungen führen zu weiteren Sternen.",
-      "benefitFromAttractiveText": "Profitieren Sie von attraktiven und günstigen Angeboten durch viele Sterne.",
-      "strengthenText": "Stärken Sie Ihre Gemeinschaft",
-      "optimisingYourProfileText": "Die Optimierung Ihres Profils wird Ihnen nicht nur helfen, optimale Ergebnisse zu erzielen, sondern auch Ihr Sternekonto zu füllen.",
-      "completeProfileBTN": "Vervollständigen Sie Ihr Profil",
+      "benefitFromAttractiveText": "Profitiere von attraktiven und günstigen Angeboten durch viele Sterne.",
+      "strengthenText": "Stärke Deine Gemeinschaft",
+      "optimisingYourProfileText": "Die Optimierung Deines Profils wird Dir nicht nur helfen, optimale Ergebnisse zu erzielen, sondern auch Dein Sternekonto zu füllen.",
+      "completeProfileBTN": "Vervollständige Dein Profil",
       "shareText": "Teilen naturAlly",
       "recommendText": "Naturgemäß empfehlen"
     },
     "Risk": {
       "header": "Risiko Profil",
       "header_continue": "Risiko Profil (Fortsetzung)",
-      "completeYourRiskProfile": "Vervollständigen Sie Ihr Risikoprofil",
+      "completeYourRiskProfile": "Vervollständige Dein Risikoprofil",
       "risk_bearing_capacity_income": "Risikotragfähige Erträge",
-      "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
+      "completeYourProfileText": "Vervollständige Dein Profil und nimm teil",
       "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
       "backBTN": "Zurück",
       "saveBTN": "Einreichen",
@@ -412,11 +344,11 @@
     },
     "CompleteRisk": {
       "header": "Risiko Profil (Fortsetzung)",
-      "completeYourRiskProfile": "Vervollständigen Sie Ihr Risikoprofil",
+      "completeYourRiskProfile": "Vervollständige Dein Risikoprofil",
       "risk_bearing_capacity_income": "Risikotragfähige Erträge",
       "risk_bearing_capacity_assets": "Risikotragfähige Aktiva",
       "risk_appetite": "Risikoappetit",
-      "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
+      "completeYourProfileText": "Vervollständige Dein Profil und nimm teil",
       "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
       "backBTN": "Zurück",
       "saveBTN": "Einreichen",
@@ -446,7 +378,7 @@
     "ESG": {
       "header": "ESG Profil",
       "sustainability_profile": "Nachhaltigkeits profil",
-      "completeYourProfileText": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
+      "completeYourProfileText": "Vervollständige Dein Profil und nimm teil",
       "educationKnowledgeExperienceText": "Bildung, Wissen & Erfahrung",
       "backBTN": "Zurück",
       "saveBTN": "Einreichen",
@@ -545,7 +477,7 @@
       "recommend_naturAlly": "NaturAlly empfehlen"
     },
     "CompleteProfile": {
-      "complete_your_profile": "Vervollständigen Sie Ihr Profil und nehmen Sie teil",
+      "complete_your_profile": "Vervollständige Dein Profil und nimm teil",
       "education_knowledge_and_experience": "Bildung, Wissen & Erfahrung",
       "education_qualification": "Bildungsabschluss",
       "professional_experience": "Berufserfahrung",
@@ -553,14 +485,14 @@
       "experience_with_securities_investments": "Erfahrung mit Wertpapieranlagen",
       "knowledge_with_securities_investments": "Kenntnisse mit Wertpapieranlagen",
       "Question1": {
-        "q": "Was ist Ihr Bildungsabschluss?",
+        "q": "Was ist Dein Bildungsabschluss?",
         "a1": "Kein Abschluss",
         "a2": "Schulabschluss/Hochschulreife",
         "a3": "Hochschulabschluss",
         "a4": "Postgraduate Degree"
       },
       "Question2": {
-        "q": "Welche Berufserfahrung haben Sie?",
+        "q": "Welche Berufserfahrung hast du?",
         "a1": "Ich habe noch keine Berufserfahrung mit Finanzdienstleistungen gesammelt",
         "a2": "Ich habe in meinem Berufsleben bereits einige Erfahrungen mit Finanzdienstleistungen gesammelt",
         "a3": "Ich habe bereits umfangreiche Berufserfahrung im Bereich Finanzdienstleistungen gesammelt"
@@ -656,11 +588,11 @@
     "sdgMsg": "Einfluss und Auswirkungen des investierten Geldes auf eines oder mehrere der 17 von der UNO definierten sozialen Entwicklungsziele",
     "personalMsg": "Persönliches natürliches Nachhaltigkeits profil",
     "loading": "Loading...",
-    "reassessMsg": "Großartig! Sie vertreten Werte und setzen sich für die Erreichung der 17 UN-Ziele für nachhaltige Entwicklung ein. Insbesondere die Sektoren BLI und BLUB stechen laut Ihrer Umfrage in Ihrem ESG-Profil hervor. Sie sind Teil einer Bewegung für eine nachhaltige Zukunft.",
-    "successSustainbilityProfile": "Herzliche Glückwünsche! Sie haben Ihr Nachhaltigkeits profil erfolgreich bewertet:",
+    "reassessMsg": "Großartig! Du vertrittst Werte und setzt dich für die Erreichung der 17 UN-Ziele für nachhaltige Entwicklung ein. Insbesondere die Sektoren BLI und BLUB stechen laut Deiner Umfrage in Deinem ESG-Profil hervor. Du bist Teil einer Bewegung für eine nachhaltige Zukunft.",
+    "successSustainbilityProfile": "Herzlichen Glückwunsch! Du hast dein Nachhaltigkeitsprofil erfolgreich bewertet:",
     "sustainabilityProfile": "Nachhaltigkeits profil",
     "outOf": "out of",
-    "sheetMsg": "Großartig! Sie vertreten Werte und setzen sich für die Erreichung der 17 UN-Ziele für nachhaltige Entwicklung ein. Insbesondere die Sektoren BLI und BLUB stechen laut Ihrer Umfrage in Ihrem ESG-Profil hervor. Sie sind Teil einer Bewegung für eine nachhaltige Zukunft.",
+    "sheetMsg": "Großartig! Du vertrittst Werte und setzt dich für die Erreichung der 17 UN-Ziele für nachhaltige Entwicklung ein. Insbesondere die Sektoren BLI und BLUB stechen laut Deiner Umfrage in Deinem ESG-Profil hervor. Du bist Teil einer Bewegung für eine nachhaltige Zukunft.",
     "done": "Erledigt",
     "success": "Erfolg",
     "earthImpact": "Erde - Auswirkungen",
@@ -692,7 +624,7 @@
     "PhonePlaceholder": "Telefonnummer",
     "CreatePasswordPlaceholder": "Passwort erstellen",
     "ConfirmPasswordPlaceholder": "Bestätige das Passwort",
-    "BottomLink":"Sie haben bereits ein Konto?",
+    "BottomLink":"Du hast bereits ein Konto?",
     "BottomActiveLink":"Anmelden"
   },
   "ForgotPassword": {
@@ -707,7 +639,7 @@
 
   "VerificationCode": {
     "HeadingText": "Bestätigungs-Code",
-    "ParagraphText": "Wir haben den Bestätigungscode an Ihre registrierte E-Mail-Adresse gesendet",
+    "ParagraphText": "Wir haben den Bestätigungscode an Deine registrierte E-Mail-Adresse gesendet",
     "BottomLink":"Keinen Code erhalten?",
     "BottomActiveLink":"Erneut senden"
   },
@@ -735,7 +667,7 @@
   },
   "Preference": {
     "Main": {
-      "Search": "Suche"
+      "Search": "suchen"
     },
     "Names": {
       "Main": "Einstellungen",
@@ -752,7 +684,7 @@
     },
     "Language": {
       "DE": "Deutsch",
-      "EN": "Englisch"
+      "EN": "English"
     }
   },
   "Header": {
@@ -773,22 +705,21 @@
     "CongratulationsMarsMessage":"Herzlichen Glückwunsch! Du hast deine ersten 100 naturAlly Punkte (NP) gesammelt",
     "SunPopupHeading":"Werde Unterstützer",
     "SunPopupContent":"Zurzeit unterstützen wir UNICEF Europa. Beitrag leisten und Punkte erhalten.",
-    "HomePlaceholder": "Was möchtest Du teilen?",
-    "Channel": "Kanal"
+    "HomePlaceholder": "Was möchtest Du teilen?"
   },
   "done": "Fertig",
   "continue": "Weiter",
   "create": "Fertig",
   "ImpactScreen": {
-    "Assess": "Bewerten Sie",
+    "Assess": "Bewerten",
     "ReAssess": "Neu bewerten",
-    "CompleteRiskProfile": "Vervollständigen Sie Ihr Profil",
+    "CompleteRiskProfile": "Vervollständige Dein Profil",
     "RiskProfile": "Dein Profil",
     "venus": "venus",
-    "message": "Hier können Sie herasfinden, wie hoch Ihre Risikotoleranz ist.\n\nSo können Sie Ihre Anlagen besser auswählen.\n\nSie werden auch bequemer leben, weil Sie sich weniger Sorgen um Ihr Geld machen.\n\nMachen Sie es auf jeden Fall allein, denn wenn Sie jemanden dabei haben, können Sie oft beeinflusst werden.\n\nDas Wichtigste ist, dass Sie sich wohl fühlen.",
+    "message": "Hier kannst Du herausfinden, wie hoch Deine Risikotoleranz ist.\n\nSo kannst Du Deine Anlagen besser auswählen.\n\nDu wirst auch bequemer leben, weil Du dir weniger Sorgen um Dein Geld machen musst.\n\nMach es auf jeden Fall allein, denn wenn Du jemanden dabei hast, kannst Du oft beeinflusst werden.\n\nDas Wichtigste ist, dass Du dich wohl fühlst.",
     "loading": "Loading...",
     "reassessMsg": "Für Anleger, die laufende Erträge und Stabilität anstreben und weniger auf Wachstum bedacht sind.",
-    "successRiskProfile": "Herzliche Glückwünsche! Sie haben Ihr Risikoprofil erfolgreich bewertet:",
+    "successRiskProfile": "Herzlichen Glückwunsch! Du hast Dein Risikoprofil erfolgreich bewertet:",
     "conservative": "Konservativ",
     "outOf": "aus",
     "SRRI": "SRRI",
