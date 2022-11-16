@@ -18,7 +18,6 @@ import {
 } from '../resources/styles/colours';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import LinearGradient from 'react-native-linear-gradient';
-import {FONT_SIZE_SMALL_16} from '../resources/styles/typography';
 
 export const TwoButtonAlertModal = ({
   navigation,
