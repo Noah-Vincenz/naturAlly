@@ -336,9 +336,16 @@ export function Goals({navigation}) {
         </Text>
         <View style={[styles.block, styles.height10]}>
           <View style={styles.rawContainer}>
-            <Text style={styles.labelText}>
-              {t('Goals.GoalScreen.liquidAsset')}
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Text
+                style={[styles.labelText, styles.primaryTextColor]}>
+                {t('Goals.GoalScreen.liquidAsset')}
+              </Text>
+              <Text
+                style={[styles.labelText, {color: theme.SECONDARY_TEXT_COLOR}]}>
+                {t('Goals.Status.srriEnum.srri_12')}
+              </Text>
+            </View>
             <View style={styles.underLine}>
               <TextInput
                 style={[styles.labelText, styles.marsTextColor]}
@@ -348,9 +355,16 @@ export function Goals({navigation}) {
           </View>
 
           <View style={styles.rawContainer}>
-            <Text style={styles.labelText}>
-              {t('Goals.GoalScreen.plannsbleAsset')}
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Text
+                style={[styles.labelText, styles.primaryTextColor]}>
+                {t('Goals.GoalScreen.plannsbleAsset')}
+              </Text>
+              <Text
+                style={[styles.labelText, {color: theme.SECONDARY_TEXT_COLOR}]}>
+                {t('Goals.Status.srriEnum.srri_2')}
+              </Text>
+            </View>
             <View style={styles.underLine}>
               <TextInput
                 style={[styles.labelText, styles.marsTextColor]}
@@ -371,9 +385,16 @@ export function Goals({navigation}) {
 
         <View style={[styles.block, styles.height]}>
           <View style={styles.rawContainer}>
-            <Text style={styles.labelText}>
-              {t('Goals.GoalScreen.securitiesAccount')}
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Text
+                style={[styles.labelText, styles.primaryTextColor]}>
+                {t('Goals.GoalScreen.securitiesAccount')}
+              </Text>
+              <Text
+                style={[styles.labelText, {color: theme.SECONDARY_TEXT_COLOR}]}>
+                {t('Goals.Status.srriEnum.srri_37')}
+              </Text>
+            </View>
             <View style={styles.underLine}>
               <TextInput
                 style={[styles.labelText, styles.marsTextColor]}
@@ -527,8 +548,10 @@ export function Goals({navigation}) {
                     },
                   ]}>
                   <View style={styles.rawContainer}>
-                    <Text style={styles.labelText}>{item.name}</Text>
-                    <Text style={styles.labelText}>
+                    <Text style={[styles.labelText, styles.primaryTextColor]}>
+                      {item.name}
+                    </Text>
+                    <Text style={[styles.labelText, styles.primaryTextColor]}>
                       {formatAmount(item.value) + '€'}
                     </Text>
                   </View>
