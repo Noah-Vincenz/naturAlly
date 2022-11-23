@@ -39,7 +39,7 @@ export default function SliderComponent({
           }}
           minimumValue={minimumValue}
           maximumValue={maximumValue}
-          maximumTrackTintColor={GREY_DARK_EXTRA_1}
+          maximumTrackTintColor={theme.TERTIARY_BACKGROUND_COLOR}
           minimumTrackTintColor={theme.RED_MARS}
           thumbTintColor={theme.RED_MARS}
           step={step}

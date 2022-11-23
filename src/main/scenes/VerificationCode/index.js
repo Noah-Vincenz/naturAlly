@@ -121,7 +121,6 @@ export function VerificationCode({navigation, route}) {
             loggedIn: true,
           };
           dispatch(restoreUsertoken(setData));
-          // navigation.navigate("Color Selection")
           setAsyncStorage('User_data', setData).then(_ => {
             navigation.navigate('Face Id');
           });
@@ -186,10 +185,7 @@ export function VerificationCode({navigation, route}) {
               </Text>
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity
-            disabled={code.length < 3}
-            style={styles.iconBtn}
-            onPress={handleSubmit}>
+          <TouchableOpacity style={styles.iconBtn} onPress={handleSubmit}>
             {themeColor === theme.GREEN_MERCURY ? (
               <Image
                 source={require('resources/img/next-btn-green-icon.png')}

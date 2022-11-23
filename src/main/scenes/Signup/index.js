@@ -184,6 +184,8 @@ export function Signup({navigation}) {
       profileCompleted: false,
       isBiometricAgreed: 'NoResponse',
       userId,
+      isFinanceModalVisible: false,
+      isMarsModalVisible: false,
     };
     setAsyncStorage('User_data', userData).then(_ => {});
     setTimeout(() => {

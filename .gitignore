@@ -137,4 +137,5 @@ buck-out/
 .expo/*
 web-build/
 
+cache/
 # @end expo-cli

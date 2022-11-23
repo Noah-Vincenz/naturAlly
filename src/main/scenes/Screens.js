@@ -1,4 +1,4 @@
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {
   createDrawerNavigator,
   DrawerContentScrollView,
@@ -22,6 +22,7 @@ import {PreferenceNavStack} from './preferences/PreferenceNavStack';
 import {ImpactProfileScreen} from './profile/ImpactProfileScreen';
 import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
 import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
+import {SettingsNavStack} from './Settings/navigators/SettingsNavStack';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -36,13 +37,13 @@ export function ScreensTabNavigator() {
         tabBarLabel: () => {
           return null;
         },
-        tabBarIcon: ({ focused, color, size }) => {
+        tabBarIcon: ({focused, color, size}) => {
           let iconName;
           if (route.name == 'Home1') {
             iconName = focused
               ? require('resources/img/home-dark.png')
               : require('resources/img/home-dark-gr.png');
-          } else if (route.name == 'Finances') {
+          } else if (route.name == 'Finance') {
             iconName = focused
               ? require('resources/img/finances-dark.png')
               : require('resources/img/finances-dark-gr.png');
@@ -63,7 +64,13 @@ export function ScreensTabNavigator() {
         },
       })}>
       <Tab.Screen name="Home1" component={HomeNavStack} />
-      <Tab.Screen name="Finances" component={FinancesNavStack} />
+      <Tab.Screen
+        name="Finance"
+        component={FinancesNavStack}
+        options={({route}) => ({
+          tabBarStyle: (route => isTabBarVisible(route))(route),
+        })}
+      />
       <Tab.Screen
         name="RiskLoadingScreen1"
         component={RiskNavStack}
@@ -134,7 +141,8 @@ const isTabBarVisible = route => {
   if (
     routeName === 'RiskLoadingScreen1' ||
     routeName === 'ImpactLoadingScreen' ||
-    routeName === 'Goal'
+    routeName === 'Goal' ||
+    routeName === 'Finance'
   ) {
     return {display: 'none'};
   }
@@ -142,8 +150,8 @@ const isTabBarVisible = route => {
 };
 
 export function MyDrawer() {
-  const { signOut } = useContext(MyContext);
-  const { t } = useTranslation();
+  const {signOut} = useContext(MyContext);
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
 
   return (
@@ -182,13 +190,13 @@ export function MyDrawer() {
             {/* <DrawerItemList {...props} /> */}
             <DrawerContentScrollView scrollEnabled={true} {...props}>
               <DrawerItemList state={newState} {...rest} />
-              <DrawerItem label="Watchlist" />
-              <DrawerItem label="Discover" />
-              <DrawerItem label="Groups" />
-              <DrawerItem label="Events" />
-              <DrawerItem label="Copy People" />
-              <DrawerItem label="Invite Friends" />
-              <DrawerItem label="Logout" onPress={signOut} />
+              <DrawerItem label={t('Drawer.Community')} />
+              <DrawerItem label={t('Drawer.Balance')} />
+              <DrawerItem label={t('Drawer.Events')} />
+              <DrawerItem label={t('Drawer.InviteFriends')} />
+              <DrawerItem label="FAQ" />
+              <DrawerItem label={t('Drawer.Imprint')} />
+              <DrawerItem label={t('Drawer.Logout')} onPress={signOut} />
             </DrawerContentScrollView>
           </>
         );
@@ -204,7 +212,15 @@ export function MyDrawer() {
       <Drawer.Screen
         name="Management"
         component={ScreensTabNavigator}
-        options={{ drawerLabel: t('Drawer.Management') }}
+        options={{drawerLabel: t('Drawer.Management')}}
+      />
+      <Drawer.Screen
+        name="Setting"
+        component={SettingsNavStack}
+        options={{
+          headerShown: false,
+          drawerLabel: t('Drawer.Settings'),
+        }}
       />
 
       <Drawer.Screen
@@ -219,7 +235,7 @@ export function MyDrawer() {
         name="ImpactProfileScreen1"
         component={ImpactProfileScreen}
       />
-      <Drawer.Screen name="Preferences" component={PreferenceNavStack} />
+      {/* <Drawer.Screen name="Preferences" component={PreferenceNavStack} /> */}
     </Drawer.Navigator>
   );
 }

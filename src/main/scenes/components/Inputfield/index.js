@@ -36,6 +36,7 @@ const Inputfield = ({
   isPhoneInput,
   isFocused,
   isValueLengthFour,
+  pointerEvents,
   keyboardType,
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -105,6 +106,7 @@ const Inputfield = ({
         </>
       ) : null}
       <TextInput
+        pointerEvents={pointerEvents ? pointerEvents : undefined}
         placeholderTextColor={placeholderTextColor}
         style={[
           style,
@@ -114,6 +116,7 @@ const Inputfield = ({
               : {borderBottomColor: themeColor}
             : {borderBottomColor: theme.TERTIARY_TEXT_COLOR},
         ]}
+        value={value}
         onFocus={handleFocus}
         onBlur={handleBlur}
         value={value}

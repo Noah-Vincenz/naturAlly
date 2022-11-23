@@ -119,13 +119,13 @@ export function GoalsLoadingScreen({navigation}) {
                   style={styles.assessButtonViewStyle}
                   onPress={() => {
                     getAsyncStorage('goalStatusComplete').then(val => {
-                    if (!val) {
-                    navigation.navigate('Status', {
-                      nextScreen: t('Goals.Screens.Goals'),
-                    });
-                    } else {
-                      navigation.navigate(t('Goals.Screens.Goals'));
-                    }
+                      if (!val) {
+                        navigation.navigate('Status', {
+                          nextScreen: t('Goals.Screens.Goals'),
+                        });
+                      } else {
+                        navigation.navigate(t('Goals.Screens.Goals'));
+                      }
                     });
                   }}>
                   <Text
@@ -173,7 +173,7 @@ const getStyles = theme =>
       justifyContent: 'center',
     },
     investmentButtonTextStyle: {
-      color: theme.WHITE,
+      color: theme.WHITE_DARK,
       fontSize: FONT_SIZE_SMALL_15,
       textTransform: 'uppercase',
       fontFamily: FONT_FAMILY_NETTO_PRO,

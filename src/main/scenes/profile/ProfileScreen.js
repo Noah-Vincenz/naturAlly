@@ -342,6 +342,7 @@ export function ProfileScreen({navigation}) {
                   </Text>
                 </TouchableOpacity>
               </View>
+
               <View style={styles.friendListContainer}>
                 <Text style={styles.friendHintStyle}>
                   {t('Profile.friends')}
@@ -419,6 +420,7 @@ export function ProfileScreen({navigation}) {
                   )}
                 />
               </View>
+
               <TouchableOpacity
                 style={styles.investmentButtonViewStyle}
                 onPress={() =>
@@ -470,8 +472,8 @@ const getStyles = theme =>
     },
     planetPictureImg: {
       width: wp('100%'),
-      resizeMode: 'contain',
-      height: hp('24%'),
+      resizeMode: 'cover',
+      height: hp('12%'),
     },
 
     buttonViewStyle: {
@@ -526,7 +528,7 @@ const getStyles = theme =>
       paddingVertical: hp('1%'),
     },
     whiteTextStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       marginHorizontal: wp('1%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
@@ -548,7 +550,7 @@ const getStyles = theme =>
       alignSelf: 'center',
     },
     starTextStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     starTotalStyle: {
@@ -558,7 +560,7 @@ const getStyles = theme =>
     },
 
     userNameStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       alignSelf: 'center',
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
@@ -568,7 +570,7 @@ const getStyles = theme =>
       alignItems: 'center',
     },
     esgHintStyle: {
-      color: theme.SECONDARY_TEXT_COLOR,
+      color: theme.GREY_TEXT,
       fontSize: FONT_SIZE_SMALL_12,
       marginVertical: hp('0.5%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
@@ -614,7 +616,7 @@ const getStyles = theme =>
     },
 
     friendHintStyle: {
-      color: theme.WHITE,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL,
       marginLeft: wp('3%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
@@ -625,10 +627,9 @@ const getStyles = theme =>
     },
     friendListContainer: {
       flexDirection: 'column',
-      marginVertical: hp('1.8%'),
+      marginTop: hp('0.5%')
     },
     flatListStyle: {
-      marginTop: hp('1%'),
       marginHorizontal: wp('2%'),
     },
     flatListContainer: {

@@ -1,4 +1,4 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import {StyleSheet, Dimensions} from 'react-native';
 import {
   FONT_SIZE_HEADING,
   FONT_SIZE_STANDARD_SMALL,
@@ -6,16 +6,12 @@ import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_16,
 } from 'resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {
-  GREY_DARK_EXTRA,
-  GREY_DARK_EXTRA_1,
-  GREY_EXTRA_DARK_1,
-} from '../../../../resources/styles/colours';
+import {GREY_EXTRA_DARK_1} from '../../../../resources/styles/colours';
 export const getStyles = theme =>
   StyleSheet.create({
     activityIndicator: {
@@ -38,15 +34,9 @@ export const getStyles = theme =>
       width: '100%',
     },
     sectionHeader: {
-      // padding: '1%',
-      // flexDirection: 'row',
-      // marginTop: '0.5%',
-      // borderColor: theme.PRIMARY_BORDER_COLOR,
-      // borderWidth: 0.5,
-      // borderBottomWidth: 0,
       padding: '4%',
       flexDirection: 'row',
-      backgroundColor: GREY_DARK_EXTRA_1,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       marginVertical: hp('0.5%'),
       alignItems: 'center',
     },
@@ -108,7 +98,7 @@ export const getStyles = theme =>
       width: '100%',
       justifyContent: 'center',
     },
-    assetView: { marginVertical: hp('1%'), width: '95%', alignSelf: 'center' },
+    assetView: {marginVertical: hp('1%'), width: '95%', alignSelf: 'center'},
     assetTitleTextInputView: {
       flex: 2.2,
       marginVertical: '4%',
@@ -144,7 +134,7 @@ export const getStyles = theme =>
     addAssetButtonText: {
       alignSelf: 'center',
       fontSize: FONT_SIZE_SMALL,
-      color: theme.PRIMARY_TEXT_COLOR,
+      color: theme.WHITE_DARK,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       textTransform: 'uppercase',
     },
@@ -184,14 +174,14 @@ export const getStyles = theme =>
       zIndex: 10,
     },
     dropDownStyle: {
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderColor: GREY_EXTRA_DARK_1,
       borderWidth: 1,
       borderBottomLeftRadius: 0,
       borderBottomRightRadius: 0,
     },
     dropDownDropDownStyle: {
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderWidth: 0,
       borderRadius: 0,
       alignSelf: 'center',
@@ -202,12 +192,13 @@ export const getStyles = theme =>
     },
     dropDownItem: {
       justifyContent: 'flex-start',
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderColor: theme.PRIMARY_BORDER_COLOR,
+      borderBottomWidth: 0.5,
     },
     selectedDropDownItemText: {
       fontSize: FONT_SIZE_SMALL,
-      backgroundColor: GREY_DARK_EXTRA,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       color: theme.SECONDARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
@@ -225,13 +216,13 @@ export const getStyles = theme =>
     continueButtonText: {
       paddingVertical: '10%',
       textAlign: 'center',
-      color: theme.PRIMARY_TEXT_COLOR,
+      color: theme.WHITE_DARK,
       fontSize: FONT_SIZE_STANDARD_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       textTransform: 'uppercase',
     },
     bgColor: {
-      backgroundColor: GREY_DARK_EXTRA_1,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
     },
     buttonContainer: {
       flexDirection: 'row',

@@ -50,6 +50,7 @@ export const AdditionalGoal = ({navigation}) => {
   const [monthlySavingsRate, setMonthlySavingsRate] = useState('');
 
   const theme = useSelector(state => state.ThemeReducer.theme);
+  const themeColor = useSelector(state => state.ThemeReducer.color);
 
   const dispatchColor = useDispatch();
 
@@ -225,7 +226,11 @@ export const AdditionalGoal = ({navigation}) => {
             <CalendarPicker
               onDateChange={onDateChange}
               selectedDayColor={theme.RED_MARS}
-              selectedDayTextColor={theme.PRIMARY_TEXT_COLOR}
+              selectedDayTextColor={
+                themeColor == theme.RED_MARS
+                  ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
+                  : theme.WHITE_DARK
+              }
               todayBackgroundColor={'transparent'}
               selectedStartDate={selectedStartDate}
               textStyle={{
