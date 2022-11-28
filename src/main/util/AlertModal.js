@@ -26,7 +26,6 @@ export const TwoButtonAlertModal = ({
   setModalAlertEnabled,
   modalAlertNextScreen,
   modalAlertIntermediaryScreen,
-  openPopupFromNoPress = false,
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -48,7 +47,12 @@ export const TwoButtonAlertModal = ({
           onPress={() => {
             setModalAlertEnabled(false);
             if (navigation) {
-              if (modalAlertNextScreen == t('Goals.Screens.Safe')) {
+              const validPath = [
+                t('Goals.Screens.Safe'),
+                t('Goals.Screens.Property'),
+                t('Goals.Screens.Pension'),
+              ];
+              if (validPath.includes(modalAlertNextScreen)) {
                 navigation.navigate('Status', {
                   nextScreen: t('Goals.Screens.Goals'),
                 });
@@ -65,12 +69,9 @@ export const TwoButtonAlertModal = ({
           style={styles.modalButtonRight}
           onPress={() => {
             setModalAlertEnabled(false);
-            if (openPopupFromNoPress) {
-              openPopupFromNoPress(true);
+            if (modalAlertNextScreen && navigation) {
+              navigation.navigate(modalAlertNextScreen, {});
             }
-            // navigation.navigate(modalAlertIntermediaryScreen, {
-            //   nextScreen: modalAlertNextScreen,
-            // });
           }}>
           <Text style={[styles.modalButtonText, styles.uppercase]}>
             {t('Goals.GoalScreen.no')}

@@ -259,9 +259,6 @@ export function Goals({navigation}) {
     );
   };
 
-  const openPopupFromNoPress = data => {
-    setGoalModelAlertEnabled(true);
-  };
 
   const unloadRecommendations = () => {
     console.log('unloading Recommendations');
@@ -754,7 +751,6 @@ export function Goals({navigation}) {
               modalAlertEnabled={changesModalAlertEnabled}
               setModalAlertEnabled={setChangesModalAlertEnabled}
               modalAlertNextScreen={changesModalAlertNextScreen}
-              openPopupFromNoPress={openPopupFromNoPress}
             />
           )}
           {safeExplanationModalAlertEnabled && (
@@ -824,7 +820,6 @@ export function Goals({navigation}) {
               modalAlertEnabled={changesModalAlertEnabled}
               setModalAlertEnabled={setChangesModalAlertEnabled}
               modalAlertNextScreen={changesModalAlertNextScreen}
-              openPopupFromNoPress={openPopupFromNoPress}
             />
           )}
 

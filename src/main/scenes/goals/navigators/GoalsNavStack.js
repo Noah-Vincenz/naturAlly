@@ -9,7 +9,7 @@ import {
 import {LeftHeader, RightHeader} from '../../../sections/Headers';
 import {PensionRecommendation} from '../pension/PensionRecommendation';
 import {PropertyRecommendation} from '../property/PropertyRecommendation';
-import {SafeRecommendation} from '../safe/SafeRecommendation';
+import {SafeRecommendation} from '../safeOverview/SafeRecommendation';
 import {OtherStatusAssets} from '../status/OtherStatusAssets';
 import {SrriStatus} from '../status/SrriStatus';
 import {Goals} from '../Goals';
@@ -80,6 +80,7 @@ export const GoalsNavStack = () => {
         options={{
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Goals.Screens.MySafe'),
         }}
       />
       <GoalsStack.Screen
@@ -88,6 +89,7 @@ export const GoalsNavStack = () => {
         options={{
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Goals.Screens.MyProperty'),
         }}
       />
       <GoalsStack.Screen
@@ -96,6 +98,7 @@ export const GoalsNavStack = () => {
         options={{
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Goals.Screens.MyPension'),
         }}
       />
       <GoalsStack.Screen

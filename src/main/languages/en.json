@@ -97,6 +97,9 @@
       "Safe": "Safe",
       "Property": "Property",
       "Pension": "Pension",
+      "MySafe": "My Safe",
+      "MyProperty": "My Property",
+      "MyPension": "My Pension",
       "AdditionalGoal": "Additional Goal"
     },
     "MarsLoadingScreen": {
@@ -167,6 +170,7 @@
     "pensionExplanationModalText": "Sure, it's still a long way to go. But the earlier you start, the less it will cost you when you might need it most. You can ensure today that when you need it later, you will have enough assets to maintain your previous standard of living. The best way to do this is to invest in productive values here. This way you spread your money effectively.",
     "realEstatePensionPrediction": "Real estate pension prediction (monthly)",
     "propertyDecision": "Perfect! Your decision for your property goal",
+    "safeDecision": "Perfect! Your decision for your safe goal",
     "pensionDecision":"Perfect! Your decision for your pension",
     "realEstateMeasure": "Real estate measure",
     "equity": "Equity",
@@ -276,7 +280,8 @@
         "maxPensionPredictionMonthly": "Maximum pension prediction (monthly)",
         "maxRequiredCapital": "Maximum required capital",
         "maxDailySavingsRate": "Maximum daily savings rate",
-        "maxMonthlySavingsRate": "Maximum monthly savings rate"
+        "maxMonthlySavingsRate": "Maximum monthly savings rate",
+        "GoalAmount": "Goal amount"
       }
     },
     "ExistingContracts": {

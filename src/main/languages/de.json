@@ -97,6 +97,9 @@
       "Safe": "Safe",
       "Property": "Eigentum",
       "Pension": "Rente",
+      "MySafe": "Mein Tresor",
+      "MyProperty": "Mein Eigentum",
+      "MyPension": "Meine Rente",
       "AdditionalGoal": "Weiteres Ziel"
     },
     "MarsLoadingScreen": {
@@ -167,6 +170,7 @@
     "pensionExplanationModalText": "Klar, ist noch lange hin. Aber je früher du beginnst, desto weniger wird es dich dann kosten, wenn du es möglicherweise am meisten brauchst. Du kannst heute bereits sicherstellen, dass später, wenn du es benötigst, ausreichend Vermögen zur Verfügung steht, um deinen vorherigen Lebensstandard aufrecht zu erhalten. Das erreichst du am besten, indem du hier in Produktivwerte investierst. So machst du alles richtig, weil du dein Geld streust.",
     "realEstatePensionPrediction": "Voraussichtliche Immorente (monatlich)",
     "propertyDecision": "Perfekt! Deine Entscheidung für Dein Immobilienziel",
+    "safeDecision": "Perfekt! Ihre Entscheidung für Ihr sicheres Ziel",
     "pensionDecision":"Perfekt! Deine Entscheidung für Deine Altersvorsorge",
     "realEstateMeasure": "Mass Immobilie",
     "equity": "Eigenkapital",
@@ -276,7 +280,8 @@
         "maxPensionPredictionMonthly": "Maximum Voraussichtliche Rente (monatlich)",
         "maxRequiredCapital": "Maximum Erforderliches Eigenkapital",
         "maxDailySavingsRate": "Maximum Tägliche Sparrate",
-        "maxMonthlySavingsRate": "Maximum Monatliche Sparrate"
+        "maxMonthlySavingsRate": "Maximum Monatliche Sparrate",
+        "GoalAmount": "Zielbetrag"
       }
     },
     "ExistingContracts": {
