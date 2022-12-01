@@ -7,7 +7,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import React from 'react';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_15,
@@ -26,6 +26,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import {getImageSourcePath} from '../../util/AccountUtils';
 import {formatAmount} from '../../util/HelperFunctions';
+import { saveFromAccountData } from '../../state/finance/action-creator';
 
 export default function CurrentSavingScreen({navigation}) {
   const data = [
@@ -68,6 +69,7 @@ export default function CurrentSavingScreen({navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
+  const dispatch = useDispatch();
 
   const renderItem = ({item, index}) => {
     return (
@@ -100,10 +102,16 @@ export default function CurrentSavingScreen({navigation}) {
         <View style={{flexDirection: 'row'}}>
           <TouchableOpacity
             onPress={() => {
-              navigation.navigate('Select Recipients', {
-                screen: 'Select Recipient',
-                params: {fromAccountInfo: item},
-              });
+              dispatch(
+                saveFromAccountData(item, result => {
+                  if (result) {
+                    navigation.navigate('Select Recipients', {
+                      screen: 'Select Recipient',
+                      params: {fromAccountInfo: item},
+                    });
+                  }
+                }),
+              );
             }}
             style={[styles.smallButton, styles.leftButton]}>
             <Text style={[styles.label, styles.upperCase]}>

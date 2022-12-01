@@ -51,7 +51,7 @@ const getValueTextInputChange = numberAsText => {
 };
 export default function MakePayment({route, navigation}) {
   const {fromAccount} = route.params;
-  const {fromAccountInfo} = route.params;
+  let {fromAccountInfo} = route.params;
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
@@ -72,9 +72,12 @@ export default function MakePayment({route, navigation}) {
     {id: 1, name: 'One Off Payment', selected: true},
     {id: 2, name: 'Standing Order', selected: false},
   ]);
-
-  console.log('fromAccount+++', fromAccount);
-  console.log('fromAccountInfo+++', fromAccountInfo);
+  const fromAccountData = useSelector(
+    state => state.financeReducer.fromAccountData,
+  );
+  if (Object.keys(fromAccountInfo).length === 0) {
+    fromAccountInfo = fromAccountData;
+  }
 
   const onAuthorize = () => {
     console.log('selectedDate', selectedDate);
@@ -163,7 +166,9 @@ export default function MakePayment({route, navigation}) {
                 {fromAccountInfo.subTitle}
               </Text>
               <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
-                {fromAccountInfo.amount ? formatAmount(fromAccountInfo.amount) : 0 + '€'}
+                {fromAccountInfo.amount
+                  ? formatAmount(fromAccountInfo.amount)
+                  : 0 + '€'}
               </Text>
             </View>
           </View>
