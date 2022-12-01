@@ -259,7 +259,6 @@ export function Goals({navigation}) {
     );
   };
 
-
   const unloadRecommendations = () => {
     console.log('unloading Recommendations');
     resetForDemo(); // to be removed
@@ -310,7 +309,7 @@ export function Goals({navigation}) {
               {`${formatAmount(item.balance)}€`}
             </Text>
           </View>
-          <View style={[styles.twoLineContainer, {paddingBottom: 25}]}>
+          <View style={[styles.twoLineContainer, {paddingBottom: 10}]}>
             <View style={styles.secondRowContainer}>
               <Text style={[styles.labelText]}>
                 {t('Goals.MarsLoadingScreen.MonthlyContribution')}
@@ -334,8 +333,7 @@ export function Goals({navigation}) {
         <View style={[styles.block, styles.height10]}>
           <View style={styles.rawContainer}>
             <View style={{flexDirection: 'row'}}>
-              <Text
-                style={[styles.labelText, styles.primaryTextColor]}>
+              <Text style={[styles.labelText, styles.primaryTextColor]}>
                 {t('Goals.GoalScreen.liquidAsset')}
               </Text>
               <Text
@@ -353,8 +351,7 @@ export function Goals({navigation}) {
 
           <View style={styles.rawContainer}>
             <View style={{flexDirection: 'row'}}>
-              <Text
-                style={[styles.labelText, styles.primaryTextColor]}>
+              <Text style={[styles.labelText, styles.primaryTextColor]}>
                 {t('Goals.GoalScreen.plannsbleAsset')}
               </Text>
               <Text
@@ -383,8 +380,7 @@ export function Goals({navigation}) {
         <View style={[styles.block, styles.height]}>
           <View style={styles.rawContainer}>
             <View style={{flexDirection: 'row'}}>
-              <Text
-                style={[styles.labelText, styles.primaryTextColor]}>
+              <Text style={[styles.labelText, styles.primaryTextColor]}>
                 {t('Goals.GoalScreen.securitiesAccount')}
               </Text>
               <Text
@@ -433,6 +429,19 @@ export function Goals({navigation}) {
   };
 
   const renderGoalsItem = ({item, index}) => {
+    return (
+      <FlatList
+        data={[...state.additionalGoals, {type: 'add'}]}
+        horizontal
+        extraData={state.additionalGoals}
+        contentContainerStyle={{flexGrow: 1}}
+        keyExtractor={(item, index) => `list-item-${index}`}
+        renderItem={renderOtherGoalsItem}
+      />
+    );
+  };
+
+  const renderOtherGoalsItem = ({item, index}) => {
     const isEnd = index === state.additionalGoals.length - 1;
     if (item && item.type == 'add') {
       return (
@@ -460,6 +469,7 @@ export function Goals({navigation}) {
         </View>
       );
     } else {
+      console.log('item', item);
       return (
         <View
           onLayout={event => {
@@ -512,7 +522,7 @@ export function Goals({navigation}) {
                 </Text>
               </View>
               <Text style={[styles.labelText, styles.primaryTextColor]}>
-                7,500€
+                {item.goalMonthlySavingsRate + '€'}
               </Text>
             </View>
           </View>
@@ -567,7 +577,12 @@ export function Goals({navigation}) {
               //   nextScreen: changesModalAlertNextScreen,
               // })
             }}>
-            <Text style={[styles.label, styles.upperCase, {color: theme.WHITE_DARK}]}>
+            <Text
+              style={[
+                styles.label,
+                styles.upperCase,
+                {color: theme.WHITE_DARK},
+              ]}>
               {t('Goals.GoalScreen.implement')}
             </Text>
           </TouchableOpacity>
@@ -802,8 +817,7 @@ export function Goals({navigation}) {
           {state.additionalGoals != null && (
             <View style={styles.bottomZieleView}>
               <FlatList
-                data={[...state.additionalGoals, {type: 'add'}]}
-                numColumns={2}
+                data={[0]}
                 extraData={state.additionalGoals}
                 contentContainerStyle={{flexGrow: 1}}
                 keyExtractor={(item, index) => `list-item-${index}`}

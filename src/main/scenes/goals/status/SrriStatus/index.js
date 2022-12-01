@@ -345,6 +345,9 @@ export function SrriStatus({navigation, route}) {
                         open={sections[section.index].content[item.index].open}
                         value={
                           sections[section.index].content[item.index].type.label
+                            ? sections[section.index].content[item.index].type
+                                .label
+                            : dropDownItems[section.index - 1][0].label
                         }
                         listMode="SCROLLVIEW"
                         style={styles.dropDownStyle}

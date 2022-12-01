@@ -65,12 +65,12 @@ export function SafeRecommendation({route, navigation}) {
   const [sliderFiveEnabled, setSliderFiveEnabled] = useState(false);
   const [sliderSixEnabled, setSliderSixEnabled] = useState(false);
   const [
-    propertyPensionExplanationModalAlertEnabled,
-    setPropertyPensionExplanationModalAlertEnabled,
+    safePensionExplanationModalAlertEnabled,
+    setSafePensionExplanationModalAlertEnabled,
   ] = useState(false);
   const [
-    propertyMeasureExplanationModalAlertEnabled,
-    setPropertyMeasureExplanationModalAlertEnabled,
+    safeMeasureExplanationModalAlertEnabled,
+    setSafeMeasureExplanationModalAlertEnabled,
   ] = useState(false);
   const [
     capitalExplanationModalAlertEnabled,
@@ -96,55 +96,47 @@ export function SafeRecommendation({route, navigation}) {
 
   const onDateChange = (event, selectedDate) => {
     // need to use moment to avoid timezone issues
-    const newDate = moment(selectedDate || new Date(goalDate)).format(
-      'DD MMM YYYY',
-    );
-    setGoalDate(newDate);
+    // const newDate = moment(selectedDate || new Date(goalDate)).format(
+    //   'DD MMM YYYY',
+    // );
+    console.log('selectedDate', selectedDate);
+    if (selectedDate) {
+      setGoalDate(selectedDate);
+    } else {
+      setGoalDate(goalDate);
+    }
   };
 
   useEffect(() => {
     getAsyncStorage('safeRecommendations').then(
-      propertyRecommendationsFromStorage => {
+      safeRecommendationsFromStorage => {
         // need to use moment to avoid timezone issues
-        const goalDateFromStorage = moment(
-          propertyRecommendationsFromStorage[goalEnum.GOAL_DATE],
-        ).format('DD MMM YYYY');
+        const goalDateFromStorage =
+          safeRecommendationsFromStorage[goalEnum.GOAL_DATE];
         const daysUntilGoalFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
+          safeRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
         const goalAmountFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
-        const pensionPredictionFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.PENSION_PREDICTION];
-        const capitalRequiredFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED];
+          safeRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
         const savingsRateDailyFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
+          safeRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
         const savingsRateMonthlyFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
+          safeRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
         setMaxDaysUntilGoal(
-          propertyRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
+          safeRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
         );
         setMaxGoalAmount(
-          propertyRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
-        );
-        setMaxPensionPrediction(
-          propertyRecommendationsFromStorage[goalEnum.MAX_PENSION_PREDICTION],
-        );
-        setMaxCapitalRequired(
-          propertyRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED],
+          safeRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
         );
         setMaxSavingsRateDaily(
-          propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
+          safeRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
         );
         setMaxSavingsRateMonthly(
-          propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
+          safeRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
         );
         // set state values
         setGoalDate(goalDateFromStorage);
         setDaysUntilGoal(daysUntilGoalFromStorage);
         setGoalAmount(goalAmountFromStorage);
-        setPensionPrediction(pensionPredictionFromStorage);
-        setCapitalRequired(capitalRequiredFromStorage);
         setSavingsRateDaily(savingsRateDailyFromStorage);
         setSavingsRateMonthly(savingsRateMonthlyFromStorage);
         setLoading(false);
@@ -176,7 +168,9 @@ export function SafeRecommendation({route, navigation}) {
             </Text>
             <TouchableOpacity onPress={() => setIsDropDown(!isDropDown)}>
               <Text style={styles.goalDateText}>
-                {goalDate ? goalDate : currentDate}
+                {goalDate
+                  ? moment(goalDate).format('DD MMM YYYY')
+                  : currentDate}
                 <Icon
                   name={!isDropDown ? 'chevron-down' : 'chevron-up'}
                   color={theme.PRIMARY_TEXT_COLOR}
@@ -186,40 +180,41 @@ export function SafeRecommendation({route, navigation}) {
               </Text>
             </TouchableOpacity>
           </View>
-          {isDropDown ? (
-            <DateTimePicker
-              style={styles.dateTimePicker}
-              textColor={WHITE_DARK}
-              minimumDate={new Date()}
-              testID="dateTimePicker"
-              value={new Date(goalDate)}
-              mode="date"
-              is24Hour={true}
-              display="spinner"
-              onChange={(event, selectedDate) => {
-                if (changeAlertAlreadyDisplayed) {
-                  getAsyncStorage('safeRecommendations').then(
-                    propertyRecommendationsFromStorage => {
-                      propertyRecommendationsFromStorage[goalEnum.GOAL_DATE] =
-                        selectedDate;
-                      setAsyncStorage(
-                        'safeRecommendations',
-                        propertyRecommendationsFromStorage,
-                      ).then(_ => {
-                        onDateChange(event, selectedDate);
-                      });
-                    },
-                  );
-                } else {
-                  console.log('=========ELSE============');
-                  setDateChangeEventParam(event);
-                  setDateChangeSelectedDateParam(selectedDate);
-                  setEditingRecommendationAlertEnabled(true);
-                }
-              }}
-            />
-          ) : null}
         </View>
+        {isDropDown ? (
+          <DateTimePicker
+            style={styles.dateTimePicker}
+            textColor={WHITE_DARK}
+            minimumDate={new Date()}
+            testID="dateTimePicker"
+            value={new Date(goalDate)}
+            mode="date"
+            is24Hour={true}
+            display="spinner"
+            onChange={(event, selectedDate) => {
+              console.log('selectedDate', selectedDate);
+              if (changeAlertAlreadyDisplayed) {
+                getAsyncStorage('safeRecommendations').then(
+                  safeRecommendationsFromStorage => {
+                    const setData = {
+                      ...safeRecommendationsFromStorage,
+                      GOAL_DATE: selectedDate,
+                    };
+                    console.log('setData---->', setData);
+                    setAsyncStorage('safeRecommendations', setData).then(_ => {
+                      onDateChange(event, selectedDate);
+                    });
+                  },
+                );
+              } else {
+                console.log('=========ELSE============');
+                setDateChangeEventParam(event);
+                setDateChangeSelectedDateParam(selectedDate);
+                setEditingRecommendationAlertEnabled(true);
+              }
+            }}
+          />
+        ) : null}
         <TouchableOpacity
           style={styles.sliderView}
           onPress={() => {
@@ -240,12 +235,12 @@ export function SafeRecommendation({route, navigation}) {
             value={daysUntilGoal}
             onValueChange={sliderPosition => {
               getAsyncStorage('safeRecommendations').then(
-                propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL] =
+                safeRecommendationsFromStorage => {
+                  safeRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL] =
                     sliderPosition;
                   setAsyncStorage(
                     'safeRecommendations',
-                    propertyRecommendationsFromStorage,
+                    safeRecommendationsFromStorage,
                   ).then(_ => {
                     setDaysUntilGoal(sliderPosition);
                   });
@@ -283,13 +278,13 @@ export function SafeRecommendation({route, navigation}) {
             value={savingsRateDaily}
             onValueChange={sliderPosition => {
               getAsyncStorage('safeRecommendations').then(
-                propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[
+                safeRecommendationsFromStorage => {
+                  safeRecommendationsFromStorage[
                     goalEnum.SAVINGS_RATE_DAILY
                   ] = sliderPosition;
                   setAsyncStorage(
                     'safeRecommendations',
-                    propertyRecommendationsFromStorage,
+                    safeRecommendationsFromStorage,
                   ).then(_ => {
                     setSavingsRateDaily(sliderPosition);
                   });
@@ -327,13 +322,13 @@ export function SafeRecommendation({route, navigation}) {
             value={savingsRateMonthly}
             onValueChange={sliderPosition => {
               getAsyncStorage('safeRecommendations').then(
-                propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[
+                safeRecommendationsFromStorage => {
+                  safeRecommendationsFromStorage[
                     goalEnum.SAVINGS_RATE_MONTHLY
                   ] = sliderPosition;
                   setAsyncStorage(
                     'safeRecommendations',
-                    propertyRecommendationsFromStorage,
+                    safeRecommendationsFromStorage,
                   ).then(_ => {
                     setSavingsRateMonthly(sliderPosition);
                   });
@@ -363,23 +358,22 @@ export function SafeRecommendation({route, navigation}) {
               {t('Goals.Status.goalEnum.GoalAmount')}
             </Text>
             <Text style={styles.textFooter}>
-              {formatAmount(Number(goalAmountRate))}€
+              {formatAmount(Number(goalAmount))}€
             </Text>
           </View>
           <Slider
             disabled={!sliderThreeEnabled}
-            value={goalAmountRate}
+            value={goalAmount}
             onValueChange={sliderPosition => {
               getAsyncStorage('safeRecommendations').then(
-                propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[
-                    goalEnum.SAVINGS_RATE_MONTHLY
-                  ] = sliderPosition;
+                safeRecommendationsFromStorage => {
+                  safeRecommendationsFromStorage[goalEnum.GOAL_AMOUNT] =
+                    sliderPosition;
                   setAsyncStorage(
                     'safeRecommendations',
-                    propertyRecommendationsFromStorage,
+                    safeRecommendationsFromStorage,
                   ).then(_ => {
-                    setGoalAmountRate(sliderPosition);
+                    setGoalAmount(sliderPosition);
                   });
                 },
               );
@@ -410,7 +404,7 @@ export function SafeRecommendation({route, navigation}) {
               <TouchableOpacity
                 style={styles.infoButton}
                 onPress={() => {
-                  setPropertyPensionExplanationModalAlertEnabled(true);
+                  setSafePensionExplanationModalAlertEnabled(true);
                 }}>
                 <Text style={styles.infoButtonText}>i</Text>
               </TouchableOpacity>
@@ -424,13 +418,13 @@ export function SafeRecommendation({route, navigation}) {
             value={pensionPrediction}
             onValueChange={sliderPosition => {
               getAsyncStorage('safeRecommendations').then(
-                propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[
+                safeRecommendationsFromStorage => {
+                  safeRecommendationsFromStorage[
                     goalEnum.PENSION_PREDICTION
                   ] = sliderPosition;
                   setAsyncStorage(
                     'safeRecommendations',
-                    propertyRecommendationsFromStorage,
+                    safeRecommendationsFromStorage,
                   ).then(_ => {
                     setPensionPrediction(sliderPosition);
                   });
@@ -463,7 +457,7 @@ export function SafeRecommendation({route, navigation}) {
               <TouchableOpacity
                 style={styles.infoButton}
                 onPress={() => {
-                  setPropertyMeasureExplanationModalAlertEnabled(true);
+                  setSafeMeasureExplanationModalAlertEnabled(true);
                 }}>
                 <Text style={styles.infoButtonText}>i</Text>
               </TouchableOpacity>
@@ -477,12 +471,12 @@ export function SafeRecommendation({route, navigation}) {
             value={goalAmount}
             onValueChange={sliderPosition => {
               getAsyncStorage('safeRecommendations').then(
-                propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT] =
+                safeRecommendationsFromStorage => {
+                  safeRecommendationsFromStorage[goalEnum.GOAL_AMOUNT] =
                     sliderPosition;
                   setAsyncStorage(
                     'safeRecommendations',
-                    propertyRecommendationsFromStorage,
+                    safeRecommendationsFromStorage,
                   ).then(_ => {
                     setGoalAmount(sliderPosition);
                   });
@@ -527,13 +521,13 @@ export function SafeRecommendation({route, navigation}) {
             value={capitalRequired}
             onValueChange={sliderPosition => {
               getAsyncStorage('safeRecommendations').then(
-                propertyRecommendationsFromStorage => {
-                  propertyRecommendationsFromStorage[
+                safeRecommendationsFromStorage => {
+                  safeRecommendationsFromStorage[
                     goalEnum.CAPITAL_REQUIRED
                   ] = sliderPosition;
                   setAsyncStorage(
                     'safeRecommendations',
-                    propertyRecommendationsFromStorage,
+                    safeRecommendationsFromStorage,
                   ).then(_ => {
                     setCapitalRequired(sliderPosition);
                   });
@@ -589,20 +583,20 @@ export function SafeRecommendation({route, navigation}) {
             scrollOffset={scrollOffset}
           />
         )}
-        {propertyPensionExplanationModalAlertEnabled && (
+        {safePensionExplanationModalAlertEnabled && (
           <PropertyPensionExplanationModalAlertOK
-            modalAlertEnabled={propertyPensionExplanationModalAlertEnabled}
+            modalAlertEnabled={safePensionExplanationModalAlertEnabled}
             setModalAlertEnabled={
-              setPropertyPensionExplanationModalAlertEnabled
+              setSafePensionExplanationModalAlertEnabled
             }
             scrollOffset={scrollOffset}
           />
         )}
-        {propertyMeasureExplanationModalAlertEnabled && (
+        {safeMeasureExplanationModalAlertEnabled && (
           <PropertyMeasureExplanationModalAlertOK
-            modalAlertEnabled={propertyMeasureExplanationModalAlertEnabled}
+            modalAlertEnabled={safeMeasureExplanationModalAlertEnabled}
             setModalAlertEnabled={
-              setPropertyMeasureExplanationModalAlertEnabled
+              setSafeMeasureExplanationModalAlertEnabled
             }
             scrollOffset={scrollOffset}
           />

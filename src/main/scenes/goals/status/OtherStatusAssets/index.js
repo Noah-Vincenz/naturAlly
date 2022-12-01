@@ -204,6 +204,9 @@ export function OtherStatusAssets({navigation, route}) {
                       open={sections[section.index].content[item.index].open}
                       value={
                         sections[section.index].content[item.index].type.label
+                          ? sections[section.index].content[item.index].type
+                              .label
+                          : dropDownItems[section.index][0].label
                       }
                       listMode="SCROLLVIEW"
                       style={styles.dropDownStyle}
@@ -453,7 +456,13 @@ export function OtherStatusAssets({navigation, route}) {
         <TouchableOpacity
           style={[styles.continueButton, styles.bgColor]}
           onPress={() => navigation.goBack()}>
-          <Text style={[styles.continueButtonText, {color: theme.PRIMARY_TEXT_COLOR}]}>{t('back')}</Text>
+          <Text
+            style={[
+              styles.continueButtonText,
+              {color: theme.PRIMARY_TEXT_COLOR},
+            ]}>
+            {t('back')}
+          </Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.continueButton}

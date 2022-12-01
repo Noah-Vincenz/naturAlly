@@ -54,7 +54,7 @@ export const TwoButtonAlertModal = ({
               ];
               if (validPath.includes(modalAlertNextScreen)) {
                 navigation.navigate('Status', {
-                  nextScreen: t('Goals.Screens.Goals'),
+                  nextScreen: modalAlertNextScreen,
                 });
               } else {
                 navigation.navigate(modalAlertNextScreen, {});
