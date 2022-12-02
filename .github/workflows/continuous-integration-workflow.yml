@@ -16,7 +16,7 @@ on:
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   # This workflow contains a single job called "build"
-  build:
+  build-and-test:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
@@ -24,18 +24,30 @@ jobs:
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v2
-      
+
       # Runs a set of commands using the runners shell
-      - name: Print Start        
-        run: echo 'Starting pipeline' 
+      - name: Print Start
+        run: echo 'Starting pipeline'
       - name: Install Node Dependencies
         run: yarn install
-      - name: Print Installation Finished  
+      - name: Print Installation Finished
         run: echo 'Successfully installed node dependencies'
       # TODO: to be re-enabled once tests are fixed
-      # - name: Run Tests 
+      # - name: Run Tests
       #   run: yarn test
-      - name: Print End   
+      - name: Print End
         run: |
           echo Tests were succesfully run
           echo Pipeline finished
+
+  security-scan:
+    runs-on: ubuntu-latest
+    name: NodeJS Security Scan
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v2
+      - name: nodejsscan scan
+        id: njsscan
+        uses: ajinabraham/njsscan-action@master
+        with:
+          args: '.'
