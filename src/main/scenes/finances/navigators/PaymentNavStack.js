@@ -42,7 +42,7 @@ export const PaymentNavStack = ({navigation}) => {
               {...props}
               showDrawer={true}
               navigation={navigation}
-              //   navigationScreen="FinanceTabNavStack"
+              navigationScreen="Select Recipient"
             />
           ),
           headerRight: RightHeader,
@@ -58,7 +58,7 @@ export const PaymentNavStack = ({navigation}) => {
               {...props}
               showDrawer={true}
               navigation={navigation}
-              //   navigationScreen="FinanceTabNavStack"
+              navigationScreen="Select Recipient"
             />
           ),
           headerRight: RightHeader,
