@@ -126,28 +126,29 @@ export const FinancesNavStack = ({route}) => {
         component={PaymentNavStack}
         options={{headerShown: false}}
       />
-      <FinancesStack.Screen
+      {/* <FinancesStack.Screen
         name="Account Information1"
         component={AccountInformationNavStack}
         options={{headerShown: false}}
-      />
+      /> */}
       <FinancesStack.Screen
         name="Account Information"
         component={AccountInformationScreen}
-        options={{
+        options={({navigation}) => ({
           headerShown: true,
           headerTitle: t('Finances.Screens.AccountInformation'),
-          headerLeft: props => (
-            <LeftHeaderBackIcon
-              {...props}
-              showDrawer={true}
-              navigation={navigation}
-              navigationScreen="FinanceTabNavStack"
-            />
-          ),
+          headerLeft: props => {
+            return (
+              <LeftHeaderBackIcon
+                {...props}
+                showDrawer={true}
+                navigation={navigation}
+              />
+            );
+          },
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
-        }}
+        })}
       />
       {/* <FinancesStack.Screen
         name="Transactions"
@@ -159,51 +160,48 @@ export const FinancesNavStack = ({route}) => {
       <FinancesStack.Screen
         name="Transaction Detail"
         component={TransactionDetail}
-        options={{
+        options={({navigation}) => ({
           headerLeft: props => (
             <LeftHeaderBackIcon
               {...props}
               showDrawer={true}
               navigation={navigation}
-              navigationScreen="FinanceTabNavStack"
             />
           ),
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
           headerTitle: t('Finances.Screens.TransactionDetails'),
-        }}
+        })}
       />
       <FinancesStack.Screen
         name="Direct Debits"
         component={DirectDebitsScreen}
-        options={{
+        options={({navigation}) => ({
           headerLeft: props => (
             <LeftHeaderBackIcon
               {...props}
               showDrawer={true}
               navigation={navigation}
-              navigationScreen="FinanceTabNavStack"
             />
           ),
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
-        }}
+        })}
       />
       <FinancesStack.Screen
         name="Standing Orders"
         component={StandingOrdersScreen}
-        options={{
+        options={({navigation}) => ({
           headerLeft: props => (
             <LeftHeaderBackIcon
               {...props}
               showDrawer={true}
               navigation={navigation}
-              navigationScreen="FinanceTabNavStack"
             />
           ),
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
-        }}
+        })}
       />
       <FinancesStack.Screen
         name="Depot Information"
