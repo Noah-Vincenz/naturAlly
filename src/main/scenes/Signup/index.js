@@ -380,6 +380,7 @@ export function Signup({navigation}) {
               <Inputfield
                 isPhoneInput={true}
                 isValueLengthFour={newWidth}
+                keyboardType={'numeric'}
                 imageStyle={styles.imageStyle}
                 style={[
                   styles.inputStyle,
@@ -390,7 +391,7 @@ export function Signup({navigation}) {
                 value={phoneNo}
                 onChangeText={val => {
                   if (val) {
-                    setPhoneNo('+' + pickr.callingCode[0] + val);
+                    setPhoneNo(val);
                     setFormattedText(
                       phonenos.test('+' + pickr.callingCode[0] + val),
                     );
