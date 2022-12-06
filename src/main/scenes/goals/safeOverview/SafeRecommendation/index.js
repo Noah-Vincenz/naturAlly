@@ -9,7 +9,7 @@ import {
 import {Dimensions} from 'react-native';
 import {WHITE_DARK} from 'resources/styles/colours';
 import {getAsyncStorage, setAsyncStorage} from 'src/util/StorageHelper';
-import {formatAmount} from 'src/util/HelperFunctions';
+import {formatAmount, parseFloatNumber} from 'src/util/HelperFunctions';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {Slider} from '@miblanchard/react-native-slider';
 import {goalEnum} from 'src/scenes/goals/util/GoalsCalculationUtil';
@@ -102,6 +102,15 @@ export function SafeRecommendation({route, navigation}) {
     console.log('selectedDate', selectedDate);
     if (selectedDate) {
       setGoalDate(selectedDate);
+      getAsyncStorage('safeRecommendations').then(
+        safeRecommendationsFromStorage => {
+          const setData = {
+            ...safeRecommendationsFromStorage,
+            GOAL_DATE: selectedDate,
+          };
+          setAsyncStorage('safeRecommendations', setData).then(_ => {});
+        },
+      );
     } else {
       setGoalDate(goalDate);
     }
@@ -192,7 +201,6 @@ export function SafeRecommendation({route, navigation}) {
             is24Hour={true}
             display="spinner"
             onChange={(event, selectedDate) => {
-              console.log('selectedDate', selectedDate);
               if (changeAlertAlreadyDisplayed) {
                 getAsyncStorage('safeRecommendations').then(
                   safeRecommendationsFromStorage => {
@@ -270,7 +278,7 @@ export function SafeRecommendation({route, navigation}) {
               {t('Goals.Status.goalEnum.dailySavingsRate')}
             </Text>
             <Text style={styles.textFooter}>
-              {formatAmount(Number(savingsRateDaily))}€
+              {formatAmount(Number(parseFloatNumber(savingsRateDaily, 2)))}€
             </Text>
           </View>
           <Slider
@@ -279,9 +287,8 @@ export function SafeRecommendation({route, navigation}) {
             onValueChange={sliderPosition => {
               getAsyncStorage('safeRecommendations').then(
                 safeRecommendationsFromStorage => {
-                  safeRecommendationsFromStorage[
-                    goalEnum.SAVINGS_RATE_DAILY
-                  ] = sliderPosition;
+                  safeRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY] =
+                    sliderPosition;
                   setAsyncStorage(
                     'safeRecommendations',
                     safeRecommendationsFromStorage,
@@ -586,18 +593,14 @@ export function SafeRecommendation({route, navigation}) {
         {safePensionExplanationModalAlertEnabled && (
           <PropertyPensionExplanationModalAlertOK
             modalAlertEnabled={safePensionExplanationModalAlertEnabled}
-            setModalAlertEnabled={
-              setSafePensionExplanationModalAlertEnabled
-            }
+            setModalAlertEnabled={setSafePensionExplanationModalAlertEnabled}
             scrollOffset={scrollOffset}
           />
         )}
         {safeMeasureExplanationModalAlertEnabled && (
           <PropertyMeasureExplanationModalAlertOK
             modalAlertEnabled={safeMeasureExplanationModalAlertEnabled}
-            setModalAlertEnabled={
-              setSafeMeasureExplanationModalAlertEnabled
-            }
+            setModalAlertEnabled={setSafeMeasureExplanationModalAlertEnabled}
             scrollOffset={scrollOffset}
           />
         )}

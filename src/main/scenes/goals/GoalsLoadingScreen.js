@@ -122,6 +122,7 @@ export function GoalsLoadingScreen({navigation}) {
                       if (!val) {
                         navigation.navigate('Status', {
                           nextScreen: t('Goals.Screens.Goals'),
+                          hideHeaderLeft: true,
                         });
                       } else {
                         navigation.navigate(t('Goals.Screens.Goals'));

@@ -161,6 +161,13 @@ export const getStyles = theme =>
       marginVertical: hp('3%'),
       opacity: 0.2,
     },
+    monthlyRowStyle: {
+      justifyContent: 'center',
+      flex: 1,
+      alignItems: 'center',
+      flexDirection: 'row',
+      paddingBottom: 15,
+    },
     fontSmall: {
       fontSize: FONT_SIZE_EXTRA_SMALL,
     },

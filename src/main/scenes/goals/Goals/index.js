@@ -47,7 +47,14 @@ const resetForDemo = () => {
     });
   });
 };
+const getValueTextInputChange = numberAsText => {
+  let numberWithoutCommas = numberAsText
+    .replaceAll(',', '')
+    .replaceAll('.', '');
+  return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+};
 
+const NUM_OF_LINES = 1;
 export function Goals({navigation}) {
   const isNewDesign = true;
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -469,9 +476,14 @@ export function Goals({navigation}) {
         </View>
       );
     } else {
-      console.log('item', item);
+      // console.log('item', item);
       return (
-        <View
+        <TouchableOpacity
+          onPress={() => {
+            navigation.navigate(t('Goals.Screens.AdditionalGoal'), {
+              displayGoalValue: item,
+            })
+          }}
           onLayout={event => {
             const {x, y, height, width} = event.nativeEvent.layout;
             setViewHeight(height);
@@ -487,6 +499,7 @@ export function Goals({navigation}) {
               onPress={() => onPressIcon()}
               data={safeData}
               title={item.goalName}
+              isHideInfoIcon={true}
             />
           </View>
 
@@ -496,6 +509,7 @@ export function Goals({navigation}) {
                 {t('Goals.Status.goalEnum.goalAmount')}
               </Text>
               <Text
+                numberOfLines={NUM_OF_LINES}
                 style={[
                   styles.labelText,
                   styles.primaryTextColor,
@@ -504,7 +518,7 @@ export function Goals({navigation}) {
                     textAlign: 'right',
                   },
                 ]}>
-                {item.goalAmount + '€'}
+                {getValueTextInputChange(item.goalAmount) + '€'}
               </Text>
             </View>
             <View style={[styles.rawView, styles.line]}>
@@ -515,18 +529,27 @@ export function Goals({navigation}) {
                 0€
               </Text>
             </View>
-            <View style={styles.twoLineContainer}>
-              <View style={[styles.secondRowContainer, {paddingBottom: 5}]}>
-                <Text style={[styles.labelText]}>
+            <View style={styles.rawView}>
+              <View style={styles.monthlyRowStyle}>
+                <Text style={[styles.labelText, {flex: 0.5}]}>
                   {t('Goals.MarsLoadingScreen.MonthlyContribution')}
                 </Text>
+                <Text
+                  numberOfLines={NUM_OF_LINES}
+                  style={[
+                    styles.labelText,
+                    styles.primaryTextColor,
+                    {
+                      flex: 0.5,
+                      textAlign: 'right',
+                    },
+                  ]}>
+                  {getValueTextInputChange(item.goalMonthlySavingsRate) + '€'}
+                </Text>
               </View>
-              <Text style={[styles.labelText, styles.primaryTextColor]}>
-                {item.goalMonthlySavingsRate + '€'}
-              </Text>
             </View>
           </View>
-        </View>
+        </TouchableOpacity>
       );
     }
   };

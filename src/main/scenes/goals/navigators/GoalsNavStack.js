@@ -44,10 +44,13 @@ export const GoalsNavStack = () => {
       <GoalsStack.Screen
         name={t('Goals.Screens.Status')}
         component={SrriStatus}
-        options={{
-          headerRight: RightHeader,
-          headerTitleStyle: styles.headerStyle,
-          headerLeft: null,
+        options={({route}) => {
+          const {hideHeaderLeft} = route.params;
+          return {
+            headerRight: RightHeader,
+            headerTitleStyle: styles.headerStyle,
+            headerLeft: hideHeaderLeft ? null : undefined,
+          };
         }}
       />
       <GoalsStack.Screen
