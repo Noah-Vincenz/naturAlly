@@ -162,11 +162,16 @@ export const getStyles = theme =>
       opacity: 0.2,
     },
     monthlyRowStyle: {
-      justifyContent: 'center',
       flex: 1,
       alignItems: 'center',
       flexDirection: 'row',
-      paddingBottom: 15,
+      marginBottom: 8,
+      paddingBottom: 10,
+    },
+    monthlyRowContainer: {
+      flex: 1,
+      alignItems: 'center',
+      flexDirection: 'row',
     },
     fontSmall: {
       fontSize: FONT_SIZE_EXTRA_SMALL,

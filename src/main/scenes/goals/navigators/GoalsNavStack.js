@@ -107,10 +107,14 @@ export const GoalsNavStack = () => {
       <GoalsStack.Screen
         name={t('Goals.Screens.AdditionalGoal')}
         component={AdditionalGoal}
-        options={{
+        options={({route}) => ({
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
-        }}
+          headerTitle:
+            route.params && route.params.displayGoalValue
+              ? t('Goals.AdditionalGoal.ViewAdditionalGoal')
+              : t('Goals.Screens.AdditionalGoal'),
+        })}
       />
     </GoalsStack.Navigator>
   );

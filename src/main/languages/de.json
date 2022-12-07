@@ -185,7 +185,8 @@
       "goalAmountPlaceholder": "Ziel Betrag",
       "monthlySavingsRatePlaceholder": "Monatliche Sparrate",
       "goalDateExplanation": "Bitte gib hier das Datum an, bis zu welchem du dein Ziel erreicht haben möchtest",
-      "monthlySavingsRateExplanation": "Tägliche Sparrate von "
+      "monthlySavingsRateExplanation": "Tägliche Sparrate von ",
+      "ViewAdditionalGoal": "Weiteres Ziel anzeigen"
     },
     "Status": {
       "propertyCapitalExplanation": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
@@ -811,5 +812,5 @@
     "Documentaries": "Dokumentarfilme",
     "PromotionalVideos": "Videos für Werbezwecke"
   },
-  "edit": "bearbeiten"
+  "update": "aktualisieren"
 }

@@ -185,7 +185,8 @@
       "goalAmountPlaceholder": "Goal Amount",
       "monthlySavingsRatePlaceholder": "Monthly Savings Rate",
       "goalDateExplanation": "Please enter the date by which you want to have reached your goal",
-      "monthlySavingsRateExplanation": "daily savings rate of "
+      "monthlySavingsRateExplanation": "daily savings rate of ",
+      "ViewAdditionalGoal": "View Additional Goal"
     },
     "Status": {
       "propertyCapitalExplanation": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
@@ -944,5 +945,5 @@
     "Documentaries": "Documentaries",
     "PromotionalVideos": "Promotional videos"
     },
-  "edit": "edit"
+  "update": "update"
 }

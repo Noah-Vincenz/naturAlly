@@ -126,57 +126,62 @@ export const AdditionalGoal = ({navigation, route}) => {
     } else {
       // retrieve currently saved additional goals list
       getAsyncStorage('additionalGoals').then(additionalGoalsFromStorage => {
-        // create new goal object to be stored
-        const id = 'id' + Math.random().toString(16).slice(2);
-        const newGoal = {
-          goalId:
-            displayGoalValue && displayGoalValue.goalId
-              ? displayGoalValue.goalId
-              : id,
-          goalName: goalName,
-          goalDescription: description,
-          goalDate: selectedDate,
-          goalAmount: goalAmount,
-          goalMonthlySavingsRate: monthlySavingsRate,
-        };
-        // append to current additional goals list or create new single item list if empty
-        var currentAdditionalGoals;
-        if (!displayGoalValue) {
-          if (additionalGoalsFromStorage == null) {
-            console.log(
-              'creating a new single item list for additional goals as no additional goals exist',
-            );
-            currentAdditionalGoals = [newGoal];
+        getAsyncStorage('User_data').then(userData => {
+          // create new goal object to be stored
+          const id = 'id' + Math.random().toString(16).slice(2);
+          const newGoal = {
+            goalId:
+              displayGoalValue && displayGoalValue.goalId
+                ? displayGoalValue.goalId
+                : id,
+            goalName: goalName,
+            goalDescription: description,
+            goalDate: selectedDate,
+            goalAmount: goalAmount,
+            goalMonthlySavingsRate: monthlySavingsRate,
+            loginEmail: userData && userData.email ? userData.email : '',
+          };
+          // append to current additional goals list or create new single item list if empty
+          var currentAdditionalGoals;
+          if (!displayGoalValue) {
+            if (additionalGoalsFromStorage == null) {
+              console.log(
+                'creating a new single item list for additional goals as no additional goals exist',
+              );
+              currentAdditionalGoals = [newGoal];
+            } else {
+              console.log(
+                'appending a new single item to the list of existing additional goals',
+              );
+              let additionalGoalsParsed = JSON.parse(
+                additionalGoalsFromStorage,
+              );
+              let tempData = []; // Make a new array
+              tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+              tempData.push(newGoal);
+              currentAdditionalGoals = tempData; // need to use JSON.parse because AsyncStorage only accepts strings
+            }
           } else {
-            console.log(
-              'appending a new single item to the list of existing additional goals',
-            );
             let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
             let tempData = []; // Make a new array
             tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
-            tempData.push(newGoal);
-            currentAdditionalGoals = tempData; // need to use JSON.parse because AsyncStorage only accepts strings
+            const editIndex = tempData.findIndex(
+              item => item.goalId == displayGoalValue.goalId,
+            );
+            tempData[editIndex] = newGoal;
+            currentAdditionalGoals = tempData;
           }
-        } else {
-          let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
-          let tempData = []; // Make a new array
-          tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
-          const editIndex = tempData.findIndex(
-            item => item.goalId == displayGoalValue.goalId,
-          );
-          tempData[editIndex] = newGoal;
-          currentAdditionalGoals = tempData;
-        }
-        setAsyncStorage(
-          'additionalGoals',
-          JSON.stringify(currentAdditionalGoals),
-        ) // need to use JSON.stringify because AsyncStorage only accepts strings
-          .then(_ => {
-            return calculateGoalSuggestions(t).then(_ => {
-              console.log(`Completed goals calculation, navigating to Goals`);
-              navigation.navigate(t('Goals.Screens.Goals'));
+          setAsyncStorage(
+            'additionalGoals',
+            JSON.stringify(currentAdditionalGoals),
+          ) // need to use JSON.stringify because AsyncStorage only accepts strings
+            .then(_ => {
+              return calculateGoalSuggestions(t).then(_ => {
+                console.log(`Completed goals calculation, navigating to Goals`);
+                navigation.navigate(t('Goals.Screens.Goals'));
+              });
             });
-          });
+        });
       });
     }
   };
@@ -356,7 +361,10 @@ export const AdditionalGoal = ({navigation, route}) => {
         <View style={styles.inputParagraphContainer}>
           <Text style={styles.inputParagraphText}>
             {t('Goals.AdditionalGoal.monthlySavingsRateExplanation')}
-            {`${formatAmount(((monthlySavingsRate.replace(/,/g, '') * 12) / 365).toFixed(2))}`}€
+            {`${formatAmount(
+              ((monthlySavingsRate.replace(/,/g, '') * 12) / 365).toFixed(2),
+            )}`}
+            €
           </Text>
         </View>
         <View style={styles.buttonContainer}>
@@ -365,7 +373,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             btnTitle={
               !displayGoalValue
                 ? t('create').toUpperCase()
-                : t('edit').toUpperCase()
+                : t('update').toUpperCase()
             }
             navigation={navigation}
             onPressData={() => handleSubmit()}
