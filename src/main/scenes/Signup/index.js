@@ -33,7 +33,14 @@ import {
 } from 'resources/styles/typography';
 import {signUp} from '../../state/auth/action-creator';
 import {SIGN_UP_FAILURE} from '../../state/auth/types';
-import { setAsyncStorage } from '../../util/StorageHelper';
+import {setAsyncStorage} from '../../util/StorageHelper';
+import {
+  deletePensionData,
+  deletePropertyData,
+  deleteSafeData,
+  getUserProfileData,
+  insertLoginUserData,
+} from '../../database/DatabaseConfig';
 
 export function Signup({navigation}) {
   const [fname, setFName] = useState('');
@@ -188,6 +195,21 @@ export function Signup({navigation}) {
       isMarsModalVisible: false,
     };
     setAsyncStorage('User_data', userData).then(_ => {});
+    const data = {
+      userId: userId,
+      userFirstName: fname,
+      userLastName: lname,
+      userEmail: emailAdd,
+      userPhoneNumber: phoneNo,
+    };
+    const logData = getUserProfileData();
+    const isIdExist = logData.map(item => item.userId).indexOf(userId);
+    if (isIdExist !== -1) {
+      deletePensionData(item.userId);
+      deletePropertyData(item.userId);
+      deleteSafeData(item.userId);
+    }
+    insertLoginUserData(data);
     setTimeout(() => {
       navigation.navigate('Verification Code', {
         otp: '',

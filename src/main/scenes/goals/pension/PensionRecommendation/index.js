@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import {Dimensions} from 'react-native';
 import {WHITE_DARK} from 'resources/styles/colours';
-import {getAsyncStorage, setAsyncStorage} from 'src/util/StorageHelper';
 import {formatAmount, parseFloatNumber} from 'src/util/HelperFunctions';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {Slider} from '@miblanchard/react-native-slider';
@@ -26,6 +25,10 @@ import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import Icon from 'react-native-vector-icons/Ionicons';
 import {GREY_DARK_EXTRA_1} from '../../../../resources/styles/colours';
+import {
+  getAllPensionRecommendationData,
+  updatePensionRecommendationData,
+} from '../../../../database/DatabaseConfig';
 
 const moment = require('moment');
 
@@ -90,65 +93,61 @@ export function PensionRecommendation({route, navigation}) {
     // const newDate = moment(selectedDate || new Date(goalDate)).format(
     //   'DD MMM YYYY',
     // );
+    console.log('selectedDate===>', selectedDate);
     if (selectedDate) {
       setGoalDate(selectedDate);
-      getAsyncStorage('pensionRecommendations').then(
-        pensionRecommendationsFromStorage => {
-          pensionRecommendationsFromStorage[goalEnum.GOAL_DATE] = selectedDate;
-          setAsyncStorage(
-            'pensionRecommendations',
-            pensionRecommendationsFromStorage,
-          ).then(_ => {
-            onDateChange(event, selectedDate);
-          });
-        },
-      );
+      updatePensionRecommendationData(goalEnum.GOAL_DATE, selectedDate);
     } else {
       setGoalDate(goalDate);
     }
   };
 
   useEffect(() => {
-    getAsyncStorage('pensionRecommendations').then(
-      pensionRecommendationsFromStorage => {
-        // need to use moment to avoid timezone issues
-        const goalDateFromStorage =
-          pensionRecommendationsFromStorage[goalEnum.GOAL_DATE];
-        const daysUntilGoalFromStorage =
-          pensionRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
-        const goalAmountFromStorage =
-          pensionRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
-        const capitalRequiredFromStorage =
-          pensionRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED]; // TODO: to be renamed; also in GoalCalculationUtil
-        const savingsRateDailyFromStorage =
-          pensionRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
-        const savingsRateMonthlyFromStorage =
-          pensionRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
-        setMaxDaysUntilGoal(
-          pensionRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
-        );
-        setMaxGoalAmount(
-          pensionRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
-        );
-        setMaxCapitalRequired(
-          pensionRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED],
-        );
-        setMaxSavingsRateDaily(
-          pensionRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
-        );
-        setMaxSavingsRateMonthly(
-          pensionRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
-        );
-        // set state values
-        setGoalDate(goalDateFromStorage);
-        setDaysUntilGoal(daysUntilGoalFromStorage);
-        setGoalAmount(goalAmountFromStorage);
-        setCapitalRequired(capitalRequiredFromStorage);
-        setSavingsRateDaily(savingsRateDailyFromStorage);
-        setSavingsRateMonthly(savingsRateMonthlyFromStorage);
-        setLoading(false);
-      },
+    const pension = getAllPensionRecommendationData();
+    console.log('pension', pension)
+    const pensionRecommendationsFromStorage = pension[0];
+    console.log(
+      'pensionRecommendationsFromStorage--->',
+      pensionRecommendationsFromStorage,
     );
+    // need to use moment to avoid timezone issues
+    const goalDateFromStorage =
+      pensionRecommendationsFromStorage[goalEnum.GOAL_DATE];
+    const daysUntilGoalFromStorage =
+      pensionRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
+    const goalAmountFromStorage =
+      pensionRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
+    const capitalRequiredFromStorage =
+      pensionRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED]; // TODO: to be renamed; also in GoalCalculationUtil
+    const savingsRateDailyFromStorage =
+      pensionRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
+    const savingsRateMonthlyFromStorage =
+      pensionRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
+    setMaxDaysUntilGoal(
+      pensionRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
+    );
+    setMaxGoalAmount(
+      pensionRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
+    );
+    setMaxCapitalRequired(
+      pensionRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED],
+    );
+    setMaxSavingsRateDaily(
+      pensionRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
+    );
+    setMaxSavingsRateMonthly(
+      pensionRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
+    );
+    // set state values
+    setGoalDate(goalDateFromStorage);
+    setDaysUntilGoal(daysUntilGoalFromStorage);
+    setGoalAmount(goalAmountFromStorage);
+    setCapitalRequired(capitalRequiredFromStorage);
+    setSavingsRateDaily(savingsRateDailyFromStorage);
+    setSavingsRateMonthly(savingsRateMonthlyFromStorage);
+    setLoading(false);
+    //   },
+    // );
   }, []);
 
   const handleScroll = event => {
@@ -198,18 +197,11 @@ export function PensionRecommendation({route, navigation}) {
               display="spinner"
               onChange={(event, selectedDate) => {
                 if (changeAlertAlreadyDisplayed) {
-                  getAsyncStorage('pensionRecommendations').then(
-                    pensionRecommendationsFromStorage => {
-                      pensionRecommendationsFromStorage[goalEnum.GOAL_DATE] =
-                        selectedDate;
-                      setAsyncStorage(
-                        'pensionRecommendations',
-                        pensionRecommendationsFromStorage,
-                      ).then(_ => {
-                        onDateChange(event, selectedDate);
-                      });
-                    },
+                  updatePensionRecommendationData(
+                    goalEnum.GOAL_DATE,
+                    selectedDate,
                   );
+                  onDateChange(event, selectedDate);
                 } else {
                   setDateChangeEventParam(event);
                   setDateChangeSelectedDateParam(selectedDate);
@@ -238,18 +230,11 @@ export function PensionRecommendation({route, navigation}) {
             disabled={!sliderOneEnabled}
             value={daysUntilGoal}
             onValueChange={sliderPosition => {
-              getAsyncStorage('pensionRecommendations').then(
-                pensionRecommendationsFromStorage => {
-                  pensionRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL] =
-                    sliderPosition;
-                  setAsyncStorage(
-                    'pensionRecommendations',
-                    pensionRecommendationsFromStorage,
-                  ).then(_ => {
-                    setDaysUntilGoal(sliderPosition);
-                  });
-                },
+              updatePensionRecommendationData(
+                goalEnum.DAYS_UNTIL_GOAL,
+                sliderPosition[0],
               );
+              setDaysUntilGoal(sliderPosition);
             }}
             minimumValue={0}
             maximumValue={maxDaysUntilGoal}
@@ -282,19 +267,11 @@ export function PensionRecommendation({route, navigation}) {
             disabled={!sliderTwoEnabled}
             value={savingsRateDaily}
             onValueChange={sliderPosition => {
-              getAsyncStorage('pensionRecommendations').then(
-                pensionRecommendationsFromStorage => {
-                  pensionRecommendationsFromStorage[
-                    goalEnum.SAVINGS_RATE_DAILY
-                  ] = sliderPosition;
-                  setAsyncStorage(
-                    'pensionRecommendations',
-                    pensionRecommendationsFromStorage,
-                  ).then(_ => {
-                    setSavingsRateDaily(sliderPosition);
-                  });
-                },
+              updatePensionRecommendationData(
+                goalEnum.SAVINGS_RATE_DAILY,
+                sliderPosition[0],
               );
+              setSavingsRateDaily(sliderPosition);
             }}
             minimumValue={0}
             maximumValue={maxSavingsRateDaily}
@@ -327,19 +304,11 @@ export function PensionRecommendation({route, navigation}) {
             disabled={!sliderThreeEnabled}
             value={savingsRateMonthly}
             onValueChange={sliderPosition => {
-              getAsyncStorage('pensionRecommendations').then(
-                pensionRecommendationsFromStorage => {
-                  pensionRecommendationsFromStorage[
-                    goalEnum.SAVINGS_RATE_MONTHLY
-                  ] = sliderPosition;
-                  setAsyncStorage(
-                    'pensionRecommendations',
-                    pensionRecommendationsFromStorage,
-                  ).then(_ => {
-                    setSavingsRateMonthly(sliderPosition);
-                  });
-                },
+              updatePensionRecommendationData(
+                goalEnum.SAVINGS_RATE_MONTHLY,
+                sliderPosition[0],
               );
+              setSavingsRateMonthly(sliderPosition);
             }}
             minimumValue={0}
             maximumValue={maxSavingsRateMonthly}
@@ -381,18 +350,11 @@ export function PensionRecommendation({route, navigation}) {
             disabled={!sliderFourEnabled}
             value={goalAmount}
             onValueChange={sliderPosition => {
-              getAsyncStorage('pensionRecommendations').then(
-                pensionRecommendationsFromStorage => {
-                  pensionRecommendationsFromStorage[goalEnum.GOAL_AMOUNT] =
-                    sliderPosition;
-                  setAsyncStorage(
-                    'pensionRecommendations',
-                    pensionRecommendationsFromStorage,
-                  ).then(_ => {
-                    setGoalAmount(sliderPosition);
-                  });
-                },
+              updatePensionRecommendationData(
+                goalEnum.GOAL_AMOUNT,
+                sliderPosition[0],
               );
+              setGoalAmount(sliderPosition);
             }}
             minimumValue={0}
             maximumValue={maxGoalAmount}
@@ -433,18 +395,11 @@ export function PensionRecommendation({route, navigation}) {
             disabled={!sliderFiveEnabled}
             value={capitalRequired}
             onValueChange={sliderPosition => {
-              getAsyncStorage('pensionRecommendations').then(
-                pensionRecommendationsFromStorage => {
-                  pensionRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED] =
-                    sliderPosition;
-                  setAsyncStorage(
-                    'pensionRecommendations',
-                    pensionRecommendationsFromStorage,
-                  ).then(_ => {
-                    setCapitalRequired(sliderPosition);
-                  });
-                },
+              updatePensionRecommendationData(
+                goalEnum.CAPITAL_REQUIRED,
+                sliderPosition[0],
               );
+              setCapitalRequired(sliderPosition);
             }}
             minimumValue={0}
             maximumValue={maxCapitalRequired}

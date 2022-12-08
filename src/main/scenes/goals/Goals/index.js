@@ -273,7 +273,7 @@ export function Goals({navigation}) {
 
   const unloadRecommendations = () => {
     console.log('unloading Recommendations');
-    resetForDemo(); // to be removed
+    // resetForDemo(); // to be removed
     dispatch({type: 'UNLOAD_RECOMMENDATIONS'}); // sets loading to false and sets states
   };
 
