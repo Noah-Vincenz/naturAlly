@@ -104,7 +104,6 @@ export function PensionRecommendation({route, navigation}) {
 
   useEffect(() => {
     const pension = getAllPensionRecommendationData();
-    console.log('pension', pension)
     const pensionRecommendationsFromStorage = pension[0];
     console.log(
       'pensionRecommendationsFromStorage--->',
@@ -297,7 +296,7 @@ export function PensionRecommendation({route, navigation}) {
               {t('Goals.Status.goalEnum.monthlySavingsRate')}
             </Text>
             <Text style={styles.textFooter}>
-              {formatAmount(Number(savingsRateMonthly))}€
+              {formatAmount(Number(parseFloatNumber(savingsRateMonthly, 2)))}€
             </Text>
           </View>
           <Slider
