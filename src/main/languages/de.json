@@ -97,6 +97,9 @@
       "Safe": "Safe",
       "Property": "Eigentum",
       "Pension": "Rente",
+      "MySafe": "Mein Tresor",
+      "MyProperty": "Mein Eigentum",
+      "MyPension": "Meine Rente",
       "AdditionalGoal": "Weiteres Ziel"
     },
     "MarsLoadingScreen": {
@@ -111,11 +114,11 @@
     },
     "GoalScreen": {
       "naturAllyRecommend": "naturAlly Empfehlungen für mich",
-      "liquidAsset": "Flüssige Mittel (SRRI 1-2)",
-      "plannsbleAsset": "Planbares Vermögen (SRRI 3)",
+      "liquidAsset": "Flüssige Mittel ",
+      "plannsbleAsset": "Planbares Vermögen ",
       "my": "mein",
       "moneyValues": "in GELDWERTE",
-      "securitiesAccount": "Depot (SRRI 3-7)",
+      "securitiesAccount": "Depot ",
       "opportunities": "Gelegenheiten",
       "productiveValues": "mit PRODUKTIVEN WERTEN",
       "activeGoals": "Meine aktiven Ziele",
@@ -167,12 +170,14 @@
     "pensionExplanationModalText": "Klar, ist noch lange hin. Aber je früher du beginnst, desto weniger wird es dich dann kosten, wenn du es möglicherweise am meisten brauchst. Du kannst heute bereits sicherstellen, dass später, wenn du es benötigst, ausreichend Vermögen zur Verfügung steht, um deinen vorherigen Lebensstandard aufrecht zu erhalten. Das erreichst du am besten, indem du hier in Produktivwerte investierst. So machst du alles richtig, weil du dein Geld streust.",
     "realEstatePensionPrediction": "Voraussichtliche Immorente (monatlich)",
     "propertyDecision": "Perfekt! Deine Entscheidung für Dein Immobilienziel",
+    "safeDecision": "Perfekt! Ihre Entscheidung für Ihr sicheres Ziel",
     "pensionDecision":"Perfekt! Deine Entscheidung für Deine Altersvorsorge",
     "realEstateMeasure": "Mass Immobilie",
     "equity": "Eigenkapital",
     "pensionStart": "Rentenbeginn",
     "pensionValuePrediction": "Voraussichtlicher Rentenwert",
     "other": "Andere",
+    "goalStatusAlertText": "Wenn Sie sich dafür entscheiden, wie bisher weiterzumachen, erhalten Sie kein ganzheitliches Bild Ihrer finanziellen Situation. Das ist sogar wichtig, denn Ihre gesamte Situation sollte in Ihre persönliche Finanzplanung einfließen. Wir empfehlen Ihnen, einen Berater zu konsultieren oder Ihre Entscheidung bezüglich dieses Ausschlusses zu überdenken.",
     "AdditionalGoal": {
       "goalDatePlaceholder": "Ziel Datum",
       "goalNamePlaceholder": "Ziel Name",
@@ -180,7 +185,8 @@
       "goalAmountPlaceholder": "Ziel Betrag",
       "monthlySavingsRatePlaceholder": "Monatliche Sparrate",
       "goalDateExplanation": "Bitte gib hier das Datum an, bis zu welchem du dein Ziel erreicht haben möchtest",
-      "monthlySavingsRateExplanation": "Tägliche Sparrate von "
+      "monthlySavingsRateExplanation": "Tägliche Sparrate von ",
+      "ViewAdditionalGoal": "Weiteres Ziel anzeigen"
     },
     "Status": {
       "propertyCapitalExplanation": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
@@ -275,7 +281,8 @@
         "maxPensionPredictionMonthly": "Maximum Voraussichtliche Rente (monatlich)",
         "maxRequiredCapital": "Maximum Erforderliches Eigenkapital",
         "maxDailySavingsRate": "Maximum Tägliche Sparrate",
-        "maxMonthlySavingsRate": "Maximum Monatliche Sparrate"
+        "maxMonthlySavingsRate": "Maximum Monatliche Sparrate",
+        "GoalAmount": "Zielbetrag"
       }
     },
     "ExistingContracts": {
@@ -804,6 +811,6 @@
     "ExplainerVideos":"Erklärende Videos",
     "Documentaries": "Dokumentarfilme",
     "PromotionalVideos": "Videos für Werbezwecke"
-  }
-
+  },
+  "update": "aktualisieren"
 }
