@@ -51,8 +51,11 @@ export function GoalsLoadingScreen({navigation}) {
           ...data,
           isMarsModalVisible: true,
         };
-        setAsyncStorage('User_data', data).then(data => {
-          console.log('data', data);
+        setAsyncStorage('User_data', setData).then(getData => {
+          console.log('getData', getData);
+          // dispatch(updateUser(userTokenFromStorage));
+          // // navigation.navigate("Color Selection")
+          // navigation.navigate('RootNavigator', { screen: 'Main Tabs' })
         });
       }
     });
@@ -114,12 +117,23 @@ export function GoalsLoadingScreen({navigation}) {
 
                 <TouchableOpacity
                   style={styles.assessButtonViewStyle}
-                  onPress={() =>
-                    navigation.navigate('Status', {
-                      nextScreen: t('Goals.Screens.Goals'),
-                    })
-                  }>
-                  <Text style={styles.investmentButtonTextStyle}>
+                  onPress={() => {
+                    getAsyncStorage('goalStatusComplete').then(val => {
+                      if (!val) {
+                        navigation.navigate('Status', {
+                          nextScreen: t('Goals.Screens.Goals'),
+                          hideHeaderLeft: true,
+                        });
+                      } else {
+                        navigation.navigate(t('Goals.Screens.Goals'));
+                      }
+                    });
+                  }}>
+                  <Text
+                    style={[
+                      styles.investmentButtonTextStyle,
+                      {color: theme.PRIMARY_TEXT_COLOR},
+                    ]}>
                     {t('ImpactScreen.getStarted')}
                   </Text>
                 </TouchableOpacity>

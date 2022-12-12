@@ -9,7 +9,7 @@ import {
 import {LeftHeader, RightHeader} from '../../../sections/Headers';
 import {PensionRecommendation} from '../pension/PensionRecommendation';
 import {PropertyRecommendation} from '../property/PropertyRecommendation';
-import {SafeRecommendation} from '../safe/SafeRecommendation';
+import {SafeRecommendation} from '../safeOverview/SafeRecommendation';
 import {OtherStatusAssets} from '../status/OtherStatusAssets';
 import {SrriStatus} from '../status/SrriStatus';
 import {Goals} from '../Goals';
@@ -44,10 +44,13 @@ export const GoalsNavStack = () => {
       <GoalsStack.Screen
         name={t('Goals.Screens.Status')}
         component={SrriStatus}
-        options={{
-          headerRight: RightHeader,
-          headerTitleStyle: styles.headerStyle,
-          headerLeft: null,
+        options={({route}) => {
+          const {hideHeaderLeft} = route.params;
+          return {
+            headerRight: RightHeader,
+            headerTitleStyle: styles.headerStyle,
+            headerLeft: hideHeaderLeft ? null : undefined,
+          };
         }}
       />
       <GoalsStack.Screen
@@ -80,6 +83,7 @@ export const GoalsNavStack = () => {
         options={{
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Goals.Screens.MySafe'),
         }}
       />
       <GoalsStack.Screen
@@ -88,6 +92,7 @@ export const GoalsNavStack = () => {
         options={{
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Goals.Screens.MyProperty'),
         }}
       />
       <GoalsStack.Screen
@@ -96,15 +101,20 @@ export const GoalsNavStack = () => {
         options={{
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
+          headerTitle: t('Goals.Screens.MyPension'),
         }}
       />
       <GoalsStack.Screen
         name={t('Goals.Screens.AdditionalGoal')}
         component={AdditionalGoal}
-        options={{
+        options={({route}) => ({
           headerRight: RightHeader,
           headerTitleStyle: styles.headerStyle,
-        }}
+          headerTitle:
+            route.params && route.params.displayGoalValue
+              ? t('Goals.AdditionalGoal.ViewAdditionalGoal')
+              : t('Goals.Screens.AdditionalGoal'),
+        })}
       />
     </GoalsStack.Navigator>
   );

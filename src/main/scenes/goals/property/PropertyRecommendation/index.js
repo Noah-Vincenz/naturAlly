@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Text,
   View,
@@ -6,13 +6,12 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import { Dimensions } from 'react-native';
-import { WHITE_DARK } from 'resources/styles/colours';
-import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper';
-import { formatAmount } from 'src/util/HelperFunctions';
+import {Dimensions} from 'react-native';
+import {WHITE_DARK} from 'resources/styles/colours';
+import {formatAmount, parseFloatNumber} from 'src/util/HelperFunctions';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { Slider } from '@miblanchard/react-native-slider';
-import { goalEnum } from 'src/scenes/goals/util/GoalsCalculationUtil';
+import {Slider} from '@miblanchard/react-native-slider';
+import {goalEnum} from 'src/scenes/goals/util/GoalsCalculationUtil';
 import {
   TwoButtonChangeRecommendationAlertModalDateTimePicker,
   TwoButtonChangeRecommendationAlertModalSlider,
@@ -22,16 +21,20 @@ import {
   PropertyPensionExplanationModalAlertOK,
   CapitalExplanationModalAlertOK,
 } from '../PropertyRecommendationScreenModalAlert';
-import { useSelector } from 'react-redux';
-import { getStyles } from './styles';
-import { useTranslation } from 'react-i18next';
+import {useSelector} from 'react-redux';
+import {getStyles} from './styles';
+import {useTranslation} from 'react-i18next';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { GREY_DARK_EXTRA_1 } from '../../../../resources/styles/colours';
+import {GREY_DARK_EXTRA_1} from '../../../../resources/styles/colours';
+import {
+  getAllPropertyRecommendationData,
+  updatePropertyRecommendationData,
+} from '../../../../database/DatabaseConfig';
 
 const moment = require('moment');
 
-export function PropertyRecommendation({ route, navigation }) {
-  const { t } = useTranslation();
+export function PropertyRecommendation({route, navigation}) {
+  const {t} = useTranslation();
   const [isLoading, setLoading] = useState(true);
   // for states
   const [goalDate, setGoalDate] = useState(null); // TODO: get from DB
@@ -90,68 +93,74 @@ export function PropertyRecommendation({ route, navigation }) {
   const [maxSavingsRateDaily, setMaxSavingsRateDaily] = useState(0);
   const [maxSavingsRateMonthly, setMaxSavingsRateMonthly] = useState(0);
   const [isDropDown, setIsDropDown] = useState(false);
-  const theme = useSelector((state) => state.ThemeReducer.theme);
+  const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
   const onDateChange = (event, selectedDate) => {
     // need to use moment to avoid timezone issues
-    const newDate = moment(selectedDate || new Date(goalDate)).format(
-      'DD MMM YYYY',
-    );
-    setGoalDate(newDate);
+    // const newDate = moment(selectedDate || new Date(goalDate)).format(
+    //   'DD MMM YYYY',
+    // );
+    if (selectedDate) {
+      setGoalDate(selectedDate);
+      updatePropertyRecommendationData(goalEnum.GOAL_DATE, selectedDate);
+    } else {
+      setGoalDate(goalDate);
+    }
   };
 
   useEffect(() => {
-    getAsyncStorage('propertyRecommendations').then(
-      (propertyRecommendationsFromStorage) => {
-        // need to use moment to avoid timezone issues
-        const goalDateFromStorage = moment(
-          propertyRecommendationsFromStorage[goalEnum.GOAL_DATE],
-        ).format('DD MMM YYYY');
-        const daysUntilGoalFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
-        const goalAmountFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
-        const pensionPredictionFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.PENSION_PREDICTION];
-        const capitalRequiredFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED];
-        const savingsRateDailyFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
-        const savingsRateMonthlyFromStorage =
-          propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
-        setMaxDaysUntilGoal(
-          propertyRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
-        );
-        setMaxGoalAmount(
-          propertyRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
-        );
-        setMaxPensionPrediction(
-          propertyRecommendationsFromStorage[goalEnum.MAX_PENSION_PREDICTION],
-        );
-        setMaxCapitalRequired(
-          propertyRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED],
-        );
-        setMaxSavingsRateDaily(
-          propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
-        );
-        setMaxSavingsRateMonthly(
-          propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
-        );
-        // set state values
-        setGoalDate(goalDateFromStorage);
-        setDaysUntilGoal(daysUntilGoalFromStorage);
-        setGoalAmount(goalAmountFromStorage);
-        setPensionPrediction(pensionPredictionFromStorage);
-        setCapitalRequired(capitalRequiredFromStorage);
-        setSavingsRateDaily(savingsRateDailyFromStorage);
-        setSavingsRateMonthly(savingsRateMonthlyFromStorage);
-        setLoading(false);
-      },
+    const property = getAllPropertyRecommendationData();
+    const propertyRecommendationsFromStorage = property[0];
+    console.log(
+      'propertyRecommendationsFromStorage---',
+      propertyRecommendationsFromStorage,
     );
+    // need to use moment to avoid timezone issues
+    const goalDateFromStorage =
+      propertyRecommendationsFromStorage[goalEnum.GOAL_DATE];
+    const daysUntilGoalFromStorage =
+      propertyRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
+    const goalAmountFromStorage =
+      propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
+    const pensionPredictionFromStorage =
+      propertyRecommendationsFromStorage[goalEnum.PENSION_PREDICTION];
+    const capitalRequiredFromStorage =
+      propertyRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED];
+    const savingsRateDailyFromStorage =
+      propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
+    const savingsRateMonthlyFromStorage =
+      propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
+    setMaxDaysUntilGoal(
+      propertyRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
+    );
+    setMaxGoalAmount(
+      propertyRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
+    );
+    setMaxPensionPrediction(
+      propertyRecommendationsFromStorage[goalEnum.MAX_PENSION_PREDICTION],
+    );
+    setMaxCapitalRequired(
+      propertyRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED],
+    );
+    setMaxSavingsRateDaily(
+      propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
+    );
+    setMaxSavingsRateMonthly(
+      propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
+    );
+    // set state values
+    setGoalDate(goalDateFromStorage);
+    setDaysUntilGoal(daysUntilGoalFromStorage);
+    setGoalAmount(goalAmountFromStorage);
+    setPensionPrediction(pensionPredictionFromStorage);
+    setCapitalRequired(capitalRequiredFromStorage);
+    setSavingsRateDaily(savingsRateDailyFromStorage);
+    setSavingsRateMonthly(savingsRateMonthlyFromStorage);
+    setLoading(false);
   }, []);
 
-  const handleScroll = (event) => {
+  const handleScroll = event => {
     const newOffset =
       event.nativeEvent.contentOffset.y + Dimensions.get('screen').height / 4;
     setScrollOffset(newOffset);
@@ -160,418 +169,367 @@ export function PropertyRecommendation({ route, navigation }) {
 
   return (
     <ScrollView
-      contentContainerStyle={{ flexGrow: 1 }}
+      contentContainerStyle={{flexGrow: 1}}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
       onScroll={handleScroll}>
-      {isLoading ? (
+      {/* {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
-      ) : (
-        <View style={styles.mainContainer}>
-          <View style={styles.sliderView}>
-            <View style={styles.goalDateView}>
-              <Text style={styles.textWhite}>
-                {t('Goals.Status.goalEnum.goalDate')}
+      ) : ( */}
+      <View style={styles.mainContainer}>
+        <View style={styles.sliderView}>
+          <View style={styles.goalDateView}>
+            <Text style={styles.textWhite}>
+              {t('Goals.Status.goalEnum.goalDate')}
+            </Text>
+            <TouchableOpacity onPress={() => setIsDropDown(!isDropDown)}>
+              <Text style={styles.goalDateText}>
+                {goalDate
+                  ? moment(goalDate).format('DD MMM YYYY')
+                  : currentDate}
+                <Icon
+                  name={!isDropDown ? 'chevron-down' : 'chevron-up'}
+                  color={theme.PRIMARY_TEXT_COLOR}
+                  size={14}
+                  style={styles.horizontalSpace}
+                />
               </Text>
-              <TouchableOpacity onPress={() => setIsDropDown(!isDropDown)}>
-                <Text style={styles.goalDateText}>
-                  {goalDate ? goalDate : currentDate}
-                  <Icon
-                    name={!isDropDown ? 'chevron-down' : 'chevron-up'}
-                    color={theme.PRIMARY_TEXT_COLOR}
-                    size={14}
-                    style={styles.horizontalSpace}
-                  />
-                </Text>
+            </TouchableOpacity>
+          </View>
+          {isDropDown ? (
+            <DateTimePicker
+              style={styles.dateTimePicker}
+              textColor={WHITE_DARK}
+              minimumDate={new Date()}
+              testID="dateTimePicker"
+              value={new Date(goalDate)}
+              mode="date"
+              is24Hour={true}
+              display="spinner"
+              onChange={(event, selectedDate) => {
+                console.log('selectedDate', selectedDate);
+                if (changeAlertAlreadyDisplayed) {
+                  updatePropertyRecommendationData(
+                    goalEnum.GOAL_DATE,
+                    selectedDate,
+                  );
+                  onDateChange(event, selectedDate);
+                } else {
+                  console.log('=========ELSE============');
+                  setDateChangeEventParam(event);
+                  setDateChangeSelectedDateParam(selectedDate);
+                  setEditingRecommendationAlertEnabled(true);
+                }
+              }}
+            />
+          ) : null}
+        </View>
+        <TouchableOpacity
+          style={styles.sliderView}
+          onPress={() => {
+            if (!changeAlertAlreadyDisplayed) {
+              setEditingRecommendationSliderAlertEnabled(true);
+            }
+          }}>
+          <View style={styles.rowContainer}>
+            <Text style={styles.textHeader}>
+              {t('Goals.Status.goalEnum.daysUntilGoal')}
+            </Text>
+            <Text style={styles.textFooter}>
+              {formatAmount(Number(daysUntilGoal))}
+            </Text>
+          </View>
+          <Slider
+            disabled={!sliderOneEnabled}
+            value={daysUntilGoal}
+            onValueChange={sliderPosition => {
+              updatePropertyRecommendationData(
+                goalEnum.DAYS_UNTIL_GOAL,
+                sliderPosition[0],
+              );
+              setDaysUntilGoal(sliderPosition);
+            }}
+            minimumValue={0}
+            maximumValue={maxDaysUntilGoal}
+            step={1}
+            maximumTrackTintColor={GREY_DARK_EXTRA_1}
+            minimumTrackTintColor={theme.RED_MARS}
+            thumbTintColor={theme.RED_MARS}
+            trackStyle={styles.trackStyle}
+            style={styles.sliderStyle}
+            thumbStyle={styles.sliderThumbStyle}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.sliderView}
+          onPress={() => {
+            if (!changeAlertAlreadyDisplayed) {
+              setEditingRecommendationSliderAlertEnabled(true);
+            }
+          }}>
+          <View style={styles.rowContainer}>
+            <Text style={styles.textHeader}>
+              {t('Goals.Status.goalEnum.dailySavingsRate')}
+            </Text>
+            <Text style={styles.textFooter}>
+              {formatAmount(Number(parseFloatNumber(savingsRateDaily, 2)))}€
+            </Text>
+          </View>
+          <Slider
+            disabled={!sliderTwoEnabled}
+            value={savingsRateDaily}
+            onValueChange={sliderPosition => {
+              updatePropertyRecommendationData(
+                goalEnum.SAVINGS_RATE_DAILY,
+                sliderPosition[0],
+              );
+              setSavingsRateDaily(sliderPosition);
+            }}
+            minimumValue={0}
+            maximumValue={maxSavingsRateDaily}
+            step={1}
+            maximumTrackTintColor={GREY_DARK_EXTRA_1}
+            minimumTrackTintColor={theme.RED_MARS}
+            thumbTintColor={theme.RED_MARS}
+            trackStyle={styles.trackStyle}
+            style={styles.sliderStyle}
+            thumbStyle={styles.sliderThumbStyle}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.sliderView}
+          onPress={() => {
+            if (!changeAlertAlreadyDisplayed) {
+              setEditingRecommendationSliderAlertEnabled(true);
+            }
+          }}>
+          <View style={styles.rowContainer}>
+            <Text style={styles.textHeader}>
+              {t('Goals.Status.goalEnum.monthlySavingsRate')}
+            </Text>
+            <Text style={styles.textFooter}>
+              {formatAmount(Number(parseFloatNumber(savingsRateMonthly, 2)))}€
+            </Text>
+          </View>
+          <Slider
+            disabled={!sliderThreeEnabled}
+            value={savingsRateMonthly}
+            onValueChange={sliderPosition => {
+              updatePropertyRecommendationData(
+                goalEnum.SAVINGS_RATE_MONTHLY,
+                sliderPosition[0],
+              );
+              setSavingsRateMonthly(sliderPosition);
+            }}
+            minimumValue={0}
+            maximumValue={maxSavingsRateMonthly}
+            step={1}
+            maximumTrackTintColor={GREY_DARK_EXTRA_1}
+            minimumTrackTintColor={theme.RED_MARS}
+            thumbTintColor={theme.RED_MARS}
+            trackStyle={styles.trackStyle}
+            style={styles.sliderStyle}
+            thumbStyle={styles.sliderThumbStyle}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.sliderView}
+          onPress={() => {
+            if (!changeAlertAlreadyDisplayed) {
+              setEditingRecommendationSliderAlertEnabled(true);
+            }
+          }}>
+          <View style={styles.rowContainer}>
+            <View style={styles.anlageTitleView}>
+              <Text style={styles.textHeader}>
+                {t('Goals.realEstatePensionPrediction')}
+              </Text>
+              <TouchableOpacity
+                style={styles.infoButton}
+                onPress={() => {
+                  setPropertyPensionExplanationModalAlertEnabled(true);
+                }}>
+                <Text style={styles.infoButtonText}>i</Text>
               </TouchableOpacity>
             </View>
-            {isDropDown ? (
-              <DateTimePicker
-                style={styles.dateTimePicker}
-                textColor={WHITE_DARK}
-                minimumDate={new Date()}
-                testID="dateTimePicker"
-                value={new Date(goalDate)}
-                mode="date"
-                is24Hour={true}
-                display="spinner"
-                onChange={(event, selectedDate) => {
-                  if (changeAlertAlreadyDisplayed) {
-                    getAsyncStorage('propertyRecommendations').then(
-                      (propertyRecommendationsFromStorage) => {
-                        propertyRecommendationsFromStorage[goalEnum.GOAL_DATE] =
-                          selectedDate;
-                        setAsyncStorage(
-                          'propertyRecommendations',
-                          propertyRecommendationsFromStorage,
-                        ).then((_) => {
-                          onDateChange(event, selectedDate);
-                        });
-                      },
-                    );
-                  } else {
-                    console.log('=========ELSE============');
-                    setDateChangeEventParam(event);
-                    setDateChangeSelectedDateParam(selectedDate);
-                    setEditingRecommendationAlertEnabled(true);
-                  }
-                }}
-              />
-            ) : null}
+            <Text style={styles.textFooter}>
+              {formatAmount(Number(pensionPrediction))}€
+            </Text>
           </View>
-          <TouchableOpacity
-            style={styles.sliderView}
-            onPress={() => {
-              if (!changeAlertAlreadyDisplayed) {
-                setEditingRecommendationSliderAlertEnabled(true);
-              }
-            }}>
-            <View style={styles.rowContainer}>
+          <Slider
+            disabled={!sliderFourEnabled}
+            value={pensionPrediction}
+            onValueChange={sliderPosition => {
+              updatePropertyRecommendationData(
+                goalEnum.PENSION_PREDICTION,
+                sliderPosition[0],
+              );
+              setPensionPrediction(sliderPosition);
+            }}
+            minimumValue={0}
+            maximumValue={maxPensionPrediction}
+            step={1}
+            maximumTrackTintColor={GREY_DARK_EXTRA_1}
+            minimumTrackTintColor={theme.RED_MARS}
+            thumbTintColor={theme.RED_MARS}
+            trackStyle={styles.trackStyle}
+            style={styles.sliderStyle}
+            thumbStyle={styles.sliderThumbStyle}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.sliderView}
+          onPress={() => {
+            if (!changeAlertAlreadyDisplayed) {
+              setEditingRecommendationSliderAlertEnabled(true);
+            }
+          }}>
+          <View style={styles.rowContainer}>
+            <View style={styles.anlageTitleView}>
               <Text style={styles.textHeader}>
-                {t('Goals.Status.goalEnum.daysUntilGoal')}
+                {t('Goals.realEstateMeasure')}
               </Text>
-              <Text style={styles.textFooter}>
-                {formatAmount(Number(daysUntilGoal))}
-              </Text>
+              <TouchableOpacity
+                style={styles.infoButton}
+                onPress={() => {
+                  setPropertyMeasureExplanationModalAlertEnabled(true);
+                }}>
+                <Text style={styles.infoButtonText}>i</Text>
+              </TouchableOpacity>
             </View>
-            <Slider
-              disabled={!sliderOneEnabled}
-              value={daysUntilGoal}
-              onValueChange={(sliderPosition) => {
-                getAsyncStorage('propertyRecommendations').then(
-                  (propertyRecommendationsFromStorage) => {
-                    propertyRecommendationsFromStorage[
-                      goalEnum.DAYS_UNTIL_GOAL
-                    ] = sliderPosition;
-                    setAsyncStorage(
-                      'propertyRecommendations',
-                      propertyRecommendationsFromStorage,
-                    ).then((_) => {
-                      setDaysUntilGoal(sliderPosition);
-                    });
-                  },
-                );
-              }}
-              minimumValue={0}
-              maximumValue={maxDaysUntilGoal}
-              step={1}
-              maximumTrackTintColor={GREY_DARK_EXTRA_1}
-              minimumTrackTintColor={theme.RED_MARS}
-              thumbTintColor={theme.RED_MARS}
-              trackStyle={styles.trackStyle}
-              style={styles.sliderStyle}
-              thumbStyle={styles.sliderThumbStyle}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.sliderView}
-            onPress={() => {
-              if (!changeAlertAlreadyDisplayed) {
-                setEditingRecommendationSliderAlertEnabled(true);
-              }
-            }}>
-            <View style={styles.rowContainer}>
-              <Text style={styles.textHeader}>
-                {t('Goals.Status.goalEnum.dailySavingsRate')}
-              </Text>
-              <Text style={styles.textFooter}>
-                {formatAmount(Number(savingsRateDaily))}€
-              </Text>
+            <Text style={styles.textFooter}>
+              {formatAmount(Number(goalAmount))}€
+            </Text>
+          </View>
+          <Slider
+            disabled={!sliderFiveEnabled}
+            value={goalAmount}
+            onValueChange={sliderPosition => {
+              updatePropertyRecommendationData(
+                goalEnum.GOAL_AMOUNT,
+                sliderPosition[0],
+              );
+              setGoalAmount(sliderPosition);
+            }}
+            minimumValue={0}
+            maximumValue={maxGoalAmount}
+            step={1}
+            maximumTrackTintColor={GREY_DARK_EXTRA_1}
+            minimumTrackTintColor={theme.RED_MARS}
+            thumbTintColor={theme.RED_MARS}
+            trackStyle={styles.trackStyle}
+            style={styles.sliderStyle}
+            thumbStyle={styles.sliderThumbStyle}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.sliderView}
+          onPress={() => {
+            if (!changeAlertAlreadyDisplayed) {
+              setEditingRecommendationSliderAlertEnabled(true);
+            }
+          }}>
+          <View style={styles.rowContainer}>
+            <View style={styles.anlageTitleView}>
+              <Text style={styles.textHeader}>{t('Goals.equity')}</Text>
+              <TouchableOpacity
+                style={styles.infoButton}
+                onPress={() => {
+                  setCapitalExplanationModalAlertEnabled(true);
+                }}>
+                <Text style={styles.infoButtonText}>i</Text>
+              </TouchableOpacity>
             </View>
-            <Slider
-              disabled={!sliderTwoEnabled}
-              value={savingsRateDaily}
-              onValueChange={(sliderPosition) => {
-                getAsyncStorage('propertyRecommendations').then(
-                  (propertyRecommendationsFromStorage) => {
-                    propertyRecommendationsFromStorage[
-                      goalEnum.SAVINGS_RATE_DAILY
-                    ] = sliderPosition;
-                    setAsyncStorage(
-                      'propertyRecommendations',
-                      propertyRecommendationsFromStorage,
-                    ).then((_) => {
-                      setSavingsRateDaily(sliderPosition);
-                    });
-                  },
-                );
-              }}
-              minimumValue={0}
-              maximumValue={maxSavingsRateDaily}
-              step={1}
-              maximumTrackTintColor={GREY_DARK_EXTRA_1}
-              minimumTrackTintColor={theme.RED_MARS}
-              thumbTintColor={theme.RED_MARS}
-              trackStyle={styles.trackStyle}
-              style={styles.sliderStyle}
-              thumbStyle={styles.sliderThumbStyle}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.sliderView}
-            onPress={() => {
-              if (!changeAlertAlreadyDisplayed) {
-                setEditingRecommendationSliderAlertEnabled(true);
-              }
-            }}>
-            <View style={styles.rowContainer}>
-              <Text style={styles.textHeader}>
-                {t('Goals.Status.goalEnum.monthlySavingsRate')}
-              </Text>
-              <Text style={styles.textFooter}>
-                {formatAmount(Number(savingsRateMonthly))}€
-              </Text>
-            </View>
-            <Slider
-              disabled={!sliderThreeEnabled}
-              value={savingsRateMonthly}
-              onValueChange={(sliderPosition) => {
-                getAsyncStorage('propertyRecommendations').then(
-                  (propertyRecommendationsFromStorage) => {
-                    propertyRecommendationsFromStorage[
-                      goalEnum.SAVINGS_RATE_MONTHLY
-                    ] = sliderPosition;
-                    setAsyncStorage(
-                      'propertyRecommendations',
-                      propertyRecommendationsFromStorage,
-                    ).then((_) => {
-                      setSavingsRateMonthly(sliderPosition);
-                    });
-                  },
-                );
-              }}
-              minimumValue={0}
-              maximumValue={maxSavingsRateMonthly}
-              step={1}
-              maximumTrackTintColor={GREY_DARK_EXTRA_1}
-              minimumTrackTintColor={theme.RED_MARS}
-              thumbTintColor={theme.RED_MARS}
-              trackStyle={styles.trackStyle}
-              style={styles.sliderStyle}
-              thumbStyle={styles.sliderThumbStyle}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.sliderView}
-            onPress={() => {
-              if (!changeAlertAlreadyDisplayed) {
-                setEditingRecommendationSliderAlertEnabled(true);
-              }
-            }}>
-            <View style={styles.rowContainer}>
-              <View style={styles.anlageTitleView}>
-                <Text style={styles.textHeader}>
-                  {t('Goals.realEstatePensionPrediction')}
-                </Text>
-                <TouchableOpacity
-                  style={styles.infoButton}
-                  onPress={() => {
-                    setPropertyPensionExplanationModalAlertEnabled(true);
-                  }}>
-                  <Text style={styles.infoButtonText}>i</Text>
-                </TouchableOpacity>
-              </View>
-              <Text style={styles.textFooter}>
-                {formatAmount(Number(pensionPrediction))}€
-              </Text>
-            </View>
-            <Slider
-              disabled={!sliderFourEnabled}
-              value={pensionPrediction}
-              onValueChange={(sliderPosition) => {
-                getAsyncStorage('propertyRecommendations').then(
-                  (propertyRecommendationsFromStorage) => {
-                    propertyRecommendationsFromStorage[
-                      goalEnum.PENSION_PREDICTION
-                    ] = sliderPosition;
-                    setAsyncStorage(
-                      'propertyRecommendations',
-                      propertyRecommendationsFromStorage,
-                    ).then((_) => {
-                      setPensionPrediction(sliderPosition);
-                    });
-                  },
-                );
-              }}
-              minimumValue={0}
-              maximumValue={maxPensionPrediction}
-              step={1}
-              maximumTrackTintColor={GREY_DARK_EXTRA_1}
-              minimumTrackTintColor={theme.RED_MARS}
-              thumbTintColor={theme.RED_MARS}
-              trackStyle={styles.trackStyle}
-              style={styles.sliderStyle}
-              thumbStyle={styles.sliderThumbStyle}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.sliderView}
-            onPress={() => {
-              if (!changeAlertAlreadyDisplayed) {
-                setEditingRecommendationSliderAlertEnabled(true);
-              }
-            }}>
-            <View style={styles.rowContainer}>
-              <View style={styles.anlageTitleView}>
-                <Text style={styles.textHeader}>
-                  {t('Goals.realEstateMeasure')}
-                </Text>
-                <TouchableOpacity
-                  style={styles.infoButton}
-                  onPress={() => {
-                    setPropertyMeasureExplanationModalAlertEnabled(true);
-                  }}>
-                  <Text style={styles.infoButtonText}>i</Text>
-                </TouchableOpacity>
-              </View>
-              <Text style={styles.textFooter}>
-                {formatAmount(Number(goalAmount))}€
-              </Text>
-            </View>
-            <Slider
-              disabled={!sliderFiveEnabled}
-              value={goalAmount}
-              onValueChange={(sliderPosition) => {
-                getAsyncStorage('propertyRecommendations').then(
-                  (propertyRecommendationsFromStorage) => {
-                    propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT] =
-                      sliderPosition;
-                    setAsyncStorage(
-                      'propertyRecommendations',
-                      propertyRecommendationsFromStorage,
-                    ).then((_) => {
-                      setGoalAmount(sliderPosition);
-                    });
-                  },
-                );
-              }}
-              minimumValue={0}
-              maximumValue={maxGoalAmount}
-              step={1}
-              maximumTrackTintColor={GREY_DARK_EXTRA_1}
-              minimumTrackTintColor={theme.RED_MARS}
-              thumbTintColor={theme.RED_MARS}
-              trackStyle={styles.trackStyle}
-              style={styles.sliderStyle}
-              thumbStyle={styles.sliderThumbStyle}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.sliderView}
-            onPress={() => {
-              if (!changeAlertAlreadyDisplayed) {
-                setEditingRecommendationSliderAlertEnabled(true);
-              }
-            }}>
-            <View style={styles.rowContainer}>
-              <View style={styles.anlageTitleView}>
-                <Text style={styles.textHeader}>{t('Goals.equity')}</Text>
-                <TouchableOpacity
-                  style={styles.infoButton}
-                  onPress={() => {
-                    setCapitalExplanationModalAlertEnabled(true);
-                  }}>
-                  <Text style={styles.infoButtonText}>i</Text>
-                </TouchableOpacity>
-              </View>
-              <Text style={styles.textFooter}>
-                {formatAmount(Number(capitalRequired))}€
-              </Text>
-            </View>
-            <Slider
-              disabled={!sliderSixEnabled}
-              value={capitalRequired}
-              onValueChange={(sliderPosition) => {
-                getAsyncStorage('propertyRecommendations').then(
-                  (propertyRecommendationsFromStorage) => {
-                    propertyRecommendationsFromStorage[
-                      goalEnum.CAPITAL_REQUIRED
-                    ] = sliderPosition;
-                    setAsyncStorage(
-                      'propertyRecommendations',
-                      propertyRecommendationsFromStorage,
-                    ).then((_) => {
-                      setCapitalRequired(sliderPosition);
-                    });
-                  },
-                );
-              }}
-              minimumValue={0}
-              maximumValue={maxCapitalRequired}
-              step={1}
-              maximumTrackTintColor={GREY_DARK_EXTRA_1}
-              minimumTrackTintColor={theme.RED_MARS}
-              thumbTintColor={theme.RED_MARS}
-              trackStyle={styles.trackStyle}
-              style={styles.sliderStyle}
-              thumbStyle={styles.sliderThumbStyle}
-            />
-          </TouchableOpacity>
+            <Text style={styles.textFooter}>
+              {formatAmount(Number(capitalRequired))}€
+            </Text>
+          </View>
+          <Slider
+            disabled={!sliderSixEnabled}
+            value={capitalRequired}
+            onValueChange={sliderPosition => {
+              updatePropertyRecommendationData(
+                goalEnum.CAPITAL_REQUIRED,
+                sliderPosition[0],
+              );
+              setCapitalRequired(sliderPosition);
+            }}
+            minimumValue={0}
+            maximumValue={maxCapitalRequired}
+            step={1}
+            maximumTrackTintColor={GREY_DARK_EXTRA_1}
+            minimumTrackTintColor={theme.RED_MARS}
+            thumbTintColor={theme.RED_MARS}
+            trackStyle={styles.trackStyle}
+            style={styles.sliderStyle}
+            thumbStyle={styles.sliderThumbStyle}
+          />
+        </TouchableOpacity>
 
-          <Text style={[styles.textHeader, styles.centerText]}>
-            {t('Goals.propertyDecision')}
-          </Text>
+        <Text style={[styles.textHeader, styles.centerText]}>
+          {t('Goals.propertyDecision')}
+        </Text>
 
-          <TouchableOpacity
-            style={[styles.continueButton, styles.continueButtonView]}
-            onPress={() => {
-              navigation.navigate(t('Goals.Screens.Goals'), {});
-            }}>
-            <Text style={styles.textWhite}>{t('done').toUpperCase()}</Text>
-          </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.continueButton, styles.continueButtonView]}
+          onPress={() => {
+            navigation.navigate(t('Goals.Screens.Goals'), {});
+          }}>
+          <Text style={styles.textWhite}>{t('done').toUpperCase()}</Text>
+        </TouchableOpacity>
 
-          {editingRecommendationAlertEnabled && (
-            <TwoButtonChangeRecommendationAlertModalDateTimePicker
-              modalAlertEnabled={editingRecommendationAlertEnabled}
-              setModalAlertEnabled={setEditingRecommendationAlertEnabled}
-              slidersToBeEnabledFunctions={slidersToBeEnabledFunctions}
-              onDateChangeFunction={onDateChange}
-              onDateChangeParam1={dateChangeEventParam}
-              onDateChangeParam2={dateChangeSelectedDateParam}
-              setChangeAlertAlreadyDisplayedFunction={
-                setChangeAlertAlreadyDisplayed
-              }
-              scrollOffset={scrollOffset}
-            />
-          )}
-          {editingRecommendationSliderAlertEnabled && (
-            <TwoButtonChangeRecommendationAlertModalSlider
-              modalAlertEnabled={editingRecommendationSliderAlertEnabled}
-              setModalAlertEnabled={setEditingRecommendationSliderAlertEnabled}
-              slidersToBeEnabledFunctions={slidersToBeEnabledFunctions}
-              setChangeAlertAlreadyDisplayedFunction={
-                setChangeAlertAlreadyDisplayed
-              }
-              scrollOffset={scrollOffset}
-            />
-          )}
-          {propertyPensionExplanationModalAlertEnabled && (
-            <PropertyPensionExplanationModalAlertOK
-              modalAlertEnabled={propertyPensionExplanationModalAlertEnabled}
-              setModalAlertEnabled={
-                setPropertyPensionExplanationModalAlertEnabled
-              }
-              scrollOffset={scrollOffset}
-            />
-          )}
-          {propertyMeasureExplanationModalAlertEnabled && (
-            <PropertyMeasureExplanationModalAlertOK
-              modalAlertEnabled={propertyMeasureExplanationModalAlertEnabled}
-              setModalAlertEnabled={
-                setPropertyMeasureExplanationModalAlertEnabled
-              }
-              scrollOffset={scrollOffset}
-            />
-          )}
-          {capitalExplanationModalAlertEnabled && (
-            <CapitalExplanationModalAlertOK
-              modalAlertEnabled={capitalExplanationModalAlertEnabled}
-              setModalAlertEnabled={setCapitalExplanationModalAlertEnabled}
-              scrollOffset={scrollOffset}
-            />
-          )}
-        </View>
-      )}
+        {editingRecommendationAlertEnabled && (
+          <TwoButtonChangeRecommendationAlertModalDateTimePicker
+            modalAlertEnabled={editingRecommendationAlertEnabled}
+            setModalAlertEnabled={setEditingRecommendationAlertEnabled}
+            slidersToBeEnabledFunctions={slidersToBeEnabledFunctions}
+            onDateChangeFunction={onDateChange}
+            onDateChangeParam1={dateChangeEventParam}
+            onDateChangeParam2={dateChangeSelectedDateParam}
+            setChangeAlertAlreadyDisplayedFunction={
+              setChangeAlertAlreadyDisplayed
+            }
+            scrollOffset={scrollOffset}
+          />
+        )}
+        {editingRecommendationSliderAlertEnabled && (
+          <TwoButtonChangeRecommendationAlertModalSlider
+            modalAlertEnabled={editingRecommendationSliderAlertEnabled}
+            setModalAlertEnabled={setEditingRecommendationSliderAlertEnabled}
+            slidersToBeEnabledFunctions={slidersToBeEnabledFunctions}
+            setChangeAlertAlreadyDisplayedFunction={
+              setChangeAlertAlreadyDisplayed
+            }
+            scrollOffset={scrollOffset}
+          />
+        )}
+        {propertyPensionExplanationModalAlertEnabled && (
+          <PropertyPensionExplanationModalAlertOK
+            modalAlertEnabled={propertyPensionExplanationModalAlertEnabled}
+            setModalAlertEnabled={
+              setPropertyPensionExplanationModalAlertEnabled
+            }
+            scrollOffset={scrollOffset}
+          />
+        )}
+        {propertyMeasureExplanationModalAlertEnabled && (
+          <PropertyMeasureExplanationModalAlertOK
+            modalAlertEnabled={propertyMeasureExplanationModalAlertEnabled}
+            setModalAlertEnabled={
+              setPropertyMeasureExplanationModalAlertEnabled
+            }
+            scrollOffset={scrollOffset}
+          />
+        )}
+        {capitalExplanationModalAlertEnabled && (
+          <CapitalExplanationModalAlertOK
+            modalAlertEnabled={capitalExplanationModalAlertEnabled}
+            setModalAlertEnabled={setCapitalExplanationModalAlertEnabled}
+            scrollOffset={scrollOffset}
+          />
+        )}
+      </View>
+      {/* )} */}
     </ScrollView>
   );
 }
