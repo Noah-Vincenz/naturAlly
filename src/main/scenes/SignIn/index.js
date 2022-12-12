@@ -162,7 +162,7 @@ export function SignIn({navigation}) {
       userEmail: user.email,
       userPhoneNumber: user.phoneNumber,
     };
-    clearLoginUserData();
+    // clearLoginUserData();
     insertLoginUserData(data);
     getAsyncStorage('User_data').then(User_data => {
       const setData = {

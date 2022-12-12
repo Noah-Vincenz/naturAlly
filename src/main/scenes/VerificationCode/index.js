@@ -121,7 +121,7 @@ export function VerificationCode({navigation, route}) {
             loggedIn: true,
           };
           dispatch(restoreUsertoken(setData));
-          setAsyncStorage('User_data', setData).then(data => {
+          setAsyncStorage('User_data', setData).then(_ => {
             navigation.navigate('Face Id');
           });
         }

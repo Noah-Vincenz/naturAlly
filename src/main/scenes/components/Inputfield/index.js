@@ -119,6 +119,7 @@ const Inputfield = ({
         value={value}
         onFocus={handleFocus}
         onBlur={handleBlur}
+        value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
         secureTextEntry={secureTextEntry}
