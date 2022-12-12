@@ -14,6 +14,7 @@ import {getStyles} from './styles';
 import {getUserDetailAction} from '../../../state/home/action-creator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getAsyncStorage, setAsyncStorage} from '../../../util/StorageHelper';
+import moment from 'moment';
 
 export const HomeScreen = ({navigation}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -47,7 +48,7 @@ export const HomeScreen = ({navigation}) => {
         email: data.email,
         phoneNo: data.phoneNumber,
         userId: data._id,
-        dob: data.dob,
+        dob: moment(data.dateOfBirth).format('L'),
         postCode: data.postCode,
       };
       setAsyncStorage('User_data', setData).then(data => {

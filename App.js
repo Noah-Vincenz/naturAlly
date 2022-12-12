@@ -291,7 +291,6 @@ export default App = () => {
         });
       },
       signOut: () => {
-        clearLoginUserData();
         removeAsyncStorage('managementToken').then(bool => {
           console.log(`signed out management access: ${bool}`);
           dispatch(signOutManagement());

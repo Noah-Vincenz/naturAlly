@@ -97,6 +97,9 @@
       "Safe": "Safe",
       "Property": "Property",
       "Pension": "Pension",
+      "MySafe": "My Safe",
+      "MyProperty": "My Property",
+      "MyPension": "My Pension",
       "AdditionalGoal": "Additional Goal"
     },
     "MarsLoadingScreen": {
@@ -111,11 +114,11 @@
     },
     "GoalScreen": {
       "naturAllyRecommend": "naturAlly recommendations for me",
-      "liquidAsset": "Liquid assets (SRRI 1-2)",
-      "plannsbleAsset": "Plannable assets (SRRI 3)",
+      "liquidAsset": "Liquid assets ",
+      "plannsbleAsset": "Plannable assets ",
       "my": "my",
       "moneyValues": "in MONEY VALUES",
-      "securitiesAccount": "Securities account (SRRI 3-7)",
+      "securitiesAccount": "Securities account ",
       "opportunities": "opportunities",
       "productiveValues": "with PRODUCTIVE VALUES",
       "activeGoals": "My active goals",
@@ -167,12 +170,14 @@
     "pensionExplanationModalText": "Sure, it's still a long way to go. But the earlier you start, the less it will cost you when you might need it most. You can ensure today that when you need it later, you will have enough assets to maintain your previous standard of living. The best way to do this is to invest in productive values here. This way you spread your money effectively.",
     "realEstatePensionPrediction": "Real estate pension prediction (monthly)",
     "propertyDecision": "Perfect! Your decision for your property goal",
+    "safeDecision": "Perfect! Your decision for your safe goal",
     "pensionDecision":"Perfect! Your decision for your pension",
     "realEstateMeasure": "Real estate measure",
     "equity": "Equity",
     "pensionStart": "Pension start",
     "pensionValuePrediction": "Expected pension value",
     "other": "Other",
+    "goalStatusAlertText": "If you choose to continue as before, you will not get a holistic picture of your financial situation. This is actually important, as your entire situation should be included in your personal financial planning. We recommend that you consult an advisor or reconsider your decision regarding this exclusion.",
     "AdditionalGoal": {
       "goalDatePlaceholder": "Goal Date",
       "goalNamePlaceholder": "Goal Name",
@@ -180,7 +185,8 @@
       "goalAmountPlaceholder": "Goal Amount",
       "monthlySavingsRatePlaceholder": "Monthly Savings Rate",
       "goalDateExplanation": "Please enter the date by which you want to have reached your goal",
-      "monthlySavingsRateExplanation": "daily savings rate of "
+      "monthlySavingsRateExplanation": "daily savings rate of ",
+      "ViewAdditionalGoal": "View Additional Goal"
     },
     "Status": {
       "propertyCapitalExplanation": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
@@ -275,7 +281,8 @@
         "maxPensionPredictionMonthly": "Maximum pension prediction (monthly)",
         "maxRequiredCapital": "Maximum required capital",
         "maxDailySavingsRate": "Maximum daily savings rate",
-        "maxMonthlySavingsRate": "Maximum monthly savings rate"
+        "maxMonthlySavingsRate": "Maximum monthly savings rate",
+        "GoalAmount": "Goal amount"
       }
     },
     "ExistingContracts": {
@@ -911,7 +918,7 @@
   },
   "done": "Done",
   "continue": "Continue",
-  "create": "Fertig",
+  "create": "create",
   "ImpactScreen": {
     "Assess": "Assess",
     "ReAssess": "Reassess",
@@ -937,7 +944,6 @@
     "ExplainerVideos": "Explaination videos",
     "Documentaries": "Documentaries",
     "PromotionalVideos": "Promotional videos"
-    }
-
-
+    },
+  "update": "update"
 }

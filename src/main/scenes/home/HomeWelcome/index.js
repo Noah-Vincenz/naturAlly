@@ -31,7 +31,7 @@ export function HomeWelcome({navigation}) {
   useEffect(() => {
     navigation.getParent()?.setOptions({tabBarStyle: {display: 'none'}});
     getAsyncStorage('User_data').then(data => {
-      if (data && data.isFinanceModalVisible) {
+      if (data && data.isSunModalVisible) {
         setOpenModalAlertEnabled(false);
       } else {
         setOpenModalAlertEnabled(true);
