@@ -41,24 +41,24 @@ export function ScreensTabNavigator() {
           let iconName;
           if (route.name == 'Home1') {
             iconName = focused
-              ? require('resources/img/home-dark.png')
-              : require('resources/img/home-dark-gr.png');
+              ? require('resources/img/home-active.png')
+              : require('resources/img/home-inactive.png');
           } else if (route.name == 'Finance') {
             iconName = focused
-              ? require('resources/img/finances-dark.png')
-              : require('resources/img/finances-dark-gr.png');
+              ? require('resources/img/finances-active.png')
+              : require('resources/img/finances-inactive.png');
           } else if (route.name == 'RiskLoadingScreen1') {
             iconName = focused
-              ? require('resources/img/impact-dark.png')
-              : require('resources/img/impact-dark-gr.png');
+              ? require('resources/img/risk-active.png')
+              : require('resources/img/risk-inactive.png');
           } else if (route.name == 'Goal') {
             iconName = focused
-              ? require('resources/img/goals-dark.png')
-              : require('resources/img/goals-dark-gr.png');
+              ? require('resources/img/goals-active.png')
+              : require('resources/img/goals-inactive.png');
           } else if (route.name == 'Docs') {
             iconName = focused
-              ? require('resources/img/docs-dark.png')
-              : require('resources/img/docs-dark-gr.png');
+              ? require('resources/img/impact-active.png')
+              : require('resources/img/impact-inactive.png');
           }
           return <Image source={iconName} style={styles.tabIconImg} />;
         },
@@ -259,5 +259,7 @@ const styles = StyleSheet.create({
     marginVertical: '5%',
     flex: 1,
     resizeMode: 'contain',
+    height: 48,
+    width: 48,
   },
 });

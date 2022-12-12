@@ -12,10 +12,10 @@ const RootStack = createStackNavigator();
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
-    const state = useSelector(state => state.authReducer.userToken)
-    return (
-        <RootStack.Navigator screenOptions={{ headerShown: false }}>
-            {state == null || state?.profileCompleted == false || state?.loggedIn == false ?
+  const state = useSelector(state => state.authReducer.userToken);
+  return (
+    <RootStack.Navigator screenOptions={{headerShown: false}}>
+      {/* {state == null || state?.profileCompleted == false || state?.loggedIn == false ?
                 (
                     <RootStack.Screen
                         name="LandingNavStack"
@@ -27,12 +27,12 @@ const RootNavigator = () => {
                         }}
                     />
                 ) :
-                (
-                    <RootStack.Screen name="Main Tabs" component={MyDrawer} />
-                )}
-        </RootStack.Navigator>
-    );
-}
+                ( */}
+      <RootStack.Screen name="Main Tabs" component={MyDrawer} />
+      {/* )} */}
+    </RootStack.Navigator>
+  );
+};
 
 const SplashNavigator = () => {
   return (
