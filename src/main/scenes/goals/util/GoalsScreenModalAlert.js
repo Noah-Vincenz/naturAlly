@@ -1,6 +1,7 @@
 import React from 'react';
 import { SingleButtonAlertModalOKLarge, SingleButtonAlertModalLetsGo, TwoButtonAlertModal } from 'src/util/AlertModal.js';
 import { useTranslation } from 'react-i18next';
+import { TwoButtonAlertGoalModal } from '../../../util/AlertModal';
 
 export function ChangesModal({navigation, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen}) {
     const { t } = useTranslation();
@@ -12,6 +13,17 @@ export function ChangesModal({navigation, modalAlertEnabled, setModalAlertEnable
             setModalAlertEnabled={setModalAlertEnabled} 
             modalAlertNextScreen={modalAlertNextScreen}
             modalAlertIntermediaryScreen={t("Goals.Screens.Status")}
+        />
+    );
+}
+
+export function ChangesGoalModal({navigation, modalAlertEnabled, setModalAlertEnabled, modalAlertNextScreen}) {
+    const { t } = useTranslation();
+    return (
+        <TwoButtonAlertGoalModal
+            modalText={t("Goals.goalStatusAlertText")} 
+            modalAlertEnabled={modalAlertEnabled} 
+            setModalAlertEnabled={setModalAlertEnabled} 
         />
     );
 }

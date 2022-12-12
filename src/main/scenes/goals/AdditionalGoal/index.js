@@ -31,18 +31,52 @@ import {changeColor} from '../../../state/theme/action-creator';
 import {formatAmount} from 'src/util/HelperFunctions';
 import {calculateGoalSuggestions} from '../util/GoalsCalculationUtil';
 
-export const AdditionalGoal = ({navigation}) => {
+const getValueTextInputChange = numberAsText => {
+  let numberWithoutCommas = numberAsText
+    .replaceAll(',', '')
+    .replaceAll('.', '');
+  return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+};
+export const AdditionalGoal = ({navigation, route}) => {
+  const displayGoalValue =
+    route.params && route.params.displayGoalValue
+      ? route.params.displayGoalValue
+      : false;
+  const myMomentObject =
+    displayGoalValue && displayGoalValue.goalDate
+      ? moment(displayGoalValue.goalDate, 'DD-MM-YYYY')
+      : null;
+
   const [select, setSelect] = useState(0);
-  const [selectedStartDate, setSelectedStartDate] = useState(null);
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedStartDate, setSelectedStartDate] = useState(myMomentObject);
+  const [selectedDate, setSelectedDate] = useState(
+    displayGoalValue && displayGoalValue.goalDate
+      ? displayGoalValue.goalDate
+      : null,
+  );
   const [showCalender, setShowCalender] = useState(false);
   const [dateTextColor, setDateTextColor] = useState(false);
   const [iconColor, setIconColor] = useState(false);
-  const [goalName, setGoalName] = useState('');
-  const [description, setDescription] = useState('');
-  const [goalAmount, setGoalAmount] = useState('');
-  const [monthlySavingsRate, setMonthlySavingsRate] = useState('');
-
+  const [goalName, setGoalName] = useState(
+    displayGoalValue && displayGoalValue.goalName
+      ? displayGoalValue.goalName
+      : '',
+  );
+  const [description, setDescription] = useState(
+    displayGoalValue && displayGoalValue.goalDescription
+      ? displayGoalValue.goalDescription
+      : '',
+  );
+  const [goalAmount, setGoalAmount] = useState(
+    displayGoalValue && displayGoalValue.goalAmount
+      ? displayGoalValue.goalAmount
+      : '',
+  );
+  const [monthlySavingsRate, setMonthlySavingsRate] = useState(
+    displayGoalValue && displayGoalValue.goalMonthlySavingsRate
+      ? displayGoalValue.goalMonthlySavingsRate
+      : '',
+  );
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color);
 
@@ -86,50 +120,68 @@ export const AdditionalGoal = ({navigation}) => {
     } else if (monthlySavingsRate === '') {
       Toast.show({
         type: 'customToast',
-        text1: "Monthly savings rate cannot be empty",
+        text1: 'Monthly savings rate cannot be empty',
       });
       return false;
     } else {
       // retrieve currently saved additional goals list
       getAsyncStorage('additionalGoals').then(additionalGoalsFromStorage => {
-        console.log(additionalGoalsFromStorage);
-        console.log('Create new goal: ');
-        // create new goal object to be stored
-        const newGoal = {
-          goalName: goalName,
-          goalDescription: description,
-          goalDate: selectedDate,
-          goalAmount: goalAmount,
-          goalMonthlySavingsRate: monthlySavingsRate,
-        };
-        console.log(newGoal);
-        // append to current additional goals list or create new single item list if empty
-        var currentAdditionalGoals;
-        if (additionalGoalsFromStorage == null) {
-          console.log(
-            'creating a new single item list for additional goals as no additional goals exist',
-          );
-          currentAdditionalGoals = [newGoal];
-        } else {
-          console.log(
-            'appending a new single item to the list of existing additional goals',
-          );
-          let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
-          let tempData = []; // Make a new array
-          tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
-          tempData.push(newGoal);
-          currentAdditionalGoals = tempData; // need to use JSON.parse because AsyncStorage only accepts strings
-        }
-        setAsyncStorage(
-          'additionalGoals',
-          JSON.stringify(currentAdditionalGoals),
-        ) // need to use JSON.stringify because AsyncStorage only accepts strings
-          .then(_ => {
-            return calculateGoalSuggestions(t).then(_ => {
-              console.log(`Completed goals calculation, navigating to Goals`);
-              navigation.navigate(t('Goals.Screens.Goals'));
+        getAsyncStorage('User_data').then(userData => {
+          // create new goal object to be stored
+          const id = 'id' + Math.random().toString(16).slice(2);
+          const newGoal = {
+            goalId:
+              displayGoalValue && displayGoalValue.goalId
+                ? displayGoalValue.goalId
+                : id,
+            goalName: goalName,
+            goalDescription: description,
+            goalDate: selectedDate,
+            goalAmount: goalAmount,
+            goalMonthlySavingsRate: monthlySavingsRate,
+            loginEmail: userData && userData.email ? userData.email : '',
+          };
+          // append to current additional goals list or create new single item list if empty
+          var currentAdditionalGoals;
+          if (!displayGoalValue) {
+            if (additionalGoalsFromStorage == null) {
+              console.log(
+                'creating a new single item list for additional goals as no additional goals exist',
+              );
+              currentAdditionalGoals = [newGoal];
+            } else {
+              console.log(
+                'appending a new single item to the list of existing additional goals',
+              );
+              let additionalGoalsParsed = JSON.parse(
+                additionalGoalsFromStorage,
+              );
+              let tempData = []; // Make a new array
+              tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+              tempData.push(newGoal);
+              currentAdditionalGoals = tempData; // need to use JSON.parse because AsyncStorage only accepts strings
+            }
+          } else {
+            let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
+            let tempData = []; // Make a new array
+            tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+            const editIndex = tempData.findIndex(
+              item => item.goalId == displayGoalValue.goalId,
+            );
+            tempData[editIndex] = newGoal;
+            currentAdditionalGoals = tempData;
+          }
+          setAsyncStorage(
+            'additionalGoals',
+            JSON.stringify(currentAdditionalGoals),
+          ) // need to use JSON.stringify because AsyncStorage only accepts strings
+            .then(_ => {
+              return calculateGoalSuggestions(t).then(_ => {
+                console.log(`Completed goals calculation, navigating to Goals`);
+                navigation.navigate(t('Goals.Screens.Goals'));
+              });
             });
-          });
+        });
       });
     }
   };
@@ -145,15 +197,6 @@ export const AdditionalGoal = ({navigation}) => {
   const leftArrowActiveIcon = require('resources/img/left-arrow-pink.png');
   const rightArrowActiveIcon = require('resources/img/right-arrow-pink.png');
 
-  const getValueTextInputChange = numberAsText => {
-    console.log(numberAsText);
-    let numberWithoutCommas = numberAsText
-      .replaceAll(',', '')
-      .replaceAll('.', '');
-    console.log(formatAmount(Number(numberWithoutCommas)));
-    return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
-  };
-
   const startDate = selectedDate ? selectedDate.toString() : '';
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -164,10 +207,10 @@ export const AdditionalGoal = ({navigation}) => {
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
             value={goalName}
-            onChangeText={(val) => setGoalName(val)}
-            onFocusdata={(val) => console.log(val)}
+            onChangeText={val => setGoalName(val)}
+            onFocusdata={val => console.log(val)}
             autoCapitalize="none"
-            labelText={t("Goals.AdditionalGoal.goalNamePlaceholder")}
+            labelText={t('Goals.AdditionalGoal.goalNamePlaceholder')}
           />
         </View>
         <View style={styles.inputContainer}>
@@ -176,10 +219,10 @@ export const AdditionalGoal = ({navigation}) => {
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
             value={description}
-            onChangeText={(val) => setDescription(val)}
-            onFocusdata={(val) => console.log(val)}
+            onChangeText={val => setDescription(val)}
+            onFocusdata={val => console.log(val)}
             autoCapitalize="none"
-            labelText={t("Goals.AdditionalGoal.descriptionPlaceholder")}
+            labelText={t('Goals.AdditionalGoal.descriptionPlaceholder')}
           />
         </View>
         <View style={styles.calenderInputContainer}>
@@ -187,16 +230,17 @@ export const AdditionalGoal = ({navigation}) => {
             onPress={handlePressCalender}
             style={[
               styles.calenderInputContainer1,
-              dateTextColor
+              dateTextColor || displayGoalValue
                 ? {borderColor: theme.RED_MARS}
                 : {borderColor: theme.PRIMARY_BORDER_COLOR},
             ]}>
             <View style={{justifyContent: 'center'}}>
               <Text
                 style={{
-                  color: dateTextColor
-                    ? theme.RED_MARS
-                    : theme.PRIMARY_BORDER_COLOR,
+                  color:
+                    dateTextColor || displayGoalValue
+                      ? theme.RED_MARS
+                      : theme.PRIMARY_BORDER_COLOR,
                   fontFamily: FONT_FAMILY_NETTO_PRO,
                   fontSize: FONT_SIZE_EXTRA_SMALL,
                 }}>
@@ -212,7 +256,7 @@ export const AdditionalGoal = ({navigation}) => {
               }}>
               <Image
                 source={
-                  iconColor
+                  iconColor || displayGoalValue
                     ? dateActiveIcon
                     : require('resources/img/date-inactive.png')
                 }
@@ -287,11 +331,14 @@ export const AdditionalGoal = ({navigation}) => {
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
-            labelText={t("Goals.AdditionalGoal.goalAmountPlaceholder")}
-            value={goalAmount}
-            onChangeText={(val) => setGoalAmount(val)}
-            onFocusdata={(val) => console.log(val)}
+            labelText={t('Goals.AdditionalGoal.goalAmountPlaceholder')}
+            value={
+              goalAmount ? getValueTextInputChange(goalAmount.toString()) : ''
+            }
+            onChangeText={val => setGoalAmount(val.toString())}
+            onFocusdata={val => console.log(val)}
             autoCapitalize="none"
+            keyboardType={'numeric'}
           />
         </View>
         <View style={styles.inputContainer}>
@@ -299,22 +346,35 @@ export const AdditionalGoal = ({navigation}) => {
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
-            labelText={t("Goals.AdditionalGoal.monthlySavingsRatePlaceholder")}
-            value={monthlySavingsRate}
-            onChangeText={(val) => setMonthlySavingsRate(val)}
-            onFocusdata={(val) => console.log(val)}
+            labelText={t('Goals.AdditionalGoal.monthlySavingsRatePlaceholder')}
+            value={
+              monthlySavingsRate
+                ? getValueTextInputChange(monthlySavingsRate.toString())
+                : ''
+            }
+            onChangeText={val => setMonthlySavingsRate(val.toString())}
+            onFocusdata={val => console.log(val)}
             autoCapitalize="none"
+            keyboardType={'numeric'}
           />
         </View>
         <View style={styles.inputParagraphContainer}>
           <Text style={styles.inputParagraphText}>
-            {t("Goals.AdditionalGoal.monthlySavingsRateExplanation")}{`${(monthlySavingsRate * 12 / 365).toFixed(2)}`}€
+            {t('Goals.AdditionalGoal.monthlySavingsRateExplanation')}
+            {`${formatAmount(
+              ((monthlySavingsRate.replace(/,/g, '') * 12) / 365).toFixed(2),
+            )}`}
+            €
           </Text>
         </View>
         <View style={styles.buttonContainer}>
           <Button
             backgroundColor={theme.RED_MARS}
-            btnTitle={t("create").toUpperCase()}
+            btnTitle={
+              !displayGoalValue
+                ? t('create').toUpperCase()
+                : t('update').toUpperCase()
+            }
             navigation={navigation}
             onPressData={() => handleSubmit()}
             btnTextColor={theme.PRIMARY_TEXT_COLOR}
