@@ -164,8 +164,8 @@ export function RiskScreen({route, navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={styles.container}>
+    <SafeAreaView style={{flex: 1}} testID='@RiskScreen'>
+      <View style={styles.container} testID='@RiskId'>
         <MyAppBar
           imageLeftStyle={{marginLeft: wp('2%')}}
           titleName={'Risk'}
@@ -221,6 +221,7 @@ export function RiskScreen({route, navigation}) {
               ) : null}
 
               <TouchableOpacity
+                testID='@Button'
                 style={[styles.assessButtonViewStyle]}
                 onPress={() => navigation.navigate('RiskProfilingScreen')}>
                 <Text
@@ -260,6 +261,7 @@ export function RiskScreen({route, navigation}) {
             <View style={styles.socialContainer}>
               <View style={styles.successMsgContainer}>
                 <Image
+                testID='@Image'
                   source={require('../../resources/img/image_yellow_bg_border.png')}
                   style={styles.imgRoundStyle}
                 />

@@ -730,6 +730,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
             {checkForAllAnswersGiven(stepperCurrentIndex) ? (
               stepperCurrentIndex === listArray.length - 1 ? (
                 <TouchableOpacity
+                  testID='@Button'
                   onPress={() => {
                     // setAsyncStorage(
                     //   'riskProfilingScore',
@@ -747,6 +748,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
                 </TouchableOpacity>
               ) : (
                 <TouchableOpacity
+                testID='@Button'
                   onPress={() => {
                     scrollFlatListToPosition(stepperCurrentIndex + 1);
                   }}
@@ -761,6 +763,7 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
               )
             ) : (
               <View
+                testID='@Button'
                 style={[
                   styles.nextButtonViewStyle,
                   { marginLeft: wp('2%'), backgroundColor: 'translucent' },
@@ -865,8 +868,8 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     type = 'risk_appetite';
   }
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <View style={styles.container}>
+    <SafeAreaView style={{ flex: 1 }} testID='@CompleteRiskScreen'>
+      <View style={styles.container} testID='@CompleteRisk'>
         <MyAppBar
           imageLeftStyle={{ width: wp('12%') }}
           titleNameStyle={styles.headerTextStyle}

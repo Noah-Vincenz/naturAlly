@@ -159,6 +159,7 @@ export function SafeRecommendation({route, navigation}) {
 
   return (
     <ScrollView
+      testID='@Safe'
       contentContainerStyle={{flexGrow: 1}}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
@@ -178,6 +179,7 @@ export function SafeRecommendation({route, navigation}) {
                   ? moment(goalDate).format('DD MMM YYYY')
                   : currentDate}
                 <Icon
+                  testID='@DateIcon'
                   name={!isDropDown ? 'chevron-down' : 'chevron-up'}
                   color={theme.PRIMARY_TEXT_COLOR}
                   size={14}
@@ -211,6 +213,7 @@ export function SafeRecommendation({route, navigation}) {
           />
         ) : null}
         <TouchableOpacity
+          testID='@DaysUntilGoal'
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {

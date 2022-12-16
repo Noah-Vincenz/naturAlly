@@ -202,7 +202,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} testID='@OutComeScreen'>
       {investorProfile == null ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
@@ -211,7 +211,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
             {t('Profile.Risk.RiskOut.successMSG')}
           </Text>
           <View style={styles.symbolPictureContainer}>
-            <Image source={symbol} style={styles.symbolPictureImg} />
+            <Image testID='@Image' source={symbol} style={styles.symbolPictureImg} />
           </View>
           <Text style={styles.textHeaderNameStyle}>
             {t('Profile.riskProfile')}
@@ -228,7 +228,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
           <Text style={styles.textDescriptionStyle}>
             {getDescription(investorProfile)}
           </Text>
-          <View style={styles.viewHeaderStyle}>
+          <View style={styles.viewHeaderStyle} testID='@Button'>
             <Text style={styles.textHeaderNameStyle}>
               {t('Profile.sRRIprofile')}
             </Text>

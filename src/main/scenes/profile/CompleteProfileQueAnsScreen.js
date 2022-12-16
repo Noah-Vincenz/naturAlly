@@ -39,10 +39,7 @@ import {
   questionThreeOptions,
   questionTwoOptions,
 } from './util/CompletProfileQuestionsData';
-import {
-  WHITE,
-  STEPPER_GRAY
-} from 'resources/styles/colours';
+import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
@@ -582,8 +579,8 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={styles.container}>
+    <SafeAreaView style={{flex: 1}} testID="@CompleteProfile">
+      <View style={styles.container} testID="@CompleteProfileHeader">
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
           titleName={'naturAlly'}
@@ -610,6 +607,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           </View>
 
           <FlatList
+            testID="@FlatListId"
             ref={flatListRef}
             style={styles.flatListStyle}
             persistentScrollbar={true}
@@ -633,6 +631,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             />
           ) : (
             <TouchableOpacity
+              testID="@Button"
               onPress={() => {
                 scrollFlatListToPosition(stepperCurrentIndex - 1);
               }}

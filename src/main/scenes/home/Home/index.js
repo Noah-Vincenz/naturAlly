@@ -58,7 +58,7 @@ export const HomeScreen = ({navigation}) => {
   };
 
   return (
-    <View style={styles.SafeArea}>
+    <View style={styles.SafeArea} testID="@HomeScreen">
       <ScrollView>
         <View style={styles.TextAreaContainer}>
           <TextInput
@@ -91,6 +91,7 @@ export const HomeScreen = ({navigation}) => {
           <View style={styles.innerCardContainer}>
             <View style={styles.imageContainer}>
               <Image
+                testID="@Image"
                 source={require('resources/img/naturAlly-logo-dark.png')}
                 style={styles.image}
               />
@@ -109,7 +110,7 @@ export const HomeScreen = ({navigation}) => {
               </View>
             </View>
           </View>
-          <View style={styles.innerCardContainerTwo}>
+          <View style={styles.innerCardContainerTwo} testID="@BottomContainer">
             <Text style={styles.lineContainer1}>
               {t('Home.WelcomeText.Welcome')}{' '}
               <Text style={styles.specialText}>

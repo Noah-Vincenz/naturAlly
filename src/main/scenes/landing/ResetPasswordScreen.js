@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
+import {StyleSheet, Text, View, TouchableOpacity, Image, Platform} from 'react-native';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,

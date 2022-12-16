@@ -437,7 +437,7 @@ export function OtherStatusAssets({navigation, route}) {
 
   const renderItem = ({item, index}) => {
     return (
-      <View key={index.toString()}>
+      <View key={index.toString()} testID="@Accordion">
         <Accordion
           containerStyle={styles.accordion}
           sections={sections}
@@ -454,6 +454,7 @@ export function OtherStatusAssets({navigation, route}) {
     return (
       <View style={styles.buttonContainer}>
         <TouchableOpacity
+          testID="@Button"
           style={[styles.continueButton, styles.bgColor]}
           onPress={() => navigation.goBack()}>
           <Text
@@ -554,25 +555,22 @@ export function OtherStatusAssets({navigation, route}) {
   };
 
   return (
-    <View style={styles.container}>
-      {isLoading ? (
-        <ActivityIndicator size="large" style={styles.activityIndicator} />
-      ) : (
-        <View
-          contentContainerStyle={{flexGrow: 1}}
-          keyboardShouldPersistTaps="handled"
-          style={styles.mainContainer}>
-          <FlatList
-            style={styles.sectionContent}
-            data={[0]}
-            scrollEnabled={true}
-            listKey={(item, index) => `list-item-${index}`}
-            ListHeaderComponent={listHeaderComponent}
-            renderItem={renderItem}
-            ListFooterComponent={listFooterComponent}
-          />
-        </View>
-      )}
+    <View style={styles.container} testID="@StatusContinueScreen">
+      <View
+        testID="@ListId"
+        contentContainerStyle={{flexGrow: 1}}
+        keyboardShouldPersistTaps="handled"
+        style={styles.mainContainer}>
+        <FlatList
+          style={styles.sectionContent}
+          data={[0]}
+          scrollEnabled={true}
+          listKey={(item, index) => `list-item-${index}`}
+          ListHeaderComponent={listHeaderComponent}
+          renderItem={renderItem}
+          ListFooterComponent={listFooterComponent}
+        />
+      </View>
     </View>
   );
 }

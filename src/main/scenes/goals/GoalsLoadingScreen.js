@@ -61,7 +61,7 @@ export function GoalsLoadingScreen({navigation}) {
     });
   }, []);
   return (
-    <SafeAreaView>
+    <SafeAreaView testID='@GoalsLoadingScreen'>
       {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
@@ -81,10 +81,12 @@ export function GoalsLoadingScreen({navigation}) {
 
           <View style={styles.mainTopCont}>
             <Image
+              testID='@ImagePrimary'
               source={require('../../resources/img/image_lightpink_bg_border.png')}
               style={styles.mainContainer}
             />
             <ImageBackground
+              testID='@ImageBG'
               source={require('../../resources/img/square.png')}
               style={styles.mainInnerCon}>
               <View style={styles.textMsgContainer}>
@@ -116,6 +118,7 @@ export function GoalsLoadingScreen({navigation}) {
                 </Text>
 
                 <TouchableOpacity
+                  testID='@Button'
                   style={styles.assessButtonViewStyle}
                   onPress={() => {
                     getAsyncStorage('goalStatusComplete').then(val => {

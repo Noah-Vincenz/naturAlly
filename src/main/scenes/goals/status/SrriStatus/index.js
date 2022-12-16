@@ -752,7 +752,7 @@ export function SrriStatus({navigation, route}) {
 
   const listHeaderComponent = () => {
     return (
-      <View>
+      <View testID="@SliderComponent">
         <SliderComponent
           onSlidingComplete={data => (latestNetIncome = data[0])}
           minimumValue={0}
@@ -770,7 +770,7 @@ export function SrriStatus({navigation, route}) {
         <Text style={[styles.textLabel, styles.marginContainer]}>
           {t('Goals.Status.myAssets')}
         </Text>
-        <View style={{width: '100%'}}>
+        <View style={{width: '100%'}} testID="@Accordion">
           <Accordion
             containerStyle={styles.accordion}
             sections={sections}
@@ -787,6 +787,7 @@ export function SrriStatus({navigation, route}) {
   const listFooterComponent = () => {
     return (
       <TouchableOpacity
+        testID="@Button"
         style={styles.continueButton}
         onPress={() => {
           navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
@@ -803,10 +804,8 @@ export function SrriStatus({navigation, route}) {
   };
 
   return (
-    <View contentContainerStyle={styles.container}>
-      {isLoading ? (
-        <ActivityIndicator size="large" style={styles.activityIndicator} />
-      ) : !isNewDesign ? (
+    <View contentContainerStyle={styles.container} testID="@GoalStatusScreen">
+      {!isNewDesign ? (
         <View
           contentContainerStyle={{flexGrow: 1}}
           keyboardShouldPersistTaps="handled"
@@ -831,7 +830,7 @@ export function SrriStatus({navigation, route}) {
           </TouchableOpacity>
         </View>
       ) : (
-        <View style={{marginVertical: 10}}>
+        <View style={{marginVertical: 10}} testID={'@GoalStatusFlatList'}>
           <FlatList
             style={styles.sectionContent}
             data={[0]}

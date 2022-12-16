@@ -129,8 +129,9 @@ export function VerificationCode({navigation, route}) {
     }
   };
   return (
-    <View style={styles.safeArea}>
+    <View style={styles.safeArea} testID="@VerificationCodeScreen">
       <ImageBackground
+        testID="@ImgBG"
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
         style={{flex: 1}}>
@@ -158,6 +159,7 @@ export function VerificationCode({navigation, route}) {
           </View>
           <View style={styles.otpinputcontainer}>
             <OtpInputs
+              testID="@OTPInput"
               handleChange={code => console.log(code)}
               numberOfInputs={4}
               inputContainerStyles={{}}

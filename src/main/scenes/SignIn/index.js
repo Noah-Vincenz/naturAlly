@@ -28,6 +28,7 @@ import {
   getAllRegistrationData,
   insertLoginUserData,
 } from '../../database/DatabaseConfig';
+import {emailRegex} from '../../util/constants';
 
 export function SignIn({navigation}) {
   const [email, setEmail] = useState('');
@@ -37,7 +38,6 @@ export function SignIn({navigation}) {
   const [signUpData, setSignUpData] = React.useState([]);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color);
-  const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
   const {t} = useTranslation();
   const styles = getStyles(theme, themeColor);
@@ -156,7 +156,7 @@ export function SignIn({navigation}) {
 
   const saveDataToLocal = user => {
     const data = {
-      userId: parseInt(user._id),
+      userId: user._id,
       userFirstName: user.firstName,
       userLastName: user.lastName,
       userEmail: user.email,
@@ -228,7 +228,7 @@ export function SignIn({navigation}) {
       : require('resources/img/eye-close-active.png');
 
   return (
-    <View style={styles.safeArea}>
+    <View style={styles.safeArea} testID={'@SignInScreen'}>
       <ImageBackground
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
@@ -237,6 +237,7 @@ export function SignIn({navigation}) {
           <View style={styles.logoImageContainer}>
             {theme.mode === 'Dark' ? (
               <Image
+                testID="@ImageLogin"
                 source={require('resources/img/naturAlly-logo-dark.png')}
                 style={styles.imageLogo}
               />
@@ -256,6 +257,7 @@ export function SignIn({navigation}) {
           <View style={styles.formContainer}>
             <View style={styles.inputFieldContainer}>
               <Inputfield
+                testID="@email"
                 style={styles.inputStyle}
                 value={email}
                 onChangeText={val => {
@@ -272,6 +274,7 @@ export function SignIn({navigation}) {
             </View>
             <View style={styles.inputFieldContainer}>
               <Inputfield
+                testID="@password"
                 style={styles.inputStyle}
                 value={password}
                 // themeColor={themeColor}
@@ -285,6 +288,7 @@ export function SignIn({navigation}) {
               />
             </View>
             <TouchableOpacity
+              testID="@ForgotPassword"
               onPress={() => navigation.navigate('Forgot Password')}
               style={styles.fogotPassContainer}>
               <Text style={styles.forgotPassText}>

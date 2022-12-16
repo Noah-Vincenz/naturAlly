@@ -156,6 +156,7 @@ export default function MyFamily({navigation, route}) {
       <View>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <Inputfield
+            testID="@PartnerInput"
             style={styles.inputStyle}
             value={partner}
             onChangeText={val => {
@@ -203,6 +204,7 @@ export default function MyFamily({navigation, route}) {
                     paddingBottom: Platform.OS === 'ios' ? hp('0.5%') : 0,
                   }}>
                   <Image
+                    testID="@DateIcon"
                     source={
                       iconColor
                         ? dateActiveIcon
@@ -303,6 +305,7 @@ export default function MyFamily({navigation, route}) {
       <View>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <Inputfield
+            testID='@ChildInput'
             style={styles.inputStyle}
             value={item.childName}
             onChangeText={val => {
@@ -455,7 +458,7 @@ export default function MyFamily({navigation, route}) {
       : require('resources/img/right-arrrow.png');
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} testID="@MyFamilyScreen">
       <View style={styles.headerContainer}>
         <FlatList
           data={[0]}

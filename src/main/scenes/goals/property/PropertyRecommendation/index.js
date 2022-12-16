@@ -169,6 +169,7 @@ export function PropertyRecommendation({route, navigation}) {
 
   return (
     <ScrollView
+      testID="@ScrollView"
       contentContainerStyle={{flexGrow: 1}}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}

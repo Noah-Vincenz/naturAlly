@@ -585,8 +585,8 @@ export function ImpactProfileScreen({ navigation }) {
   );
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <View style={styles.container}>
+    <SafeAreaView style={{ flex: 1 }} testID='@ImpactProfileScreen'>
+      <View style={styles.container} testID='@ImpactProfile'>
         <MyAppBar
           imageLeftStyle={{ width: wp('12%') }}
           titleName={t('Profile.ESG.header')}
@@ -595,7 +595,7 @@ export function ImpactProfileScreen({ navigation }) {
           onLeftImagePress={() => navigation.goBack()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
-        <View>
+        <View testID='@FlatList'>
           <FlatList
             ref={flatListRef}
             style={styles.flatListStyle}

@@ -325,7 +325,7 @@ export function RiskProfilingScreen({route, navigation}) {
     switch (optionItem) {
       case 1:
         return questionOneOptionsList.map((item, index) => (
-          <View key={generateKey(`renderOptions1${item}${optionItem}${index}`)}>
+          <View key={generateKey(`renderOptions1${item}${optionItem}${index}`)} testID='@RiskOptionList'>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               onPress={() => {
@@ -584,8 +584,8 @@ export function RiskProfilingScreen({route, navigation}) {
     }
   };
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={styles.container}>
+    <SafeAreaView style={{flex: 1}} testID='@RiskProfileScreen'>
+      <View style={styles.container} testID='@RiskProfile'>
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
           titleNameStyle={styles.headerTextStyle}

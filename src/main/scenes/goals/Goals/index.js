@@ -382,6 +382,7 @@ export function Goals({navigation}) {
             </View>
             <View style={styles.underLine}>
               <TextInput
+              testID='@InputAmount'
                 style={[styles.labelText, styles.marsTextColor]}
                 value={`${formatAmount(15000)}\u20AC`}
               />
@@ -631,6 +632,7 @@ export function Goals({navigation}) {
   };
   return (
     <View
+      testID='@Goals'
       style={{flexGrow: 1}}
       // keyboardShouldPersistTaps="handled"
       // refreshControl={
@@ -852,9 +854,9 @@ export function Goals({navigation}) {
           )}
         </View>
       ) : (
-        <View style={styles.mainContainer}>
+        <View style={styles.mainContainer} testID='@Container'>
           {state.additionalGoals != null && (
-            <View style={styles.bottomZieleView}>
+            <View style={styles.bottomZieleView} testID='@ListId'>
               <FlatList
                 data={[0]}
                 extraData={state.additionalGoals}

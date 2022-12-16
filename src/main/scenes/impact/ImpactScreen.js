@@ -194,8 +194,8 @@ export function ImpactScreen({route, navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={styles.container}>
+    <SafeAreaView style={{flex: 1}} testID="@ImpactScreen">
+      <View style={styles.container} testID="@Impact">
         <MyAppBar
           imageLeftStyle={{marginLeft: wp('2%')}}
           titleName={t('EarthScreen.impact')}
@@ -237,6 +237,7 @@ export function ImpactScreen({route, navigation}) {
               </Text>
             ) : null}
             <TouchableOpacity
+              testID="@Button"
               style={[styles.assessButtonViewStyle]}
               onPress={() => checkAndOpen()}>
               <Text
@@ -259,7 +260,7 @@ export function ImpactScreen({route, navigation}) {
               </Text>
             </TouchableOpacity>
             {chartData && (
-              <View style={styles.chartContainer}>
+              <View style={styles.chartContainer} testID="@ProgressContainer">
                 <ProgressChart
                   data={chartData}
                   width={Dimensions.get('window').width / 2}
@@ -304,6 +305,7 @@ export function ImpactScreen({route, navigation}) {
             <View style={styles.socialContainer}>
               <View style={styles.successMsgContainer}>
                 <Image
+                  testID="@Image"
                   source={require('../../resources/img/image_blue_bg_border.png')}
                   style={styles.imgRoundStyle}
                 />

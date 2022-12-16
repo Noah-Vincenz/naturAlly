@@ -1,5 +1,4 @@
 import Realm from 'realm';
-import {goalEnum} from 'src/scenes/goals/util/GoalsCalculationUtil';
 export const QUESTIONS_SCHEMA = 'QuestionsSchema';
 export const OPTIONS_SCHEMA = 'OptionsSchema';
 export const CATEGORIES_SCHEMA = 'CategoriesSchema';
@@ -13,6 +12,21 @@ export const REGISTRATION_SCHEMA = 'RegistrationSchema';
 export const SAFE_RECOMMENDATION_SCHEMA = 'SafeRecommendationSchema';
 export const PROPERTY_RECOMMENDATION_SCHEMA = 'PropertyRecommendationSchema';
 export const PENSION_RECOMMENDATION_SCHEMA = 'PensionRecommendationSchema';
+const goalEnum = {
+  GOAL_DATE: 'GOAL_DATE',
+  DAYS_UNTIL_GOAL: 'DAYS_UNTIL_GOAL',
+  GOAL_AMOUNT: 'GOAL_AMOUNT',
+  PENSION_PREDICTION: 'PENSION_PREDICTION',
+  CAPITAL_REQUIRED: 'CAPITAL_REQUIRED',
+  SAVINGS_RATE_DAILY: 'SAVINGS_RATE_DAILY',
+  SAVINGS_RATE_MONTHLY: 'SAVINGS_RATE_MONTHLY',
+  MAX_DAYS_UNTIL_GOAL: 'MAX_DAYS_UNTIL_GOAL',
+  MAX_GOAL_AMOUNT: 'MAX_GOAL_AMOUNT',
+  MAX_PENSION_PREDICTION: 'MAX_PENSION_PREDICTION',
+  MAX_CAPITAL_REQUIRED: 'MAX_CAPITAL_REQUIRED',
+  MAX_SAVINGS_RATE_DAILY: 'MAX_SAVINGS_RATE_DAILY',
+  MAX_SAVINGS_RATE_MONTHLY: 'MAX_SAVINGS_RATE_MONTHLY',
+};
 
 class RegistrationSchema extends Realm.Object {}
 RegistrationSchema = {
@@ -172,7 +186,7 @@ let realm = new Realm({
     PropertyRecommendationSchema,
     PensionRecommendationSchema,
   ],
-  schemaVersion: 7,
+  schemaVersion: 8,
 });
 
 // Add a Risk Profile Answers using parameters
@@ -384,32 +398,26 @@ let updatePensionRecommendationData = (key, value) => {
   });
 };
 
-let deletePensionData = (userId) => {
+let deletePensionData = userId => {
   realm.write(() => {
     const pensionData = realm.objects(PENSION_RECOMMENDATION_SCHEMA);
-    const filteredData = pensionData.filtered(
-      "userId == '" + userId + "'",
-    );
+    const filteredData = pensionData.filtered("userId == '" + userId + "'");
     realm.delete(filteredData);
   });
 };
 
-let deletePropertyData = (userId) => {
+let deletePropertyData = userId => {
   realm.write(() => {
     const propertyData = realm.objects(PROPERTY_RECOMMENDATION_SCHEMA);
-    const filteredData = propertyData.filtered(
-      "userId == '" + userId + "'",
-    );
+    const filteredData = propertyData.filtered("userId == '" + userId + "'");
     realm.delete(filteredData);
   });
 };
 
-let deleteSafeData = (userId) => {
+let deleteSafeData = userId => {
   realm.write(() => {
     const safeData = realm.objects(SAFE_RECOMMENDATION_SCHEMA);
-    const filteredData = safeData.filtered(
-      "userId == '" + userId + "'",
-    );
+    const filteredData = safeData.filtered("userId == '" + userId + "'");
     realm.delete(filteredData);
   });
 };
