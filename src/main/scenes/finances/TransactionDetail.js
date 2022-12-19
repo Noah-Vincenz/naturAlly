@@ -31,8 +31,8 @@ export default function TransactionDetail({route, navigation}) {
   console.log('transaction', transaction);
 
   return (
-    <ScrollView>
-      <View style={{marginVertical: hp('4%'), marginHorizontal: wp('2%')}}>
+    <ScrollView testID='@TransactionDetailScreen'>
+      <View testID='@Container' style={{marginVertical: hp('4%'), marginHorizontal: wp('2%')}}>
         <Text style={[styles.labelText, {}]}>{'Sender'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
           {transaction.transactionName}
@@ -59,7 +59,7 @@ export default function TransactionDetail({route, navigation}) {
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
           {transaction.category ? transaction.category : '---' }
         </Text>
-        <View style={styles.separator} />
+        <View style={styles.separator} testID='@Separator'/>
 
         <Text style={styles.labelText}>{'Date posted'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>

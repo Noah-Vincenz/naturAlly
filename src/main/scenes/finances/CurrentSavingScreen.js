@@ -26,7 +26,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import {getImageSourcePath} from '../../util/AccountUtils';
 import {formatAmount} from '../../util/HelperFunctions';
-import { saveFromAccountData } from '../../state/finance/action-creator';
+import {saveFromAccountData} from '../../state/finance/action-creator';
 
 export default function CurrentSavingScreen({navigation}) {
   const data = [
@@ -131,6 +131,7 @@ export default function CurrentSavingScreen({navigation}) {
   const ListFooterComponent = () => {
     return (
       <TouchableOpacity
+        testID="@Button"
         style={[styles.buttonView, styles.footerMargin]}
         onPress={() => navigation.navigate('Add Account')}>
         <Text style={styles.label}>{t('Finances.addBTN')}</Text>
@@ -139,7 +140,7 @@ export default function CurrentSavingScreen({navigation}) {
   };
 
   return (
-    <View>
+    <View testID="@CurrentSavingScreen">
       <FlatList
         data={data}
         renderItem={renderItem}

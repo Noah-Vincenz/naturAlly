@@ -99,7 +99,7 @@ export default function InvestmentDetails({route}) {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   return (
-    <ScrollView style={{flexGrow: 1}}>
+    <ScrollView style={{flexGrow: 1}} testID='@InvestmentDetailScreen'>
       <View style={[styles.block, styles.alignment]}>
         <View style={{flexDirection: 'row', flex: 1}}>
           <View style={{flex: 0.25, alignItems: 'center'}}>
@@ -132,6 +132,7 @@ export default function InvestmentDetails({route}) {
             </Text>
             {assetInvestmentData.isProfit ? (
               <Icon
+                testID='@Image'
                 name="ios-arrow-up-outline"
                 color={GREEN_SUCCESS}
                 size={18}
@@ -143,7 +144,7 @@ export default function InvestmentDetails({route}) {
         </View>
       </View>
 
-      <View style={{marginHorizontal: wp('3%')}}>
+      <View style={{marginHorizontal: wp('3%')}} testID='@LineChart'>
         <LineChart
           data={chartData}
           transparent
@@ -238,7 +239,7 @@ export default function InvestmentDetails({route}) {
           <Text style={styles.smallLabel}>{'Market cap'}</Text>
           <Text style={[styles.smallLabel]}>{'459 billion €'}</Text>
         </View>
-        <View style={{borderBottomWidth: 1, borderColor: GRAY_BLACK}} />
+        <View style={{borderBottomWidth: 1, borderColor: GRAY_BLACK}} testID='@BottomView'/>
         <View style={styles.rowContainer}>
           <Text style={styles.smallLabel}>{'Volume'}</Text>
           <Text style={[styles.smallLabel]}>{'24 billion €'}</Text>
