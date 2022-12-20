@@ -1,5 +1,6 @@
 import '@testing-library/jest-native/extend-expect';
 import 'react-native-gesture-handler/jestSetup';
+import '../../src/main/scenes/goals/util/GoalsCalculationUtil'
 import axios from 'axios';
 import {baseurl} from '../../src/main/config/authConfig';
 import {
@@ -10,10 +11,11 @@ import {
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import {SafeRecommendation} from '../../src/main/scenes/goals/safeOverview/SafeRecommendation';
+import {SafeRecommendation} from '../../src/main/scenes/goals/safeOverview/SafeRecommendation/index';
 
 const getTestData = () => {
   const mock = jest.fn();
+  
   return ({getByText, getByTestId} = render(
     <Provider store={store}>
       <SafeRecommendation />
@@ -33,21 +35,27 @@ describe('Test Safe Recommendation Screen', () => {
     expect(foundScreen).toBeTruthy();
   });
 
-  //   it('test goal date text', () => {
-  //     const testId = getTestData();
-  //     const text = testId.getByText('Goals.Status.goalEnum.goalDate');
-  //     expect(text).toBeTruthy();
-  //   });
+    it('test goal date text', () => {
+      const testId = getTestData();
+      const text = testId.getByText('Goals.Status.goalEnum.goalDate');
+      expect(text).toBeTruthy();
+    });
 
-  //   it('test icon name', () => {
-  //     const testId = getTestData();
-  //     const element = testId.getByTestId('@DateIcon');
-  //     expect(element).toHaveProp('name', 'chevron-down');
-  //   });
+    it('test days until goal text', () => {
+      const testId = getTestData();
+      const text = testId.getByText('Goals.Status.goalEnum.daysUntilGoal');
+      expect(text).toBeTruthy();
+    });
 
-  //   it('test Days Until Goal should visible', () => {
-  //     const testId = getTestData();
-  //     const element = testId.getByTestId('@DaysUntilGoal');
-  //     expect(element).toBeVisible();
-  //   });
+    it('test Days Until Goal should visible', () => {
+      const testId = getTestData();
+      const element = testId.getByTestId('@DaysUntilGoal');
+      expect(element).toBeVisible();
+    });
+
+    it('test daily saving rate should visible', () => {
+      const testId = getTestData();
+      const element = testId.getByTestId('@DailySavingRate');
+      expect(element).toBeVisible();
+    });
 });

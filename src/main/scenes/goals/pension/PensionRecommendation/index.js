@@ -104,47 +104,46 @@ export function PensionRecommendation({route, navigation}) {
 
   useEffect(() => {
     const pension = getAllPensionRecommendationData();
-    const pensionRecommendationsFromStorage = pension[0];
-    console.log(
-      'pensionRecommendationsFromStorage--->',
-      pensionRecommendationsFromStorage,
-    );
-    // need to use moment to avoid timezone issues
-    const goalDateFromStorage =
-      pensionRecommendationsFromStorage[goalEnum.GOAL_DATE];
-    const daysUntilGoalFromStorage =
-      pensionRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
-    const goalAmountFromStorage =
-      pensionRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
-    const capitalRequiredFromStorage =
-      pensionRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED]; // TODO: to be renamed; also in GoalCalculationUtil
-    const savingsRateDailyFromStorage =
-      pensionRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
-    const savingsRateMonthlyFromStorage =
-      pensionRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
-    setMaxDaysUntilGoal(
-      pensionRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
-    );
-    setMaxGoalAmount(
-      pensionRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
-    );
-    setMaxCapitalRequired(
-      pensionRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED],
-    );
-    setMaxSavingsRateDaily(
-      pensionRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
-    );
-    setMaxSavingsRateMonthly(
-      pensionRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
-    );
-    // set state values
-    setGoalDate(goalDateFromStorage);
-    setDaysUntilGoal(daysUntilGoalFromStorage);
-    setGoalAmount(goalAmountFromStorage);
-    setCapitalRequired(capitalRequiredFromStorage);
-    setSavingsRateDaily(savingsRateDailyFromStorage);
-    setSavingsRateMonthly(savingsRateMonthlyFromStorage);
-    setLoading(false);
+    if (pension && pension.length > 0) {
+      const pensionRecommendationsFromStorage = pension[0];
+      // need to use moment to avoid timezone issues
+      const goalDateFromStorage =
+        pensionRecommendationsFromStorage[goalEnum.GOAL_DATE];
+      const daysUntilGoalFromStorage =
+        pensionRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
+      const goalAmountFromStorage =
+        pensionRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
+      const capitalRequiredFromStorage =
+        pensionRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED]; // TODO: to be renamed; also in GoalCalculationUtil
+      const savingsRateDailyFromStorage =
+        pensionRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
+      const savingsRateMonthlyFromStorage =
+        pensionRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
+      setMaxDaysUntilGoal(
+        pensionRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
+      );
+      setMaxGoalAmount(
+        pensionRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
+      );
+      setMaxCapitalRequired(
+        pensionRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED],
+      );
+      setMaxSavingsRateDaily(
+        pensionRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
+      );
+      setMaxSavingsRateMonthly(
+        pensionRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
+      );
+      // set state values
+      setGoalDate(goalDateFromStorage);
+      setDaysUntilGoal(daysUntilGoalFromStorage);
+      setGoalAmount(goalAmountFromStorage);
+      setCapitalRequired(capitalRequiredFromStorage);
+      setSavingsRateDaily(savingsRateDailyFromStorage);
+      setSavingsRateMonthly(savingsRateMonthlyFromStorage);
+      setLoading(false);
+    }
+
     //   },
     // );
   }, []);
@@ -159,6 +158,7 @@ export function PensionRecommendation({route, navigation}) {
 
   return (
     <ScrollView
+      testID="@ScrollView"
       contentContainerStyle={{flexGrow: 1}}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
@@ -211,6 +211,7 @@ export function PensionRecommendation({route, navigation}) {
           ) : null}
         </View>
         <TouchableOpacity
+          testID="@DaysUntilGoal"
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {
@@ -248,6 +249,7 @@ export function PensionRecommendation({route, navigation}) {
         </TouchableOpacity>
 
         <TouchableOpacity
+          testID="@DailySavingRate"
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {

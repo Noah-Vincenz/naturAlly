@@ -43,28 +43,27 @@ describe('Test Property Screen', () => {
     expect(foundScreen).toBeTruthy();
   });
 
-  //   it('test liquid asset title text', () => {
-  //     const testId = getTestData();
-  //     const text = testId.getByText('Goals.GoalScreen.liquidAsset');
-  //     expect(text).toBeTruthy();
-  //   });
+  it('test goal date text', () => {
+    const testId = getTestData();
+    const text = testId.getByText('Goals.Status.goalEnum.goalDate');
+    expect(text).toBeTruthy();
+  });
 
-  //   it('test flatlist data', () => {
-  //     const testId = getTestData();
-  //     const element = testId.getByTestId('@ListId').children[0];
-  //     expect(element).toHaveProp('data', [0]);
-  //   });
+  it('test days until goal text', () => {
+    const testId = getTestData();
+    const text = testId.getByText('Goals.Status.goalEnum.daysUntilGoal');
+    expect(text).toBeTruthy();
+  });
 
-  //   it('test amount data include ","', () => {
-  //     const testId = getTestData();
-  //     const element = testId.getByTestId('@InputAmount');
-  //     console.log('first', element.props.value);
-  //     expect(element.props.value).toMatch(/,/);
-  //   });
+  it('test Days Until Goal should visible', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@DaysUntilGoal');
+    expect(element).toBeVisible();
+  });
 
-  //   it('test alert ChangesModal should visible', () => {
-  //     const testId = getTestData();
-  //     const element = testId.getByTestId('@Container').children[0];
-  //     expect(element).toBeVisible();
-  //   });
+  it('test daily saving rate should visible', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@DailySavingRate');
+    expect(element).toBeVisible();
+  });
 });
