@@ -16,10 +16,10 @@ on:
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   # This workflow contains a single job called "build"
-  build-and-test:
+  build:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
-    name: Build and Test
+
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
@@ -32,22 +32,48 @@ jobs:
         run: yarn install
       - name: Print Installation Finished
         run: echo 'Successfully installed node dependencies'
-      # TODO: to be re-enabled once tests are fixed
-      # - name: Run Tests
-      #   run: yarn test
+      - name: Run Tests
+        run: |
+          yarn test AccountInformationScreen.test.js
+          yarn test AddAccount.test.js
+          yarn test Button.test.js
+          yarn test Channel.test.js
+          yarn test ColorSelection.test.js
+          yarn test CompleteProfileQueAnsScreen.test.js
+          yarn test CompleteRiskProfilingScreen.test.js
+          yarn test CurrentSavingScreen.test.js
+          yarn test faceIdTouchId.test.js
+          yarn test FinanceLoadingScreen.test.js
+          yarn test ForgotPasswordScreen.test.js
+          yarn test Goals.test.js
+          yarn test GoalsLoadingScreen.test.js
+          yarn test HomeScreen.test.js
+          yarn test HomeWelcome.test.js
+          yarn test ImpactLoadingScreen.test.js
+          yarn test ImpactProfileScreen.test.js
+          yarn test ImpactScreen.test.js
+          yarn test Inputfield.test.js
+          yarn test InvestmentDetails.test.js
+          yarn test InvestmentScreen.test.js
+          yarn test MakePayment.test.js
+          yarn test MyFamily.test.js
+          yarn test OptimiseProfileScreen.test.js
+          yarn test OtherStatusAssets.test.js
+          yarn test PensionRecommendation.test.js
+          yarn test ProfileScreen.test.js
+          yarn test PropertyRecommendation.test.js
+          yarn test RiskLoadingScreen.test.js
+          yarn test RiskProfilingOutcomeScreen.test.js
+          yarn test RiskProfilingScreen.test.js
+          yarn test RiskScreen.test.js
+          yarn test SafeRecommendation.test.js
+          yarn test SelectRecipient.test.js
+          yarn test SignIn.test.js
+          yarn test Signup.test.js
+          yarn test SrriStatus.test.js
+          yarn test TransactionDetail.test.js
+          yarn test VerificationCode.test.js
       - name: Print End
         run: |
           echo Tests were succesfully run
           echo Pipeline finished
-
-#  security-scan:
-#    runs-on: ubuntu-latest
-#    name: NodeJS Security Scan
-#    steps:
-#      - name: Checkout the code
-#        uses: actions/checkout@v2
-#      - name: nodejsscan scan
-#        id: njsscan
-#        uses: ajinabraham/njsscan-action@master
-#        with:
-#          args: '.'
