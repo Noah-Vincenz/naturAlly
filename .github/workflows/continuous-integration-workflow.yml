@@ -59,7 +59,7 @@ jobs:
           yarn test MakePayment.test.js
           yarn test MyFamily.test.js
           yarn test OptimiseProfileScreen.test.js
-#          yarn test OtherStatusAssets.test.js
+          yarn test OtherStatusAssets.test.js
           yarn test PensionRecommendation.test.js
           yarn test ProfileScreen.test.js
           yarn test PropertyRecommendation.test.js
@@ -71,7 +71,7 @@ jobs:
           yarn test SelectRecipient.test.js
           yarn test SignIn.test.js
           yarn test Signup.test.js
-#          yarn test SrriStatus.test.js
+          yarn test SrriStatus.test.js
           yarn test TransactionDetail.test.js
           yarn test VerificationCode.test.js
       - name: Print End
