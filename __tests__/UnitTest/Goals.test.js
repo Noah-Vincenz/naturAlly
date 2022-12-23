@@ -59,7 +59,6 @@ describe('Test Goals home Screen', () => {
   it('test amount data include ","', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@InputAmount');
-    console.log('first', element.props.value);
     expect(element.props.value).toMatch(/,/);
   });
 

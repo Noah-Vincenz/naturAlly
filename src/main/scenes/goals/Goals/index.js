@@ -28,6 +28,7 @@ import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {goalEnum} from '../util/GoalsCalculationUtil';
 import {formatAmount} from 'src/util/HelperFunctions';
+import {useFocusEffect} from '@react-navigation/native';
 
 const resetForDemo = () => {
   // for resetting for demo purpose
@@ -277,13 +278,18 @@ export function Goals({navigation}) {
     dispatch({type: 'UNLOAD_RECOMMENDATIONS'}); // sets loading to false and sets states
   };
 
-  useEffect(() => {
-    // to run whenever screen is loading
-    const unsubscribe = navigation.addListener('focus', () => {
+  useFocusEffect(
+    React.useCallback(() => {
       loadRecommendations();
-    });
-    return unsubscribe;
-  }, [navigation]);
+    }, []),
+  );
+  // useEffect(() => {
+  //   // to run whenever screen is loading
+  //   const unsubscribe = navigation.addListener('focus', () => {
+  //     loadRecommendations();
+  //   });
+  //   return unsubscribe;
+  // }, [navigation]);
 
   const renderActiveGoals = ({item, index}) => {
     return (
@@ -382,7 +388,7 @@ export function Goals({navigation}) {
             </View>
             <View style={styles.underLine}>
               <TextInput
-              testID='@InputAmount'
+                testID="@InputAmount"
                 style={[styles.labelText, styles.marsTextColor]}
                 value={`${formatAmount(15000)}\u20AC`}
               />
@@ -632,7 +638,7 @@ export function Goals({navigation}) {
   };
   return (
     <View
-      testID='@Goals'
+      testID="@Goals"
       style={{flexGrow: 1}}
       // keyboardShouldPersistTaps="handled"
       // refreshControl={
@@ -854,9 +860,9 @@ export function Goals({navigation}) {
           )}
         </View>
       ) : (
-        <View style={styles.mainContainer} testID='@Container'>
+        <View style={styles.mainContainer} testID="@Container">
           {state.additionalGoals != null && (
-            <View style={styles.bottomZieleView} testID='@ListId'>
+            <View style={styles.bottomZieleView} testID="@ListId">
               <FlatList
                 data={[0]}
                 extraData={state.additionalGoals}
