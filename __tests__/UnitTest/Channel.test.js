@@ -29,6 +29,17 @@ jest.mock('@react-navigation/native', () => ({
 
 jest.mock('react-native-dynamic-search-bar', () => jest.fn());
 
+jest.mock('react-i18next', () => ({
+  useTranslation: () => {
+    return {
+      t: str => str,
+      i18n: {
+        changeLanguage: () => new Promise(() => {}),
+      },
+    };
+  },
+}));
+
 describe('Test Channel Screen', () => {
   it('test screen Component', () => {
     const testIdName = '@ChannelScreen';

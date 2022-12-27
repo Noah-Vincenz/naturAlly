@@ -25,6 +25,17 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
+jest.mock('react-i18next', () => ({
+  useTranslation: () => {
+    return {
+      t: str => str,
+      i18n: {
+        changeLanguage: () => new Promise(() => {}),
+      },
+    };
+  },
+}));
+
 describe("Test Risk Profile screen's APIs", () => {
   test('retrieve Risk Profile Data Api Call', () => {
     let config = {

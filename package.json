@@ -6,9 +6,11 @@
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
-    "test": "jest --runInBand --detectOpenHandles --forceExit",
+    "test": "jest",
     "lint": "eslint .",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package",
+    "android_build": "cd android && ./gradlew app:assembleRelease",
+    "testCoverage": "yarn jest --coverage"
   },
   "dependencies": {
     "@freakycoder/react-native-bounceable": "^0.2.2",
@@ -98,13 +100,13 @@
       "./app/utils/vendor"
     ],
     "moduleNameMapper": {
-      "^.+\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__tests__/__mocks__/fileMock.js",
-      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__tests__/__mocks__/assetsTransformer.js",
+      "^.+\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__mocks__/fileMock.js",
+      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__mocks__/assetsTransformer.js",
       "\\.(css|less)$": "<rootDir>/__tests__/__mocks__/assetsTransformer.js"
     },
     "coverageThreshold": {
       "global": {
-        "statements": 80
+        "statements": 50
       }
     },
     "transformIgnorePatterns": [
@@ -115,6 +117,8 @@
     },
     "setupFiles": [
       "./jestSetupFile.js"
-    ]
+    ],
+    "collectCoverage": true,
+    "coverageReporters": ["json", "html"]
   }
 }

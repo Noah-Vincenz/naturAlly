@@ -17,6 +17,17 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
+jest.mock('react-i18next', () => ({
+  useTranslation: () => {
+    return {
+      t: str => str,
+      i18n: {
+        changeLanguage: () => new Promise(() => {}),
+      },
+    };
+  },
+}));
+
 jest.mock('react-native-otp-inputs', () => 'OtpInputs');
 
 describe("Test Verification Code Screen's API", () => {

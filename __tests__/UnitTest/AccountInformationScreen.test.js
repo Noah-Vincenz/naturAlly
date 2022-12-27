@@ -11,7 +11,7 @@ import {
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import { AccountInformationScreen } from '../../src/main/scenes/finances/AccountInformationScreen';
+import {AccountInformationScreen} from '../../src/main/scenes/finances/AccountInformationScreen';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -21,13 +21,24 @@ const getTestData = () => {
   };
   return ({getByText, getByTestId} = render(
     <Provider store={store}>
-      <AccountInformationScreen {...mockedParams}/>
+      <AccountInformationScreen {...mockedParams} />
     </Provider>,
   ));
 };
 
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
+}));
+
+jest.mock('react-i18next', () => ({
+  useTranslation: () => {
+    return {
+      t: str => str,
+      i18n: {
+        changeLanguage: () => new Promise(() => {}),
+      },
+    };
+  },
 }));
 
 describe('Test Account Information Screen', () => {
@@ -41,7 +52,7 @@ describe('Test Account Information Screen', () => {
   it('test container style', () => {
     const testId = getTestData();
     const text = testId.getByTestId('@AccountInfo');
-    expect(text).toHaveStyle({flex:0.8});
+    expect(text).toHaveStyle({flex: 0.8});
   });
 
   it('test IBAN text', () => {
@@ -73,7 +84,7 @@ describe('Test Account Information Screen', () => {
 
   it('test Popover View should be visible', () => {
     const testId = getTestData();
-    const element = testId.queryByTestId('@Popover')
-    waitFor(() => expect(element).toBeVisible())
+    const element = testId.queryByTestId('@Popover');
+    waitFor(() => expect(element).toBeVisible());
   });
 });
