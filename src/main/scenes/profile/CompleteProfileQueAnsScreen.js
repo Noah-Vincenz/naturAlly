@@ -185,7 +185,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   }
 
   const updateMultipleOptionsState = (list, item, index) => {
-    console.log(item, list[index], index);
     let updatedState = list[index].map(it =>
       it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
@@ -253,7 +252,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
   const setFlatListOfQuestions = item => {
     if (item === 4) {
-      console.log(item);
       return question4Array.map(subItem => (
         <View key={generateKey(`mmView${item}${subItem}`)}>
           <Text style={styles.questionTextStyle}>
@@ -270,7 +268,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
                   <RadioButtonWithTextNew
                     onPress={() => {
-                      console.log(`${item}${subItem}${index}`);
                       onMultipleListRadioBtnClick(
                         optionItem,
                         questionFourOptionsList,
@@ -342,7 +339,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   };
 
   const renderItem = ({item}) => {
-    console.log('@@@RenderCalls', item);
     return (
       <ScrollView key={`${item}`}>
         <View

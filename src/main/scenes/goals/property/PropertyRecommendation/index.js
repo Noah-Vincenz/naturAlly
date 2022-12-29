@@ -206,7 +206,6 @@ export function PropertyRecommendation({route, navigation}) {
               is24Hour={true}
               display="spinner"
               onChange={(event, selectedDate) => {
-                console.log('selectedDate', selectedDate);
                 if (changeAlertAlreadyDisplayed) {
                   updatePropertyRecommendationData(
                     goalEnum.GOAL_DATE,
@@ -214,7 +213,6 @@ export function PropertyRecommendation({route, navigation}) {
                   );
                   onDateChange(event, selectedDate);
                 } else {
-                  console.log('=========ELSE============');
                   setDateChangeEventParam(event);
                   setDateChangeSelectedDateParam(selectedDate);
                   setEditingRecommendationAlertEnabled(true);
@@ -224,7 +222,7 @@ export function PropertyRecommendation({route, navigation}) {
           ) : null}
         </View>
         <TouchableOpacity
-          testID='@DaysUntilGoal'
+          testID="@DaysUntilGoal"
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {
@@ -261,7 +259,7 @@ export function PropertyRecommendation({route, navigation}) {
           />
         </TouchableOpacity>
         <TouchableOpacity
-          testID='@DailySavingRate'
+          testID="@DailySavingRate"
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {

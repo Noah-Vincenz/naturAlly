@@ -7,6 +7,7 @@ import {
   render,
   screen,
   toHaveProp,
+  waitFor,
 } from '@testing-library/react-native';
 import {Provider, useSelector} from 'react-redux';
 import {store} from '../../src/main/store';
@@ -30,6 +31,8 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
     return {
@@ -46,7 +49,7 @@ describe('Test Home welcome Screen', () => {
     const testIdName = '@HomeWelcome';
     const testId = getTestData();
     const foundScreen = testId.getByTestId(testIdName);
-    expect(foundScreen).toBeTruthy();
+    waitFor(() => expect(foundScreen).toBeTruthy());
   });
 
   it('test sun heading text', () => {

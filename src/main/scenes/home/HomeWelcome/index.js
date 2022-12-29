@@ -39,9 +39,7 @@ export function HomeWelcome({navigation}) {
           ...data,
           isSunModalVisible: true,
         };
-        setAsyncStorage('User_data', setData).then(data => {
-          console.log('data', data);
-        });
+        setAsyncStorage('User_data', setData);
       }
     });
 

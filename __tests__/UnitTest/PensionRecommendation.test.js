@@ -11,6 +11,7 @@ import {
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {PensionRecommendation} from '../../src/main/scenes/goals/pension/PensionRecommendation';
+import realm from '../../src/main/database/DatabaseConfig';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -45,6 +46,10 @@ jest.mock('react-i18next', () => ({
     };
   },
 }));
+
+afterAll(() => {
+  realm.close();
+});
 
 describe('Test Pension Recomm. Screen', () => {
   it('test screen Component', () => {

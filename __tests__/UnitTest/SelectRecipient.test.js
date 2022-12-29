@@ -54,7 +54,6 @@ describe('Test Select Recipient Screen', () => {
   it('uses correct icon src', () => {
     const testId = getTestData();
     const element = testId.findAllByTestId('@Icon');
-    console.log('element', element);
     waitFor(() => expect(element).toHaveProp('name', 'keyboard-arrow-right'));
   });
 

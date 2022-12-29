@@ -48,9 +48,7 @@ export function FinanceLoadingScreen({navigation}) {
           ...data,
           isFinanceModalVisible: true,
         };
-        setAsyncStorage('User_data', setData).then(data => {
-          console.log('data', data);
-        });
+        setAsyncStorage('User_data', setData);
       }
     });
   }, []);

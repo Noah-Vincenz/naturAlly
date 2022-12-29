@@ -1,5 +1,12 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {StyleSheet, Text, View, TouchableOpacity, Image, Platform} from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  Image,
+  Platform,
+} from 'react-native';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,
@@ -37,12 +44,10 @@ export function ForgotPasswordScreen({navigation}) {
         type: 'customToast',
         text1: 'Use a valid Email',
       });
-      console.log('Your email address is not valid');
       setEmailValid(false);
       setEmail(mail);
       return false;
     } else {
-      console.log('sdss');
       setEmailValid(true);
       setEmail(mail);
       otpCallFunc();
@@ -56,7 +61,6 @@ export function ForgotPasswordScreen({navigation}) {
       forgotPassword(params, result => {
         if (result) {
           setTimeout(() => {
-            console.log('forgot--OTP--->', result.data && result.data.otpCode);
             Toast.show({
               type: 'customToast',
               text1: result && result.message,
@@ -108,7 +112,7 @@ export function ForgotPasswordScreen({navigation}) {
         <View style={styles.formContainer}>
           <View>
             <Inputfield
-              testID='@Input'
+              testID="@Input"
               style={styles.inputStyle}
               value={email}
               onChangeText={val => setEmail(val)}

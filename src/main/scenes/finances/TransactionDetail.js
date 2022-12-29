@@ -26,13 +26,13 @@ export default function TransactionDetail({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
-  console.log('route', route);
   const {transaction} = route.params;
-  console.log('transaction', transaction);
 
   return (
-    <ScrollView testID='@TransactionDetailScreen'>
-      <View testID='@Container' style={{marginVertical: hp('4%'), marginHorizontal: wp('2%')}}>
+    <ScrollView testID="@TransactionDetailScreen">
+      <View
+        testID="@Container"
+        style={{marginVertical: hp('4%'), marginHorizontal: wp('2%')}}>
         <Text style={[styles.labelText, {}]}>{'Sender'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
           {transaction.transactionName}
@@ -43,7 +43,10 @@ export default function TransactionDetail({route, navigation}) {
         <Text
           style={[
             styles.label,
-            {marginVertical: hp('1%'), color: transaction.isProfit ? GREEN_SUCCESS : RED_ERROR},
+            {
+              marginVertical: hp('1%'),
+              color: transaction.isProfit ? GREEN_SUCCESS : RED_ERROR,
+            },
           ]}>
           {transaction.profitValue}
         </Text>
@@ -57,9 +60,9 @@ export default function TransactionDetail({route, navigation}) {
 
         <Text style={styles.labelText}>{'Category'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.category ? transaction.category : '---' }
+          {transaction.category ? transaction.category : '---'}
         </Text>
-        <View style={styles.separator} testID='@Separator'/>
+        <View style={styles.separator} testID="@Separator" />
 
         <Text style={styles.labelText}>{'Date posted'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>

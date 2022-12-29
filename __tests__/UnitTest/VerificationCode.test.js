@@ -12,6 +12,8 @@ import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {emailRegex, phoneNoRegex} from '../../src/main/util/constants';
 import {VerificationCode} from '../../src/main/scenes/VerificationCode';
+import {getAppToken} from '../../src/main/util/appToken';
+import {I18nManager, Platform} from 'react-native';
 
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
@@ -31,11 +33,14 @@ jest.mock('react-i18next', () => ({
 jest.mock('react-native-otp-inputs', () => 'OtpInputs');
 
 describe("Test Verification Code Screen's API", () => {
-  test('Otp Verification Api Call', () => {
-    let config = {
-      headers: {
-        'Content-Type': 'application/json',
-      },
+  test('Otp Verification Api Call', async () => {
+    const token = await getAppToken();
+    const isRTL = I18nManager.isRTL;
+    const headers = {
+      'Content-Type': 'application/json',
+      language: isRTL ? 'de' : 'en',
+      platform: Platform.OS,
+      Authorization: token,
     };
 
     let bodyParameters = {
@@ -44,8 +49,8 @@ describe("Test Verification Code Screen's API", () => {
     };
 
     axios
-      .post(`${baseurl}api/otpVerification`, config, bodyParameters)
-      .then(response => expect(response.status).toBe(200))
+      .post(`${baseurl}api/otpVerification`, bodyParameters, headers)
+      .then(response => expect(response.status).toBe(/20[0|1]/g))
       .catch(error => expect(error.status).toBe(401));
   });
 });

@@ -11,6 +11,7 @@ import {
 import {Provider, useSelector} from 'react-redux';
 import {store} from '../../src/main/store';
 import {ProfileScreen} from '../../src/main/scenes/profile/ProfileScreen';
+import realm from '../../src/main/database/DatabaseConfig';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -35,6 +36,10 @@ jest.mock('react-i18next', () => ({
     };
   },
 }));
+
+afterAll(() => {
+  realm.close();
+});
 
 describe('Test profile Screen', () => {
   it('test screen Component', () => {

@@ -221,7 +221,6 @@ export function Goals({navigation}) {
   };
 
   const loadRecommendations = () => {
-    console.log('loading Recommendations');
     getAsyncStorage('srriRecommendations').then(
       srriRecommendationsFromStorage => {
         setSrriRecommendations(srriRecommendationsFromStorage);
@@ -239,7 +238,6 @@ export function Goals({navigation}) {
                     getAsyncStorage('additionalGoals').then(
                       additionalGoalsFromStorage => {
                         getAsyncStorage('User_data').then(userData => {
-                          console.log('userData===______', userData);
                           setUserData(userData);
                           console.debug('additionalGoalsFromStorage');
                           let additionalGoalsParsed = JSON.parse(
@@ -273,7 +271,6 @@ export function Goals({navigation}) {
   };
 
   const unloadRecommendations = () => {
-    console.log('unloading Recommendations');
     // resetForDemo(); // to be removed
     dispatch({type: 'UNLOAD_RECOMMENDATIONS'}); // sets loading to false and sets states
   };
@@ -497,7 +494,6 @@ export function Goals({navigation}) {
         </View>
       );
     } else {
-      // console.log('item', item);
       if (item.loginEmail == userData.email) {
         return (
           <TouchableOpacity

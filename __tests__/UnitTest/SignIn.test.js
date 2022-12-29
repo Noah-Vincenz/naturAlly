@@ -12,24 +12,35 @@ import {
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {emailRegex} from '../../src/main/util/constants';
-// import {toHaveProp} from '@testing-library/jest-native';
+import {getAppToken} from '../../src/main/util/appToken';
+import {I18nManager, Platform} from 'react-native';
+import realm from '../../src/main/database/DatabaseConfig';
+
+afterAll(() => {
+  realm.close();
+});
 
 describe("Test SignIn screen's APIs", () => {
-  test('login Api Call', () => {
-    let config = {
-      headers: {
-        'Content-Type': 'application/json',
-      },
+  test('login Api Call', async () => {
+    const token = await getAppToken();
+    const isRTL = I18nManager.isRTL;
+    const headers = {
+      'Content-Type': 'application/json',
+      language: isRTL ? 'de' : 'en',
+      platform: Platform.OS,
+      Authorization: token,
     };
 
     let bodyParameters = {
       email: 'a@a.com',
-      password: 'A@a.com',
+      password: 'A@a.com12',
     };
 
     axios
-      .post(`${baseurl}api/login`, config, bodyParameters)
-      .then(response => expect(response.status).toBe(200))
+      .post(`${baseurl}login`, bodyParameters, headers)
+      .then(response => {
+        expect(response.status).toBe(/20[0|1]/g);
+      })
       .catch(error => expect(error.status).toBe(401));
   });
 });
@@ -46,6 +57,8 @@ const getTestData = () => {
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
+
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
@@ -67,19 +80,12 @@ describe('Test SignIn Screen', () => {
   });
 
   it('uses correct image src', () => {
-    // const {getByTestId} = await render(
-    //   <Provider store={store}>
-    //     <SignIn />
-    //   </Provider>,
-    // );
     const testId = getTestData();
     const element = testId.getByTestId('@ImageLogin');
     expect(element).toHaveProp(
       'source',
       require('resources/img/naturAlly-logo-dark.png'),
     );
-    // or
-    // expect(image).toHaveAttribute('src', 'resources/img/naturAlly-logo-dark.png');
   });
 
   it('test text Heading Text', () => {

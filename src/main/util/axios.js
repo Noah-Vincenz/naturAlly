@@ -84,8 +84,16 @@ class restapi {
     };
     // headers['encoded-auth-fb-token'] = (await getAppCheckToken()) || '';
     const token = await getAppToken();
-    const discardAPI = ['login', 'register', 'otpVerification', 'resendOtp', 'forgotPassword', 'resetPassword']
-    if (token && !discardAPI.includes(endPoint)) headers['Authorization'] = token;
+    const discardAPI = [
+      'login',
+      'register',
+      'otpVerification',
+      'resendOtp',
+      'forgotPassword',
+      'resetPassword',
+    ];
+    if (token && !discardAPI.includes(endPoint))
+      headers['Authorization'] = token;
 
     if (extraHeaders) {
       headers = {
@@ -101,8 +109,6 @@ class restapi {
     if (options.silentLoading) {
       store.dispatch(silentLoading());
     }
-
-    console.log('==============', method, url, params, headers);
     this.request({
       method,
       url,
@@ -110,20 +116,17 @@ class restapi {
       params,
     })
       .then(response => {
-        console.log('response--in--api-->', response.data);
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
         }
         if (options.success) {
           try {
             const {data, status} = response;
-            // console.log(data);
             options.success(data, status);
           } catch (error) {}
         }
       })
       .catch(async error => {
-        console.log('error--in--api-->', error)
         const message = this.returnMessage(error?.response);
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
@@ -171,8 +174,6 @@ class restapi {
     options: Object,
     extraHeaders: Object,
   ) => {
-    console.log('url', url);
-    console.log('options', options);
     this.fetch({
       method: 'post',
       endPoint: url,

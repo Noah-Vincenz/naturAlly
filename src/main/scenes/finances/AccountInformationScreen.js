@@ -38,7 +38,6 @@ import {
 import Popover, {PopoverMode} from 'react-native-popover-view';
 
 export function AccountInformationScreen({route, navigation}) {
-  console.log('route.params', route);
   const {fromAccount} = route.params;
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -134,7 +133,7 @@ export function AccountInformationScreen({route, navigation}) {
           <View style={styles.rowContainer}>
             <View style={{flex: 0.2, marginHorizontal: 5}}>
               <Image
-                testID='@Image'
+                testID="@Image"
                 source={getImageSourcePath(fromAccount.title)}
                 style={styles.mainContainer}
               />
@@ -164,11 +163,11 @@ export function AccountInformationScreen({route, navigation}) {
           </View>
         </TouchableOpacity>
 
-        <View style={styles.rowLine} testID='@TransactionView'>
+        <View style={styles.rowLine} testID="@TransactionView">
           <Text style={styles.label}>{t('Finances.Transactions')}</Text>
           <View style={styles.rowStyle}>
             <Popover
-              testID='@Popover'
+              testID="@Popover"
               isVisible={toggle}
               popoverStyle={{
                 backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,

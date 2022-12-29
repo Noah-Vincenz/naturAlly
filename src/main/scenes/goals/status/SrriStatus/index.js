@@ -211,7 +211,6 @@ export function SrriStatus({navigation, route}) {
 
   useEffect(() => {
     getAsyncStorage('currentSrriStatus').then(currentSrriStatusFromStorage => {
-      console.log(currentSrriStatusFromStorage);
       if (currentSrriStatusFromStorage != null) {
         setSections(currentSrriStatusFromStorage);
         getAsyncStorage('currentIncome').then(currentIncomeFromStorage => {
@@ -275,7 +274,6 @@ export function SrriStatus({navigation, route}) {
   };
 
   const onDateChange = (date, sectionIndex, itemIndex) => {
-    console.log({sectionIndex, itemIndex, setIndex});
     const formattedDate = moment(date).format('DD/MM/YYYY');
     let sectionsCopy = [...sections];
     // 2. Make a shallow copy of the item you want to mutate
@@ -380,7 +378,6 @@ export function SrriStatus({navigation, route}) {
                         }}
                         labelStyle={styles.selectedDropDownItemText}
                         onSelectItem={newSelectedItemType => {
-                          console.log('changing dropdownpicker item');
                           // 1. Make a shallow copy of the sections
                           let sectionsCopy = [...sections];
                           // 2. Make a shallow copy of the item you want to mutate
@@ -399,26 +396,14 @@ export function SrriStatus({navigation, route}) {
                               itemTitle == t('Goals.Status.personalLoans')) &&
                             itemCopy.value > 0
                           ) {
-                            console.log(
-                              `Item has been updated to be either ${t(
-                                'Goals.Status.creditCard',
-                              )}, ${t('Goals.Status.overdraft')}, or ${t(
-                                'Goals.Status.personalLoans',
-                              )} so we are negating the amount`,
-                            );
                             itemCopy.value = -itemCopy.value;
-                            console.log('Amount is now ' + itemCopy.value);
                           } else if (
                             itemTitle != t('Goals.Status.creditCard') &&
                             itemTitle != t('Goals.Status.overdraft') &&
                             itemTitle != t('Goals.Status.personalLoans') &&
                             itemCopy.value < 0
                           ) {
-                            console.log(
-                              'Item has been updated to be a positive income so we are making the amount positive',
-                            );
                             itemCopy.value = -itemCopy.value;
-                            console.log('Amount is now ' + itemCopy.value);
                           }
                           // 4. Put item back into our array (copy)
                           sectionsCopy[section.index].content[item.index] =
@@ -505,11 +490,7 @@ export function SrriStatus({navigation, route}) {
                                   itemTitle == 'Privatdarlehen') &&
                                 itemCopy.value > 0
                               ) {
-                                console.log(
-                                  'Item has been updated to be either Kreditkarte, Überziehung, or Privatdarlehen so we are negating the amount',
-                                );
                                 itemCopy.value = -itemCopy.value;
-                                console.log('Amount is now ' + itemCopy.value);
                               }
                               // 4. Put item back into our array (copy)
                               sectionsCopy[section.index].content[item.index] =
@@ -622,8 +603,6 @@ export function SrriStatus({navigation, route}) {
                           let sectionsCopy = [...sections];
                           // 2. Make a shallow copy of the content you want to mutate
                           let contentCopy = sectionsCopy[section.index].content;
-                          console.log(item.index);
-                          console.log(sectionsCopy[section.index].content);
                           // 3. Mutate the content
                           // 3.1 remove item
                           let mutatedContent = contentCopy.filter(

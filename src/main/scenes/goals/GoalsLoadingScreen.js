@@ -40,9 +40,6 @@ export function GoalsLoadingScreen({navigation}) {
   useEffect(() => {
     let isVisible = {isGoalModalShown: true};
     getAsyncStorage('User_data').then(data => {
-      // const userData = JSON.parse(data);
-      // userData.isMarsModalVisible = false;
-      console.log('userData', data);
       if (data && data.isMarsModalVisible) {
         setIsModalVisible(false);
       } else {
@@ -51,17 +48,12 @@ export function GoalsLoadingScreen({navigation}) {
           ...data,
           isMarsModalVisible: true,
         };
-        setAsyncStorage('User_data', setData).then(getData => {
-          console.log('getData', getData);
-          // dispatch(updateUser(userTokenFromStorage));
-          // // navigation.navigate("Color Selection")
-          // navigation.navigate('RootNavigator', { screen: 'Main Tabs' })
-        });
+        setAsyncStorage('User_data', setData);
       }
     });
   }, []);
   return (
-    <SafeAreaView testID='@GoalsLoadingScreen'>
+    <SafeAreaView testID="@GoalsLoadingScreen">
       {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
@@ -81,12 +73,12 @@ export function GoalsLoadingScreen({navigation}) {
 
           <View style={styles.mainTopCont}>
             <Image
-              testID='@ImagePrimary'
+              testID="@ImagePrimary"
               source={require('../../resources/img/image_lightpink_bg_border.png')}
               style={styles.mainContainer}
             />
             <ImageBackground
-              testID='@ImageBG'
+              testID="@ImageBG"
               source={require('../../resources/img/square.png')}
               style={styles.mainInnerCon}>
               <View style={styles.textMsgContainer}>
@@ -118,7 +110,7 @@ export function GoalsLoadingScreen({navigation}) {
                 </Text>
 
                 <TouchableOpacity
-                  testID='@Button'
+                  testID="@Button"
                   style={styles.assessButtonViewStyle}
                   onPress={() => {
                     getAsyncStorage('goalStatusComplete').then(val => {

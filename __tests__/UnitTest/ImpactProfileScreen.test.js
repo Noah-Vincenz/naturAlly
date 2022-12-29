@@ -11,6 +11,9 @@ import {
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {ImpactProfileScreen} from '../../src/main/scenes/profile/ImpactProfileScreen';
+import {getAppToken} from '../../src/main/util/appToken';
+import {I18nManager, Platform} from 'react-native';
+import realm from '../../src/main/database/DatabaseConfig';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -28,6 +31,8 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
     return {
@@ -39,25 +44,35 @@ jest.mock('react-i18next', () => ({
   },
 }));
 
+afterAll(() => {
+  realm.close();
+});
+
 describe("Test Impact profile screen's APIs", () => {
-  test('retrieve ESG Profile Data Api Call', () => {
-    let config = {
-      headers: {
-        'Content-Type': 'application/json',
-      },
+  test('retrieve ESG Profile Data Api Call', async () => {
+    const token = await getAppToken();
+    const isRTL = I18nManager.isRTL;
+    const headers = {
+      'Content-Type': 'application/json',
+      language: isRTL ? 'de' : 'en',
+      platform: Platform.OS,
+      Authorization: token,
     };
 
     axios
-      .get(`${baseurl}api/retrieveEsgProfileData`, config)
-      .then(response => expect(response.status).toBe(200))
+      .get(`${baseurl}api/retrieveEsgProfileData`, headers)
+      .then(response => expect(response.status).toBe(/20[0|1]/g))
       .catch(error => expect(error.status).toBe(401));
   });
 
-  test('Impact Profile Update Api Call', () => {
-    let config = {
-      headers: {
-        'Content-Type': 'application/json',
-      },
+  test('Impact Profile Update Api Call', async () => {
+    const token = await getAppToken();
+    const isRTL = I18nManager.isRTL;
+    const headers = {
+      'Content-Type': 'application/json',
+      language: isRTL ? 'de' : 'en',
+      platform: Platform.OS,
+      Authorization: token,
     };
 
     let bodyParameters = {
@@ -68,8 +83,8 @@ describe("Test Impact profile screen's APIs", () => {
     };
 
     axios
-      .post(`${baseurl}api/esgProfileUpdate`, config, bodyParameters)
-      .then(response => expect(response.status).toBe(200))
+      .post(`${baseurl}api/esgProfileUpdate`, bodyParameters, headers)
+      .then(response => expect(response.status).toBe(/20[0|1]/g))
       .catch(error => expect(error.status).toBe(401));
   });
 });

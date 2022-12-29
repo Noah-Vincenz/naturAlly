@@ -90,10 +90,6 @@ export function PensionRecommendation({route, navigation}) {
 
   const onDateChange = (event, selectedDate) => {
     // need to use moment to avoid timezone issues
-    // const newDate = moment(selectedDate || new Date(goalDate)).format(
-    //   'DD MMM YYYY',
-    // );
-    console.log('selectedDate===>', selectedDate);
     if (selectedDate) {
       setGoalDate(selectedDate);
       updatePensionRecommendationData(goalEnum.GOAL_DATE, selectedDate);

@@ -23,7 +23,6 @@ const detector = {
         callback(appLanguage);
       }
     });
-    console.log(appLanguage);
   },
   cacheUserLanguage: function (lng) {},
 };

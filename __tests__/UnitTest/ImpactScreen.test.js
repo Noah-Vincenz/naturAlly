@@ -3,10 +3,10 @@ import 'react-native-gesture-handler/jestSetup';
 import axios from 'axios';
 import {baseurl} from '../../src/main/config/authConfig';
 import {
-  fireEvent,
   render,
   screen,
   toHaveProp,
+  waitFor,
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
@@ -29,6 +29,8 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
     return {
@@ -44,25 +46,25 @@ describe('Test Impact Screen', () => {
   it('test screen Component', () => {
     const testIdName = '@ImpactScreen';
     const testId = getTestData();
-    const foundScreen = testId.getByTestId(testIdName);
-    expect(foundScreen).toBeTruthy();
+    const foundScreen = waitFor(() => testId.getByTestId(testIdName));
+    waitFor(() => expect(foundScreen).toBeTruthy());
   });
 
   it('test sustainability profile text', () => {
     const testId = getTestData();
-    const text = testId.getByText('EarthScreen.sustainabilityProfile');
-    expect(text).toBeTruthy();
+    const text = waitFor(() => testId.getByText('EarthScreen.sustainabilityProfile'));
+    waitFor(() => expect(text).toBeTruthy());
   });
 
   it('test reassess Msg text', () => {
     const testId = getTestData();
-    const text = testId.findAllByText('EarthScreen.reassessMsg');
-    expect(text).toBeTruthy();
+    const text = waitFor(() => testId.findAllByText('EarthScreen.reassessMsg'));
+    waitFor(() => expect(text).toBeTruthy());
   });
 
   it('test Button should visible', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@Button');
-    expect(element).toBeVisible();
+    waitFor(() => expect(element).toBeVisible());
   });
 });

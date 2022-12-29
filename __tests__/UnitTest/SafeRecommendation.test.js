@@ -12,6 +12,7 @@ import {
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {SafeRecommendation} from '../../src/main/scenes/goals/safeOverview/SafeRecommendation/index';
+import realm from '../../src/main/database/DatabaseConfig';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -37,6 +38,10 @@ jest.mock('react-i18next', () => ({
     };
   },
 }));
+
+afterAll(() => {
+  realm.close();
+});
 
 describe('Test Safe Recommendation Screen', () => {
   it('test screen Component', () => {

@@ -33,7 +33,6 @@ export default function SliderComponent({
         <Slider
           value={goalNetIncome}
           onSlidingComplete={sliderValue => {
-            console.log('sliderValue', sliderValue[0]);
             dispatch(getGoalNetIncome(sliderValue[0], result => {}));
             onSlidingComplete(sliderValue);
           }}

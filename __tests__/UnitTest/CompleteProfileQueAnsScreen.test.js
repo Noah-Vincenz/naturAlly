@@ -11,6 +11,7 @@ import {
 import {Provider, useSelector} from 'react-redux';
 import {store} from '../../src/main/store';
 import {CompleteProfileQueAnsScreen} from '../../src/main/scenes/profile/CompleteProfileQueAnsScreen';
+import realm from '../../src/main/database/DatabaseConfig';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -36,6 +37,10 @@ jest.mock('react-i18next', () => ({
     };
   },
 }));
+
+afterAll(() => {
+  realm.close();
+});
 
 describe('Test Complete Profile Q&A Screen', () => {
   it('test screen Component', () => {

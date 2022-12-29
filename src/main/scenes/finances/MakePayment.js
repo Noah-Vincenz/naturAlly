@@ -80,7 +80,6 @@ export default function MakePayment({route, navigation}) {
   }
 
   const onAuthorize = () => {
-    console.log('selectedDate', selectedDate);
     if (!amount) {
       Toast.show({
         type: 'customToast',
@@ -136,7 +135,7 @@ export default function MakePayment({route, navigation}) {
 
   return (
     <ScrollView
-      testID='@MakePaymentScreen'
+      testID="@MakePaymentScreen"
       ref={scrollViewRef}
       contentContainerStyle={styles.container}
       onContentSizeChange={() =>
@@ -157,12 +156,12 @@ export default function MakePayment({route, navigation}) {
           <View style={styles.rowContainer}>
             <View style={{flex: 0.2, marginHorizontal: 5}}>
               <Image
-                testID='@Image'
+                testID="@Image"
                 source={getImageSourcePath(fromAccountInfo.title)}
                 style={styles.mainContainer}
               />
             </View>
-            <View style={{flex: 0.8}} testID='@MakePayment'>
+            <View style={{flex: 0.8}} testID="@MakePayment">
               <Text style={styles.label}>{fromAccountInfo.title}</Text>
               <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
                 {fromAccountInfo.subTitle}
@@ -217,7 +216,7 @@ export default function MakePayment({route, navigation}) {
           ) : null}
         </View>
 
-        <View style={{alignItems: 'center'}} testID='@Input'>
+        <View style={{alignItems: 'center'}} testID="@Input">
           <Inputfield
             style={styles.inputStyle}
             onChangeText={text => setAmount(text.toString())}

@@ -51,9 +51,7 @@ export const HomeScreen = ({navigation}) => {
         dob: moment(data.dateOfBirth).format('L'),
         postCode: data.postCode,
       };
-      setAsyncStorage('User_data', setData).then(data => {
-        console.log('data', data);
-      });
+      setAsyncStorage('User_data', setData);
     });
   };
 

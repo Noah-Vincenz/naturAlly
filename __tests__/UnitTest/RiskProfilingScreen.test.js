@@ -11,6 +11,8 @@ import {
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {RiskProfilingScreen} from '../../src/main/scenes/profile/RiskProfilingScreen';
+import {I18nManager, Platform} from 'react-native';
+import {getAppToken} from '../../src/main/util/appToken';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -25,6 +27,8 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
     return {
@@ -37,11 +41,14 @@ jest.mock('react-i18next', () => ({
 }));
 
 describe("Test Risk Profile screen's APIs", () => {
-  test('retrieve Risk Profile Data Api Call', () => {
-    let config = {
-      headers: {
-        'Content-Type': 'application/json',
-      },
+  test('retrieve Risk Profile Data Api Call', async () => {
+    const token = await getAppToken();
+    const isRTL = I18nManager.isRTL;
+    const headers = {
+      'Content-Type': 'application/json',
+      language: isRTL ? 'de' : 'en',
+      platform: Platform.OS,
+      Authorization: token,
     };
 
     let bodyParameters = {
@@ -49,16 +56,19 @@ describe("Test Risk Profile screen's APIs", () => {
     };
 
     axios
-      .post(`${baseurl}api/retrieveRiskProfileData`, config, bodyParameters)
-      .then(response => expect(response.status).toBe(200))
+      .post(`${baseurl}api/retrieveRiskProfileData`, bodyParameters, headers)
+      .then(response => expect(response.status).toBe(/20[0|1]/g))
       .catch(error => expect(error.status).toBe(401));
   });
 
-  test('Risk Profile Update Api Call', () => {
-    let config = {
-      headers: {
-        'Content-Type': 'application/json',
-      },
+  test('Risk Profile Update Api Call', async () => {
+    const token = await getAppToken();
+    const isRTL = I18nManager.isRTL;
+    const headers = {
+      'Content-Type': 'application/json',
+      language: isRTL ? 'de' : 'en',
+      platform: Platform.OS,
+      Authorization: token,
     };
 
     let bodyParameters = {
@@ -74,8 +84,8 @@ describe("Test Risk Profile screen's APIs", () => {
     };
 
     axios
-      .post(`${baseurl}api/riskProfileUpdate`, config, bodyParameters)
-      .then(response => expect(response.status).toBe(200))
+      .post(`${baseurl}api/riskProfileUpdate`, bodyParameters, headers)
+      .then(response => expect(response.status).toBe(/20[0|1]/g))
       .catch(error => expect(error.status).toBe(401));
   });
 });

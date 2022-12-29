@@ -60,7 +60,6 @@ export function NewPasswordScreen({navigation}) {
             password: password,
           };
           setAsyncStorage('User_data', setData).then(data => {
-            console.log('qwert', data);
             dispatch(restoreUsertoken(setData));
             setTimeout(() => {
               navigation.navigate('Sign In');

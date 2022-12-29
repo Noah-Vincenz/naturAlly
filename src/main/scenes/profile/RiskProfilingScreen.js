@@ -196,9 +196,7 @@ export function RiskProfilingScreen({route, navigation}) {
 
   const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
     let updatedState = list.map(it =>
-      it.id === item.id
-        ? { ...it, selected: true }
-        : { ...it, selected: false },
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     setList(updatedState);
     setPoints(item.points);
@@ -227,14 +225,6 @@ export function RiskProfilingScreen({route, navigation}) {
       questionFivePoints != null &&
       questionSixPoints != null
     ) {
-      // console.log(
-      //   '@@RISK',
-      //   questionThreePoints +
-      //     questionFourPoints +
-      //     questionFivePoints +
-      //     questionSixPoints +
-      //     questionSevenPoints,
-      // );
       setRiskToleranceScore(
         questionThreePoints +
           questionFourPoints +
@@ -300,10 +290,7 @@ export function RiskProfilingScreen({route, navigation}) {
                       riskToleranceScore: riskToleranceScore,
                     });
                   }}
-                  style={[
-                    styles.nextButtonViewStyle,
-                    { marginLeft: wp('2%') },
-                  ]}>
+                  style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                   <Text style={styles.nextButtonTextStyle}>{'Submit'}</Text>
                 </TouchableOpacity>
               ) : (
@@ -325,7 +312,9 @@ export function RiskProfilingScreen({route, navigation}) {
     switch (optionItem) {
       case 1:
         return questionOneOptionsList.map((item, index) => (
-          <View key={generateKey(`renderOptions1${item}${optionItem}${index}`)} testID='@RiskOptionList'>
+          <View
+            key={generateKey(`renderOptions1${item}${optionItem}${index}`)}
+            testID="@RiskOptionList">
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
             <RadioButtonWithTextNew
               onPress={() => {
@@ -584,8 +573,8 @@ export function RiskProfilingScreen({route, navigation}) {
     }
   };
   return (
-    <SafeAreaView style={{flex: 1}} testID='@RiskProfileScreen'>
-      <View style={styles.container} testID='@RiskProfile'>
+    <SafeAreaView style={{flex: 1}} testID="@RiskProfileScreen">
+      <View style={styles.container} testID="@RiskProfile">
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
           titleNameStyle={styles.headerTextStyle}

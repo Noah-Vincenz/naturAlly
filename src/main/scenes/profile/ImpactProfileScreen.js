@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import React, {useEffect, useRef, useState} from 'react';
+import {useTranslation} from 'react-i18next';
 import {
   FlatList,
   SafeAreaView,
@@ -15,18 +15,15 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import { useSelector } from 'react-redux';
+import {useSelector} from 'react-redux';
 import {
   deleteESGProfileAnswer,
   fetchESGAnswerFromQuestionNumber,
   getAllESGProfileAnswer,
   insertESGProfileAnswer,
 } from '../../database/DatabaseConfig';
-import { RadioButtonWithTextNew } from '../../model/RadioButtons';
-import {
-  FONT_SIZE_SMALL,
-  FONT_SIZE_SMALL_15,
-} from 'resources/styles/typography';
+import {RadioButtonWithTextNew} from '../../model/RadioButtons';
+import {FONT_SIZE_SMALL, FONT_SIZE_SMALL_15} from 'resources/styles/typography';
 import {
   questionFourOptions,
   questionOneOptions,
@@ -34,12 +31,12 @@ import {
   questionTwoOptions,
   weightingsDict,
 } from './util/EsgProfilingQuestionsData';
-import { WHITE, STEPPER_GRAY } from 'resources/styles/colours';
-import { MyAppBar } from '../../components/MyAppBar';
-import { setAsyncStorage } from '../../util/StorageHelper';
-import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
+import {MyAppBar} from '../../components/MyAppBar';
+import {setAsyncStorage} from '../../util/StorageHelper';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
-export function ImpactProfileScreen({ navigation }) {
+export function ImpactProfileScreen({navigation}) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
   const [questionOneOptionsList, setQuestionOneOptionsList] =
     useState(questionOneOptions);
@@ -54,7 +51,7 @@ export function ImpactProfileScreen({ navigation }) {
     useState(questionFourOptions);
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [overallPoints, setOverallPoints] = useState(0);
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const listArray = [1, 2, 3, 4];
@@ -117,7 +114,6 @@ export function ImpactProfileScreen({ navigation }) {
 
   const callFetchSavedAnswers = async () => {
     let data = getAllESGProfileAnswer();
-    console.log('@@MainList', data.length);
     setAllAnswers(data);
     setUpAnswersOfAllQuestions();
   };
@@ -152,7 +148,7 @@ export function ImpactProfileScreen({ navigation }) {
     }
   };
 
-  const setupInsertData = ({ questionId, item }) => {
+  const setupInsertData = ({questionId, item}) => {
     const riskAnswerObject = {
       id: generateUpcomingId(),
       questionNumber: questionId,
@@ -218,8 +214,8 @@ export function ImpactProfileScreen({ navigation }) {
   const updateOptionsState = (optionList, element) => {
     return optionList.map(it =>
       it.id === element.optionId
-        ? { ...it, selected: true }
-        : { ...it, selected: false },
+        ? {...it, selected: true}
+        : {...it, selected: false},
     );
   };
 
@@ -283,7 +279,7 @@ export function ImpactProfileScreen({ navigation }) {
     }
   };
 
-  const setupInsertDataForMultiSelect = ({ questionId, item, selected }) => {
+  const setupInsertDataForMultiSelect = ({questionId, item, selected}) => {
     const riskAnswerObject = {
       id: generateUpcomingId(),
       questionNumber: questionId,
@@ -293,19 +289,15 @@ export function ImpactProfileScreen({ navigation }) {
     };
 
     if (!selected) {
-      console.log('@@inMultiSelectSelected Delete');
       deleteESGProfileAnswer(questionId, item.id);
     } else {
-      console.log('@@inMultiSelectUnSelected');
       insertESGProfileAnswer(riskAnswerObject);
     }
   };
 
   const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
     let updatedState = list.map(it =>
-      it.id === item.id
-        ? { ...it, selected: true }
-        : { ...it, selected: false },
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     setList(updatedState);
     setPoints(item.points);
@@ -325,16 +317,13 @@ export function ImpactProfileScreen({ navigation }) {
       }
     });
     var sumOfWeightings = 0;
-    console.log(countsDict);
     for (const [key, value] of Object.entries(countsDict)) {
       countsDict[key] = value * weightingsDict[key]; // replace count value with count * weighting
       sumOfWeightings = sumOfWeightings + countsDict[key]; // update sum
     }
-    console.log(countsDict);
     for (const [key] of Object.entries(countsDict)) {
       countsDict[key] = (countsDict[key] * 100) / sumOfWeightings; // replace count value with 100% amount
     }
-    console.log(countsDict);
     var portfolioList = [];
     for (const [key, value] of Object.entries(countsDict)) {
       portfolioList.push({
@@ -349,7 +338,7 @@ export function ImpactProfileScreen({ navigation }) {
     return `${pre}_${new Date().getTime()}`;
   };
 
-  const renderItem = ({ item }) => {
+  const renderItem = ({item}) => {
     return (
       <View style={styles.questionsContainer} key={`${item}`}>
         <ScrollView key={generateKey(`scroll${item}`)}>
@@ -380,7 +369,7 @@ export function ImpactProfileScreen({ navigation }) {
               <View
                 style={[
                   styles.nextButtonViewStyle,
-                  { backgroundColor: 'translucent' },
+                  {backgroundColor: 'translucent'},
                 ]}
               />
             ) : (
@@ -404,7 +393,7 @@ export function ImpactProfileScreen({ navigation }) {
                     portfolioList: portfolioList,
                   });
                 }}
-                style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                 <Text style={styles.nextButtonTextStyle}>
                   {t('Profile.ESG.saveBTN')}
                 </Text>
@@ -414,7 +403,7 @@ export function ImpactProfileScreen({ navigation }) {
                 onPress={() => {
                   scrollFlatListToPosition(stepperCurrentIndex + 1);
                 }}
-                style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
+                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                 <Text style={styles.nextButtonTextStyle}>
                   {t('Profile.ESG.nextBTN')}
                 </Text>
@@ -467,7 +456,7 @@ export function ImpactProfileScreen({ navigation }) {
                   setQuestionTwoOptionsList,
                   setQuestionTwoPoints,
                 );
-                setupInsertData({ questionId: 2, item: item });
+                setupInsertData({questionId: 2, item: item});
               }}
               selected={item.selected}
               key={item.id}>
@@ -527,7 +516,7 @@ export function ImpactProfileScreen({ navigation }) {
                   setQuestionFourOptionsList,
                   setQuestionFourPoints,
                 );
-                setupInsertData({ questionId: 4, item: item });
+                setupInsertData({questionId: 4, item: item});
               }}
               selected={item.selected}
               key={item.id}>
@@ -552,7 +541,7 @@ export function ImpactProfileScreen({ navigation }) {
     );
   };
 
-  const onViewableItemsChanged = useRef(({ viewableItems, changed }) => {
+  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
     if (changed && changed.length > 0) {
       setStepperCurrentIndex(changed[0].index);
     }
@@ -566,11 +555,11 @@ export function ImpactProfileScreen({ navigation }) {
   const scrollFlatListToPosition = position => {
     setStepperCurrentIndex(position);
     if (flatListRef.current) {
-      flatListRef.current.scrollToIndex({ animated: true, index: position });
+      flatListRef.current.scrollToIndex({animated: true, index: position});
     }
   };
 
-  const getStepIndicatorIconConfig = ({ position, stepStatus }) => {
+  const getStepIndicatorIconConfig = ({position, stepStatus}) => {
     const iconConfig = {
       name: 'check',
       color: stepStatus === 'finished' ? theme.WHITE : theme.BLUE_EARTH,
@@ -585,17 +574,17 @@ export function ImpactProfileScreen({ navigation }) {
   );
 
   return (
-    <SafeAreaView style={{ flex: 1 }} testID='@ImpactProfileScreen'>
-      <View style={styles.container} testID='@ImpactProfile'>
+    <SafeAreaView style={{flex: 1}} testID="@ImpactProfileScreen">
+      <View style={styles.container} testID="@ImpactProfile">
         <MyAppBar
-          imageLeftStyle={{ width: wp('12%') }}
+          imageLeftStyle={{width: wp('12%')}}
           titleName={t('Profile.ESG.header')}
           titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
-        <View testID='@FlatList'>
+        <View testID="@FlatList">
           <FlatList
             ref={flatListRef}
             style={styles.flatListStyle}
@@ -692,7 +681,7 @@ const getStyles = theme =>
     flatListStyle: {
       marginHorizontal: wp('2%'),
       paddingBottom: hp('10%'),
-      flexGrow:1,
+      flexGrow: 1,
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),

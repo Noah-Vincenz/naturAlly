@@ -7,6 +7,7 @@ import {
   render,
   screen,
   toHaveProp,
+  waitFor,
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
@@ -29,6 +30,8 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
     return {
@@ -45,43 +48,34 @@ describe('Test Risk Screen', () => {
     const testIdName = '@RiskScreen';
     const testId = getTestData();
     const foundScreen = testId.getByTestId(testIdName);
-    expect(foundScreen).toBeTruthy();
+    waitFor(() => expect(foundScreen).toBeTruthy());
   });
 
   it('test screen title name should be Risk', () => {
     const testIdName = '@RiskId';
     const testId = getTestData();
     const foundScreen = testId.getByTestId(testIdName).children[0]
-    expect(foundScreen.props.titleName).toBe('Risk');
+    waitFor(() => expect(foundScreen.props.titleName).toBe('Risk'));
   });
 
   it('test risk sub text', () => {
     const testId = getTestData();
     const text = testId.getByText('ImpactScreen.venusSubText');
-    expect(text).toBeTruthy();
+    waitFor(() => expect(text).toBeTruthy());
   });
 
   it('test image source', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@Image');
-    expect(element).toHaveProp(
+    waitFor(() => expect(element).toHaveProp(
       'source',
       require('../../resources/img/image_yellow_bg_border.png'),
-    );
+    ));
   });
-
-//   it('test background image source', () => {
-//     const testId = getTestData();
-//     const element = testId.getByTestId('@ImageBG');
-//     expect(element).toHaveProp(
-//       'source',
-//       require('../../resources/img/square.png'),
-//     );
-//   });
 
   it('test Button should visible', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@Button');
-    expect(element).toBeVisible();
+    waitFor(() => expect(element).toBeVisible());
   });
 });

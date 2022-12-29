@@ -145,14 +145,8 @@ export const AdditionalGoal = ({navigation, route}) => {
           var currentAdditionalGoals;
           if (!displayGoalValue) {
             if (additionalGoalsFromStorage == null) {
-              console.log(
-                'creating a new single item list for additional goals as no additional goals exist',
-              );
               currentAdditionalGoals = [newGoal];
             } else {
-              console.log(
-                'appending a new single item to the list of existing additional goals',
-              );
               let additionalGoalsParsed = JSON.parse(
                 additionalGoalsFromStorage,
               );

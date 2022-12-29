@@ -334,11 +334,7 @@ export function OtherStatusAssets({navigation, route}) {
                                 itemTitle == 'Privatdarlehen') &&
                               itemCopy.value > 0
                             ) {
-                              console.log(
-                                'Item has been updated to be either Kreditkarte, Überziehung, or Privatdarlehen so we are negating the amount',
-                              );
                               itemCopy.value = -itemCopy.value;
-                              console.log('Amount is now ' + itemCopy.value);
                             }
                             // 4. Put item back into our array (copy)
                             sectionsCopy[section.index].content[item.index] =
@@ -363,8 +359,6 @@ export function OtherStatusAssets({navigation, route}) {
                         let sectionsCopy = [...sections];
                         // 2. Make a shallow copy of the content you want to mutate
                         let contentCopy = sectionsCopy[section.index].content;
-                        console.log(item.index);
-                        console.log(sectionsCopy[section.index].content);
                         // 3. Mutate the content
                         // 3.1 remove item
                         let mutatedContent = contentCopy.filter(
@@ -473,11 +467,7 @@ export function OtherStatusAssets({navigation, route}) {
               setAsyncStorage('currentSrriStatus', srriData).then(_ => {
                 setAsyncStorage('currentOtherStatusAssets', sections).then(
                   _ => {
-                    console.log(`Starting goals calculation`);
                     return calculateGoalSuggestions(t).then(_ => {
-                      console.log(
-                        `Completed goals calculation, navigating to [${nextScreen}] screen if no existing property / pension savings have been identified`,
-                      );
                       // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
                       var pensionSavingsSum = 0;
                       srriData
@@ -490,9 +480,7 @@ export function OtherStatusAssets({navigation, route}) {
                           it =>
                             (pensionSavingsSum = pensionSavingsSum + it.value),
                         );
-                      console.log(
-                        `Calculated pension savings sum: ${pensionSavingsSum}`,
-                      );
+
                       var propertySavingsSum = 0;
                       srriData
                         .filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0]
@@ -505,11 +493,8 @@ export function OtherStatusAssets({navigation, route}) {
                             (propertySavingsSum =
                               propertySavingsSum + it.value),
                         );
-                      console.log(
-                        `Calculated property savings sum: ${propertySavingsSum}`,
-                      );
+
                       if (pensionSavingsSum != 0 || propertySavingsSum != 0) {
-                        console.log(`Not navigating directly to ${nextScreen}`);
                         if (pensionSavingsSum != 0 && propertySavingsSum != 0) {
                           navigation.navigate(
                             t('Goals.Screens.ExistingPropertyContracts'),
@@ -538,7 +523,6 @@ export function OtherStatusAssets({navigation, route}) {
                         }
                       } else {
                         setAsyncStorage('goalStatusComplete', true).then(_ => {
-                          console.log(`Navigating directly to ${nextScreen}`);
                           navigation.navigate(nextScreen);
                         });
                       }

@@ -3,10 +3,10 @@ import 'react-native-gesture-handler/jestSetup';
 import axios from 'axios';
 import {baseurl} from '../../src/main/config/authConfig';
 import {
-  fireEvent,
   render,
   screen,
   toHaveProp,
+  waitFor,
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
@@ -24,6 +24,8 @@ const getTestData = () => {
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
+
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
@@ -47,48 +49,52 @@ describe('Test Finance Loading Screen', () => {
   it('test app bar title', () => {
     const testId = getTestData();
     const text = testId.getByText('Finances.MercuryFinances');
-    expect(text).toBeTruthy();
+    waitFor(() => expect(text).toBeTruthy());
   });
 
   it('uses correct image src', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@Image');
-    expect(element).toHaveProp(
-      'source',
-      require('../../resources/img/image_lightgreen_bg_border.png'),
+    waitFor(() =>
+      expect(element).toHaveProp(
+        'source',
+        require('../../resources/img/image_lightgreen_bg_border.png'),
+      ),
     );
   });
 
   it('uses correct image background src', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@ImageBG');
-    expect(element).toHaveProp(
-      'source',
-      require('../../resources/img/square.png'),
+    waitFor(() =>
+      expect(element).toHaveProp(
+        'source',
+        require('../../resources/img/square.png'),
+      ),
     );
   });
 
   it('test Finances Mercury text', () => {
     const testId = getTestData();
     const text = testId.getByText('Finances.Mercury');
-    expect(text).toBeTruthy();
+    waitFor(() => expect(text).toBeTruthy());
   });
 
   it('test finances description text', () => {
     const testId = getTestData();
     const text = testId.getByText('Finances.description');
-    expect(text).toBeTruthy();
+    waitFor(() => expect(text).toBeTruthy());
   });
 
   it('test Finances.points text', () => {
     const testId = getTestData();
     const text = testId.getByText('Finances.points');
-    expect(text).toBeTruthy();
+    waitFor(() => expect(text).toBeTruthy());
   });
 
   it('test get started button visible', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@Button');
-    expect(element).toBeVisible();
+    waitFor(() => expect(element).toBeVisible());
   });
 });

@@ -11,6 +11,7 @@ import {
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {CompleteRiskProfilingScreen} from '../../src/main/scenes/risk/CompleteRiskProfilingScreen';
+import realm from '../../src/main/database/DatabaseConfig';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -25,6 +26,7 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
     return {
@@ -35,6 +37,10 @@ jest.mock('react-i18next', () => ({
     };
   },
 }));
+
+afterAll(() => {
+  realm.close();
+});
 
 describe('Test Risk loading Screen', () => {
   it('test screen Component', () => {

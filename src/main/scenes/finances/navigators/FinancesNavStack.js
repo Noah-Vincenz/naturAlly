@@ -34,7 +34,6 @@ const FinancesStack = createStackNavigator();
 export const FinancesNavStack = ({route}) => {
   const navigation = useNavigation();
   const {t} = useTranslation();
-  console.log('route.name', route.name);
   return (
     <FinancesStack.Navigator
       initialRouteName={t('Finances.Screens.FinanceLoadingScreen')}

@@ -168,7 +168,6 @@ export function Signup({navigation}) {
     dispatch(
       signUp(signupData, result => {
         if (result && result.message) {
-          console.log('OTP--signup--->', result.data && result.data.otpCode);
           Toast.show({
             type: 'customToast',
             text1: result.message.toString(),
@@ -307,7 +306,6 @@ export function Signup({navigation}) {
 
   useEffect(() => {
     if (pickr.callingCode[0].length === 4) {
-      console.log('value length', pickr.callingCode[0].length);
       setNewWidth(true);
     } else {
       setNewWidth(false);
@@ -498,12 +496,12 @@ export function Signup({navigation}) {
             </TouchableOpacity>
           </View>
           <TouchableOpacity
-            testID='@ParentBTN'
+            testID="@ParentBTN"
             style={styles.bottomLinkContainer}
             onPress={() => navigation.navigate('Sign In')}>
-            <Text style={styles.bottomLinkText} testID='@ChildBTN'>
+            <Text style={styles.bottomLinkText} testID="@ChildBTN">
               {t('Register.BottomLink')}{' '}
-              <Text style={{color: themeColor}} testID='@ChildBTN2'>
+              <Text style={{color: themeColor}} testID="@ChildBTN2">
                 {t('Register.BottomActiveLink')}
               </Text>
             </Text>

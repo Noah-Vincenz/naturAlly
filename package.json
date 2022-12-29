@@ -104,9 +104,20 @@
       "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/__mocks__/assetsTransformer.js",
       "\\.(css|less)$": "<rootDir>/__tests__/__mocks__/assetsTransformer.js"
     },
+    "collectCoverageFrom": [
+      "__tests__/UnitTest/**/*.js",
+      "!**/node_modules/**",
+      "!**/coverage/**",
+      "!src/components/**",
+      "!src/index.js",
+      "!src/serviceWorker.js"
+    ],
     "coverageThreshold": {
       "global": {
-        "statements": 50
+        "statements": 60,
+        "branches": 60,
+        "functions": 60,
+        "lines": 60
       }
     },
     "transformIgnorePatterns": [
@@ -119,6 +130,13 @@
       "./jestSetupFile.js"
     ],
     "collectCoverage": true,
-    "coverageReporters": ["json", "html"]
+    "coverageReporters": [
+      "html",
+      "cobertura",
+      "json",
+      "lcov",
+      "text",
+      "clover"
+    ]
   }
 }

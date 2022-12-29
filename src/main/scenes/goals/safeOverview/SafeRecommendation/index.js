@@ -100,10 +100,7 @@ export function SafeRecommendation({route, navigation}) {
 
   const onDateChange = (event, selectedDate) => {
     // need to use moment to avoid timezone issues
-    // const newDate = moment(selectedDate || new Date(goalDate)).format(
-    //   'DD MMM YYYY',
-    // );
-    console.log('selectedDate', selectedDate);
+
     if (selectedDate) {
       setGoalDate(selectedDate);
       updateSafeRecommendationData(goalEnum.GOAL_DATE, selectedDate);
@@ -203,7 +200,6 @@ export function SafeRecommendation({route, navigation}) {
                 updateSafeRecommendationData(goalEnum.GOAL_DATE, selectedDate);
                 onDateChange(event, selectedDate);
               } else {
-                console.log('=========ELSE============');
                 setDateChangeEventParam(event);
                 setDateChangeSelectedDateParam(selectedDate);
                 setEditingRecommendationAlertEnabled(true);
@@ -249,7 +245,7 @@ export function SafeRecommendation({route, navigation}) {
           />
         </TouchableOpacity>
         <TouchableOpacity
-          testID='@DailySavingRate'
+          testID="@DailySavingRate"
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {

@@ -13,6 +13,8 @@ import {store} from '../../src/main/store';
 import {emailRegex, phoneNoRegex} from '../../src/main/util/constants';
 import {ColorSelection} from '../../src/main/scenes/ColorSelection';
 import MyFamily from '../../src/main/scenes/MyFamily';
+import {getAppToken} from '../../src/main/util/appToken';
+import {I18nManager, Platform} from 'react-native';
 
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
@@ -30,11 +32,14 @@ jest.mock('react-i18next', () => ({
 }));
 
 describe("Test Color Family Screen's API", () => {
-  test('userBasicInfoUpdate Api Call', () => {
-    let config = {
-      headers: {
-        'Content-Type': 'application/json',
-      },
+  test('userBasicInfoUpdate Api Call', async () => {
+    const token = await getAppToken();
+    const isRTL = I18nManager.isRTL;
+    const headers = {
+      'Content-Type': 'application/json',
+      language: isRTL ? 'de' : 'en',
+      platform: Platform.OS,
+      Authorization: token,
     };
 
     let bodyParameters = {
@@ -53,8 +58,8 @@ describe("Test Color Family Screen's API", () => {
     };
 
     axios
-      .post(`${baseurl}api/userProfileCompleteForm`, config, bodyParameters)
-      .then(response => expect(response.status).toBe(200))
+      .post(`${baseurl}api/userProfileCompleteForm`, bodyParameters, headers)
+      .then(response => expect(response.status).toBe(/20[0|1]/g))
       .catch(error => expect(error.status).toBe(401));
   });
 });

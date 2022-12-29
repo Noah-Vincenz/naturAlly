@@ -167,7 +167,6 @@ export const verifyOTP = (params, callback) => {
 
 export const resendOTP = (params, callback) => {
   return dispatch => {
-    console.log('dispatch', dispatch);
     resendOtpRequest(params, {
       success: async result => {
         if (callback) {
@@ -207,7 +206,6 @@ export const restoreUsertoken = User_data => {
   };
 };
 export const getBiometrictype = biometricType => {
-  console.log('');
   return dispatch => {
     dispatch({
       type: BIOMETRIC_TYPE,
@@ -217,7 +215,6 @@ export const getBiometrictype = biometricType => {
 };
 
 export const signInUser = User_data => {
-  console.log('djdusduiuds', User_data);
   return dispatch => {
     dispatch({
       type: SIGN_IN_USER,
