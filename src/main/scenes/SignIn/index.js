@@ -156,7 +156,7 @@ export function SignIn({navigation}) {
 
   const saveDataToLocal = user => {
     const data = {
-      userId: parseInt(user._id),
+      userId: user._id,
       userFirstName: user.firstName,
       userLastName: user.lastName,
       userEmail: user.email,
@@ -178,7 +178,7 @@ export function SignIn({navigation}) {
         isFinanceModalVisible: false,
       };
       setAsyncStorage('User_data', setData).then(data => {
-        console.log('data', data);
+        // console.log('data', data);
       });
       if (User_data) {
         setTimeout(() => {
