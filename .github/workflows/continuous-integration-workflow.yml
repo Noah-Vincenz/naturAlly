@@ -35,7 +35,7 @@ jobs:
         run: echo 'Successfully installed node dependencies'
       - name: Run Tests
         env:
-          NODE_OPTIONS: "--max-old-space-size"
+          NODE_OPTIONS: "--max-old-space-size=4096"
         run: |
           yarn test AccountInformationScreen.test.js
           yarn test AddAccount.test.js
@@ -61,7 +61,6 @@ jobs:
           yarn test MakePayment.test.js
           yarn test MyFamily.test.js
           yarn test OptimiseProfileScreen.test.js
-          yarn test OtherStatusAssets.test.js
           yarn test PensionRecommendation.test.js
           yarn test ProfileScreen.test.js
           yarn test PropertyRecommendation.test.js
@@ -73,7 +72,6 @@ jobs:
           yarn test SelectRecipient.test.js
           yarn test SignIn.test.js
           yarn test Signup.test.js
-          yarn test SrriStatus.test.js
           yarn test TransactionDetail.test.js
           yarn test VerificationCode.test.js
       - name: Print End
