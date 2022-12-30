@@ -8,7 +8,12 @@
     "start": "react-native start",
     "test": "jest",
     "lint": "eslint .",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package",
+    "podSetup": "yarn podUnInstall && yarn podInstall",
+    "podInstall": "cd ios && pod install && cd ..",
+    "podUnInstall": "cd ios && rm -rf Podfile.lock && pod deintegrate && cd ..",
+    "cleanGradle": "cd android && ./gradlew clean && cd ..",
+    "setup": "rm -rf node_modules && sleep 10 && yarn install && yarn cleanGradle && yarn podSetup"
   },
   "dependencies": {
     "@freakycoder/react-native-bounceable": "^0.2.2",

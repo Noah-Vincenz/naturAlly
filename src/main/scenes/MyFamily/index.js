@@ -157,7 +157,6 @@ export default function MyFamily({navigation, route}) {
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <Inputfield
             style={styles.inputStyle}
-            value={partner}
             onChangeText={val => {
               setPartnerName(val, index);
             }}
