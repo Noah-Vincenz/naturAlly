@@ -33,9 +33,7 @@ import moment from 'moment';
 import SliderComponent from './component/SliderComponent';
 
 const getValueTextInputChange = numberAsText => {
-  let numberWithoutCommas = numberAsText
-    .replaceAll(',', '')
-    .replaceAll('.', '');
+  let numberWithoutCommas = numberAsText.replace(',', '').replace('.', '');
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
 

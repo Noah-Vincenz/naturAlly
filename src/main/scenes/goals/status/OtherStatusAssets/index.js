@@ -23,9 +23,7 @@ import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 
 const getValueTextInputChange = numberAsText => {
-  let numberWithoutCommas = numberAsText
-    .replaceAll(',', '')
-    .replaceAll('.', '');
+  let numberWithoutCommas = numberAsText.replace(',', '').replace('.', '');
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
 
