@@ -36,46 +36,7 @@ jobs:
       - name: Run Tests
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
-        run: |
-          yarn test AccountInformationScreen.test.js
-          yarn test AddAccount.test.js
-          yarn test Button.test.js
-          yarn test Channel.test.js
-          yarn test ColorSelection.test.js
-          yarn test CompleteProfileQueAnsScreen.test.js
-          yarn test CompleteRiskProfilingScreen.test.js
-          yarn test CurrentSavingScreen.test.js
-          yarn test faceIdTouchId.test.js
-          yarn test FinanceLoadingScreen.test.js
-          yarn test ForgotPasswordScreen.test.js
-          yarn test Goals.test.js
-          yarn test GoalsLoadingScreen.test.js
-          yarn test HomeScreen.test.js
-          yarn test HomeWelcome.test.js
-          yarn test ImpactLoadingScreen.test.js
-          yarn test ImpactProfileScreen.test.js
-          yarn test ImpactScreen.test.js
-          yarn test Inputfield.test.js
-          yarn test InvestmentDetails.test.js
-          yarn test InvestmentScreen.test.js
-          yarn test MakePayment.test.js
-          yarn test MyFamily.test.js
-          yarn test OptimiseProfileScreen.test.js
-          yarn test OtherStatusAssets.test.js
-          yarn test PensionRecommendation.test.js
-          yarn test ProfileScreen.test.js
-          yarn test PropertyRecommendation.test.js
-          yarn test RiskLoadingScreen.test.js
-          yarn test RiskProfilingOutcomeScreen.test.js
-          yarn test RiskProfilingScreen.test.js
-          yarn test RiskScreen.test.js
-          yarn test SafeRecommendation.test.js
-          yarn test SelectRecipient.test.js
-          yarn test SignIn.test.js
-          yarn test Signup.test.js
-          yarn test SrriStatus.test.js
-          yarn test TransactionDetail.test.js
-          yarn test VerificationCode.test.js
+        run: yarn test
       - name: Print End
         run: |
           echo Tests were succesfully run
