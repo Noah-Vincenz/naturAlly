@@ -28,6 +28,7 @@ import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {goalEnum} from '../util/GoalsCalculationUtil';
 import {formatAmount} from 'src/util/HelperFunctions';
+import {useFocusEffect} from '@react-navigation/native';
 
 const resetForDemo = () => {
   // for resetting for demo purpose
@@ -220,7 +221,6 @@ export function Goals({navigation}) {
   };
 
   const loadRecommendations = () => {
-    console.log('loading Recommendations');
     getAsyncStorage('srriRecommendations').then(
       srriRecommendationsFromStorage => {
         setSrriRecommendations(srriRecommendationsFromStorage);
@@ -238,7 +238,6 @@ export function Goals({navigation}) {
                     getAsyncStorage('additionalGoals').then(
                       additionalGoalsFromStorage => {
                         getAsyncStorage('User_data').then(userData => {
-                          console.log('userData===______', userData);
                           setUserData(userData);
                           console.debug('additionalGoalsFromStorage');
                           let additionalGoalsParsed = JSON.parse(
@@ -272,18 +271,22 @@ export function Goals({navigation}) {
   };
 
   const unloadRecommendations = () => {
-    console.log('unloading Recommendations');
     // resetForDemo(); // to be removed
     dispatch({type: 'UNLOAD_RECOMMENDATIONS'}); // sets loading to false and sets states
   };
 
-  useEffect(() => {
-    // to run whenever screen is loading
-    const unsubscribe = navigation.addListener('focus', () => {
+  useFocusEffect(
+    React.useCallback(() => {
       loadRecommendations();
-    });
-    return unsubscribe;
-  }, [navigation]);
+    }, []),
+  );
+  // useEffect(() => {
+  //   // to run whenever screen is loading
+  //   const unsubscribe = navigation.addListener('focus', () => {
+  //     loadRecommendations();
+  //   });
+  //   return unsubscribe;
+  // }, [navigation]);
 
   const renderActiveGoals = ({item, index}) => {
     return (
@@ -382,6 +385,7 @@ export function Goals({navigation}) {
             </View>
             <View style={styles.underLine}>
               <TextInput
+                testID="@InputAmount"
                 style={[styles.labelText, styles.marsTextColor]}
                 value={`${formatAmount(15000)}\u20AC`}
               />
@@ -490,7 +494,6 @@ export function Goals({navigation}) {
         </View>
       );
     } else {
-      // console.log('item', item);
       if (item.loginEmail == userData.email) {
         return (
           <TouchableOpacity
@@ -631,6 +634,7 @@ export function Goals({navigation}) {
   };
   return (
     <View
+      testID="@Goals"
       style={{flexGrow: 1}}
       // keyboardShouldPersistTaps="handled"
       // refreshControl={
@@ -852,9 +856,9 @@ export function Goals({navigation}) {
           )}
         </View>
       ) : (
-        <View style={styles.mainContainer}>
+        <View style={styles.mainContainer} testID="@Container">
           {state.additionalGoals != null && (
-            <View style={styles.bottomZieleView}>
+            <View style={styles.bottomZieleView} testID="@ListId">
               <FlatList
                 data={[0]}
                 extraData={state.additionalGoals}

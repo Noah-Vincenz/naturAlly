@@ -4,4 +4,4 @@
 const baseurl = 'https://REDACTED_HOST:3000/api/'; //old baseurl is http://REDACTED_IP:3000/api/
 // const baseurl = apiUrl;
 
-export { baseurl };
+export {baseurl};

@@ -6,12 +6,11 @@ import {
   FlatList,
   TouchableOpacity,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import {useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import {
   FONT_SIZE_EXTRA_SMALL,
-  FONT_SIZE_SMALL_15,
   FONT_SIZE_SMALL_16,
 } from '../../resources/styles/typography';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
@@ -22,17 +21,15 @@ import {
 import {
   GRAY_BLACK,
   GRAY_DARK,
-  GREEN_DARK,
   GREEN_SUCCESS,
   GREY_DARK_EXTRA,
-  GREY_EXTRA_DARK,
   GREY_EXTRA_DARK_1,
   GREY_MEDIUM,
   RED_ERROR,
-  WHITE_DARK,
 } from '../../resources/styles/colours';
 import Icon from 'react-native-vector-icons/Ionicons';
 import {LineChart} from 'react-native-chart-kit';
+import {getRandomNumber} from '../../util/RandomGenerator';
 
 const screenWidth = Dimensions.get('window').width;
 export default function InvestmentScreen({navigation}) {
@@ -72,17 +69,17 @@ export default function InvestmentScreen({navigation}) {
     datasets: [
       {
         data: [
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
         ],
-        color: (opacity = 1) => `rgba(104, 170, 109, 1)`,
+        color: (opacity = 1) => 'rgba(104, 170, 109, 1)',
       },
     ],
-  }
+  };
 
   const chartConfig = {
     backgroundColor: 'transparent',
@@ -94,7 +91,7 @@ export default function InvestmentScreen({navigation}) {
     style: {
       borderRadius: 16,
     },
-  }
+  };
 
   const assetsData = [
     {
@@ -221,44 +218,45 @@ export default function InvestmentScreen({navigation}) {
           );
         })}
 
-        <View>
-        <LineChart
-          data={chartData}
-          transparent
-          withVerticalLines={false}
-          withHorizontalLines={false}
-          withDots={false}
-          withHorizontalLabels={false}
-          withShadow={false}
-          width={Dimensions.get('window').width}
-          height={220}
-          chartConfig={chartConfig}
-          bezier
-          style={{
-            marginVertical: 8,
-          }}
-        />
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-          {labelChartData.map((item, index) => (
-            <TouchableOpacity
-              key={index}
-              onPress={() => setSelectedIndex(index)}
-              style={[
-                selectedIndex == index ? styles.selectedWhite : null,
-                styles.center,
-              ]}>
-              <Text
+        <View testID="@LineChart">
+          <LineChart
+            data={chartData}
+            transparent
+            withVerticalLines={false}
+            withHorizontalLines={false}
+            withDots={false}
+            withHorizontalLabels={false}
+            withShadow={false}
+            width={Dimensions.get('window').width}
+            height={220}
+            chartConfig={chartConfig}
+            bezier
+            style={{
+              marginVertical: 8,
+            }}
+          />
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+            {labelChartData.map((item, index) => (
+              <TouchableOpacity
+                testID="@Button"
+                key={index}
+                onPress={() => setSelectedIndex(index)}
                 style={[
-                  styles.labelText,
-                  selectedIndex == index
-                    ? {color: theme.PRIMARY_BACKGROUND_COLOR}
-                    : null,
+                  selectedIndex == index ? styles.selectedWhite : null,
+                  styles.center,
                 ]}>
-                {item.rangeTime}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+                <Text
+                  style={[
+                    styles.labelText,
+                    selectedIndex == index
+                      ? {color: theme.PRIMARY_BACKGROUND_COLOR}
+                      : null,
+                  ]}>
+                  {item.rangeTime}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
         <Text style={styles.label}>Assets</Text>
       </View>
@@ -266,7 +264,7 @@ export default function InvestmentScreen({navigation}) {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} testID="@InvestmentScreen">
       <FlatList
         data={assetsData}
         contentContainerStyle={{flexGrow: 1}}
