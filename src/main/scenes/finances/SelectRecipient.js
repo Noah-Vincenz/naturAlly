@@ -35,6 +35,7 @@ export default function SelectRecipient({route, navigation}) {
     return (
       <View>
         <TouchableOpacity
+          testID='@Button'
           onPress={() =>
             navigation.navigate('Pay Someone New', {
               fromAccountInfo: fromAccountInfo,
@@ -42,9 +43,9 @@ export default function SelectRecipient({route, navigation}) {
           }
           style={[styles.block, styles.rowContainer]}>
           <Text style={styles.label}>Pay someone new</Text>
-          <Icon name="keyboard-arrow-right" color={WHITE_DARK} size={20} />
+          <Icon testID='@Icon' name="keyboard-arrow-right" color={WHITE_DARK} size={20} />
         </TouchableOpacity>
-        <View style={styles.separator} />
+        <View testID='@Separator' style={styles.separator} />
       </View>
     );
   };
@@ -89,8 +90,9 @@ export default function SelectRecipient({route, navigation}) {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} testID='@SelectRecipientScreen'>
       <FlatList
+        testID='@FlatList'
         data={recipientData}
         renderItem={renderItem}
         contentContainerStyle={{marginBottom: 5}}

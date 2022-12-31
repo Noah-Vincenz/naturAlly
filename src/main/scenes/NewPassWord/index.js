@@ -1,22 +1,19 @@
-import React, {useRef, useState} from 'react';
+import React, {useState} from 'react';
 import {
   Text,
   View,
-  SafeAreaView,
   TouchableOpacity,
   ScrollView,
   Image,
   ImageBackground,
 } from 'react-native';
-import {BLACK} from 'resources/styles/colours';
 import {useTranslation} from 'react-i18next';
 import {useSelector, useDispatch} from 'react-redux';
 import Inputfield from '../components/Inputfield';
 import {getStyles} from './style';
-import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
-import {setAsyncStorage, getAsyncStorage} from '../../util/StorageHelper';
+import {setAsyncStorage} from '../../util/StorageHelper';
 import {restoreUsertoken} from '../../state/auth/action-creator';
 
 export function NewPasswordScreen({navigation}) {
@@ -60,7 +57,6 @@ export function NewPasswordScreen({navigation}) {
             password: password,
           };
           setAsyncStorage('User_data', setData).then(data => {
-            console.log('qwert', data);
             dispatch(restoreUsertoken(setData));
             setTimeout(() => {
               navigation.navigate('Sign In');

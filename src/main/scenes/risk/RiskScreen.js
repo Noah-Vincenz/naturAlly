@@ -62,7 +62,6 @@ export function RiskScreen({route, navigation}) {
   useEffect(() => {
     makeData();
     getAsyncStorage('riskProfilingScore').then(riskScore => {
-      console.log('Get Risk Score', riskScore);
       if (riskScore === null || riskScore === 'null') {
         setRiskProfileScore('-');
       } else {
@@ -86,11 +85,6 @@ export function RiskScreen({route, navigation}) {
     if (route.params !== undefined) {
       if (route.params.timeHorizonScore !== undefined) {
         const {timeHorizonScore, riskToleranceScore} = route.params;
-        console.log(
-          '@@timeHorizonScore, riskToleranceScore',
-          timeHorizonScore,
-          riskToleranceScore,
-        );
         if (isConservative(timeHorizonScore, riskToleranceScore)) {
           setInvestorProfile(1);
         } else if (
@@ -141,7 +135,6 @@ export function RiskScreen({route, navigation}) {
   };
 
   const renderProgessView = () => {
-    console.log('@@srriProfile', srriProfile);
     let FinalRating = srriProfile;
     return progressList.map((item, index) => {
       return (
@@ -164,8 +157,8 @@ export function RiskScreen({route, navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={styles.container}>
+    <SafeAreaView style={{flex: 1}} testID="@RiskScreen">
+      <View style={styles.container} testID="@RiskId">
         <MyAppBar
           imageLeftStyle={{marginLeft: wp('2%')}}
           titleName={'Risk'}
@@ -221,6 +214,7 @@ export function RiskScreen({route, navigation}) {
               ) : null}
 
               <TouchableOpacity
+                testID="@Button"
                 style={[styles.assessButtonViewStyle]}
                 onPress={() => navigation.navigate('RiskProfilingScreen')}>
                 <Text
@@ -242,7 +236,11 @@ export function RiskScreen({route, navigation}) {
                 onPress={() =>
                   navigation.navigate('CompleteRiskProfilingScreen')
                 }>
-                <Text style={[styles.investmentButtonTextStyle, {color: allAnswerCheck ? theme.BLACK : theme.WHITE}]}>
+                <Text
+                  style={[
+                    styles.investmentButtonTextStyle,
+                    {color: allAnswerCheck ? theme.BLACK : theme.WHITE},
+                  ]}>
                   {t('ImpactScreen.CompleteRiskProfile')}
                 </Text>
               </TouchableOpacity>
@@ -260,6 +258,7 @@ export function RiskScreen({route, navigation}) {
             <View style={styles.socialContainer}>
               <View style={styles.successMsgContainer}>
                 <Image
+                  testID="@Image"
                   source={require('../../resources/img/image_yellow_bg_border.png')}
                   style={styles.imgRoundStyle}
                 />
@@ -516,5 +515,5 @@ const getStyles = theme =>
     },
     yellowColor: {
       backgroundColor: theme.YELLOW_VENUS,
-    }
+    },
   });

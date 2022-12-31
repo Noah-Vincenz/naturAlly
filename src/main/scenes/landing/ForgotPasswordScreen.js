@@ -1,5 +1,12 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  Image,
+  Platform,
+} from 'react-native';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,
@@ -37,12 +44,10 @@ export function ForgotPasswordScreen({navigation}) {
         type: 'customToast',
         text1: 'Use a valid Email',
       });
-      console.log('Your email address is not valid');
       setEmailValid(false);
       setEmail(mail);
       return false;
     } else {
-      console.log('sdss');
       setEmailValid(true);
       setEmail(mail);
       otpCallFunc();
@@ -56,7 +61,6 @@ export function ForgotPasswordScreen({navigation}) {
       forgotPassword(params, result => {
         if (result) {
           setTimeout(() => {
-            console.log('forgot--OTP--->', result.data && result.data.otpCode);
             Toast.show({
               type: 'customToast',
               text1: result && result.message,
@@ -88,11 +92,12 @@ export function ForgotPasswordScreen({navigation}) {
       : require('resources/img/message-active.png');
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} testID="@ForgotPasswordScreen">
       <View style={styles.textInputView}>
         <View style={styles.logoImageContainer}>
           {theme.mode === 'Dark' ? (
             <Image
+              testID="@Image"
               source={require('resources/img/naturAlly-logo-dark.png')}
               style={styles.imageLogo}
             />
@@ -107,6 +112,7 @@ export function ForgotPasswordScreen({navigation}) {
         <View style={styles.formContainer}>
           <View>
             <Inputfield
+              testID="@Input"
               style={styles.inputStyle}
               value={email}
               onChangeText={val => setEmail(val)}
@@ -150,6 +156,7 @@ export function ForgotPasswordScreen({navigation}) {
         </TouchableOpacity>
       </View>
       <TouchableOpacity
+        testID="@Button"
         style={styles.bottomLinkContainer}
         onPress={() => navigation.navigate('Sign Up')}>
         <Text style={styles.bottomLinkText}>

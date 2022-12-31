@@ -11,7 +11,6 @@ import {useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import {
   FONT_SIZE_EXTRA_SMALL,
-  FONT_SIZE_SMALL_15,
   FONT_SIZE_SMALL_16,
 } from '../../resources/styles/typography';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
@@ -22,17 +21,15 @@ import {
 import {
   GRAY_BLACK,
   GRAY_DARK,
-  GREEN_DARK,
   GREEN_SUCCESS,
   GREY_DARK_EXTRA,
-  GREY_EXTRA_DARK,
   GREY_EXTRA_DARK_1,
   GREY_MEDIUM,
   RED_ERROR,
-  WHITE_DARK,
 } from '../../resources/styles/colours';
 import Icon from 'react-native-vector-icons/Ionicons';
 import {LineChart} from 'react-native-chart-kit';
+import {getRandomNumber} from '../../util/RandomGenerator';
 
 const screenWidth = Dimensions.get('window').width;
 export default function InvestmentDetails({route}) {
@@ -63,14 +60,14 @@ export default function InvestmentDetails({route}) {
     datasets: [
       {
         data: [
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
         ],
-        color: (opacity = 1) => `rgba(104, 170, 109, 1)`,
+        color: (opacity = 1) => 'rgba(104, 170, 109, 1)',
       },
     ],
   };
@@ -99,7 +96,7 @@ export default function InvestmentDetails({route}) {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   return (
-    <ScrollView style={{flexGrow: 1}}>
+    <ScrollView style={{flexGrow: 1}} testID='@InvestmentDetailScreen'>
       <View style={[styles.block, styles.alignment]}>
         <View style={{flexDirection: 'row', flex: 1}}>
           <View style={{flex: 0.25, alignItems: 'center'}}>
@@ -132,6 +129,7 @@ export default function InvestmentDetails({route}) {
             </Text>
             {assetInvestmentData.isProfit ? (
               <Icon
+                testID='@Image'
                 name="ios-arrow-up-outline"
                 color={GREEN_SUCCESS}
                 size={18}
@@ -143,17 +141,10 @@ export default function InvestmentDetails({route}) {
         </View>
       </View>
 
-      <View style={{marginHorizontal: wp('3%')}}>
+      <View style={{marginHorizontal: wp('3%')}} testID='@LineChart'>
         <LineChart
           data={chartData}
           transparent
-          //   decorator={() => {
-          //     return (
-          //       <View>
-          //         <Text style={{color: 'red'}}>abcd</Text>
-          //       </View>
-          //     );
-          //   }}
           withVerticalLines={false}
           withHorizontalLines={false}
           withDots={false}
@@ -173,13 +164,13 @@ export default function InvestmentDetails({route}) {
               key={index}
               onPress={() => setSelectedIndex(index)}
               style={[
-                selectedIndex == index ? styles.selectedWhite : null,
+                selectedIndex === index ? styles.selectedWhite : null,
                 styles.center,
               ]}>
               <Text
                 style={[
                   styles.labelText,
-                  selectedIndex == index
+                  selectedIndex === index
                     ? {color: theme.PRIMARY_BACKGROUND_COLOR}
                     : null,
                 ]}>
@@ -192,7 +183,7 @@ export default function InvestmentDetails({route}) {
         <Text style={[styles.label, styles.marginAbove]}>Performance</Text>
 
         {performanceData.map((item, index, arr) => {
-          const lastElement = arr.length - 1 == index;
+          const lastElement = arr.length - 1 === index;
           return (
             <View key={index}>
               <View style={styles.rowContainer}>
@@ -238,7 +229,7 @@ export default function InvestmentDetails({route}) {
           <Text style={styles.smallLabel}>{'Market cap'}</Text>
           <Text style={[styles.smallLabel]}>{'459 billion €'}</Text>
         </View>
-        <View style={{borderBottomWidth: 1, borderColor: GRAY_BLACK}} />
+        <View style={{borderBottomWidth: 1, borderColor: GRAY_BLACK}} testID='@BottomView'/>
         <View style={styles.rowContainer}>
           <Text style={styles.smallLabel}>{'Volume'}</Text>
           <Text style={[styles.smallLabel]}>{'24 billion €'}</Text>

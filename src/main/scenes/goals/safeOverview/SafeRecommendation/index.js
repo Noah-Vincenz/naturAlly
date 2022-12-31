@@ -12,7 +12,7 @@ import {getAsyncStorage, setAsyncStorage} from 'src/util/StorageHelper';
 import {formatAmount, parseFloatNumber} from 'src/util/HelperFunctions';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {Slider} from '@miblanchard/react-native-slider';
-import {goalEnum} from 'src/scenes/goals/util/GoalsCalculationUtil';
+import {goalEnum} from '../../util/GoalsCalculationUtil';
 import {
   TwoButtonChangeRecommendationAlertModalDateTimePicker,
   TwoButtonChangeRecommendationAlertModalSlider,
@@ -100,10 +100,7 @@ export function SafeRecommendation({route, navigation}) {
 
   const onDateChange = (event, selectedDate) => {
     // need to use moment to avoid timezone issues
-    // const newDate = moment(selectedDate || new Date(goalDate)).format(
-    //   'DD MMM YYYY',
-    // );
-    console.log('selectedDate', selectedDate);
+
     if (selectedDate) {
       setGoalDate(selectedDate);
       updateSafeRecommendationData(goalEnum.GOAL_DATE, selectedDate);
@@ -114,40 +111,39 @@ export function SafeRecommendation({route, navigation}) {
 
   useEffect(() => {
     const safe = getAllSafeRecommendationData();
-    console.log('safe---->', safe[0]);
-    const safeRecommendationsFromStorage = safe[0];
-    console.log(
-      'safeRecommendationsFromStorage',
-      safeRecommendationsFromStorage,
-    );
-    // need to use moment to avoid timezone issues
-    const goalDateFromStorage =
-      safeRecommendationsFromStorage[goalEnum.GOAL_DATE];
-    const daysUntilGoalFromStorage =
-      safeRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
-    const goalAmountFromStorage =
-      safeRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
-    const savingsRateDailyFromStorage =
-      safeRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
-    const savingsRateMonthlyFromStorage =
-      safeRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
-    setMaxDaysUntilGoal(
-      safeRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
-    );
-    setMaxGoalAmount(safeRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT]);
-    setMaxSavingsRateDaily(
-      safeRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
-    );
-    setMaxSavingsRateMonthly(
-      safeRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
-    );
-    // set state values
-    setGoalDate(goalDateFromStorage);
-    setDaysUntilGoal(daysUntilGoalFromStorage);
-    setGoalAmount(goalAmountFromStorage);
-    setSavingsRateDaily(savingsRateDailyFromStorage);
-    setSavingsRateMonthly(savingsRateMonthlyFromStorage);
-    setLoading(false);
+    if (safe && safe.length > 0) {
+      const safeRecommendationsFromStorage = safe[0];
+      // need to use moment to avoid timezone issues
+      const goalDateFromStorage =
+        safeRecommendationsFromStorage[goalEnum.GOAL_DATE];
+      const daysUntilGoalFromStorage =
+        safeRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
+      const goalAmountFromStorage =
+        safeRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
+      const savingsRateDailyFromStorage =
+        safeRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
+      const savingsRateMonthlyFromStorage =
+        safeRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
+      setMaxDaysUntilGoal(
+        safeRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
+      );
+      setMaxGoalAmount(
+        safeRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
+      );
+      setMaxSavingsRateDaily(
+        safeRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
+      );
+      setMaxSavingsRateMonthly(
+        safeRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
+      );
+      // set state values
+      setGoalDate(goalDateFromStorage);
+      setDaysUntilGoal(daysUntilGoalFromStorage);
+      setGoalAmount(goalAmountFromStorage);
+      setSavingsRateDaily(savingsRateDailyFromStorage);
+      setSavingsRateMonthly(savingsRateMonthlyFromStorage);
+      setLoading(false);
+    }
   }, []);
 
   const handleScroll = event => {
@@ -159,6 +155,7 @@ export function SafeRecommendation({route, navigation}) {
 
   return (
     <ScrollView
+      testID="@Safe"
       contentContainerStyle={{flexGrow: 1}}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
@@ -178,6 +175,7 @@ export function SafeRecommendation({route, navigation}) {
                   ? moment(goalDate).format('DD MMM YYYY')
                   : currentDate}
                 <Icon
+                  testID="@DateIcon"
                   name={!isDropDown ? 'chevron-down' : 'chevron-up'}
                   color={theme.PRIMARY_TEXT_COLOR}
                   size={14}
@@ -202,7 +200,6 @@ export function SafeRecommendation({route, navigation}) {
                 updateSafeRecommendationData(goalEnum.GOAL_DATE, selectedDate);
                 onDateChange(event, selectedDate);
               } else {
-                console.log('=========ELSE============');
                 setDateChangeEventParam(event);
                 setDateChangeSelectedDateParam(selectedDate);
                 setEditingRecommendationAlertEnabled(true);
@@ -211,6 +208,7 @@ export function SafeRecommendation({route, navigation}) {
           />
         ) : null}
         <TouchableOpacity
+          testID="@DaysUntilGoal"
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {
@@ -247,6 +245,7 @@ export function SafeRecommendation({route, navigation}) {
           />
         </TouchableOpacity>
         <TouchableOpacity
+          testID="@DailySavingRate"
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {

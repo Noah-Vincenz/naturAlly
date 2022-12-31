@@ -15,21 +15,21 @@ const RootNavigator = () => {
   const state = useSelector(state => state.authReducer.userToken);
   return (
     <RootStack.Navigator screenOptions={{headerShown: false}}>
-      {/* {state == null || state?.profileCompleted == false || state?.loggedIn == false ?
-                (
-                    <RootStack.Screen
-                        name="LandingNavStack"
-                        component={LandingNavStack}
-                        options={{
-                            title: "",
-                            headerBackTitle: "null",
-                            headerBackTitleVisible: false,
-                        }}
-                    />
-                ) :
-                ( */}
-      <RootStack.Screen name="Main Tabs" component={MyDrawer} />
-      {/* )} */}
+      {state == null ||
+      state?.profileCompleted == false ||
+      state?.loggedIn == false ? (
+        <RootStack.Screen
+          name="LandingNavStack"
+          component={LandingNavStack}
+          options={{
+            title: '',
+            headerBackTitle: 'null',
+            headerBackTitleVisible: false,
+          }}
+        />
+      ) : (
+        <RootStack.Screen name="Main Tabs" component={MyDrawer} />
+      )}
     </RootStack.Navigator>
   );
 };

@@ -38,6 +38,7 @@ const Button = ({
           },
         ]}
         onPress={onPressData}
+        testID={'ButtonComponent'}
       >
         <View style={{ flexDirection: "row", alignSelf: "center" }}>
           {showIcon ? (
