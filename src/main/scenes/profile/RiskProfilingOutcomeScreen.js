@@ -42,9 +42,6 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
-  console.log(`timeHorizonScore = ${timeHorizonScore}`);
-  console.log(`riskToleranceScore = ${riskToleranceScore}`);
-
   useEffect(() => {
     setAsyncStorage('riskProfilingScore', timeHorizonScore + '');
     if (isConservative(timeHorizonScore, riskToleranceScore)) {
@@ -162,9 +159,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setSrriSixColourTone(1);
       setSrriProfile(6);
     }
-    console.log('@@investorProfile', investorProfile);
     setAsyncStorage('investorProfile', investorProfile).then(_ => {
-      console.log('@@srriProfile', srriProfile);
       setAsyncStorage('srriProfile', srriProfile).then(_ => {
         getAsyncStorage('esgProfile').then(esgProfileFromStorage => {
           setSymbol(getSymbolUrl(investorProfile, esgProfileFromStorage)).then(
@@ -202,7 +197,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} testID="@OutComeScreen">
       {investorProfile == null ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
@@ -211,7 +206,11 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
             {t('Profile.Risk.RiskOut.successMSG')}
           </Text>
           <View style={styles.symbolPictureContainer}>
-            <Image source={symbol} style={styles.symbolPictureImg} />
+            <Image
+              testID="@Image"
+              source={symbol}
+              style={styles.symbolPictureImg}
+            />
           </View>
           <Text style={styles.textHeaderNameStyle}>
             {t('Profile.riskProfile')}
@@ -228,7 +227,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
           <Text style={styles.textDescriptionStyle}>
             {getDescription(investorProfile)}
           </Text>
-          <View style={styles.viewHeaderStyle}>
+          <View style={styles.viewHeaderStyle} testID="@Button">
             <Text style={styles.textHeaderNameStyle}>
               {t('Profile.sRRIprofile')}
             </Text>

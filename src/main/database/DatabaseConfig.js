@@ -1,5 +1,5 @@
 import Realm from 'realm';
-import {goalEnum} from 'src/scenes/goals/util/GoalsCalculationUtil';
+
 export const QUESTIONS_SCHEMA = 'QuestionsSchema';
 export const OPTIONS_SCHEMA = 'OptionsSchema';
 export const CATEGORIES_SCHEMA = 'CategoriesSchema';
@@ -13,6 +13,21 @@ export const REGISTRATION_SCHEMA = 'RegistrationSchema';
 export const SAFE_RECOMMENDATION_SCHEMA = 'SafeRecommendationSchema';
 export const PROPERTY_RECOMMENDATION_SCHEMA = 'PropertyRecommendationSchema';
 export const PENSION_RECOMMENDATION_SCHEMA = 'PensionRecommendationSchema';
+const goalEnum = {
+  GOAL_DATE: 'GOAL_DATE',
+  DAYS_UNTIL_GOAL: 'DAYS_UNTIL_GOAL',
+  GOAL_AMOUNT: 'GOAL_AMOUNT',
+  PENSION_PREDICTION: 'PENSION_PREDICTION',
+  CAPITAL_REQUIRED: 'CAPITAL_REQUIRED',
+  SAVINGS_RATE_DAILY: 'SAVINGS_RATE_DAILY',
+  SAVINGS_RATE_MONTHLY: 'SAVINGS_RATE_MONTHLY',
+  MAX_DAYS_UNTIL_GOAL: 'MAX_DAYS_UNTIL_GOAL',
+  MAX_GOAL_AMOUNT: 'MAX_GOAL_AMOUNT',
+  MAX_PENSION_PREDICTION: 'MAX_PENSION_PREDICTION',
+  MAX_CAPITAL_REQUIRED: 'MAX_CAPITAL_REQUIRED',
+  MAX_SAVINGS_RATE_DAILY: 'MAX_SAVINGS_RATE_DAILY',
+  MAX_SAVINGS_RATE_MONTHLY: 'MAX_SAVINGS_RATE_MONTHLY',
+};
 
 class RegistrationSchema extends Realm.Object {}
 RegistrationSchema = {
@@ -172,7 +187,7 @@ let realm = new Realm({
     PropertyRecommendationSchema,
     PensionRecommendationSchema,
   ],
-  schemaVersion: 7,
+  schemaVersion: 8,
 });
 
 // Add a Risk Profile Answers using parameters
@@ -205,19 +220,6 @@ let getAllRiskProfileAnswer = () => {
 // Add a safe recommendation using parameters
 let insertSafeRecommendationData = data => {
   const userId = getUserId();
-  console.log('insertSafe--->', {
-    userId: userId,
-    [goalEnum.GOAL_DATE]: data[goalEnum.GOAL_DATE],
-    [goalEnum.DAYS_UNTIL_GOAL]: data[goalEnum.DAYS_UNTIL_GOAL],
-    [goalEnum.GOAL_AMOUNT]: data[goalEnum.GOAL_AMOUNT],
-    [goalEnum.SAVINGS_RATE_DAILY]: data[goalEnum.SAVINGS_RATE_DAILY],
-    [goalEnum.SAVINGS_RATE_MONTHLY]: data[goalEnum.SAVINGS_RATE_MONTHLY],
-    [goalEnum.MAX_DAYS_UNTIL_GOAL]: data[goalEnum.MAX_DAYS_UNTIL_GOAL],
-    [goalEnum.MAX_GOAL_AMOUNT]: data[goalEnum.MAX_GOAL_AMOUNT],
-    [goalEnum.MAX_SAVINGS_RATE_DAILY]: data[goalEnum.MAX_SAVINGS_RATE_DAILY],
-    [goalEnum.MAX_SAVINGS_RATE_MONTHLY]:
-      data[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
-  });
   realm.write(() => {
     const res = realm.create(
       SAFE_RECOMMENDATION_SCHEMA,
@@ -259,23 +261,6 @@ let updateSafeRecommendationData = (key, value) => {
 // Add a property recommendation using parameters
 let insertPropertyRecommendationData = data => {
   const userId = getUserId();
-  console.log('insertProperty--->', {
-    userId: userId,
-    [goalEnum.GOAL_DATE]: data[goalEnum.GOAL_DATE],
-    [goalEnum.DAYS_UNTIL_GOAL]: data[goalEnum.DAYS_UNTIL_GOAL],
-    [goalEnum.GOAL_AMOUNT]: data[goalEnum.GOAL_AMOUNT],
-    [goalEnum.PENSION_PREDICTION]: data[goalEnum.PENSION_PREDICTION],
-    [goalEnum.CAPITAL_REQUIRED]: data[goalEnum.CAPITAL_REQUIRED],
-    [goalEnum.SAVINGS_RATE_DAILY]: data[goalEnum.SAVINGS_RATE_DAILY],
-    [goalEnum.SAVINGS_RATE_MONTHLY]: data[goalEnum.SAVINGS_RATE_MONTHLY],
-    [goalEnum.MAX_DAYS_UNTIL_GOAL]: data[goalEnum.MAX_DAYS_UNTIL_GOAL],
-    [goalEnum.MAX_GOAL_AMOUNT]: data[goalEnum.MAX_GOAL_AMOUNT],
-    [goalEnum.MAX_PENSION_PREDICTION]: data[goalEnum.MAX_PENSION_PREDICTION],
-    [goalEnum.MAX_CAPITAL_REQUIRED]: data[goalEnum.MAX_CAPITAL_REQUIRED],
-    [goalEnum.MAX_SAVINGS_RATE_DAILY]: data[goalEnum.MAX_SAVINGS_RATE_DAILY],
-    [goalEnum.MAX_SAVINGS_RATE_MONTHLY]:
-      data[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
-  });
   realm.write(() => {
     const res = realm.create(
       PROPERTY_RECOMMENDATION_SCHEMA,
@@ -323,23 +308,7 @@ let updatePropertyRecommendationData = (key, value) => {
 // Add a pension recommendation using parameters
 let insertPensionRecommendationData = data => {
   const userId = getUserId();
-  console.log('insertPension--->', {
-    userId: userId,
-    [goalEnum.GOAL_DATE]: data[goalEnum.GOAL_DATE],
-    [goalEnum.DAYS_UNTIL_GOAL]: data[goalEnum.DAYS_UNTIL_GOAL],
-    [goalEnum.GOAL_AMOUNT]: data[goalEnum.GOAL_AMOUNT],
-    [goalEnum.PENSION_PREDICTION]: data[goalEnum.PENSION_PREDICTION],
-    [goalEnum.CAPITAL_REQUIRED]: data[goalEnum.CAPITAL_REQUIRED],
-    [goalEnum.SAVINGS_RATE_DAILY]: data[goalEnum.SAVINGS_RATE_DAILY],
-    [goalEnum.SAVINGS_RATE_MONTHLY]: data[goalEnum.SAVINGS_RATE_MONTHLY],
-    [goalEnum.MAX_DAYS_UNTIL_GOAL]: data[goalEnum.MAX_DAYS_UNTIL_GOAL],
-    [goalEnum.MAX_GOAL_AMOUNT]: data[goalEnum.MAX_GOAL_AMOUNT],
-    [goalEnum.MAX_PENSION_PREDICTION]: data[goalEnum.MAX_PENSION_PREDICTION],
-    [goalEnum.MAX_CAPITAL_REQUIRED]: data[goalEnum.MAX_CAPITAL_REQUIRED],
-    [goalEnum.MAX_SAVINGS_RATE_DAILY]: data[goalEnum.MAX_SAVINGS_RATE_DAILY],
-    [goalEnum.MAX_SAVINGS_RATE_MONTHLY]:
-      data[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
-  });
+
   realm.write(() => {
     const res = realm.create(
       PENSION_RECOMMENDATION_SCHEMA,
@@ -384,32 +353,26 @@ let updatePensionRecommendationData = (key, value) => {
   });
 };
 
-let deletePensionData = (userId) => {
+let deletePensionData = userId => {
   realm.write(() => {
     const pensionData = realm.objects(PENSION_RECOMMENDATION_SCHEMA);
-    const filteredData = pensionData.filtered(
-      "userId == '" + userId + "'",
-    );
+    const filteredData = pensionData.filtered("userId == '" + userId + "'");
     realm.delete(filteredData);
   });
 };
 
-let deletePropertyData = (userId) => {
+let deletePropertyData = userId => {
   realm.write(() => {
     const propertyData = realm.objects(PROPERTY_RECOMMENDATION_SCHEMA);
-    const filteredData = propertyData.filtered(
-      "userId == '" + userId + "'",
-    );
+    const filteredData = propertyData.filtered("userId == '" + userId + "'");
     realm.delete(filteredData);
   });
 };
 
-let deleteSafeData = (userId) => {
+let deleteSafeData = userId => {
   realm.write(() => {
     const safeData = realm.objects(SAFE_RECOMMENDATION_SCHEMA);
-    const filteredData = safeData.filtered(
-      "userId == '" + userId + "'",
-    );
+    const filteredData = safeData.filtered("userId == '" + userId + "'");
     realm.delete(filteredData);
   });
 };
@@ -476,17 +439,14 @@ let fetchESGAnswerFromQuestionNumber = questionNumber => {
   const answers = realm
     .objects(ESG_PROFILE_ANSWERS_SCHEMA)
     .filtered("userId == '" + userId + "'");
-  const filteredAnswers = answers.filtered(
-    "questionNumber = '" + questionNumber + "'",
-  );
-  return filteredAnswers;
+  return answers.filtered("questionNumber = '" + questionNumber + "'");
 };
 
 // Add a Profile Answers using parameters
 let insertProfileAnswer = data => {
   const userId = getUserId();
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       PROFILE_ANSWERS_SCHEMA,
       {
         id: data.id,
@@ -498,7 +458,6 @@ let insertProfileAnswer = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
@@ -577,7 +536,6 @@ let clearLoginUserData = () => {
 
 // insert login user data for auth
 let insertLoginUserData = data => {
-  console.log('insertLoginUserData---->', data);
   realm.write(() => {
     const res = realm.create(
       USER_PROFILE_SCHEMA,
@@ -600,7 +558,6 @@ const getUserId = () => {
   if (data && data[0] && data[0].userId) {
     userId = data[0].userId;
   }
-  console.log('userId------->', userId);
   return userId;
 };
 

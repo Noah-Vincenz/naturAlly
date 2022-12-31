@@ -1,111 +1,107 @@
+import {Platform, StyleSheet} from 'react-native';
+import {FONT_SIZE_SMALL} from 'resources/styles/typography';
 import {
-    StyleSheet,
-} from "react-native";
+  WHITE_DARK,
+  GREY_DARK,
+  GREY_EXTRA_DARK_1,
+} from 'resources/styles/colours';
 import {
-    FONT_SIZE_SMALL,
-} from "resources/styles/typography";
-import {
-    WHITE_DARK,
-    GREY_DARK,
-    GREY_EXTRA_DARK_1
-} from "resources/styles/colours";
-import {
-    widthPercentageToDP as wp,
-    heightPercentageToDP as hp
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
-export const getStyles = (theme) =>
-    StyleSheet.create({
-        SafeArea: {
-            flex: 1,
-        },
-        HeaderContainer: {
-            marginTop: Platform.OS === 'ios' ? hp('8%') : hp('3%'),
-            width: wp('90%'),
-            alignSelf: 'center'
-        },
-        TextAreaContainer: {
-            marginTop: hp('3%'),
-            width: wp('90%'),
-            alignSelf: 'center'
-        },
-        TextArea: {
-            borderWidth: 1,
-            borderColor: GREY_DARK,
-            color: theme.PRIMARY_TEXT_COLOR,
-            borderRadius: 10,
-            height: hp('15%'),
-            paddingLeft: 10
-        },
-        buttonToggleContainer: {
-            width: wp('90%'),
-            marginTop: hp('3%'),
-            //flexDirection:'row',
-            alignSelf: 'center'
-        },
-        CHANNELContainer: {
-            backgroundColor: theme.ORANGE,
-            height: hp('8%'),
-            justifyContent: 'center',
-            borderRadius: 10,
-        },
-        CHANNELText: {
-            textAlign: 'center',
-            color: WHITE_DARK,
-            fontFamily: 'nettoPro',
-            fontSize: FONT_SIZE_SMALL
-        },
-        EVENTContainer: {
-            backgroundColor: theme.ORANGE,
-            // width:wp('45%'),
-            marginTop: hp('1.5%'),
-            height: hp('8%'),
-            justifyContent: 'center',
-            borderRadius: 10,
-        },
-        EVENTText: {
-            textAlign: 'center',
-            color: theme.PRIMARY_TEXT_COLOR,
-            fontFamily: 'nettoPro',
-            fontSize: FONT_SIZE_SMALL
-        },
-        cardContainer: {
-            marginTop: hp('3%'),
-            width: wp('90%'),
-            borderWidth: 1,
-            borderColor: GREY_DARK,
-            alignSelf: 'center',
-            borderRadius: 10
-        },
-        InnerCardContainer: {
-            flexDirection: 'row',
-            backgroundColor: GREY_EXTRA_DARK_1,
-            padding: wp('3%'),
-            borderTopLeftRadius: 10,
-            borderTopRightRadius: 10
-        },
-        ImageContainer: {
-            justifyContent: 'center'
-        },
-        image: {
-            width: wp('8%'),
-            height: wp('8%')
-        },
-        sideContentContainer: {
-            justifyContent: 'center'
-        },
-        sideInnerContainer: {
-            marginLeft: wp('3%')
-        },
-        InnerCardContainerTwo: {
-            padding: wp('3%')
-        },
-        textInputStyle: {
-            color: theme.ORANGE,
-            fontFamily: FONT_FAMILY_NETTO_PRO
-        },
-        contentContainerStyle: {
-            paddingBottom: wp('5%')
-        }
-    });
+export const getStyles = theme =>
+  StyleSheet.create({
+    SafeArea: {
+      flex: 1,
+    },
+    HeaderContainer: {
+      marginTop: Platform.OS === 'ios' ? hp('8%') : hp('3%'),
+      width: wp('90%'),
+      alignSelf: 'center',
+    },
+    TextAreaContainer: {
+      marginTop: hp('3%'),
+      width: wp('90%'),
+      alignSelf: 'center',
+    },
+    TextArea: {
+      borderWidth: 1,
+      borderColor: GREY_DARK,
+      color: theme.PRIMARY_TEXT_COLOR,
+      borderRadius: 10,
+      height: hp('15%'),
+      paddingLeft: 10,
+    },
+    buttonToggleContainer: {
+      width: wp('90%'),
+      marginTop: hp('3%'),
+      //flexDirection:'row',
+      alignSelf: 'center',
+    },
+    CHANNELContainer: {
+      backgroundColor: theme.ORANGE,
+      height: hp('8%'),
+      justifyContent: 'center',
+      borderRadius: 10,
+    },
+    CHANNELText: {
+      textAlign: 'center',
+      color: WHITE_DARK,
+      fontFamily: 'nettoPro',
+      fontSize: FONT_SIZE_SMALL,
+    },
+    EVENTContainer: {
+      backgroundColor: theme.ORANGE,
+      // width:wp('45%'),
+      marginTop: hp('1.5%'),
+      height: hp('8%'),
+      justifyContent: 'center',
+      borderRadius: 10,
+    },
+    EVENTText: {
+      textAlign: 'center',
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: 'nettoPro',
+      fontSize: FONT_SIZE_SMALL,
+    },
+    cardContainer: {
+      marginTop: hp('3%'),
+      width: wp('90%'),
+      borderWidth: 1,
+      borderColor: GREY_DARK,
+      alignSelf: 'center',
+      borderRadius: 10,
+    },
+    InnerCardContainer: {
+      flexDirection: 'row',
+      backgroundColor: GREY_EXTRA_DARK_1,
+      padding: wp('3%'),
+      borderTopLeftRadius: 10,
+      borderTopRightRadius: 10,
+    },
+    ImageContainer: {
+      justifyContent: 'center',
+    },
+    image: {
+      width: wp('8%'),
+      height: wp('8%'),
+    },
+    sideContentContainer: {
+      justifyContent: 'center',
+    },
+    sideInnerContainer: {
+      marginLeft: wp('3%'),
+    },
+    InnerCardContainerTwo: {
+      padding: wp('3%'),
+    },
+    textInputStyle: {
+      color: theme.ORANGE,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    contentContainerStyle: {
+      paddingBottom: wp('5%'),
+    },
+  });

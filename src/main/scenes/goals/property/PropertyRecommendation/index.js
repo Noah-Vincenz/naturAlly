@@ -111,53 +111,51 @@ export function PropertyRecommendation({route, navigation}) {
 
   useEffect(() => {
     const property = getAllPropertyRecommendationData();
-    const propertyRecommendationsFromStorage = property[0];
-    console.log(
-      'propertyRecommendationsFromStorage---',
-      propertyRecommendationsFromStorage,
-    );
-    // need to use moment to avoid timezone issues
-    const goalDateFromStorage =
-      propertyRecommendationsFromStorage[goalEnum.GOAL_DATE];
-    const daysUntilGoalFromStorage =
-      propertyRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
-    const goalAmountFromStorage =
-      propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
-    const pensionPredictionFromStorage =
-      propertyRecommendationsFromStorage[goalEnum.PENSION_PREDICTION];
-    const capitalRequiredFromStorage =
-      propertyRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED];
-    const savingsRateDailyFromStorage =
-      propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
-    const savingsRateMonthlyFromStorage =
-      propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
-    setMaxDaysUntilGoal(
-      propertyRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
-    );
-    setMaxGoalAmount(
-      propertyRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
-    );
-    setMaxPensionPrediction(
-      propertyRecommendationsFromStorage[goalEnum.MAX_PENSION_PREDICTION],
-    );
-    setMaxCapitalRequired(
-      propertyRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED],
-    );
-    setMaxSavingsRateDaily(
-      propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
-    );
-    setMaxSavingsRateMonthly(
-      propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
-    );
-    // set state values
-    setGoalDate(goalDateFromStorage);
-    setDaysUntilGoal(daysUntilGoalFromStorage);
-    setGoalAmount(goalAmountFromStorage);
-    setPensionPrediction(pensionPredictionFromStorage);
-    setCapitalRequired(capitalRequiredFromStorage);
-    setSavingsRateDaily(savingsRateDailyFromStorage);
-    setSavingsRateMonthly(savingsRateMonthlyFromStorage);
-    setLoading(false);
+    if (property && property.length > 0) {
+      const propertyRecommendationsFromStorage = property[0];
+      // need to use moment to avoid timezone issues
+      const goalDateFromStorage =
+        propertyRecommendationsFromStorage[goalEnum.GOAL_DATE];
+      const daysUntilGoalFromStorage =
+        propertyRecommendationsFromStorage[goalEnum.DAYS_UNTIL_GOAL];
+      const goalAmountFromStorage =
+        propertyRecommendationsFromStorage[goalEnum.GOAL_AMOUNT];
+      const pensionPredictionFromStorage =
+        propertyRecommendationsFromStorage[goalEnum.PENSION_PREDICTION];
+      const capitalRequiredFromStorage =
+        propertyRecommendationsFromStorage[goalEnum.CAPITAL_REQUIRED];
+      const savingsRateDailyFromStorage =
+        propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_DAILY];
+      const savingsRateMonthlyFromStorage =
+        propertyRecommendationsFromStorage[goalEnum.SAVINGS_RATE_MONTHLY];
+      setMaxDaysUntilGoal(
+        propertyRecommendationsFromStorage[goalEnum.MAX_DAYS_UNTIL_GOAL],
+      );
+      setMaxGoalAmount(
+        propertyRecommendationsFromStorage[goalEnum.MAX_GOAL_AMOUNT],
+      );
+      setMaxPensionPrediction(
+        propertyRecommendationsFromStorage[goalEnum.MAX_PENSION_PREDICTION],
+      );
+      setMaxCapitalRequired(
+        propertyRecommendationsFromStorage[goalEnum.MAX_CAPITAL_REQUIRED],
+      );
+      setMaxSavingsRateDaily(
+        propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_DAILY],
+      );
+      setMaxSavingsRateMonthly(
+        propertyRecommendationsFromStorage[goalEnum.MAX_SAVINGS_RATE_MONTHLY],
+      );
+      // set state values
+      setGoalDate(goalDateFromStorage);
+      setDaysUntilGoal(daysUntilGoalFromStorage);
+      setGoalAmount(goalAmountFromStorage);
+      setPensionPrediction(pensionPredictionFromStorage);
+      setCapitalRequired(capitalRequiredFromStorage);
+      setSavingsRateDaily(savingsRateDailyFromStorage);
+      setSavingsRateMonthly(savingsRateMonthlyFromStorage);
+      setLoading(false);
+    }
   }, []);
 
   const handleScroll = event => {
@@ -169,6 +167,7 @@ export function PropertyRecommendation({route, navigation}) {
 
   return (
     <ScrollView
+      testID="@ScrollView"
       contentContainerStyle={{flexGrow: 1}}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
@@ -207,7 +206,6 @@ export function PropertyRecommendation({route, navigation}) {
               is24Hour={true}
               display="spinner"
               onChange={(event, selectedDate) => {
-                console.log('selectedDate', selectedDate);
                 if (changeAlertAlreadyDisplayed) {
                   updatePropertyRecommendationData(
                     goalEnum.GOAL_DATE,
@@ -215,7 +213,6 @@ export function PropertyRecommendation({route, navigation}) {
                   );
                   onDateChange(event, selectedDate);
                 } else {
-                  console.log('=========ELSE============');
                   setDateChangeEventParam(event);
                   setDateChangeSelectedDateParam(selectedDate);
                   setEditingRecommendationAlertEnabled(true);
@@ -225,6 +222,7 @@ export function PropertyRecommendation({route, navigation}) {
           ) : null}
         </View>
         <TouchableOpacity
+          testID="@DaysUntilGoal"
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {
@@ -261,6 +259,7 @@ export function PropertyRecommendation({route, navigation}) {
           />
         </TouchableOpacity>
         <TouchableOpacity
+          testID="@DailySavingRate"
           style={styles.sliderView}
           onPress={() => {
             if (!changeAlertAlreadyDisplayed) {
