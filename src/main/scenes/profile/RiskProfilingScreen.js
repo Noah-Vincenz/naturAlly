@@ -121,7 +121,8 @@ export function RiskProfilingScreen({route, navigation}) {
     try {
       insertRiskProfileAnswer(riskAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error('Error occurred when trying to insert Risk profile answer');
+      throw error;
     }
   };
 

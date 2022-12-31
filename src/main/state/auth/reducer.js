@@ -17,10 +17,10 @@ import {
   RESEND_OTP_FAILURE,
   LOGIN_SUCCESS,
   LOGIN_FAILURE,
-  FORGOT_PASSWORD_SUCCESS,
-  FORGOT_PASSWORD_FAILURE,
-  RESET_PASSWORD_SUCCESS,
-  RESET_PASSWORD_FAILURE,
+  FORGOT_PW_SUCCESS,
+  FORGOT_PW_FAILURE,
+  RESET_PW_SUCCESS,
+  RESET_PW_FAILURE,
 } from './types';
 
 export const authReducer = (state = AuthInitialState, action) => {
@@ -56,28 +56,28 @@ export const authReducer = (state = AuthInitialState, action) => {
         loginError: response,
         isLogin: false,
       };
-    case FORGOT_PASSWORD_SUCCESS:
+    case FORGOT_PW_SUCCESS:
       return {
         ...state,
         error: '',
         forgotPasswordData: response,
         isLoading: false,
       };
-    case FORGOT_PASSWORD_FAILURE:
+    case FORGOT_PW_FAILURE:
       return {
         ...state,
         isLoading: false,
         forgotError: response,
         forgotPasswordData: true,
       };
-    case RESET_PASSWORD_SUCCESS:
+    case RESET_PW_SUCCESS:
       return {
         ...state,
         error: '',
         isForgotPassword: response,
         isLoading: false,
       };
-    case RESET_PASSWORD_FAILURE:
+    case RESET_PW_FAILURE:
       return {
         ...state,
         isLoading: false,

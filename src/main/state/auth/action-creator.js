@@ -40,10 +40,10 @@ import {
   RESEND_OTP_FAILURE,
   LOGIN_SUCCESS,
   LOGIN_FAILURE,
-  FORGOT_PASSWORD_FAILURE,
-  FORGOT_PASSWORD_SUCCESS,
-  RESET_PASSWORD_FAILURE,
-  RESET_PASSWORD_SUCCESS,
+  FORGOT_PW_FAILURE,
+  FORGOT_PW_SUCCESS,
+  RESET_PW_FAILURE,
+  RESET_PW_SUCCESS,
 } from './types';
 
 export const signUp = (params, callback) => {
@@ -103,11 +103,11 @@ export const forgotPassword = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: FORGOT_PASSWORD_SUCCESS, payload: result});
+        dispatch({type: FORGOT_PW_SUCCESS, payload: result});
       },
       error: error => {
         dispatch({
-          type: FORGOT_PASSWORD_FAILURE,
+          type: FORGOT_PW_FAILURE,
           payload: error.data
             ? {message: error.data.message, status: error.status}
             : {message: 'cannot_FORGOT'},
@@ -127,11 +127,11 @@ export const resetPassword = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: RESET_PASSWORD_SUCCESS, payload: result});
+        dispatch({type: RESET_PW_SUCCESS, payload: result});
       },
       error: error => {
         dispatch({
-          type: RESET_PASSWORD_FAILURE,
+          type: RESET_PW_FAILURE,
           payload: error.data
             ? {message: error.data.message, status: error.status}
             : {message: 'cannot_RESET'},

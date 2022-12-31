@@ -13,7 +13,6 @@ import {
   FONT_SIZE_SMALL,
   FONT_SIZE_EXTRA_SMALL,
 } from 'resources/styles/typography';
-import {BLACK} from 'resources/styles/colours';
 import {useTranslation} from 'react-i18next';
 import {useSelector, useDispatch} from 'react-redux';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
@@ -27,9 +26,9 @@ import {
 import moment from 'moment';
 import {getStyles} from './style';
 import Button from '../../components/Button';
-import {changeColor} from '../../../state/theme/action-creator';
 import {formatAmount} from 'src/util/HelperFunctions';
 import {calculateGoalSuggestions} from '../util/GoalsCalculationUtil';
+import {getRandomNumber} from '../../../util/RandomGenerator';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText
@@ -128,7 +127,7 @@ export const AdditionalGoal = ({navigation, route}) => {
       getAsyncStorage('additionalGoals').then(additionalGoalsFromStorage => {
         getAsyncStorage('User_data').then(userData => {
           // create new goal object to be stored
-          const id = 'id' + Math.random().toString(16).slice(2);
+          const id = 'id' + getRandomNumber().toString(16).slice(2);
           const newGoal = {
             goalId:
               displayGoalValue && displayGoalValue.goalId
@@ -160,7 +159,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             let tempData = []; // Make a new array
             tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
             const editIndex = tempData.findIndex(
-              item => item.goalId == displayGoalValue.goalId,
+              item => item.goalId === displayGoalValue.goalId,
             );
             tempData[editIndex] = newGoal;
             currentAdditionalGoals = tempData;
@@ -171,7 +170,7 @@ export const AdditionalGoal = ({navigation, route}) => {
           ) // need to use JSON.stringify because AsyncStorage only accepts strings
             .then(_ => {
               return calculateGoalSuggestions(t).then(_ => {
-                console.log(`Completed goals calculation, navigating to Goals`);
+                console.log('Completed goals calculation, navigating to Goals');
                 navigation.navigate(t('Goals.Screens.Goals'));
               });
             });

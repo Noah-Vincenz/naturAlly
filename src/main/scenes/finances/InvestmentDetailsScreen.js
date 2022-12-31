@@ -4,22 +4,18 @@ import { FONT_SIZE_SMALL } from 'resources/styles/typography';
 import { GREY_MEDIUM } from 'resources/styles/colours';
 import {
   LineChart,
-  BarChart,
-  PieChart,
-  ProgressChart,
-  ContributionGraph,
-  StackedBarChart
-} from "react-native-chart-kit";
-import { Dimensions } from "react-native";
+} from 'react-native-chart-kit';
+import { Dimensions } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
+import {getRandomNumber} from '../../util/RandomGenerator';
 
-const screenWidth = Dimensions.get("window").width;
+const screenWidth = Dimensions.get('window').width;
 
 // TODO: add date time picker to pick time window of value development
 
 export function InvestmentDetailsScreen({ route, navigation }) {
-  const { investment } = route.params;
-  
+  const {investment} = route.params;
+
   const chartConfig = {
     // backgroundColor: "#e26a00",
     backgroundGradientFromOpacity: 0,
@@ -39,9 +35,9 @@ export function InvestmentDetailsScreen({ route, navigation }) {
       borderRadius: 16
     },
     propsForDots: {
-      r: "2",
-      strokeWidth: "2",
-      stroke: "#ffa726"
+      r: '2',
+      strokeWidth: '2',
+      stroke: '#ffa726',
     }
   };
 
@@ -51,16 +47,16 @@ export function InvestmentDetailsScreen({ route, navigation }) {
         <Text style={styles.titleText}>{trimName(investment.name)}</Text>
         <LineChart
           data={{
-            labels: ["January", "February", "March", "April", "May", "June"],
+            labels: ['January', 'February', 'March', 'April', 'May', 'June'],
             datasets: [
               {
                 data: [
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100,
-                  Math.random() * 100
+                  getRandomNumber(),
+                  getRandomNumber(),
+                  getRandomNumber(),
+                  getRandomNumber(),
+                  getRandomNumber(),
+                  getRandomNumber(),
                 ],
                 color: (opacity = 1) => `rgba(134, 65, 244, ${opacity})`, // optional
                 strokeWidth: 2 // optional

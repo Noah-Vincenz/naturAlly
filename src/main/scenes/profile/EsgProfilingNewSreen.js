@@ -17,7 +17,6 @@ import StepIndicator from 'react-native-step-indicator';
 import {useSelector} from 'react-redux';
 import {
   deleteESGProfileAnswer,
-  fetchESGAnswerFromQuestionAndId,
   fetchESGAnswerFromQuestionNumber,
   getAllESGProfileAnswer,
   insertESGProfileAnswer,
@@ -159,7 +158,8 @@ export function EsgProfilingNewScreen({navigation}) {
     try {
       insertESGProfileAnswer(riskAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error('Error occurred when trying to insert ESG profile answer');
+      throw error;
     }
   };
 

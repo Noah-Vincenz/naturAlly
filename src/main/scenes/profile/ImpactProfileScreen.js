@@ -23,7 +23,7 @@ import {
   insertESGProfileAnswer,
 } from '../../database/DatabaseConfig';
 import {RadioButtonWithTextNew} from '../../model/RadioButtons';
-import {FONT_SIZE_SMALL, FONT_SIZE_SMALL_15} from 'resources/styles/typography';
+import {FONT_SIZE_SMALL_15} from 'resources/styles/typography';
 import {
   questionFourOptions,
   questionOneOptions,
@@ -33,7 +33,6 @@ import {
 } from './util/EsgProfilingQuestionsData';
 import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
-import {setAsyncStorage} from '../../util/StorageHelper';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
 export function ImpactProfileScreen({navigation}) {
@@ -160,7 +159,8 @@ export function ImpactProfileScreen({navigation}) {
     try {
       insertESGProfileAnswer(riskAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error('Error occurred when trying to insert ESG profile answer');
+      throw error;
     }
   };
 
@@ -171,11 +171,7 @@ export function ImpactProfileScreen({navigation}) {
     if (answersList.length > 0) {
       for (let i = 0; i < optionList.length; i++) {
         const element = optionList[i];
-        if (checkIfDataIsTrue(answersList, element)) {
-          element.selected = true;
-        } else {
-          element.selected = false;
-        }
+        element.selected = checkIfDataIsTrue(answersList, element);
         returnList.push(element);
       }
     } else {

@@ -21,11 +21,9 @@ import {
   getAllCompleteRiskProfileAnswer,
   getAllRiskProfileAnswer,
   insertCompleteRiskProfileAnswer,
-  insertRiskProfileAnswer,
 } from '../../database/DatabaseConfig';
 import {
   RadioButtonWithTextNew,
-  TableRadioButton,
   TableRadioButtonNew,
 } from '../../model/RadioButtons';
 import {
@@ -40,7 +38,6 @@ import {
 } from '../profile/util/CompleteRiskProfilingQuestionsData';
 import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
-import {setAsyncStorage} from '../../util/StorageHelper';
 import {TableWrapper, Cols, Row, Table} from 'react-native-table-component';
 import {Slider} from '@miblanchard/react-native-slider';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
@@ -149,7 +146,10 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
     try {
       insertCompleteRiskProfileAnswer(riskAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error(
+        'Error occurred when trying to insert Complete Risk profile answer',
+      );
+      throw error;
     }
   };
 
@@ -172,7 +172,10 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
     try {
       insertCompleteRiskProfileAnswer(riskAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error(
+        'Error occurred when trying to insert Complete Risk profile answer',
+      );
+      throw error;
     }
   };
 

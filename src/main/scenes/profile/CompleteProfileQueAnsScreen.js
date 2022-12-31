@@ -16,17 +16,12 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import {Row, Rows, Table} from 'react-native-table-component';
 import {useSelector} from 'react-redux';
 import {
   getAllProfileAnswer,
   insertProfileAnswer,
-  insertRiskProfileAnswer,
 } from '../../database/DatabaseConfig';
-import {
-  RadioButtonWithTextNew,
-  TableRadioButton,
-} from '../../model/RadioButtons';
+import {RadioButtonWithTextNew} from '../../model/RadioButtons';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_12,
@@ -121,7 +116,8 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     try {
       insertProfileAnswer(profileAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error('Error occurred when trying to insert into profile answer');
+      throw error;
     }
   };
 

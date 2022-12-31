@@ -1,4 +1,5 @@
 import Realm from 'realm';
+
 export const QUESTIONS_SCHEMA = 'QuestionsSchema';
 export const OPTIONS_SCHEMA = 'OptionsSchema';
 export const CATEGORIES_SCHEMA = 'CategoriesSchema';
@@ -438,17 +439,14 @@ let fetchESGAnswerFromQuestionNumber = questionNumber => {
   const answers = realm
     .objects(ESG_PROFILE_ANSWERS_SCHEMA)
     .filtered("userId == '" + userId + "'");
-  const filteredAnswers = answers.filtered(
-    "questionNumber = '" + questionNumber + "'",
-  );
-  return filteredAnswers;
+  return answers.filtered("questionNumber = '" + questionNumber + "'");
 };
 
 // Add a Profile Answers using parameters
 let insertProfileAnswer = data => {
   const userId = getUserId();
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       PROFILE_ANSWERS_SCHEMA,
       {
         id: data.id,
@@ -460,7 +458,6 @@ let insertProfileAnswer = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
