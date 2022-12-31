@@ -24,10 +24,24 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
+      - name: Checkout the code
+        uses: actions/checkout@v2
 
       # Runs a set of commands using the runners shell
       - name: Install Node Dependencies
         run: yarn install
       - name: Run Tests
         run: yarn test
+
+  security-scan:
+    runs-on: ubuntu-latest
+    name: NodeJS Security Scan
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - name: Checkout the code
+        uses: actions/checkout@v2
+      - name: Nodejsscan Scan
+        id: njsscan
+        uses: ajinabraham/njsscan-action@master
+        with:
+          args: '.'
