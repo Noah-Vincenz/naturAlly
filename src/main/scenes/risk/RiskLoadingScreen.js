@@ -34,7 +34,7 @@ export function RiskLoadingScreen({navigation}) {
   const styles = getStyles(theme);
 
   return (
-    <SafeAreaView>
+    <SafeAreaView testID="@RiskLoadingScreen">
       {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
@@ -46,10 +46,12 @@ export function RiskLoadingScreen({navigation}) {
 
           <View style={styles.mainTopCont}>
             <Image
+              testID="@Image"
               source={require('../../resources/img/image_yellow_bg_border.png')}
               style={styles.mainContainer}
             />
             <ImageBackground
+              testID="@ImageBG"
               source={require('../../resources/img/square.png')}
               style={[styles.mainInnerCon]}>
               <View style={styles.textMsgContainer}>
@@ -65,6 +67,7 @@ export function RiskLoadingScreen({navigation}) {
                   {t('ImpactScreen.message')}
                 </Text>
                 <TouchableOpacity
+                  testID='@Button'
                   style={[styles.assessButtonViewStyle]}
                   onPress={() => navigation.navigate('RiskScreen')}>
                   <Text

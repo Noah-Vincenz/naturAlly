@@ -35,7 +35,7 @@ export default function AddAccount({navigation}) {
   const styles = getStyles(theme);
   const {t} = useTranslation();
   const [search, setSearch] = useState('');
-  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isModalVisible, setIsModalVisible] = useState(true);
   const columns = 2;
   const bankAccountData = [
     {
@@ -98,10 +98,12 @@ export default function AddAccount({navigation}) {
 
   return (
     <TouchableOpacity
+      testID='@AddAccountScreen'
       style={styles.container}
       activeOpacity={1}
       onPress={() => Keyboard.dismiss()}>
       <Inputfield
+        testID='@SearchInput'
         style={styles.inputStyle}
         onChangeText={text => searchFilterFunction(text)}
         value={search}
@@ -122,8 +124,9 @@ export default function AddAccount({navigation}) {
         />
       )}
       <FlatList
+        testID='@FlatList'
         data={bankData} // we only want to display the first 6 banks; the others can be searched
-        numColumns={columns}
+        numColumns={2}
         contentContainerStyle={{flexGrow: 1}}
         keyExtractor={(item, index) => `list-item-${index}`}
         renderItem={renderItem}

@@ -76,7 +76,6 @@ export default function SettingScreen({navigation}) {
 
   const onChangeTheme = async val => {
     toggleThemeSwitch(val);
-    console.log('val', val);
     if (val) {
       dispatchTheme(switchTheme(DarkTheme));
       setAsyncStorage('themeMode', 'Dark');

@@ -55,7 +55,6 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
                     // prepare calculations
                     console.debug(`Preparing calculations`);
                     const [day, month, year] = data.dob.split('/');
-                    console.log('day', day, month, year);
                     const dobAsDate = new Date(
                       Date.UTC(
                         parseInt(year),

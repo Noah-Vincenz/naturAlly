@@ -102,7 +102,6 @@ export function AccountsScreen({navigation}) {
   }, []);
 
   const forceRefreshFromBank = bankAccessId => {
-    console.log('Force refreshing access from bank');
     getAsyncStorage('User_data').then(userAccess => {
       refreshBankAccess(userAccess, bankAccessId).then(response => {
         if (response.status == 201) {
@@ -119,9 +118,7 @@ export function AccountsScreen({navigation}) {
     getAsyncStorage('User_data').then(userAccess => {
       renewUserConsent(userAccess, href).then(response => {
         const location = response.headers.get('Location');
-        if (location == null) {
-          console.log('Could not create consent renewal URL.');
-        } else {
+        if (location != null) {
           const redirectURL = location + `&callbackUrl=${initialUrl}`;
           Linking.openURL(redirectURL);
         }
@@ -130,7 +127,6 @@ export function AccountsScreen({navigation}) {
   };
 
   const retrieveAccounts = () => {
-    console.log('Retrieving bank accesses');
     getAsyncStorage('User_data').then(userAccess => {
       getBankAccesses(userAccess).then(response => {
         const accesses = [];
@@ -178,9 +174,7 @@ export function AccountsScreen({navigation}) {
     getAsyncStorage('User_data').then(userTokenFromStorage => {
       createBankAccess(userTokenFromStorage).then(response => {
         const location = response.headers.get('Location');
-        if (location == null) {
-          console.log('Could not create bank access URL.');
-        } else {
+        if (location != null) {
           const redirectURL = location + `&callbackUrl=${initialUrl}`;
           Linking.openURL(redirectURL);
         }
@@ -216,8 +210,6 @@ export function AccountsScreen({navigation}) {
       </View>
     );
   };
-
-  console.log(state.bankAccesses);
 
   const renderContent = section => {
     return (
