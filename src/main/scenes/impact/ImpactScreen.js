@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Dimensions,
@@ -18,9 +18,9 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {BottomSheet} from '../../components/BottomSheet';
-import {MyAppBar} from '../../components/MyAppBar';
+import { useSelector } from 'react-redux';
+import { BottomSheet } from '../../components/BottomSheet';
+import { MyAppBar } from '../../components/MyAppBar';
 import {
   BALTIC_SEA,
   EBONY,
@@ -34,11 +34,11 @@ import {
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {ProgressChart} from 'react-native-chart-kit';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { ProgressChart } from 'react-native-chart-kit';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 
-export function ImpactScreen({route, navigation}) {
+export function ImpactScreen({ route, navigation }) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
   const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
@@ -50,7 +50,7 @@ export function ImpactScreen({route, navigation}) {
   const [portfolioList, setPortfolioList] = useState([]);
   const [investorProfile, setInvestorProfile] = useState(null);
   const [esgProfileScore, setEsgProfileScore] = useState('-');
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -58,7 +58,6 @@ export function ImpactScreen({route, navigation}) {
     makeData();
     getAsyncStorage('esgScore').then(esgScore => {
       getAsyncStorage('portfolioList').then(portfolioList => {
-        console.log('portfolioList', portfolioList);
         if (portfolioList) {
           let tempAmount = [];
           let tempLabel = [];
@@ -87,7 +86,6 @@ export function ImpactScreen({route, navigation}) {
           setChartData(tempChartData);
         }
       });
-      console.log('Get esgScore ', esgScore);
       if (esgScore === null || esgScore === 'null') {
         setEsgProfileScore('-');
       } else {
@@ -104,8 +102,7 @@ export function ImpactScreen({route, navigation}) {
     });
     if (route.params !== undefined) {
       if (route.params.esgScore !== undefined) {
-        const {esgScore, portfolioList} = route.params;
-        console.log('@@esgScore, portfolioList', esgScore, portfolioList);
+        const { esgScore, portfolioList } = route.params;
 
         let esgProfileMeaning = '';
         setAsyncStorage('portfolioList', portfolioList).then(_ => {
@@ -143,7 +140,6 @@ export function ImpactScreen({route, navigation}) {
   };
 
   const renderProgessView = () => {
-    console.log('@@esgProfileScore', esgProfileScore);
     let FinalRating = esgProfileScore;
     return progressList.map((item, index) => {
       return (
@@ -173,10 +169,10 @@ export function ImpactScreen({route, navigation}) {
     return Number(amountData).toFixed(0);
   };
 
-  const renderItem = ({item, index}) => {
+  const renderItem = ({ item, index }) => {
     const key = `${index}`;
     return (
-      <View key={key} style={{flexDirection: 'row', marginBottom: 8}}>
+      <View key={key} style={{ flexDirection: 'row', marginBottom: 8 }}>
         <View
           style={[
             styles.legendIconStyle,
@@ -186,18 +182,17 @@ export function ImpactScreen({route, navigation}) {
           ]}
         />
 
-        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${
-          chartData.labels[index]
-        }`}</Text>
+        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${chartData.labels[index]
+          }`}</Text>
       </View>
     );
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.container}>
         <MyAppBar
-          imageLeftStyle={{marginLeft: wp('2%')}}
+          imageLeftStyle={{ marginLeft: wp('2%') }}
           titleName={t('EarthScreen.impact')}
           titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-logo-1.png')}
@@ -242,7 +237,7 @@ export function ImpactScreen({route, navigation}) {
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
-                  {color: theme.WHITE},
+                  { color: theme.WHITE },
                 ]}>
                 {esgProfileScore !== '-'
                   ? t('EarthScreen.ReAssess')
@@ -253,7 +248,7 @@ export function ImpactScreen({route, navigation}) {
               style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
               activeOpacity={1}
               disabled={true}
-              onPress={() => {}}>
+              onPress={() => { }}>
               <Text style={styles.investmentButtonTextStyle}>
                 {t('EarthScreen.CompleteSustainabilityProfile')}
               </Text>
@@ -272,11 +267,11 @@ export function ImpactScreen({route, navigation}) {
                     backgroundGradientFrom: theme.BG_BLACK,
                     backgroundGradientTo: theme.BG_BLACK,
                     decimalPlaces: 2, // optional, defaults to 2dp
-                    propsForLabels: {fill: theme.WHITE},
+                    propsForLabels: { fill: theme.WHITE },
                     color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`, // dark RED_MARS
                     style: {},
                   }}
-                  style={{margin: 2}}
+                  style={{ margin: 2 }}
                   hasLegend={false}
                   hideLegend={true}
                 />
@@ -340,7 +335,7 @@ export function ImpactScreen({route, navigation}) {
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
-                  {color: theme.WHITE},
+                  { color: theme.WHITE },
                 ]}>
                 {t('EarthScreen.done')}
               </Text>

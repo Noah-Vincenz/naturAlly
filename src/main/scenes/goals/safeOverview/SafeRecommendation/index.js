@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Text,
   View,
@@ -6,13 +6,13 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import {Dimensions} from 'react-native';
-import {WHITE_DARK} from 'resources/styles/colours';
-import {getAsyncStorage, setAsyncStorage} from 'src/util/StorageHelper';
-import {formatAmount, parseFloatNumber} from 'src/util/HelperFunctions';
+import { Dimensions } from 'react-native';
+import { WHITE_DARK } from 'resources/styles/colours';
+import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper';
+import { formatAmount, parseFloatNumber } from 'src/util/HelperFunctions';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import {Slider} from '@miblanchard/react-native-slider';
-import {goalEnum} from 'src/scenes/goals/util/GoalsCalculationUtil';
+import { Slider } from '@miblanchard/react-native-slider';
+import { goalEnum } from 'src/scenes/goals/util/GoalsCalculationUtil';
 import {
   TwoButtonChangeRecommendationAlertModalDateTimePicker,
   TwoButtonChangeRecommendationAlertModalSlider,
@@ -22,11 +22,11 @@ import {
   PropertyPensionExplanationModalAlertOK,
   CapitalExplanationModalAlertOK,
 } from '../SafeRecommendationScreenModalAlert';
-import {useSelector} from 'react-redux';
-import {getStyles} from './styles';
-import {useTranslation} from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { getStyles } from './styles';
+import { useTranslation } from 'react-i18next';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {GREY_DARK_EXTRA_1} from '../../../../resources/styles/colours';
+import { GREY_DARK_EXTRA_1 } from '../../../../resources/styles/colours';
 import {
   getAllSafeRecommendationData,
   updateSafeRecommendationData,
@@ -34,8 +34,8 @@ import {
 
 const moment = require('moment');
 
-export function SafeRecommendation({route, navigation}) {
-  const {t} = useTranslation();
+export function SafeRecommendation({ route, navigation }) {
+  const { t } = useTranslation();
   const [isLoading, setLoading] = useState(true);
   // for states
   const [goalDate, setGoalDate] = useState(null); // TODO: get from DB
@@ -114,7 +114,6 @@ export function SafeRecommendation({route, navigation}) {
 
   useEffect(() => {
     const safe = getAllSafeRecommendationData();
-    console.log('safe---->', safe[0]);
     const safeRecommendationsFromStorage = safe[0];
     console.log(
       'safeRecommendationsFromStorage',
@@ -159,7 +158,7 @@ export function SafeRecommendation({route, navigation}) {
 
   return (
     <ScrollView
-      contentContainerStyle={{flexGrow: 1}}
+      contentContainerStyle={{ flexGrow: 1 }}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
       onScroll={handleScroll}>
@@ -202,7 +201,6 @@ export function SafeRecommendation({route, navigation}) {
                 updateSafeRecommendationData(goalEnum.GOAL_DATE, selectedDate);
                 onDateChange(event, selectedDate);
               } else {
-                console.log('=========ELSE============');
                 setDateChangeEventParam(event);
                 setDateChangeSelectedDateParam(selectedDate);
                 setEditingRecommendationAlertEnabled(true);

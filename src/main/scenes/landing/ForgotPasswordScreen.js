@@ -1,23 +1,23 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,
 } from '../../resources/styles/typography';
-import {BLACK} from '../../resources/styles/typography';
-import {useTranslation} from 'react-i18next';
-import {useSelector, useDispatch} from 'react-redux';
+import { BLACK } from '../../resources/styles/typography';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily.js';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily.js';
 import Inputfield from '../components/Inputfield';
 import Toast from 'react-native-toast-message';
-import {forgotPassword} from '../../state/auth/action-creator';
+import { forgotPassword } from '../../state/auth/action-creator';
 
-export function ForgotPasswordScreen({navigation}) {
-  const {t} = useTranslation();
+export function ForgotPasswordScreen({ navigation }) {
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [emailValid, setEmailValid] = useState(false);
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -37,12 +37,10 @@ export function ForgotPasswordScreen({navigation}) {
         type: 'customToast',
         text1: 'Use a valid Email',
       });
-      console.log('Your email address is not valid');
       setEmailValid(false);
       setEmail(mail);
       return false;
     } else {
-      console.log('sdss');
       setEmailValid(true);
       setEmail(mail);
       otpCallFunc();
@@ -56,7 +54,6 @@ export function ForgotPasswordScreen({navigation}) {
       forgotPassword(params, result => {
         if (result) {
           setTimeout(() => {
-            console.log('forgot--OTP--->', result.data && result.data.otpCode);
             Toast.show({
               type: 'customToast',
               text1: result && result.message,
@@ -80,12 +77,12 @@ export function ForgotPasswordScreen({navigation}) {
     themeColor === theme.PRIMARY_GREEN
       ? require('resources/img/message-active-green.png')
       : themeColor === theme.PRIMARY_YELLOW
-      ? require('resources/img/message-active-yellow.png')
-      : themeColor === theme.PRIMARY_BLUE
-      ? require('resources/img/message-active-blue.png')
-      : themeColor === theme.PRIMARY_RED
-      ? require('resources/img/message-active-pink.png')
-      : require('resources/img/message-active.png');
+        ? require('resources/img/message-active-yellow.png')
+        : themeColor === theme.PRIMARY_BLUE
+          ? require('resources/img/message-active-blue.png')
+          : themeColor === theme.PRIMARY_RED
+            ? require('resources/img/message-active-pink.png')
+            : require('resources/img/message-active.png');
 
   return (
     <View style={styles.container}>
@@ -155,7 +152,7 @@ export function ForgotPasswordScreen({navigation}) {
         <Text style={styles.bottomLinkText}>
           {t('Login.BottomLink')}
           {'  '}
-          <Text style={{color: themeColor}}>{t('Login.BottomActiveLink')}</Text>
+          <Text style={{ color: themeColor }}>{t('Login.BottomActiveLink')}</Text>
         </Text>
       </TouchableOpacity>
     </View>

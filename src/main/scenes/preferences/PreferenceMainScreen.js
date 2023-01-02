@@ -89,7 +89,6 @@ export function PreferenceMainScreen({ navigation }) {
     console.log("loaded");
   }, []);
   const searchUser = (text) => {
-    console.log(text);
 
     setSearch(text);
 
@@ -114,12 +113,10 @@ export function PreferenceMainScreen({ navigation }) {
     arrayToSort.sort(function (a, b) {
       return a[1] - b[1];
     });
-    console.log(arrayToSort);
     var sortedArray = [];
     arrayToSort.forEach((it) => {
       sortedArray.push(it[0]);
     });
-    // console.log(sortedArray);
     setFilteredPreference(sortedArray);
   };
 

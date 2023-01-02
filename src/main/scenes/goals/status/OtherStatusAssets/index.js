@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Text,
   View,
@@ -6,10 +6,10 @@ import {
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
-import {Dimensions} from 'react-native';
-import {formatAmount} from 'src/util/HelperFunctions';
-import {FlatList, TextInput} from 'react-native-gesture-handler';
-import {setAsyncStorage, getAsyncStorage} from 'src/util/StorageHelper';
+import { Dimensions } from 'react-native';
+import { formatAmount } from 'src/util/HelperFunctions';
+import { FlatList, TextInput } from 'react-native-gesture-handler';
+import { setAsyncStorage, getAsyncStorage } from 'src/util/StorageHelper';
 import {
   calculateGoalSuggestions,
   srriEnum,
@@ -18,9 +18,9 @@ import {
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DropDownPicker from 'react-native-dropdown-picker';
-import {useSelector} from 'react-redux';
-import {getStyles} from './styles';
-import {useTranslation} from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { getStyles } from './styles';
+import { useTranslation } from 'react-i18next';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText
@@ -29,11 +29,11 @@ const getValueTextInputChange = numberAsText => {
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
 
-export function OtherStatusAssets({navigation, route}) {
-  const {t} = useTranslation();
+export function OtherStatusAssets({ navigation, route }) {
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {nextScreen, netIncome, srriData} = route.params;
+  const { nextScreen, netIncome, srriData } = route.params;
   const [isLoading, setLoading] = useState(true);
   const [activeSections, setActiveSections] = useState([]);
   const [sections, setSections] = useState([
@@ -196,7 +196,7 @@ export function OtherStatusAssets({navigation, route}) {
             data={section.content}
             scrollEnabled={false}
             listKey={(item, index) => `list-item-${index}`}
-            renderItem={({item, index}) => (
+            renderItem={({ item, index }) => (
               <View>
                 <View style={styles.assetView}>
                   <View style={styles.dropDownPickerView}>
@@ -205,7 +205,7 @@ export function OtherStatusAssets({navigation, route}) {
                       value={
                         sections[section.index].content[item.index].type.label
                           ? sections[section.index].content[item.index].type
-                              .label
+                            .label
                           : dropDownItems[section.index][0].label
                       }
                       listMode="SCROLLVIEW"
@@ -240,9 +240,9 @@ export function OtherStatusAssets({navigation, route}) {
                       labelStyle={styles.selectedDropDownItemText}
                       defaultValue={
                         sections[section.index].content.length > 0 &&
-                        sections[section.index].content[item.index].type != ''
+                          sections[section.index].content[item.index].type != ''
                           ? sections[section.index].content[item.index].type
-                              .label
+                            .label
                           : dropDownItems[section.index][0].value
                       }
                       onSelectItem={newSelectedItemType => {
@@ -284,7 +284,7 @@ export function OtherStatusAssets({navigation, route}) {
                             // 2. Make a shallow copy of the item you want to mutate
                             let itemCopy = {
                               ...sectionsCopy[section.index].content[
-                                item.index
+                              item.index
                               ],
                             };
                             // 3. Mutate the item
@@ -315,7 +315,7 @@ export function OtherStatusAssets({navigation, route}) {
                             // 2. Make a shallow copy of the item you want to mutate
                             let itemCopy = {
                               ...sectionsCopy[section.index].content[
-                                item.index
+                              item.index
                               ],
                             };
                             // 3. Mutate the item
@@ -435,7 +435,7 @@ export function OtherStatusAssets({navigation, route}) {
     );
   };
 
-  const renderItem = ({item, index}) => {
+  const renderItem = ({ item, index }) => {
     return (
       <View key={index.toString()}>
         <Accordion
@@ -459,7 +459,7 @@ export function OtherStatusAssets({navigation, route}) {
           <Text
             style={[
               styles.continueButtonText,
-              {color: theme.PRIMARY_TEXT_COLOR},
+              { color: theme.PRIMARY_TEXT_COLOR },
             ]}>
             {t('back')}
           </Text>
@@ -501,8 +501,8 @@ export function OtherStatusAssets({navigation, route}) {
                         )
                         .forEach(
                           it =>
-                            (propertySavingsSum =
-                              propertySavingsSum + it.value),
+                          (propertySavingsSum =
+                            propertySavingsSum + it.value),
                         );
                       console.log(
                         `Calculated property savings sum: ${propertySavingsSum}`,
@@ -537,7 +537,6 @@ export function OtherStatusAssets({navigation, route}) {
                         }
                       } else {
                         setAsyncStorage('goalStatusComplete', true).then(_ => {
-                          console.log(`Navigating directly to ${nextScreen}`);
                           navigation.navigate(nextScreen);
                         });
                       }
@@ -559,7 +558,7 @@ export function OtherStatusAssets({navigation, route}) {
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
         <View
-          contentContainerStyle={{flexGrow: 1}}
+          contentContainerStyle={{ flexGrow: 1 }}
           keyboardShouldPersistTaps="handled"
           style={styles.mainContainer}>
           <FlatList

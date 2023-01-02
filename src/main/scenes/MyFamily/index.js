@@ -7,16 +7,16 @@ import {
   Platform,
   TouchableOpacity,
 } from 'react-native';
-import React, {useState} from 'react';
-import {getStyles} from './style';
-import {useDispatch, useSelector} from 'react-redux';
+import React, { useState } from 'react';
+import { getStyles } from './style';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL,
 } from '../../resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import Button from '../components/Button';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import Inputfield from '../components/Inputfield';
 import {
   widthPercentageToDP as wp,
@@ -24,14 +24,14 @@ import {
 } from 'react-native-responsive-screen';
 import moment from 'moment';
 import CalendarPicker from 'react-native-calendar-picker';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {updateUser} from '../../state/auth/action-creator';
-import {myFamilyProfileDetailsAction} from '../../state/home/action-creator';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { updateUser } from '../../state/auth/action-creator';
+import { myFamilyProfileDetailsAction } from '../../state/home/action-creator';
 import Toast from 'react-native-toast-message';
 
 // let setIndex;
 let setParentIndex = 0;
-export default function MyFamily({navigation, route}) {
+export default function MyFamily({ navigation, route }) {
   // const {navigationData} = route.params
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color);
@@ -41,10 +41,10 @@ export default function MyFamily({navigation, route}) {
   const [partnerDob, setPartnerDob] = useState('');
   const [children, setChildren] = useState('');
   const [childrenDob, setChildrenDob] = useState('');
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const data = {
-    partnerData: {partnerName: '', dateOfBirth: ''},
-    childrens: [{childName: '', dateOfBirth: ''}],
+    partnerData: { partnerName: '', dateOfBirth: '' },
+    childrens: [{ childName: '', dateOfBirth: '' }],
   };
   const [familyData, setFamilyData] = useState(data);
 
@@ -113,14 +113,13 @@ export default function MyFamily({navigation, route}) {
   };
 
   const onDateChildChange = date => {
-    const formattedDate = moment(date).format('DD/MM/YYYY');
-    let tempData = {...familyData};
+    const formattedDate = moment(date).format('YYYY-MM-DD');
+    let tempData = { ...familyData };
 
     if (dateTextColor) {
       tempData.partnerData.dateOfBirth = formattedDate;
       setFamilyData(tempData);
     } else {
-      console.log({date, setIndex});
 
       let itemCopy = {
         ...tempData.childrens[setIndex],
@@ -135,7 +134,6 @@ export default function MyFamily({navigation, route}) {
   };
 
   const handleChildPressCalender = index => {
-    console.log('index', index);
     setNewIndex(index);
     setShowChildCalender(true);
     setDateChildTextColor(true);
@@ -145,16 +143,15 @@ export default function MyFamily({navigation, route}) {
   };
 
   const setPartnerName = (val, index) => {
-    console.log({val, index});
-    let tempData = {...familyData};
+    let tempData = { ...familyData };
     tempData.partnerData.partnerName = val;
     setFamilyData(tempData);
   };
 
-  const renderItem = ({item, index}) => {
+  const renderItem = ({ item, index }) => {
     return (
       <View>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Inputfield
             style={styles.inputStyle}
             onChangeText={val => {
@@ -167,7 +164,7 @@ export default function MyFamily({navigation, route}) {
             <View
               style={[
                 styles.calenderInputContainer,
-                {marginTop: selectedDate ? hp('1.5%') : hp('3%')},
+                { marginTop: selectedDate ? hp('1.5%') : hp('3%') },
               ]}>
               {selectedDate && (
                 <Text style={styles.inputParagraphText}>
@@ -179,10 +176,10 @@ export default function MyFamily({navigation, route}) {
                 style={[
                   styles.calenderInputContainer1,
                   dateTextColor
-                    ? {borderColor: themeColor}
-                    : {borderColor: theme.PRIMARY_BORDER_COLOR},
+                    ? { borderColor: themeColor }
+                    : { borderColor: theme.PRIMARY_BORDER_COLOR },
                 ]}>
-                <View style={{justifyContent: 'center'}}>
+                <View style={{ justifyContent: 'center' }}>
                   <Text
                     style={{
                       color: dateTextColor
@@ -288,7 +285,7 @@ export default function MyFamily({navigation, route}) {
   };
 
   const setInputValue = (val, index) => {
-    let tempData = {...familyData};
+    let tempData = { ...familyData };
     let itemCopy = {
       ...tempData.childrens[index],
     };
@@ -297,10 +294,10 @@ export default function MyFamily({navigation, route}) {
     setFamilyData(tempData);
   };
 
-  const renderChildren = ({item, index}) => {
+  const renderChildren = ({ item, index }) => {
     return (
       <View>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Inputfield
             style={styles.inputStyle}
             value={item.childName}
@@ -331,10 +328,10 @@ export default function MyFamily({navigation, route}) {
                 style={[
                   styles.calenderInputContainer1,
                   index == setIndex && dateChildTextColor
-                    ? {borderColor: themeColor}
-                    : {borderColor: theme.PRIMARY_BORDER_COLOR},
+                    ? { borderColor: themeColor }
+                    : { borderColor: theme.PRIMARY_BORDER_COLOR },
                 ]}>
-                <View style={{justifyContent: 'center'}}>
+                <View style={{ justifyContent: 'center' }}>
                   <Text
                     style={{
                       color:
@@ -375,8 +372,8 @@ export default function MyFamily({navigation, route}) {
   };
 
   const addAnotherChild = () => {
-    let data = {...familyData};
-    data.childrens.push({childName: '', dateOfBirth: ''});
+    let data = { ...familyData };
+    data.childrens.push({ childName: '', dateOfBirth: '' });
 
     setFamilyData(data);
   };
@@ -424,34 +421,34 @@ export default function MyFamily({navigation, route}) {
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/date-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/date-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/date-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/date-active-pink.png')
-      : require('resources/img/date-active.png');
+        ? require('resources/img/date-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/date-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/date-active-pink.png')
+            : require('resources/img/date-active.png');
 
   const leftArrowActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/left-arrow-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/left-arrow-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/left-arrow-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/left-arrow-pink.png')
-      : require('resources/img/left-arrow.png');
+        ? require('resources/img/left-arrow-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/left-arrow-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/left-arrow-pink.png')
+            : require('resources/img/left-arrow.png');
 
   const rightArrowActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/right-arrow-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/right-arrow-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/right-arrow-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/right-arrow-pink.png')
-      : require('resources/img/right-arrrow.png');
+        ? require('resources/img/right-arrow-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/right-arrow-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/right-arrow-pink.png')
+            : require('resources/img/right-arrrow.png');
 
   return (
     <SafeAreaView style={styles.safeArea}>

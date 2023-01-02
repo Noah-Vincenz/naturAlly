@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect} from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   SafeAreaView,
   Text,
@@ -9,36 +9,34 @@ import {
   ScrollView,
 } from 'react-native';
 import OtpInputs from 'react-native-otp-inputs';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import Toast from 'react-native-toast-message';
-import {useTranslation} from 'react-i18next';
-import {useSelector, useDispatch} from 'react-redux';
-import {getStyles} from './style';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
+import { getStyles } from './style';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import {BLACK} from 'resources/styles/colours';
-import {FONT_SIZE_STANDARD_LARGE} from 'resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import { BLACK } from 'resources/styles/colours';
+import { FONT_SIZE_STANDARD_LARGE } from 'resources/styles/typography';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import {
   resendOTP,
   restoreUsertoken,
   verifyOTP,
 } from '../../state/auth/action-creator';
 
-export function VerificationCode({navigation, route}) {
-  // console.log("route.params.otpppp==>",route.params.otp)
+export function VerificationCode({ navigation, route }) {
   const [otpcode, setOtpCode] = useState(route?.params?.otp);
   const [forgotPass, setForgotPass] = useState(false);
   const [code, setCode] = useState('');
   const [resendCode, setResendCode] = useState('');
   const theme = useSelector(state => state.ThemeReducer.theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const states = useSelector(state => state.authReducer);
   const styles = getStyles(theme, themeColor);
-  // console.log('state', states);
   const dispatch = useDispatch();
 
   const handleSubmit = () => {
@@ -108,13 +106,10 @@ export function VerificationCode({navigation, route}) {
     //   });
   };
   const bootstrapAsync = async () => {
-    console.log('qwer');
     if (forgotPass) {
-      console.log('here');
       navigation.navigate('New Password');
     } else {
       getAsyncStorage('User_data').then(userTokenFromStorage => {
-        console.log('/////', userTokenFromStorage);
         if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
           const setData = {
             ...userTokenFromStorage,
@@ -133,7 +128,7 @@ export function VerificationCode({navigation, route}) {
       <ImageBackground
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
-        style={{flex: 1}}>
+        style={{ flex: 1 }}>
         <ScrollView>
           <View style={styles.LogoImageContainer}>
             {theme.mode === 'Dark' ? (

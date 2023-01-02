@@ -1,12 +1,12 @@
-import {View, Text, ScrollView, StyleSheet} from 'react-native';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import React from 'react';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_15,
   FONT_SIZE_SMALL_16,
 } from '../../resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -19,22 +19,20 @@ import {
   GREY_MEDIUM,
   RED_ERROR,
 } from '../../resources/styles/colours';
-import {useTranslation} from 'react-i18next';
-import {getImageSourcePath} from '../../util/AccountUtils';
+import { useTranslation } from 'react-i18next';
+import { getImageSourcePath } from '../../util/AccountUtils';
 
-export default function TransactionDetail({route, navigation}) {
+export default function TransactionDetail({ route, navigation }) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
-  console.log('route', route);
-  const {transaction} = route.params;
-  console.log('transaction', transaction);
+  const { t } = useTranslation();
+  const { transaction } = route.params;
 
   return (
     <ScrollView>
-      <View style={{marginVertical: hp('4%'), marginHorizontal: wp('2%')}}>
+      <View style={{ marginVertical: hp('4%'), marginHorizontal: wp('2%') }}>
         <Text style={[styles.labelText, {}]}>{'Sender'}</Text>
-        <Text style={[styles.label, {marginVertical: hp('1%')}]}>
+        <Text style={[styles.label, { marginVertical: hp('1%') }]}>
           {transaction.transactionName}
         </Text>
         <View style={styles.separator} />
@@ -43,32 +41,32 @@ export default function TransactionDetail({route, navigation}) {
         <Text
           style={[
             styles.label,
-            {marginVertical: hp('1%'), color: transaction.isProfit ? GREEN_SUCCESS : RED_ERROR},
+            { marginVertical: hp('1%'), color: transaction.isProfit ? GREEN_SUCCESS : RED_ERROR },
           ]}>
           {transaction.profitValue}
         </Text>
         <View style={styles.separator} />
 
         <Text style={styles.labelText}>{'Reference'}</Text>
-        <Text style={[styles.label, {marginVertical: hp('1%')}]}>
+        <Text style={[styles.label, { marginVertical: hp('1%') }]}>
           {transaction.reference}
         </Text>
         <View style={styles.separator} />
 
         <Text style={styles.labelText}>{'Category'}</Text>
-        <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.category ? transaction.category : '---' }
+        <Text style={[styles.label, { marginVertical: hp('1%') }]}>
+          {transaction.category ? transaction.category : '---'}
         </Text>
         <View style={styles.separator} />
 
         <Text style={styles.labelText}>{'Date posted'}</Text>
-        <Text style={[styles.label, {marginVertical: hp('1%')}]}>
+        <Text style={[styles.label, { marginVertical: hp('1%') }]}>
           {transaction.datePosted}
         </Text>
         <View style={styles.separator} />
 
         <Text style={styles.labelText}>{'Transaction date'}</Text>
-        <Text style={[styles.label, {marginVertical: hp('1%')}]}>
+        <Text style={[styles.label, { marginVertical: hp('1%') }]}>
           {transaction.transactionDate}
         </Text>
       </View>

@@ -1,5 +1,5 @@
-import React, {useEffect, useState, useReducer, useCallback} from 'react';
-import {Icon} from 'react-native-elements';
+import React, { useEffect, useState, useReducer, useCallback } from 'react';
+import { Icon } from 'react-native-elements';
 import {
   RefreshControl,
   ScrollView,
@@ -13,10 +13,10 @@ import {
   Linking,
   LogBox,
 } from 'react-native';
-import {FONT_WEIGHT_BOLD, FONT_SIZE_HEADING} from 'resources/styles/typography';
-import {WHITE, SECONDARY} from 'resources/styles/colours';
+import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
+import { WHITE, SECONDARY } from 'resources/styles/colours';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {getAsyncStorage} from 'src/util/StorageHelper';
+import { getAsyncStorage } from 'src/util/StorageHelper';
 import {
   base_url,
   joinPath,
@@ -38,7 +38,7 @@ import {
   FONT_SIZE_STANDARD,
   FONT_WEIGHT_REGULAR,
 } from 'resources/styles/typography';
-import {getLogoSourcePath, getRealBankId} from 'src/util/AccountUtils';
+import { getLogoSourcePath, getRealBankId } from 'src/util/AccountUtils';
 import {
   accountsReducer,
   initialState,
@@ -53,13 +53,13 @@ import {
   triggerPayment,
   getBankProduct,
 } from '../../util/BanksApiUtils';
-import {Pressable} from 'react-native';
+import { Pressable } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
-import {FONT_SIZE_STANDARD_LARGE} from '../../resources/styles/typography';
-import {DARK_BACKGROUND} from '../../resources/styles/colours';
-import {formatAmount} from '../../util/HelperFunctions';
-import {useTranslation} from 'react-i18next';
-import {useSelector} from 'react-redux';
+import { FONT_SIZE_STANDARD_LARGE } from '../../resources/styles/typography';
+import { DARK_BACKGROUND } from '../../resources/styles/colours';
+import { formatAmount } from '../../util/HelperFunctions';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 // need to find way to not use FlatList inside ScrollView (if possible)
 LogBox.ignoreLogs([
@@ -85,24 +85,23 @@ const useInitialURL = () => {
     };
     getUrlAsync();
   });
-  return {url, processing};
+  return { url, processing };
 };
 
-export function AccountsScreen({navigation}) {
+export function AccountsScreen({ navigation }) {
   const [state, dispatch] = useReducer(accountsReducer, initialState);
-  const {url: initialUrl, processing} = useInitialURL();
+  const { url: initialUrl, processing } = useInitialURL();
   const [activeSections, setActiveSections] = useState([]);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
 
   // functions
   const onRefreshControlPulled = useCallback(() => {
-    dispatch({type: 'REFRESH'}); // sets refreshing to true
+    dispatch({ type: 'REFRESH' }); // sets refreshing to true
     retrieveAccounts();
   }, []);
 
   const forceRefreshFromBank = bankAccessId => {
-    console.log('Force refreshing access from bank');
     getAsyncStorage('User_data').then(userAccess => {
       refreshBankAccess(userAccess, bankAccessId).then(response => {
         if (response.status == 201) {
@@ -115,7 +114,6 @@ export function AccountsScreen({navigation}) {
   };
 
   const renewConsent = href => {
-    console.log('Renewing user consent for bank');
     getAsyncStorage('User_data').then(userAccess => {
       renewUserConsent(userAccess, href).then(response => {
         const location = response.headers.get('Location');
@@ -130,7 +128,6 @@ export function AccountsScreen({navigation}) {
   };
 
   const retrieveAccounts = () => {
-    console.log('Retrieving bank accesses');
     getAsyncStorage('User_data').then(userAccess => {
       getBankAccesses(userAccess).then(response => {
         const accesses = [];
@@ -161,7 +158,7 @@ export function AccountsScreen({navigation}) {
           accesses.sort(compare);
           return accesses;
         }, []);
-        dispatch({type: 'LOAD_ACCESSES', listOfAccesses: groupedAccesses}); // sets loading to false and sets accounts
+        dispatch({ type: 'LOAD_ACCESSES', listOfAccesses: groupedAccesses }); // sets loading to false and sets accounts
       });
     });
   };
@@ -202,23 +199,20 @@ export function AccountsScreen({navigation}) {
               name="keyboard-arrow-up"
               color={WHITE_DARK}
               size={35}
-              style={{backgroundColor: theme.PRIMARY_BACKGROUND_COLOR}}
+              style={{ backgroundColor: theme.PRIMARY_BACKGROUND_COLOR }}
             />
           ) : (
             <Icon
               name="keyboard-arrow-down"
               color={WHITE_DARK}
               size={35}
-              style={{backgroundColor: theme.PRIMARY_BACKGROUND_COLOR}}
+              style={{ backgroundColor: theme.PRIMARY_BACKGROUND_COLOR }}
             />
           )}
         </View>
       </View>
     );
   };
-
-  console.log(state.bankAccesses);
-
   const renderContent = section => {
     return (
       <FlatList
@@ -226,11 +220,11 @@ export function AccountsScreen({navigation}) {
         data={section.content}
         scrollEnabled={false}
         keyExtractor={(item, index) => `list-item-${index}`}
-        renderItem={({item}) => (
+        renderItem={({ item }) => (
           <TouchableOpacity
             style={[
               styles.accountContainer,
-              {backgroundColor: theme.PRIMARY_BACKGROUND_COLOR},
+              { backgroundColor: theme.PRIMARY_BACKGROUND_COLOR },
             ]}
             onPress={() => {
               if (item.sectionTitle == 'Current & Savings') {
@@ -305,42 +299,42 @@ export function AccountsScreen({navigation}) {
             {item.relations.filter(
               relation => relation.rel == 'start_ueberweisung',
             ).length > 0 && (
-              <View style={styles.accountContainerBottom}>
-                <TouchableOpacity
-                  style={[styles.payTransferButton, styles.payButton]}
-                  onPress={() => {
-                    navigation.navigate('Make a payment', {
-                      screen: 'Make a payment', // this needs to be specifically stated to allow passing of params into nested navigator
-                      params: {
-                        fromAccount: item,
-                        url: item.relations.filter(
-                          relation => relation.rel == 'start_ueberweisung',
-                        )[0].href,
-                      },
-                    });
-                  }}>
-                  <Text style={styles.payTransferButtonText}>PAY</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[styles.payTransferButton, styles.transferButton]}
-                  onPress={() =>
-                    navigation.navigate('Transfer between accounts', {
-                      screen: 'Transfer between accounts', // this needs to be specifically stated to allow passing of params into nested navigator
-                      params: {
-                        accountsList: state.bankAccesses.filter(
-                          bankAccess => bankAccess.title == 'Current & Savings',
-                        )[0].content,
-                        fromAccount: item,
-                        url: item.relations.filter(
-                          relation => relation.rel == 'start_ueberweisung',
-                        )[0].href,
-                      },
-                    })
-                  }>
-                  <Text style={styles.payTransferButtonText}>TRANSFER</Text>
-                </TouchableOpacity>
-              </View>
-            )}
+                <View style={styles.accountContainerBottom}>
+                  <TouchableOpacity
+                    style={[styles.payTransferButton, styles.payButton]}
+                    onPress={() => {
+                      navigation.navigate('Make a payment', {
+                        screen: 'Make a payment', // this needs to be specifically stated to allow passing of params into nested navigator
+                        params: {
+                          fromAccount: item,
+                          url: item.relations.filter(
+                            relation => relation.rel == 'start_ueberweisung',
+                          )[0].href,
+                        },
+                      });
+                    }}>
+                    <Text style={styles.payTransferButtonText}>PAY</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.payTransferButton, styles.transferButton]}
+                    onPress={() =>
+                      navigation.navigate('Transfer between accounts', {
+                        screen: 'Transfer between accounts', // this needs to be specifically stated to allow passing of params into nested navigator
+                        params: {
+                          accountsList: state.bankAccesses.filter(
+                            bankAccess => bankAccess.title == 'Current & Savings',
+                          )[0].content,
+                          fromAccount: item,
+                          url: item.relations.filter(
+                            relation => relation.rel == 'start_ueberweisung',
+                          )[0].href,
+                        },
+                      })
+                    }>
+                    <Text style={styles.payTransferButtonText}>TRANSFER</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
           </TouchableOpacity>
         )}
       />
@@ -377,7 +371,7 @@ export function AccountsScreen({navigation}) {
           <Text
             style={[
               styles.addAccountButtonText,
-              {color: theme.PRIMARY_BACKGROUND_COLOR},
+              { color: theme.PRIMARY_BACKGROUND_COLOR },
             ]}>
             {t('Finances.addBTN')}
           </Text>

@@ -7,10 +7,10 @@ import {
   TouchableOpacity,
   Platform,
 } from 'react-native';
-import React, {useRef, useState} from 'react';
-import {Icon} from 'react-native-elements';
-import {FONT_SIZE_SMALL} from 'resources/styles/typography';
-import {getImageSourcePath, getLogoSourcePath} from '../../util/AccountUtils';
+import React, { useRef, useState } from 'react';
+import { Icon } from 'react-native-elements';
+import { FONT_SIZE_SMALL } from 'resources/styles/typography';
+import { getImageSourcePath, getLogoSourcePath } from '../../util/AccountUtils';
 import {
   GREY_DARK,
   GREY_MEDIUM,
@@ -23,10 +23,10 @@ import {
   RED_ERROR,
   GRAY_BLACK,
 } from '../../resources/styles/colours';
-import {formatAmount} from '../../util/HelperFunctions';
-import {useTranslation} from 'react-i18next';
-import {useSelector} from 'react-redux';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { formatAmount } from '../../util/HelperFunctions';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_16,
@@ -35,13 +35,13 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import Popover, {PopoverMode} from 'react-native-popover-view';
+import Popover, { PopoverMode } from 'react-native-popover-view';
 import Inputfield from '../components/Inputfield';
 import CalendarPicker from 'react-native-calendar-picker';
 import moment from 'moment';
-import {RadioButtonWithText} from 'src/model/RadioButtons.js';
+import { RadioButtonWithText } from 'src/model/RadioButtons.js';
 import Toast from 'react-native-toast-message';
-import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
+import { SingleButtonAlertModalOKLarge } from '../../util/AlertModal';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText
@@ -49,12 +49,12 @@ const getValueTextInputChange = numberAsText => {
     .replaceAll('.', '');
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
-export default function MakePayment({route, navigation}) {
-  const {fromAccount} = route.params;
-  let {fromAccountInfo} = route.params;
+export default function MakePayment({ route, navigation }) {
+  const { fromAccount } = route.params;
+  let { fromAccountInfo } = route.params;
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [amount, setAmount] = useState('');
   const [reference, setReference] = useState('');
   const [frequency, setFrequency] = useState('');
@@ -69,8 +69,8 @@ export default function MakePayment({route, navigation}) {
   const scrollViewRef = useRef();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [transferTypeList, setTransferTypeList] = useState([
-    {id: 1, name: 'One Off Payment', selected: true},
-    {id: 2, name: 'Standing Order', selected: false},
+    { id: 1, name: 'One Off Payment', selected: true },
+    { id: 2, name: 'Standing Order', selected: false },
   ]);
   const fromAccountData = useSelector(
     state => state.financeReducer.fromAccountData,
@@ -80,7 +80,6 @@ export default function MakePayment({route, navigation}) {
   }
 
   const onAuthorize = () => {
-    console.log('selectedDate', selectedDate);
     if (!amount) {
       Toast.show({
         type: 'customToast',
@@ -114,7 +113,7 @@ export default function MakePayment({route, navigation}) {
     // if (item.name != 'Standing Order') {
     // disable standing orders for Banks API
     let updatedState = transferTypeList.map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+      it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
     );
     setTransferTypeList(updatedState);
     setTransferType(item.name);
@@ -139,7 +138,7 @@ export default function MakePayment({route, navigation}) {
       ref={scrollViewRef}
       contentContainerStyle={styles.container}
       onContentSizeChange={() =>
-        scrollViewRef.current.scrollToEnd({animated: true})
+        scrollViewRef.current.scrollToEnd({ animated: true })
       }>
       {isModalVisible && (
         <SingleButtonAlertModalOKLarge
@@ -151,21 +150,21 @@ export default function MakePayment({route, navigation}) {
           screenName={'FinanceTabNavStack'}
         />
       )}
-      <View style={{marginHorizontal: 5}}>
-        <View style={[styles.block, {paddingBottom: 10, paddingTop: 5}]}>
+      <View style={{ marginHorizontal: 5 }}>
+        <View style={[styles.block, { paddingBottom: 10, paddingTop: 5 }]}>
           <View style={styles.rowContainer}>
-            <View style={{flex: 0.2, marginHorizontal: 5}}>
+            <View style={{ flex: 0.2, marginHorizontal: 5 }}>
               <Image
                 source={getImageSourcePath(fromAccountInfo.title)}
                 style={styles.mainContainer}
               />
             </View>
-            <View style={{flex: 0.8}}>
+            <View style={{ flex: 0.8 }}>
               <Text style={styles.label}>{fromAccountInfo.title}</Text>
-              <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
+              <Text style={[styles.labelText, { marginTop: hp('1%') }]}>
                 {fromAccountInfo.subTitle}
               </Text>
-              <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
+              <Text style={[styles.labelText, { marginTop: hp('1%') }]}>
                 {fromAccountInfo.amount
                   ? formatAmount(fromAccountInfo.amount)
                   : 0 + '€'}
@@ -173,7 +172,7 @@ export default function MakePayment({route, navigation}) {
             </View>
           </View>
 
-          <View style={{marginHorizontal: 15}}>
+          <View style={{ marginHorizontal: 15 }}>
             <Text style={styles.label}>
               {'IBAN'}{' '}
               <Text style={styles.labelText}>
@@ -190,7 +189,7 @@ export default function MakePayment({route, navigation}) {
         <View style={[styles.block, styles.space]}>
           <Text style={[styles.label, {}]}>{fromAccount.recipientName}</Text>
           {fromAccount.iban || fromAccount.accountNumber ? (
-            <View style={{marginTop: hp('1%')}}>
+            <View style={{ marginTop: hp('1%') }}>
               <Text style={styles.label}>
                 {fromAccount.iban ? 'IBAN' : 'ACCOUNT NUMBER'}{' '}
                 <Text style={styles.labelText}>
@@ -215,7 +214,7 @@ export default function MakePayment({route, navigation}) {
           ) : null}
         </View>
 
-        <View style={{alignItems: 'center'}}>
+        <View style={{ alignItems: 'center' }}>
           <Inputfield
             style={styles.inputStyle}
             onChangeText={text => setAmount(text.toString())}
@@ -235,7 +234,7 @@ export default function MakePayment({route, navigation}) {
           />
         </View>
 
-        <View style={{marginTop: hp('3%')}}>
+        <View style={{ marginTop: hp('3%') }}>
           {transferTypeList.map(item => (
             <RadioButtonWithText
               onPress={() => onRadioBtnClick(item)}
@@ -297,10 +296,10 @@ export default function MakePayment({route, navigation}) {
                   style={[
                     styles.columView,
                     frequency == item
-                      ? {backgroundColor: theme.GREY_PRIMARY}
+                      ? { backgroundColor: theme.GREY_PRIMARY }
                       : {},
                   ]}>
-                  <Text style={[styles.labelText, {marginLeft: wp('5%')}]}>
+                  <Text style={[styles.labelText, { marginLeft: wp('5%') }]}>
                     {item}
                   </Text>
                 </TouchableOpacity>
@@ -320,10 +319,10 @@ export default function MakePayment({route, navigation}) {
             style={[
               styles.calenderInputContainer1,
               dateTextColor
-                ? {borderColor: theme.GREEN_MERCURY}
-                : {borderColor: theme.PRIMARY_BORDER_COLOR},
+                ? { borderColor: theme.GREEN_MERCURY }
+                : { borderColor: theme.PRIMARY_BORDER_COLOR },
             ]}>
-            <View style={{justifyContent: 'center'}}>
+            <View style={{ justifyContent: 'center' }}>
               <Text
                 style={{
                   color: dateTextColor
@@ -354,7 +353,7 @@ export default function MakePayment({route, navigation}) {
             </View>
           </TouchableOpacity>
         </View>
-        <Text style={[styles.labelGreyText, {marginTop: 5, marginLeft: 5}]}>
+        <Text style={[styles.labelGreyText, { marginTop: 5, marginLeft: 5 }]}>
           {'Please enter your first payment date here.'}
         </Text>
         {showCalender ? (
@@ -468,7 +467,7 @@ const getStyles = theme =>
       justifyContent: 'space-between',
       padding: 10,
     },
-    separator: {borderBottomWidth: 1, borderColor: GRAY_BLACK},
+    separator: { borderBottomWidth: 1, borderColor: GRAY_BLACK },
     buttonView: {
       height: hp('6%'),
       backgroundColor: theme.GREEN_MERCURY,
@@ -484,7 +483,7 @@ const getStyles = theme =>
       //   alignItems: 'center',
       justifyContent: 'center',
     },
-    space: {padding: 10, marginVertical: hp('0.5%')},
+    space: { padding: 10, marginVertical: hp('0.5%') },
     inputStyle: {
       borderBottomWidth: 0.6,
       borderColor: theme.GREEN_MERCURY,

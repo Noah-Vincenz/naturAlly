@@ -22,7 +22,6 @@ export function EsgProfilingOutcomeScreen({ route, navigation }) {
   const styles = getStyles(theme);
 
   useEffect(() => {
-    console.log('@@portfolioList', typeof esgScore);
 
     AsyncStorage.setItem('esgProfilingScore', esgScore + '');
     AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
@@ -40,7 +39,6 @@ export function EsgProfilingOutcomeScreen({ route, navigation }) {
       } else {
         setEsgProfileMeaning('IMPACT');
       }
-      console.log('@@esgProfile', esgProfileMeaning);
       setAsyncStorage('esgProfile', esgProfileMeaning).then(() => {
         getAsyncStorage('investorProfile').then(investorProfileFromStorage => {
           setSymbol(
