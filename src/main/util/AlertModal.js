@@ -1,6 +1,6 @@
 import React from 'react';
-import {Dimensions} from 'react-native';
-import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
+import { Dimensions } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import Modal from 'react-native-modalbox';
 import {
   FONT_SIZE_LARGE,
@@ -8,15 +8,15 @@ import {
   FONT_SIZE_SMALL_16,
   FONT_SIZE_SMALL,
 } from '/resources/styles/typography';
-import {useSelector} from 'react-redux';
-import {useTranslation} from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import {
   GRAY_DARK,
   RED_GOALS_DARK,
   PINK,
   WHITE,
 } from '../resources/styles/colours';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import LinearGradient from 'react-native-linear-gradient';
 
 export const TwoButtonAlertModal = ({
@@ -29,7 +29,7 @@ export const TwoButtonAlertModal = ({
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <Modal
@@ -89,7 +89,7 @@ export const TwoButtonAlertGoalModal = ({
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <Modal
@@ -132,7 +132,7 @@ export const TwoButtonChangeRecommendationAlertModalFocus = ({
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <Modal
       style={[styles.modal, styles.large]}
@@ -176,7 +176,7 @@ export const TwoButtonChangeRecommendationAlertModalDateTimePicker = ({
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <Modal
       style={styles.bottomModal}
@@ -222,12 +222,9 @@ export const TwoButtonChangeRecommendationAlertModalSlider = ({
   setChangeAlertAlreadyDisplayedFunction,
   scrollOffset,
 }) => {
-  console.log(
-    '==========TwoButtonChangeRecommendationAlertModalSlider===========',
-  );
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <Modal
       style={[styles.bottomModal]}
@@ -274,7 +271,7 @@ export const SingleButtonAlertModalLetsGo = ({
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <Modal
       style={styles.bottomModal}
@@ -368,7 +365,7 @@ export const SingleButtonAlertModalOKLarge = ({
       <TouchableOpacity
         style={[
           styles.modalButtonSingle,
-          isFromMercury ? {backgroundColor: theme.GREEN_MERCURY} : null,
+          isFromMercury ? { backgroundColor: theme.GREEN_MERCURY } : null,
         ]}
         onPress={() => {
           setModalAlertEnabled(false);
@@ -388,7 +385,7 @@ export const SingleButtonAlertModalOKLargeWithOffset = ({
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <Modal
       style={styles.bottomModal}
@@ -470,7 +467,7 @@ export const TwoButtonAlertModalSupporter = ({
             marginTop: '5%',
             alignItems: 'center',
           }}>
-          <Image source={source} style={{width: 45, height: 45}} />
+          <Image source={source} style={{ width: 45, height: 45 }} />
           <View style={{}}>
             <Text style={styles.singleButtonModalText1}>{headerText}</Text>
             <Text style={styles.singleButtonModalText1}>{modalText}</Text>
@@ -485,7 +482,7 @@ export const TwoButtonAlertModalSupporter = ({
             <Text
               style={[
                 styles.modalButtonText,
-                {color: theme.PRIMARY_TEXT_COLOR},
+                { color: theme.PRIMARY_TEXT_COLOR },
               ]}>
               NO THANKS
             </Text>
@@ -498,7 +495,7 @@ export const TwoButtonAlertModalSupporter = ({
             <Text
               style={[
                 styles.modalButtonText,
-                {color: theme.PRIMARY_TEXT_COLOR},
+                { color: theme.PRIMARY_TEXT_COLOR },
               ]}>
               CONTRIBUTE
             </Text>

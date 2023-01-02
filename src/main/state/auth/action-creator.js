@@ -54,14 +54,14 @@ export const signUp = (params, callback) => {
         if (callback) {
           callback(result);
         }
-        dispatch({type: SIGN_UP_SUCCESS, payload: result});
+        dispatch({ type: SIGN_UP_SUCCESS, payload: result });
       },
       error: error => {
         dispatch({
           type: SIGN_UP_FAILURE,
           payload: error.message
-            ? {message: error.message}
-            : {message: 'cannot signup'},
+            ? { message: error.message }
+            : { message: 'cannot signup' },
         });
       },
       showLoading: true,
@@ -76,7 +76,7 @@ export const login = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: LOGIN_SUCCESS, payload: result});
+        dispatch({ type: LOGIN_SUCCESS, payload: result });
       },
       error: error => {
         if (callback) {
@@ -85,8 +85,8 @@ export const login = (params, callback) => {
         dispatch({
           type: LOGIN_FAILURE,
           payload: error.data
-            ? {message: error.data.message, status: error.status}
-            : {message: 'cannot_LOGIN'},
+            ? { message: error.data.message, status: error.status }
+            : { message: 'cannot_LOGIN' },
         });
       },
       showLoading: true,
@@ -103,14 +103,14 @@ export const forgotPassword = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: FORGOT_PASSWORD_SUCCESS, payload: result});
+        dispatch({ type: FORGOT_PASSWORD_SUCCESS, payload: result });
       },
       error: error => {
         dispatch({
           type: FORGOT_PASSWORD_FAILURE,
           payload: error.data
-            ? {message: error.data.message, status: error.status}
-            : {message: 'cannot_FORGOT'},
+            ? { message: error.data.message, status: error.status }
+            : { message: 'cannot_FORGOT' },
         });
       },
       showLoading: true,
@@ -127,14 +127,14 @@ export const resetPassword = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: RESET_PASSWORD_SUCCESS, payload: result});
+        dispatch({ type: RESET_PASSWORD_SUCCESS, payload: result });
       },
       error: error => {
         dispatch({
           type: RESET_PASSWORD_FAILURE,
           payload: error.data
-            ? {message: error.data.message, status: error.status}
-            : {message: 'cannot_RESET'},
+            ? { message: error.data.message, status: error.status }
+            : { message: 'cannot_RESET' },
         });
       },
       showLoading: true,
@@ -150,14 +150,14 @@ export const verifyOTP = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: OTP_VERIFY_SUCCESS, payload: result});
+        dispatch({ type: OTP_VERIFY_SUCCESS, payload: result });
       },
       error: error => {
         dispatch({
           type: OTP_VERIFY_FAILURE,
           payload: error.data
-            ? {message: error.data.message, status: error.status}
-            : {message: 'cannot_VERIFY'},
+            ? { message: error.data.message, status: error.status }
+            : { message: 'cannot_VERIFY' },
         });
       },
       showLoading: true,
@@ -167,21 +167,20 @@ export const verifyOTP = (params, callback) => {
 
 export const resendOTP = (params, callback) => {
   return dispatch => {
-    console.log('dispatch', dispatch);
     resendOtpRequest(params, {
       success: async result => {
         if (callback) {
           callback(result);
         }
 
-        dispatch({type: RESEND_OTP_SUCCESS, payload: result});
+        dispatch({ type: RESEND_OTP_SUCCESS, payload: result });
       },
       error: error => {
         dispatch({
           type: RESEND_OTP_FAILURE,
           payload: error.data
-            ? {message: error.data.message, status: error.status}
-            : {message: 'cannot_RESEND'},
+            ? { message: error.data.message, status: error.status }
+            : { message: 'cannot_RESEND' },
         });
       },
       showLoading: true,
@@ -207,7 +206,6 @@ export const restoreUsertoken = User_data => {
   };
 };
 export const getBiometrictype = biometricType => {
-  console.log('');
   return dispatch => {
     dispatch({
       type: BIOMETRIC_TYPE,
@@ -217,7 +215,6 @@ export const getBiometrictype = biometricType => {
 };
 
 export const signInUser = User_data => {
-  console.log('djdusduiuds', User_data);
   return dispatch => {
     dispatch({
       type: SIGN_IN_USER,

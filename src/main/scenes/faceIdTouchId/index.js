@@ -75,7 +75,6 @@ export function FaceIdTouchId({ navigation }) {
         getAsyncStorage('User_data')
             .then((userTokenFromStorage) => {
                 userTokenFromStorage.isBiometricAgreed = userOption
-                console.log('/////', userTokenFromStorage);
                 if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
                     dispatch(restoreUsertoken(userTokenFromStorage));
                     if (userOption === "Yes") {
@@ -89,7 +88,6 @@ export function FaceIdTouchId({ navigation }) {
     }
     const touchIdFunc = () => {
         TouchID.authenticate('', optionalConfigObject).then((success) => {
-            console.log('touchIdFunc success', success);
             if (success) {
                 setIsBiometrySet(true)
                 navigationFunc()
@@ -108,19 +106,17 @@ export function FaceIdTouchId({ navigation }) {
         rnBiometrics.createKeys()
             .then((resultObject) => {
                 const { publicKey } = resultObject
-                console.log(publicKey)
+
                 //   sendPublicKeyToServer(publicKey)
             })
         if (available && biometryType === BiometryTypes.TouchID || available && biometryType === BiometryTypes.FaceID) {
             return
         } else if (available && biometryType === BiometryTypes.Biometrics) {
-            console.log('Biometrics is supported????', biometryType);
             rnBiometrics.biometricKeysExist()
                 .then((resultObject) => {
                     const { keysExist } = resultObject
 
                     if (keysExist) {
-                        console.log('Keys exist')
                         rnBiometrics.createSignature({
                             promptMessage: 'Sign in',
                             payload: payload
@@ -129,7 +125,7 @@ export function FaceIdTouchId({ navigation }) {
                                 const { success, signature } = resultObject
 
                                 if (success) {
-                                    console.log(signature)
+
                                     setIsBiometrySet(true)
                                     navigationFunc()
                                     //   verifySignatureWithServer(signature, payload)
@@ -162,7 +158,6 @@ export function FaceIdTouchId({ navigation }) {
         if (userOption === "Yes") {
             TouchID.isSupported(optionalConfigObject)
                 .then(biometryType => {
-                    console.log(`biometryType: '${biometryType}'`);
                     if (biometryType === 'FaceID' || biometryType === "TouchID") {
                         touchIdFunc()
                     } else {

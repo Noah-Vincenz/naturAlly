@@ -1,14 +1,14 @@
 import axios from 'axios';
-import {I18nManager, Platform, ToastAndroid} from 'react-native';
-import {baseurl} from '../config/authConfig';
+import { I18nManager, Platform, ToastAndroid } from 'react-native';
+import { baseurl } from '../config/authConfig';
 import {
   silentLoading,
   startLoading,
   stopLoading,
 } from '../state/ui/action-creator';
-import {store} from '../store';
-import {useSelector} from 'react-redux';
-import {getAppToken} from './appToken';
+import { store } from '../store';
+import { useSelector } from 'react-redux';
+import { getAppToken } from './appToken';
 
 class restapi {
   faildRequests = [];
@@ -16,11 +16,11 @@ class restapi {
   generateTokenRequestFlag = false;
 
   request = options => {
-    const {method, url, headers, params} = options;
+    const { method, url, headers, params } = options;
 
     switch (method) {
       case 'get': {
-        return axios.get(url, {headers, timeout: 15000});
+        return axios.get(url, { headers, timeout: 15000 });
       }
 
       case 'post-image': {
@@ -34,7 +34,7 @@ class restapi {
       }
 
       default: {
-        return axios[method](url, params, {headers, timeout: 15000});
+        return axios[method](url, params, { headers, timeout: 15000 });
       }
     }
   };
@@ -73,7 +73,7 @@ class restapi {
   };
 
   fetch = async (options = Object) => {
-    const {method, endPoint, extraHeaders, params} = options;
+    const { method, endPoint, extraHeaders, params } = options;
     const isRTL = I18nManager.isRTL;
 
     let url = `${baseurl}${endPoint}`;
@@ -101,8 +101,6 @@ class restapi {
     if (options.silentLoading) {
       store.dispatch(silentLoading());
     }
-
-    console.log('==============', method, url, params, headers);
     this.request({
       method,
       url,
@@ -110,38 +108,35 @@ class restapi {
       params,
     })
       .then(response => {
-        console.log('response--in--api-->', response.data);
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
         }
         if (options.success) {
           try {
-            const {data, status} = response;
-            // console.log(data);
+            const { data, status } = response;
             options.success(data, status);
-          } catch (error) {}
+          } catch (error) { }
         }
       })
       .catch(async error => {
-        console.log('error--in--api-->', error)
         const message = this.returnMessage(error?.response);
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
         }
         if (error && error.response && error.response.status === 401) {
-          const {data, status} = error.response;
+          const { data, status } = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 404) {
-          const {data, status} = error.response;
+          const { data, status } = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 452) {
-          const {data, status} = error.response;
+          const { data, status } = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 453) {
-          const {data, status} = error.response;
+          const { data, status } = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 403) {
-          const {data, status} = response;
+          const { data, status } = response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 500) {
           // .. other error
@@ -171,8 +166,6 @@ class restapi {
     options: Object,
     extraHeaders: Object,
   ) => {
-    console.log('url', url);
-    console.log('options', options);
     this.fetch({
       method: 'post',
       endPoint: url,

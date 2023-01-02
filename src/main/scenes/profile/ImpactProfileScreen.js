@@ -103,9 +103,9 @@ export function ImpactProfileScreen({ navigation }) {
     if (questionTwoPoints != null && questionFourPoints != null) {
       setOverallPoints(
         questionOnePoints +
-          questionTwoPoints +
-          questionThreePoints +
-          questionFourPoints,
+        questionTwoPoints +
+        questionThreePoints +
+        questionFourPoints,
       );
     }
   }, [
@@ -117,7 +117,6 @@ export function ImpactProfileScreen({ navigation }) {
 
   const callFetchSavedAnswers = async () => {
     let data = getAllESGProfileAnswer();
-    console.log('@@MainList', data.length);
     setAllAnswers(data);
     setUpAnswersOfAllQuestions();
   };
@@ -293,10 +292,8 @@ export function ImpactProfileScreen({ navigation }) {
     };
 
     if (!selected) {
-      console.log('@@inMultiSelectSelected Delete');
       deleteESGProfileAnswer(questionId, item.id);
     } else {
-      console.log('@@inMultiSelectUnSelected');
       insertESGProfileAnswer(riskAnswerObject);
     }
   };
@@ -325,16 +322,13 @@ export function ImpactProfileScreen({ navigation }) {
       }
     });
     var sumOfWeightings = 0;
-    console.log(countsDict);
     for (const [key, value] of Object.entries(countsDict)) {
       countsDict[key] = value * weightingsDict[key]; // replace count value with count * weighting
       sumOfWeightings = sumOfWeightings + countsDict[key]; // update sum
     }
-    console.log(countsDict);
     for (const [key] of Object.entries(countsDict)) {
       countsDict[key] = (countsDict[key] * 100) / sumOfWeightings; // replace count value with 100% amount
     }
-    console.log(countsDict);
     var portfolioList = [];
     for (const [key, value] of Object.entries(countsDict)) {
       portfolioList.push({
@@ -692,7 +686,7 @@ const getStyles = theme =>
     flatListStyle: {
       marginHorizontal: wp('2%'),
       paddingBottom: hp('10%'),
-      flexGrow:1,
+      flexGrow: 1,
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),

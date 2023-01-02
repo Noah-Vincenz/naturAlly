@@ -1,14 +1,14 @@
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
-import {ActivityIndicator, Image, StyleSheet, Text, View} from 'react-native';
-import {useSelector} from 'react-redux';
-import {ProfileBar5, ProfileBar7} from '../../model/ProfileBars';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import { ProfileBar5, ProfileBar7 } from '../../model/ProfileBars';
 import {
   FONT_SIZE_STANDARD_LARGE,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {getSymbolUrl} from './util/CalculationUtil';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { getSymbolUrl } from './util/CalculationUtil';
 import {
   isConservative,
   isModerate,
@@ -21,8 +21,8 @@ import {
   isSrri4,
   isSrri5,
 } from './util/RiskProfilingCalculation';
-export function RiskProfilingOutcomeScreen({route, navigation}) {
-  const {timeHorizonScore, riskToleranceScore} = route.params;
+export function RiskProfilingOutcomeScreen({ route, navigation }) {
+  const { timeHorizonScore, riskToleranceScore } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
   const [riskOneColourTone, setRiskOneColourTone] = useState(1);
@@ -38,12 +38,9 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
   const [srriFiveColourTone, setSrriFiveColourTone] = useState(1);
   const [srriSixColourTone, setSrriSixColourTone] = useState(1);
   const [symbol, setSymbol] = useState(null);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-
-  console.log(`timeHorizonScore = ${timeHorizonScore}`);
-  console.log(`riskToleranceScore = ${riskToleranceScore}`);
 
   useEffect(() => {
     setAsyncStorage('riskProfilingScore', timeHorizonScore + '');
@@ -162,9 +159,7 @@ export function RiskProfilingOutcomeScreen({route, navigation}) {
       setSrriSixColourTone(1);
       setSrriProfile(6);
     }
-    console.log('@@investorProfile', investorProfile);
     setAsyncStorage('investorProfile', investorProfile).then(_ => {
-      console.log('@@srriProfile', srriProfile);
       setAsyncStorage('srriProfile', srriProfile).then(_ => {
         getAsyncStorage('esgProfile').then(esgProfileFromStorage => {
           setSymbol(getSymbolUrl(investorProfile, esgProfileFromStorage)).then(

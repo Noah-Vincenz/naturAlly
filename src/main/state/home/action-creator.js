@@ -1,4 +1,4 @@
-import {getUserDetails, myFamilyProfileDetails, naturallyPointsData, updateUserDetails} from '../../services';
+import { getUserDetails, myFamilyProfileDetails, naturallyPointsData, updateUserDetails } from '../../services';
 import {
   MY_FAMILY_DETAIL_FAILURE,
   MY_FAMILY_DETAIL_SUCCESS,
@@ -18,14 +18,14 @@ export const getUserDetailAction = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: USER_DETAIL_SUCCESS, payload: result});
+        dispatch({ type: USER_DETAIL_SUCCESS, payload: result });
       },
       error: error => {
         dispatch({
           type: USER_DETAIL_FAILURE,
           payload: error.message
-            ? {message: error.message}
-            : {message: 'error user detail'},
+            ? { message: error.message }
+            : { message: 'error user detail' },
         });
       },
       showLoading: true,
@@ -37,18 +37,20 @@ export const updateUserDetailAction = (params, callback) => {
   return dispatch => {
     updateUserDetails(params, {
       success: async result => {
+
         if (callback) {
           callback(result);
         }
 
-        dispatch({type: UPDATE_USER_DETAIL_SUCCESS, payload: result});
+        dispatch({ type: UPDATE_USER_DETAIL_SUCCESS, payload: result });
       },
       error: error => {
+
         dispatch({
           type: UPDATE_USER_DETAIL_FAILURE,
           payload: error.message
-            ? {message: error.message}
-            : {message: 'error user detail'},
+            ? { message: error.message }
+            : { message: 'error user detail' },
         });
       },
       showLoading: true,
@@ -64,10 +66,9 @@ export const myFamilyProfileDetailsAction = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: MY_FAMILY_DETAIL_SUCCESS, payload: result});
+        dispatch({ type: MY_FAMILY_DETAIL_SUCCESS, payload: result });
       },
       error: error => {
-        console.log('error', error.message)
         if (callback) {
           error.type = 'error'
           callback(error);
@@ -75,8 +76,8 @@ export const myFamilyProfileDetailsAction = (params, callback) => {
         dispatch({
           type: MY_FAMILY_DETAIL_FAILURE,
           payload: error.message
-            ? {message: error.message, status: error.status}
-            : {message: 'error my family detail'},
+            ? { message: error.message, status: error.status }
+            : { message: 'error my family detail' },
         });
       },
       showLoading: true,
@@ -92,10 +93,9 @@ export const naturallyPointsAction = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: NATURALLY_POINTS_SUCCESS, payload: result});
+        dispatch({ type: NATURALLY_POINTS_SUCCESS, payload: result });
       },
       error: error => {
-        console.log('error', error.message)
         if (callback) {
           error.type = 'error'
           callback(error);
@@ -103,8 +103,8 @@ export const naturallyPointsAction = (params, callback) => {
         dispatch({
           type: NATURALLY_POINTS_FAILURE,
           payload: error.message
-            ? {message: error.message, status: error.status}
-            : {message: 'error my family detail'},
+            ? { message: error.message, status: error.status }
+            : { message: 'error my family detail' },
         });
       },
       showLoading: true,

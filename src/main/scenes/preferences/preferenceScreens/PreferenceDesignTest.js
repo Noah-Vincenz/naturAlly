@@ -47,7 +47,6 @@ export const PreferenceDesignTest = () => {
       dispatchTheme(switchTheme(LightTheme));
       setAsyncStorage("themeMode", "Light");
     }
-    console.log(theme);
   };
 
   const onLoad = () => {

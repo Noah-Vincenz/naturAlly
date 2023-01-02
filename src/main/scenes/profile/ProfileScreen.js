@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Dimensions,
@@ -18,8 +18,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {MyAppBar} from '../../components/MyAppBar';
+import { useSelector } from 'react-redux';
+import { MyAppBar } from '../../components/MyAppBar';
 import {
   BALTIC_SEA,
   EBONY,
@@ -30,11 +30,11 @@ import {
   FONT_SIZE_SMALL_12,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import {getAsyncStorage} from '../../util/StorageHelper';
-import {getSymbolUrl} from './util/CalculationUtil';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { getAsyncStorage } from '../../util/StorageHelper';
+import { getSymbolUrl } from './util/CalculationUtil';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 
-export function ProfileScreen({navigation}) {
+export function ProfileScreen({ navigation }) {
   // const { investorProfile } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
@@ -56,39 +56,38 @@ export function ProfileScreen({navigation}) {
   const [riskProfileScore, setRiskProfileScore] = useState('-');
   const [esgProfileScore, setEsgProfileScore] = useState('-');
   const [isLoading, setLoading] = useState(true);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const [friendsList, setFriendsList] = useState([
     {
       id: 1,
       userName: 'Gregory Lewis',
-      counter: {sustainability: 2, risk: 5},
+      counter: { sustainability: 2, risk: 5 },
       avtartUrl: 'https://randomuser.me/api/portraits/men/99.jpg',
     },
     {
       id: 6,
       userName: 'Sue Nelson',
-      counter: {sustainability: 1, risk: 7},
+      counter: { sustainability: 1, risk: 7 },
       avtartUrl: 'https://randomuser.me/api/portraits/women/0.jpg',
     },
     {
       id: 2,
       userName: 'Dylan Long',
-      counter: {sustainability: 2, risk: 3},
+      counter: { sustainability: 2, risk: 3 },
       avtartUrl: 'https://randomuser.me/api/portraits/men/91.jpg',
     },
     {
       id: 3,
       userName: 'Veronica Jennings',
-      counter: {sustainability: 1, risk: 2},
+      counter: { sustainability: 1, risk: 2 },
       avtartUrl: 'https://randomuser.me/api/portraits/men/56.jpg',
     },
   ]);
 
   useEffect(() => {
     getAsyncStorage('riskProfilingScore').then(riskScore => {
-      console.log('Get Risk Score', riskScore);
       if (riskScore === null || riskScore === 'null') {
         setRiskProfileScore('-');
       } else {
@@ -96,7 +95,6 @@ export function ProfileScreen({navigation}) {
       }
     });
     AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
-      console.log('Get Esg Score', esgScore);
       if (esgScore === null || esgScore === 'null') {
         setEsgProfileScore('-');
       } else {
@@ -217,10 +215,10 @@ export function ProfileScreen({navigation}) {
 
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.container}>
         <MyAppBar
-          imageLeftStyle={{marginLeft: wp('2%')}}
+          imageLeftStyle={{ marginLeft: wp('2%') }}
           titleName={'Profile'}
           leftImage={require('../../resources/img/ic-logo-1.png')}
           onLeftImagePress={() => navigation.openDrawer()}
@@ -251,16 +249,16 @@ export function ProfileScreen({navigation}) {
                   <View
                     style={[
                       styles.secondViewStyle,
-                      {backgroundColor: theme.PRIMARY_BORDER_COLOR},
+                      { backgroundColor: theme.PRIMARY_BORDER_COLOR },
                     ]}>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Text style={styles.whiteTextStyle}>
                         {t('Profile.Risk.header')}
                       </Text>
                       <View
                         style={[
                           styles.roundDotViewStyle,
-                          {marginLeft: wp('1%')},
+                          { marginLeft: wp('1%') },
                         ]}>
                         <LinearGradient
                           style={styles.linearGradientContainer}
@@ -279,14 +277,14 @@ export function ProfileScreen({navigation}) {
                         </LinearGradient>
                       </View>
                     </View>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Text style={styles.whiteTextStyle}>
                         {t('Profile.sustainabilityProfile')}
                       </Text>
                       <View
                         style={[
                           styles.roundDotViewStyle,
-                          {marginLeft: wp('1%')},
+                          { marginLeft: wp('1%') },
                         ]}>
                         <LinearGradient
                           style={styles.linearGradientContainer}
@@ -352,7 +350,7 @@ export function ProfileScreen({navigation}) {
                   horizontal={true}
                   showsHorizontalScrollIndicator={false}
                   data={friendsList}
-                  renderItem={({item}) => (
+                  renderItem={({ item }) => (
                     <View style={styles.flatListContainer}>
                       <View style={styles.itemViewStyle}>
                         <LinearGradient
@@ -532,7 +530,7 @@ const getStyles = theme =>
       marginHorizontal: wp('1%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    orangeTextStyle: {color: theme.ORANGE_SUN, fontFamily: FONT_FAMILY_NETTO_PRO,},
+    orangeTextStyle: { color: theme.ORANGE_SUN, fontFamily: FONT_FAMILY_NETTO_PRO, },
 
     profileTopSecondContainerView: {
       width: wp('95%'),
@@ -621,7 +619,7 @@ const getStyles = theme =>
       marginLeft: wp('3%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    linearGradientContainer: {padding: wp('3%'), alignItems: 'center'},
+    linearGradientContainer: { padding: wp('3%'), alignItems: 'center' },
     secondViewContainer: {
       paddingVertical: hp('1%'),
     },

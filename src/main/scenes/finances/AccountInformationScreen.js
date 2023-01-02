@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   StyleSheet,
   Text,
@@ -8,9 +8,9 @@ import {
   ScrollView,
   Dimensions,
 } from 'react-native';
-import {Icon} from 'react-native-elements';
-import {FONT_SIZE_SMALL} from 'resources/styles/typography';
-import {getImageSourcePath, getLogoSourcePath} from '../../util/AccountUtils';
+import { Icon } from 'react-native-elements';
+import { FONT_SIZE_SMALL } from 'resources/styles/typography';
+import { getImageSourcePath, getLogoSourcePath } from '../../util/AccountUtils';
 import {
   GREY_DARK,
   GREY_MEDIUM,
@@ -23,10 +23,10 @@ import {
   RED_ERROR,
   GRAY_BLACK,
 } from '../../resources/styles/colours';
-import {formatAmount} from '../../util/HelperFunctions';
-import {useTranslation} from 'react-i18next';
-import {useSelector} from 'react-redux';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { formatAmount } from '../../util/HelperFunctions';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_16,
@@ -35,14 +35,13 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import Popover, {PopoverMode} from 'react-native-popover-view';
+import Popover, { PopoverMode } from 'react-native-popover-view';
 
-export function AccountInformationScreen({route, navigation}) {
-  console.log('route.params', route);
-  const {fromAccount} = route.params;
+export function AccountInformationScreen({ route, navigation }) {
+  const { fromAccount } = route.params;
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [toggle, setToggle] = useState(false);
   const ALL_PAYMENTS = t('Finances.AllPayments');
   const PAID_IN = t('Finances.PaidIn');
@@ -106,7 +105,7 @@ export function AccountInformationScreen({route, navigation}) {
           });
         }}>
         <Text style={styles.label}>{dataItem.transactionName}</Text>
-        <View style={{alignItems: 'flex-end'}}>
+        <View style={{ alignItems: 'flex-end' }}>
           <Text
             style={[
               styles.label,
@@ -123,35 +122,35 @@ export function AccountInformationScreen({route, navigation}) {
   };
 
   return (
-    <ScrollView contentContainerStyle={{flex: 1}}>
-      <View style={{marginHorizontal: 5}}>
+    <ScrollView contentContainerStyle={{ flex: 1 }}>
+      <View style={{ marginHorizontal: 5 }}>
         <TouchableOpacity
-          style={[styles.block, {paddingBottom: 10, paddingTop: 5}]}
+          style={[styles.block, { paddingBottom: 10, paddingTop: 5 }]}
           onPress={
-            () => {}
+            () => { }
             // navigation.navigate('Account Information', {fromAccount: fromAccount})
           }>
           <View style={styles.rowContainer}>
-            <View style={{flex: 0.2, marginHorizontal: 5}}>
+            <View style={{ flex: 0.2, marginHorizontal: 5 }}>
               <Image
                 source={getImageSourcePath(fromAccount.title)}
                 style={styles.mainContainer}
               />
             </View>
-            <View style={{flex: 0.8}}>
+            <View style={{ flex: 0.8 }}>
               <Text style={styles.label}>{fromAccount.title}</Text>
-              <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
+              <Text style={[styles.labelText, { marginTop: hp('1%') }]}>
                 {fromAccount.subTitle}
               </Text>
               {fromAccount.amount && (
-                <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
+                <Text style={[styles.labelText, { marginTop: hp('1%') }]}>
                   {formatAmount(fromAccount.amount) + '€'}
                 </Text>
               )}
             </View>
           </View>
 
-          <View style={{marginHorizontal: 15}}>
+          <View style={{ marginHorizontal: 15 }}>
             <Text style={styles.label}>
               {'IBAN'}{' '}
               <Text style={styles.labelText}>{'- ' + fromAccount.iban}</Text>
@@ -199,7 +198,7 @@ export function AccountInformationScreen({route, navigation}) {
                 style={[
                   styles.columView,
                   selectPaid == ALL_PAYMENTS
-                    ? {backgroundColor: theme.GREY_PRIMARY}
+                    ? { backgroundColor: theme.GREY_PRIMARY }
                     : {},
                 ]}>
                 <Text style={styles.label}>{ALL_PAYMENTS}</Text>
@@ -212,7 +211,7 @@ export function AccountInformationScreen({route, navigation}) {
                 style={[
                   styles.columView,
                   selectPaid == PAID_IN
-                    ? {backgroundColor: theme.GREY_PRIMARY}
+                    ? { backgroundColor: theme.GREY_PRIMARY }
                     : {},
                 ]}>
                 <Text style={styles.label}>{PAID_IN}</Text>
@@ -225,7 +224,7 @@ export function AccountInformationScreen({route, navigation}) {
                 style={[
                   styles.columView,
                   selectPaid == PAID_OUT
-                    ? {backgroundColor: theme.GREY_PRIMARY}
+                    ? { backgroundColor: theme.GREY_PRIMARY }
                     : {},
                 ]}>
                 <Text style={styles.label}>{PAID_OUT}</Text>
@@ -457,7 +456,7 @@ const getStyles = theme =>
       marginBottom: hp('8%'),
       marginTop: hp('1%'),
     },
-    rowStyle: {flexDirection: 'row', alignItems: 'center'},
+    rowStyle: { flexDirection: 'row', alignItems: 'center' },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -472,7 +471,7 @@ const getStyles = theme =>
       justifyContent: 'center',
       alignItems: 'center',
     },
-    separator: {borderBottomWidth: 1, borderColor: GRAY_BLACK},
+    separator: { borderBottomWidth: 1, borderColor: GRAY_BLACK },
     bottomView: {
       position: 'absolute',
       bottom: 0,

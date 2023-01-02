@@ -1,7 +1,7 @@
-import React, {useEffect, useState, useMemo} from 'react';
-import {createStackNavigator} from '@react-navigation/stack';
-import {Alert, StatusBar, Text, View} from 'react-native';
-import {MyContext} from './src/main/util/Context';
+import React, { useEffect, useState, useMemo } from 'react';
+import { createStackNavigator } from '@react-navigation/stack';
+import { Alert, StatusBar, Text, View } from 'react-native';
+import { MyContext } from './src/main/util/Context';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -9,19 +9,19 @@ import {
   setAsyncStorage,
   removeAsyncStorage,
 } from './src/main/util/StorageHelper.js';
-import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
-import {reducer, initialState} from './src/main/reducer.js';
+import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
+import { reducer, initialState } from './src/main/reducer.js';
 
-import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
-import {BanksApiUtils} from './src/util/BanksApiUtils.js';
-import {joinPath, base_url, login} from './src/util/BanksApiUtils';
+import { createUser, createUserAccessToken } from './src/main/util/BanksApiUtils';
+import { BanksApiUtils } from './src/util/BanksApiUtils.js';
+import { joinPath, base_url, login } from './src/util/BanksApiUtils';
 
-import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
+import { WHITE_DARK, ORANGE_RISK } from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
 
-import {useSelector, useDispatch} from 'react-redux';
-import {switchTheme} from './src/main/state/theme/action-creator';
-import {LightTheme, DarkTheme} from './src/main/util/theme/Themes';
+import { useSelector, useDispatch } from 'react-redux';
+import { switchTheme } from './src/main/state/theme/action-creator';
+import { LightTheme, DarkTheme } from './src/main/util/theme/Themes';
 import MainNavigator from './src/main/MainNav/MainNavigator';
 import {
   signInUser,
@@ -29,8 +29,8 @@ import {
   notLoading,
   signOutUser,
 } from './src/main/state/auth/action-creator';
-import {Screens} from 'src/scenes/Screens.js';
-import {ScreensTabNavigator, MyDrawer} from './src/main/scenes/Screens';
+import { Screens } from 'src/scenes/Screens.js';
+import { ScreensTabNavigator, MyDrawer } from './src/main/scenes/Screens';
 import {
   setCustomTextInput,
   setCustomText,
@@ -39,12 +39,12 @@ import {
   setCustomActivityIndicator,
   setCustomView,
 } from 'react-native-global-props';
-import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
+import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics';
 import TouchID from 'react-native-touch-id';
-import {clearLoginUserData} from './src/main/database/DatabaseConfig';
-import {getBiometrictype} from './src/main/state/auth/action-creator';
-import {FONT_FAMILY_NETTO_PRO} from './src/main/resources/styles/fontfamily';
-import {FONT_SIZE_EXTRA_SMALL} from './src/main/resources/styles/typography';
+import { clearLoginUserData } from './src/main/database/DatabaseConfig';
+import { getBiometrictype } from './src/main/state/auth/action-creator';
+import { FONT_FAMILY_NETTO_PRO } from './src/main/resources/styles/fontfamily';
+import { FONT_SIZE_EXTRA_SMALL } from './src/main/resources/styles/typography';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -64,10 +64,9 @@ export default App = () => {
 
   const androidBiometric = async () => {
     //android
-    const {available, biometryType} = await rnBiometrics.isSensorAvailable();
+    const { available, biometryType } = await rnBiometrics.isSensorAvailable();
     rnBiometrics.createKeys().then(resultObject => {
-      const {publicKey} = resultObject;
-      // console.log(publicKey)
+      const { publicKey } = resultObject;
       //   sendPublicKeyToServer(publicKey)
     });
     if (
@@ -98,7 +97,7 @@ export default App = () => {
           dispatch(getBiometrictype('FaceID'));
         }
       })
-      .catch(error => {});
+      .catch(error => { });
   };
   //
   useEffect(() => {
@@ -217,12 +216,12 @@ export default App = () => {
           dispatch,
         ).then(newUserAccessToken => {
           if (newUserAccessToken == null || newUserAccessToken == undefined) {
-            dispatch({type: 'NOT_LOADING'});
+            dispatch({ type: 'NOT_LOADING' });
             Alert.alert(
               'Authentication Error',
               'User could not be logged in.\nPlease ensure username and password are correct or sign up.',
-              [{text: 'OK'}],
-              {cancelable: false},
+              [{ text: 'OK' }],
+              { cancelable: false },
             );
           } else {
             console.log(
@@ -280,12 +279,12 @@ export default App = () => {
             );
           } else {
             // user already exists
-            dispatch({type: 'NOT_LOADING'});
+            dispatch({ type: 'NOT_LOADING' });
             Alert.alert(
               'Authentication Error',
               'User credentials already exist.\nPlease sign in.',
-              [{text: 'OK'}],
-              {cancelable: false},
+              [{ text: 'OK' }],
+              { cancelable: false },
             );
           }
         });
@@ -354,7 +353,7 @@ export default App = () => {
       <BaseToast
         {...props}
         // style={{borderLeftColor: 'green'}}
-        contentContainerStyle={{paddingHorizontal: 15}}
+        contentContainerStyle={{ paddingHorizontal: 15 }}
         text1Style={{
           fontSize: FONT_SIZE_EXTRA_SMALL,
           color: theme.PRIMARY_TEXT_COLOR,
@@ -381,7 +380,7 @@ export default App = () => {
         }}
       />
     ),
-    customToast: ({text1, props}) => (
+    customToast: ({ text1, props }) => (
       <View
         style={{
           backgroundColor: theme.PRIMARY_BACKGROUND_COLOR,

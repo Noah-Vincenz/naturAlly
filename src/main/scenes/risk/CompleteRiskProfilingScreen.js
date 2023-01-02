@@ -302,15 +302,14 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
     callFetchSavedAnswers();
     setDoneDisabled(
       questionOnePoints == null ||
-        questionTwoPoints == null ||
-        questionThreePoints == null,
+      questionTwoPoints == null ||
+      questionThreePoints == null,
     );
 
     if (questionOnePoints != null && questionTwoPoints != null) {
       setTimeHorizonScore(questionOnePoints + questionTwoPoints);
     }
     if (questionThreePoints != null) {
-      console.log('@@RISK', questionThreePoints);
       setRiskToleranceScore(questionThreePoints);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -339,7 +338,6 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
 
   const setFlatListOfQuestions = item => {
     if (item === 1) {
-      console.log(item);
       return question1Array.map(subItem => (
         <View key={generateKey(`mmView${item}${subItem}`)}>
           <View style={{ flexDirection: 'row' }}>
@@ -355,7 +353,6 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
               <Slider
                 value={questionOneOptionsList[3].value}
                 onSlidingComplete={sliderPosition => {
-                  console.log('@@sliderPosition', sliderPosition);
                   setupSliderInsertData({
                     questionId: 4,
                     item: questionOneOptionsList[3],
@@ -391,7 +388,6 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
               <Slider
                 value={questionOneOptionsList[4].value}
                 onSlidingComplete={sliderPosition => {
-                  console.log('@@sliderPosition', sliderPosition);
                   setupSliderInsertData({
                     questionId: 5,
                     item: questionOneOptionsList[4],
@@ -427,7 +423,6 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
               <Slider
                 value={questionOneOptionsList[5].value}
                 onSlidingComplete={sliderPosition => {
-                  console.log('@@sliderPosition', sliderPosition);
                   setupSliderInsertData({
                     questionId: 6,
                     item: questionOneOptionsList[5],
@@ -463,7 +458,6 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
               <Slider
                 value={questionOneOptionsList[6].value}
                 onSlidingComplete={sliderPosition => {
-                  console.log('@@sliderPosition', sliderPosition);
                   setupSliderInsertData({
                     questionId: 7,
                     item: questionOneOptionsList[6],
@@ -499,7 +493,6 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
               <Slider
                 value={questionOneOptionsList[7].value}
                 onSlidingComplete={sliderPosition => {
-                  console.log('@@sliderPosition', sliderPosition);
                   setupSliderInsertData({
                     questionId: 8,
                     item: questionOneOptionsList[7],
@@ -537,7 +530,6 @@ export function CompleteRiskProfilingScreen({ route, navigation }) {
 
                   <RadioButtonWithTextNew
                     onPress={() => {
-                      console.log(`${item}${subItem}${index}`);
                       onMultipleListRadioBtnClick(
                         optionItem,
                         questionOneOptionsList,
@@ -932,7 +924,7 @@ const getStyles = theme =>
       padding: wp('3.5%'),
     },
     whiteTextStyle: {
-      color: theme. PRIMARY_TEXT_COLOR,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
       marginVertical: hp('0.5%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,

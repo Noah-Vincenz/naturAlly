@@ -1,23 +1,23 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,
 } from '../../resources/styles/typography';
-import {BLACK} from '../../resources/styles/typography';
-import {useTranslation} from 'react-i18next';
-import {useSelector, useDispatch} from 'react-redux';
+import { BLACK } from '../../resources/styles/typography';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily.js';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily.js';
 import Inputfield from '../components/Inputfield';
 import Toast from 'react-native-toast-message';
-import {forgotPassword, resetPassword} from '../../state/auth/action-creator';
+import { forgotPassword, resetPassword } from '../../state/auth/action-creator';
 
-export function ResetPasswordScreen({navigation}) {
-  const {t} = useTranslation();
+export function ResetPasswordScreen({ navigation }) {
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailValid, setEmailValid] = useState(false);
@@ -74,7 +74,6 @@ export function ResetPasswordScreen({navigation}) {
       resetPassword(params, result => {
         if (result) {
           setTimeout(() => {
-            console.log('reset---->', result.message);
             Toast.show({
               type: 'customToast',
               text1: result.message || 'Password updated successfully',
@@ -98,36 +97,36 @@ export function ResetPasswordScreen({navigation}) {
     themeColor === theme.PRIMARY_GREEN
       ? require('resources/img/message-active-green.png')
       : themeColor === theme.PRIMARY_YELLOW
-      ? require('resources/img/message-active-yellow.png')
-      : themeColor === theme.PRIMARY_BLUE
-      ? require('resources/img/message-active-blue.png')
-      : themeColor === theme.PRIMARY_RED
-      ? require('resources/img/message-active-pink.png')
-      : themeColor === theme.GREEN_MERCURY
-      ? require('resources/img/eye-active-green.png')
-      : require('resources/img/message-active.png');
+        ? require('resources/img/message-active-yellow.png')
+        : themeColor === theme.PRIMARY_BLUE
+          ? require('resources/img/message-active-blue.png')
+          : themeColor === theme.PRIMARY_RED
+            ? require('resources/img/message-active-pink.png')
+            : themeColor === theme.GREEN_MERCURY
+              ? require('resources/img/eye-active-green.png')
+              : require('resources/img/message-active.png');
 
   const eyeActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/eye-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/eye-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/eye-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/eye-active-pink.png')
-      : require('resources/img/eye-active.png');
+        ? require('resources/img/eye-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/eye-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/eye-active-pink.png')
+            : require('resources/img/eye-active.png');
 
   const eyeInActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/eye-close-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/eye-close-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/eye-close-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/eye-close-active-pink.png')
-      : require('resources/img/eye-close-active.png');
+        ? require('resources/img/eye-close-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/eye-close-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/eye-close-active-pink.png')
+            : require('resources/img/eye-close-active.png');
 
   const isValidPassword = password => {
     return (

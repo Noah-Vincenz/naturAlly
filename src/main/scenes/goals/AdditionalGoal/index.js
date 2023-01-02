@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   SafeAreaView,
   Text,
@@ -13,23 +13,23 @@ import {
   FONT_SIZE_SMALL,
   FONT_SIZE_EXTRA_SMALL,
 } from 'resources/styles/typography';
-import {BLACK} from 'resources/styles/colours';
-import {useTranslation} from 'react-i18next';
-import {useSelector, useDispatch} from 'react-redux';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import { BLACK } from 'resources/styles/colours';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import CalendarPicker from 'react-native-calendar-picker';
 import Toast from 'react-native-toast-message';
-import {getAsyncStorage, setAsyncStorage} from 'src/util/StorageHelper.js';
+import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper.js';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import moment from 'moment';
-import {getStyles} from './style';
+import { getStyles } from './style';
 import Button from '../../components/Button';
-import {changeColor} from '../../../state/theme/action-creator';
-import {formatAmount} from 'src/util/HelperFunctions';
-import {calculateGoalSuggestions} from '../util/GoalsCalculationUtil';
+import { changeColor } from '../../../state/theme/action-creator';
+import { formatAmount } from 'src/util/HelperFunctions';
+import { calculateGoalSuggestions } from '../util/GoalsCalculationUtil';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText
@@ -37,7 +37,7 @@ const getValueTextInputChange = numberAsText => {
     .replaceAll('.', '');
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
-export const AdditionalGoal = ({navigation, route}) => {
+export const AdditionalGoal = ({ navigation, route }) => {
   const displayGoalValue =
     route.params && route.params.displayGoalValue
       ? route.params.displayGoalValue
@@ -82,7 +82,7 @@ export const AdditionalGoal = ({navigation, route}) => {
 
   const dispatchColor = useDispatch();
 
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const styles = getStyles(theme);
 
   const onDateChange = date => {
@@ -177,7 +177,6 @@ export const AdditionalGoal = ({navigation, route}) => {
           ) // need to use JSON.stringify because AsyncStorage only accepts strings
             .then(_ => {
               return calculateGoalSuggestions(t).then(_ => {
-                console.log(`Completed goals calculation, navigating to Goals`);
                 navigation.navigate(t('Goals.Screens.Goals'));
               });
             });
@@ -231,10 +230,10 @@ export const AdditionalGoal = ({navigation, route}) => {
             style={[
               styles.calenderInputContainer1,
               dateTextColor || displayGoalValue
-                ? {borderColor: theme.RED_MARS}
-                : {borderColor: theme.PRIMARY_BORDER_COLOR},
+                ? { borderColor: theme.RED_MARS }
+                : { borderColor: theme.PRIMARY_BORDER_COLOR },
             ]}>
-            <View style={{justifyContent: 'center'}}>
+            <View style={{ justifyContent: 'center' }}>
               <Text
                 style={{
                   color:

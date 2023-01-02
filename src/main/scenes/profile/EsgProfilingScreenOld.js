@@ -8,7 +8,7 @@ import { Table, Row, Rows } from 'react-native-table-component';
 import { weightingsDict, questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions } from './util/EsgProfilingQuestionsData';
 import { setAsyncStorage } from '../../util/StorageHelper';
 import { useTranslation } from 'react-i18next';
-import { useSelector,useDispatch } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 
 export function EsgProfilingScreen({ navigation }) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
@@ -20,31 +20,31 @@ export function EsgProfilingScreen({ navigation }) {
   const [questionFourPoints, setQuestionFourPoints] = useState(null);
   const [questionFourOptionsList, setQuestionFourOptionsList] = useState(questionFourOptions);
   const [doneDisabled, setDoneDisabled] = useState(true);
-  const [overallPoints, setOverallPoints] =  useState(0);
+  const [overallPoints, setOverallPoints] = useState(0);
   const { t } = useTranslation();
   const theme = useSelector((state) => state.ThemeReducer.theme)
   const styles = getStyles(theme)
 
   // ESG Kategorien Fragen
-   /*const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
-    if (item.selected) {
-      item.selected = false;
-      setPoints(currentPoints - 1);
-    } else if (currentPoints < maxPoints) {
-      item.selected = true;
-      setPoints(currentPoints + 1);
-    }
-  };
+  /*const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
+   if (item.selected) {
+     item.selected = false;
+     setPoints(currentPoints - 1);
+   } else if (currentPoints < maxPoints) {
+     item.selected = true;
+     setPoints(currentPoints + 1);
+   }
+ };
 
-  const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
-    let updatedState = list.map((it) =>
-      it.id === item.id
-        ? { ...it, selected: true }
-        : { ...it, selected: false }
-    );
-    setList(updatedState);
-    setPoints(item.points);
-  };*/
+ const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
+   let updatedState = list.map((it) =>
+     it.id === item.id
+       ? { ...it, selected: true }
+       : { ...it, selected: false }
+   );
+   setList(updatedState);
+   setPoints(item.points);
+ };*/
 
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
@@ -123,8 +123,8 @@ export function EsgProfilingScreen({ navigation }) {
   );
 }
 
- // ESG Kategorien Fragen
- const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
+// ESG Kategorien Fragen
+const onMultiSelectionRadioBtnClick = (item, setPoints, currentPoints, maxPoints) => {
   if (item.selected) {
     item.selected = false;
     setPoints(currentPoints - 1);
@@ -145,8 +145,6 @@ const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
 };
 
 const calculatePortfolio = (overallPoints, questionOneOptions, questionThreeOptions) => {
-  console.log('Calculating Portfolio');
-  console.log(overallPoints);
   var countsDict = {};
   questionOneOptions.concat(questionThreeOptions).forEach(option => {
     if (option.selected) {
@@ -160,16 +158,13 @@ const calculatePortfolio = (overallPoints, questionOneOptions, questionThreeOpti
     }
   });
   var sumOfWeightings = 0;
-  console.log(countsDict);
   for (const [key, value] of Object.entries(countsDict)) {
     countsDict[key] = value * weightingsDict[key]; // replace count value with count * weighting 
     sumOfWeightings = sumOfWeightings + countsDict[key]; // update sum
   }
-  console.log(countsDict);
   for (const [key] of Object.entries(countsDict)) {
     countsDict[key] = countsDict[key] * 100 / sumOfWeightings; // replace count value with 100% amount 
   }
-  console.log(countsDict);
   var portfolioList = [];
   for (const [key, value] of Object.entries(countsDict)) {
     portfolioList.push({
@@ -177,11 +172,11 @@ const calculatePortfolio = (overallPoints, questionOneOptions, questionThreeOpti
       "amount": value
     });
   }
-  
+
   return portfolioList;
 }
 
-const getStyles=(theme) => StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
   container: {
     padding: '2%',
     paddingTop: 0
@@ -198,7 +193,7 @@ const getStyles=(theme) => StyleSheet.create({
     color: theme.SECONDARY_TEXT_COLOR
   },
   radioButton: {
-    backgroundColor:  theme.PRIMARY_BUTTON_COLOR
+    backgroundColor: theme.PRIMARY_BUTTON_COLOR
   },
   doneButtonEnabled: {
     alignSelf: 'center',
