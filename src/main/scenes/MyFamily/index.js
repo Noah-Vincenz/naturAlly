@@ -154,7 +154,6 @@ export default function MyFamily({navigation, route}) {
           <Inputfield
             testID="@PartnerInput"
             style={styles.inputStyle}
-            value={partner}
             onChangeText={val => {
               setPartnerName(val, index);
             }}
