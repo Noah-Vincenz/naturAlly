@@ -7,7 +7,6 @@ import {
 } from './types';
 
 export const financeReducer = (state = FinanceInitialState, action) => {
-  console.log('action', action)
   const type = action.type;
   const response = action.payload;
   switch (type) {

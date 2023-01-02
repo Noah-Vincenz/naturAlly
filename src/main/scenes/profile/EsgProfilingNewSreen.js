@@ -17,7 +17,6 @@ import StepIndicator from 'react-native-step-indicator';
 import {useSelector} from 'react-redux';
 import {
   deleteESGProfileAnswer,
-  fetchESGAnswerFromQuestionAndId,
   fetchESGAnswerFromQuestionNumber,
   getAllESGProfileAnswer,
   insertESGProfileAnswer,
@@ -113,7 +112,6 @@ export function EsgProfilingNewScreen({navigation}) {
 
   const callFetchSavedAnswers = async () => {
     let data = getAllESGProfileAnswer();
-    console.log('@@MainList', data.length);
     setAllAnswers(data);
     setUpAnswersOfAllQuestions();
   };
@@ -160,7 +158,8 @@ export function EsgProfilingNewScreen({navigation}) {
     try {
       insertESGProfileAnswer(riskAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error('Error occurred when trying to insert ESG profile answer');
+      throw error;
     }
   };
 
@@ -289,10 +288,8 @@ export function EsgProfilingNewScreen({navigation}) {
     };
 
     if (!selected) {
-      console.log('@@inMultiSelectSelected Delete');
       deleteESGProfileAnswer(questionId, item.id);
     } else {
-      console.log('@@inMultiSelectUnSelected');
       insertESGProfileAnswer(riskAnswerObject);
     }
   };
@@ -319,16 +316,13 @@ export function EsgProfilingNewScreen({navigation}) {
       }
     });
     var sumOfWeightings = 0;
-    console.log(countsDict);
     for (const [key, value] of Object.entries(countsDict)) {
       countsDict[key] = value * weightingsDict[key]; // replace count value with count * weighting
       sumOfWeightings = sumOfWeightings + countsDict[key]; // update sum
     }
-    console.log(countsDict);
     for (const [key] of Object.entries(countsDict)) {
       countsDict[key] = (countsDict[key] * 100) / sumOfWeightings; // replace count value with 100% amount
     }
-    console.log(countsDict);
     var portfolioList = [];
     for (const [key, value] of Object.entries(countsDict)) {
       portfolioList.push({

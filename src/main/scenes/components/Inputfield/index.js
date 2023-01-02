@@ -38,6 +38,7 @@ const Inputfield = ({
   isValueLengthFour,
   pointerEvents,
   keyboardType,
+  testID = 'testID',
 }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color); //
@@ -93,7 +94,7 @@ const Inputfield = ({
   };
 
   return (
-    <View style={styles.inputContainer}>
+    <View style={styles.inputContainer} testID={'InputFieldComponent'}>
       {labelText ? (
         <>
           <Text
@@ -107,6 +108,7 @@ const Inputfield = ({
       ) : null}
       <TextInput
         pointerEvents={pointerEvents ? pointerEvents : undefined}
+        testID={testID}
         placeholderTextColor={placeholderTextColor}
         style={[
           style,

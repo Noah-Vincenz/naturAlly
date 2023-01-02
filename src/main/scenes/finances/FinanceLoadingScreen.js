@@ -48,18 +48,16 @@ export function FinanceLoadingScreen({navigation}) {
           ...data,
           isFinanceModalVisible: true,
         };
-        setAsyncStorage('User_data', setData).then(data => {
-          console.log('data', data);
-        });
+        setAsyncStorage('User_data', setData);
       }
     });
   }, []);
   return (
-    <SafeAreaView>
+    <SafeAreaView testID="@FinanceLoadingScreen">
       {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
-        <View style={styles.container}>
+        <View style={styles.container} testID="@FinanceLoading">
           <MyAppBar
             titleName={t('Finances.MercuryFinances')}
             titleNameStyle={styles.headerTextStyle}
@@ -77,10 +75,12 @@ export function FinanceLoadingScreen({navigation}) {
 
           <View style={styles.mainTopCont}>
             <Image
+              testID="@Image"
               source={require('../../resources/img/image_lightgreen_bg_border.png')}
               style={styles.mainContainer}
             />
             <ImageBackground
+              testID="@ImageBG"
               source={require('../../resources/img/square.png')}
               style={styles.mainInnerCon}>
               <View style={styles.textMsgContainer}>
@@ -102,6 +102,7 @@ export function FinanceLoadingScreen({navigation}) {
                 </Text>
 
                 <TouchableOpacity
+                  testID="@Button"
                   style={styles.assessButtonViewStyle}
                   onPress={() => navigation.navigate('FinanceTabNavStack')}>
                   <Text

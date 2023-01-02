@@ -58,7 +58,6 @@ export function ImpactScreen({route, navigation}) {
     makeData();
     getAsyncStorage('esgScore').then(esgScore => {
       getAsyncStorage('portfolioList').then(portfolioList => {
-        console.log('portfolioList', portfolioList);
         if (portfolioList) {
           let tempAmount = [];
           let tempLabel = [];
@@ -87,7 +86,6 @@ export function ImpactScreen({route, navigation}) {
           setChartData(tempChartData);
         }
       });
-      console.log('Get esgScore ', esgScore);
       if (esgScore === null || esgScore === 'null') {
         setEsgProfileScore('-');
       } else {
@@ -105,8 +103,6 @@ export function ImpactScreen({route, navigation}) {
     if (route.params !== undefined) {
       if (route.params.esgScore !== undefined) {
         const {esgScore, portfolioList} = route.params;
-        console.log('@@esgScore, portfolioList', esgScore, portfolioList);
-
         let esgProfileMeaning = '';
         setAsyncStorage('portfolioList', portfolioList).then(_ => {
           if (esgScore < 9) {
@@ -143,7 +139,6 @@ export function ImpactScreen({route, navigation}) {
   };
 
   const renderProgessView = () => {
-    console.log('@@esgProfileScore', esgProfileScore);
     let FinalRating = esgProfileScore;
     return progressList.map((item, index) => {
       return (
@@ -194,8 +189,8 @@ export function ImpactScreen({route, navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={styles.container}>
+    <SafeAreaView style={{flex: 1}} testID="@ImpactScreen">
+      <View style={styles.container} testID="@Impact">
         <MyAppBar
           imageLeftStyle={{marginLeft: wp('2%')}}
           titleName={t('EarthScreen.impact')}
@@ -237,6 +232,7 @@ export function ImpactScreen({route, navigation}) {
               </Text>
             ) : null}
             <TouchableOpacity
+              testID="@Button"
               style={[styles.assessButtonViewStyle]}
               onPress={() => checkAndOpen()}>
               <Text
@@ -259,7 +255,7 @@ export function ImpactScreen({route, navigation}) {
               </Text>
             </TouchableOpacity>
             {chartData && (
-              <View style={styles.chartContainer}>
+              <View style={styles.chartContainer} testID="@ProgressContainer">
                 <ProgressChart
                   data={chartData}
                   width={Dimensions.get('window').width / 2}
@@ -304,6 +300,7 @@ export function ImpactScreen({route, navigation}) {
             <View style={styles.socialContainer}>
               <View style={styles.successMsgContainer}>
                 <Image
+                  testID="@Image"
                   source={require('../../resources/img/image_blue_bg_border.png')}
                   style={styles.imgRoundStyle}
                 />

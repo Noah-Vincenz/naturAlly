@@ -28,7 +28,6 @@ import {
 } from '../../state/auth/action-creator';
 
 export function VerificationCode({navigation, route}) {
-  // console.log("route.params.otpppp==>",route.params.otp)
   const [otpcode, setOtpCode] = useState(route?.params?.otp);
   const [forgotPass, setForgotPass] = useState(false);
   const [code, setCode] = useState('');
@@ -38,7 +37,6 @@ export function VerificationCode({navigation, route}) {
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const states = useSelector(state => state.authReducer);
   const styles = getStyles(theme, themeColor);
-  // console.log('state', states);
   const dispatch = useDispatch();
 
   const handleSubmit = () => {
@@ -53,9 +51,7 @@ export function VerificationCode({navigation, route}) {
             type: 'customToast',
             text1: 'Otp verified successfully',
           });
-          setAsyncStorage('token', `Bearer ${result.token}`).then(res =>
-            console.log('res', res),
-          );
+          setAsyncStorage('token', `Bearer ${result.token}`);
           // navigation.navigate('Color Selection');
           bootstrapAsync();
         } else {
@@ -88,33 +84,12 @@ export function VerificationCode({navigation, route}) {
         }
       }),
     );
-    // fetch('http://18.192.197.167:3001/api/send-email', {
-    //   headers: {
-    //     'Content-type': 'application/json',
-    //   },
-    //   method: 'POST',
-    //   body: JSON.stringify({
-    //     toEmail: route.params.toEmail,
-    //   }),
-    // })
-    //   .then(response => response.json())
-    //   .then(response2 => {
-    //     console.log('asdasdsa');
-    //     var msgstr = response2.msg.split(' ');
-    //     if (response2.data) {
-    //       setOtpCode(msgstr[5]);
-    //       bootstrapAsync();
-    //     }
-    //   });
   };
   const bootstrapAsync = async () => {
-    console.log('qwer');
     if (forgotPass) {
-      console.log('here');
       navigation.navigate('New Password');
     } else {
       getAsyncStorage('User_data').then(userTokenFromStorage => {
-        console.log('/////', userTokenFromStorage);
         if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
           const setData = {
             ...userTokenFromStorage,
@@ -129,8 +104,9 @@ export function VerificationCode({navigation, route}) {
     }
   };
   return (
-    <View style={styles.safeArea}>
+    <View style={styles.safeArea} testID="@VerificationCodeScreen">
       <ImageBackground
+        testID="@ImgBG"
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
         style={{flex: 1}}>
@@ -158,6 +134,7 @@ export function VerificationCode({navigation, route}) {
           </View>
           <View style={styles.otpinputcontainer}>
             <OtpInputs
+              testID="@OTPInput"
               handleChange={code => console.log(code)}
               numberOfInputs={4}
               inputContainerStyles={{}}

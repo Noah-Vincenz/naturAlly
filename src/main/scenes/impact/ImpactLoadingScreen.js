@@ -36,11 +36,11 @@ export function ImpactLoadingScreen({navigation}) {
   const styles = getStyles(theme);
 
   return (
-    <SafeAreaView>
+    <SafeAreaView testID='@ImpactLoadingScreen'>
       {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
-        <View style={styles.container}>
+        <View style={styles.container} testID='@ImpactLoading'>
           <MyAppBar
             titleName={t('EarthScreen.earthImpact')}
             titleNameStyle={styles.headerTextStyle}
@@ -48,6 +48,7 @@ export function ImpactLoadingScreen({navigation}) {
 
           <View style={styles.mainTopCont}>
             <Image
+              testID='@Image'
               source={require('../../resources/img/image_blue_bg_border.png')}
               style={styles.mainContainer}
             />
@@ -84,6 +85,7 @@ export function ImpactLoadingScreen({navigation}) {
                   {t('EarthScreen.personalMsg')}
                 </Text>
                 <TouchableOpacity
+                  testID='@Button'
                   style={[styles.assessButtonViewStyle]}
                   onPress={() => navigation.navigate('ImpactScreen')}>
                   <Text style={styles.investmentButtonTextStyle}>

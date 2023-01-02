@@ -222,9 +222,6 @@ export const TwoButtonChangeRecommendationAlertModalSlider = ({
   setChangeAlertAlreadyDisplayedFunction,
   scrollOffset,
 }) => {
-  console.log(
-    '==========TwoButtonChangeRecommendationAlertModalSlider===========',
-  );
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();

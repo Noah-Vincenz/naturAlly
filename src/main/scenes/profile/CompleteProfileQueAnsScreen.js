@@ -16,17 +16,12 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import {Row, Rows, Table} from 'react-native-table-component';
 import {useSelector} from 'react-redux';
 import {
   getAllProfileAnswer,
   insertProfileAnswer,
-  insertRiskProfileAnswer,
 } from '../../database/DatabaseConfig';
-import {
-  RadioButtonWithTextNew,
-  TableRadioButton,
-} from '../../model/RadioButtons';
+import {RadioButtonWithTextNew} from '../../model/RadioButtons';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_12,
@@ -39,10 +34,7 @@ import {
   questionThreeOptions,
   questionTwoOptions,
 } from './util/CompletProfileQuestionsData';
-import {
-  WHITE,
-  STEPPER_GRAY
-} from 'resources/styles/colours';
+import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
@@ -124,7 +116,8 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     try {
       insertProfileAnswer(profileAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error('Error occurred when trying to insert into profile answer');
+      throw error;
     }
   };
 
@@ -188,7 +181,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   }
 
   const updateMultipleOptionsState = (list, item, index) => {
-    console.log(item, list[index], index);
     let updatedState = list[index].map(it =>
       it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
@@ -256,7 +248,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
   const setFlatListOfQuestions = item => {
     if (item === 4) {
-      console.log(item);
       return question4Array.map(subItem => (
         <View key={generateKey(`mmView${item}${subItem}`)}>
           <Text style={styles.questionTextStyle}>
@@ -273,7 +264,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
                   <RadioButtonWithTextNew
                     onPress={() => {
-                      console.log(`${item}${subItem}${index}`);
                       onMultipleListRadioBtnClick(
                         optionItem,
                         questionFourOptionsList,
@@ -345,7 +335,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   };
 
   const renderItem = ({item}) => {
-    console.log('@@@RenderCalls', item);
     return (
       <ScrollView key={`${item}`}>
         <View
@@ -582,8 +571,8 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={styles.container}>
+    <SafeAreaView style={{flex: 1}} testID="@CompleteProfile">
+      <View style={styles.container} testID="@CompleteProfileHeader">
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
           titleName={'naturAlly'}
@@ -610,6 +599,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           </View>
 
           <FlatList
+            testID="@FlatListId"
             ref={flatListRef}
             style={styles.flatListStyle}
             persistentScrollbar={true}
@@ -633,6 +623,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             />
           ) : (
             <TouchableOpacity
+              testID="@Button"
               onPress={() => {
                 scrollFlatListToPosition(stepperCurrentIndex - 1);
               }}

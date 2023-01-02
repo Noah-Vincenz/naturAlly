@@ -41,6 +41,7 @@ import {
   getUserProfileData,
   insertLoginUserData,
 } from '../../database/DatabaseConfig';
+import {emailRegex, phoneNoRegex} from '../../util/constants';
 
 export function Signup({navigation}) {
   const [fname, setFName] = useState('');
@@ -66,12 +67,10 @@ export function Signup({navigation}) {
   const [isPasswordValid, setIsPasswordValid] = useState(false);
   const [newWidth, setNewWidth] = useState(false);
   // const phoneInput = useRef(null);
-  const phonenos = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
   const lowercaseLetterRegex = new RegExp('[a-z]+');
   const uppercaseLetterRegex = new RegExp('[A-Z]+');
   const digitRegex = new RegExp('[0-9]+');
   const specialCharRegex = new RegExp('[!,@,#,%,&,-,_]+');
-  const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const isSignupError = useSelector(state => state.authReducer.signupError);
@@ -169,7 +168,6 @@ export function Signup({navigation}) {
     dispatch(
       signUp(signupData, result => {
         if (result && result.message) {
-          console.log('OTP--signup--->', result.data && result.data.otpCode);
           Toast.show({
             type: 'customToast',
             text1: result.message.toString(),
@@ -308,7 +306,6 @@ export function Signup({navigation}) {
 
   useEffect(() => {
     if (pickr.callingCode[0].length === 4) {
-      console.log('value length', pickr.callingCode[0].length);
       setNewWidth(true);
     } else {
       setNewWidth(false);
@@ -316,8 +313,9 @@ export function Signup({navigation}) {
   }, [pickr]);
 
   return (
-    <View style={styles.safeArea}>
+    <View style={styles.safeArea} testID={'@SignUpScreen'}>
       <ImageBackground
+        testID="@ImageBG"
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
         style={{flex: 1}}>
@@ -338,6 +336,7 @@ export function Signup({navigation}) {
           <View style={styles.formContainer}>
             <View style={styles.inputFieldContainer}>
               <Inputfield
+                testID="@FirstName"
                 style={styles.inputStyle}
                 value={fname}
                 onChangeText={val => setFName(val)}
@@ -349,6 +348,7 @@ export function Signup({navigation}) {
             </View>
             <View style={styles.inputFieldContainer}>
               <Inputfield
+                testID="@LastName"
                 style={styles.inputStyle}
                 value={lname}
                 onChangeText={val => setLName(val)}
@@ -360,6 +360,7 @@ export function Signup({navigation}) {
             </View>
             <View style={styles.inputFieldContainer}>
               <Inputfield
+                testID="@email"
                 style={styles.inputStyle}
                 value={emailAdd}
                 onChangeText={val => {
@@ -397,6 +398,7 @@ export function Signup({navigation}) {
                 }}
               />
               <Inputfield
+                testID="@PhoneNo"
                 isPhoneInput={true}
                 isValueLengthFour={newWidth}
                 keyboardType={'numeric'}
@@ -412,7 +414,7 @@ export function Signup({navigation}) {
                   if (val) {
                     setPhoneNo(val);
                     setFormattedText(
-                      phonenos.test('+' + pickr.callingCode[0] + val),
+                      phoneNoRegex.test('+' + pickr.callingCode[0] + val),
                     );
                   } else {
                     setPhoneNo('');
@@ -430,6 +432,7 @@ export function Signup({navigation}) {
             </View>
             <View style={styles.inputFieldContainer}>
               <Inputfield
+                testID="@password"
                 style={styles.inputStyle}
                 value={createPassword}
                 onChangeText={val => {
@@ -493,11 +496,12 @@ export function Signup({navigation}) {
             </TouchableOpacity>
           </View>
           <TouchableOpacity
+            testID="@ParentBTN"
             style={styles.bottomLinkContainer}
             onPress={() => navigation.navigate('Sign In')}>
-            <Text style={styles.bottomLinkText}>
+            <Text style={styles.bottomLinkText} testID="@ChildBTN">
               {t('Register.BottomLink')}{' '}
-              <Text style={{color: themeColor}}>
+              <Text style={{color: themeColor}} testID="@ChildBTN2">
                 {t('Register.BottomActiveLink')}
               </Text>
             </Text>
