@@ -109,6 +109,7 @@ export const ColorSelection = ({navigation, route}) => {
           dispatch(updateUser(setData));
           navigation.navigate('My Family');
         });
+        console.log('userTokenFromStorage', userTokenFromStorage);
       }
     });
   };
@@ -204,12 +205,12 @@ export const ColorSelection = ({navigation, route}) => {
 
   const startDate = selectedDate ? selectedDate.toString() : '';
   return (
-    <SafeAreaView style={styles.safeArea} testID="@ColorSelectionScreen">
+    <SafeAreaView style={styles.safeArea} testID='@ColorSelectionScreen'>
       <ScrollView>
         <View style={styles.logoImageContainer}>
           {theme.mode === 'Dark' ? (
             <Image
-              testID="@Image"
+              testID='@Image'
               source={require('resources/img/naturAlly-logo-dark.png')}
               style={styles.imageLogo}
             />
@@ -254,7 +255,7 @@ export const ColorSelection = ({navigation, route}) => {
                 paddingBottom: Platform.OS === 'ios' ? hp('0.5%') : 0,
               }}>
               <Image
-                testID="@DateIcon"
+                testID='@DateIcon'
                 source={
                   iconColor
                     ? dateActiveIcon
@@ -269,7 +270,7 @@ export const ColorSelection = ({navigation, route}) => {
           </TouchableOpacity>
         </View>
         {showCalender ? (
-          <View style={styles.calenderContainer}>
+          <View style={styles.calenderContainer} testID='@Calendar'>
             <CalendarPicker
               onDateChange={onDateChange}
               selectedDayColor={themeColor}

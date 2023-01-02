@@ -145,8 +145,14 @@ export const AdditionalGoal = ({navigation, route}) => {
           var currentAdditionalGoals;
           if (!displayGoalValue) {
             if (additionalGoalsFromStorage == null) {
+              console.log(
+                'creating a new single item list for additional goals as no additional goals exist',
+              );
               currentAdditionalGoals = [newGoal];
             } else {
+              console.log(
+                'appending a new single item to the list of existing additional goals',
+              );
               let additionalGoalsParsed = JSON.parse(
                 additionalGoalsFromStorage,
               );
@@ -193,10 +199,11 @@ export const AdditionalGoal = ({navigation, route}) => {
 
   const startDate = selectedDate ? selectedDate.toString() : '';
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} testID="@AdditionalGoalScreen">
       <ScrollView>
         <View style={styles.inputContainer}>
           <Inputfield
+            testID="@InputName"
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
@@ -209,6 +216,7 @@ export const AdditionalGoal = ({navigation, route}) => {
         </View>
         <View style={styles.inputContainer}>
           <Inputfield
+            testID="@InputDes"
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
@@ -221,6 +229,7 @@ export const AdditionalGoal = ({navigation, route}) => {
         </View>
         <View style={styles.calenderInputContainer}>
           <TouchableOpacity
+            testID="@Button"
             onPress={handlePressCalender}
             style={[
               styles.calenderInputContainer1,
@@ -228,7 +237,7 @@ export const AdditionalGoal = ({navigation, route}) => {
                 ? {borderColor: theme.RED_MARS}
                 : {borderColor: theme.PRIMARY_BORDER_COLOR},
             ]}>
-            <View style={{justifyContent: 'center'}}>
+            <View style={{justifyContent: 'center'}} testID="@SelectedDay">
               <Text
                 style={{
                   color:
@@ -249,6 +258,7 @@ export const AdditionalGoal = ({navigation, route}) => {
                 paddingBottom: Platform.OS === 'ios' ? hp('0.5%') : 0,
               }}>
               <Image
+                testID="@Image"
                 source={
                   iconColor || displayGoalValue
                     ? dateActiveIcon
@@ -361,7 +371,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             €
           </Text>
         </View>
-        <View style={styles.buttonContainer}>
+        <View style={styles.buttonContainer} testID="@ActionButton">
           <Button
             backgroundColor={theme.RED_MARS}
             btnTitle={

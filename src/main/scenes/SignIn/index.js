@@ -79,7 +79,9 @@ export function SignIn({navigation}) {
         login(loginData, result => {
           if (result && result.token) {
             dispatch(signInUser(result.token));
-            setAsyncStorage('token', `Bearer ${result.token}`);
+            setAsyncStorage('token', `Bearer ${result.token}`).then(res =>
+              console.log('res', res),
+            );
             Toast.show({
               type: 'customToast',
               text1: 'Login Success',
@@ -93,6 +95,62 @@ export function SignIn({navigation}) {
           }
         }),
       );
+      // AsyncStorage.getItem('User_data').then(User_data => {
+      //   if (User_data) {
+      //     const userData = JSON.parse(User_data);
+      //     console.log('USER_DATA.email', userData);
+      //     console.log('email', email);
+      //     console.log('USER_DATA.password', userData.password);
+      //     console.log('password', password);
+      //     // if (userData.email === email && userData.password === password) {
+      //     signUpData.map(item => {
+      //       console.log('item', item);
+      //       if (item.userEmail == email && item.password == password) {
+      //         const data = {
+      //           userId: item.userId,
+      //           userFirstName: item.firstName,
+      //           userLastName: item.lastName,
+      //           userEmail: item.userEmail,
+      //           userPhoneNumber: item.phoneNumber,
+      //         };
+      //         try {
+      //           clearLoginUserData();
+      //           insertLoginUserData(data);
+      //          Toast.show({
+      //            type: 'customToast',
+      //            text1: 'Login Success',
+      //          });
+      //           userData.loggedIn = true;
+      //           userData.isBiometrySet = 'No';
+
+      //           setAsyncStorage('User_data', userData).then(data => {
+      //             dispatch(restoreUsertoken(userData));
+      //           });
+      //           setTimeout(() => {
+      //              if (userData.profileCompleted == false) {
+      //                navigation.navigate('Color Selection');
+      //              } else {
+      //                navigation.navigate('RootNavigator', {
+      //                  screen: 'Main Tabs',
+      //                });
+      //              }
+      //           }, 2000);
+      //         } catch (error) {
+      //           console.log('error', error);
+      //            Toast.show({
+      //              type: 'customToast',
+      //              text1: 'Login Failed',
+      //            });
+      //         }
+      //       }
+      //     });
+      //   } else {
+      // Toast.show({
+      //   type: 'customToast',
+      //   text1: 'No user data present',
+      // });
+      //   }
+      // });
     }
   };
 
@@ -104,6 +162,7 @@ export function SignIn({navigation}) {
       userEmail: user.email,
       userPhoneNumber: user.phoneNumber,
     };
+    // clearLoginUserData();
     insertLoginUserData(data);
     getAsyncStorage('User_data').then(User_data => {
       const setData = {
@@ -118,7 +177,9 @@ export function SignIn({navigation}) {
         isMarsModalVisible: false,
         isFinanceModalVisible: false,
       };
-      setAsyncStorage('User_data', setData);
+      setAsyncStorage('User_data', setData).then(data => {
+        // console.log('data', data);
+      });
       if (User_data) {
         setTimeout(() => {
           if (User_data.profileCompleted == false) {
@@ -169,6 +230,7 @@ export function SignIn({navigation}) {
   return (
     <View style={styles.safeArea} testID={'@SignInScreen'}>
       <ImageBackground
+        testID='@ImageBG'
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
         style={{flex: 1}}>
@@ -265,6 +327,7 @@ export function SignIn({navigation}) {
             </TouchableOpacity>
           </View>
           <TouchableOpacity
+            testID='@Button'
             style={styles.bottomLinkContainer}
             onPress={() => navigation.navigate('Sign Up')}>
             <Text style={styles.bottomLinkText}>

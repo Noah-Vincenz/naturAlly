@@ -112,6 +112,7 @@ export const TwoButtonAlertGoalModal = ({
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
+          testID='@Button'
           style={styles.modalButtonRight}
           onPress={() => {
             setModalAlertEnabled(false);
@@ -222,6 +223,9 @@ export const TwoButtonChangeRecommendationAlertModalSlider = ({
   setChangeAlertAlreadyDisplayedFunction,
   scrollOffset,
 }) => {
+  console.log(
+    '==========TwoButtonChangeRecommendationAlertModalSlider===========',
+  );
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();

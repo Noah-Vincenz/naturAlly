@@ -55,7 +55,7 @@ export function ProfileScreen({navigation}) {
   const [portfolioList, setPortfolioList] = useState([]);
   const [riskProfileScore, setRiskProfileScore] = useState('-');
   const [esgProfileScore, setEsgProfileScore] = useState('-');
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(true);
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -88,6 +88,7 @@ export function ProfileScreen({navigation}) {
 
   useEffect(() => {
     getAsyncStorage('riskProfilingScore').then(riskScore => {
+      console.log('Get Risk Score', riskScore);
       if (riskScore === null || riskScore === 'null') {
         setRiskProfileScore('-');
       } else {
@@ -95,6 +96,7 @@ export function ProfileScreen({navigation}) {
       }
     });
     AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
+      console.log('Get Esg Score', esgScore);
       if (esgScore === null || esgScore === 'null') {
         setEsgProfileScore('-');
       } else {
@@ -140,7 +142,7 @@ export function ProfileScreen({navigation}) {
       }
       getAsyncStorage('srriProfile').then(srriProfileFromStorage => {
         setSrriProfile(srriProfileFromStorage);
-        setLoading(true);
+        // setLoading(true);
         if (srriProfileFromStorage === 0) {
           setSrriZeroColourTone(1);
           setSrriOneColourTone(2);
@@ -242,10 +244,7 @@ export function ProfileScreen({navigation}) {
                   </TouchableOpacity>
                   <View style={styles.counterMainViewStyle}>
                     <Text style={styles.whiteTextStyle}>Max Mustermann</Text>
-                    <Text style={styles.whiteTextStyle}>
-                      {' '}
-                      Software Engineer
-                    </Text>
+                    <Text style={styles.whiteTextStyle}>Software Engineer</Text>
                   </View>
                 </View>
 

@@ -64,6 +64,40 @@ describe('Test Complete Profile Q&A Screen', () => {
     expect(text).toBeTruthy();
   });
 
+  it('test back btn text', () => {
+    const testId = getTestData();
+    const text = testId.queryAllByText('Profile.Risk.backBTN');
+    expect(text).toBeTruthy();
+  });
+
+  it('test save btn text', () => {
+    const testId = getTestData();
+    const text = testId.queryAllByText('Profile.Risk.saveBTN');
+    expect(text).toBeTruthy();
+  });
+
+  it('test save btn text', () => {
+    const testId = getTestData();
+    const text = testId.queryAllByText('Profile.Risk.nextBTN');
+    expect(text).toBeTruthy();
+  });
+
+  it('uses correct image src', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@CompleteProfileHeader').children[0];
+    expect(element.props.leftImage).toBe(
+      require('../../resources/img/ic-back.png'),
+    );
+  });
+
+  it('uses rightFirstImage correct image src', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@CompleteProfileHeader').children[0];
+    expect(element.props.rightFirstImage).toBe(
+      require('../../resources/img/ic-chat.png'),
+    );
+  });
+
   it('test flat list data', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@FlatListId');

@@ -42,8 +42,9 @@ export const Splash = ({navigation}) => {
   }, []);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} testID="@SplashScreen">
       <ImageBackground
+        testID='@ImageBG'
         source={require('resources/img/splash-background.png')}
         resizeMode="cover"
         style={{flex: 1}}>
@@ -60,7 +61,7 @@ export const Splash = ({navigation}) => {
             />
           )}
         </View>
-        <View style={styles.textContainer}>
+        <View style={styles.textContainer} testID="@BottomView">
           <Text style={styles.textnaturally}>naturAlly</Text>
           <Text style={styles.textnaturallysecond}>Aktiengesellschaft</Text>
         </View>
