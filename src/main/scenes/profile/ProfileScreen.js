@@ -88,7 +88,6 @@ export function ProfileScreen({navigation}) {
 
   useEffect(() => {
     getAsyncStorage('riskProfilingScore').then(riskScore => {
-      console.log('Get Risk Score', riskScore);
       if (riskScore === null || riskScore === 'null') {
         setRiskProfileScore('-');
       } else {
@@ -96,7 +95,6 @@ export function ProfileScreen({navigation}) {
       }
     });
     AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
-      console.log('Get Esg Score', esgScore);
       if (esgScore === null || esgScore === 'null') {
         setEsgProfileScore('-');
       } else {

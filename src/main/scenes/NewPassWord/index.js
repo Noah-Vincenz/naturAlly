@@ -60,7 +60,6 @@ export function NewPasswordScreen({navigation}) {
             password: password,
           };
           setAsyncStorage('User_data', setData).then(data => {
-            console.log('qwert', data);
             dispatch(restoreUsertoken(setData));
             setTimeout(() => {
               navigation.navigate('Sign In');
@@ -183,7 +182,7 @@ export function NewPasswordScreen({navigation}) {
             </TouchableOpacity>
           </View>
           <TouchableOpacity
-            testID='@Button'
+            testID="@Button"
             style={styles.bottomLinkContainer}
             onPress={() => navigation.navigate('Sign Up')}>
             <Text style={styles.bottomLinkText}>

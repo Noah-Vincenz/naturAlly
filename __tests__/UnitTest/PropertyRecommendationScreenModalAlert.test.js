@@ -2,7 +2,11 @@ import 'react-native-gesture-handler/jestSetup';
 import {fireEvent, render} from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import { CapitalExplanationModalAlertOK, PropertyMeasureExplanationModalAlertOK, PropertyPensionExplanationModalAlertOK } from '../../src/main/scenes/goals/property/PropertyRecommendationScreenModalAlert';
+import {
+  CapitalExplanationModalAlertOK,
+  PropertyMeasureExplanationModalAlertOK,
+  PropertyPensionExplanationModalAlertOK,
+} from '../../src/main/scenes/goals/property/PropertyRecommendationScreenModalAlert';
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
@@ -27,7 +31,6 @@ test('test PropertyPensionExplanationModalAlertOK should be modal', () => {
       <PropertyPensionExplanationModalAlertOK {...mockedParams} />
     </Provider>,
   );
-  console.log('tree.toJSON()', tree.toJSON())
   expect(tree.toJSON().type).toBe('Modal');
 });
 
@@ -43,7 +46,6 @@ test('test PropertyMeasureExplanationModalAlertOK should be modal', () => {
       <PropertyMeasureExplanationModalAlertOK {...mockedParams} />
     </Provider>,
   );
-  console.log('tree.toJSON()', tree.toJSON())
   expect(tree.toJSON().type).toBe('Modal');
 });
 
@@ -59,6 +61,5 @@ test('test CapitalExplanationModalAlertOK should be modal', () => {
       <CapitalExplanationModalAlertOK {...mockedParams} />
     </Provider>,
   );
-  console.log('tree.toJSON()', tree.toJSON())
   expect(tree.toJSON().type).toBe('Modal');
 });

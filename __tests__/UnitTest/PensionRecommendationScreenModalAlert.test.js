@@ -2,7 +2,10 @@ import 'react-native-gesture-handler/jestSetup';
 import {fireEvent, render} from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import { GoalAmountExplanationModalAlertOK, PensionAmountPredictionExplanationModalAlertOK } from '../../src/main/scenes/goals/pension/PensionRecommendationScreenModalAlert';
+import {
+  GoalAmountExplanationModalAlertOK,
+  PensionAmountPredictionExplanationModalAlertOK,
+} from '../../src/main/scenes/goals/pension/PensionRecommendationScreenModalAlert';
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
@@ -27,7 +30,6 @@ test('test GoalAmountExplanationModalAlertOK should be modal', () => {
       <GoalAmountExplanationModalAlertOK {...mockedParams} />
     </Provider>,
   );
-  console.log('tree.toJSON()', tree.toJSON())
   expect(tree.toJSON().type).toBe('Modal');
 });
 
@@ -43,6 +45,5 @@ test('test PensionAmountPredictionExplanationModalAlertOK should be modal', () =
       <PensionAmountPredictionExplanationModalAlertOK {...mockedParams} />
     </Provider>,
   );
-  console.log('tree.toJSON()', tree.toJSON())
   expect(tree.toJSON().type).toBe('Modal');
 });

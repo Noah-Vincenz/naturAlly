@@ -242,7 +242,6 @@ test('test SingleButtonAlertModalWelcomeLarge should view', () => {
       <SingleButtonAlertModalWelcomeLarge {...mockedParams} />
     </Provider>,
   );
-  console.log('tree.toJSON().props', tree.toJSON());
   expect(tree.toJSON().type).toBe('View');
 });
 
