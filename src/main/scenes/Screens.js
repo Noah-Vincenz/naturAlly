@@ -23,6 +23,7 @@ import {ImpactProfileScreen} from './profile/ImpactProfileScreen';
 import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
 import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
 import {SettingsNavStack} from './Settings/navigators/SettingsNavStack';
+import Toast from 'react-native-toast-message';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -149,6 +150,13 @@ const isTabBarVisible = route => {
   return;
 };
 
+const comingSoonToast = () => {
+ return Toast.show({
+    type: 'customToast',
+    text1: 'Coming Soon',
+  })
+}
+
 export function MyDrawer() {
   const {signOut} = useContext(MyContext);
   const {t} = useTranslation();
@@ -190,12 +198,15 @@ export function MyDrawer() {
             {/* <DrawerItemList {...props} /> */}
             <DrawerContentScrollView scrollEnabled={true} {...props}>
               <DrawerItemList state={newState} {...rest} />
-              <DrawerItem label={t('Drawer.Community')} />
-              <DrawerItem label={t('Drawer.Balance')} />
-              <DrawerItem label={t('Drawer.Events')} />
-              <DrawerItem label={t('Drawer.InviteFriends')} />
-              <DrawerItem label="FAQ" />
-              <DrawerItem label={t('Drawer.Imprint')} />
+              <DrawerItem
+                label={t('Drawer.Community')}
+                onPress={() => comingSoonToast()}
+              />
+              <DrawerItem label={t('Drawer.Balance')} onPress={() => comingSoonToast()}/>
+              <DrawerItem label={t('Drawer.Events')} onPress={() => comingSoonToast()}/>
+              <DrawerItem label={t('Drawer.InviteFriends')} onPress={() => comingSoonToast()}/>
+              <DrawerItem label="FAQ" onPress={() => comingSoonToast()}/>
+              <DrawerItem label={t('Drawer.Imprint')} onPress={() => comingSoonToast()}/>
               <DrawerItem label={t('Drawer.Logout')} onPress={signOut} />
             </DrawerContentScrollView>
           </>
