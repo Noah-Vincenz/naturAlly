@@ -79,9 +79,7 @@ export function SignIn({navigation}) {
         login(loginData, result => {
           if (result && result.token) {
             dispatch(signInUser(result.token));
-            setAsyncStorage('token', `Bearer ${result.token}`).then(res =>
-              console.log('res', res),
-            );
+            setAsyncStorage('token', `Bearer ${result.token}`);
             Toast.show({
               type: 'customToast',
               text1: 'Login Success',
@@ -106,7 +104,6 @@ export function SignIn({navigation}) {
       userEmail: user.email,
       userPhoneNumber: user.phoneNumber,
     };
-    // clearLoginUserData();
     insertLoginUserData(data);
     getAsyncStorage('User_data').then(User_data => {
       const setData = {
@@ -121,9 +118,7 @@ export function SignIn({navigation}) {
         isMarsModalVisible: false,
         isFinanceModalVisible: false,
       };
-      setAsyncStorage('User_data', setData).then(data => {
-        // console.log('data', data);
-      });
+      setAsyncStorage('User_data', setData);
       if (User_data) {
         setTimeout(() => {
           if (User_data.profileCompleted == false) {

@@ -55,7 +55,7 @@ export function ProfileScreen({navigation}) {
   const [portfolioList, setPortfolioList] = useState([]);
   const [riskProfileScore, setRiskProfileScore] = useState('-');
   const [esgProfileScore, setEsgProfileScore] = useState('-');
-  const [isLoading, setLoading] = useState(true);
+  const [isLoading, setLoading] = useState(false);
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);

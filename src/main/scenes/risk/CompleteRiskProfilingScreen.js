@@ -21,11 +21,9 @@ import {
   getAllCompleteRiskProfileAnswer,
   getAllRiskProfileAnswer,
   insertCompleteRiskProfileAnswer,
-  insertRiskProfileAnswer,
 } from '../../database/DatabaseConfig';
 import {
   RadioButtonWithTextNew,
-  TableRadioButton,
   TableRadioButtonNew,
 } from '../../model/RadioButtons';
 import {
@@ -149,7 +147,10 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
     try {
       insertCompleteRiskProfileAnswer(riskAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error(
+        'Error occurred when trying to insert Complete Risk profile answer',
+      );
+      throw error;
     }
   };
 
@@ -172,7 +173,10 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
     try {
       insertCompleteRiskProfileAnswer(riskAnswerObject);
     } catch (error) {
-      console.error(`${error}`);
+      console.error(
+        'Error occurred when trying to insert Complete Risk profile answer',
+      );
+      throw error;
     }
   };
 

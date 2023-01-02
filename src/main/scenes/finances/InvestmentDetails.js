@@ -11,7 +11,6 @@ import {useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import {
   FONT_SIZE_EXTRA_SMALL,
-  FONT_SIZE_SMALL_15,
   FONT_SIZE_SMALL_16,
 } from '../../resources/styles/typography';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
@@ -22,17 +21,15 @@ import {
 import {
   GRAY_BLACK,
   GRAY_DARK,
-  GREEN_DARK,
   GREEN_SUCCESS,
   GREY_DARK_EXTRA,
-  GREY_EXTRA_DARK,
   GREY_EXTRA_DARK_1,
   GREY_MEDIUM,
   RED_ERROR,
-  WHITE_DARK,
 } from '../../resources/styles/colours';
 import Icon from 'react-native-vector-icons/Ionicons';
 import {LineChart} from 'react-native-chart-kit';
+import {getRandomNumber} from '../../util/RandomGenerator';
 
 const screenWidth = Dimensions.get('window').width;
 export default function InvestmentDetails({route}) {
@@ -63,14 +60,14 @@ export default function InvestmentDetails({route}) {
     datasets: [
       {
         data: [
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
-          Math.random() * 100,
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
+          getRandomNumber(),
         ],
-        color: (opacity = 1) => `rgba(104, 170, 109, 1)`,
+        color: (opacity = 1) => 'rgba(104, 170, 109, 1)',
       },
     ],
   };
@@ -148,13 +145,6 @@ export default function InvestmentDetails({route}) {
         <LineChart
           data={chartData}
           transparent
-          //   decorator={() => {
-          //     return (
-          //       <View>
-          //         <Text style={{color: 'red'}}>abcd</Text>
-          //       </View>
-          //     );
-          //   }}
           withVerticalLines={false}
           withHorizontalLines={false}
           withDots={false}
@@ -174,13 +164,13 @@ export default function InvestmentDetails({route}) {
               key={index}
               onPress={() => setSelectedIndex(index)}
               style={[
-                selectedIndex == index ? styles.selectedWhite : null,
+                selectedIndex === index ? styles.selectedWhite : null,
                 styles.center,
               ]}>
               <Text
                 style={[
                   styles.labelText,
-                  selectedIndex == index
+                  selectedIndex === index
                     ? {color: theme.PRIMARY_BACKGROUND_COLOR}
                     : null,
                 ]}>
@@ -193,7 +183,7 @@ export default function InvestmentDetails({route}) {
         <Text style={[styles.label, styles.marginAbove]}>Performance</Text>
 
         {performanceData.map((item, index, arr) => {
-          const lastElement = arr.length - 1 == index;
+          const lastElement = arr.length - 1 === index;
           return (
             <View key={index}>
               <View style={styles.rowContainer}>
