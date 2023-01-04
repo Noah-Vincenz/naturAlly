@@ -113,7 +113,7 @@ export default function MyFamily({navigation, route}) {
   };
 
   const onDateChildChange = date => {
-    const formattedDate = moment(date).format('DD/MM/YYYY');
+    const formattedDate = moment(date).format('YYYY-MM-DD');
     let tempData = {...familyData};
 
     if (dateTextColor) {
