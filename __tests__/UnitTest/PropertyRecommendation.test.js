@@ -10,7 +10,7 @@ import {
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import {PropertyRecommendation} from '../../src/main/scenes/goals/property/PropertyRecommendation';
+import {PropertyRecommendation} from '../../src/main/scenes/goals/property/PropertyRecommendation/index';
 import realm from '../../src/main/database/DatabaseConfig';
 
 const getTestData = () => {

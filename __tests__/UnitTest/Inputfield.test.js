@@ -2,7 +2,7 @@ import 'react-native-gesture-handler/jestSetup';
 import {fireEvent, render} from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import Inputfield from '../../src/main/scenes/components/Inputfield';
+import Inputfield from '../../src/main/scenes/components/Inputfield/index';
 
 test('test Input Field Component', () => {
   const onChangeMock = jest.fn();

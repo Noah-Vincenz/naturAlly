@@ -10,8 +10,8 @@ import {
 } from '@testing-library/react-native';
 import {Provider, useSelector} from 'react-redux';
 import {store} from '../../src/main/store';
-import {FaceIdTouchId} from '../../src/main/scenes/faceIdTouchId';
-import { GRAY_BLACK, LIGHT_BLACK } from '../../src/main/resources/styles/colours';
+import {FaceIdTouchId} from '../../src/main/scenes/faceIdTouchId/index';
+import {GRAY_BLACK, LIGHT_BLACK} from '../../src/main/resources/styles/colours';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -51,6 +51,12 @@ describe('Test FaceId Screen', () => {
     expect(text).toBeTruthy();
   });
 
+  it('test heading text', () => {
+    const testId = getTestData();
+    const text = testId.queryAllByText('FaceID.faceIdQue');
+    expect(text).toBeTruthy();
+  });
+
   it('test image source', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@ImageBG');
@@ -70,5 +76,14 @@ describe('Test FaceId Screen', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@Button');
     expect(element).toBeVisible();
+  });
+
+  it('check children of component', () => {
+    const tree = render(
+      <Provider store={store}>
+        <FaceIdTouchId />
+      </Provider>,
+    );
+    expect(tree.toJSON().children.length).toBe(1);
   });
 });
