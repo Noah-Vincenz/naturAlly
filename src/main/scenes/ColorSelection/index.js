@@ -269,7 +269,7 @@ export const ColorSelection = ({navigation, route}) => {
           </TouchableOpacity>
         </View>
         {showCalender ? (
-          <View style={styles.calenderContainer}>
+          <View style={styles.calenderContainer} testID="@Calendar">
             <CalendarPicker
               onDateChange={onDateChange}
               selectedDayColor={themeColor}

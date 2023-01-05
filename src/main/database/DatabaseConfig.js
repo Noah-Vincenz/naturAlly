@@ -1,5 +1,4 @@
 import Realm from 'realm';
-
 export const QUESTIONS_SCHEMA = 'QuestionsSchema';
 export const OPTIONS_SCHEMA = 'OptionsSchema';
 export const CATEGORIES_SCHEMA = 'CategoriesSchema';
