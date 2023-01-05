@@ -10,7 +10,7 @@ import {
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import { ImpactLoadingScreen } from '../../src/main/scenes/impact/ImpactLoadingScreen';
+import {ImpactLoadingScreen} from '../../src/main/scenes/impact/ImpactLoadingScreen';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -35,7 +35,6 @@ jest.mock('react-i18next', () => ({
     };
   },
 }));
-
 
 describe('Test Impact loading Screen', () => {
   it('test screen Component', () => {
@@ -65,8 +64,8 @@ describe('Test Impact loading Screen', () => {
 
   it('test header title name', () => {
     const testId = getTestData();
-    const element = testId.getByTestId('@ImpactLoading').children[0]
-    expect(element.props.titleName).toBe('EarthScreen.earthImpact')
+    const element = testId.getByTestId('@ImpactLoading').children[0];
+    expect(element.props.titleName).toBe('EarthScreen.earthImpact');
   });
 
   it('test image source', () => {

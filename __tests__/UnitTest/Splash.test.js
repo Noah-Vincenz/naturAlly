@@ -3,22 +3,20 @@ import 'react-native-gesture-handler/jestSetup';
 import axios from 'axios';
 import {baseurl} from '../../src/main/config/authConfig';
 import {
-  fireEvent,
   render,
   screen,
   toHaveProp,
+  waitFor,
 } from '@testing-library/react-native';
-import {Provider, useSelector} from 'react-redux';
+import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import {CompleteProfileQueAnsScreen} from '../../src/main/scenes/profile/CompleteProfileQueAnsScreen';
-import realm from '../../src/main/database/DatabaseConfig';
+import {Splash} from '../../src/main/scenes/Splash/index';
 
 const getTestData = () => {
   const mock = jest.fn();
-
   return ({getByText, getByTestId} = render(
     <Provider store={store}>
-      <CompleteProfileQueAnsScreen />
+      <Splash />
     </Provider>,
   ));
 };
@@ -26,6 +24,8 @@ const getTestData = () => {
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
+
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => {
@@ -38,35 +38,40 @@ jest.mock('react-i18next', () => ({
   },
 }));
 
-afterAll(() => {
-  realm.close();
-});
-
-describe('Test Complete Profile Q&A Screen', () => {
+describe('Test SplashScreen', () => {
   it('test screen Component', () => {
-    const testIdName = '@CompleteProfile';
+    const testIdName = '@SplashScreen';
     const testId = getTestData();
     const foundScreen = testId.getByTestId(testIdName);
     expect(foundScreen).toBeTruthy();
   });
 
-  it('test heading text', () => {
+  it('test naturAlly title', () => {
     const testId = getTestData();
-    const text = testId.getByTestId('@CompleteProfileHeader').children[0];
-    expect(text.props.titleName).toBe('naturAlly');
+    const text = testId.getByText('naturAlly');
+    waitFor(() => expect(text).toBeTruthy());
   });
 
-  it('test complete profile text', () => {
+  it('test Aktiengesellschaft title', () => {
     const testId = getTestData();
-    const text = testId.queryAllByText(
-      'Profile.CompleteProfile.complete_your_profile',
+    const text = testId.getByText('Aktiengesellschaft');
+    waitFor(() => expect(text).toBeTruthy());
+  });
+
+  it('uses correct image src', () => {
+    const testId = getTestData();
+    const element = testId.queryAllByTestId('@ImageBG');
+    waitFor(() =>
+      expect(element).toHaveProp(
+        'source',
+        require('resources/img/login-background.png'),
+      ),
     );
-    expect(text).toBeTruthy();
   });
 
-  it('test flat list data', () => {
+  it('test BottomView visible', () => {
     const testId = getTestData();
-    const element = testId.getByTestId('@FlatListId');
-    expect(element).toHaveProp('data', [1, 2, 3, 4, 5]);
+    const element = testId.getByTestId('@BottomView');
+    waitFor(() => expect(element).toBeVisible());
   });
 });

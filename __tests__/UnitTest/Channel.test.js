@@ -10,7 +10,6 @@ import {
 } from '@testing-library/react-native';
 import {Provider, useSelector} from 'react-redux';
 import {store} from '../../src/main/store';
-import {HomeScreen} from '../../src/main/scenes/home/Home';
 import {Channel} from '../../src/main/scenes/home/Channel';
 import {Videosdata} from '../../src/main/scenes/home/dummydata/Data';
 

@@ -48,10 +48,10 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
         return getAsyncStorage('currentOtherStatusAssets').then(
           currentOtherStatusAssetsFromStorage => {
             return getAsyncStorage('User_data').then(data => {
-              console.debug(`dateOfBirthFromStorage: ${data.dob}`);
+              // console.debug(`dateOfBirthFromStorage: ${data.dob}`);
               return getAsyncStorage('additionalGoals').then(
                 additionalGoalsFromStorage => {
-                  if (data.dob) {
+                  if (data && data.dob) {
                     // prepare calculations
                     console.debug(`Preparing calculations`);
                     const [day, month, year] = data.dob.split('/');
