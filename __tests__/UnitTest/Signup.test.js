@@ -12,7 +12,7 @@ import {
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {emailRegex, phoneNoRegex} from '../../src/main/util/constants';
-import {Signup} from '../../src/main/scenes/Signup';
+import {Signup} from '../../src/main/scenes/Signup/index';
 import {getAppToken} from '../../src/main/util/appToken';
 import {I18nManager, Platform} from 'react-native';
 import realm from '../../src/main/database/DatabaseConfig';

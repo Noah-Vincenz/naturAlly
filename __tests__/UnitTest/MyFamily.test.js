@@ -12,7 +12,7 @@ import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {emailRegex, phoneNoRegex} from '../../src/main/util/constants';
 import {ColorSelection} from '../../src/main/scenes/ColorSelection';
-import MyFamily from '../../src/main/scenes/MyFamily';
+import MyFamily from '../../src/main/scenes/MyFamily/index';
 import {getAppToken} from '../../src/main/util/appToken';
 import {I18nManager, Platform} from 'react-native';
 
@@ -109,5 +109,27 @@ describe('Test my family Screen', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@ChildInput');
     expect(element).toBeTruthy();
+  });
+
+  it('test FlatList should visible', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@FlatList');
+    expect(element).toBeVisible();
+  });
+  it('test FlatList should visible', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@Footer');
+    expect(element).toBeVisible();
+  });
+  it('test FlatList should visible', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@Button');
+    expect(element).toBeVisible();
+  });
+
+  it('test FlatList data', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@FlatList');
+    expect(element).toHaveProp('data', [0]);
   });
 });
