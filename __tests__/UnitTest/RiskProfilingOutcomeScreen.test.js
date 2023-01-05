@@ -10,7 +10,7 @@ import {
 } from '@testing-library/react-native';
 import {Provider, useSelector} from 'react-redux';
 import {store} from '../../src/main/store';
-import { RiskProfilingOutcomeScreen } from '../../src/main/scenes/profile/RiskProfilingOutcomeScreen';
+import {RiskProfilingOutcomeScreen} from '../../src/main/scenes/profile/RiskProfilingOutcomeScreen';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -20,7 +20,7 @@ const getTestData = () => {
   };
   return ({getByText, getByTestId} = render(
     <Provider store={store}>
-      <RiskProfilingOutcomeScreen {...mockedParams}/>
+      <RiskProfilingOutcomeScreen {...mockedParams} />
     </Provider>,
   ));
 };

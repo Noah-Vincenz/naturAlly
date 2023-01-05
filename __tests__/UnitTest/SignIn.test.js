@@ -2,7 +2,7 @@ import '@testing-library/jest-native/extend-expect';
 import 'react-native-gesture-handler/jestSetup';
 import axios from 'axios';
 import {baseurl} from '../../src/main/config/authConfig';
-import {SignIn} from '../../src/main/scenes/SignIn';
+import {SignIn} from '../../src/main/scenes/SignIn/index';
 import {
   fireEvent,
   render,
@@ -88,6 +88,15 @@ describe('Test SignIn Screen', () => {
     );
   });
 
+  it('uses correct image src', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@ImageBG');
+    expect(element).toHaveProp(
+      'source',
+      require('resources/img/login-background.png'),
+    );
+  });
+
   it('test text Heading Text', () => {
     const testId = getTestData();
     const text = testId.getByText('Login.HeadingTextPrimary');
@@ -107,6 +116,13 @@ describe('Test SignIn Screen', () => {
     expect(element.props.value).toMatch(emailRegex);
   });
 
+  test('Should apply the value when changing text', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@email');
+    fireEvent.changeText(element, 'a@a.com');
+    expect(element.props.value).toBe('a@a.com');
+  });
+
   it('test password text input', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@password');
@@ -116,6 +132,12 @@ describe('Test SignIn Screen', () => {
   it('test forgot password visible', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@ForgotPassword');
+    expect(element).toBeVisible();
+  });
+
+  it('test forgot password visible', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@Button');
     expect(element).toBeVisible();
   });
 });

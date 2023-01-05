@@ -38,6 +38,7 @@ import {
 } from '../profile/util/CompleteRiskProfilingQuestionsData';
 import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
+import {setAsyncStorage} from '../../util/StorageHelper';
 import {TableWrapper, Cols, Row, Table} from 'react-native-table-component';
 import {Slider} from '@miblanchard/react-native-slider';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';

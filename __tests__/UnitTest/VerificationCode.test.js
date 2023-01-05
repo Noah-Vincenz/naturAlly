@@ -11,7 +11,7 @@ import {
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {emailRegex, phoneNoRegex} from '../../src/main/util/constants';
-import {VerificationCode} from '../../src/main/scenes/VerificationCode';
+import {VerificationCode} from '../../src/main/scenes/VerificationCode/index';
 import {getAppToken} from '../../src/main/util/appToken';
 import {I18nManager, Platform} from 'react-native';
 
