@@ -11,7 +11,7 @@ import {
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import {OtherStatusAssets} from '../../src/main/scenes/goals/status/OtherStatusAssets';
+import {OtherStatusAssets} from '../../src/main/scenes/goals/status/OtherStatusAssets/index';
 import {I18nManager, Platform} from 'react-native';
 import {getAppToken} from '../../src/main/util/appToken';
 import realm from '../../src/main/database/DatabaseConfig';

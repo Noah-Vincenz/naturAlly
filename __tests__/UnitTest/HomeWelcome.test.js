@@ -11,7 +11,7 @@ import {
 } from '@testing-library/react-native';
 import {Provider, useSelector} from 'react-redux';
 import {store} from '../../src/main/store';
-import {HomeWelcome} from '../../src/main/scenes/home/HomeWelcome';
+import {HomeWelcome} from '../../src/main/scenes/home/HomeWelcome/index';
 
 const getTestData = () => {
   const mock = jest.fn();
