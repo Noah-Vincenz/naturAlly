@@ -7,9 +7,10 @@ import {
   TouchableOpacity,
   Image,
   Keyboard,
+  Linking,
 } from 'react-native';
-import React, {useState} from 'react';
-import {useSelector} from 'react-redux';
+import React, {useEffect, useState} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import {
   FONT_SIZE_EXTRA_SMALL,
@@ -29,46 +30,45 @@ import {
 import {getImageSourcePath} from '../../util/AccountUtils';
 import Inputfield from '../components/Inputfield';
 import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
+import {
+  financeAccountAuthRequest,
+  getInstitutionsData,
+} from '../../state/finance/action-creator';
+import Toast from 'react-native-toast-message';
 
 export default function AddAccount({navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
   const [search, setSearch] = useState('');
-  const [isModalVisible, setIsModalVisible] = useState(true);
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const dispatch = useDispatch();
   const columns = 2;
-  const bankAccountData = [
-    {
-      name: 'Deutsche Bank',
-      image: 'Finance_deutsche.png',
-    },
-    {
-      name: 'N26',
-      image: 'Finance_n26.png',
-    },
-    {
-      name: 'NatWest',
-      image: 'Finance_natwest.png',
-    },
-    {
-      name: 'Sparkasse',
-      image: 'Finance_Sparkasse.png',
-    },
-    {
-      name: 'Wise',
-      image: 'Finance_Wise.png',
-    },
-    {
-      name: 'Revolut',
-      image: 'Finance_Revolut.png',
-    },
-  ];
-  const [bankData, setBankData] = useState(bankAccountData);
+  const [bankData, setBankData] = useState();
+
+  const loginUserData = useSelector(state => state.authReducer.loginUserData);
+
+  useEffect(() => {
+    dispatch(
+      getInstitutionsData(result => {
+        if (
+          result &&
+          result.data &&
+          Array.isArray(result.data.data) &&
+          result.data.data.length > 0
+        ) {
+          setBankData(result.data.data);
+        } else {
+          console.log('============Fail====', )
+        }
+      }),
+    );
+  }, []);
 
   const searchFilterFunction = text => {
-    const newData = bankAccountData.filter(item => {
-      const itemData = item.name
-        ? item.name.toLowerCase()
+    const newData = bankData.filter(item => {
+      const itemData = item.fullName
+        ? item.fullName.toLowerCase()
         : ''.toLocaleLowerCase();
       const textData = text.toLowerCase();
       return itemData.indexOf(textData) > -1;
@@ -77,19 +77,63 @@ export default function AddAccount({navigation}) {
     setSearch(text);
   };
 
+  const onPressAccount = item => {
+    const appUserId =
+      loginUserData &&
+      loginUserData.mercurySection &&
+      loginUserData.mercurySection.yapilyApplicationUserUuid
+        ? loginUserData.mercurySection.yapilyApplicationUserUuid
+        : '';
+    const params = {
+      applicationUserId: appUserId,
+      institutionId: item.id,
+      callback: 'https://display-parameters.com/',
+    };
+    dispatch(
+      financeAccountAuthRequest(params, result => {
+        if (
+          result.data &&
+          result.data.data &&
+          result.data.data.authorisationUrl
+        ) {
+          Linking.canOpenURL(result.data.data.authorisationUrl).then(
+            supported => {
+              if (supported) {
+                Linking.openURL(result.data.data.authorisationUrl);
+              } else {
+                Toast.show({
+                  type: 'customToast',
+                  text1: `Something Went wrong to open URI: ${result.data.data.authorisationUrl}`,
+                });
+              }
+            },
+          );
+          // setIsModalVisible(true);
+        } else {
+          Toast.show({
+            type: 'customToast',
+            text1: result.message,
+          });
+        }
+      }),
+    );
+  };
+
   const renderItem = ({item, index}) => {
     return (
       <TouchableOpacity
         style={styles.block}
-        onPress={() => setIsModalVisible(true)}>
+        onPress={() => onPressAccount(item)}>
         {/* TODO: use onPress redirect to API's redirect URL to accept permission to access bank account data for 90 days> */}
         <View style={{padding: 15}}>
-          <Image
-            style={styles.bankLogo}
-            source={getImageSourcePath(item.name)}
-          />
+          {item.media && item.media.length > 0 && item.media[0].source ? (
+            <Image
+              style={styles.bankLogo}
+              source={{uri: item.media[0].source}}
+            />
+          ) : null}
           <View style={styles.bankIdContainer}>
-            <Text style={styles.label}>{item.name}</Text>
+            <Text style={styles.label}>{item.fullName}</Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -98,12 +142,12 @@ export default function AddAccount({navigation}) {
 
   return (
     <TouchableOpacity
-      testID='@AddAccountScreen'
+      testID="@AddAccountScreen"
       style={styles.container}
       activeOpacity={1}
       onPress={() => Keyboard.dismiss()}>
       <Inputfield
-        testID='@SearchInput'
+        testID="@SearchInput"
         style={styles.inputStyle}
         onChangeText={text => searchFilterFunction(text)}
         value={search}
@@ -124,7 +168,7 @@ export default function AddAccount({navigation}) {
         />
       )}
       <FlatList
-        testID='@FlatList'
+        testID="@FlatList"
         data={bankData} // we only want to display the first 6 banks; the others can be searched
         numColumns={2}
         contentContainerStyle={{flexGrow: 1}}

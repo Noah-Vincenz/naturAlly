@@ -21,6 +21,7 @@ import {
 } from '../../resources/styles/colours';
 import {useTranslation} from 'react-i18next';
 import {getImageSourcePath} from '../../util/AccountUtils';
+import moment from 'moment';
 
 export default function TransactionDetail({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -35,7 +36,7 @@ export default function TransactionDetail({route, navigation}) {
         style={{marginVertical: hp('4%'), marginHorizontal: wp('2%')}}>
         <Text style={[styles.labelText, {}]}>{'Sender'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.transactionName}
+          {transaction.transactionName ? transaction.transactionName : ''}
         </Text>
         <View style={styles.separator} />
 
@@ -45,16 +46,19 @@ export default function TransactionDetail({route, navigation}) {
             styles.label,
             {
               marginVertical: hp('1%'),
-              color: transaction.isProfit ? GREEN_SUCCESS : RED_ERROR,
+              color: transaction.amount > 0 ? GREEN_SUCCESS : RED_ERROR,
             },
           ]}>
-          {transaction.profitValue}
+          {transaction.amount}
         </Text>
         <View style={styles.separator} />
 
         <Text style={styles.labelText}>{'Reference'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.reference}
+          {transaction.transactionInformation &&
+          transaction.transactionInformation[0]
+            ? transaction.transactionInformation[0]
+            : ''}
         </Text>
         <View style={styles.separator} />
 
@@ -66,13 +70,13 @@ export default function TransactionDetail({route, navigation}) {
 
         <Text style={styles.labelText}>{'Date posted'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.datePosted}
+          {moment(transaction.bookingDateTime).format('DD MMM YYYY')}
         </Text>
         <View style={styles.separator} />
 
         <Text style={styles.labelText}>{'Transaction date'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.transactionDate}
+          {moment(transaction.date).format('DD MMM YYYY')}
         </Text>
       </View>
     </ScrollView>
