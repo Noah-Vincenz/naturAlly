@@ -58,8 +58,6 @@ export default function AddAccount({navigation}) {
           result.data.data.length > 0
         ) {
           setBankData(result.data.data);
-        } else {
-          console.log('============Fail====', )
         }
       }),
     );
