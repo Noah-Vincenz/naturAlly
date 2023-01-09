@@ -28,54 +28,18 @@ import {useTranslation} from 'react-i18next';
 import {getImageSourcePath} from '../../util/AccountUtils';
 import {formatAmount} from '../../util/HelperFunctions';
 import {
-  addAccountUserData,
-  getAllAccountsData,
-  getAllConsentsData,
+  createUserData,
+  getAccountsData,
+  getConsentsData,
   getConsentData,
-  getOneInstitutionData,
+  getInstitutionData,
   saveFromAccountData,
+  deleteUserData,
 } from '../../state/finance/action-creator';
 import Toast from 'react-native-toast-message';
 import {MyContext} from '../../util/Context';
 
 export default function CurrentSavingScreen({navigation}) {
-  // const data = [
-  //   {
-  //     title: 'Wise',
-  //     subTitle: 'CURRENT ACCOUNT',
-  //     amount: 3032,
-  //     iban: 'DESOR12323220482304',
-  //     bic: 'NTSDASDAXXX',
-  //   },
-  //   {
-  //     title: 'N26',
-  //     subTitle: 'SAVINGS ACCOUNT',
-  //     amount: 13032,
-  //     iban: 'DESOR12323220482304',
-  //     bic: 'NTSDASDAXXX',
-  //   },
-  //   {
-  //     title: 'Deutsche Bank',
-  //     subTitle: 'CURRENT ACCOUNT',
-  //     amount: 300,
-  //     iban: 'DESOR12323220482304',
-  //     bic: 'NTSDASDAXXX',
-  //   },
-  //   {
-  //     title: 'NatWest',
-  //     subTitle: 'CURRENT ACCOUNT',
-  //     amount: 2000,
-  //     iban: 'DESOR12323220482304',
-  //     bic: 'NTSDASDAXXX',
-  //   },
-  //   {
-  //     title: 'Deutsche Bank',
-  //     subTitle: 'CURRENT ACCOUNT',
-  //     amount: 1000,
-  //     iban: 'DESOR12323220482304',
-  //     bic: 'NTSDASDAXXX',
-  //   },
-  // ];
   const [isLoading, setLoading] = useState(false);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const loginUserData = useSelector(state => state.authReducer.loginUserData);
@@ -93,7 +57,7 @@ export default function CurrentSavingScreen({navigation}) {
     setLoading(true);
 
     dispatch(
-      getAllConsentsData((result, error) => {
+      getConsentsData((result, error) => {
         if (result && result.data && result.data.data) {
           const sortByDate = result.data.data.sort(
             (a, b) => a.createdAt - b.createdAt,
@@ -107,34 +71,41 @@ export default function CurrentSavingScreen({navigation}) {
             }
           });
 
-          console.log('filteredData', filteredData.length);
           filteredData.map(data => {
-            // dispatch(
-            //   getOneInstitutionData(data.institutionId, result => {
-            //     if (result) {
-            //       console.log('getOneInstitutionData--result----->', result);
-            //     }
-            //   }),
-            // );
-
-            const extraHeaders = {
-              consent: data.consentToken,
-              institutionId: data.institutionId,
-            };
             dispatch(
-              getAllAccountsData(extraHeaders, result => {
-                if (
-                  result &&
-                  result.data &&
-                  result.data.data &&
-                  result.data.data.length > 0
-                ) {
-                  const finalArray = result.data.data.map(items =>
-                    Object.assign(items, extraHeaders),
+              getInstitutionData(data.institutionId, result => {
+                if (result) {
+                  const extraHeaders = {
+                    consent: data.consentToken,
+                  };
+                  const extraResponse = {
+                    consent: data.consentToken,
+                    institutionId: data.institutionId,
+                    bankName: result.data.name,
+                    bankLogo:
+                      result.data.media &&
+                      result.data.media[0] &&
+                      result.data.media[0].source
+                        ? result.data.media[0].source
+                        : '',
+                  };
+                  dispatch(
+                    getAccountsData(extraHeaders, result => {
+                      if (
+                        result &&
+                        result.data &&
+                        result.data.data &&
+                        result.data.data.length > 0
+                      ) {
+                        const finalArray = result.data.data.map(items =>
+                          Object.assign(items, extraResponse),
+                        );
+                        setConsentsData(finalArray);
+                      }
+                      setLoading(false);
+                    }),
                   );
-                  setConsentsData(finalArray);
                 }
-                setLoading(false);
               }),
             );
           });
@@ -151,26 +122,13 @@ export default function CurrentSavingScreen({navigation}) {
         setLoading(false);
       }),
     );
-
-    // dispatch(
-    //   getConsentData(result => {
-    //     if (result) {
-    //       // console.log('getConsentData--result----->', result);
-    //     }
-    //   }),
-    // );
   };
 
-  const getLogoAndBankName = (institutionId, key) => {
+  const onDeleteAccount = (id) => {
     dispatch(
-      getOneInstitutionData(institutionId, result => {
-        if (result && result.data && key == 'name') {
-          console.log(
-            'getOneInstitutionData--result----->',
-            result.data.fullName,
-          );
-        } else {
-          return '';
+      deleteUserData(id, result => {
+        if (result && result.data) {
+          //Need to show toast when account is ready
         }
       }),
     );
@@ -184,14 +142,18 @@ export default function CurrentSavingScreen({navigation}) {
             navigation.navigate('Account Information', {accountData: item});
           }}
           style={styles.rowContainer}>
+          <TouchableOpacity
+            style={styles.round}
+            onPress={() => onDeleteAccount(item.id)}>
+            <Text style={styles.textClose}>x</Text>
+          </TouchableOpacity>
           <View style={{flex: 0.2}}>
-            <Image
-              source={getImageSourcePath(item.name ? item.name : '')}
-              style={styles.mainContainer}
-            />
+            <Image source={{uri: item.bankLogo}} style={styles.mainContainer} />
           </View>
           <View style={{flex: 0.6}}>
-            <Text style={styles.label}>{item.name ? item.name : ''}</Text>
+            <Text style={styles.label}>
+              {item.bankName ? item.bankName : ''}
+            </Text>
             <Text style={styles.labelText}>
               {item.accountType ? `${item.accountType} ACCOUNT` : ''}
             </Text>
@@ -199,12 +161,7 @@ export default function CurrentSavingScreen({navigation}) {
               {formatAmount(item.balance) + '€'}
             </Text>
           </View>
-          <TouchableOpacity style={styles.imageContainer}>
-            <Image
-              source={require('resources/img/refresh.png')}
-              style={styles.refreshImg}
-            />
-          </TouchableOpacity>
+          <View style={styles.imageContainer}></View>
         </TouchableOpacity>
         <View style={{flexDirection: 'row'}}>
           <TouchableOpacity
@@ -246,7 +203,7 @@ export default function CurrentSavingScreen({navigation}) {
           loginUserData.mercurySection.yapilyApplicationUserUuid,
       };
       dispatch(
-        addAccountUserData(params, result => {
+        createUserData(params, result => {
           if (result.data) {
             navigation.navigate('Add Account');
           }
@@ -334,6 +291,17 @@ const getStyles = theme =>
       padding: 10,
       borderRadius: 10,
     },
+    round: {
+      position: 'absolute',
+      zIndex: 100,
+      right: 5,
+      top: 5,
+      borderWidth: 1,
+      height: 20,
+      width: 20,
+      borderRadius: 10,
+      borderColor: theme.GREEN_MERCURY,
+    },
     imageContainer: {
       flex: 0.2,
       justifyContent: 'center',
@@ -352,5 +320,9 @@ const getStyles = theme =>
     footerMargin: {
       marginBottom: hp('8%'),
       marginTop: hp('1%'),
+    },
+    textClose: {
+      color: theme.GREEN_MERCURY,
+      textAlign: 'center',
     },
   });

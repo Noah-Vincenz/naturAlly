@@ -8,6 +8,7 @@ import {
   ScrollView,
   Dimensions,
   ActivityIndicator,
+  Pressable,
 } from 'react-native';
 import {Icon} from 'react-native-elements';
 import {FONT_SIZE_SMALL} from 'resources/styles/typography';
@@ -37,10 +38,7 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import Popover, {PopoverMode} from 'react-native-popover-view';
-import {
-  getOneAccountsData,
-  getTransactionData,
-} from '../../state/finance/action-creator';
+import {getTransactionsData} from '../../state/finance/action-creator';
 import moment from 'moment';
 
 export function AccountInformationScreen({route, navigation}) {
@@ -58,59 +56,12 @@ export function AccountInformationScreen({route, navigation}) {
   const [filterTransactions, setFilterTransactions] = useState({});
   const [isLoading, setLoading] = useState(false);
 
-  const transactionData = {
-    Today: [
-      {
-        transactionName: 'Jost Grimm',
-        profitValue: '+50€',
-        amount: '100.00€',
-        isProfit: true,
-        reference: '34534353',
-        category: '',
-        datePosted: '01 May 2021',
-        transactionDate: '01 May 2021',
-      },
-      {
-        transactionName: 'Sainsburys',
-        profitValue: '-310€',
-        amount: '50.00€',
-        isProfit: false,
-        reference: '34534353',
-        category: '',
-        datePosted: '01 May 2021',
-        transactionDate: '01 May 2021',
-      },
-    ],
-    '01 May 2021': [
-      {
-        transactionName: 'Thames Water',
-        profitValue: '+50€',
-        amount: '360.00€',
-        isProfit: true,
-        reference: '34534353',
-        category: '',
-        datePosted: '01 May 2021',
-        transactionDate: '01 May 2021',
-      },
-      {
-        transactionName: 'Jost Grimm',
-        profitValue: '+10€',
-        amount: '310.00€',
-        isProfit: true,
-        reference: '34534353',
-        category: '',
-        datePosted: '01 May 2021',
-        transactionDate: '01 May 2021',
-      },
-    ],
-  };
-
   useEffect(() => {
     const endpoint = `accounts/${fromAccount.id}/transactions`;
     const extraHeaders = {consent: fromAccount.consent};
     setLoading(true);
     dispatch(
-      getTransactionData(endpoint, extraHeaders, result => {
+      getTransactionsData(endpoint, extraHeaders, result => {
         if (
           result &&
           result.data &&
@@ -132,7 +83,7 @@ export function AccountInformationScreen({route, navigation}) {
 
   const renderTransaction = (dataItem, dataIndex) => {
     return (
-      <TouchableOpacity
+      <Pressable
         key={dataIndex}
         style={[styles.block1, styles.rowLine]}
         onPress={() => {
@@ -141,7 +92,11 @@ export function AccountInformationScreen({route, navigation}) {
           });
         }}>
         <Text style={styles.label}>
-          {dataItem.transactionName ? dataItem.transactionName : ''}
+          {dataItem.transactionInformation && dataItem.transactionInformation[0]
+            ? dataItem.transactionInformation[0]
+            : dataItem.description
+            ? dataItem.description
+            : t('Finances.Unknown')}
         </Text>
         <View style={{alignItems: 'flex-end'}}>
           <Text
@@ -161,7 +116,7 @@ export function AccountInformationScreen({route, navigation}) {
               : ''}
           </Text>
         </View>
-      </TouchableOpacity>
+      </Pressable>
     );
   };
 
@@ -219,12 +174,7 @@ export function AccountInformationScreen({route, navigation}) {
                 <Popover
                   testID="@Popover"
                   isVisible={toggle}
-                  popoverStyle={{
-                    backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
-                    borderRadius: 12,
-                    width: 117,
-                    height: 100,
-                  }}
+                  popoverStyle={styles.popoverStyle}
                   onRequestClose={() => setToggle(false)}
                   from={
                     <TouchableOpacity
@@ -323,38 +273,7 @@ export function AccountInformationScreen({route, navigation}) {
               </View>
             );
           })}
-          {/* {transactions.map((item, index) => renderTransaction(item, index))} */}
         </View>
-
-        {/* <View style={styles.bottomView}>
-        <TouchableOpacity
-          onPress={() => {
-            navigation.navigate('Standing Orders', {
-              fromAccount: fromAccount,
-            });
-          }}
-          style={styles.row}>
-          <Text style={styles.label}>Standing Orders</Text>
-          <View style={styles.roundView}>
-            <Icon name="keyboard-arrow-right" color={WHITE_DARK} size={20} />
-          </View>
-        </TouchableOpacity>
-
-        <View style={styles.separator} />
-
-        <TouchableOpacity
-          onPress={() => {
-            navigation.navigate('Direct Debits', {
-              fromAccount: fromAccount,
-            });
-          }}
-          style={styles.row}>
-          <Text style={styles.label}>Direct Debits</Text>
-          <View style={styles.roundView}>
-            <Icon name="keyboard-arrow-right" color={WHITE_DARK} size={20} />
-          </View>
-        </TouchableOpacity>
-      </View> */}
       </ScrollView>
       <View style={styles.bottomView}>
         <TouchableOpacity
@@ -564,5 +483,11 @@ const getStyles = theme =>
       flex: 0.5,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    popoverStyle: {
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      borderRadius: 12,
+      width: 117,
+      height: 100,
     },
   });

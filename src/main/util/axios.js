@@ -187,6 +187,21 @@ class restapi {
     });
   };
 
+  DELETE = (
+    url: String,
+    params: Object,
+    options: Object,
+    extraHeaders: Object,
+  ) => {
+    this.fetch({
+      method: 'delete',
+      endPoint: url,
+      extraHeaders,
+      params,
+      ...options,
+    });
+  };
+
   POST_IMAGE = (
     url: String,
     params: Object,

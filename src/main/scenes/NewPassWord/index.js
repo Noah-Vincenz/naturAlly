@@ -95,9 +95,8 @@ export function NewPasswordScreen({navigation}) {
       : require('resources/img/eye-close-active.png');
 
   return (
-    <View style={styles.safeArea} testID="@NewPasswordScreen">
+    <View style={styles.safeArea}>
       <ImageBackground
-        testID="ImageBG"
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
         style={{flex: 1}}>
@@ -179,7 +178,6 @@ export function NewPasswordScreen({navigation}) {
             </TouchableOpacity>
           </View>
           <TouchableOpacity
-            testID='@Button'
             style={styles.bottomLinkContainer}
             onPress={() => navigation.navigate('Sign Up')}>
             <Text style={styles.bottomLinkText}>

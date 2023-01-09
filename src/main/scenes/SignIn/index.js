@@ -169,7 +169,6 @@ export function SignIn({navigation}) {
   return (
     <View style={styles.safeArea} testID={'@SignInScreen'}>
       <ImageBackground
-        testID='@ImageBG'
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
         style={{flex: 1}}>
@@ -266,7 +265,6 @@ export function SignIn({navigation}) {
             </TouchableOpacity>
           </View>
           <TouchableOpacity
-            testID='@Button'
             style={styles.bottomLinkContainer}
             onPress={() => navigation.navigate('Sign Up')}>
             <Text style={styles.bottomLinkText}>

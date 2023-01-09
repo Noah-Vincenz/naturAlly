@@ -159,7 +159,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             let tempData = []; // Make a new array
             tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
             const editIndex = tempData.findIndex(
-              item => item.goalId == displayGoalValue.goalId,
+              item => item.goalId === displayGoalValue.goalId,
             );
             tempData[editIndex] = newGoal;
             currentAdditionalGoals = tempData;
@@ -192,11 +192,10 @@ export const AdditionalGoal = ({navigation, route}) => {
 
   const startDate = selectedDate ? selectedDate.toString() : '';
   return (
-    <SafeAreaView style={styles.safeArea} testID="@AdditionalGoalScreen">
+    <SafeAreaView style={styles.safeArea}>
       <ScrollView>
         <View style={styles.inputContainer}>
           <Inputfield
-            testID="@InputName"
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
@@ -209,7 +208,6 @@ export const AdditionalGoal = ({navigation, route}) => {
         </View>
         <View style={styles.inputContainer}>
           <Inputfield
-            testID="@InputDes"
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
@@ -222,7 +220,6 @@ export const AdditionalGoal = ({navigation, route}) => {
         </View>
         <View style={styles.calenderInputContainer}>
           <TouchableOpacity
-            testID="@Button"
             onPress={handlePressCalender}
             style={[
               styles.calenderInputContainer1,
@@ -230,7 +227,7 @@ export const AdditionalGoal = ({navigation, route}) => {
                 ? {borderColor: theme.RED_MARS}
                 : {borderColor: theme.PRIMARY_BORDER_COLOR},
             ]}>
-            <View style={{justifyContent: 'center'}} testID="@SelectedDay">
+            <View style={{justifyContent: 'center'}}>
               <Text
                 style={{
                   color:
@@ -251,7 +248,6 @@ export const AdditionalGoal = ({navigation, route}) => {
                 paddingBottom: Platform.OS === 'ios' ? hp('0.5%') : 0,
               }}>
               <Image
-                testID="@Image"
                 source={
                   iconColor || displayGoalValue
                     ? dateActiveIcon
@@ -364,7 +360,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             €
           </Text>
         </View>
-        <View style={styles.buttonContainer} testID="@ActionButton">
+        <View style={styles.buttonContainer}>
           <Button
             backgroundColor={theme.RED_MARS}
             btnTitle={
