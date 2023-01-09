@@ -113,7 +113,7 @@ export default function MyFamily({navigation, route}) {
   };
 
   const onDateChildChange = date => {
-    const formattedDate = moment(date).format('DD/MM/YYYY');
+    const formattedDate = moment(date).format('YYYY-MM-DD');
     let tempData = {...familyData};
 
     if (dateTextColor) {
@@ -300,7 +300,7 @@ export default function MyFamily({navigation, route}) {
       <View>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <Inputfield
-            testID='@ChildInput'
+            testID="@ChildInput"
             style={styles.inputStyle}
             value={item.childName}
             onChangeText={val => {
@@ -382,10 +382,10 @@ export default function MyFamily({navigation, route}) {
 
   const listFooterComponent = () => {
     return (
-      <View testID='@Footer'>
+      <View testID="@Footer">
         {openChildCalendar()}
 
-        <View style={styles.buttonContainer} testID='@Button'>
+        <View style={styles.buttonContainer} testID="@Button">
           <Button
             backgroundColor={theme.TERTIARY_TEXT_COLOR}
             btnTitle={`+ ${t('MyFamily.AddAnother').toUpperCase()}`}
@@ -456,7 +456,7 @@ export default function MyFamily({navigation, route}) {
     <SafeAreaView style={styles.safeArea} testID="@MyFamilyScreen">
       <View style={styles.headerContainer}>
         <FlatList
-          testID='@FlatList'
+          testID="@FlatList"
           data={[0]}
           keyExtractor={(item, index) => `list-item-${index}`}
           ListHeaderComponent={listHeaderComponent}
