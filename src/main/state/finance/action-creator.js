@@ -1,13 +1,14 @@
 import {
   accountAuthRequest,
   addUserRequest,
-  getAccountTransactionRequest,
-  getAllAccountsRequest,
-  getAllConsentsRequest,
+  getAccountTransactionsRequest,
+  getAccountsRequest,
+  getConsentsRequest,
   getConsentRequest,
-  getOneAccountRequest,
+  getAccountRequest,
   institutionsRequest,
-  oneInstitutionsRequest,
+  getInstitutionsRequest,
+  deleteAccountRequest,
 } from '../../services/models/finance.model';
 import {
   RECIPIENT_DATA_SUCCESS,
@@ -30,6 +31,8 @@ import {
   GET_ONE_ACCOUNTS_DATA_SUCCESS,
   ACCOUNT_TRANSACTION_DATA_SUCCESS,
   ACCOUNT_TRANSACTION_DATA_FAILURE,
+  DELETE_FINANCE_ACCOUNT_SUCCESS,
+  DELETE_FINANCE_ACCOUNT_FAILURE,
 } from './types';
 
 export const saveRecipientData = (params, callback) => {
@@ -76,7 +79,7 @@ export const getInstitutionsData = callback => {
   };
 };
 
-export const addAccountUserData = (params, callback) => {
+export const createUserData = (params, callback) => {
   return dispatch => {
     addUserRequest(params, {
       success: async result => {
@@ -102,7 +105,33 @@ export const addAccountUserData = (params, callback) => {
   };
 };
 
-export const financeAccountAuthRequest = (params, callback) => {
+export const deleteUserData = (id, callback) => {
+  return dispatch => {
+    deleteAccountRequest(id, {
+      success: async result => {
+        if (callback) {
+          callback(result);
+        }
+
+        dispatch({type: DELETE_FINANCE_ACCOUNT_SUCCESS});
+      },
+      error: error => {
+        if (callback) {
+          callback(error);
+        }
+        dispatch({
+          type: DELETE_FINANCE_ACCOUNT_FAILURE,
+          payload: error.data
+            ? {message: error.data.message, status: error.status}
+            : {message: 'cannot_delete'},
+        });
+      },
+      showLoading: true,
+    });
+  };
+};
+
+export const createAccountAuthRequest = (params, callback) => {
   return dispatch => {
     accountAuthRequest(params, {
       success: async result => {
@@ -128,9 +157,9 @@ export const financeAccountAuthRequest = (params, callback) => {
   };
 };
 
-export const getOneInstitutionData = (institutionId, callback) => {
+export const getInstitutionData = (institutionId, callback) => {
   return dispatch => {
-    oneInstitutionsRequest(institutionId, {
+    getInstitutionsRequest(institutionId, {
       success: async result => {
         if (callback) {
           callback(result);
@@ -154,9 +183,9 @@ export const getOneInstitutionData = (institutionId, callback) => {
   };
 };
 
-export const getAllConsentsData = callback => {
+export const getConsentsData = callback => {
   return dispatch => {
-    getAllConsentsRequest({
+    getConsentsRequest({
       success: async result => {
         if (callback) {
           callback(result);
@@ -206,9 +235,9 @@ export const getConsentData = (consentId, callback) => {
   };
 };
 
-export const getAllAccountsData = (params, callback) => {
+export const getAccountsData = (params, callback) => {
   return dispatch => {
-    getAllAccountsRequest(params, {
+    getAccountsRequest(params, {
       success: async result => {
         if (callback) {
           callback(result);
@@ -232,9 +261,9 @@ export const getAllAccountsData = (params, callback) => {
   };
 };
 
-export const getOneAccountsData = (params, callback) => {
+export const getAccountData = (params, callback) => {
   return dispatch => {
-    getOneAccountRequest(params, {
+    getAccountRequest(params, {
       success: async result => {
         if (callback) {
           callback(result);
@@ -258,9 +287,9 @@ export const getOneAccountsData = (params, callback) => {
   };
 };
 
-export const getTransactionData = (endpoint, consentId, callback) => {
+export const getTransactionsData = (endpoint, consentId, callback) => {
   return dispatch => {
-    getAccountTransactionRequest(endpoint, consentId, {
+    getAccountTransactionsRequest(endpoint, consentId, {
       success: async result => {
         if (callback) {
           callback(result);

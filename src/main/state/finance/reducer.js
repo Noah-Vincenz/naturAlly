@@ -22,6 +22,8 @@ import {
   GET_ONE_ACCOUNTS_DATA_SUCCESS,
   ACCOUNT_TRANSACTION_DATA_FAILURE,
   ACCOUNT_TRANSACTION_DATA_SUCCESS,
+  DELETE_FINANCE_ACCOUNT_FAILURE,
+  DELETE_FINANCE_ACCOUNT_SUCCESS,
 } from './types';
 
 export const financeReducer = (state = FinanceInitialState, action) => {
@@ -170,6 +172,19 @@ export const financeReducer = (state = FinanceInitialState, action) => {
         ...state,
         isLoading: false,
         transactionData: {},
+      };
+    case DELETE_FINANCE_ACCOUNT_SUCCESS:
+      return {
+        ...state,
+        error: '',
+        deleteAccountData: action.payload,
+        isLoading: false,
+      };
+    case DELETE_FINANCE_ACCOUNT_FAILURE:
+      return {
+        ...state,
+        isLoading: false,
+        deleteAccountData: {},
       };
     default: {
       return state;
