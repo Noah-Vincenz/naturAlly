@@ -31,7 +31,7 @@ import {getImageSourcePath} from '../../util/AccountUtils';
 import Inputfield from '../components/Inputfield';
 import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
 import {
-  createAccountAuthRequest,
+  financeAccountAuthRequest,
   getInstitutionsData,
 } from '../../state/finance/action-creator';
 import Toast from 'react-native-toast-message';
@@ -58,8 +58,6 @@ export default function AddAccount({navigation}) {
           result.data.data.length > 0
         ) {
           setBankData(result.data.data);
-        } else {
-          console.log('============Fail====');
         }
       }),
     );
@@ -90,7 +88,7 @@ export default function AddAccount({navigation}) {
       callback: 'https://display-parameters.com/',
     };
     dispatch(
-      createAccountAuthRequest(params, result => {
+      financeAccountAuthRequest(params, result => {
         if (
           result.data &&
           result.data.data &&

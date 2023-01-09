@@ -11,7 +11,6 @@ interface FinanceState {
   authAccountData: Object;
   oneAccountsData: Object;
   transactionData: Object;
-  deleteAccountData: Object;
 }
 
 const FinanceInitialState: FinanceState = {
@@ -27,7 +26,6 @@ const FinanceInitialState: FinanceState = {
   authAccountData: {},
   oneAccountsData: {},
   transactionData: {},
-  deleteAccountData: {},
 };
 
 export {FinanceInitialState};

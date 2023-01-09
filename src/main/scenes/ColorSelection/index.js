@@ -59,7 +59,7 @@ export const ColorSelection = ({navigation, route}) => {
   const styles = getStyles(theme, themeColor);
 
   const onDateChange = date => {
-    const formattedDate = moment(date).format('YYYY/MM/DD');
+    const formattedDate = moment(date).format('DD/MM/YYYY');
     setSelectedDate(formattedDate);
     setSelectedStartDate(date);
     setShowCalender(false);
