@@ -10,14 +10,14 @@ import {
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import {PastEvents} from '../../src/main/scenes/home/PastEvents';
-import { Events } from '../../src/main/scenes/home/dummydata/Data';
+import {Events} from '../../src/main/scenes/home/dummydata/Data';
+import {UpcomingEvents} from '../../src/main/scenes/home/UpcomingEvents';
 
 const getTestData = () => {
   const mock = jest.fn();
   return ({getByText, getByTestId} = render(
     <Provider store={store}>
-      <PastEvents />
+      <UpcomingEvents />
     </Provider>,
   ));
 };
@@ -53,7 +53,7 @@ describe('Test Upcoming Event Screen', () => {
     const foundScreen = testId.getByTestId(testIdName);
     expect(foundScreen).toBeTruthy();
   });
-  
+
   it('test flat list data', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@FlatList');

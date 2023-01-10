@@ -131,7 +131,11 @@ class restapi {
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
         }
-        if (error && error.response && error.response.status === 401) {
+        if (
+          error &&
+          error.response &&
+          (error.response.status === 401 || error.response.status === 400)
+        ) {
           const {data, status} = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 404) {
@@ -176,6 +180,21 @@ class restapi {
   ) => {
     this.fetch({
       method: 'post',
+      endPoint: url,
+      extraHeaders,
+      params,
+      ...options,
+    });
+  };
+
+  DELETE = (
+    url: String,
+    params: Object,
+    options: Object,
+    extraHeaders: Object,
+  ) => {
+    this.fetch({
+      method: 'delete',
       endPoint: url,
       extraHeaders,
       params,

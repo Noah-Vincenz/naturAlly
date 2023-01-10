@@ -68,7 +68,8 @@
     "IBAN": "IBAN",
     "AccountNumber": "Kontonummer",
     "Currency": "Währung",
-    "UKSortCode": "UK Sort Code"
+    "UKSortCode": "UK Sort Code",
+    "Unknown": "Unbekannt"
   },
   "SettingScreen": {
     "AccountSettings": "Account Einstellungen",

@@ -48,6 +48,7 @@ export const authReducer = (state = AuthInitialState, action) => {
         isLogin: true,
         isLoading: false,
         userToken: response.token,
+        loginUserData: response && response.user,
       };
     case LOGIN_FAILURE:
       return {

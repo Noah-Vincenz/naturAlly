@@ -159,7 +159,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             let tempData = []; // Make a new array
             tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
             const editIndex = tempData.findIndex(
-              item => item.goalId === displayGoalValue.goalId,
+              item => item.goalId == displayGoalValue.goalId,
             );
             tempData[editIndex] = newGoal;
             currentAdditionalGoals = tempData;
