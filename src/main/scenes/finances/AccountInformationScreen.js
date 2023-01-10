@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   StyleSheet,
   Text,
@@ -7,6 +7,8 @@ import {
   Image,
   ScrollView,
   Dimensions,
+  ActivityIndicator,
+  Pressable,
 } from 'react-native';
 import {Icon} from 'react-native-elements';
 import {FONT_SIZE_SMALL} from 'resources/styles/typography';
@@ -25,7 +27,7 @@ import {
 } from '../../resources/styles/colours';
 import {formatAmount} from '../../util/HelperFunctions';
 import {useTranslation} from 'react-i18next';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
@@ -36,9 +38,10 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import Popover, {PopoverMode} from 'react-native-popover-view';
+import {getTransactionsData} from '../../state/finance/action-creator';
+import moment from 'moment';
 
 export function AccountInformationScreen({route, navigation}) {
-  const {fromAccount} = route.params;
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
@@ -47,56 +50,40 @@ export function AccountInformationScreen({route, navigation}) {
   const PAID_IN = t('Finances.PaidIn');
   const PAID_OUT = t('Finances.PaidOut');
   const [selectPaid, setSelectPaid] = useState(ALL_PAYMENTS);
-  const transactionData = {
-    Today: [
-      {
-        transactionName: 'Jost Grimm',
-        profitValue: '+50€',
-        amount: '100.00€',
-        isProfit: true,
-        reference: '34534353',
-        category: '',
-        datePosted: '01 May 2021',
-        transactionDate: '01 May 2021',
-      },
-      {
-        transactionName: 'Sainsburys',
-        profitValue: '-310€',
-        amount: '50.00€',
-        isProfit: false,
-        reference: '34534353',
-        category: '',
-        datePosted: '01 May 2021',
-        transactionDate: '01 May 2021',
-      },
-    ],
-    '01 May 2021': [
-      {
-        transactionName: 'Thames Water',
-        profitValue: '+50€',
-        amount: '360.00€',
-        isProfit: true,
-        reference: '34534353',
-        category: '',
-        datePosted: '01 May 2021',
-        transactionDate: '01 May 2021',
-      },
-      {
-        transactionName: 'Jost Grimm',
-        profitValue: '+10€',
-        amount: '310.00€',
-        isProfit: true,
-        reference: '34534353',
-        category: '',
-        datePosted: '01 May 2021',
-        transactionDate: '01 May 2021',
-      },
-    ],
-  };
+  const dispatch = useDispatch();
+  const fromAccount = route.params ? route.params.accountData : {};
+  const [transactions, setTransactions] = useState({});
+  const [filterTransactions, setFilterTransactions] = useState({});
+  const [isLoading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const endpoint = `accounts/${fromAccount.id}/transactions`;
+    const extraHeaders = {consent: fromAccount.consent};
+    setLoading(true);
+    dispatch(
+      getTransactionsData(endpoint, extraHeaders, result => {
+        if (
+          result &&
+          result.data &&
+          result.data.data &&
+          result.data.data.length > 0
+        ) {
+          const groupBy = result.data.data.reduce(function (rv, x) {
+            (rv[moment(x['date']).format('DD MMM YYYY')] =
+              rv[moment(x['date']).format('DD MMM YYYY')] || []).push(x);
+            return rv;
+          }, {});
+          setTransactions(groupBy);
+          setFilterTransactions(groupBy);
+        }
+        setLoading(false);
+      }),
+    );
+  }, []);
 
   const renderTransaction = (dataItem, dataIndex) => {
     return (
-      <TouchableOpacity
+      <Pressable
         key={dataIndex}
         style={[styles.block1, styles.rowLine]}
         onPress={() => {
@@ -104,157 +91,190 @@ export function AccountInformationScreen({route, navigation}) {
             transaction: dataItem,
           });
         }}>
-        <Text style={styles.label}>{dataItem.transactionName}</Text>
+        <Text style={styles.label}>
+          {dataItem.transactionInformation && dataItem.transactionInformation[0]
+            ? dataItem.transactionInformation[0]
+            : dataItem.description
+            ? dataItem.description
+            : t('Finances.Unknown')}
+        </Text>
         <View style={{alignItems: 'flex-end'}}>
           <Text
             style={[
               styles.label,
               {
-                color: dataItem.isProfit ? GREEN_SUCCESS : RED_ERROR,
+                color: dataItem.amount > 0 ? GREEN_SUCCESS : RED_ERROR,
               },
             ]}>
-            {dataItem.profitValue}
+            {dataItem.amount + '€'}
           </Text>
-          <Text style={styles.label}>{dataItem.amount}</Text>
+          <Text style={styles.label}>
+            {dataItem.balance &&
+            dataItem.balance.balanceAmount &&
+            dataItem.balance.balanceAmount.amount
+              ? dataItem.balance.balanceAmount.amount + '€'
+              : ''}
+          </Text>
         </View>
-      </TouchableOpacity>
+      </Pressable>
     );
   };
 
   return (
-    <ScrollView contentContainerStyle={{flex: 1}} testID="@AccountInfoScreen">
-      <View style={{marginHorizontal: 5}}>
-        <TouchableOpacity
-          style={[styles.block, {paddingBottom: 10, paddingTop: 5}]}
-          onPress={
-            () => {}
-            // navigation.navigate('Account Information', {fromAccount: fromAccount})
-          }>
-          <View style={styles.rowContainer}>
-            <View style={{flex: 0.2, marginHorizontal: 5}}>
-              <Image
-                testID="@Image"
-                source={getImageSourcePath(fromAccount.title)}
-                style={styles.mainContainer}
-              />
-            </View>
-            <View style={{flex: 0.8}} testID="@AccountInfo">
-              <Text style={styles.label}>{fromAccount.title}</Text>
-              <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
-                {fromAccount.subTitle}
-              </Text>
-              {fromAccount.amount && (
+    <View style={{flex: 1}}>
+      <ScrollView
+        contentContainerStyle={{flexGrow: 1}}
+        testID="@AccountInfoScreen">
+        <View style={{marginHorizontal: 5}}>
+          <TouchableOpacity
+            style={[styles.block, {paddingBottom: 10, paddingTop: 5}]}
+            onPress={() => {}}>
+            <View style={styles.rowContainer}>
+              <View style={{flex: 0.2, marginHorizontal: 5}}>
+                <Image
+                  testID="@Image"
+                  source={getImageSourcePath(fromAccount.title)}
+                  style={styles.mainContainer}
+                />
+              </View>
+              <View style={{flex: 0.8}} testID="@AccountInfo">
+                <Text style={styles.label}>{'Account title name'}</Text>
                 <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
-                  {formatAmount(fromAccount.amount) + '€'}
+                  {`${fromAccount.accountType} ACCOUNT`}
                 </Text>
-              )}
+                {fromAccount.balance && (
+                  <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
+                    {formatAmount(fromAccount.balance) + '€'}
+                  </Text>
+                )}
+              </View>
             </View>
-          </View>
 
-          <View style={{marginHorizontal: 15}}>
-            <Text style={styles.label}>
-              {'IBAN'}
-              <Text style={styles.labelText}>{'- ' + fromAccount.iban}</Text>
-            </Text>
-            <Text style={styles.label}>
-              {'BIC'}
-              <Text style={styles.labelText}>{'- ' + fromAccount.bic}</Text>
-            </Text>
-          </View>
-        </TouchableOpacity>
-
-        <View style={styles.rowLine} testID="@TransactionView">
-          <Text style={styles.label}>{t('Finances.Transactions')}</Text>
-          <View style={styles.rowStyle}>
-            <Popover
-              testID="@Popover"
-              isVisible={toggle}
-              popoverStyle={{
-                backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
-                borderRadius: 12,
-                width: 117,
-                height: 100,
-              }}
-              onRequestClose={() => setToggle(false)}
-              from={
-                <TouchableOpacity
-                  onPress={() => setToggle(true)}
-                  style={{
-                    flexDirection: 'row',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                  }}>
-                  <Text style={styles.label}>{t('Finances.AllPayments')}</Text>
-                  <Icon
-                    name={!toggle ? 'keyboard-arrow-down' : 'keyboard-arrow-up'}
-                    color={theme.PRIMARY_TEXT_COLOR}
-                    size={25}
-                  />
-                </TouchableOpacity>
-              }>
-              <TouchableOpacity
-                onPress={() => {
-                  setSelectPaid(ALL_PAYMENTS);
-                  setToggle(false);
-                }}
-                style={[
-                  styles.columView,
-                  selectPaid == ALL_PAYMENTS
-                    ? {backgroundColor: theme.GREY_PRIMARY}
-                    : {},
-                ]}>
-                <Text style={styles.label}>{ALL_PAYMENTS}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => {
-                  setSelectPaid(PAID_IN);
-                  setToggle(false);
-                }}
-                style={[
-                  styles.columView,
-                  selectPaid == PAID_IN
-                    ? {backgroundColor: theme.GREY_PRIMARY}
-                    : {},
-                ]}>
-                <Text style={styles.label}>{PAID_IN}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => {
-                  setSelectPaid(PAID_OUT);
-                  setToggle(false);
-                }}
-                style={[
-                  styles.columView,
-                  selectPaid == PAID_OUT
-                    ? {backgroundColor: theme.GREY_PRIMARY}
-                    : {},
-                ]}>
-                <Text style={styles.label}>{PAID_OUT}</Text>
-              </TouchableOpacity>
-            </Popover>
-          </View>
-        </View>
-
-        {Object.keys(transactionData).map((item, index) => {
-          return (
-            <View key={index}>
-              {selectPaid !== PAID_OUT ? (
-                <Text style={styles.labelText}>{item}</Text>
-              ) : null}
-              {transactionData[item].map((dataItem, dataIndex) => {
-                if (selectPaid == PAID_IN && dataItem.isProfit) {
-                  return renderTransaction(dataItem, dataIndex);
-                } else if (selectPaid == PAID_OUT && !dataItem.isProfit) {
-                  return renderTransaction(dataItem, dataIndex);
-                } else if (selectPaid == ALL_PAYMENTS) {
-                  return renderTransaction(dataItem, dataIndex);
-                }
+            <View style={{marginHorizontal: 15}}>
+              {fromAccount.accountIdentifications.map((item, index) => {
+                return (
+                  <View key={index.toString()}>
+                    <Text style={styles.label}>
+                      {item.type}
+                      <Text style={styles.labelText}>
+                        {'- ' + item.identification}
+                      </Text>
+                    </Text>
+                  </View>
+                );
               })}
             </View>
-          );
-        })}
-      </View>
+          </TouchableOpacity>
+          {isLoading ? (
+            <ActivityIndicator size="large" />
+          ) : (
+            <View style={styles.rowLine} testID="@TransactionView">
+              <Text style={styles.label}>{t('Finances.Transactions')}</Text>
+              <View style={styles.rowStyle}>
+                <Popover
+                  testID="@Popover"
+                  isVisible={toggle}
+                  popoverStyle={styles.popoverStyle}
+                  onRequestClose={() => setToggle(false)}
+                  from={
+                    <TouchableOpacity
+                      onPress={() => setToggle(true)}
+                      style={{
+                        flexDirection: 'row',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                      }}>
+                      <Text style={styles.label}>
+                        {t('Finances.AllPayments')}
+                      </Text>
+                      <Icon
+                        name={
+                          !toggle ? 'keyboard-arrow-down' : 'keyboard-arrow-up'
+                        }
+                        color={theme.PRIMARY_TEXT_COLOR}
+                        size={25}
+                      />
+                    </TouchableOpacity>
+                  }>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setSelectPaid(ALL_PAYMENTS);
+                      setToggle(false);
+                      setFilterTransactions(transactions);
+                    }}
+                    style={[
+                      styles.columView,
+                      selectPaid == ALL_PAYMENTS
+                        ? {backgroundColor: theme.GREY_PRIMARY}
+                        : {},
+                    ]}>
+                    <Text style={styles.label}>{ALL_PAYMENTS}</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setSelectPaid(PAID_IN);
+                      setToggle(false);
+                      let tempArray = {...transactions};
+                      Object.keys(tempArray).forEach((item, index) => {
+                        tempArray[item] = tempArray[item].filter(
+                          data => data.amount > 0,
+                        );
+                        if (!tempArray[item].length) {
+                          delete tempArray[item];
+                        }
+                      });
+                      setFilterTransactions(tempArray);
+                    }}
+                    style={[
+                      styles.columView,
+                      selectPaid == PAID_IN
+                        ? {backgroundColor: theme.GREY_PRIMARY}
+                        : {},
+                    ]}>
+                    <Text style={styles.label}>{PAID_IN}</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setSelectPaid(PAID_OUT);
+                      setToggle(false);
+                      let tempArray = {...transactions};
+                      Object.keys(tempArray).forEach((item, index) => {
+                        tempArray[item] = tempArray[item].filter(
+                          data => data.amount < 0,
+                        );
+                        tempArray[item] = tempArray[item].length
+                          ? tempArray[item]
+                          : undefined;
+                      });
+                      setFilterTransactions(tempArray);
+                    }}
+                    style={[
+                      styles.columView,
+                      selectPaid == PAID_OUT
+                        ? {backgroundColor: theme.GREY_PRIMARY}
+                        : {},
+                    ]}>
+                    <Text style={styles.label}>{PAID_OUT}</Text>
+                  </TouchableOpacity>
+                </Popover>
+              </View>
+            </View>
+          )}
 
+          {Object.keys(filterTransactions).map((item, index) => {
+            return (
+              <View key={index}>
+                <Text style={styles.labelText}>{item}</Text>
+                {filterTransactions[item] && filterTransactions[item].length > 0
+                  ? filterTransactions[item].map((dataItem, dataIndex) => {
+                      return renderTransaction(dataItem, dataIndex);
+                    })
+                  : null}
+              </View>
+            );
+          })}
+        </View>
+      </ScrollView>
       <View style={styles.bottomView}>
         <TouchableOpacity
           onPress={() => {
@@ -292,37 +312,7 @@ export function AccountInformationScreen({route, navigation}) {
           </View>
         </TouchableOpacity>
       </View>
-
-      <View style={styles.bottomView}>
-        <TouchableOpacity
-          onPress={() => {
-            navigation.navigate('Standing Orders', {
-              fromAccount: fromAccount,
-            });
-          }}
-          style={styles.row}>
-          <Text style={styles.label}>Standing Orders</Text>
-          <View style={styles.roundView}>
-            <Icon name="keyboard-arrow-right" color={WHITE_DARK} size={20} />
-          </View>
-        </TouchableOpacity>
-
-        <View style={styles.separator} />
-
-        <TouchableOpacity
-          onPress={() => {
-            navigation.navigate('Direct Debits', {
-              fromAccount: fromAccount,
-            });
-          }}
-          style={styles.row}>
-          <Text style={styles.label}>Direct Debits</Text>
-          <View style={styles.roundView}>
-            <Icon name="keyboard-arrow-right" color={WHITE_DARK} size={20} />
-          </View>
-        </TouchableOpacity>
-      </View>
-    </ScrollView>
+    </View>
   );
 }
 
@@ -493,5 +483,11 @@ const getStyles = theme =>
       flex: 0.5,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    popoverStyle: {
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      borderRadius: 12,
+      width: 117,
+      height: 100,
     },
   });

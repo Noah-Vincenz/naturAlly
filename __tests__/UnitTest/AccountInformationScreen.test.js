@@ -16,7 +16,11 @@ import {AccountInformationScreen} from '../../src/main/scenes/finances/AccountIn
 const getTestData = () => {
   const mock = jest.fn();
   const mockedParams = {
-    route: {params: {fromAccount: ''}},
+    route: {
+      params: {
+        accountData: {accountIdentifications: [{type: '', identification: ''}]},
+      },
+    },
     navigation: '',
   };
   return ({getByText, getByTestId} = render(
@@ -25,6 +29,8 @@ const getTestData = () => {
     </Provider>,
   ));
 };
+
+jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
@@ -74,12 +80,6 @@ describe('Test Account Information Screen', () => {
       'source',
       require('resources/img/db-logo-large.png'),
     );
-  });
-
-  it('test Transaction View should be visible', () => {
-    const testId = getTestData();
-    const element = testId.getByTestId('@TransactionView');
-    expect(element).toBeVisible();
   });
 
   it('test Popover View should be visible', () => {

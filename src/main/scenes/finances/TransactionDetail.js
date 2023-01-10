@@ -21,6 +21,8 @@ import {
 } from '../../resources/styles/colours';
 import {useTranslation} from 'react-i18next';
 import {getImageSourcePath} from '../../util/AccountUtils';
+import moment from 'moment';
+import {formatAmount} from '../../util/HelperFunctions';
 
 export default function TransactionDetail({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -33,46 +35,39 @@ export default function TransactionDetail({route, navigation}) {
       <View
         testID="@Container"
         style={{marginVertical: hp('4%'), marginHorizontal: wp('2%')}}>
-        <Text style={[styles.labelText, {}]}>{'Sender'}</Text>
-        <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.transactionName}
-        </Text>
-        <View style={styles.separator} />
-
         <Text style={styles.labelText}>{'Amount'}</Text>
         <Text
           style={[
             styles.label,
             {
               marginVertical: hp('1%'),
-              color: transaction.isProfit ? GREEN_SUCCESS : RED_ERROR,
+              color: transaction.amount > 0 ? GREEN_SUCCESS : RED_ERROR,
             },
           ]}>
-          {transaction.profitValue}
+          {transaction.amount + '€'}
         </Text>
         <View style={styles.separator} />
 
         <Text style={styles.labelText}>{'Reference'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.reference}
+          {transaction.transactionInformation &&
+          transaction.transactionInformation[0]
+            ? transaction.transactionInformation[0]
+            : transaction.description
+            ? transaction.description
+            : 'Unknown'}
         </Text>
         <View style={styles.separator} />
 
-        <Text style={styles.labelText}>{'Category'}</Text>
-        <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.category ? transaction.category : '---'}
-        </Text>
-        <View style={styles.separator} testID="@Separator" />
-
         <Text style={styles.labelText}>{'Date posted'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.datePosted}
+          {moment(transaction.bookingDateTime).format('YYYY MMM DD')}
         </Text>
         <View style={styles.separator} />
 
         <Text style={styles.labelText}>{'Transaction date'}</Text>
         <Text style={[styles.label, {marginVertical: hp('1%')}]}>
-          {transaction.transactionDate}
+          {moment(transaction.date).format('YYYY MMM DD')}
         </Text>
       </View>
     </ScrollView>
