@@ -112,7 +112,7 @@ export const TwoButtonAlertGoalModal = ({
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
-          testID="@Button"
+          testID='@Button'
           style={styles.modalButtonRight}
           onPress={() => {
             setModalAlertEnabled(false);

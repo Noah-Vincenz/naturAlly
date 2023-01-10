@@ -140,7 +140,7 @@ export function ProfileScreen({navigation}) {
       }
       getAsyncStorage('srriProfile').then(srriProfileFromStorage => {
         setSrriProfile(srriProfileFromStorage);
-        // setLoading(true);
+        setLoading(true);
         if (srriProfileFromStorage === 0) {
           setSrriZeroColourTone(1);
           setSrriOneColourTone(2);
@@ -242,7 +242,10 @@ export function ProfileScreen({navigation}) {
                   </TouchableOpacity>
                   <View style={styles.counterMainViewStyle}>
                     <Text style={styles.whiteTextStyle}>Max Mustermann</Text>
-                    <Text style={styles.whiteTextStyle}>Software Engineer</Text>
+                    <Text style={styles.whiteTextStyle}>
+                      {' '}
+                      Software Engineer
+                    </Text>
                   </View>
                 </View>
 
