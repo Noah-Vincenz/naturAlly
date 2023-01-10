@@ -179,7 +179,7 @@ export function NewPasswordScreen({navigation}) {
             </TouchableOpacity>
           </View>
           <TouchableOpacity
-            testID="@Button"
+            testID='@Button'
             style={styles.bottomLinkContainer}
             onPress={() => navigation.navigate('Sign Up')}>
             <Text style={styles.bottomLinkText}>

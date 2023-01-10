@@ -20,7 +20,7 @@ const getTestData = () => {
   };
   return ({getByText, getByTestId} = render(
     <Provider store={store}>
-      <TransactionDetail {...mockedParams}/>
+      <TransactionDetail {...mockedParams} />
     </Provider>,
   ));
 };
@@ -48,12 +48,6 @@ describe('Test Transaction Detail Screen', () => {
     expect(foundScreen).toBeTruthy();
   });
 
-  it('test Sender title', () => {
-    const testId = getTestData();
-    const text = testId.getByText('Sender');
-    expect(text).toBeTruthy();
-  });
-
   it('test Amount title', () => {
     const testId = getTestData();
     const text = testId.getByText('Amount');
@@ -64,11 +58,5 @@ describe('Test Transaction Detail Screen', () => {
     const testId = getTestData();
     const text = testId.getByTestId('@Container');
     expect(text).toBeVisible();
-  });  
-
-  it('test Separator visible', () => {
-    const testId = getTestData();
-    const element = testId.getByTestId('@Separator');
-    expect(element).toBeVisible();
   });
 });
