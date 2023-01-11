@@ -1,0 +1,23 @@
+diff --git a/node_modules/react-native-table-component/components/rows.js b/node_modules/react-native-table-component/components/rows.js
+index 40cecc6..2ffc301 100644
+--- a/node_modules/react-native-table-component/components/rows.js
++++ b/node_modules/react-native-table-component/components/rows.js
+@@ -19,6 +19,9 @@ export class Row extends Component {
+         {data.map((item, i) => {
+           const flex = flexArr && flexArr[i];
+           const wth = widthArr && widthArr[i];
++          if (!!cellTextStyle) {
++            textStyle = {...cellTextStyle(item), ...textStyle};
++      }
+           return (
+             <Cell
+               key={i}
+@@ -26,7 +29,7 @@ export class Row extends Component {
+               width={wth}
+               height={height}
+               flex={flex}
+-              textStyle={[cellTextStyle && cellTextStyle(item), textStyle]}
++              textStyle={textStyle}
+               {...props}
+             />
+           );

@@ -40,9 +40,6 @@ export function GoalsLoadingScreen({navigation}) {
   useEffect(() => {
     let isVisible = {isGoalModalShown: true};
     getAsyncStorage('User_data').then(data => {
-      // const userData = JSON.parse(data);
-      // userData.isMarsModalVisible = false;
-      console.log('userData', data);
       if (data && data.isMarsModalVisible) {
         setIsModalVisible(false);
       } else {
@@ -51,14 +48,12 @@ export function GoalsLoadingScreen({navigation}) {
           ...data,
           isMarsModalVisible: true,
         };
-        setAsyncStorage('User_data', data).then(data => {
-          console.log('data', data);
-        });
+        setAsyncStorage('User_data', setData);
       }
     });
   }, []);
   return (
-    <SafeAreaView>
+    <SafeAreaView testID="@GoalsLoadingScreen">
       {isLoading ? (
         <ActivityIndicator size="large" style={styles.activityIndicator} />
       ) : (
@@ -78,10 +73,12 @@ export function GoalsLoadingScreen({navigation}) {
 
           <View style={styles.mainTopCont}>
             <Image
+              testID="@ImagePrimary"
               source={require('../../resources/img/image_lightpink_bg_border.png')}
               style={styles.mainContainer}
             />
             <ImageBackground
+              testID="@ImageBG"
               source={require('../../resources/img/square.png')}
               style={styles.mainInnerCon}>
               <View style={styles.textMsgContainer}>
@@ -113,13 +110,25 @@ export function GoalsLoadingScreen({navigation}) {
                 </Text>
 
                 <TouchableOpacity
+                  testID="@Button"
                   style={styles.assessButtonViewStyle}
-                  onPress={() =>
-                    navigation.navigate('Status', {
-                      nextScreen: t('Goals.Screens.Goals'),
-                    })
-                  }>
-                  <Text style={styles.investmentButtonTextStyle}>
+                  onPress={() => {
+                    getAsyncStorage('goalStatusComplete').then(val => {
+                      if (!val) {
+                        navigation.navigate('Status', {
+                          nextScreen: t('Goals.Screens.Goals'),
+                          hideHeaderLeft: true,
+                        });
+                      } else {
+                        navigation.navigate(t('Goals.Screens.Goals'));
+                      }
+                    });
+                  }}>
+                  <Text
+                    style={[
+                      styles.investmentButtonTextStyle,
+                      {color: theme.PRIMARY_TEXT_COLOR},
+                    ]}>
                     {t('ImpactScreen.getStarted')}
                   </Text>
                 </TouchableOpacity>

@@ -14,6 +14,7 @@ import {getStyles} from './styles';
 import {getUserDetailAction} from '../../../state/home/action-creator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getAsyncStorage, setAsyncStorage} from '../../../util/StorageHelper';
+import moment from 'moment';
 
 export const HomeScreen = ({navigation}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -47,17 +48,15 @@ export const HomeScreen = ({navigation}) => {
         email: data.email,
         phoneNo: data.phoneNumber,
         userId: data._id,
-        dob: data.dob,
+        dob: moment(data.dateOfBirth).format('L'),
         postCode: data.postCode,
       };
-      setAsyncStorage('User_data', setData).then(data => {
-        console.log('data', data);
-      });
+      setAsyncStorage('User_data', setData);
     });
   };
 
   return (
-    <View style={styles.SafeArea}>
+    <View style={styles.SafeArea} testID="@HomeScreen">
       <ScrollView>
         <View style={styles.TextAreaContainer}>
           <TextInput
@@ -90,6 +89,7 @@ export const HomeScreen = ({navigation}) => {
           <View style={styles.innerCardContainer}>
             <View style={styles.imageContainer}>
               <Image
+                testID="@Image"
                 source={require('resources/img/naturAlly-logo-dark.png')}
                 style={styles.image}
               />
@@ -108,7 +108,7 @@ export const HomeScreen = ({navigation}) => {
               </View>
             </View>
           </View>
-          <View style={styles.innerCardContainerTwo}>
+          <View style={styles.innerCardContainerTwo} testID="@BottomContainer">
             <Text style={styles.lineContainer1}>
               {t('Home.WelcomeText.Welcome')}{' '}
               <Text style={styles.specialText}>

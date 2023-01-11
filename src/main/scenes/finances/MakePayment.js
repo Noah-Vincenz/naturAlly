@@ -51,7 +51,7 @@ const getValueTextInputChange = numberAsText => {
 };
 export default function MakePayment({route, navigation}) {
   const {fromAccount} = route.params;
-  const {fromAccountInfo} = route.params;
+  let {fromAccountInfo} = route.params;
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
@@ -72,12 +72,14 @@ export default function MakePayment({route, navigation}) {
     {id: 1, name: 'One Off Payment', selected: true},
     {id: 2, name: 'Standing Order', selected: false},
   ]);
-
-  console.log('fromAccount+++', fromAccount);
-  console.log('fromAccountInfo+++', fromAccountInfo);
+  const fromAccountData = useSelector(
+    state => state.financeReducer.fromAccountData,
+  );
+  if (Object.keys(fromAccountInfo).length === 0) {
+    fromAccountInfo = fromAccountData;
+  }
 
   const onAuthorize = () => {
-    console.log('selectedDate', selectedDate);
     if (!amount) {
       Toast.show({
         type: 'customToast',
@@ -133,6 +135,7 @@ export default function MakePayment({route, navigation}) {
 
   return (
     <ScrollView
+      testID="@MakePaymentScreen"
       ref={scrollViewRef}
       contentContainerStyle={styles.container}
       onContentSizeChange={() =>
@@ -153,17 +156,20 @@ export default function MakePayment({route, navigation}) {
           <View style={styles.rowContainer}>
             <View style={{flex: 0.2, marginHorizontal: 5}}>
               <Image
+                testID="@Image"
                 source={getImageSourcePath(fromAccountInfo.title)}
                 style={styles.mainContainer}
               />
             </View>
-            <View style={{flex: 0.8}}>
+            <View style={{flex: 0.8}} testID="@MakePayment">
               <Text style={styles.label}>{fromAccountInfo.title}</Text>
               <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
                 {fromAccountInfo.subTitle}
               </Text>
               <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
-                {fromAccountInfo.amount ? formatAmount(fromAccountInfo.amount) : 0 + '€'}
+                {fromAccountInfo.amount
+                  ? formatAmount(fromAccountInfo.amount)
+                  : 0 + '€'}
               </Text>
             </View>
           </View>
@@ -210,7 +216,7 @@ export default function MakePayment({route, navigation}) {
           ) : null}
         </View>
 
-        <View style={{alignItems: 'center'}}>
+        <View style={{alignItems: 'center'}} testID="@Input">
           <Inputfield
             style={styles.inputStyle}
             onChangeText={text => setAmount(text.toString())}
