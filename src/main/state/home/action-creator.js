@@ -1,4 +1,11 @@
-import {getUserDetails, myFamilyProfileDetails, naturallyPointsData, updateUserDetails} from '../../services';
+import axios from 'axios';
+import {
+  getUserDetails,
+  myFamilyProfileDetails,
+  naturallyPointsData,
+  updateUserDetails,
+  deleteUserModule
+} from '../../services';
 import {
   MY_FAMILY_DETAIL_FAILURE,
   MY_FAMILY_DETAIL_SUCCESS,
@@ -8,6 +15,8 @@ import {
   UPDATE_USER_DETAIL_SUCCESS,
   USER_DETAIL_FAILURE,
   USER_DETAIL_SUCCESS,
+  DELETE_USER_SUCESS,
+  DELETE_USER_FAILURE,
 } from './types';
 
 export const getUserDetailAction = (params, callback) => {
@@ -18,14 +27,14 @@ export const getUserDetailAction = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: USER_DETAIL_SUCCESS, payload: result});
+        dispatch({ type: USER_DETAIL_SUCCESS, payload: result });
       },
       error: error => {
         dispatch({
           type: USER_DETAIL_FAILURE,
           payload: error.message
-            ? {message: error.message}
-            : {message: 'error user detail'},
+            ? { message: error.message }
+            : { message: 'error user detail' },
         });
       },
       showLoading: true,
@@ -41,14 +50,37 @@ export const updateUserDetailAction = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: UPDATE_USER_DETAIL_SUCCESS, payload: result});
+        dispatch({ type: UPDATE_USER_DETAIL_SUCCESS, payload: result });
       },
       error: error => {
         dispatch({
           type: UPDATE_USER_DETAIL_FAILURE,
           payload: error.message
-            ? {message: error.message}
-            : {message: 'error user detail'},
+            ? { message: error.message }
+            : { message: 'error user detail' },
+        });
+      },
+      showLoading: true,
+    });
+  };
+};
+
+export const deleteUserAction = (params, callback) => {
+  return dispatch => {
+    deleteUserModule(params, {
+      success: async result => {
+        if (callback) {
+          callback(result);
+        }
+        dispatch({ type: DELETE_USER_SUCESS, payload: result });
+      },
+      error: error => {
+        console.log("Action Creator error", error);
+        dispatch({
+          type: DELETE_USER_FAILURE,
+          payload: error.message
+            ? { message: error.message }
+            : { message: 'error user detail' },
         });
       },
       showLoading: true,
@@ -64,19 +96,18 @@ export const myFamilyProfileDetailsAction = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: MY_FAMILY_DETAIL_SUCCESS, payload: result});
+        dispatch({ type: MY_FAMILY_DETAIL_SUCCESS, payload: result });
       },
       error: error => {
-        console.log('error', error.message)
         if (callback) {
-          error.type = 'error'
+          error.type = 'error';
           callback(error);
         }
         dispatch({
           type: MY_FAMILY_DETAIL_FAILURE,
           payload: error.message
-            ? {message: error.message, status: error.status}
-            : {message: 'error my family detail'},
+            ? { message: error.message, status: error.status }
+            : { message: 'error my family detail' },
         });
       },
       showLoading: true,
@@ -92,19 +123,18 @@ export const naturallyPointsAction = (params, callback) => {
           callback(result);
         }
 
-        dispatch({type: NATURALLY_POINTS_SUCCESS, payload: result});
+        dispatch({ type: NATURALLY_POINTS_SUCCESS, payload: result });
       },
       error: error => {
-        console.log('error', error.message)
         if (callback) {
-          error.type = 'error'
+          error.type = 'error';
           callback(error);
         }
         dispatch({
           type: NATURALLY_POINTS_FAILURE,
           payload: error.message
-            ? {message: error.message, status: error.status}
-            : {message: 'error my family detail'},
+            ? { message: error.message, status: error.status }
+            : { message: 'error my family detail' },
         });
       },
       showLoading: true,

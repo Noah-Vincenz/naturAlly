@@ -7,7 +7,7 @@ export interface UserSignupModel {
   password: String;
   phoneNumber: String;
   firstName: String;
-  lastName:String;
+  lastName: String;
 }
 export interface OtpVerifyModel {
   email: String;

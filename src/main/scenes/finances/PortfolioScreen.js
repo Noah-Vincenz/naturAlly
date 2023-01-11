@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, FlatList, RefreshControl } from 'react-native';
-import { GREEN_FINANCES } from 'resources/styles/colours'
 import { getAsyncStorage } from 'src/util/StorageHelper';
-import { getBankAccesses, getPortfolioPositions } from '../../util/BanksApiUtils';
-import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_LARGE, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
-import { BLACK, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, GREY_LIGHT, GREY_MEDIUM, WHITE_DARK } from '../../resources/styles/colours';
-import { LineChart } from "react-native-chart-kit";
-import { Dimensions } from "react-native";
+import { getPortfolioPositions } from '../../util/BanksApiUtils';
+import { FONT_SIZE_SMALL, FONT_SIZE_STANDARD_SMALL } from '../../resources/styles/typography';
+import { BLACK, GREEN_DARK, GREY_DARK, GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
+import { LineChart } from 'react-native-chart-kit';
+import { Dimensions } from 'react-native';
+import {getRandomNumber} from '../../util/RandomGenerator';
 
-const screenWidth = Dimensions.get("window").width;
+const screenWidth = Dimensions.get('window').width;
 
 export function PortfolioScreen({ route, navigation }) {
   const [portfolios, setPortfolios] = useState([]);
@@ -28,7 +28,7 @@ export function PortfolioScreen({ route, navigation }) {
     barPercentage: 0.5,
     useShadowColorFromDataset: false, // optional
     propsForDots: {
-      r: "0",
+      r: '0',
     },
     propsForBackgroundLines: {
       stroke: GREY_EXTRA_DARK // disable grid
@@ -51,7 +51,7 @@ export function PortfolioScreen({ route, navigation }) {
       });
     });
   }
-  
+
   useEffect(() => {
     // to run whenever screen is loading
     const unsubscribe = navigation.addListener('focus', () => {
@@ -63,7 +63,7 @@ export function PortfolioScreen({ route, navigation }) {
   return (
     <View style={styles.container}>
       {isLoading ? <ActivityIndicator style={styles.activityIndicator} size='large'/> : (
-        <FlatList 
+        <FlatList
           style={styles.accountsListContainer}
           data={portfolios}
           keyExtractor={(item, index) => `list-item-${index}`}
@@ -75,7 +75,7 @@ export function PortfolioScreen({ route, navigation }) {
               onRefresh={onRefreshControlPulled}
             />
           }
-          renderItem={({item}) => 
+          renderItem={({item}) =>
             <TouchableOpacity style={styles.itemContainer} onPress={() => {
               navigation.navigate('Investment Details', {
                 investment: item
@@ -93,12 +93,12 @@ export function PortfolioScreen({ route, navigation }) {
                       datasets: [
                         {
                           data: [
-                            Math.random(),
-                            Math.random(),
-                            Math.random(),
-                            Math.random(),
-                            Math.random(),
-                            Math.random()
+                            getRandomNumber(),
+                            getRandomNumber(),
+                            getRandomNumber(),
+                            getRandomNumber(),
+                            getRandomNumber(),
+                            getRandomNumber(),
                           ],
                           strokeWidth: 3 // optional, line width
                         }

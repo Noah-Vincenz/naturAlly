@@ -31,7 +31,7 @@ export function HomeWelcome({navigation}) {
   useEffect(() => {
     navigation.getParent()?.setOptions({tabBarStyle: {display: 'none'}});
     getAsyncStorage('User_data').then(data => {
-      if (data && data.isFinanceModalVisible) {
+      if (data && data.isSunModalVisible) {
         setOpenModalAlertEnabled(false);
       } else {
         setOpenModalAlertEnabled(true);
@@ -39,9 +39,7 @@ export function HomeWelcome({navigation}) {
           ...data,
           isSunModalVisible: true,
         };
-        setAsyncStorage('User_data', setData).then(data => {
-          console.log('data', data);
-        });
+        setAsyncStorage('User_data', setData);
       }
     });
 
@@ -66,6 +64,7 @@ export function HomeWelcome({navigation}) {
 
   return (
     <SafeAreaView
+      testID="@HomeWelcome"
       style={{
         flex: 1,
         alignItems: 'center',
@@ -82,6 +81,7 @@ export function HomeWelcome({navigation}) {
 
           <View style={styles.mainTopCont}>
             <Image
+              testID="@Image"
               source={require('resources/img/sun_welcome.png')}
               style={styles.mainContainer}
             />
@@ -101,6 +101,7 @@ export function HomeWelcome({navigation}) {
                   {t('Sun.SunWelcomeDescription')}
                 </Text>
                 <TouchableOpacity
+                  testID="@Button"
                   style={[styles.assessButtonViewStyle]}
                   onPress={() => welcomePageAgrred()}>
                   <Text style={[styles.investmentButtonTextStyle]}>

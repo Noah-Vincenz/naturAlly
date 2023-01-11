@@ -1,28 +1,29 @@
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   createDrawerNavigator,
   DrawerContentScrollView,
   DrawerItem,
   DrawerItemList,
 } from '@react-navigation/drawer';
-import {getFocusedRouteNameFromRoute} from '@react-navigation/native';
-import React, {useContext} from 'react';
-import {useTranslation} from 'react-i18next';
-import {Image, StyleSheet, View} from 'react-native';
-import {useSelector} from 'react-redux';
-import {MyContext} from '../util/Context';
-import {DocsNavStack} from './docs/navigators/DocsNavStack';
-import {ImpactNavStack} from './impact/navigators/ImpactNavStack';
-import {FinancesNavStack} from './finances/navigators/FinancesNavStack';
-import {GoalsNavStack} from './goals/navigators/GoalsNavStack';
-import {HomeNavStack} from './home/HomeNavStack';
-import {CompleteRiskProfilingScreen} from './risk/CompleteRiskProfilingScreen';
-import {RiskNavStack} from './risk/navigators/RiskNavStack';
-import {PreferenceNavStack} from './preferences/PreferenceNavStack';
-import {ImpactProfileScreen} from './profile/ImpactProfileScreen';
-import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
-import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
-import {SettingsNavStack} from './Settings/navigators/SettingsNavStack';
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
+import React, { useContext } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Image, StyleSheet, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import { MyContext } from '../util/Context';
+import { DocsNavStack } from './docs/navigators/DocsNavStack';
+import { ImpactNavStack } from './impact/navigators/ImpactNavStack';
+import { FinancesNavStack } from './finances/navigators/FinancesNavStack';
+import { GoalsNavStack } from './goals/navigators/GoalsNavStack';
+import { HomeNavStack } from './home/HomeNavStack';
+import { CompleteRiskProfilingScreen } from './risk/CompleteRiskProfilingScreen';
+import { RiskNavStack } from './risk/navigators/RiskNavStack';
+import { PreferenceNavStack } from './preferences/PreferenceNavStack';
+import { ImpactProfileScreen } from './profile/ImpactProfileScreen';
+import { ProfileNavStack } from './profile/navigators/ProfileNavStack';
+import { RiskProfilingScreen } from './profile/RiskProfilingScreen';
+import { SettingsNavStack } from './Settings/navigators/SettingsNavStack';
+import Toast from 'react-native-toast-message';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
@@ -32,33 +33,33 @@ export function ScreensTabNavigator() {
   return (
     <Tab.Navigator
       initialRouteName="Home1"
-      screenOptions={({route}) => ({
+      screenOptions={({ route }) => ({
         headerShown: false,
         tabBarLabel: () => {
           return null;
         },
-        tabBarIcon: ({focused, color, size}) => {
+        tabBarIcon: ({ focused, color, size }) => {
           let iconName;
           if (route.name == 'Home1') {
             iconName = focused
-              ? require('resources/img/home-dark.png')
-              : require('resources/img/home-dark-gr.png');
+              ? require('resources/img/home-active.png')
+              : require('resources/img/home-inactive.png');
           } else if (route.name == 'Finance') {
             iconName = focused
-              ? require('resources/img/finances-dark.png')
-              : require('resources/img/finances-dark-gr.png');
+              ? require('resources/img/finances-active.png')
+              : require('resources/img/finances-inactive.png');
           } else if (route.name == 'RiskLoadingScreen1') {
             iconName = focused
-              ? require('resources/img/impact-dark.png')
-              : require('resources/img/impact-dark-gr.png');
+              ? require('resources/img/risk-active.png')
+              : require('resources/img/risk-inactive.png');
           } else if (route.name == 'Goal') {
             iconName = focused
-              ? require('resources/img/goals-dark.png')
-              : require('resources/img/goals-dark-gr.png');
+              ? require('resources/img/goals-active.png')
+              : require('resources/img/goals-inactive.png');
           } else if (route.name == 'Docs') {
             iconName = focused
-              ? require('resources/img/docs-dark.png')
-              : require('resources/img/docs-dark-gr.png');
+              ? require('resources/img/impact-active.png')
+              : require('resources/img/impact-inactive.png');
           }
           return <Image source={iconName} style={styles.tabIconImg} />;
         },
@@ -67,21 +68,21 @@ export function ScreensTabNavigator() {
       <Tab.Screen
         name="Finance"
         component={FinancesNavStack}
-        options={({route}) => ({
+        options={({ route }) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
       />
       <Tab.Screen
         name="RiskLoadingScreen1"
         component={RiskNavStack}
-        options={({route}) => ({
+        options={({ route }) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
       />
       <Tab.Screen
         name="Goal"
         component={GoalsNavStack}
-        options={({route}) => ({
+        options={({ route }) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
       />
@@ -128,7 +129,7 @@ export function ScreensTabNavigator() {
       <Tab.Screen
         name="Docs"
         component={ImpactNavStack}
-        options={({route}) => ({
+        options={({ route }) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
       />
@@ -144,14 +145,21 @@ const isTabBarVisible = route => {
     routeName === 'Goal' ||
     routeName === 'Finance'
   ) {
-    return {display: 'none'};
+    return { display: 'none' };
   }
   return;
 };
 
+const comingSoonToast = () => {
+  return Toast.show({
+    type: 'customToast',
+    text1: 'Coming Soon',
+  })
+}
+
 export function MyDrawer() {
-  const {signOut} = useContext(MyContext);
-  const {t} = useTranslation();
+  const { signOut } = useContext(MyContext);
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
 
   return (
@@ -162,13 +170,13 @@ export function MyDrawer() {
       // drawerStyle={{width: '75%'}}
       overlayColor="transparent"
       drawerContent={props => {
-        const {state, ...rest} = props;
+        const { state, ...rest } = props;
         const excludeNames = [
           'RiskProfilingScreen',
           'CompleteRiskProfilingScreen',
           'ImpactProfileScreen1',
         ];
-        const newState = {...state};
+        const newState = { ...state };
         newState.routes = newState.routes.filter(
           item => excludeNames.indexOf(item.name) === -1,
         );
@@ -190,12 +198,15 @@ export function MyDrawer() {
             {/* <DrawerItemList {...props} /> */}
             <DrawerContentScrollView scrollEnabled={true} {...props}>
               <DrawerItemList state={newState} {...rest} />
-              <DrawerItem label={t('Drawer.Community')} />
-              <DrawerItem label={t('Drawer.Balance')} />
-              <DrawerItem label={t('Drawer.Events')} />
-              <DrawerItem label={t('Drawer.InviteFriends')} />
-              <DrawerItem label="FAQ" />
-              <DrawerItem label={t('Drawer.Imprint')} />
+              <DrawerItem
+                label={t('Drawer.Community')}
+                onPress={() => comingSoonToast()}
+              />
+              <DrawerItem label={t('Drawer.Balance')} onPress={() => comingSoonToast()} />
+              <DrawerItem label={t('Drawer.Events')} onPress={() => comingSoonToast()} />
+              <DrawerItem label={t('Drawer.InviteFriends')} onPress={() => comingSoonToast()} />
+              <DrawerItem label="FAQ" onPress={() => comingSoonToast()} />
+              <DrawerItem label={t('Drawer.Imprint')} onPress={() => comingSoonToast()} />
               <DrawerItem label={t('Drawer.Logout')} onPress={signOut} />
             </DrawerContentScrollView>
           </>
@@ -212,7 +223,7 @@ export function MyDrawer() {
       <Drawer.Screen
         name="Management"
         component={ScreensTabNavigator}
-        options={{drawerLabel: t('Drawer.Management')}}
+        options={{ drawerLabel: t('Drawer.Management') }}
       />
       <Drawer.Screen
         name="Setting"
@@ -259,5 +270,7 @@ const styles = StyleSheet.create({
     marginVertical: '5%',
     flex: 1,
     resizeMode: 'contain',
+    height: 48,
+    width: 48,
   },
 });

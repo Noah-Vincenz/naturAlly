@@ -5,7 +5,12 @@ import {ProgressChart} from 'react-native-chart-kit';
 import {useSelector} from 'react-redux';
 import {getStyles} from './styles';
 
-export const GoalsProgressChart = ({data, onPress, title}) => {
+export const GoalsProgressChart = ({
+  data,
+  onPress,
+  title,
+  isHideInfoIcon = false,
+}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
@@ -34,15 +39,21 @@ export const GoalsProgressChart = ({data, onPress, title}) => {
       />
       <Text style={styles.percentageText}>{`${data.data[0] * 100}%`}</Text>
       {title ? (
-        <Text style={[styles.textColor, {left: title.length && title.length > 5 ? '38%' : '43%'}]}>{`\n${title}`}</Text>
+        <Text
+          style={[
+            styles.textColor,
+            {left: title.length && title.length > 5 ? '36%' : '43%'},
+          ]}>{`\n${title}`}</Text>
       ) : (
         <Text style={[styles.textColor, {left: '43%'}]}>{`\n${t(
           'Goals.Screens.Safe',
         )}`}</Text>
       )}
-      <TouchableOpacity onPress={() => onPress()} style={styles.infoIcon}>
-        <Text style={styles.infoText}>i</Text>
-      </TouchableOpacity>
+      {!isHideInfoIcon ? (
+        <TouchableOpacity onPress={() => onPress()} style={styles.infoIcon}>
+          <Text style={styles.infoText}>i</Text>
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 };

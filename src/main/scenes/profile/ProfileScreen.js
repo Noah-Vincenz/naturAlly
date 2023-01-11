@@ -55,7 +55,7 @@ export function ProfileScreen({navigation}) {
   const [portfolioList, setPortfolioList] = useState([]);
   const [riskProfileScore, setRiskProfileScore] = useState('-');
   const [esgProfileScore, setEsgProfileScore] = useState('-');
-  const [isLoading, setLoading] = useState(true);
+  const [isLoading, setLoading] = useState(false);
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -88,7 +88,6 @@ export function ProfileScreen({navigation}) {
 
   useEffect(() => {
     getAsyncStorage('riskProfilingScore').then(riskScore => {
-      console.log('Get Risk Score', riskScore);
       if (riskScore === null || riskScore === 'null') {
         setRiskProfileScore('-');
       } else {
@@ -96,7 +95,6 @@ export function ProfileScreen({navigation}) {
       }
     });
     AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
-      console.log('Get Esg Score', esgScore);
       if (esgScore === null || esgScore === 'null') {
         setEsgProfileScore('-');
       } else {
@@ -142,6 +140,7 @@ export function ProfileScreen({navigation}) {
       }
       getAsyncStorage('srriProfile').then(srriProfileFromStorage => {
         setSrriProfile(srriProfileFromStorage);
+        // setLoading(true);
         if (srriProfileFromStorage === 0) {
           setSrriZeroColourTone(1);
           setSrriOneColourTone(2);
@@ -217,8 +216,8 @@ export function ProfileScreen({navigation}) {
 
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={styles.container}>
+    <SafeAreaView style={{flex: 1}} testID="@ProfileScreen">
+      <View style={styles.container} testID="@Profile">
         <MyAppBar
           imageLeftStyle={{marginLeft: wp('2%')}}
           titleName={'Profile'}
@@ -243,7 +242,7 @@ export function ProfileScreen({navigation}) {
                   </TouchableOpacity>
                   <View style={styles.counterMainViewStyle}>
                     <Text style={styles.whiteTextStyle}>Max Mustermann</Text>
-                    <Text style={styles.whiteTextStyle}> Software Engineer</Text>
+                    <Text style={styles.whiteTextStyle}>Software Engineer</Text>
                   </View>
                 </View>
 
@@ -258,6 +257,7 @@ export function ProfileScreen({navigation}) {
                         {t('Profile.Risk.header')}
                       </Text>
                       <View
+                        testID="@LinearBG"
                         style={[
                           styles.roundDotViewStyle,
                           {marginLeft: wp('1%')},
@@ -422,6 +422,7 @@ export function ProfileScreen({navigation}) {
               </View>
 
               <TouchableOpacity
+                testID="@Button"
                 style={styles.investmentButtonViewStyle}
                 onPress={() =>
                   navigation.navigate('CompleteProfileQueAnsScreen')
@@ -532,7 +533,10 @@ const getStyles = theme =>
       marginHorizontal: wp('1%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    orangeTextStyle: {color: theme.ORANGE_SUN, fontFamily: FONT_FAMILY_NETTO_PRO,},
+    orangeTextStyle: {
+      color: theme.ORANGE_SUN,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
 
     profileTopSecondContainerView: {
       width: wp('95%'),
@@ -627,7 +631,7 @@ const getStyles = theme =>
     },
     friendListContainer: {
       flexDirection: 'column',
-      marginTop: hp('0.5%')
+      marginTop: hp('0.5%'),
     },
     flatListStyle: {
       marginHorizontal: wp('2%'),

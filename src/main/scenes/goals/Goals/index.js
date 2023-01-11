@@ -20,12 +20,15 @@ import {
   SafeExplanationModalAlertOK,
   PropertyExplanationModalAlertOK,
   PensionExplanationModalAlertOK,
+  ChangesGoalModal,
 } from '../util/GoalsScreenModalAlert';
 import {goalsReducer, initialState} from '../util/GoalsReducer';
 import {useSelector} from 'react-redux';
 import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {goalEnum} from '../util/GoalsCalculationUtil';
+import {formatAmount} from 'src/util/HelperFunctions';
+import {useFocusEffect} from '@react-navigation/native';
 
 const resetForDemo = () => {
   // for resetting for demo purpose
@@ -45,7 +48,14 @@ const resetForDemo = () => {
     });
   });
 };
+const getValueTextInputChange = numberAsText => {
+  let numberWithoutCommas = numberAsText
+    .replaceAll(',', '')
+    .replaceAll('.', '');
+  return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+};
 
+const NUM_OF_LINES = 1;
 export function Goals({navigation}) {
   const isNewDesign = true;
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -53,6 +63,7 @@ export function Goals({navigation}) {
   const {t} = useTranslation();
   const [state, dispatch] = useReducer(goalsReducer, initialState);
   const [additionalGoals, setAdditionalGoals] = useState(null);
+  const [userData, setUserData] = useState(null);
   const [srriRecommendations, setSrriRecommendations] = useState(null);
   const [safeRecommendations, setSafeRecommendations] = useState(null);
   const [propertyRecommendations, setPropertyRecommendations] = useState(null);
@@ -62,6 +73,7 @@ export function Goals({navigation}) {
   const [viewHight, setViewHeight] = useState(250);
   const [changesModalAlertEnabled, setChangesModalAlertEnabled] =
     useState(false);
+  const [goalModelAlertEnabled, setGoalModelAlertEnabled] = useState(false);
   const [changesModalAlertNextScreen, setChangesModalAlertNextScreen] =
     useState(null);
   const [
@@ -93,7 +105,7 @@ export function Goals({navigation}) {
 
   const onRefreshControlPulled = useCallback(() => {
     dispatch({type: 'REFRESH'}); // sets refreshing to true
-    unloadRecommendations(); // for demo purposes
+    // unloadRecommendations(); // for demo purposes
     // loadRecommendations();
   }, []);
 
@@ -122,19 +134,23 @@ export function Goals({navigation}) {
   const secureGoalsData = [
     {
       name: t('Goals.Screens.Safe'),
-      goalAmount: 20000,
+      goalAmount: safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0,
       balance: 5,
       monthlyContribution: 500,
     },
     {
       name: t('Goals.Screens.Property'),
-      goalAmount: 50000,
+      goalAmount: propertyRecommendations
+        ? propertyRecommendations.GOAL_AMOUNT
+        : 0,
       balance: 25,
       monthlyContribution: 100,
     },
     {
       name: t('Goals.Screens.Pension'),
-      goalAmount: 40000,
+      goalAmount: pensionRecommendations
+        ? pensionRecommendations.GOAL_AMOUNT
+        : 0,
       balance: 65,
       monthlyContribution: 300,
     },
@@ -143,42 +159,42 @@ export function Goals({navigation}) {
   const prioritiesData = [
     {
       name: t('Goals.GoalScreen.optimum'),
-      value: '37,500€',
+      value: '37500',
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Safe'),
-      value: '7,500€',
+      value: '7500',
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Property'),
-      value: '5,000€',
+      value: '5000',
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Pension'),
-      value: '7,500€',
+      value: '7500',
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Property')}`,
-      value: '12,500€',
+      value: '12500',
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Property')} & ${t('Goals.Screens.Pension')}`,
-      value: '12,500€',
+      value: '12500',
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Pension')}`,
-      value: '15,000€',
+      value: '15000',
       isSelected: false,
     },
     {
       name: t('Goals.GoalScreen.otherGoals'),
-      value: '17,500€',
+      value: '17500',
       isSelected: false,
     },
   ];
@@ -205,7 +221,6 @@ export function Goals({navigation}) {
   };
 
   const loadRecommendations = () => {
-    console.log('loading Recommendations');
     getAsyncStorage('srriRecommendations').then(
       srriRecommendationsFromStorage => {
         setSrriRecommendations(srriRecommendationsFromStorage);
@@ -222,24 +237,27 @@ export function Goals({navigation}) {
                     );
                     getAsyncStorage('additionalGoals').then(
                       additionalGoalsFromStorage => {
-                        console.debug('additionalGoalsFromStorage');
-                        let additionalGoalsParsed = JSON.parse(
-                          additionalGoalsFromStorage,
-                        );
-                        let tempData = []; // Make a new array
-                        if (additionalGoalsParsed != null)
-                          tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
-                        setAdditionalGoals(tempData);
-                        console.debug(tempData);
-                        dispatch({
-                          type: 'LOAD_RECOMMENDATIONS',
-                          srriRecommendations: srriRecommendationsFromStorage,
-                          pensionRecommendations:
-                            pensionRecommendationsFromStorage,
-                          propertyRecommendations:
-                            propertyRecommendationsFromStorage,
-                          additionalGoals: tempData,
-                        }); // sets loading to false and sets states
+                        getAsyncStorage('User_data').then(userData => {
+                          setUserData(userData);
+                          console.debug('additionalGoalsFromStorage');
+                          let additionalGoalsParsed = JSON.parse(
+                            additionalGoalsFromStorage,
+                          );
+                          let tempData = []; // Make a new array
+                          if (additionalGoalsParsed != null)
+                            tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
+                          setAdditionalGoals(tempData);
+                          console.debug(tempData);
+                          dispatch({
+                            type: 'LOAD_RECOMMENDATIONS',
+                            srriRecommendations: srriRecommendationsFromStorage,
+                            pensionRecommendations:
+                              pensionRecommendationsFromStorage,
+                            propertyRecommendations:
+                              propertyRecommendationsFromStorage,
+                            additionalGoals: tempData,
+                          }); // sets loading to false and sets states
+                        });
                       },
                     );
                   },
@@ -253,18 +271,22 @@ export function Goals({navigation}) {
   };
 
   const unloadRecommendations = () => {
-    console.log('unloading Recommendations');
-    resetForDemo(); // to be removed
+    // resetForDemo(); // to be removed
     dispatch({type: 'UNLOAD_RECOMMENDATIONS'}); // sets loading to false and sets states
   };
 
-  useEffect(() => {
-    // to run whenever screen is loading
-    const unsubscribe = navigation.addListener('focus', () => {
+  useFocusEffect(
+    React.useCallback(() => {
       loadRecommendations();
-    });
-    return unsubscribe;
-  }, [navigation]);
+    }, []),
+  );
+  // useEffect(() => {
+  //   // to run whenever screen is loading
+  //   const unsubscribe = navigation.addListener('focus', () => {
+  //     loadRecommendations();
+  //   });
+  //   return unsubscribe;
+  // }, [navigation]);
 
   const renderActiveGoals = ({item, index}) => {
     return (
@@ -282,11 +304,16 @@ export function Goals({navigation}) {
 
         <View style={styles.dataContainer}>
           <View style={[styles.rawView, styles.line]}>
-            <Text style={styles.labelText}>
+            <Text style={[styles.labelText, {flex: 0.5}]}>
               {t('Goals.Status.goalEnum.goalAmount')}
             </Text>
-            <Text style={[styles.labelText, styles.primaryTextColor]}>
-              {`${item.goalAmount}€`}
+            <Text
+              style={[
+                styles.labelText,
+                styles.primaryTextColor,
+                {flex: 0.5, textAlign: 'right'},
+              ]}>
+              {`${formatAmount(item.goalAmount)}€`}
             </Text>
           </View>
           <View style={[styles.rawView, styles.line]}>
@@ -294,18 +321,27 @@ export function Goals({navigation}) {
               {t('Goals.GoalScreen.balance')}
             </Text>
             <Text style={[styles.labelText, styles.primaryTextColor]}>
-              {`${item.balance}€`}
+              {`${formatAmount(item.balance)}€`}
             </Text>
           </View>
-          <View style={[styles.twoLineContainer, {paddingBottom: 25}]}>
-            <View style={styles.secondRowContainer}>
-              <Text style={[styles.labelText]}>
+          <View style={styles.rawView}>
+            <View style={styles.monthlyRowStyle}>
+              <Text style={[styles.labelText, {flex: 0.5}]}>
                 {t('Goals.MarsLoadingScreen.MonthlyContribution')}
               </Text>
+              <Text
+                numberOfLines={NUM_OF_LINES}
+                style={[
+                  styles.labelText,
+                  styles.primaryTextColor,
+                  {
+                    flex: 0.5,
+                    textAlign: 'right',
+                  },
+                ]}>
+                {`${formatAmount(item.monthlyContribution)}€`}
+              </Text>
             </View>
-            <Text style={[styles.labelText, styles.primaryTextColor]}>
-              {`${item.monthlyContribution}€`}
-            </Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -320,28 +356,38 @@ export function Goals({navigation}) {
         </Text>
         <View style={[styles.block, styles.height10]}>
           <View style={styles.rawContainer}>
-            <Text style={styles.labelText}>
-              {t('Goals.GoalScreen.liquidAsset')}
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Text style={[styles.labelText, styles.primaryTextColor]}>
+                {t('Goals.GoalScreen.liquidAsset')}
+              </Text>
+              <Text
+                style={[styles.labelText, {color: theme.SECONDARY_TEXT_COLOR}]}>
+                {t('Goals.Status.srriEnum.srri_12')}
+              </Text>
+            </View>
             <View style={styles.underLine}>
               <TextInput
                 style={[styles.labelText, styles.marsTextColor]}
-                value={`7500\u20AC`}
+                value={`${formatAmount(7500)}\u20AC`}
               />
-              {/* <Text style={[styles.labelText, styles.marsTextColor]}>
-                  7500{'\u20AC'}
-                </Text> */}
             </View>
           </View>
 
           <View style={styles.rawContainer}>
-            <Text style={styles.labelText}>
-              {t('Goals.GoalScreen.plannsbleAsset')}
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Text style={[styles.labelText, styles.primaryTextColor]}>
+                {t('Goals.GoalScreen.plannsbleAsset')}
+              </Text>
+              <Text
+                style={[styles.labelText, {color: theme.SECONDARY_TEXT_COLOR}]}>
+                {t('Goals.Status.srriEnum.srri_2')}
+              </Text>
+            </View>
             <View style={styles.underLine}>
               <TextInput
+                testID="@InputAmount"
                 style={[styles.labelText, styles.marsTextColor]}
-                value={`15,000\u20AC`}
+                value={`${formatAmount(15000)}\u20AC`}
               />
             </View>
           </View>
@@ -358,13 +404,19 @@ export function Goals({navigation}) {
 
         <View style={[styles.block, styles.height]}>
           <View style={styles.rawContainer}>
-            <Text style={styles.labelText}>
-              {t('Goals.GoalScreen.securitiesAccount')}
-            </Text>
+            <View style={{flexDirection: 'row'}}>
+              <Text style={[styles.labelText, styles.primaryTextColor]}>
+                {t('Goals.GoalScreen.securitiesAccount')}
+              </Text>
+              <Text
+                style={[styles.labelText, {color: theme.SECONDARY_TEXT_COLOR}]}>
+                {t('Goals.Status.srriEnum.srri_37')}
+              </Text>
+            </View>
             <View style={styles.underLine}>
               <TextInput
                 style={[styles.labelText, styles.marsTextColor]}
-                value={`97,500\u20AC`}
+                value={`${formatAmount(97500)}\u20AC`}
               />
             </View>
           </View>
@@ -402,6 +454,19 @@ export function Goals({navigation}) {
   };
 
   const renderGoalsItem = ({item, index}) => {
+    return (
+      <FlatList
+        data={[...state.additionalGoals, {type: 'add'}]}
+        horizontal
+        extraData={state.additionalGoals}
+        contentContainerStyle={{flexGrow: 1}}
+        keyExtractor={(item, index) => `list-item-${index}`}
+        renderItem={renderOtherGoalsItem}
+      />
+    );
+  };
+
+  const renderOtherGoalsItem = ({item, index}) => {
     const isEnd = index === state.additionalGoals.length - 1;
     if (item && item.type == 'add') {
       return (
@@ -429,54 +494,82 @@ export function Goals({navigation}) {
         </View>
       );
     } else {
-      return (
-        <View
-          onLayout={event => {
-            const {x, y, height, width} = event.nativeEvent.layout;
-            setViewHeight(height);
-          }}
-          style={[
-            styles.progressBlock,
-            isEnd
-              ? {
-                  flex: 0.5,
-                }
-              : {},
-          ]}>
-          <View style={styles.progressContainer}>
-            <GoalsProgressChart onPress={() => onPressIcon()} data={safeData} title={item.goalName}/>
-          </View>
+      if (item.loginEmail == userData.email) {
+        return (
+          <TouchableOpacity
+            onPress={() => {
+              navigation.navigate(t('Goals.Screens.AdditionalGoal'), {
+                displayGoalValue: item,
+              });
+            }}
+            onLayout={event => {
+              const {x, y, height, width} = event.nativeEvent.layout;
+              setViewHeight(height);
+            }}
+            style={[
+              styles.progressBlock,
+              {
+                flex: 0.5,
+              },
+            ]}>
+            <View style={styles.progressContainer}>
+              <GoalsProgressChart
+                onPress={() => onPressIcon()}
+                data={safeData}
+                title={item.goalName}
+                isHideInfoIcon={true}
+              />
+            </View>
 
-          <View style={styles.dataContainer}>
-            <View style={[styles.rawView, styles.line]}>
-              <Text style={styles.labelText}>
-                {t('Goals.Status.goalEnum.goalAmount')}
-              </Text>
-              <Text style={[styles.labelText, styles.primaryTextColor]}>
-                {item.goalAmount}
-              </Text>
-            </View>
-            <View style={[styles.rawView, styles.line]}>
-              <Text style={styles.labelText}>
-                {t('Goals.GoalScreen.balance')}
-              </Text>
-              <Text style={[styles.labelText, styles.primaryTextColor]}>
-                0€
-              </Text>
-            </View>
-            <View style={styles.twoLineContainer}>
-              <View style={[styles.secondRowContainer, {paddingBottom: 5}]}>
-                <Text style={[styles.labelText]}>
-                  {t('Goals.MarsLoadingScreen.MonthlyContribution')}
+            <View style={styles.dataContainer}>
+              <View style={[styles.rawView, styles.line]}>
+                <Text style={[styles.labelText, {flex: 0.5}]}>
+                  {t('Goals.Status.goalEnum.goalAmount')}
+                </Text>
+                <Text
+                  numberOfLines={NUM_OF_LINES}
+                  style={[
+                    styles.labelText,
+                    styles.primaryTextColor,
+                    {
+                      flex: 0.5,
+                      textAlign: 'right',
+                    },
+                  ]}>
+                  {getValueTextInputChange(item.goalAmount) + '€'}
                 </Text>
               </View>
-              <Text style={[styles.labelText, styles.primaryTextColor]}>
-                7,500€
-              </Text>
+              <View style={[styles.rawView, styles.line]}>
+                <Text style={styles.labelText}>
+                  {t('Goals.GoalScreen.balance')}
+                </Text>
+                <Text style={[styles.labelText, styles.primaryTextColor]}>
+                  0€
+                </Text>
+              </View>
+              <View style={styles.rawView}>
+                <View style={styles.monthlyRowContainer}>
+                  <Text style={[styles.labelText, {flex: 0.5}]}>
+                    {t('Goals.MarsLoadingScreen.MonthlyContribution')}
+                  </Text>
+                  <Text
+                    numberOfLines={NUM_OF_LINES}
+                    style={[
+                      styles.labelText,
+                      styles.primaryTextColor,
+                      {
+                        flex: 0.5,
+                        textAlign: 'right',
+                      },
+                    ]}>
+                    {getValueTextInputChange(item.goalMonthlySavingsRate) + '€'}
+                  </Text>
+                </View>
+              </View>
             </View>
-          </View>
-        </View>
-      );
+          </TouchableOpacity>
+        );
+      }
     }
   };
 
@@ -504,8 +597,12 @@ export function Goals({navigation}) {
                     },
                   ]}>
                   <View style={styles.rawContainer}>
-                    <Text style={styles.labelText}>{item.name}</Text>
-                    <Text style={styles.labelText}>{item.value}</Text>
+                    <Text style={[styles.labelText, styles.primaryTextColor]}>
+                      {item.name}
+                    </Text>
+                    <Text style={[styles.labelText, styles.primaryTextColor]}>
+                      {formatAmount(item.value) + '€'}
+                    </Text>
                   </View>
                 </TouchableOpacity>
               ))
@@ -522,7 +619,12 @@ export function Goals({navigation}) {
               //   nextScreen: changesModalAlertNextScreen,
               // })
             }}>
-            <Text style={[styles.label, styles.upperCase, {color: theme.WHITE_DARK}]}>
+            <Text
+              style={[
+                styles.label,
+                styles.upperCase,
+                {color: theme.WHITE_DARK},
+              ]}>
               {t('Goals.GoalScreen.implement')}
             </Text>
           </TouchableOpacity>
@@ -532,6 +634,7 @@ export function Goals({navigation}) {
   };
   return (
     <View
+      testID="@Goals"
       style={{flexGrow: 1}}
       // keyboardShouldPersistTaps="handled"
       // refreshControl={
@@ -753,12 +856,11 @@ export function Goals({navigation}) {
           )}
         </View>
       ) : (
-        <View style={styles.mainContainer}>
+        <View style={styles.mainContainer} testID="@Container">
           {state.additionalGoals != null && (
-            <View style={styles.bottomZieleView}>
+            <View style={styles.bottomZieleView} testID="@ListId">
               <FlatList
-                data={[...state.additionalGoals, {type: 'add'}]}
-                numColumns={2}
+                data={[0]}
                 extraData={state.additionalGoals}
                 contentContainerStyle={{flexGrow: 1}}
                 keyExtractor={(item, index) => `list-item-${index}`}
@@ -775,6 +877,14 @@ export function Goals({navigation}) {
               modalAlertEnabled={changesModalAlertEnabled}
               setModalAlertEnabled={setChangesModalAlertEnabled}
               modalAlertNextScreen={changesModalAlertNextScreen}
+            />
+          )}
+
+          {goalModelAlertEnabled && (
+            <ChangesGoalModal
+              navigation={navigation}
+              modalAlertEnabled={goalModelAlertEnabled}
+              setModalAlertEnabled={setGoalModelAlertEnabled}
             />
           )}
 

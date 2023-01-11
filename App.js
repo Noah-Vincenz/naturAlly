@@ -67,8 +67,6 @@ export default App = () => {
     const {available, biometryType} = await rnBiometrics.isSensorAvailable();
     rnBiometrics.createKeys().then(resultObject => {
       const {publicKey} = resultObject;
-      // console.log(publicKey)
-      //   sendPublicKeyToServer(publicKey)
     });
     if (
       (available && biometryType === BiometryTypes.TouchID) ||
@@ -102,44 +100,8 @@ export default App = () => {
   };
   //
   useEffect(() => {
-    /*const loadFonts = async () => {
-      Font.loadAsync({ Netto: require("./assets/fonts/nettoPro.ttf") }).then(
-        () => {
-          const customTextProps = {
-            style: {
-              fontFamily: "Netto",
-              fontSize: FONT_SIZE_STANDARD,
-              fontWeight: FONT_WEIGHT_REGULAR,
-              color: theme.PRIMARY_TEXT_COLOR,
-            },
-          };
-          setCustomText(customTextProps);
-          setCustomTextInput(customTextProps);
-          const customButtonProps = {
-            style: {
-              backgroundColor: theme.PRIMARY_BUTTON_COLOR,
-            },
-          };
-          setCustomTouchableOpacity(customButtonProps);
-          const customActivityIndicatorProps = {
-            style: {
-              color: theme.PRIMARY_TEXT_COLOR,
-            },
-          };
-          setCustomActivityIndicator(customActivityIndicatorProps);
-          setFontsLoading(false);
-          dispatch({ type: "NOT_LOADING" });
-        }
-      );
-    };
-    
-    TODO: needs to be changes to smth else than expo
-    
-    */
-
     const loadTheme = async () => {
       getAsyncStorage('themeMode').then(currentThemeMode => {
-        console.log('The current Theme is: ' + currentThemeMode);
         if (currentThemeMode === 'Dark') {
           dispatchTheme(switchTheme(DarkTheme));
           setThemeLoading(false);
@@ -160,41 +122,6 @@ export default App = () => {
     // loadFonts();
     loadTheme();
 
-    // Fetch the token from storage then navigate to our appropriate place
-    // the loading screen will be unmounted and thrown away
-    //TODO: uncomment once BanksAPI access is reenabled
-    // const bootstrapAsync = async () => {
-    //   getAsyncStorage('managementToken')
-    //     .then((managementAccessTokenFromStorage) => {
-    //       if (managementAccessTokenFromStorage == null || managementAccessTokenFromStorage == undefined) { // create new token on startup
-    //         // createManagementAccessToken(consumerKey)
-    //         // .then((newManagementAccessToken) => {
-    //         //   // setAsyncStorage('managementToken', newManagementAccessToken)
-    //         //   // dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken });
-    //         // });
-    //       } else { // management access token exists in storage
-    //         if (hasExpired(managementAccessTokenFromStorage.validTo)) { // create new token on startup
-    //           createManagementAccessToken(consumerKey)
-    //             .then((newManagementAccessToken) => {
-    //               setAsyncStorage('managementToken', newManagementAccessToken)
-    //               dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: newManagementAccessToken });
-    //             });
-    //         } else {
-    //           console.log('Found management access token that is still valid for more than 10 minutes');
-    //           dispatch({ type: 'RESTORE_MANAGEMENTTOKEN', managementToken: managementAccessTokenFromStorage });
-    //         }
-    //       }
-    //     });
-    //   getAsyncStorage('User_data')
-    //     .then((userTokenFromStorage) => {
-    //       console.log('data', userTokenFromStorage);
-    //       if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-    //         console.log(`user token to restore: ${userTokenFromStorage.access_token} with validTo: ${userTokenFromStorage.validTo}`);
-    //         dispatch({ type: 'RESTORE_USERTOKEN', User_data: userTokenFromStorage });
-    //       }
-    //     });
-    // };
-    // bootstrapAsync();
     if (Platform.OS === 'android') {
       androidBiometric();
     } else {
@@ -205,9 +132,6 @@ export default App = () => {
   const authContext = useMemo(
     () => ({
       signIn: async data => {
-        console.log(
-          `Login credentials submitted: ${data.username}, ${data.password}`,
-        );
         // we can assume there is a valid management access token already (see useEffect above)
         // and that there is no valid user token, otherwise user would have been directly forwarded to main screen
         createUserAccessToken(
@@ -225,9 +149,6 @@ export default App = () => {
               {cancelable: false},
             );
           } else {
-            console.log(
-              `Created new user access token ${newUserAccessToken.access_token}`,
-            );
             setAsyncStorage('User_data', newUserAccessToken);
             dispatch(signInUser(newUserAccessToken));
             // dispatch({ type: "SIGN_IN_USER", User_data: newUserAccessToken });
@@ -235,9 +156,6 @@ export default App = () => {
         });
       },
       signUp: async data => {
-        console.log(
-          `Signup credentials submitted: ${data.username}, ${data.password}`,
-        );
         // we can assume there is a valid management access token already (see useEffect above)
         // check if user already exists so we do not recreate the user credentials
         createUserAccessToken(
@@ -258,22 +176,14 @@ export default App = () => {
                   data.username,
                   data.password,
                 ).then(() => {
-                  console.log('Created user.');
                   createUserAccessToken(
                     consumerKey,
                     data.username,
                     data.password,
                     dispatch,
                   ).then(newUserAccessToken => {
-                    console.log(
-                      `User logged in with ${newUserAccessToken.access_token}`,
-                    );
                     setAsyncStorage('User_data', newUserAccessToken);
                     dispatch(signInUser(newUserAccessToken));
-                    // dispatch({
-                    //   type: "SIGN_IN_USER",
-                    //   User_data: newUserAccessToken,
-                    // });
                   });
                 });
               },
@@ -291,11 +201,8 @@ export default App = () => {
         });
       },
       signOut: () => {
-        clearLoginUserData();
         removeAsyncStorage('managementToken').then(bool => {
-          console.log(`signed out management access: ${bool}`);
           dispatch(signOutManagement());
-          // dispatch({ type: "SIGN_OUT_MANAGEMENT" });
         });
 
         getAsyncStorage('User_data').then(userTokenFromStorage => {
@@ -306,16 +213,9 @@ export default App = () => {
             userTokenFromStorage.loggedIn = false;
             setAsyncStorage('User_data', userTokenFromStorage).then(data => {
               dispatch(signOutUser());
-              // navigation.navigate("Color Selection")
-              console.log(data);
             });
           }
         });
-        // setAsyncStorage("User_data", userData).then((data) => {
-        //   console.log(`signed out user access: ${data}`);
-        //   // dispatch({ type: "SIGN_OUT_USER" });
-        //   dispatch(signOutUser())
-        // });
       },
       signInGoogle: async () => {
         try {
@@ -406,26 +306,7 @@ export default App = () => {
         backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
         barStyle={theme.mode === 'Light' ? 'dark-content' : 'light-content'}
       />
-      {/* <NavigationContainer theme={MyDarkTheme}>
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
-          {state.isLoading || fontsLoading || themeLoading ? (
-            <Stack.Screen name="Splash Screen" component={Splash} />
-          ) : state.User_data == null ? (
-            <Stack.Screen
-              name="LandingNavStack"
-              component={LandingNavStack}
-              options={{
-                title: "",
-                headerBackTitle: "null",
-                headerBackTitleVisible: false,
-              }}
-            />
-          )
-            : (
-              <Stack.Screen name="Main Tabs" component={MyDrawer} />
-            )}
-        </Stack.Navigator>
-      </NavigationContainer> */}
+
       <MainNavigator />
       <Toast visibilityTime={1500} position={'bottom'} config={toastConfig} />
     </MyContext.Provider>

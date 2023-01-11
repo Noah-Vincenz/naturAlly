@@ -23,7 +23,7 @@ import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
 // create a component
 export function OptimiseProfileScreen({route, navigation}) {
@@ -37,12 +37,12 @@ export function OptimiseProfileScreen({route, navigation}) {
   );
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={styles.container}>
+    <SafeAreaView style={{flex: 1}} testID="@OptimizeProfile">
+      <View style={styles.container} testID="@Optimize">
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
           titleName={'naturAlly'}
-          leftImage={require('../../resources/img/ic-back.png')}
+          leftIßmage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
@@ -70,6 +70,7 @@ export function OptimiseProfileScreen({route, navigation}) {
             </Text>
           </View>
           <TouchableOpacity
+            testID="@Button"
             style={styles.completeProfileButtonViewStyle}
             onPress={() => navigation.navigate('CompleteProfileQueAnsScreen')}>
             <Text style={styles.completeProfileButtonTextStyle}>
@@ -81,6 +82,7 @@ export function OptimiseProfileScreen({route, navigation}) {
           show={isShareModalVisible}
           onOuterClick={() => setShareModalVisible(false)}>
           <LinearGradient
+            testID="@LinearBG"
             colors={[EBONY_CLAY, SWAMP, GRAY_5]}
             style={styles.modalView}>
             <Text style={styles.shareTextStyle}>
@@ -145,6 +147,7 @@ export function OptimiseProfileScreen({route, navigation}) {
               <Text style={styles.copyLinkTextStyle}>{shareUrl}</Text>
               <TouchableOpacity onPress={() => Clipboard.setString(shareUrl)}>
                 <Image
+                  testID="@Image"
                   source={require('resources/img/copy.png')}
                   style={styles.copyIconStyle}
                 />

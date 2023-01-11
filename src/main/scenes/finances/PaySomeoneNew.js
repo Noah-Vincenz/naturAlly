@@ -54,11 +54,6 @@ export default function PaySomeoneNew({navigation, route}) {
   const fromAccountInfo = route.params ? route.params.fromAccountInfo : {};
 
   const onContinue = () => {
-    console.log(
-      'paymentType',
-      paymentType,
-      !accountNumber && paymentType == ACCOUNT_NUMBER,
-    );
     if (!firstName) {
       Toast.show({
         type: 'customToast',
@@ -116,7 +111,9 @@ export default function PaySomeoneNew({navigation, route}) {
       dispatch(
         saveRecipientData(finalRecipientData, result => {
           if (result) {
-            navigation.navigate('Select Recipient', {fromAccountInfo: fromAccountInfo});
+            navigation.navigate('Select Recipient', {
+              fromAccountInfo: fromAccountInfo,
+            });
           }
         }),
       );

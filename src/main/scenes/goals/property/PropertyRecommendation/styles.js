@@ -33,6 +33,7 @@ export const getStyles = theme =>
       alignItems: 'center',
       // backgroundColor: 'red'
     },
+    dateTimePicker: {flex:1},
     goalDateText: {
       color: theme.RED_MARS,
       fontFamily: FONT_FAMILY_NETTO_PRO,

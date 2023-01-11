@@ -45,10 +45,7 @@ import {RadioButtonWithText} from 'src/model/RadioButtons.js';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
-import {
-  GREY_EXTRA_DARK,
-  WHITE_DARK,
-} from '../../resources/styles/colours';
+import {GREY_EXTRA_DARK, WHITE_DARK} from '../../resources/styles/colours';
 
 // var PickerItem = Picker.Item;
 
@@ -132,9 +129,7 @@ export function TransferScreen({route, navigation}) {
         amount,
       ).then(response => {
         const location = response.headers.get('Location');
-        if (location == null) {
-          console.log('Could not create payment URL.');
-        } else {
+        if (location != null) {
           const redirectURL = location + `&callbackUrl=${initialUrl}`;
           Linking.openURL(redirectURL);
         }
@@ -370,14 +365,9 @@ function transfer(
                 if ('error' in challengeResponse) {
                   console.error(challengeResponse);
                 }
-                console.log(`Transaction status: ${challengeResponse.status}`);
-                console.log(
-                  `Transaction created: ${challengeResponse.transaction_ids}`,
-                );
               } else {
                 // There was no challenge, transaction was created immediately
                 console.log('Transaction was successfully created:');
-                console.log(initiateResponse);
               }
             });
         },

@@ -23,9 +23,7 @@ import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 
 const getValueTextInputChange = numberAsText => {
-  let numberWithoutCommas = numberAsText
-    .replaceAll(',', '')
-    .replaceAll('.', '');
+  let numberWithoutCommas = numberAsText.replace(',', '').replace('.', '');
   return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
 };
 
@@ -204,6 +202,9 @@ export function OtherStatusAssets({navigation, route}) {
                       open={sections[section.index].content[item.index].open}
                       value={
                         sections[section.index].content[item.index].type.label
+                          ? sections[section.index].content[item.index].type
+                              .label
+                          : dropDownItems[section.index][0].label
                       }
                       listMode="SCROLLVIEW"
                       style={styles.dropDownStyle}
@@ -264,61 +265,89 @@ export function OtherStatusAssets({navigation, route}) {
                   </View>
                   <View style={styles.assetBodyView}>
                     <View style={styles.assetContentView}>
-                      <TextInput
-                        style={styles.assetTitleTextInputView}
-                        placeholder={t('Goals.Status.placeHolderDescription')}
-                        placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                        value={sections[section.index].content[item.index].name}
-                        onChangeText={newName => {
-                          // 1. Make a shallow copy of the sections
-                          let sectionsCopy = [...sections];
-                          // 2. Make a shallow copy of the item you want to mutate
-                          let itemCopy = {
-                            ...sectionsCopy[section.index].content[item.index],
-                          };
-                          // 3. Mutate the item
-                          itemCopy.name = newName;
-                          // 4. Put item back into our array (copy)
-                          sectionsCopy[section.index].content[item.index] =
-                            itemCopy;
-                          // 5. Set the state to our new copy
-                          setSections(sectionsCopy);
-                        }}
-                      />
-                      <TextInput
-                        style={styles.assetValueTextInputView}
-                        keyboardType="numeric"
-                        maxLength={8}
-                        placeholder={'0'}
-                        placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                        value={getValueTextInputChange(item.value.toString())}
-                        onChangeText={numberAsText => {
-                          // UPDATE SINGLE ITEM VALUE
-                          // 1. Make a shallow copy of the sections
-                          let sectionsCopy = [...sections];
-                          // 2. Make a shallow copy of the item you want to mutate
-                          let itemCopy = {
-                            ...sectionsCopy[section.index].content[item.index],
-                          };
-                          // 3. Mutate the item
-                          itemCopy.value = Number(
-                            numberAsText
-                              .replaceAll(',', '')
-                              .replaceAll('.', ''),
-                          );
-                          // 4. Put item back into our array (copy)
-                          sectionsCopy[section.index].content[item.index] =
-                            itemCopy;
-                          // 5. Set the state to our new copy
-                          setSections(sectionsCopy);
-                          // UPDATE OVERALL VALUE
-                          let content = sections[section.index].content;
-                          sectionsCopy[section.index].overallValue = content
-                            .map(it => it.value)
-                            .reduce((x, y) => x + y);
-                          setSections(sectionsCopy);
-                        }}
-                      />
+                      <View style={styles.rowColum}>
+                        <Text style={styles.inputParagraphText}>
+                          {t('Goals.Status.placeHolderDescription')}
+                        </Text>
+                        <TextInput
+                          style={styles.assetTitleTextInputView}
+                          placeholder={t('Goals.Status.placeHolderDescription')}
+                          placeholderTextColor={theme.RED_MARS}
+                          value={
+                            sections[section.index].content[item.index].name
+                          }
+                          onChangeText={newName => {
+                            // 1. Make a shallow copy of the sections
+                            let sectionsCopy = [...sections];
+                            // 2. Make a shallow copy of the item you want to mutate
+                            let itemCopy = {
+                              ...sectionsCopy[section.index].content[
+                                item.index
+                              ],
+                            };
+                            // 3. Mutate the item
+                            itemCopy.name = newName;
+                            // 4. Put item back into our array (copy)
+                            sectionsCopy[section.index].content[item.index] =
+                              itemCopy;
+                            // 5. Set the state to our new copy
+                            setSections(sectionsCopy);
+                          }}
+                        />
+                      </View>
+                      <View style={styles.rowColum}>
+                        <Text style={styles.inputParagraphText}>
+                          {t('Goals.Status.amount')}
+                        </Text>
+                        <TextInput
+                          style={styles.assetTitleTextInputView}
+                          keyboardType="numeric"
+                          maxLength={8}
+                          placeholder={'0€'}
+                          placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
+                          value={getValueTextInputChange(item.value.toString())}
+                          onChangeText={numberAsText => {
+                            // UPDATE SINGLE ITEM VALUE
+                            // 1. Make a shallow copy of the sections
+                            let sectionsCopy = [...sections];
+                            // 2. Make a shallow copy of the item you want to mutate
+                            let itemCopy = {
+                              ...sectionsCopy[section.index].content[
+                                item.index
+                              ],
+                            };
+                            // 3. Mutate the item
+                            itemCopy.value = Number(
+                              numberAsText
+                                .replaceAll(',', '')
+                                .replaceAll('.', ''),
+                            ); // getValueTextInputChange(numberAsText);
+                            const itemTitle =
+                              itemCopy.type == ''
+                                ? dropDownItems[itemCopy.index + 1][0].value
+                                : itemCopy.type.label;
+                            if (
+                              (itemTitle == 'Kreditkarte' ||
+                                itemTitle == 'Überziehung' ||
+                                itemTitle == 'Privatdarlehen') &&
+                              itemCopy.value > 0
+                            ) {
+                              itemCopy.value = -itemCopy.value;
+                            }
+                            // 4. Put item back into our array (copy)
+                            sectionsCopy[section.index].content[item.index] =
+                              itemCopy;
+                            // 5. Set the state to our new copy
+                            setSections(sectionsCopy);
+                            // 6. Update overall value
+                            let content = sections[section.index].content;
+                            sectionsCopy[section.index].overallValue = content
+                              .map(it => it.value)
+                              .reduce((x, y) => x + y);
+                            setSections(sectionsCopy);
+                          }}
+                        />
+                      </View>
                     </View>
                     <TouchableOpacity
                       style={styles.removeAssetButton}
@@ -328,8 +357,6 @@ export function OtherStatusAssets({navigation, route}) {
                         let sectionsCopy = [...sections];
                         // 2. Make a shallow copy of the content you want to mutate
                         let contentCopy = sectionsCopy[section.index].content;
-                        console.log(item.index);
-                        console.log(sectionsCopy[section.index].content);
                         // 3. Mutate the content
                         // 3.1 remove item
                         let mutatedContent = contentCopy.filter(
@@ -402,7 +429,7 @@ export function OtherStatusAssets({navigation, route}) {
 
   const renderItem = ({item, index}) => {
     return (
-      <View key={index.toString()}>
+      <View key={index.toString()} testID="@Accordion">
         <Accordion
           containerStyle={styles.accordion}
           sections={sections}
@@ -419,9 +446,16 @@ export function OtherStatusAssets({navigation, route}) {
     return (
       <View style={styles.buttonContainer}>
         <TouchableOpacity
+          testID="@Button"
           style={[styles.continueButton, styles.bgColor]}
           onPress={() => navigation.goBack()}>
-          <Text style={[styles.continueButtonText, {color: theme.PRIMARY_TEXT_COLOR}]}>{t('back')}</Text>
+          <Text
+            style={[
+              styles.continueButtonText,
+              {color: theme.PRIMARY_TEXT_COLOR},
+            ]}>
+            {t('back')}
+          </Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.continueButton}
@@ -431,11 +465,7 @@ export function OtherStatusAssets({navigation, route}) {
               setAsyncStorage('currentSrriStatus', srriData).then(_ => {
                 setAsyncStorage('currentOtherStatusAssets', sections).then(
                   _ => {
-                    console.log(`Starting goals calculation`);
                     return calculateGoalSuggestions(t).then(_ => {
-                      console.log(
-                        `Completed goals calculation, navigating to [${nextScreen}] screen if no existing property / pension savings have been identified`,
-                      );
                       // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
                       var pensionSavingsSum = 0;
                       srriData
@@ -448,9 +478,7 @@ export function OtherStatusAssets({navigation, route}) {
                           it =>
                             (pensionSavingsSum = pensionSavingsSum + it.value),
                         );
-                      console.log(
-                        `Calculated pension savings sum: ${pensionSavingsSum}`,
-                      );
+
                       var propertySavingsSum = 0;
                       srriData
                         .filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0]
@@ -463,11 +491,8 @@ export function OtherStatusAssets({navigation, route}) {
                             (propertySavingsSum =
                               propertySavingsSum + it.value),
                         );
-                      console.log(
-                        `Calculated property savings sum: ${propertySavingsSum}`,
-                      );
+
                       if (pensionSavingsSum != 0 || propertySavingsSum != 0) {
-                        console.log(`Not navigating directly to ${nextScreen}`);
                         if (pensionSavingsSum != 0 && propertySavingsSum != 0) {
                           navigation.navigate(
                             t('Goals.Screens.ExistingPropertyContracts'),
@@ -495,8 +520,9 @@ export function OtherStatusAssets({navigation, route}) {
                           );
                         }
                       } else {
-                        console.log(`Navigating directly to ${nextScreen}`);
-                        navigation.navigate(nextScreen);
+                        setAsyncStorage('goalStatusComplete', true).then(_ => {
+                          navigation.navigate(nextScreen);
+                        });
                       }
                     });
                   },
@@ -511,25 +537,22 @@ export function OtherStatusAssets({navigation, route}) {
   };
 
   return (
-    <View style={styles.container}>
-      {isLoading ? (
-        <ActivityIndicator size="large" style={styles.activityIndicator} />
-      ) : (
-        <View
-          contentContainerStyle={{flexGrow: 1}}
-          keyboardShouldPersistTaps="handled"
-          style={styles.mainContainer}>
-          <FlatList
-            style={styles.sectionContent}
-            data={[0]}
-            scrollEnabled={true}
-            listKey={(item, index) => `list-item-${index}`}
-            ListHeaderComponent={listHeaderComponent}
-            renderItem={renderItem}
-            ListFooterComponent={listFooterComponent}
-          />
-        </View>
-      )}
+    <View style={styles.container} testID="@StatusContinueScreen">
+      <View
+        testID="@ListId"
+        contentContainerStyle={{flexGrow: 1}}
+        keyboardShouldPersistTaps="handled"
+        style={styles.mainContainer}>
+        <FlatList
+          style={styles.sectionContent}
+          data={[0]}
+          scrollEnabled={true}
+          listKey={(item, index) => `list-item-${index}`}
+          ListHeaderComponent={listHeaderComponent}
+          renderItem={renderItem}
+          ListFooterComponent={listFooterComponent}
+        />
+      </View>
     </View>
   );
 }
