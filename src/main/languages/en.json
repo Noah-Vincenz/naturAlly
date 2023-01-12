@@ -74,6 +74,7 @@
   "SettingScreen": {
     "AccountSettings": "Account Settings",
     "EditProfile": "Edit profile",
+    "Delete Account": "Delete Account",
     "ChangePassword": "Change password",
     "Language": "Language",
     "PushNotifications": "Push notifications",
@@ -107,8 +108,8 @@
       "header": "Mars - Goals",
       "mars": "Mars",
       "description": "Based on your information, your personal goals get defined. Before you edit or confirm them, take your time to look at them. Click on the respective goal to have your recommendations explained to you. To invest your money in a sustainable and future-proof way, you take 3 paths:",
-      "points" : " 1. The safe, monetary value for more liquidity \n 2. The property, tangible asset for your standard of living \n 3. The pension, productive value for your future provisions",
-      "marsDescription" : "Then set your personal goals, increase your impact and ensure the financial security of your future.:",
+      "points": " 1. The safe, monetary value for more liquidity \n 2. The property, tangible asset for your standard of living \n 3. The pension, productive value for your future provisions",
+      "marsDescription": "Then set your personal goals, increase your impact and ensure the financial security of your future.:",
       "Status": " = how much money you have already contributed towards the goal at this moment in time",
       "MonthlyContributionDescription": " = how much money you should be contributing monthly",
       "MonthlyContribution": "Monthly Contribution"
@@ -172,7 +173,7 @@
     "realEstatePensionPrediction": "Real estate pension prediction (monthly)",
     "propertyDecision": "Perfect! Your decision for your property goal",
     "safeDecision": "Perfect! Your decision for your safe goal",
-    "pensionDecision":"Perfect! Your decision for your pension",
+    "pensionDecision": "Perfect! Your decision for your pension",
     "realEstateMeasure": "Real estate measure",
     "equity": "Equity",
     "pensionStart": "Pension start",
@@ -915,7 +916,7 @@
     "SunPopupHeading": "Become a supporter",
     "SunPopupContent": "At the moment we are supporting UNICEF Europe. Contribute and collect points.",
     "HomePlaceholder": "What would you like to share?",
-    "Channel": "Channel" 
+    "Channel": "Channel"
   },
   "done": "Done",
   "continue": "Continue",
@@ -940,11 +941,11 @@
   },
   "back": "Back",
   "ok": "ok",
-  "dummyData":{
+  "dummyData": {
     "ALL": "All",
     "ExplainerVideos": "Explaination videos",
     "Documentaries": "Documentaries",
     "PromotionalVideos": "Promotional videos"
-    },
+  },
   "update": "update"
 }

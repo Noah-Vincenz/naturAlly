@@ -1,14 +1,14 @@
 import axios from 'axios';
-import {I18nManager, Platform, ToastAndroid} from 'react-native';
-import {baseurl} from '../config/authConfig';
+import { I18nManager, Platform, ToastAndroid } from 'react-native';
+import { baseurl } from '../config/authConfig';
 import {
   silentLoading,
   startLoading,
   stopLoading,
 } from '../state/ui/action-creator';
-import {store} from '../store';
-import {useSelector} from 'react-redux';
-import {getAppToken} from './appToken';
+import { store } from '../store';
+import { useSelector } from 'react-redux';
+import { getAppToken } from './appToken';
 
 class restapi {
   faildRequests = [];
@@ -16,11 +16,11 @@ class restapi {
   generateTokenRequestFlag = false;
 
   request = options => {
-    const {method, url, headers, params} = options;
+    const { method, url, headers, params } = options;
 
     switch (method) {
       case 'get': {
-        return axios.get(url, {headers, timeout: 15000});
+        return axios.get(url, { headers, timeout: 15000 });
       }
 
       case 'post-image': {
@@ -34,7 +34,7 @@ class restapi {
       }
 
       default: {
-        return axios[method](url, params, {headers, timeout: 15000});
+        return axios[method](url, params, { headers, timeout: 15000 });
       }
     }
   };
@@ -73,7 +73,7 @@ class restapi {
   };
 
   fetch = async (options = Object) => {
-    const {method, endPoint, extraHeaders, params} = options;
+    const { method, endPoint, extraHeaders, params } = options;
     const isRTL = I18nManager.isRTL;
 
     let url = `${baseurl}${endPoint}`;
@@ -121,9 +121,9 @@ class restapi {
         }
         if (options.success) {
           try {
-            const {data, status} = response;
+            const { data, status } = response;
             options.success(data, status);
-          } catch (error) {}
+          } catch (error) { }
         }
       })
       .catch(async error => {
@@ -136,19 +136,19 @@ class restapi {
           error.response &&
           (error.response.status === 401 || error.response.status === 400)
         ) {
-          const {data, status} = error.response;
+          const { data, status } = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 404) {
-          const {data, status} = error.response;
+          const { data, status } = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 452) {
-          const {data, status} = error.response;
+          const { data, status } = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 453) {
-          const {data, status} = error.response;
+          const { data, status } = error.response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 403) {
-          const {data, status} = response;
+          const { data, status } = response;
           options.error(data, status);
         } else if (error && error.response && error.response.status === 500) {
           // .. other error

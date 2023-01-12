@@ -7,10 +7,10 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
-import {styles} from '../components/Inputfield/style';
-import {useDispatch, useSelector} from 'react-redux';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useState, useContext } from 'react';
+import { styles } from '../components/Inputfield/style';
+import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_MEDIUM_18,
@@ -18,7 +18,7 @@ import {
   FONT_SIZE_SMALL_16,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -29,22 +29,26 @@ import {
   GREY_MEDIUM,
   WHITE_DARK,
 } from '../../resources/styles/colours';
-import {MyAppBar} from '../../components/MyAppBar';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {Icon} from 'react-native-elements';
+import { MyAppBar } from '../../components/MyAppBar';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { Icon } from 'react-native-elements';
 import Popover, {
   PopoverMode,
   PopoverPlacement,
 } from 'react-native-popover-view';
-import {Switch} from 'react-native-switch';
-import {switchTheme} from '../../state/theme/action-creator';
-import {DarkTheme, LightTheme} from '../../util/theme/Themes';
+import { Switch } from 'react-native-switch';
+import { switchTheme } from '../../state/theme/action-creator';
+import { DarkTheme, LightTheme } from '../../util/theme/Themes';
 import '../../../main/util/i18n.config';
+import { deleteUserAction } from '../../state/home/action-creator';
+import { MyContext } from '../../util/Context'
 
-export default function SettingScreen({navigation}) {
+
+export default function SettingScreen({ navigation }) {
   const theme = useSelector(state => state.ThemeReducer.theme);
+  const { signOut } = useContext(MyContext);
   const styles = getStyles(theme);
-  const {t, i18n} = useTranslation();
+  const { t, i18n } = useTranslation();
   const [userData, setUserData] = useState();
   const ENGLISH_LANGUAGE = 'en_GB';
   const GERMAN_LANGUAGE = 'de_DE';
@@ -60,6 +64,8 @@ export default function SettingScreen({navigation}) {
     setThemeEnabled(previousState => !previousState);
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const dispatchTheme = useDispatch();
+  const dispatch = useDispatch();
+
 
   useEffect(() => {
     getAsyncStorage('User_data').then(user => {
@@ -112,10 +118,29 @@ export default function SettingScreen({navigation}) {
         break;
     }
   };
+
+  const DeleteUser = () => {
+    let Deletedata = {
+      headers: {},
+      data: {
+        email: userData.email
+      }
+    }
+    dispatch(
+      deleteUserAction(Deletedata, () => {
+        signOut()
+      }, result => {
+        if (result) {
+          // console.log("Setting Scree", result);
+        }
+      }),
+    );
+  };
+
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <MyAppBar
-        imageLeftStyle={{marginLeft: wp('2%')}}
+        imageLeftStyle={{ marginLeft: wp('2%') }}
         titleName={t('Drawer.Settings')}
         titleNameStyle={styles.headerLabel}
         leftImage={require('../../resources/img/ic-logo-1.png')}
@@ -132,14 +157,12 @@ export default function SettingScreen({navigation}) {
               style={styles.profilePictureImg}
             />
           </TouchableOpacity>
-          <Text style={styles.label}>{`${
-            userData && userData.first_name ? userData.first_name : ''
-          } ${userData && userData.last_name ? userData.last_name : ''}`}</Text>
-          <Text style={[styles.labelText, {fontSize: FONT_SIZE_SMALL_16}]}>{`${
-            userData && userData.email ? userData.email : ''
-          }`}</Text>
+          <Text style={styles.label}>{`${userData && userData.first_name ? userData.first_name : ''
+            } ${userData && userData.last_name ? userData.last_name : ''}`}</Text>
+          <Text style={[styles.labelText, { fontSize: FONT_SIZE_SMALL_16 }]}>{`${userData && userData.email ? userData.email : ''
+            }`}</Text>
         </View>
-        <View style={{marginTop: hp('4%')}}>
+        <View style={{ marginTop: hp('4%') }}>
           <TouchableOpacity style={styles.topContainer}>
             <Text style={styles.label}>
               {t('SettingScreen.AccountSettings')}
@@ -211,7 +234,7 @@ export default function SettingScreen({navigation}) {
                 style={[
                   styles.columView,
                   selectedLanguage == ENGLISH_LANGUAGE
-                    ? {backgroundColor: theme.GREY_PRIMARY}
+                    ? { backgroundColor: theme.GREY_PRIMARY }
                     : {},
                 ]}>
                 <Text style={styles.label}>
@@ -227,7 +250,7 @@ export default function SettingScreen({navigation}) {
                 style={[
                   styles.columView,
                   selectedLanguage == GERMAN_LANGUAGE
-                    ? {backgroundColor: theme.GREY_PRIMARY}
+                    ? { backgroundColor: theme.GREY_PRIMARY }
                     : {},
                 ]}>
                 <Text style={styles.label}>
@@ -259,6 +282,19 @@ export default function SettingScreen({navigation}) {
               switchWidthMultiplier={2}
               switchBorderRadius={50}
             />
+          </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>{t('SettingScreen.Delete Account')}</Text>
+            <TouchableOpacity style={styles.rightContainer}
+              onPress={() => { DeleteUser() }}
+            >
+              <Icon
+                name="keyboard-arrow-right"
+                color={theme.PRIMARY_TEXT_COLOR}
+                size={24}
+              />
+            </TouchableOpacity>
           </View>
 
           <View style={styles.rowContainer}>
