@@ -44,6 +44,7 @@ export default function PaySomeoneNew({navigation, route}) {
   const [ukSortCode, setUkSortCode] = useState('');
   const [accountNumber, setAccountNumber] = useState('');
   const [iban, setIban] = useState('');
+  const [bic, setBIC] = useState('');
   const [paymentType, setPaymentType] = useState(ACCOUNT_NUMBER);
   const [toggle, setToggle] = useState(false);
   const dispatch = useDispatch();
@@ -94,12 +95,24 @@ export default function PaySomeoneNew({navigation, route}) {
       let finalRecipientData;
       const newRecipient = {
         recipientName: `${firstName} ${lastName}`,
-        ...(paymentType == ACCOUNT_NUMBER && {accountNumber: accountNumber}),
-        ...(paymentType == ACCOUNT_NUMBER && {ukSortCode: ukSortCode}),
-        ...(paymentType == IBAN && {iban: iban}),
-        ...(paymentType == IBAN && {bic: 'NTSDASDAXXX'}),
+        currencyType: currency,
+        accountIdentifications:
+          paymentType == ACCOUNT_NUMBER
+            ? [
+                {
+                  identification: accountNumber,
+                  type: 'ACCOUNT_NUMBER',
+                },
+                {
+                  identification: ukSortCode,
+                  type: 'SORT_CODE',
+                },
+              ]
+            : [
+                {identification: iban, type: 'IBAN'},
+                {identification: bic, type: 'BIC'},
+              ],
       };
-
       if (recipientData && recipientData.length == 0) {
         finalRecipientData = [newRecipient];
       } else {
@@ -243,6 +256,14 @@ export default function PaySomeoneNew({navigation, route}) {
             onChangeText={text => setIban(text)}
             value={iban}
             labelText="IBAN"
+            autoCapitalize="none"
+            borderColorProp={theme.GREEN_MERCURY}
+          />
+          <Inputfield
+            style={styles.inputStyle}
+            onChangeText={text => setBIC(text)}
+            value={bic}
+            labelText="BIC"
             autoCapitalize="none"
             borderColorProp={theme.GREEN_MERCURY}
           />
