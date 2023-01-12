@@ -124,7 +124,7 @@ export default function CurrentSavingScreen({navigation}) {
     );
   };
 
-  const onDeleteAccount = (id) => {
+  const onDeleteAccount = id => {
     dispatch(
       deleteUserData(id, result => {
         if (result && result.data) {
@@ -148,7 +148,11 @@ export default function CurrentSavingScreen({navigation}) {
             <Text style={styles.textClose}>x</Text>
           </TouchableOpacity>
           <View style={{flex: 0.2}}>
-            <Image source={{uri: item.bankLogo}} style={styles.mainContainer} />
+            <Image
+              source={{uri: item.bankLogo}}
+              style={styles.mainContainer}
+              resizeMode="contain"
+            />
           </View>
           <View style={{flex: 0.6}}>
             <Text style={styles.label}>
