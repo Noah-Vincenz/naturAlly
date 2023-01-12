@@ -35,7 +35,7 @@ export default function SelectRecipient({route, navigation}) {
     return (
       <View>
         <TouchableOpacity
-          testID='@Button'
+          testID="@Button"
           onPress={() =>
             navigation.navigate('Pay Someone New', {
               fromAccountInfo: fromAccountInfo,
@@ -43,9 +43,14 @@ export default function SelectRecipient({route, navigation}) {
           }
           style={[styles.block, styles.rowContainer]}>
           <Text style={styles.label}>Pay someone new</Text>
-          <Icon testID='@Icon' name="keyboard-arrow-right" color={WHITE_DARK} size={20} />
+          <Icon
+            testID="@Icon"
+            name="keyboard-arrow-right"
+            color={WHITE_DARK}
+            size={20}
+          />
         </TouchableOpacity>
-        <View testID='@Separator' style={styles.separator} />
+        <View testID="@Separator" style={styles.separator} />
       </View>
     );
   };
@@ -65,34 +70,26 @@ export default function SelectRecipient({route, navigation}) {
           });
         }}>
         <Text style={[styles.label, {}]}>{item.recipientName}</Text>
-        {item.iban || item.accountNumber ? (
-          <View style={{marginTop: hp('1%')}}>
-            <Text style={styles.label}>
-              {item.iban ? 'IBAN' : 'ACCOUNT NUMBER'}{' '}
-              <Text style={styles.labelText}>
-                {'- '} {item.iban ? item.iban : item.accountNumber}
+        {item.accountIdentifications.map((item, index) => {
+          return (
+            <View key={index.toString()}>
+              <Text style={styles.label}>
+                {item.type.replace(/_/g, ' ')}
+                <Text style={styles.labelText}>
+                  {'- ' + item.identification}
+                </Text>
               </Text>
-            </Text>
-          </View>
-        ) : null}
-        {item.bic || item.ukSortCode ? (
-          <View>
-            <Text style={styles.label}>
-              {item.bic ? 'BIC' : 'UK SORT CODE'}{' '}
-              <Text style={styles.labelText}>
-                {'- '} {item.bic ? item.bic : item.ukSortCode}
-              </Text>
-            </Text>
-          </View>
-        ) : null}
+            </View>
+          );
+        })}
       </TouchableOpacity>
     );
   };
 
   return (
-    <View style={styles.container} testID='@SelectRecipientScreen'>
+    <View style={styles.container} testID="@SelectRecipientScreen">
       <FlatList
-        testID='@FlatList'
+        testID="@FlatList"
         data={recipientData}
         renderItem={renderItem}
         contentContainerStyle={{marginBottom: 5}}

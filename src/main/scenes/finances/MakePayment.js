@@ -6,6 +6,7 @@ import {
   Image,
   TouchableOpacity,
   Platform,
+  Linking,
 } from 'react-native';
 import React, {useRef, useState} from 'react';
 import {Icon} from 'react-native-elements';
@@ -25,7 +26,7 @@ import {
 } from '../../resources/styles/colours';
 import {formatAmount} from '../../util/HelperFunctions';
 import {useTranslation} from 'react-i18next';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
@@ -42,6 +43,7 @@ import moment from 'moment';
 import {RadioButtonWithText} from 'src/model/RadioButtons.js';
 import Toast from 'react-native-toast-message';
 import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
+import {paymentAuthAction} from '../../state/finance/action-creator';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText
@@ -65,9 +67,10 @@ export default function MakePayment({route, navigation}) {
   const [showCalender, setShowCalender] = useState(false);
   const [dateTextColor, setDateTextColor] = useState(false);
   const [iconColor, setIconColor] = useState(false);
-  const [transferType, setTransferType] = useState('');
+  const [transferType, setTransferType] = useState('One Off Payment');
   const scrollViewRef = useRef();
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const dispatch = useDispatch();
   const [transferTypeList, setTransferTypeList] = useState([
     {id: 1, name: 'One Off Payment', selected: true},
     {id: 2, name: 'Standing Order', selected: false},
@@ -75,10 +78,11 @@ export default function MakePayment({route, navigation}) {
   const fromAccountData = useSelector(
     state => state.financeReducer.fromAccountData,
   );
+  const loginUserData = useSelector(state => state.authReducer.loginUserData);
+
   if (Object.keys(fromAccountInfo).length === 0) {
     fromAccountInfo = fromAccountData;
   }
-
   const onAuthorize = () => {
     if (!amount) {
       Toast.show({
@@ -105,7 +109,64 @@ export default function MakePayment({route, navigation}) {
       });
       return false;
     } else {
-      setIsModalVisible(true);
+      const appUserId =
+        loginUserData &&
+        loginUserData.mercurySection &&
+        loginUserData.mercurySection.yapilyApplicationUserUuid
+          ? loginUserData.mercurySection.yapilyApplicationUserUuid
+          : '';
+      const params = {
+        applicationUserId: appUserId,
+        institutionId: fromAccountInfo.institutionId,
+        callback: 'https://display-parameters.com/',
+        paymentRequest: {
+          payee: {
+            accountIdentifications: fromAccount.accountIdentifications,
+            name: fromAccount.recipientName,
+            address: {
+              country: 'ES',
+            },
+          },
+          reference: reference,
+          amount: {
+            amount: amount,
+            currency: 'GBP',
+          },
+          paymentIdempotencyId: '61705fd6-089d-45',
+          type: 'DOMESTIC_PAYMENT',
+          contextType: 'PERSON_TO_PERSON',
+          payer: {
+            accountIdentifications: fromAccountInfo.accountIdentifications,
+            name: fromAccountInfo.nickname,
+          },
+          paymentDateTime: moment().toDate(),
+        },
+      };
+      dispatch(
+        paymentAuthAction(params, result => {
+          console.log('result====', result);
+          if (result && result.data) {
+            // setIsModalVisible(true);
+            Linking.canOpenURL(result.data.data.authorisationUrl).then(
+              supported => {
+                if (supported) {
+                  Linking.openURL(result.data.data.authorisationUrl);
+                } else {
+                  Toast.show({
+                    type: 'customToast',
+                    text1: `Something Went wrong to open URI: ${result.data.data.authorisationUrl}`,
+                  });
+                }
+              },
+            );
+          } else {
+            Toast.show({
+              type: 'customToast',
+              text1: result ? result.message : 'something went wrong',
+            });
+          }
+        }),
+      );
     }
   };
 
@@ -115,8 +176,8 @@ export default function MakePayment({route, navigation}) {
     let updatedState = transferTypeList.map(it =>
       it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
-    setTransferTypeList(updatedState);
     setTransferType(item.name);
+    setTransferTypeList(updatedState);
     // }
   };
 
@@ -157,63 +218,57 @@ export default function MakePayment({route, navigation}) {
             <View style={{flex: 0.2, marginHorizontal: 5}}>
               <Image
                 testID="@Image"
-                source={getImageSourcePath(fromAccountInfo.title)}
+                resizeMode="contain"
+                source={{uri: fromAccountInfo.bankLogo}}
                 style={styles.mainContainer}
               />
             </View>
             <View style={{flex: 0.8}} testID="@MakePayment">
-              <Text style={styles.label}>{fromAccountInfo.title}</Text>
+              <Text style={styles.label}>{fromAccountInfo.bankName}</Text>
               <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
-                {fromAccountInfo.subTitle}
+                {`${fromAccountInfo.accountType} ACCOUNT`}
               </Text>
               <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
-                {fromAccountInfo.amount
-                  ? formatAmount(fromAccountInfo.amount)
+                {fromAccountInfo.balance
+                  ? `${formatAmount(fromAccountInfo.balance)} €`
                   : 0 + '€'}
               </Text>
             </View>
           </View>
 
           <View style={{marginHorizontal: 15}}>
-            <Text style={styles.label}>
-              {'IBAN'}{' '}
-              <Text style={styles.labelText}>
-                {'- ' + fromAccountInfo.iban}
-              </Text>
-            </Text>
-            <Text style={styles.label}>
-              {'BIC'}{' '}
-              <Text style={styles.labelText}>{'- ' + fromAccountInfo.bic}</Text>
-            </Text>
+            {fromAccountInfo &&
+              fromAccountInfo.accountIdentifications &&
+              fromAccountInfo.accountIdentifications.map((item, index) => {
+                return (
+                  <View key={index.toString()}>
+                    <Text style={styles.label}>
+                      {item.type.replace(/_/g, ' ')}
+                      <Text style={styles.labelText}>
+                        {'- ' + item.identification}
+                      </Text>
+                    </Text>
+                  </View>
+                );
+              })}
           </View>
         </View>
 
         <View style={[styles.block, styles.space]}>
           <Text style={[styles.label, {}]}>{fromAccount.recipientName}</Text>
-          {fromAccount.iban || fromAccount.accountNumber ? (
-            <View style={{marginTop: hp('1%')}}>
-              <Text style={styles.label}>
-                {fromAccount.iban ? 'IBAN' : 'ACCOUNT NUMBER'}{' '}
-                <Text style={styles.labelText}>
-                  {'- '}{' '}
-                  {fromAccount.iban
-                    ? fromAccount.iban
-                    : fromAccount.accountNumber}
-                </Text>
-              </Text>
-            </View>
-          ) : null}
-          {fromAccount.bic || fromAccount.ukSortCode ? (
-            <View>
-              <Text style={styles.label}>
-                {fromAccount.bic ? 'BIC' : 'UK SORT CODE'}{' '}
-                <Text style={styles.labelText}>
-                  {'- '}{' '}
-                  {fromAccount.bic ? fromAccount.bic : fromAccount.ukSortCode}
-                </Text>
-              </Text>
-            </View>
-          ) : null}
+          {fromAccount.accountIdentifications &&
+            fromAccount.accountIdentifications.map((item, index) => {
+              return (
+                <View key={index.toString()}>
+                  <Text style={styles.label}>
+                    {item.type.replace(/_/g, ' ')}
+                    <Text style={styles.labelText}>
+                      {'- ' + item.identification}
+                    </Text>
+                  </Text>
+                </View>
+              );
+            })}
         </View>
 
         <View style={{alignItems: 'center'}} testID="@Input">
