@@ -237,7 +237,27 @@ export default function MakePayment({route, navigation}) {
           </View>
 
           <View style={{marginHorizontal: 15}}>
-            {fromAccountInfo.accountIdentifications.map((item, index) => {
+            {fromAccountInfo &&
+              fromAccountInfo.accountIdentifications &&
+              fromAccountInfo.accountIdentifications.map((item, index) => {
+                return (
+                  <View key={index.toString()}>
+                    <Text style={styles.label}>
+                      {item.type.replace(/_/g, ' ')}
+                      <Text style={styles.labelText}>
+                        {'- ' + item.identification}
+                      </Text>
+                    </Text>
+                  </View>
+                );
+              })}
+          </View>
+        </View>
+
+        <View style={[styles.block, styles.space]}>
+          <Text style={[styles.label, {}]}>{fromAccount.recipientName}</Text>
+          {fromAccount.accountIdentifications &&
+            fromAccount.accountIdentifications.map((item, index) => {
               return (
                 <View key={index.toString()}>
                   <Text style={styles.label}>
@@ -249,23 +269,6 @@ export default function MakePayment({route, navigation}) {
                 </View>
               );
             })}
-          </View>
-        </View>
-
-        <View style={[styles.block, styles.space]}>
-          <Text style={[styles.label, {}]}>{fromAccount.recipientName}</Text>
-          {fromAccount.accountIdentifications.map((item, index) => {
-            return (
-              <View key={index.toString()}>
-                <Text style={styles.label}>
-                  {item.type.replace(/_/g, ' ')}
-                  <Text style={styles.labelText}>
-                    {'- ' + item.identification}
-                  </Text>
-                </Text>
-              </View>
-            );
-          })}
         </View>
 
         <View style={{alignItems: 'center'}} testID="@Input">
