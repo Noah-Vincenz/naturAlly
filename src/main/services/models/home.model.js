@@ -4,9 +4,10 @@ import {
   OptionsModel,
   MyFamilyDataModel,
   NaturallyPointsModel,
+  deleteuserModel
 } from '../models.definitions/home.definition';
 
-const {POST, GET, PATCH} = axios;
+const { POST, GET, PATCH, DELETE } = axios;
 
 const getUserDetails = (params, options: OptionsModel) => {
   POST('getUserDetails', params, options);
@@ -30,9 +31,23 @@ const naturallyPointsData = (
   POST('naturallyPoints', params, options);
 };
 
+const deleteUserModule = (
+  params: deleteuserModel,
+  options: OptionsModel,
+) => {
+  DELETE('user', params, options);
+};
+
+export interface UserLoginModel {
+  email: String;
+  password: String;
+}
+
 export {
   getUserDetails,
   updateUserDetails,
   myFamilyProfileDetails,
   naturallyPointsData,
+  deleteUserModule
+
 };

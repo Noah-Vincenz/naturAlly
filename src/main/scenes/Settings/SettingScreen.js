@@ -136,6 +136,25 @@ export default function SettingScreen({ navigation }) {
         break;
     }
   };
+
+  const DeleteUser = () => {
+    let Deletedata = {
+      headers: {},
+      data: {
+        email: userData.email
+      }
+    }
+    dispatch(
+      deleteUserAction(Deletedata, () => {
+        signOut()
+      }, result => {
+        if (result) {
+          // console.log("Setting Scree", result);
+        }
+      }),
+    );
+  };
+
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <MyAppBar
