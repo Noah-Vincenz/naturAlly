@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect} from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   SafeAreaView,
   Text,
@@ -9,17 +9,17 @@ import {
   ScrollView,
   Platform,
 } from 'react-native';
-import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
+import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useTranslation} from 'react-i18next';
-import {useDispatch, useSelector} from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
 import Inputfield from '../components/Inputfield';
-import {getStyles} from './style';
-import {BLACK} from 'resources/styles/colours';
+import { getStyles } from './style';
+import { BLACK } from 'resources/styles/colours';
 // import PhoneInput from "react-native-phone-number-input";
 // import Icon from 'react-native-vector-icons/dist/FontAwesome'
-import CountryPicker, {DARK_THEME} from 'react-native-country-picker-modal';
+import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal';
 import {
   FONT_SIZE_STANDARD,
   FONT_SIZE_STANDARD_LARGE,
@@ -31,9 +31,9 @@ import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_15,
 } from 'resources/styles/typography';
-import {signUp} from '../../state/auth/action-creator';
-import {SIGN_UP_FAILURE} from '../../state/auth/types';
-import {setAsyncStorage} from '../../util/StorageHelper';
+import { signUp } from '../../state/auth/action-creator';
+import { SIGN_UP_FAILURE } from '../../state/auth/types';
+import { setAsyncStorage } from '../../util/StorageHelper';
 import {
   deletePensionData,
   deletePropertyData,
@@ -41,9 +41,9 @@ import {
   getUserProfileData,
   insertLoginUserData,
 } from '../../database/DatabaseConfig';
-import {emailRegex, phoneNoRegex} from '../../util/constants';
+import { emailRegex, phoneNoRegex } from '../../util/constants';
 
-export function Signup({navigation}) {
+export function Signup({ navigation }) {
   const [fname, setFName] = useState('');
   const [lname, setLName] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
@@ -74,7 +74,7 @@ export function Signup({navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const isSignupError = useSelector(state => state.authReducer.signupError);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const styles = getStyles(theme, themeColor, newWidth);
   const dispatch = useDispatch();
 
@@ -192,7 +192,7 @@ export function Signup({navigation}) {
       isFinanceModalVisible: false,
       isMarsModalVisible: false,
     };
-    setAsyncStorage('User_data', userData).then(_ => {});
+    setAsyncStorage('User_data', userData).then(_ => { });
     const data = {
       userId: userId,
       userFirstName: fname,
@@ -201,6 +201,7 @@ export function Signup({navigation}) {
       userPhoneNumber: phoneNo,
     };
     const logData = getUserProfileData();
+    console.log("lof data", data)
     const isIdExist = logData.map(item => item.userId).indexOf(userId);
     if (isIdExist !== -1) {
       deletePensionData(item.userId);
@@ -220,56 +221,56 @@ export function Signup({navigation}) {
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/user-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/user-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/user-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/user-active-pink.png')
-      : require('resources/img/user-active.png');
+        ? require('resources/img/user-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/user-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/user-active-pink.png')
+            : require('resources/img/user-active.png');
 
   const messageActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/message-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/message-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/message-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/message-active-pink.png')
-      : require('resources/img/message-active.png');
+        ? require('resources/img/message-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/message-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/message-active-pink.png')
+            : require('resources/img/message-active.png');
 
   const phoneActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/phone-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/phone-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/phone-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/phone-active-pink.png')
-      : require('resources/img/phone-active.png');
+        ? require('resources/img/phone-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/phone-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/phone-active-pink.png')
+            : require('resources/img/phone-active.png');
 
   const eyeActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/eye-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/eye-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/eye-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/eye-active-pink.png')
-      : require('resources/img/eye-active.png');
+        ? require('resources/img/eye-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/eye-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/eye-active-pink.png')
+            : require('resources/img/eye-active.png');
 
   const eyeInActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/eye-close-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/eye-close-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/eye-close-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/eye-close-active-pink.png')
-      : require('resources/img/eye-close-active.png');
+        ? require('resources/img/eye-close-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/eye-close-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/eye-close-active-pink.png')
+            : require('resources/img/eye-close-active.png');
 
   const countryPickerTheme = {
     ...DARK_THEME,
@@ -318,7 +319,7 @@ export function Signup({navigation}) {
         testID="@ImageBG"
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
-        style={{flex: 1}}>
+        style={{ flex: 1 }}>
         <ScrollView>
           <View style={styles.logoImageContainer}>
             {theme.mode === 'Dark' ? (
@@ -376,7 +377,65 @@ export function Signup({navigation}) {
                 autoCapitalize="none"
               />
             </View>
-            <View style={[styles.inputFieldContainer, styles.secondContainer]}>
+            <View style={{ flexDirection: "row", alignItems: "flex-end", marginTop: 8, }}>
+              <CountryPicker
+                theme={countryPickerTheme}
+                withCallingCode={true}
+                withCallingCodeButton={true}
+                withFilter={true}
+                withFlag={false}
+                withFlagButton={false}
+                countryCode={pickr.cca2}
+                containerButtonStyle={[
+                  styles.countryPickerButtonStyle,
+                  // {marginBottom:-2},
+                  phoneNo || isFocused
+                    ? styles.countrySelected
+                    : styles.countryNotSelected,
+                ]}
+                translation="eng"
+                onSelect={data => {
+                  setPickr(data);
+                }}
+              />
+              <Inputfield
+                testID="@PhoneNo"
+                isPhoneInput={true}
+                isValueLengthFour={newWidth}
+                keyboardType={'numeric'}
+                imageStyle={styles.imageStyle}
+                value={phoneNo}
+                onChangeText={val => {
+                  if (val) {
+                    setPhoneNo(val);
+                    setFormattedText(
+                      phoneNoRegex.test('+' + pickr.callingCode[0] + val),
+                    );
+                  } else {
+                    setPhoneNo('');
+                    setFormattedText(false);
+                  }
+                }}
+                style={[
+                  styles.inputStyle,
+                  Platform.OS === 'ios'
+                    ? styles.phoneInputIos
+                    : styles.phoneInputAndroid,
+                ]}
+                isFocused={val => {
+                  setIsFocused(val);
+                }}
+                labelText={t('Register.PhonePlaceholder')}
+                activeIcon={phoneActiveIcon}
+                inActiveIcon={require('resources/img/phone-inactive.png')}
+                autoCapitalize="none"
+              />
+            </View>
+
+
+            {/* <View style={[styles.inputFieldContainer2, styles.secondContainer]}
+              isFocused={true}
+            >
               <CountryPicker
                 theme={countryPickerTheme}
                 withCallingCode={true}
@@ -404,7 +463,7 @@ export function Signup({navigation}) {
                 keyboardType={'numeric'}
                 imageStyle={styles.imageStyle}
                 style={[
-                  styles.inputStyle,
+                  styles.inputStyle2,
                   Platform.OS === 'ios'
                     ? styles.phoneInputIos
                     : styles.phoneInputAndroid,
@@ -429,7 +488,7 @@ export function Signup({navigation}) {
                 inActiveIcon={require('resources/img/phone-inactive.png')}
                 autoCapitalize="none"
               />
-            </View>
+            </View> */}
             <View style={styles.inputFieldContainer}>
               <Inputfield
                 testID="@password"
@@ -467,7 +526,7 @@ export function Signup({navigation}) {
             </View>
             <TouchableOpacity style={styles.iconBtn} onPress={handleSignUp}>
               {themeColor === theme.PRIMARY_GREEN ||
-              themeColor === theme.GREEN_MERCURY ? (
+                themeColor === theme.GREEN_MERCURY ? (
                 <Image
                   source={require('resources/img/next-btn-green-icon.png')}
                   style={styles.imageIcon}
@@ -501,7 +560,7 @@ export function Signup({navigation}) {
             onPress={() => navigation.navigate('Sign In')}>
             <Text style={styles.bottomLinkText} testID="@ChildBTN">
               {t('Register.BottomLink')}{' '}
-              <Text style={{color: themeColor}} testID="@ChildBTN2">
+              <Text style={{ color: themeColor }} testID="@ChildBTN2">
                 {t('Register.BottomActiveLink')}
               </Text>
             </Text>

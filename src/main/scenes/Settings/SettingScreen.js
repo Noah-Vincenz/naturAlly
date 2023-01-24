@@ -6,6 +6,8 @@ import {
   SafeAreaView,
   TouchableOpacity,
   Image,
+  Pressable,
+  Alert
 } from 'react-native';
 import React, { useEffect, useState, useContext } from 'react';
 import { styles } from '../components/Inputfield/style';
@@ -42,6 +44,9 @@ import { DarkTheme, LightTheme } from '../../util/theme/Themes';
 import '../../../main/util/i18n.config';
 import { deleteUserAction } from '../../state/home/action-creator';
 import { MyContext } from '../../util/Context'
+import Modal from 'react-native-modalbox';
+
+
 
 
 export default function SettingScreen({ navigation }) {
@@ -118,7 +123,6 @@ export default function SettingScreen({ navigation }) {
         break;
     }
   };
-
   const DeleteUser = () => {
     let Deletedata = {
       headers: {},
@@ -136,6 +140,18 @@ export default function SettingScreen({ navigation }) {
       }),
     );
   };
+
+  const DeleteAlert = () =>
+    Alert.alert('Delete account confirmation', 'Are you sure ? Deleting the account will erase all your data.', [
+      {
+        text: 'Cancel',
+        onPress: () => console.log('Cancel Pressed'),
+        style: 'cancel',
+      },
+      { text: 'Yes', onPress: () => { DeleteUser() } },
+    ]);
+
+
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
@@ -287,7 +303,7 @@ export default function SettingScreen({ navigation }) {
           <View style={styles.rowContainer}>
             <Text style={styles.label}>{t('SettingScreen.Delete Account')}</Text>
             <TouchableOpacity style={styles.rightContainer}
-              onPress={() => { DeleteUser() }}
+              onPress={() => { DeleteAlert() }}
             >
               <Icon
                 name="keyboard-arrow-right"
@@ -361,12 +377,58 @@ export default function SettingScreen({ navigation }) {
   );
 }
 
+
+// const DeleteModal = ({
+//   modalText,
+//   modalAlertEnabled,
+//   setModalAlertEnabled,
+// }) => {
+//   const theme = useSelector(state => state.ThemeReducer.theme);
+//   const styles = getStyles(theme);
+//   const { t } = useTranslation();
+
+//   return (
+//     <Modal
+//       style={styles.bottomModal}
+//       position={'bottom'}
+//       entry={'bottom'}
+//       isOpen={modalAlertEnabled}
+//       coverScreen
+//       isDisabled={!modalAlertEnabled}
+//       onClosed={() => setModalAlertEnabled(false)}>
+//       <Text style={styles.singleButtonModalText}></Text>
+//       <View style={styles.modalButtonsView}>
+//         <TouchableOpacity
+//           style={styles.modalButtonLeft}
+//           onPress={() => {
+//             setModalAlertEnabled(false);
+//           }}>
+//           <Text style={[styles.modalButtonText, styles.uppercase]}>
+//             {t('Goals.GoalScreen.no')}
+//           </Text>
+//         </TouchableOpacity>
+//         <TouchableOpacity
+//           testID='@Button'
+//           style={styles.modalButtonRight}
+//           onPress={() => {
+//             setModalAlertEnabled(false);
+//           }}>
+//           <Text style={[styles.modalButtonText, styles.uppercase]}>
+//             {t('ok')}
+//           </Text>
+//         </TouchableOpacity>
+//       </View>
+//     </Modal>
+//   );
+// };
+
 const getStyles = theme =>
   StyleSheet.create({
     container: {
       flex: 1,
       alignItems: 'center',
     },
+
     scrollContainer: {
       paddingBottom: hp('2%'),
     },
@@ -445,3 +507,6 @@ const getStyles = theme =>
       borderWidth: 0,
     },
   });
+
+
+

@@ -1,5 +1,5 @@
-import React, {useState, useEffect, useReducer} from 'react';
-import {useDispatch, useSelector} from 'react-redux';
+import React, { useState, useEffect, useReducer } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   SafeAreaView,
   Text,
@@ -8,12 +8,12 @@ import {
   ImageBackground,
   StyleSheet,
 } from 'react-native';
-import {getStyles} from './style';
+import { getStyles } from './style';
 // import { reducer, initialState } from "../../reducer";
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {restoreUsertoken} from '../../state/auth/action-creator';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { restoreUsertoken } from '../../state/auth/action-creator';
 
-export const Splash = ({navigation}) => {
+export const Splash = ({ navigation }) => {
   // const [state, dispatch] = useReducer(reducer, initialState);
   const dispatch = useDispatch();
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -26,14 +26,14 @@ export const Splash = ({navigation}) => {
           dispatch(restoreUsertoken(userTokenFromStorage));
           setTimeout(() => {
             if (userTokenFromStorage.profileCompleted == false) {
-              navigation.navigate('RootNavigator', {screen: 'LandingNavStack'});
+              navigation.navigate('RootNavigator', { screen: 'LandingNavStack' });
             } else {
-              navigation.navigate('RootNavigator', {screen: 'Main Tabs'});
+              navigation.navigate('RootNavigator', { screen: 'Main Tabs' });
             }
           }, 4000);
         } else {
           setTimeout(() => {
-            navigation.navigate('RootNavigator', {screen: 'LandingNavStack'});
+            navigation.navigate('RootNavigator', { screen: 'LandingNavStack' });
           }, 4000);
         }
       });
@@ -47,7 +47,7 @@ export const Splash = ({navigation}) => {
         testID='@ImageBG'
         source={require('resources/img/splash-background.png')}
         resizeMode="cover"
-        style={{flex: 1}}>
+        style={{ flex: 1 }}>
         <View style={styles.imageContainer}>
           {theme.mode === 'Dark' ? (
             <Image

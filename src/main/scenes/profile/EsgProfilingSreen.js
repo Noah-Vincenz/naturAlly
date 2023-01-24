@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback, useReducer} from 'react';
+import React, { useState, useEffect, useCallback, useReducer } from 'react';
 import {
   StyleSheet,
   Text,
@@ -27,8 +27,8 @@ import {
   GREY_EXTRA_DARK,
   WHITE_DARK,
 } from '../../resources/styles/colours';
-import {RadioButtonWithText, TableRadioButton} from '../../model/RadioButtons';
-import {Table, Row, Rows} from 'react-native-table-component';
+import { RadioButtonWithText, TableRadioButton } from '../../model/RadioButtons';
+import { Table, Row, Rows } from 'react-native-table-component';
 import {
   weightingsDict,
   questionFourOptions,
@@ -36,11 +36,11 @@ import {
   questionThreeOptions,
   questionTwoOptions,
 } from './util/EsgProfilingQuestionsData';
-import {setAsyncStorage} from '../../util/StorageHelper';
-import {useTranslation} from 'react-i18next';
-import {useSelector, useDispatch} from 'react-redux';
+import { setAsyncStorage } from '../../util/StorageHelper';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
 
-export function EsgProfilingScreen({navigation}) {
+export function EsgProfilingScreen({ navigation }) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
   const [questionOneOptionsList, setQuestionOneOptionsList] =
     useState(questionOneOptions);
@@ -55,7 +55,7 @@ export function EsgProfilingScreen({navigation}) {
     useState(questionFourOptions);
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [overallPoints, setOverallPoints] = useState(0);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -96,9 +96,9 @@ export function EsgProfilingScreen({navigation}) {
     if (questionTwoPoints != null && questionFourPoints != null) {
       setOverallPoints(
         questionOnePoints +
-          questionTwoPoints +
-          questionThreePoints +
-          questionFourPoints,
+        questionTwoPoints +
+        questionThreePoints +
+        questionFourPoints,
       );
     }
   }, [
@@ -221,7 +221,7 @@ const onMultiSelectionRadioBtnClick = (
 
 const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
   let updatedState = list.map(it =>
-    it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
   );
   setList(updatedState);
   setPoints(item.points);

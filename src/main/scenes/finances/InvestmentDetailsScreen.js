@@ -7,14 +7,14 @@ import {
 } from 'react-native-chart-kit';
 import { Dimensions } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-import {getRandomNumber} from '../../util/RandomGenerator';
+import { getRandomNumber } from '../../util/RandomGenerator';
 
 const screenWidth = Dimensions.get('window').width;
 
 // TODO: add date time picker to pick time window of value development
 
 export function InvestmentDetailsScreen({ route, navigation }) {
-  const {investment} = route.params;
+  const { investment } = route.params;
 
   const chartConfig = {
     // backgroundColor: "#e26a00",
@@ -43,7 +43,7 @@ export function InvestmentDetailsScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={{paddingTop: '2%', paddingBottom: '5%'}} style={styles.scrollView}>
+      <ScrollView contentContainerStyle={{ paddingTop: '2%', paddingBottom: '5%' }} style={styles.scrollView} >
         <Text style={styles.titleText}>{trimName(investment.name)}</Text>
         <LineChart
           data={{
@@ -95,7 +95,7 @@ export function InvestmentDetailsScreen({ route, navigation }) {
 };
 
 function trimName(initialString) {
-  if(initialString.length > 12) {
+  if (initialString.length > 12) {
     const newStr = initialString.substring(0, 12);
     if (newStr[11] == " ") return newStr.trim();
     else return newStr + ".";
@@ -105,22 +105,22 @@ function trimName(initialString) {
 }
 
 const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      alignItems: 'flex-start',
-    },
-    scrollView: {
-      paddingHorizontal: '2%',
-    },
-    titleText: {
-      alignSelf: 'center',
-      marginBottom: '2%'
-    },
-    subHeader: {
-      marginTop: '3%'
-    },
-    fieldText: {
-      color: GREY_MEDIUM,
-      fontSize: FONT_SIZE_SMALL
-    },
+  container: {
+    flex: 1,
+    alignItems: 'flex-start',
+  },
+  scrollView: {
+    paddingHorizontal: '2%',
+  },
+  titleText: {
+    alignSelf: 'center',
+    marginBottom: '2%'
+  },
+  subHeader: {
+    marginTop: '3%'
+  },
+  fieldText: {
+    color: GREY_MEDIUM,
+    fontSize: FONT_SIZE_SMALL
+  },
 });

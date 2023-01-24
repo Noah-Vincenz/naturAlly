@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
@@ -15,8 +15,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {MyAppBar} from '../../components/MyAppBar';
+import { useSelector } from 'react-redux';
+import { MyAppBar } from '../../components/MyAppBar';
 import {
   FONT_SIZE_26,
   FONT_SIZE_SMALL,
@@ -24,21 +24,21 @@ import {
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
-import {RED_MARS_DARK} from '../../resources/styles/colours';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
+import { RED_MARS_DARK } from '../../resources/styles/colours';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import { SingleButtonAlertModalOKLarge } from '../../util/AlertModal';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 
-export function FinanceLoadingScreen({navigation}) {
+export function FinanceLoadingScreen({ navigation }) {
   const [isLoading, setLoading] = useState(false);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const [isModalVisible, setIsModalVisible] = useState(true);
 
   useEffect(() => {
-    let isVisible = {isGoalModalShown: true};
+    let isVisible = { isGoalModalShown: true };
     getAsyncStorage('User_data').then(data => {
       if (data && data.isFinanceModalVisible) {
         setIsModalVisible(false);
@@ -108,7 +108,7 @@ export function FinanceLoadingScreen({navigation}) {
                   <Text
                     style={[
                       styles.investmentButtonTextStyle,
-                      {color: theme.PRIMARY_TEXT_COLOR},
+                      { color: theme.PRIMARY_TEXT_COLOR },
                     ]}>
                     {t('ImpactScreen.getStarted')}
                   </Text>
@@ -121,7 +121,7 @@ export function FinanceLoadingScreen({navigation}) {
               source={require('../../resources/img/ic-logo-1.png')}
               style={styles.loadingImageStyle}
             />
-            <View style={{marginTop: hp('1%')}}>
+            <View style={{ marginTop: hp('1%') }}>
               <Text style={styles.marsLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
@@ -158,6 +158,7 @@ const getStyles = theme =>
     loadingContainer: {
       position: 'absolute',
       top: Platform.OS === 'android' ? hp(' %') : hp('65%'),
+      top: Platform.OS === 'ios' ? hp('65%') : hp('73%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
@@ -238,8 +239,8 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    underLine: {textDecorationLine: 'underline', fontSize: 13},
-    marginTop2: {marginTop: hp('2%')},
-    marginTop1: {marginTop: hp('1%')},
-    marginLeft2: {marginLeft: '2%'},
+    underLine: { textDecorationLine: 'underline', fontSize: 13 },
+    marginTop2: { marginTop: hp('2%') },
+    marginTop1: { marginTop: hp('1%') },
+    marginLeft2: { marginLeft: '2%' },
   });

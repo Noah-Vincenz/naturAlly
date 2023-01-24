@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Dimensions,
@@ -18,8 +18,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {MyAppBar} from '../../components/MyAppBar';
+import { useSelector } from 'react-redux';
+import { MyAppBar } from '../../components/MyAppBar';
 import {
   BALTIC_SEA,
   EBONY,
@@ -30,11 +30,11 @@ import {
   FONT_SIZE_SMALL_12,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import {getAsyncStorage} from '../../util/StorageHelper';
-import {getSymbolUrl} from './util/CalculationUtil';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { getAsyncStorage } from '../../util/StorageHelper';
+import { getSymbolUrl } from './util/CalculationUtil';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 
-export function ProfileScreen({navigation}) {
+export function ProfileScreen({ navigation }) {
   // const { investorProfile } = route.params;
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
@@ -56,32 +56,32 @@ export function ProfileScreen({navigation}) {
   const [riskProfileScore, setRiskProfileScore] = useState('-');
   const [esgProfileScore, setEsgProfileScore] = useState('-');
   const [isLoading, setLoading] = useState(false);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const [friendsList, setFriendsList] = useState([
     {
       id: 1,
       userName: 'Gregory Lewis',
-      counter: {sustainability: 2, risk: 5},
+      counter: { sustainability: 2, risk: 5 },
       avtartUrl: 'https://randomuser.me/api/portraits/men/99.jpg',
     },
     {
       id: 6,
       userName: 'Sue Nelson',
-      counter: {sustainability: 1, risk: 7},
+      counter: { sustainability: 1, risk: 7 },
       avtartUrl: 'https://randomuser.me/api/portraits/women/0.jpg',
     },
     {
       id: 2,
       userName: 'Dylan Long',
-      counter: {sustainability: 2, risk: 3},
+      counter: { sustainability: 2, risk: 3 },
       avtartUrl: 'https://randomuser.me/api/portraits/men/91.jpg',
     },
     {
       id: 3,
       userName: 'Veronica Jennings',
-      counter: {sustainability: 1, risk: 2},
+      counter: { sustainability: 1, risk: 2 },
       avtartUrl: 'https://randomuser.me/api/portraits/men/56.jpg',
     },
   ]);
@@ -89,14 +89,16 @@ export function ProfileScreen({navigation}) {
   useEffect(() => {
     getAsyncStorage('riskProfilingScore').then(riskScore => {
       if (riskScore === null || riskScore === 'null') {
-        setRiskProfileScore('-');
+        setRiskProfileScore('0');
       } else {
+
         setRiskProfileScore(`${riskScore}`);
+
       }
     });
     AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
       if (esgScore === null || esgScore === 'null') {
-        setEsgProfileScore('-');
+        setEsgProfileScore('0');
       } else {
         setEsgProfileScore(`${esgScore}`);
       }
@@ -140,7 +142,7 @@ export function ProfileScreen({navigation}) {
       }
       getAsyncStorage('srriProfile').then(srriProfileFromStorage => {
         setSrriProfile(srriProfileFromStorage);
-        setLoading(true);
+        // setLoading(true);
         if (srriProfileFromStorage === 0) {
           setSrriZeroColourTone(1);
           setSrriOneColourTone(2);
@@ -198,6 +200,7 @@ export function ProfileScreen({navigation}) {
           setSrriFiveColourTone(2);
           setSrriSixColourTone(1);
         }
+        // setLoading(false);
         getAsyncStorage('esgProfile').then(esgProfileFromStorage => {
           setEsgProfile(esgProfileFromStorage);
           setSymbol(
@@ -216,10 +219,10 @@ export function ProfileScreen({navigation}) {
 
   // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
-    <SafeAreaView style={{flex: 1}} testID="@ProfileScreen">
+    <SafeAreaView style={{ flex: 1 }} testID="@ProfileScreen">
       <View style={styles.container} testID="@Profile">
         <MyAppBar
-          imageLeftStyle={{marginLeft: wp('2%')}}
+          imageLeftStyle={{ marginLeft: wp('2%') }}
           titleName={'Profile'}
           leftImage={require('../../resources/img/ic-logo-1.png')}
           onLeftImagePress={() => navigation.openDrawer()}
@@ -253,9 +256,9 @@ export function ProfileScreen({navigation}) {
                   <View
                     style={[
                       styles.secondViewStyle,
-                      {backgroundColor: theme.PRIMARY_BORDER_COLOR},
+                      { backgroundColor: theme.PRIMARY_BORDER_COLOR },
                     ]}>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Text style={styles.whiteTextStyle}>
                         {t('Profile.Risk.header')}
                       </Text>
@@ -263,7 +266,7 @@ export function ProfileScreen({navigation}) {
                         testID="@LinearBG"
                         style={[
                           styles.roundDotViewStyle,
-                          {marginLeft: wp('1%')},
+                          { marginLeft: wp('1%') },
                         ]}>
                         <LinearGradient
                           style={styles.linearGradientContainer}
@@ -275,6 +278,9 @@ export function ProfileScreen({navigation}) {
                               {
                                 position: 'absolute',
                                 alignSelf: 'center',
+
+                                top: 2,
+                                left: 8.5
                               },
                             ]}>
                             {riskProfileScore}
@@ -282,14 +288,14 @@ export function ProfileScreen({navigation}) {
                         </LinearGradient>
                       </View>
                     </View>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Text style={styles.whiteTextStyle}>
                         {t('Profile.sustainabilityProfile')}
                       </Text>
                       <View
                         style={[
                           styles.roundDotViewStyle,
-                          {marginLeft: wp('1%')},
+                          { marginLeft: wp('1%') },
                         ]}>
                         <LinearGradient
                           style={styles.linearGradientContainer}
@@ -301,6 +307,9 @@ export function ProfileScreen({navigation}) {
                               {
                                 position: 'absolute',
                                 alignSelf: 'center',
+                                top: 2,
+                                left: 8.5
+
                               },
                             ]}>
                             {esgProfileScore}
@@ -355,7 +364,7 @@ export function ProfileScreen({navigation}) {
                   horizontal={true}
                   showsHorizontalScrollIndicator={false}
                   data={friendsList}
-                  renderItem={({item}) => (
+                  renderItem={({ item }) => (
                     <View style={styles.flatListContainer}>
                       <View style={styles.itemViewStyle}>
                         <LinearGradient
@@ -628,16 +637,23 @@ const getStyles = theme =>
       marginLeft: wp('3%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    linearGradientContainer: {padding: wp('3%'), alignItems: 'center'},
+    linearGradientContainer: { padding: wp('3%'), alignItems: 'center' },
     secondViewContainer: {
       paddingVertical: hp('1%'),
     },
     friendListContainer: {
       flexDirection: 'column',
       marginTop: hp('0.5%'),
+
+
+      // alignItems: 'center',
+      // padding: wp('3.5%'),
+      // marginVertical: hp('1.5%'),
+
     },
     flatListStyle: {
       marginHorizontal: wp('2%'),
+      paddingRight: '7%'
     },
     flatListContainer: {
       width: wp('25%'),

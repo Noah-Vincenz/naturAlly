@@ -9,9 +9,9 @@ import {
   Modal,
   StatusBar,
 } from 'react-native';
-import {FONT_WEIGHT_BOLD, FONT_SIZE_HEADING} from 'resources/styles/typography';
-import {WHITE, SECONDARY} from 'resources/styles/colours';
-import {MyContext} from '../util/Context';
+import { FONT_WEIGHT_BOLD, FONT_SIZE_HEADING } from 'resources/styles/typography';
+import { WHITE, SECONDARY } from 'resources/styles/colours';
+import { MyContext } from '../util/Context';
 import {
   BLACK,
   DARK_BACKGROUND_1,
@@ -40,22 +40,22 @@ import {
   FONT_SIZE_SMALL,
   FONT_WEIGHT_REGULAR,
 } from 'resources/styles/typography';
-import {FONT_SIZE_STANDARD_SMALL} from '../resources/styles/typography';
-import {useTranslation} from 'react-i18next';
+import { FONT_SIZE_STANDARD_SMALL } from '../resources/styles/typography';
+import { useTranslation } from 'react-i18next';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
-import {useSelector, useDispatch} from 'react-redux';
-import {switchTheme} from '../state/theme/action-creator';
-import {LightTheme, DarkTheme} from '../util/theme/Themes';
+import { useSelector, useDispatch } from 'react-redux';
+import { switchTheme } from '../state/theme/action-creator';
+import { LightTheme, DarkTheme } from '../util/theme/Themes';
 
-export function SignInScreen({navigation}) {
+export function SignInScreen({ navigation }) {
   const [username, setUsername] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [passwordVisibility, setPasswordVisibility] = React.useState(true);
-  const {signIn, signUp, signInGoogle} = React.useContext(MyContext);
+  const { signIn, signUp, signInGoogle } = React.useContext(MyContext);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const dispatchTheme = useDispatch();
 
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const styles = getStyles(theme);
 
   return (
@@ -153,7 +153,7 @@ export function SignInScreen({navigation}) {
                 : [styles.signInButton, styles.buttonDisabled]
             }
             disabled={username == '' || password == ''}
-            onPress={() => signIn({username, password})}>
+            onPress={() => signIn({ username, password })}>
             <Text
               style={
                 username != '' && password != ''
@@ -170,7 +170,7 @@ export function SignInScreen({navigation}) {
                 : [styles.signUpButton, styles.buttonDisabled]
             }
             disabled={username == '' || password == ''}
-            onPress={() => signUp({username, password})}>
+            onPress={() => signUp({ username, password })}>
             <Text
               style={
                 username != '' && password != ''
@@ -181,7 +181,7 @@ export function SignInScreen({navigation}) {
             </Text>
           </TouchableOpacity>
         </View>
-        <View style={{flexDirection: 'row', paddingHorizontal: 30}}>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 30 }}>
           <View style={styles.lineView} />
           <Text style={styles.lineText}>Or</Text>
           <View style={styles.lineView} />

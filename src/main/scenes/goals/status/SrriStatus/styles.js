@@ -1,10 +1,10 @@
-import {StyleSheet, Dimensions, Platform} from 'react-native';
+import { StyleSheet, Dimensions, Platform } from 'react-native';
 import {
   FONT_SIZE_HEADING,
   FONT_SIZE_STANDARD_SMALL,
   FONT_SIZE_SMALL,
 } from 'resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_16,
@@ -38,13 +38,16 @@ export const getStyles = (theme, themeColor) =>
     accordion: {
       width: '100%',
       marginVertical: hp('1%'),
+
     },
+
     sectionHeader: {
       padding: '4%',
       flexDirection: 'row',
       backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
       marginVertical: hp('0.5%'),
       alignItems: 'center',
+      borderRadius: 10,
       // borderWidth: 0.5,
       // borderBottomWidth: 5,
     },
@@ -119,7 +122,7 @@ export const getStyles = (theme, themeColor) =>
       width: '100%',
       justifyContent: 'center',
     },
-    assetView: {marginVertical: hp('1%'), width: '95%', alignSelf: 'center'},
+    assetView: { marginVertical: hp('1%'), width: '95%', alignSelf: 'center' },
     textLabel: {
       color: theme.PRIMARY_TEXT_COLOR,
       opacity: 0.6,
@@ -136,7 +139,7 @@ export const getStyles = (theme, themeColor) =>
       color: theme.RED_MARS,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    rowColum: {flex: 0.5, margin: 5, marginHorizontal: 10},
+    rowColum: { flex: 0.5, margin: 5, marginHorizontal: 10 },
     assetValueTextInputView: {
       flex: 1,
       backgroundColor: theme.TERTIARY_TEXT_COLOR,

@@ -1,5 +1,5 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   FlatList,
   SafeAreaView,
@@ -16,12 +16,12 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import {
   getAllProfileAnswer,
   insertProfileAnswer,
 } from '../../database/DatabaseConfig';
-import {RadioButtonWithTextNew} from '../../model/RadioButtons';
+import { RadioButtonWithTextNew } from '../../model/RadioButtons';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_12,
@@ -34,9 +34,9 @@ import {
   questionThreeOptions,
   questionTwoOptions,
 } from './util/CompletProfileQuestionsData';
-import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
-import {MyAppBar} from '../../components/MyAppBar';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { WHITE, STEPPER_GRAY } from 'resources/styles/colours';
+import { MyAppBar } from '../../components/MyAppBar';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 
 //create your forceUpdate hook
 function useForceUpdate() {
@@ -45,7 +45,7 @@ function useForceUpdate() {
 }
 
 // create a component
-export function CompleteProfileQueAnsScreen({route, navigation}) {
+export function CompleteProfileQueAnsScreen({ route, navigation }) {
   const [questionOnePoints, setQuestionOnePoints] = useState(null);
   const [questionOneOptionsList, setQuestionOneOptionsList] =
     useState(questionOneOptions);
@@ -63,7 +63,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     useState(questionFiveOptions);
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [timeHorizonScore, setTimeHorizonScore] = useState(null);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const tableHead = [
@@ -105,7 +105,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const [allAnswers, setAllAnswers] = useState(getAllProfileAnswer());
   const forceUpdate = useForceUpdate();
 
-  const setupInsertData = ({questionId, item}) => {
+  const setupInsertData = ({ questionId, item }) => {
     const profileAnswerObject = {
       id: questionId,
       questionNumber: questionId,
@@ -182,7 +182,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
   const updateMultipleOptionsState = (list, item, index) => {
     let updatedState = list[index].map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+      it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
     );
     list[index] = updatedState;
     return list;
@@ -190,14 +190,14 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const updateOptionsState = (optionList, element) => {
     return optionList.map(it =>
       it.id === element.optionId
-        ? {...it, selected: true}
-        : {...it, selected: false},
+        ? { ...it, selected: true }
+        : { ...it, selected: false },
     );
   };
 
   const onRadioBtnClick = (item, list, setList, setPoints) => {
     let updatedState = list.map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+      it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
     );
     setList(updatedState);
     setPoints(item.points);
@@ -214,11 +214,26 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     index,
   ) => {
     let updatedState = list[index].map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+      it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
     );
     list[index] = updatedState;
     setList(list);
     setPoints(item.id);
+  };
+
+  const onMultiSelectionRadioBtnClick = (
+    item,
+    setPoints,
+    currentPoints,
+    maxPoints,
+  ) => {
+    if (item.selected) {
+      item.selected = false;
+      setPoints(currentPoints - 1);
+    } else if (currentPoints < maxPoints) {
+      item.selected = true;
+      setPoints(currentPoints + 1);
+    }
   };
 
   // updating state is done asynchronously
@@ -227,10 +242,10 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     callFetchSavedAnswers();
     setDoneDisabled(
       questionOnePoints == null ||
-        questionTwoPoints == null ||
-        questionThreePoints == null ||
-        questionFourPoints == null ||
-        questionFivePoints == null,
+      questionTwoPoints == null ||
+      questionThreePoints == null ||
+      questionFourPoints == null ||
+      questionFivePoints == null,
     );
 
     if (questionOnePoints != null && questionTwoPoints != null) {
@@ -274,7 +289,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                       let qID = `${item}${subItem}`;
                       let intQId = parseInt(qID);
                       forceUpdate();
-                      setupInsertData({questionId: intQId, item: optionItem});
+                      setupInsertData({ questionId: intQId, item: optionItem });
                     }}
                     selected={optionItem.selected}
                     key={generateKey(`radioButton${index}${subItem}`)}>
@@ -315,7 +330,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                       let qID = `${item}${subItem}`;
                       let intQId = parseInt(qID);
                       forceUpdate();
-                      setupInsertData({questionId: intQId, item: optionItem});
+                      setupInsertData({ questionId: intQId, item: optionItem });
                     }}
                     selected={optionItem.selected}
                     key={`${item}${subItem}${index}`}>
@@ -334,7 +349,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     }
   };
 
-  const renderItem = ({item}) => {
+  const renderItem = ({ item }) => {
     return (
       <ScrollView key={`${item}`}>
         <View
@@ -369,7 +384,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                   setQuestionOneOptionsList,
                   setQuestionOnePoints,
                 );
-                setupInsertData({questionId: 1, item: item});
+                setupInsertData({ questionId: 1, item: item });
               }}
               selected={item.selected}
               key={item.id}>
@@ -390,7 +405,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                   setQuestionTwoOptionsList,
                   setQuestionTwoPoints,
                 );
-                setupInsertData({questionId: 2, item: item});
+                setupInsertData({ questionId: 2, item: item });
               }}
               selected={item.selected}
               key={item.id}>
@@ -403,7 +418,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           <View key={`${index}`}>
             {index !== 0 ? <View style={styles.lineStyle} /> : <View />}
 
-            <RadioButtonWithTextNew
+            {/* <RadioButtonWithTextNew
               onPress={() => {
                 onRadioBtnClick(
                   item,
@@ -411,11 +426,30 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                   setQuestionThreeOptionsList,
                   setQuestionThreePoints,
                 );
-                setupInsertData({questionId: 3, item: item});
+
+                setupInsertData({ questionId: 3, item: item });
               }}
               selected={item.selected}
               key={item.id}>
               {t(`Profile.CompleteProfile.Question3.${item.name}`)}
+            </RadioButtonWithTextNew> */}
+
+            <RadioButtonWithTextNew
+              id={`${item.id}`}
+              onPress={() => {
+                onMultiSelectionRadioBtnClick(
+                  item,
+                  setQuestionThreePoints,
+                  questionThreePoints,
+                  5,
+                  questionThreeOptionsList,
+                  setQuestionThreeOptionsList,
+                  1,
+                );
+              }}
+              selected={item.selected}
+              key={item.id}>
+              {t(`Profile.ESG.Question1.${item.name}`)}
             </RadioButtonWithTextNew>
           </View>
         ));
@@ -477,7 +511,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
         return <View />;
     }
   };
-  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
+  const onViewableItemsChanged = useRef(({ viewableItems, changed }) => {
     if (changed && changed.length > 0) {
       setStepperCurrentIndex(changed[0].index);
     }
@@ -491,11 +525,11 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const scrollFlatListToPosition = position => {
     setStepperCurrentIndex(position);
     if (flatListRef.current) {
-      flatListRef.current.scrollToIndex({animated: true, index: position});
+      flatListRef.current.scrollToIndex({ animated: true, index: position });
     }
   };
 
-  const getStepIndicatorIconConfig = ({position, stepStatus}) => {
+  const getStepIndicatorIconConfig = ({ position, stepStatus }) => {
     const iconConfig = {
       name: 'check',
       color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE_SUN,
@@ -571,10 +605,10 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}} testID="@CompleteProfile">
+    <SafeAreaView style={{ flex: 1 }} testID="@CompleteProfile">
       <View style={styles.container} testID="@CompleteProfileHeader">
         <MyAppBar
-          imageLeftStyle={{width: wp('12%')}}
+          imageLeftStyle={{ width: wp('12%') }}
           titleName={'naturAlly'}
           leftImage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
@@ -618,7 +652,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             <View
               style={[
                 styles.nextButtonViewStyle,
-                {backgroundColor: 'translucent'},
+                { backgroundColor: 'translucent' },
               ]}
             />
           ) : (
@@ -634,10 +668,10 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             </TouchableOpacity>
           )}
           {stepperCurrentIndex === listArray.length - 1 &&
-          checkForAllAnswersGiven(stepperCurrentIndex) ? (
+            checkForAllAnswersGiven(stepperCurrentIndex) ? (
             <TouchableOpacity
               onPress={() => navigation.goBack()}
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
               <Text style={styles.nextButtonTextStyle}>
                 {t('Profile.Risk.saveBTN')}
               </Text>
@@ -647,7 +681,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
               onPress={() => {
                 scrollFlatListToPosition(stepperCurrentIndex + 1);
               }}
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
               <Text style={styles.nextButtonTextStyle}>
                 {t('Profile.Risk.nextBTN')}
               </Text>
@@ -656,7 +690,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
             <View
               style={[
                 styles.nextButtonViewStyle,
-                {marginLeft: wp('2%'), backgroundColor: 'translucent'},
+                { marginLeft: wp('2%'), backgroundColor: 'translucent' },
               ]}
             />
           )}

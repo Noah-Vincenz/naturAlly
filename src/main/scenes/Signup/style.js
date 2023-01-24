@@ -24,6 +24,13 @@ export const getStyles = (theme, themeColor, newWidth) =>
       paddingBottom: Platform.OS === "ios" ? 5 : 3,
       color: themeColor,
     },
+    inputStyle2: {
+      borderBottomWidth: 0.6,
+      borderColor: theme.PRIMARY_TEXT_COLOR,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      paddingBottom: Platform.OS === "ios" ? 5 : 3,
+      color: themeColor,
+    },
     imageLogo: {
       width: wp("25%"),
       height: wp("25%"),
@@ -90,7 +97,8 @@ export const getStyles = (theme, themeColor, newWidth) =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     countryPickerButtonStyle: {
-      top: Platform.OS === 'ios' ? wp('8.7%') : wp('5.7%'),
+      // top: Platform.OS === 'ios' ? wp('7.6%') : wp('5.7%'),
+      // top: Platform.OS === 'android' ? wp('8.7%') : wp('5.7%'),
       minWidth: wp('12%'),
       paddingHorizontal: wp('1.2%'),
       paddingBottom: Platform.OS === 'ios' ? 3 : 5
@@ -105,6 +113,8 @@ export const getStyles = (theme, themeColor, newWidth) =>
     },
     secondContainer: {
       flexDirection: 'row',
+      alignItems: "flex-start",
+
     },
     phoneInputIos: {
       width: newWidth ? wp('76.9') : wp('78%'),
@@ -116,5 +126,19 @@ export const getStyles = (theme, themeColor, newWidth) =>
     },
     imageStyle: {
       left: wp('71%')
-    }
+    },
+
+
+
+
+
+    inputFieldContainer2: {
+      marginTop: hp("1%"),
+      paddingTop: 20,
+      borderBottomWidth: 6,
+      borderColor: theme.PRIMARY_TEXT_COLOR,
+    },
+
+
+
   });

@@ -1,7 +1,7 @@
 //import liraries
 import Clipboard from '@react-native-clipboard/clipboard';
-import React, {useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Image,
   SafeAreaView,
@@ -15,21 +15,21 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {BottomSheet} from '../../components/BottomSheet';
-import {MyAppBar} from '../../components/MyAppBar';
-import {EBONY_CLAY, GRAY_5, SWAMP} from '../../resources/styles/colours';
+import { useSelector } from 'react-redux';
+import { BottomSheet } from '../../components/BottomSheet';
+import { MyAppBar } from '../../components/MyAppBar';
+import { EBONY_CLAY, GRAY_5, SWAMP } from '../../resources/styles/colours';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 
 // create a component
-export function OptimiseProfileScreen({route, navigation}) {
+export function OptimiseProfileScreen({ route, navigation }) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [isShareModalVisible, setShareModalVisible] = useState(false);
   const [socialText, setSocialText] = useState(0);
   let [shareUrl, setShareURL] = useState(
@@ -37,12 +37,12 @@ export function OptimiseProfileScreen({route, navigation}) {
   );
 
   return (
-    <SafeAreaView style={{flex: 1}} testID="@OptimizeProfile">
+    <SafeAreaView style={{ flex: 1 }} testID="@OptimizeProfile">
       <View style={styles.container} testID="@Optimize">
         <MyAppBar
-          imageLeftStyle={{width: wp('12%')}}
+          imageLeftStyle={{ width: wp('12%') }}
           titleName={'naturAlly'}
-          leftIßmage={require('../../resources/img/ic-back.png')}
+          leftImage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
@@ -140,7 +140,7 @@ export function OptimiseProfileScreen({route, navigation}) {
                 />
               </TouchableOpacity>
             </View>
-            <Text style={[styles.shareTextStyle, {marginVertical: hp('1%')}]}>
+            <Text style={[styles.shareTextStyle, { marginVertical: hp('1%') }]}>
               {t('Profile.OptimiseProfile.recommendText')}
             </Text>
             <View style={styles.copyLinkContainer}>

@@ -6,14 +6,14 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
-import React, {useState} from 'react';
-import {useSelector} from 'react-redux';
-import {useTranslation} from 'react-i18next';
+import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_16,
 } from '../../resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -28,15 +28,15 @@ import {
   RED_ERROR,
 } from '../../resources/styles/colours';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {LineChart} from 'react-native-chart-kit';
-import {getRandomNumber} from '../../util/RandomGenerator';
+import { LineChart } from 'react-native-chart-kit';
+import { getRandomNumber } from '../../util/RandomGenerator';
 
 const screenWidth = Dimensions.get('window').width;
-export default function InvestmentDetails({route}) {
+export default function InvestmentDetails({ route }) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {t} = useTranslation();
-  const {assetInvestmentData} = route.params;
+  const { t } = useTranslation();
+  const { assetInvestmentData } = route.params;
 
   const performanceData = [
     {
@@ -85,37 +85,37 @@ export default function InvestmentDetails({route}) {
   };
 
   const labelChartData = [
-    {rangeTime: '1H', isSelected: true},
-    {rangeTime: '1D', isSelected: false},
-    {rangeTime: '1W', isSelected: false},
-    {rangeTime: '1M', isSelected: false},
-    {rangeTime: '1Y', isSelected: false},
-    {rangeTime: 'All', isSelected: false},
+    { rangeTime: '1H', isSelected: true },
+    { rangeTime: '1D', isSelected: false },
+    { rangeTime: '1W', isSelected: false },
+    { rangeTime: '1M', isSelected: false },
+    { rangeTime: '1Y', isSelected: false },
+    { rangeTime: 'All', isSelected: false },
   ];
 
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   return (
-    <ScrollView style={{flexGrow: 1}} testID='@InvestmentDetailScreen'>
+    <ScrollView style={{ flexGrow: 1 }} testID='@InvestmentDetailScreen' >
       <View style={[styles.block, styles.alignment]}>
-        <View style={{flexDirection: 'row', flex: 1}}>
-          <View style={{flex: 0.25, alignItems: 'center'}}>
+        <View style={{ flexDirection: 'row', flex: 1 }}>
+          <View style={{ flex: 0.25, alignItems: 'center' }}>
             <View style={styles.round}>
-              <Text style={[styles.label, {fontSize: 12}]}>
+              <Text style={[styles.label, { fontSize: 12 }]}>
                 {assetInvestmentData.shortName}
               </Text>
             </View>
           </View>
-          <View style={{flex: 0.55}}>
-            <Text style={[styles.label, {marginTop: 4}]}>
+          <View style={{ flex: 0.55 }}>
+            <Text style={[styles.label, { marginTop: 4 }]}>
               {assetInvestmentData.longName}
             </Text>
-            <Text style={[styles.labelText, {marginTop: 10}]}>
+            <Text style={[styles.labelText, { marginTop: 10 }]}>
               {assetInvestmentData.value1}
             </Text>
             <Text style={styles.labelText}>{assetInvestmentData.value2}</Text>
           </View>
-          <View style={{flex: 0.2, alignItems: 'center', flexDirection: 'row'}}>
+          <View style={{ flex: 0.2, alignItems: 'center', flexDirection: 'row' }}>
             <Text
               style={[
                 styles.label,
@@ -141,7 +141,7 @@ export default function InvestmentDetails({route}) {
         </View>
       </View>
 
-      <View style={{marginHorizontal: wp('3%')}} testID='@LineChart'>
+      <View style={{ marginHorizontal: wp('3%') }} testID='@LineChart'>
         <LineChart
           data={chartData}
           transparent
@@ -158,7 +158,7 @@ export default function InvestmentDetails({route}) {
             marginVertical: 8,
           }}
         />
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           {labelChartData.map((item, index) => (
             <TouchableOpacity
               key={index}
@@ -171,7 +171,7 @@ export default function InvestmentDetails({route}) {
                 style={[
                   styles.labelText,
                   selectedIndex === index
-                    ? {color: theme.PRIMARY_BACKGROUND_COLOR}
+                    ? { color: theme.PRIMARY_BACKGROUND_COLOR }
                     : null,
                 ]}>
                 {item.rangeTime}
@@ -188,18 +188,18 @@ export default function InvestmentDetails({route}) {
             <View key={index}>
               <View style={styles.rowContainer}>
                 <Text style={styles.smallLabel}>{item.label}</Text>
-                <View style={{flexDirection: 'row'}}>
+                <View style={{ flexDirection: 'row' }}>
                   <Text
                     style={[
                       styles.smallLabel,
-                      {color: item.isProfit ? GREEN_SUCCESS : RED_ERROR},
+                      { color: item.isProfit ? GREEN_SUCCESS : RED_ERROR },
                     ]}>
                     {item.value}
                   </Text>
                   <Text
                     style={[
                       styles.smallLabel,
-                      {color: item.isProfit ? GREEN_SUCCESS : RED_ERROR},
+                      { color: item.isProfit ? GREEN_SUCCESS : RED_ERROR },
                     ]}>
                     {item.isProfit ? (
                       <Icon
@@ -218,18 +218,18 @@ export default function InvestmentDetails({route}) {
                 </View>
               </View>
               {!lastElement && (
-                <View style={{borderBottomWidth: 1, borderColor: GRAY_BLACK}} />
+                <View style={{ borderBottomWidth: 1, borderColor: GRAY_BLACK }} />
               )}
             </View>
           );
         })}
 
-        <Text style={[styles.label, {marginTop: hp('1%')}]}>Market stats</Text>
+        <Text style={[styles.label, { marginTop: hp('1%') }]}>Market stats</Text>
         <View style={styles.rowContainer}>
           <Text style={styles.smallLabel}>{'Market cap'}</Text>
           <Text style={[styles.smallLabel]}>{'459 billion €'}</Text>
         </View>
-        <View style={{borderBottomWidth: 1, borderColor: GRAY_BLACK}} testID='@BottomView'/>
+        <View style={{ borderBottomWidth: 1, borderColor: GRAY_BLACK }} testID='@BottomView' />
         <View style={styles.rowContainer}>
           <Text style={styles.smallLabel}>{'Volume'}</Text>
           <Text style={[styles.smallLabel]}>{'24 billion €'}</Text>
@@ -301,5 +301,5 @@ const getStyles = theme =>
       width: 24,
       borderRadius: 12,
     },
-    center: {justifyContent: 'center', alignItems: 'center'},
+    center: { justifyContent: 'center', alignItems: 'center' },
   });

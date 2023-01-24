@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   StyleSheet,
@@ -20,7 +20,7 @@ import {
   FONT_SIZE_SMALL,
 } from 'resources/styles/typography';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {getAsyncStorage} from 'src/util/StorageHelper';
+import { getAsyncStorage } from 'src/util/StorageHelper';
 import {
   base_url,
   joinPath,
@@ -39,13 +39,13 @@ import {
   GREEN_SACRAMENTO,
   GREY_EXTRA_LIGHT,
 } from 'resources/styles/colours';
-import {StackActions} from '@react-navigation/native';
-import {getLogoSourcePath} from 'src/util/AccountUtils';
-import {RadioButtonWithText} from 'src/model/RadioButtons.js';
+import { StackActions } from '@react-navigation/native';
+import { getLogoSourcePath } from 'src/util/AccountUtils';
+import { RadioButtonWithText } from 'src/model/RadioButtons.js';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Moment from 'moment';
-import {GREY_EXTRA_DARK, WHITE_DARK} from '../../resources/styles/colours';
+import { GREY_EXTRA_DARK, WHITE_DARK } from '../../resources/styles/colours';
 
 // var PickerItem = Picker.Item;
 
@@ -68,18 +68,18 @@ const useInitialURL = () => {
     };
     getUrlAsync();
   });
-  return {url, processing};
+  return { url, processing };
 };
 
-export function TransferScreen({route, navigation}) {
-  const {url: initialUrl, processing} = useInitialURL();
-  const {accountsList, fromAccount, url, toAccount} = route.params;
+export function TransferScreen({ route, navigation }) {
+  const { url: initialUrl, processing } = useInitialURL();
+  const { accountsList, fromAccount, url, toAccount } = route.params;
   const [amount, setAmount] = useState('');
   const [reference, setReference] = useState('');
   const [transferType, setTransferType] = useState('');
   const [transferTypeList, setTransferTypeList] = useState([
-    {id: 1, name: 'One Off Payment', selected: true},
-    {id: 2, name: 'Standing Order', selected: false},
+    { id: 1, name: 'One Off Payment', selected: true },
+    { id: 2, name: 'Standing Order', selected: false },
   ]);
   const [frequency, setFrequency] = useState(0); // default is 'Daily'
   const [frequencyList, setFrequencyList] = useState([
@@ -110,7 +110,7 @@ export function TransferScreen({route, navigation}) {
     if (item.name != 'Standing Order') {
       // disable standing orders for Banks API
       let updatedState = transferTypeList.map(it =>
-        it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+        it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
       );
       setTransferTypeList(updatedState);
       setTransferType(item.name);

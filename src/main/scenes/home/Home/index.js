@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Text,
   Image,
@@ -7,26 +7,26 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
-import {useTranslation} from 'react-i18next';
-import {useDispatch, useSelector} from 'react-redux';
-import {OpenModalTwoButton} from '../util/GoalsScreenModalAlert';
-import {getStyles} from './styles';
-import {getUserDetailAction} from '../../../state/home/action-creator';
+import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
+import { OpenModalTwoButton } from '../util/GoalsScreenModalAlert';
+import { getStyles } from './styles';
+import { getUserDetailAction } from '../../../state/home/action-creator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {getAsyncStorage, setAsyncStorage} from '../../../util/StorageHelper';
+import { getAsyncStorage, setAsyncStorage } from '../../../util/StorageHelper';
 import moment from 'moment';
 
-export const HomeScreen = ({navigation}) => {
+export const HomeScreen = ({ navigation }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const styles = getStyles(theme);
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(true);
   const dispatch = useDispatch();
 
   const supportModal = () => {
     setOpenModalAlertEnabled(false);
-    navigation.getParent()?.setOptions({tabBarStyle: {display: 'flex'}});
-    return () => navigation.getParent()?.setOptions({tabBarStyle: undefined});
+    navigation.getParent()?.setOptions({ tabBarStyle: { display: 'flex' } });
+    return () => navigation.getParent()?.setOptions({ tabBarStyle: undefined });
   };
 
   useEffect(() => {
@@ -127,8 +127,8 @@ export const HomeScreen = ({navigation}) => {
         <OpenModalTwoButton
           // buttonColor={{ backgroundColor: theme.PRIMARY_BUTTON_COLOR }}
           navigation={navigation}
-          buttonColor={{backgroundColor: theme.TERTIARY_BACKGROUND_COLOR}}
-          buttonColor1={{backgroundColor: theme.PINK}}
+          buttonColor={{ backgroundColor: theme.TERTIARY_BACKGROUND_COLOR }}
+          buttonColor1={{ backgroundColor: theme.PINK }}
           headerText={t('Sun.SunPopupHeading')}
           source={require('resources/img/unicef.png')}
           modalText={t('Sun.SunPopupContent')}

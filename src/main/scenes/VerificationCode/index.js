@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect} from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   SafeAreaView,
   Text,
@@ -9,44 +9,81 @@ import {
   ScrollView,
 } from 'react-native';
 import OtpInputs from 'react-native-otp-inputs';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import OTPInputView from '@twotalltotems/react-native-otp-input'
+
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import Toast from 'react-native-toast-message';
-import {useTranslation} from 'react-i18next';
-import {useSelector, useDispatch} from 'react-redux';
-import {getStyles} from './style';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
+import { getStyles } from './style';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import {BLACK} from 'resources/styles/colours';
-import {FONT_SIZE_STANDARD_LARGE} from 'resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import { BLACK } from 'resources/styles/colours';
+import { FONT_SIZE_STANDARD_LARGE } from 'resources/styles/typography';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import {
   resendOTP,
   restoreUsertoken,
   verifyOTP,
 } from '../../state/auth/action-creator';
 
-export function VerificationCode({navigation, route}) {
+export function VerificationCode({ navigation, route }) {
   const [otpcode, setOtpCode] = useState(route?.params?.otp);
   const [forgotPass, setForgotPass] = useState(false);
   const [code, setCode] = useState('');
   const [resendCode, setResendCode] = useState('');
   const theme = useSelector(state => state.ThemeReducer.theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
+  const [clickevnt, setclickevent] = useState(false);
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const states = useSelector(state => state.authReducer);
   const styles = getStyles(theme, themeColor);
   const dispatch = useDispatch();
 
-  const handleSubmit = () => {
+  const handleSubmit = (handlecode) => {
+    // const otpData = {
+    //   email: route.params.toEmail,
+    //   otpCode: clickevnt ? Number(handlecode) : Number(code),
+    // };
+    // console.log("jhbdccb", {
+    //   email: route.params.toEmail,
+    //   otpCode: clickevnt ? Number(handlecode) : Number(code),
+    // });
+    // console.log("good to go otp")
+    // dispatch(
+    //   verifyOTP(otpData, result => {
+    //     if (result && result.token) {
+    //       Toast.show({
+    //         type: 'customToast',
+    //         text1: 'Otp verified successfully',
+    //       });
+    //       setAsyncStorage('token', `Bearer ${result.token}`);
+    //       // navigation.navigate('Color Selection');
+    //       bootstrapAsync();
+    //     } else {
+    //       Toast.show({
+    //         type: 'customToast',
+    //         text1: 'Invalid Otp',
+    //       });
+    //     }
+    //   }),
+    // );
+  };
+
+
+  const handleOTP = (code) => {
+    console.log("k")
     const otpData = {
       email: route.params.toEmail,
       otpCode: Number(code),
     };
+    console.log("otp data", otpData)
     dispatch(
       verifyOTP(otpData, result => {
-        if (result && result.token) {
+        console.log("result++++++", result)
+        if (result.user.isVerified == true && result.token) {
           Toast.show({
             type: 'customToast',
             text1: 'Otp verified successfully',
@@ -62,7 +99,7 @@ export function VerificationCode({navigation, route}) {
         }
       }),
     );
-  };
+  }
 
   useEffect(() => {
     if (route?.params?.forgotPass == true) {
@@ -85,6 +122,8 @@ export function VerificationCode({navigation, route}) {
       }),
     );
   };
+
+
   const bootstrapAsync = async () => {
     if (forgotPass) {
       navigation.navigate('New Password');
@@ -109,7 +148,7 @@ export function VerificationCode({navigation, route}) {
         testID="@ImgBG"
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
-        style={{flex: 1}}>
+        style={{ flex: 1 }}>
         <ScrollView>
           <View style={styles.LogoImageContainer}>
             {theme.mode === 'Dark' ? (
@@ -133,20 +172,53 @@ export function VerificationCode({navigation, route}) {
             </Text>
           </View>
           <View style={styles.otpinputcontainer}>
-            <OtpInputs
+            {/* <OtpInputs
               testID="@OTPInput"
-              handleChange={code => console.log(code)}
+
+              // handleChange={code}
               numberOfInputs={4}
               inputContainerStyles={{}}
               inputStyles={styles.otpInput}
               style={styles.otpStyle}
               keyboardType={'phone-pad'}
-              onSubmitEditing={() => {
-                console.log('code');
+              // onSubmitEditing={() => {
+              //   console.log('code');
+              // }}
+              handleChange={code => {
+                if (code.length === 4) {
+                  // setCode(code);
+                  setclickevent(true)
+                  handleSubmit(code)
+                } else {
+                  setCode(code);
+                }
               }}
-              handleChange={codedata => {
-                setCode(codedata);
-              }}
+
+            /> */}
+            <OTPInputView
+              testID="@OTPInput"
+
+              style={styles.otpStyle}
+              // code={code}
+              autoFocusOnLoad
+              onCodeChanged={code}
+              codeInputFieldStyle={styles.underlineStyleBase}
+              codeInputHighlightStyle={styles.underlineStyleHighLighted}
+              editable={true}
+              keyboardType={'number-pad'}
+              pinCount={4}
+              onCodeFilled={(code => {
+
+                if (code.length === 4) {
+                  //setCode(code);
+
+                  handleOTP(code)
+                  console.log("otp is this ", code)
+                } else {
+                  console.log("no! otp is wrong ")
+                }
+              })}
+
             />
           </View>
           <TouchableOpacity

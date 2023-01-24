@@ -5,7 +5,7 @@ import { PastEvents } from "../PastEvents";
 import { heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import {
     FONT_SIZE_SMALL_15,
-  } from "resources/styles/typography";
+} from "resources/styles/typography";
 
 const EventsNavigationStack = createMaterialTopTabNavigator();
 
@@ -17,8 +17,9 @@ export const EventsNavigation = () => {
                 tabBarItemStyle: { height: hp('10%') },
             }}
         >
-            <EventsNavigationStack.Screen name='Past Events' component={PastEvents} />
+
             <EventsNavigationStack.Screen name='Upcoming Events' component={UpcomingEvents} />
+            <EventsNavigationStack.Screen name='Past Events' component={PastEvents} />
         </EventsNavigationStack.Navigator>
     )
 }

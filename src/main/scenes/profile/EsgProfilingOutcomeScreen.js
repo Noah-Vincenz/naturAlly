@@ -1,23 +1,23 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
-import {ActivityIndicator, Image, StyleSheet, Text, View} from 'react-native';
-import {ScrollView} from 'react-native-gesture-handler';
-import {useSelector} from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
+import { useSelector } from 'react-redux';
 import {
   FONT_SIZE_STANDARD_LARGE,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import {PortfolioCustomPieChart} from '../../util/PortfolioCustomPieChart';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {getSymbolUrl} from './util/CalculationUtil';
+import { PortfolioCustomPieChart } from '../../util/PortfolioCustomPieChart';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { getSymbolUrl } from './util/CalculationUtil';
 
-export function EsgProfilingOutcomeScreen({route, navigation}) {
-  const {esgScore, portfolioList} = route.params;
+export function EsgProfilingOutcomeScreen({ route, navigation }) {
+  const { esgScore, portfolioList } = route.params;
   const [esgProfileMeaning, setEsgProfileMeaning] = useState(null);
   const [symbol, setSymbol] = useState(null);
   const [isLoading, setLoading] = useState(true);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 

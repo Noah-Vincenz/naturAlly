@@ -11,6 +11,7 @@ export const getStyles = (theme) =>
             flex: 1,
         },
         contentContainerStyle: {
-            paddingBottom: wp('5%')
-        }
+            paddingBottom: wp('5%'),
+
+        },
     });

@@ -1,11 +1,11 @@
 import React from 'react';
-import {View, FlatList} from 'react-native';
-import {useSelector} from 'react-redux';
-import {Events} from '../dummydata/Data';
-import {EventsList} from '../ListComponent';
-import {getStyles} from './style';
+import { View, FlatList } from 'react-native';
+import { useSelector } from 'react-redux';
+import { Events } from '../dummydata/Data';
+import { EventsList } from '../ListComponent';
+import { getStyles } from './style';
 
-export const PastEvents = ({navigation}) => {
+export const PastEvents = ({ navigation }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -19,6 +19,8 @@ export const PastEvents = ({navigation}) => {
             <EventsList
               item={data.item}
               onPress={() => navigation.navigate('VideoStream')}
+              style={styles.b}
+
             />
           );
         }}

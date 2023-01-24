@@ -21,7 +21,7 @@ export const LeftHeader = () => {
       onPress={() => navigation.openDrawer()}
     >
       <Image
-        source={require("resources/img/profile-dark-gr.png")}
+        source={require("resources/img/naturAlly-logo-dark.png")}
         style={styles.buttonImg}
       />
     </TouchableOpacity>
@@ -34,7 +34,7 @@ export const LeftHeaderIcon = (props) => {
   return (
     <TouchableOpacity
       style={styles.button}
-      onPress={() => props.showDrawer ? props.navigation.openDrawer():console.log("hello")}
+      onPress={() => props.showDrawer ? props.navigation.openDrawer() : console.log("hello")}
     >
       {theme.mode === "Dark" ? (
         <Image
@@ -81,7 +81,7 @@ export const LeftHeaderBackOnly = () => {
         <Icon
           name="keyboard-arrow-left"
           color={theme.PRIMARY_BUTTON_COLOR}
-          size={35}
+          size={30}
         />
       </TouchableOpacity>
     </View>
@@ -118,7 +118,7 @@ export const LeftHeaderBackIcon = ({ navigation, navigationScreen }) => {
   const styles = getStyles(theme);
   return (
     <TouchableOpacity
-      onPress={() => navigationScreen !== undefined ? navigation.navigate(navigationScreen): navigation.goBack()}
+      onPress={() => navigationScreen !== undefined ? navigation.navigate(navigationScreen) : navigation.goBack()}
     >
       <Image
         source={require('resources/img/back-icon.png')}
@@ -142,7 +142,7 @@ const getStyles = (theme) =>
     buttonImg: {
       width: wp("10%"),
       height: wp("10%"),
-      marginRight:wp("3.5%")
+      marginRight: wp("3.5%")
     },
     buttonImgNew: {
       width: wp("10%"),

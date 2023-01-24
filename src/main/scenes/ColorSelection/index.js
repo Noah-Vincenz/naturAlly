@@ -1,4 +1,4 @@
-import React, {useRef, useState, useEffect} from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import {
   SafeAreaView,
   Text,
@@ -13,25 +13,25 @@ import {
   FONT_SIZE_SMALL,
   FONT_SIZE_EXTRA_SMALL,
 } from 'resources/styles/typography';
-import {BLACK} from 'resources/styles/colours';
-import {useTranslation} from 'react-i18next';
-import {useSelector, useDispatch} from 'react-redux';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import { BLACK } from 'resources/styles/colours';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import CalendarPicker from 'react-native-calendar-picker';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import moment from 'moment';
-import {getStyles} from './style';
+import { getStyles } from './style';
 import Button from '../components/Button';
-import {changeColor} from '../../state/theme/action-creator';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {updateUser} from '../../state/auth/action-creator';
-import {updateUserDetailAction} from '../../state/home/action-creator';
+import { changeColor } from '../../state/theme/action-creator';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import { updateUser } from '../../state/auth/action-creator';
+import { updateUserDetailAction } from '../../state/home/action-creator';
 import Toast from 'react-native-toast-message';
 
-export const ColorSelection = ({navigation, route}) => {
+export const ColorSelection = ({ navigation, route }) => {
   const [select, setSelect] = useState(0);
   const [selectedStartDate, setSelectedStartDate] = useState(null);
   const [selectedDate, setSelectedDate] = useState(null);
@@ -55,17 +55,75 @@ export const ColorSelection = ({navigation, route}) => {
   const dispatchColor = useDispatch();
   const dispatch = useDispatch();
 
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const styles = getStyles(theme, themeColor);
+
+  // const onDateChange = date => {
+
+  //   const start_date = moment();
+  //   const formattedDate = moment(date).format('YYYY-MM-DD');
+  //   setSelectedDate(formattedDate);
+  //   setShowCalender(false);
+  //   const Dob = start_date.diff(date, 'years')
+  //   if (Dob >= 18) {
+  //     console.log("This is my date of birth", Dob);
+  //     setSelectedStartDate(date);
+  //     console.log("jkdjedjkefn")
+  //   }
+  //   else {
+  //     alert("To get Access to it your must be greated or equall to 18 years")
+  //   }
+
+  //   console.log("dob-----dob", date.format('YYYY'), selectedDate)
+  // };
+
+  // const handleSubmit = () => {
+  //   console.log("jjjjjjjj")
+  //   if (!selectedDate) {
+  //     Toast.show({
+  //       type: 'customToast',
+  //       text1: 'Please select a date of birth',
+  //     });
+  //     return false;
+  //   } else if (postCode === '') {
+  //     Toast.show({
+  //       type: 'customToast',
+  //       text1: 'Postcode cannot be empty',
+  //     });
+  //     return false;
+  //   } else {
+  //     const params = {
+  //       colorSelection: themeColor,
+  //       dateOfBirth: selectedDate,
+  //       postCode: postCode,
+  //     };
+  //     console.log("params", params)
+  //     dispatch(
+  //       updateUserDetailAction(params, result => {
+  //         if (result) {
+  //           updateUserData();
+  //         }
+  //       }),
+  //     );
+  //   }
+  // };
 
   const onDateChange = date => {
     const formattedDate = moment(date).format('YYYY-MM-DD');
+    const start_date = moment();
     setSelectedDate(formattedDate);
-    setSelectedStartDate(date);
-    setShowCalender(false);
+    const Dob = start_date.diff(date, 'years')
+    if (Dob >= 18) {
+      setSelectedStartDate(date);
+      setShowCalender(false);
+    }
+    else {
+      alert("Sorry your age does not meet minimum age requirement.")
+    }
   };
 
   const handleSubmit = () => {
+    console.log();
     if (!selectedDate) {
       Toast.show({
         type: 'customToast',
@@ -129,45 +187,45 @@ export const ColorSelection = ({navigation, route}) => {
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/date-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/date-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/date-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/date-active-pink.png')
-      : require('resources/img/date-active.png');
+        ? require('resources/img/date-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/date-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/date-active-pink.png')
+            : require('resources/img/date-active.png');
 
   const postCodeActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/post-code-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/post-code-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/post-code-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/post-code-active-pink.png')
-      : require('resources/img/post-code-active.png');
+        ? require('resources/img/post-code-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/post-code-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/post-code-active-pink.png')
+            : require('resources/img/post-code-active.png');
 
   const leftArrowActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/left-arrow-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/left-arrow-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/left-arrow-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/left-arrow-pink.png')
-      : require('resources/img/left-arrow.png');
+        ? require('resources/img/left-arrow-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/left-arrow-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/left-arrow-pink.png')
+            : require('resources/img/left-arrow.png');
 
   const rightArrowActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/right-arrow-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/right-arrow-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/right-arrow-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/right-arrow-pink.png')
-      : require('resources/img/right-arrrow.png');
+        ? require('resources/img/right-arrow-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/right-arrow-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/right-arrow-pink.png')
+            : require('resources/img/right-arrrow.png');
 
   const iconData = [
     {
@@ -231,10 +289,10 @@ export const ColorSelection = ({navigation, route}) => {
             style={[
               styles.calenderInputContainer1,
               dateTextColor
-                ? {borderColor: themeColor}
-                : {borderColor: theme.PRIMARY_BORDER_COLOR},
+                ? { borderColor: themeColor }
+                : { borderColor: theme.PRIMARY_BORDER_COLOR },
             ]}>
-            <View style={{justifyContent: 'center'}}>
+            <View style={{ justifyContent: 'center' }}>
               <Text
                 style={{
                   color: dateTextColor

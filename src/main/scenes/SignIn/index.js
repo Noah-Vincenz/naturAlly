@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Text,
   View,
@@ -8,29 +8,29 @@ import {
   Image,
   ImageBackground,
 } from 'react-native';
-import {BLACK} from 'resources/styles/colours';
-import {useTranslation} from 'react-i18next';
-import {useSelector, useDispatch} from 'react-redux';
+import { BLACK } from 'resources/styles/colours';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
 import Inputfield from '../components/Inputfield';
-import {getStyles} from './style';
+import { getStyles } from './style';
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import {
   login,
   restoreUsertoken,
   signInUser,
 } from '../../state/auth/action-creator';
-import {useFocusEffect} from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   clearLoginUserData,
   getAllRegistrationData,
   insertLoginUserData,
 } from '../../database/DatabaseConfig';
-import {emailRegex} from '../../util/constants';
+import { emailRegex } from '../../util/constants';
 
-export function SignIn({navigation}) {
+export function SignIn({ navigation }) {
   const [email, setEmail] = useState('');
   const [verifyEmail, setVerifyEmail] = useState(false);
   const [password, setPassword] = useState('');
@@ -39,7 +39,7 @@ export function SignIn({navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color);
 
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const styles = getStyles(theme, themeColor);
 
   const dispatch = useDispatch();
@@ -80,6 +80,7 @@ export function SignIn({navigation}) {
           if (result && result.token) {
             dispatch(signInUser(result.token));
             setAsyncStorage('token', `Bearer ${result.token}`);
+            console.log("response----", result.token)
             Toast.show({
               type: 'customToast',
               text1: 'Login Success',
@@ -137,34 +138,34 @@ export function SignIn({navigation}) {
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/message-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/message-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/message-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/message-active-pink.png')
-      : require('resources/img/message-active.png');
+        ? require('resources/img/message-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/message-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/message-active-pink.png')
+            : require('resources/img/message-active.png');
 
   const eyeActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/eye-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/eye-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/eye-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/eye-active-pink.png')
-      : require('resources/img/eye-active.png');
+        ? require('resources/img/eye-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/eye-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/eye-active-pink.png')
+            : require('resources/img/eye-active.png');
 
   const eyeInActiveIcon =
     themeColor === theme.GREEN_MERCURY
       ? require('resources/img/eye-close-active-green.png')
       : themeColor === theme.YELLOW_VENUS
-      ? require('resources/img/eye-close-active-yellow.png')
-      : themeColor === theme.BLUE_EARTH
-      ? require('resources/img/eye-close-active-blue.png')
-      : themeColor === theme.RED_MARS
-      ? require('resources/img/eye-close-active-pink.png')
-      : require('resources/img/eye-close-active.png');
+        ? require('resources/img/eye-close-active-yellow.png')
+        : themeColor === theme.BLUE_EARTH
+          ? require('resources/img/eye-close-active-blue.png')
+          : themeColor === theme.RED_MARS
+            ? require('resources/img/eye-close-active-pink.png')
+            : require('resources/img/eye-close-active.png');
 
   return (
     <View style={styles.safeArea} testID={'@SignInScreen'}>
@@ -172,7 +173,7 @@ export function SignIn({navigation}) {
         testID='@ImageBG'
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
-        style={{flex: 1}}>
+        style={{ flex: 1 }}>
         <ScrollView>
           <View style={styles.logoImageContainer}>
             {theme.mode === 'Dark' ? (
@@ -271,7 +272,7 @@ export function SignIn({navigation}) {
             onPress={() => navigation.navigate('Sign Up')}>
             <Text style={styles.bottomLinkText}>
               {t('Login.BottomLink')}{' '}
-              <Text style={{color: themeColor}}>
+              <Text style={{ color: themeColor }}>
                 {t('Login.BottomActiveLink')}
               </Text>
             </Text>

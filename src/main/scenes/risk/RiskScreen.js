@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
@@ -15,9 +15,9 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
-import {BottomSheet} from '../../components/BottomSheet';
-import {MyAppBar} from '../../components/MyAppBar';
+import { useSelector } from 'react-redux';
+import { BottomSheet } from '../../components/BottomSheet';
+import { MyAppBar } from '../../components/MyAppBar';
 import {
   BALTIC_SEA,
   EBONY,
@@ -30,7 +30,7 @@ import {
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
 import {
   isConservative,
   isModerate,
@@ -43,9 +43,10 @@ import {
   isSrri4,
   isSrri5,
 } from '../profile/util/RiskProfilingCalculation';
-import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
+import { SlideOutLeft } from 'react-native-reanimated';
 
-export function RiskScreen({route, navigation}) {
+export function RiskScreen({ route, navigation }) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
   const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
@@ -55,7 +56,7 @@ export function RiskScreen({route, navigation}) {
   const [allAnswerCheck, setAllAnswerCheck] = useState(false);
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -69,8 +70,9 @@ export function RiskScreen({route, navigation}) {
       }
     });
     getAsyncStorage('srriProfile').then(srriProfile => {
+      console.log("jbd rish data", srriProfile)
       if (srriProfile === null || srriProfile === 'null') {
-        setSrriProfile('-');
+        setSrriProfile('0');
       } else {
         setSrriProfile(`${srriProfile}`);
       }
@@ -84,7 +86,7 @@ export function RiskScreen({route, navigation}) {
     });
     if (route.params !== undefined) {
       if (route.params.timeHorizonScore !== undefined) {
-        const {timeHorizonScore, riskToleranceScore} = route.params;
+        const { timeHorizonScore, riskToleranceScore } = route.params;
         if (isConservative(timeHorizonScore, riskToleranceScore)) {
           setInvestorProfile(1);
         } else if (
@@ -157,10 +159,10 @@ export function RiskScreen({route, navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}} testID="@RiskScreen">
+    <SafeAreaView style={{ flex: 1 }} testID="@RiskScreen">
       <View style={styles.container} testID="@RiskId">
         <MyAppBar
-          imageLeftStyle={{marginLeft: wp('2%')}}
+          imageLeftStyle={{ marginLeft: wp('2%') }}
           titleName={'Risk'}
           titleNameStyle={styles.headerTextStyle}
           leftImage={require('../../resources/img/ic-logo-1.png')}
@@ -220,7 +222,7 @@ export function RiskScreen({route, navigation}) {
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,
-                    {color: theme.BUTTON_TEXT_COLOR},
+                    { color: theme.BUTTON_TEXT_COLOR },
                   ]}>
                   {riskProfileScore !== '-'
                     ? t('ImpactScreen.ReAssess')
@@ -239,7 +241,7 @@ export function RiskScreen({route, navigation}) {
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,
-                    {color: allAnswerCheck ? theme.BLACK : theme.WHITE},
+                    { color: allAnswerCheck ? theme.BLACK : theme.WHITE },
                   ]}>
                   {t('ImpactScreen.CompleteRiskProfile')}
                 </Text>
@@ -297,7 +299,7 @@ export function RiskScreen({route, navigation}) {
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
-                  {color: theme.BUTTON_TEXT_COLOR},
+                  { color: theme.BUTTON_TEXT_COLOR },
                 ]}>
                 {t('ImpactScreen.done')}
               </Text>
@@ -352,21 +354,27 @@ const getStyles = theme =>
     linearGradientContainer: {
       padding: wp('3%'),
       alignItems: 'center',
+      backgroundColor: 'white'
+
     },
     roundDotViewStyle: {
       borderRadius: 15,
       borderWidth: wp('0.4%'),
       borderColor: theme.PRIMARY_BORDER_COLOR,
       overflow: 'hidden',
+
     },
     counterMainViewStyle: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+
+
     },
     countTextStyle: {
       color: theme.YELLOW_VENUS,
       fontSize: FONT_SIZE_SMALL_15,
+
     },
     scoreTextStyle: {
       position: 'absolute',

@@ -6,7 +6,7 @@ import Moment from 'moment';
 
 export function RiskProfileOutcomeScreen({ route, navigation }) {
   const { transaction } = route.params;
-  
+
   return (
     <View style={styles.container}>
       <View style={styles.transactionContainer}>
@@ -37,19 +37,19 @@ export function RiskProfileOutcomeScreen({ route, navigation }) {
 };
 
 const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      alignItems: 'center',
-    },
-    transactionContainer: {
-      width: '100%',
-      paddingHorizontal: '1%'
-    },
-    subHeader: {
-      marginTop: '3%'
-    },
-    fieldText: {
-      color: GREY_MEDIUM,
-      fontSize: FONT_SIZE_SMALL
-    }
+  container: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  transactionContainer: {
+    width: '100%',
+    paddingHorizontal: '1%'
+  },
+  subHeader: {
+    marginTop: '3%'
+  },
+  fieldText: {
+    color: GREY_MEDIUM,
+    fontSize: FONT_SIZE_SMALL
+  }
 });

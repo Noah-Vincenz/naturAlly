@@ -1,5 +1,5 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   FlatList,
   ScrollView,
@@ -14,14 +14,14 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import {
   deleteESGProfileAnswer,
   fetchESGAnswerFromQuestionNumber,
   getAllESGProfileAnswer,
   insertESGProfileAnswer,
 } from '../../database/DatabaseConfig';
-import {RadioButtonWithTextNew} from '../../model/RadioButtons';
+import { RadioButtonWithTextNew } from '../../model/RadioButtons';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_15,
@@ -34,7 +34,7 @@ import {
   weightingsDict,
 } from './util/EsgProfilingQuestionsData';
 
-export function EsgProfilingNewScreen({navigation}) {
+export function EsgProfilingNewScreen({ navigation }) {
   const [questionOnePoints, setQuestionOnePoints] = useState(0);
   const [questionOneOptionsList, setQuestionOneOptionsList] =
     useState(questionOneOptions);
@@ -49,7 +49,7 @@ export function EsgProfilingNewScreen({navigation}) {
     useState(questionFourOptions);
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [overallPoints, setOverallPoints] = useState(0);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const listArray = [1, 2, 3, 4];
@@ -98,9 +98,9 @@ export function EsgProfilingNewScreen({navigation}) {
     if (questionTwoPoints != null && questionFourPoints != null) {
       setOverallPoints(
         questionOnePoints +
-          questionTwoPoints +
-          questionThreePoints +
-          questionFourPoints,
+        questionTwoPoints +
+        questionThreePoints +
+        questionFourPoints,
       );
     }
   }, [
@@ -146,7 +146,7 @@ export function EsgProfilingNewScreen({navigation}) {
     }
   };
 
-  const setupInsertData = ({questionId, item}) => {
+  const setupInsertData = ({ questionId, item }) => {
     const riskAnswerObject = {
       id: generateUpcomingId(),
       questionNumber: questionId,
@@ -213,8 +213,8 @@ export function EsgProfilingNewScreen({navigation}) {
   const updateOptionsState = (optionList, element) => {
     return optionList.map(it =>
       it.id === element.optionId
-        ? {...it, selected: true}
-        : {...it, selected: false},
+        ? { ...it, selected: true }
+        : { ...it, selected: false },
     );
   };
 
@@ -278,7 +278,7 @@ export function EsgProfilingNewScreen({navigation}) {
     }
   };
 
-  const setupInsertDataForMultiSelect = ({questionId, item, selected}) => {
+  const setupInsertDataForMultiSelect = ({ questionId, item, selected }) => {
     const riskAnswerObject = {
       id: generateUpcomingId(),
       questionNumber: questionId,
@@ -296,7 +296,7 @@ export function EsgProfilingNewScreen({navigation}) {
 
   const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
     let updatedState = list.map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+      it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
     );
     setList(updatedState);
     setPoints(item.points);
@@ -334,7 +334,7 @@ export function EsgProfilingNewScreen({navigation}) {
     return portfolioList;
   };
 
-  const renderItem = ({item}) => {
+  const renderItem = ({ item }) => {
     return (
       <View style={styles.questionsContainer}>
         {renderTitle(item)}
@@ -379,7 +379,7 @@ export function EsgProfilingNewScreen({navigation}) {
                 setQuestionTwoOptionsList,
                 setQuestionTwoPoints,
               );
-              setupInsertData({questionId: 2, item: item});
+              setupInsertData({ questionId: 2, item: item });
             }}
             selected={item.selected}
             key={item.id}>
@@ -431,7 +431,7 @@ export function EsgProfilingNewScreen({navigation}) {
                 setQuestionFourOptionsList,
                 setQuestionFourPoints,
               );
-              setupInsertData({questionId: 4, item: item});
+              setupInsertData({ questionId: 4, item: item });
             }}
             selected={item.selected}
             key={item.id}>
@@ -449,7 +449,7 @@ export function EsgProfilingNewScreen({navigation}) {
     return <Text style={styles.questionTextStyle}>{t(key)}</Text>;
   };
 
-  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
+  const onViewableItemsChanged = useRef(({ viewableItems, changed }) => {
     if (changed && changed.length > 0) {
       setStepperCurrentIndex(changed[0].index);
     }
@@ -463,11 +463,11 @@ export function EsgProfilingNewScreen({navigation}) {
   const scrollFlatListToPosition = position => {
     setStepperCurrentIndex(position);
     if (flatListRef.current) {
-      flatListRef.current.scrollToIndex({animated: true, index: position});
+      flatListRef.current.scrollToIndex({ animated: true, index: position });
     }
   };
 
-  const getStepIndicatorIconConfig = ({position, stepStatus}) => {
+  const getStepIndicatorIconConfig = ({ position, stepStatus }) => {
     const iconConfig = {
       name: 'check',
       color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE_SUN,
@@ -522,7 +522,7 @@ export function EsgProfilingNewScreen({navigation}) {
             <View
               style={[
                 styles.nextButtonViewStyle,
-                {backgroundColor: 'translucent'},
+                { backgroundColor: 'translucent' },
               ]}
             />
           ) : (
@@ -532,7 +532,7 @@ export function EsgProfilingNewScreen({navigation}) {
               }}
               style={[
                 styles.nextButtonViewStyle,
-                {backgroundColor: theme.SECONDARY_TEXT_COLOR},
+                { backgroundColor: theme.SECONDARY_TEXT_COLOR },
               ]}>
               <Text style={styles.nextButtonTextStyle}>
                 {t('Profile.ESG.backBTN')}
@@ -548,7 +548,7 @@ export function EsgProfilingNewScreen({navigation}) {
                   portfolioList: portfolioList,
                 });
               }}
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
               <Text style={styles.nextButtonTextStyle}>
                 {t('Profile.ESG.saveBTN')}
               </Text>
@@ -558,7 +558,7 @@ export function EsgProfilingNewScreen({navigation}) {
               onPress={() => {
                 scrollFlatListToPosition(stepperCurrentIndex + 1);
               }}
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              style={[styles.nextButtonViewStyle, { marginLeft: wp('2%') }]}>
               <Text style={styles.nextButtonTextStyle}>
                 {t('Profile.ESG.nextBTN')}
               </Text>

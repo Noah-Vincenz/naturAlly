@@ -1,28 +1,28 @@
-import {createStackNavigator} from '@react-navigation/stack';
+import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
-import {useTranslation} from 'react-i18next';
-import {StyleSheet, TouchableOpacity} from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
-import {ORANGE_RISK} from '../../../resources/styles/colours.js';
+import { ORANGE_RISK } from '../../../resources/styles/colours.js';
 import {
   FONT_SIZE_STANDARD_LARGE,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../../resources/styles/typography.js';
-import {MiddleHeader} from '../../../sections/Headers.js';
-import {RiskProfilingScreen} from '../RiskProfilingScreen.js';
-import {RiskProfilingOutcomeScreen} from '../RiskProfilingOutcomeScreen.js';
+import { MiddleHeader } from '../../../sections/Headers.js';
+import { RiskProfilingScreen } from '../RiskProfilingScreen.js';
+import { RiskProfilingOutcomeScreen } from '../RiskProfilingOutcomeScreen.js';
 
 const RiskProfileStack = createStackNavigator();
 const RiskProfileOutcomeStack = createStackNavigator();
 
 // Profile Screens
-export const RiskProfilingNewNavStack = ({navigation}) => {
-  const {t} = useTranslation();
+export const RiskProfilingNewNavStack = ({ navigation }) => {
+  const { t } = useTranslation();
   return (
     <RiskProfileStack.Navigator
       mode="modal"
       initialRouteName="Risk New Profiling"
-      screenOptions={({route}) => ({
+      screenOptions={({ route }) => ({
         headerTitleAlign: 'center',
         headerTitle: () => <MiddleHeader name={t(`Header.Risk Profiling`)} />,
         headerTitleStyle: {

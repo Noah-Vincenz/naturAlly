@@ -1,26 +1,26 @@
 import React from 'react';
-import {createStackNavigator} from '@react-navigation/stack';
+import { createStackNavigator } from '@react-navigation/stack';
 import {
   LeftHeader,
   LeftHeaderIcon,
   RightHeader,
   LeftHeaderBackIcon,
 } from 'sections/Headers.js';
-import {SignIn} from '../SignIn';
-import {Signup} from '../Signup';
-import {ForgotPasswordScreen} from './ForgotPasswordScreen';
-import {VerificationCode} from '../VerificationCode';
-import {ColorSelection} from '../ColorSelection';
-import {NewPasswordScreen} from '../NewPassWord';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
-import {useSelector} from 'react-redux';
-import {FaceIdTouchId} from '../faceIdTouchId';
+import { SignIn } from '../SignIn';
+import { Signup } from '../Signup';
+import { ForgotPasswordScreen } from './ForgotPasswordScreen';
+import { VerificationCode } from '../VerificationCode';
+import { ColorSelection } from '../ColorSelection';
+import { NewPasswordScreen } from '../NewPassWord';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+import { useSelector } from 'react-redux';
+import { FaceIdTouchId } from '../faceIdTouchId';
 import MyFamily from '../MyFamily';
 
 const LandingStack = createStackNavigator();
 
 // Home Screens
-export const LandingNavStack = ({navigation}) => {
+export const LandingNavStack = ({ navigation }) => {
   const state = useSelector(state => state.authReducer.userToken);
   return (
     <LandingStack.Navigator initialRouteName="Sign In">

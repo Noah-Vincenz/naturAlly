@@ -88,7 +88,7 @@
   "Goals": {
     "header": "Ziele",
     "Screens": {
-      "Goals": "Ziele",
+      "Goals": "ziele",
       "GoalsLoadingScreen": "Ziele",
       "Status": "Status",
       "StatusContinuedAssets": "Status (Vermögen)",
@@ -107,8 +107,8 @@
       "header": "Mars - Ziele",
       "mars": "Mars",
       "description": "Basierend auf Deinen Angaben werden Deine persönlichen Ziele definiert. Bevor Du sie bearbeitest oder bestätigst, nimm dir Zeit, sie anzusehen. Klicke auf das jeweilige Ziel, um Deine Empfehlungen erklären zu lassen. Um Dein Geld nachhaltig und zukunftssicher anzulegen, gehe 3 Wege:",
-      "points" : " 1. Der sichere, monetäre Wert für mehr Liquidität \n 2. Die Immobilie, Sachwert für Deinen Lebensstandard \n 3. Die Rente, ergiebiger Wert für Deine Zukunftsvorsorge",
-      "marsDescription" : "Dann setzt Du dir deinen persönlichen Ziele, steigerst Du Deine Wirkung und sorgst für Deine finanzielle Sicherheit Deiner Zukunft.:",
+      "points": " 1. Der sichere, monetäre Wert für mehr Liquidität \n 2. Die Immobilie, Sachwert für Deinen Lebensstandard \n 3. Die Rente, ergiebiger Wert für Deine Zukunftsvorsorge",
+      "marsDescription": "Dann setzt Du dir deinen persönlichen Ziele, steigerst Du Deine Wirkung und sorgst für Deine finanzielle Sicherheit Deiner Zukunft.:",
       "Status": " = wie viel Geld Du zu diesem Zeitpunkt bereits zum Ziel beigetragen hast",
       "MonthlyContributionDescription": " = wie viel Geld Du monatlich einzahlen solltest",
       "MonthlyContribution": "Monatlicher Beitrag"
@@ -172,7 +172,7 @@
     "realEstatePensionPrediction": "Voraussichtliche Immorente (monatlich)",
     "propertyDecision": "Perfekt! Deine Entscheidung für Dein Immobilienziel",
     "safeDecision": "Perfekt! Ihre Entscheidung für Ihr sicheres Ziel",
-    "pensionDecision":"Perfekt! Deine Entscheidung für Deine Altersvorsorge",
+    "pensionDecision": "Perfekt! Deine Entscheidung für Deine Altersvorsorge",
     "realEstateMeasure": "Mass Immobilie",
     "equity": "Eigenkapital",
     "pensionStart": "Rentenbeginn",
@@ -295,18 +295,13 @@
       "existingPensionSavingsContractsHeader": "Bestehende Rentensparverträge:"
     }
   },
-
-  "spinnerBarCard":{
-    "statusText":"Status",
-    "savingContributionText":"Ersparnisse\nBeitrag"
+  "spinnerBarCard": {
+    "statusText": "Status",
+    "savingContributionText": "Ersparnisse\nBeitrag"
   },
-
   "Docs": {
     "header": "Has to be added"
   },
-
-
-
   "Drawer": {
     "Profile": "Profil",
     "Management": "Management",
@@ -681,27 +676,27 @@
   "Events": {},
   "Copy People": {},
   "Login": {
-    "HeadingTextPrimary":"Willkommen zurück!",
-    "HeadingTextSecondry":"Bitte log dich ein",
+    "HeadingTextPrimary": "Willkommen zurück!",
+    "HeadingTextSecondry": "Bitte log dich ein",
     "UsernamePlaceholder": "Benutzername",
-    "EmailPlaceholder":"Email",
+    "EmailPlaceholder": "Email",
     "PasswordPlaceholder": "Passwort",
     "ForgotPassword": "Passwort vergessen?",
     "SignInBTN": "Log In",
     "SignUpBTN": "Anmelden",
     "LoginError": "",
-    "BottomLink":"Du hast noch keinen Account?",
-    "BottomActiveLink":"Registrieren"
+    "BottomLink": "Du hast noch keinen Account?",
+    "BottomActiveLink": "Registrieren"
   },
   "Register": {
     "FirstnamePlaceholder": "Vorname",
     "LastnamePlaceholder": "Familienname, Nachname",
-    "EmailPlaceholder":"E-Mail-Addresse",
+    "EmailPlaceholder": "E-Mail-Addresse",
     "PhonePlaceholder": "Telefonnummer",
     "CreatePasswordPlaceholder": "Passwort erstellen",
     "ConfirmPasswordPlaceholder": "Bestätige das Passwort",
-    "BottomLink":"Du hast bereits ein Konto?",
-    "BottomActiveLink":"Anmelden"
+    "BottomLink": "Du hast bereits ein Konto?",
+    "BottomActiveLink": "Anmelden"
   },
   "ForgotPassword": {
     "h1": "Du hast dein Passwort vergessen?",
@@ -712,25 +707,24 @@
     "ViaPhone": "Reset via Telefonnummer",
     "ViaEmail": "Reset via E-Mail"
   },
-
   "VerificationCode": {
     "HeadingText": "Bestätigungs-Code",
     "ParagraphText": "Wir haben den Bestätigungscode an Deine registrierte E-Mail-Adresse gesendet",
-    "BottomLink":"Keinen Code erhalten?",
-    "BottomActiveLink":"Erneut senden"
+    "BottomLink": "Keinen Code erhalten?",
+    "BottomActiveLink": "Erneut senden"
   },
-  "FaceID":{
-    "WelComeHeadingTouchID":"Touch ID einrichten",
-    "WelComeHeadingFaceID":"Face ID einrichten",
-    "faceIdQue":"Wir haben erkannt dass dein Gerät Face ID Funktion hat. Würdest du gerne Face ID einrichten um zukünftige Logins zu vereinfachen?",
-    "touchIdQue":"Wir haben erkannt dass dein Gerät Touch ID Funktion hat. Würdest du gerne Touch ID einrichten um zukünftige Logins zu vereinfachen?"
+  "FaceID": {
+    "WelComeHeadingTouchID": "Touch ID einrichten",
+    "WelComeHeadingFaceID": "Face ID einrichten",
+    "faceIdQue": "Wir haben erkannt dass dein Gerät Face ID Funktion hat. Würdest du gerne Face ID einrichten um zukünftige Logins zu vereinfachen?",
+    "touchIdQue": "Wir haben erkannt dass dein Gerät Touch ID Funktion hat. Würdest du gerne Touch ID einrichten um zukünftige Logins zu vereinfachen?"
   },
   "ColorSelection": {
     "DobPlaceholder": "Geburtsdatum",
     "DobParagraph": "Bitte trage hier dein Geburtsdatum ein, die Geburtsstunde deines Systems.",
     "PostcodePlaceholder": "Postleitzahl",
     "ColorSelectionHeading": "Farbauswahl",
-    "ColorSelectionParagraph":  "Bitte wähle hier deine Lieblingsfarbe, die dich auf deiner Reise mit finAlly begleitet und die Farbe deines Planeten und Profils repräsentiert.",
+    "ColorSelectionParagraph": "Bitte wähle hier deine Lieblingsfarbe, die dich auf deiner Reise mit finAlly begleitet und die Farbe deines Planeten und Profils repräsentiert.",
     "SubmitBTN": "FERTIG"
   },
   "MyFamily": {
@@ -775,12 +769,12 @@
     "PreferenceProfile": "Profil",
     "PreferenceDesignTest": "Design sign"
   },
-  "Sun":{
-    "SunHeading":"SONNE",
-    "SunWelcomeDescription":"Willkommen bei der naturAlly.app im naturAlly Universum. Du wirst Teil eines stetig wachsenden Systems, das für mehr Nachhaltigkeit im Finanzsektor sorgt. Im naturAlly Universum erschaffst Du dein eigenes Sonnensystem. Während dein System wächst und immer heller leuchtet, lernst Du, wie Du dein Geld nachhaltig und zukunftsorientiert anlegen kannst. Du erweiterst dein Wissen über Finanzen und lernst Gleichgesinnte kennen. naturAlly wird dich immer als treuer Verbündeter begleiten.",
-    "CongratulationsMarsMessage":"Herzlichen Glückwunsch! Du hast deine ersten 100 naturAlly Punkte (NP) gesammelt",
-    "SunPopupHeading":"Werde Unterstützer",
-    "SunPopupContent":"Zurzeit unterstützen wir UNICEF Europa. Beitrag leisten und Punkte erhalten.",
+  "Sun": {
+    "SunHeading": "SONNE",
+    "SunWelcomeDescription": "Willkommen bei der naturAlly.app im naturAlly Universum. Du wirst Teil eines stetig wachsenden Systems, das für mehr Nachhaltigkeit im Finanzsektor sorgt. Im naturAlly Universum erschaffst Du dein eigenes Sonnensystem. Während dein System wächst und immer heller leuchtet, lernst Du, wie Du dein Geld nachhaltig und zukunftsorientiert anlegen kannst. Du erweiterst dein Wissen über Finanzen und lernst Gleichgesinnte kennen. naturAlly wird dich immer als treuer Verbündeter begleiten.",
+    "CongratulationsMarsMessage": "Herzlichen Glückwunsch! Du hast deine ersten 100 naturAlly Punkte (NP) gesammelt",
+    "SunPopupHeading": "Werde Unterstützer",
+    "SunPopupContent": "Zurzeit unterstützen wir UNICEF Europa. Beitrag leisten und Punkte erhalten.",
     "HomePlaceholder": "Was möchtest Du teilen?",
     "Channel": "Kanal"
   },
@@ -808,8 +802,8 @@
   "back": "Der Rücken",
   "ok": "ok",
   "dummyData": {
-    "All":"Alle",
-    "ExplainerVideos":"Erklärende Videos",
+    "All": "Alle",
+    "ExplainerVideos": "Erklärende Videos",
     "Documentaries": "Dokumentarfilme",
     "PromotionalVideos": "Videos für Werbezwecke"
   },
