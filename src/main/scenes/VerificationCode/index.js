@@ -27,7 +27,7 @@ import {
   resendOTP,
   restoreUsertoken,
   verifyOTP,
-} from '../../state/auth/action-creator';
+} from "../../state/auth/action-creator";
 
 export function VerificationCode({ navigation, route }) {
   const [otpcode, setOtpCode] = useState(route?.params?.otp);
@@ -77,7 +77,8 @@ export function VerificationCode({ navigation, route }) {
     console.log("k")
     const otpData = {
       email: route.params.toEmail,
-      otpCode: Number(code),
+      otpCode:
+        codedata && codedata.length === 4 ? Number(codedata) : Number(code),
     };
     console.log("otp data", otpData)
     dispatch(
@@ -85,19 +86,19 @@ export function VerificationCode({ navigation, route }) {
         console.log("result++++++", result)
         if (result.user.isVerified == true && result.token) {
           Toast.show({
-            type: 'customToast',
-            text1: 'Otp verified successfully',
+            type: "customToast",
+            text1: "Otp verified successfully",
           });
-          setAsyncStorage('token', `Bearer ${result.token}`);
+          setAsyncStorage("token", `Bearer ${result.token}`);
           // navigation.navigate('Color Selection');
           bootstrapAsync();
         } else {
           Toast.show({
-            type: 'customToast',
-            text1: 'Invalid Otp',
+            type: "customToast",
+            text1: "Invalid Otp",
           });
         }
-      }),
+      })
     );
   }
 
@@ -112,31 +113,31 @@ export function VerificationCode({ navigation, route }) {
       email: route.params.toEmail,
     };
     dispatch(
-      resendOTP(otpData, result => {
+      resendOTP(otpData, (result) => {
         if (result && result.message) {
           Toast.show({
-            type: 'customToast',
+            type: "customToast",
             text1: result.message.toString(),
           });
         }
-      }),
+      })
     );
   };
 
 
   const bootstrapAsync = async () => {
     if (forgotPass) {
-      navigation.navigate('New Password');
+      navigation.navigate("New Password");
     } else {
-      getAsyncStorage('User_data').then(userTokenFromStorage => {
+      getAsyncStorage("User_data").then((userTokenFromStorage) => {
         if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
           const setData = {
             ...userTokenFromStorage,
             loggedIn: true,
           };
           dispatch(restoreUsertoken(setData));
-          setAsyncStorage('User_data', setData).then(_ => {
-            navigation.navigate('Face Id');
+          setAsyncStorage("User_data", setData).then((_) => {
+            navigation.navigate("Face Id");
           });
         }
       });
@@ -146,29 +147,29 @@ export function VerificationCode({ navigation, route }) {
     <View style={styles.safeArea} testID="@VerificationCodeScreen">
       <ImageBackground
         testID="@ImgBG"
-        source={require('resources/img/login-background.png')}
+        source={require("resources/img/login-background.png")}
         resizeMode="cover"
         style={{ flex: 1 }}>
         <ScrollView>
           <View style={styles.LogoImageContainer}>
-            {theme.mode === 'Dark' ? (
+            {theme.mode === "Dark" ? (
               <Image
-                source={require('resources/img/naturAlly-logo-dark.png')}
+                source={require("resources/img/naturAlly-logo-dark.png")}
                 style={styles.imageLogo}
               />
             ) : (
               <Image
-                source={require('resources/img/naturAlly-logo-light.png')}
+                source={require("resources/img/naturAlly-logo-light.png")}
                 style={styles.imageLogo}
               />
             )}
           </View>
           <Text style={styles.HeadingText}>
-            {t('VerificationCode.HeadingText')}
+            {t("VerificationCode.HeadingText")}
           </Text>
           <View style={styles.paragraphContainer}>
             <Text style={styles.paragraphText}>
-              {t('VerificationCode.ParagraphText')}
+              {t("VerificationCode.ParagraphText")}
             </Text>
           </View>
           <View style={styles.otpinputcontainer}>
@@ -223,41 +224,43 @@ export function VerificationCode({ navigation, route }) {
           </View>
           <TouchableOpacity
             style={styles.bottomLinkContainer}
-            onPress={handleLinkPress}>
+            onPress={handleLinkPress}
+          >
             <Text style={styles.bottomLinkText}>
-              {t('VerificationCode.BottomLink')}{' '}
+              {t("VerificationCode.BottomLink")}{" "}
               <Text
                 style={{
                   color: themeColor,
-                }}>
-                {t('VerificationCode.BottomActiveLink')}
+                }}
+              >
+                {t("VerificationCode.BottomActiveLink")}
               </Text>
             </Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.iconBtn} onPress={handleSubmit}>
             {themeColor === theme.GREEN_MERCURY ? (
               <Image
-                source={require('resources/img/next-btn-green-icon.png')}
+                source={require("resources/img/next-btn-green-icon.png")}
                 style={styles.imageIcon}
               />
             ) : themeColor === theme.YELLOW_VENUS ? (
               <Image
-                source={require('resources/img/next-btn-yellow-icon.png')}
+                source={require("resources/img/next-btn-yellow-icon.png")}
                 style={styles.imageIcon}
               />
             ) : themeColor === theme.BLUE_EARTH ? (
               <Image
-                source={require('resources/img/next-btn-blue-icon.png')}
+                source={require("resources/img/next-btn-blue-icon.png")}
                 style={styles.imageIcon}
               />
             ) : themeColor === theme.RED_MARS ? (
               <Image
-                source={require('resources/img/next-btn-pink-icon.png')}
+                source={require("resources/img/next-btn-pink-icon.png")}
                 style={styles.imageIcon}
               />
             ) : (
               <Image
-                source={require('resources/img/next-btn-icon.png')}
+                source={require("resources/img/next-btn-icon.png")}
                 style={styles.imageIcon}
               />
             )}
