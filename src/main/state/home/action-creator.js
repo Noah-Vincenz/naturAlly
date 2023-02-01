@@ -44,10 +44,13 @@ export const getUserDetailAction = (params, callback) => {
 export const updateUserDetailAction = (params, callback) => {
   return dispatch => {
     updateUserDetails(params, {
+
       success: async result => {
         if (callback) {
           callback(result);
         }
+        console.log("params", params)
+        console.log('resultupdate', result);
 
         dispatch({ type: UPDATE_USER_DETAIL_SUCCESS, payload: result });
       },

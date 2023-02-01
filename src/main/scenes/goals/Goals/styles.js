@@ -139,7 +139,7 @@ export const getStyles = theme =>
       fontSize: FONT_SIZE_EXTRA_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: theme.SECONDARY_TEXT_COLOR,
-      paddingBottom: 1
+      paddingBottom: 12
     },
     rawContainer: {
       flexDirection: 'row',
@@ -230,6 +230,7 @@ export const getStyles = theme =>
     },
     dataContainer: {
       // backgroundColor: '#0E0E0E'
+
     },
     line: {
       borderWidth: 1,

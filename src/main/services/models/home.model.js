@@ -13,7 +13,7 @@ const getUserDetails = (params, options: OptionsModel) => {
   POST('getUserDetails', params, options);
 };
 
-const updateUserDetails = (params: UserUpdateModel, options: OptionsModel) => {
+const updateUserDetails = (params: UserUpdateModel, options: OptionsModel,) => {
   POST('userBasicInfoUpdate', params, options);
 };
 

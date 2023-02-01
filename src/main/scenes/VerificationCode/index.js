@@ -74,11 +74,12 @@ export function VerificationCode({ navigation, route }) {
 
 
   const handleOTP = (code) => {
+
     console.log("k")
     const otpData = {
       email: route.params.toEmail,
       otpCode:
-        codedata && codedata.length === 4 ? Number(codedata) : Number(code),
+        Number(code),
     };
     console.log("otp data", otpData)
     dispatch(

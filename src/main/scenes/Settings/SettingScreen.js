@@ -76,7 +76,7 @@ export default function SettingScreen({ navigation }) {
 
   useEffect(() => {
     getAsyncStorage("User_data").then((user) => {
-      console.log("user--->", user);
+      console.log("userda--->", user);
       setUserData(user);
       if (user && user.isBiometrySet && user.isBiometrySet === "Yes") {
         setFaceIdEnabled(true);
@@ -163,7 +163,7 @@ export default function SettingScreen({ navigation }) {
   };
 
   const DeleteAlert = () =>
-    Alert.alert('Delete account confirmation', 'Are you sure ? Deleting the account will erase all your data.', [
+    Alert.alert('Delete account confirmation', 'Are you sure? Deleting the account will erase all your data.', [
       {
         text: 'Cancel',
         onPress: () => console.log('Cancel Pressed'),
@@ -213,6 +213,7 @@ export default function SettingScreen({ navigation }) {
                 name="keyboard-arrow-right"
                 color={theme.PRIMARY_TEXT_COLOR}
                 size={24}
+                onPress={() => navigation.navigate('EditProfile')}
               />
             </TouchableOpacity>
           </View>
@@ -225,6 +226,7 @@ export default function SettingScreen({ navigation }) {
               <Icon
                 name="keyboard-arrow-right"
                 color={theme.PRIMARY_TEXT_COLOR}
+                onPress={() => navigation.navigate('ChangePassword')}
                 size={24}
               />
             </TouchableOpacity>

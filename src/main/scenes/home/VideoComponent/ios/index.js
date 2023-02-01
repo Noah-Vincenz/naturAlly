@@ -1,15 +1,16 @@
-import React, {useState, useRef} from 'react';
-import {View, TouchableOpacity} from 'react-native';
-import {useTranslation} from 'react-i18next';
-import {useSelector} from 'react-redux';
+import React, { useState, useRef } from 'react';
+import { View, TouchableOpacity } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 import Icon from 'react-native-vector-icons/dist/Ionicons';
 import Icons from 'react-native-vector-icons/dist/MaterialCommunityIcons';
 import Video from 'react-native-video';
-import {getStyles} from './styles';
+import { getStyles } from './styles';
 
-export const VideoComponentIOS = ({navigation}) => {
+export const VideoComponentIOS = ({ navigation, videoId }) => {
+  console.log("b=bbbbbbb--bb", videoId)
   const theme = useSelector(state => state.ThemeReducer.theme);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [videoPlayPause, setVideoPlayPause] = useState(true);
   const styles = getStyles(theme);
   const player = useRef('');
@@ -45,7 +46,7 @@ export const VideoComponentIOS = ({navigation}) => {
   //     // this is done here
   //     // ok now the theme is good to look
   // }
-  const load = ({duration}) => setDuration(duration);
+  const load = ({ duration }) => setDuration(duration);
 
   // const fullScreenFunc = () => {
   //     Orientation.getOrientation((err, orientation) => {

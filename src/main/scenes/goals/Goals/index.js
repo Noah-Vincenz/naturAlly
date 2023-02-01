@@ -577,7 +577,7 @@ export function Goals({ navigation }) {
               </View>
               <View style={styles.rawView}>
                 <View style={styles.monthlyRowContainer}>
-                  <Text style={[styles.labelTextTwo, { flex: 0.5 }]}>
+                  <Text style={[styles.labelTextTwo, { flex: 1 }]}>
                     {t('Goals.MarsLoadingScreen.MonthlyContribution')}
                   </Text>
                   <Text
@@ -586,7 +586,7 @@ export function Goals({ navigation }) {
                       styles.labelTextTwo,
                       styles.primaryTextColor,
                       {
-                        flex: 0.5,
+                        flex: 1,
                         textAlign: 'right',
                       },
                     ]}>

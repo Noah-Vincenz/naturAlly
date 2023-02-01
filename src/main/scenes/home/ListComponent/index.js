@@ -9,24 +9,27 @@ import Icon from 'react-native-vector-icons/dist/MaterialCommunityIcons';
 import { getStyles } from "./style";
 
 
-export const VideoList = ({ item, onPress }) => {
+export const VideoList = ({ item, onPress, }) => {
+    console.log("vedieeeeoooitem-----------", item)
+    console.log("viere-----------", item.id?.videoId, item)
     const theme = useSelector((state) => state.ThemeReducer.theme);
     const styles = getStyles(theme);
     return (
-        <View style={styles.videoListContainer}>
+        item && item?.snippet && <View style={styles.videoListContainer}>
+
             <TouchableOpacity style={styles.button1} onPress={() => onPress()}>
                 <View>
-                    <Image style={styles.videoImage} source={item.thumbnail} />
+                    <Image style={styles.videoImage} source={{ uri: `https://i.ytimg.com/vi/${item?.id?.videoId}/hqdefault.jpg` }} />
                     <View style={styles.videoListTextContainer}>
                         <View style={styles.videoListInnerTextContainer}>
-                            <Text style={styles.videoTimer}>{item.time}</Text>
+                            <Text style={styles.videoTimer}>{item?.snippet?.publishTime}</Text>
                         </View>
                     </View>
                 </View>
                 <View style={styles.videoDescriptionContainer}>
-                    <Text style={styles.videoTitle}>{item.title}</Text>
-                    <Text style={styles.videoChannel}>{item.channelName}</Text>
-                    <Text style={styles.videoViews}>{item.viewsCount} views</Text>
+                    <Text style={styles.videoTitle}>{item.snippet.title}</Text>
+                    <Text style={styles.videoChannel}>{item.snippet.channelTitle}</Text>
+                    <Text style={styles.videoViews}> views</Text>
                 </View>
             </TouchableOpacity>
             <TouchableOpacity style={styles.button2}>

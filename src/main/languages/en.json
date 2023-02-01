@@ -835,7 +835,10 @@
     "CreatePasswordPlaceholder": "Create Password",
     "ConfirmPasswordPlaceholder": "Confirm Password",
     "BottomLink": "Already have an account?",
-    "BottomActiveLink": "Sign in"
+    "BottomActiveLink": "Sign in",
+    "CreateNewPasswordPlaceholder": "Create New Password",
+    "ConfirmNewPasswordPlaceholder": "Confirm New Password",
+    "CurrentPasswordPlaceholder": "Current Password"
   },
   "ForgotPassword": {
     "h1": "You forgot your password?",

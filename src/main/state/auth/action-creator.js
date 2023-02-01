@@ -122,6 +122,7 @@ export const resetPassword = (params, callback) => {
   return dispatch => {
     resetPasswordRequest(params, {
       success: async result => {
+        console.log("rsult++++++ password", result)
         // .. set user data
         if (callback) {
           callback(result);
@@ -130,6 +131,7 @@ export const resetPassword = (params, callback) => {
         dispatch({ type: RESET_PW_SUCCESS, payload: result });
       },
       error: error => {
+        console.log("rsult++++++ error", error)
         dispatch({
           type: RESET_PW_FAILURE,
           payload: error.data

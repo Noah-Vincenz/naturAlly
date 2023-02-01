@@ -101,7 +101,8 @@ export const getStyles = (theme) =>
         },
         videoImage: {
             width: wp('45%'),
-            height: wp('30%')
+            // height: wp('30%')
+            height: 100
         },
         videoListTextContainer: {
             position: 'absolute',

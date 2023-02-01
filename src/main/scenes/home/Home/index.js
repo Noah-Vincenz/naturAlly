@@ -15,6 +15,7 @@ import { getUserDetailAction } from '../../../state/home/action-creator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAsyncStorage, setAsyncStorage } from '../../../util/StorageHelper';
 import moment from 'moment';
+import { Linking } from 'react-native';
 
 export const HomeScreen = ({ navigation }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -71,7 +72,9 @@ export const HomeScreen = ({ navigation }) => {
         <View style={styles.buttonToggleContainer}>
           <TouchableOpacity
             style={styles.channelContainer}
-            onPress={() => navigation.navigate('Channel')}>
+            onPress={() => navigation.navigate('Channel')}
+          // onPress={() => Linking.openURL('https://www.youtube.com/channel/UCQxtLzG3ckdfsnxd8MDfx2g')}
+          >
             <Text style={styles.channelText}>
               {t('Sun.Channel').toUpperCase()}
             </Text>
