@@ -172,7 +172,11 @@ export default function EditProfile({ navigation }) {
                 const setData = {
                     ...userData,
                     phoneNo: phoneNo,
-                    first_name: fname
+                    first_name: fname,
+                    last_name: lname,
+                    email: emailAdd,
+
+
                 }
 
 
@@ -182,12 +186,7 @@ export default function EditProfile({ navigation }) {
                 setAsyncStorage('User_data', setData).then(data => {
                     dispatch(updateUserDetailAction(setData));
                     console.log("updated API-------", data)
-
-                    // setTimeout(() => {
-                    //     navigation.navigate('Sign In');
-                    // }, 200);
-
-
+                    navigation.goBack()
                 });
             } else {
                 Toast.show({

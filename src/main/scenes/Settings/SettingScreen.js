@@ -89,7 +89,7 @@ export default function SettingScreen({ navigation }) {
         setThemeEnabled(true);
       }
     });
-  }, []);
+  });
 
   const onChangeTheme = async (val) => {
     toggleThemeSwitch(val);
