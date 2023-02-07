@@ -10,7 +10,7 @@ import {
   removeAsyncStorage,
 } from './src/main/util/StorageHelper.js';
 import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
-import { reducer, initialState } from './src/main/reducer.js';
+import {reducer, initialState} from './src/main/reducer.js';
 
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
 import {BanksApiUtils} from './src/util/BanksApiUtils.js';
@@ -190,7 +190,7 @@ export default App = () => {
             );
           } else {
             // user already exists
-            dispatch({ type: 'NOT_LOADING' });
+            dispatch({type: 'NOT_LOADING'});
             Alert.alert(
               'Authentication Error',
               'User credentials already exist.\nPlease sign in.',
