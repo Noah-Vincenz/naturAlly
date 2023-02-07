@@ -17,7 +17,7 @@ import MakePayment from '../../src/main/scenes/finances/MakePayment';
 const getTestData = () => {
   const mock = jest.fn();
   const mockedParams = {
-    route: {params: {fromAccountInfo: '', fromAccount: '' }},
+    route: {params: {fromAccountInfo: '', fromAccount: ''}},
     navigation: '',
   };
   return ({getByText, getByTestId} = render(
