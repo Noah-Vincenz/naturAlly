@@ -1,23 +1,23 @@
 import '@testing-library/jest-native/extend-expect';
 import 'react-native-gesture-handler/jestSetup';
 import axios from 'axios';
-import { baseurl } from '../../src/main/config/authConfig';
+import {baseurl} from '../../src/main/config/authConfig';
 import {
   fireEvent,
   render,
   screen,
   toHaveProp,
 } from '@testing-library/react-native';
-import { Provider, useSelector } from 'react-redux';
-import { store } from '../../src/main/store';
-import { OptimiseProfileScreen } from '../../src/main/scenes/profile/OptimiseProfileScreen';
+import {Provider, useSelector} from 'react-redux';
+import {store} from '../../src/main/store';
+import {OptimiseProfileScreen} from '../../src/main/scenes/profile/OptimiseProfileScreen';
 
 jest.mock('@react-native-clipboard/clipboard', () => jest.fn());
 
 const getTestData = () => {
   const mock = jest.fn();
 
-  return ({ getByText, getByTestId } = render(
+  return ({getByText, getByTestId} = render(
     <Provider store={store}>
       <OptimiseProfileScreen />
     </Provider>,
@@ -33,7 +33,7 @@ jest.mock('react-i18next', () => ({
     return {
       t: str => str,
       i18n: {
-        changeLanguage: () => new Promise(() => { }),
+        changeLanguage: () => new Promise(() => {}),
       },
     };
   },
