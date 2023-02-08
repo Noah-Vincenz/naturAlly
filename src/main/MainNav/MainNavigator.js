@@ -1,11 +1,11 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import { useSelector } from 'react-redux';
-import { WHITE_DARK, ORANGE_RISK } from '../../main/resources/styles/colours';
-import { Splash } from '../scenes/Splash';
-import { LandingNavStack } from '../scenes/landing/LandingNavStack';
-import { MyDrawer } from '../scenes/Screens';
+import {NavigationContainer} from '@react-navigation/native';
+import {createStackNavigator} from '@react-navigation/stack';
+import {useSelector} from 'react-redux';
+import {WHITE_DARK, ORANGE_RISK} from '../../main/resources/styles/colours';
+import {Splash} from '../scenes/Splash';
+import {LandingNavStack} from '../scenes/landing/LandingNavStack';
+import {MyDrawer} from '../scenes/Screens';
 
 const SplashStack = createStackNavigator();
 const RootStack = createStackNavigator();
@@ -14,10 +14,10 @@ const Stack = createStackNavigator();
 const RootNavigator = () => {
   const state = useSelector(state => state.authReducer.userToken);
   return (
-    <RootStack.Navigator screenOptions={{ headerShown: false }}>
+    <RootStack.Navigator screenOptions={{headerShown: false}}>
       {state == null ||
-        state?.profileCompleted == false ||
-        state?.loggedIn == false ? (
+      state?.profileCompleted == false ||
+      state?.loggedIn == false ? (
         <RootStack.Screen
           name="LandingNavStack"
           component={LandingNavStack}
@@ -36,7 +36,7 @@ const RootNavigator = () => {
 
 const SplashNavigator = () => {
   return (
-    <SplashStack.Navigator screenOptions={{ headerShown: false }}>
+    <SplashStack.Navigator screenOptions={{headerShown: false}}>
       <SplashStack.Screen name="Splash Screen" component={Splash} />
     </SplashStack.Navigator>
   );
@@ -59,7 +59,7 @@ const MainNavigator = () => {
   };
   return (
     <NavigationContainer theme={MyDarkTheme}>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Navigator screenOptions={{headerShown: false}}>
         {/* <Stack.Screen name="SplashScrn" component={SplashNavigator} /> */}
 
         <Stack.Screen name="RootNavigator" component={RootNavigator} />
