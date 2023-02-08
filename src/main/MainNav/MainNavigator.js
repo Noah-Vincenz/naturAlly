@@ -60,10 +60,9 @@ const MainNavigator = () => {
   return (
     <NavigationContainer theme={MyDarkTheme}>
     <Stack.Navigator screenOptions={{headerShown: false}}>
-    {/*<Stack.Screen name="SplashScrn" component={SplashNavigator}/> */}
-
-      <Stack.Screen name="RootNavigator" component={RootNavigator} />
-      </Stack.Navigator>
+     <Stack.Screen name="SplashScrn" component={SplashNavigator}/>
+     <Stack.Screen name="RootNavigator" component={RootNavigator} />
+   </Stack.Navigator>
     </NavigationContainer>
   );
 };
