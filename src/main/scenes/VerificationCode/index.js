@@ -1,272 +1,169 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, {useState, useEffect, useReducer} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
 import {
   SafeAreaView,
   Text,
-  TouchableOpacity,
-  View,
   Image,
+  View,
   ImageBackground,
-  ScrollView,
+  StyleSheet,
+  Platform,
 } from 'react-native';
-import OtpInputs from 'react-native-otp-inputs';
-import OTPInputView from '@twotalltotems/react-native-otp-input'
+import {getStyles} from './style';
+// import { reducer, initialState } from "../../reducer";
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {restoreUsertoken} from '../../state/auth/action-creator';
+import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
+import TouchID from 'react-native-touch-id';
 
-import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
-import Toast from 'react-native-toast-message';
-import { useTranslation } from 'react-i18next';
-import { useSelector, useDispatch } from 'react-redux';
-import { getStyles } from './style';
-import {
-  widthPercentageToDP as wp,
-  heightPercentageToDP as hp,
-} from 'react-native-responsive-screen';
-import { BLACK } from 'resources/styles/colours';
-import { FONT_SIZE_STANDARD_LARGE } from 'resources/styles/typography';
-import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
-import {
-  resendOTP,
-  restoreUsertoken,
-  verifyOTP,
-} from "../../state/auth/action-creator";
-
-export function VerificationCode({ navigation, route }) {
-  const [otpcode, setOtpCode] = useState(route?.params?.otp);
-  const [forgotPass, setForgotPass] = useState(false);
-  const [code, setCode] = useState('');
-  const [resendCode, setResendCode] = useState('');
-  const theme = useSelector(state => state.ThemeReducer.theme);
-  const { t } = useTranslation();
-  const [clickevnt, setclickevent] = useState(false);
-  const themeColor = useSelector(state => state.ThemeReducer.color);
-  const states = useSelector(state => state.authReducer);
-  const styles = getStyles(theme, themeColor);
+export const Splash = ({navigation}) => {
+  // const [state, dispatch] = useReducer(reducer, initialState);
   const dispatch = useDispatch();
-
-  const handleSubmit = (handlecode) => {
-    // const otpData = {
-    //   email: route.params.toEmail,
-    //   otpCode: clickevnt ? Number(handlecode) : Number(code),
-    // };
-    // console.log("jhbdccb", {
-    //   email: route.params.toEmail,
-    //   otpCode: clickevnt ? Number(handlecode) : Number(code),
-    // });
-    // console.log("good to go otp")
-    // dispatch(
-    //   verifyOTP(otpData, result => {
-    //     if (result && result.token) {
-    //       Toast.show({
-    //         type: 'customToast',
-    //         text1: 'Otp verified successfully',
-    //       });
-    //       setAsyncStorage('token', `Bearer ${result.token}`);
-    //       // navigation.navigate('Color Selection');
-    //       bootstrapAsync();
-    //     } else {
-    //       Toast.show({
-    //         type: 'customToast',
-    //         text1: 'Invalid Otp',
-    //       });
-    //     }
-    //   }),
-    // );
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const styles = getStyles(theme);
+  const rnBiometrics = new ReactNativeBiometrics({
+    allowDeviceCredentials: true,
+  });
+  const optionalConfigObject = {
+    title: 'Authentication', // Android
+    imageColor: '#c4c4c4', // Android
+    imageErrorColor: '#ff0000', // Android
+    sensorDescription: '', // Android
+    sensorErrorDescription: 'Failed', // Android
+    cancelText: 'Cancel', // Android
+    fallbackLabel: 'Show Passcode', // iOS (if empty, then label is hidden)
+    unifiedErrors: true, // use unified error messages (default false)
+    passcodeFallback: true, // iOS - allows the device to fall back to using the passcode, if faceid/touch is not available. this does not mean that if touchid/faceid fails the first few times it will revert to passcode, rather that if the former are not enrolled, then it will use the passcode.
   };
 
+  const androidBiometric = async userTokenFromStorage => {
+    let epochTimeSeconds = Math.round(new Date().getTime() / 1000).toString();
+    let payload = epochTimeSeconds + 'some message';
+    const {available, biometryType} = await rnBiometrics.isSensorAvailable();
+    rnBiometrics.createKeys().then(resultObject => {
+      const {publicKey} = resultObject;
+      console.log(publicKey);
+    });
+    if (
+      (available && biometryType === BiometryTypes.TouchID) ||
+      (available && biometryType === BiometryTypes.FaceID)
+    ) {
+      return;
+    } else if (available && biometryType === BiometryTypes.Biometrics) {
+      rnBiometrics.biometricKeysExist().then(resultObject => {
+        const {keysExist} = resultObject;
 
-  const handleOTP = (code) => {
-    console.log("k")
-    const otpData = {
-      email: route.params.toEmail,
-      otpCode:
-        codedata && codedata.length === 4 ? Number(codedata) : Number(code),
-    };
-    console.log("otp data", otpData)
-    dispatch(
-      verifyOTP(otpData, result => {
-        console.log("result++++++", result)
-        if (result.user.isVerified == true && result.token) {
-          Toast.show({
-            type: "customToast",
-            text1: "Otp verified successfully",
-          });
-          setAsyncStorage("token", `Bearer ${result.token}`);
-          // navigation.navigate('Color Selection');
-          bootstrapAsync();
+        if (keysExist) {
+          rnBiometrics
+            .createSignature({
+              promptMessage: 'Sign in',
+              payload: payload,
+            })
+            .then(resultObject => {
+              const {success, signature} = resultObject;
+
+              if (success) {
+                navigationFunc(userTokenFromStorage);
+              }
+            });
         } else {
-          Toast.show({
-            type: "customToast",
-            text1: "Invalid Otp",
-          });
-        }
-      })
-    );
-  }
-
-  useEffect(() => {
-    if (route?.params?.forgotPass == true) {
-      setForgotPass(true);
-    }
-  }, [route]);
-
-  const handleLinkPress = () => {
-    const otpData = {
-      email: route.params.toEmail,
-    };
-    dispatch(
-      resendOTP(otpData, (result) => {
-        if (result && result.message) {
-          Toast.show({
-            type: "customToast",
-            text1: result.message.toString(),
-          });
-        }
-      })
-    );
-  };
-
-
-  const bootstrapAsync = async () => {
-    if (forgotPass) {
-      navigation.navigate("New Password");
-    } else {
-      getAsyncStorage("User_data").then((userTokenFromStorage) => {
-        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
-          const setData = {
-            ...userTokenFromStorage,
-            loggedIn: true,
-          };
-          dispatch(restoreUsertoken(setData));
-          setAsyncStorage("User_data", setData).then((_) => {
-            navigation.navigate("Face Id");
-          });
+          console.log('Keys do not exist or were deleted');
         }
       });
+    } else {
+      console.log('Biometrics not supported', biometryType);
     }
   };
+
+  const iosBiometric = userTokenFromStorage => {
+    TouchID.isSupported(optionalConfigObject)
+      .then(biometryType => {
+        console.log('biometryType', biometryType);
+        if (biometryType === 'FaceID' || biometryType === 'TouchID') {
+          touchIdFunc(userTokenFromStorage);
+        } else {
+          touchIdFunc(userTokenFromStorage);
+        }
+      })
+      .catch(error => {
+        console.log('iosBiometric error', error);
+      });
+  };
+
+  const touchIdFunc = userTokenFromStorage => {
+    TouchID.authenticate('', optionalConfigObject)
+      .then(success => {
+        if (success) {
+          navigationFunc(userTokenFromStorage);
+        }
+      })
+      .catch(err => {
+        console.log('touchIdFunc error', err);
+      });
+  };
+
+  const navigationFunc = userTokenFromStorage => {
+    setTimeout(() => {
+      if (userTokenFromStorage.profileCompleted == false) {
+        navigation.navigate('RootNavigator', {
+          screen: 'LandingNavStack',
+        });
+      } else {
+        navigation.navigate('RootNavigator', {screen: 'Main Tabs'});
+      }
+    }, 4000);
+  };
+
+  useEffect(() => {
+    const bootstrapAsync = async () => {
+      getAsyncStorage('User_data').then(userTokenFromStorage => {
+        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+          if (
+            userTokenFromStorage &&
+            userTokenFromStorage.isBiometrySet === 'Yes' &&
+            userTokenFromStorage.loggedIn == true
+          ) {
+            Platform.OS === 'android'
+              ? androidBiometric(userTokenFromStorage)
+              : iosBiometric(userTokenFromStorage);
+          } else {
+            navigationFunc(userTokenFromStorage);
+          }
+        } else {
+          setTimeout(() => {
+            navigation.navigate('RootNavigator', { screen: 'LandingNavStack' });
+          }, 4000);
+        }
+      });
+    };
+    bootstrapAsync();
+  }, []);
+
   return (
-    <View style={styles.safeArea} testID="@VerificationCodeScreen">
+    <SafeAreaView style={styles.safeArea} testID="@SplashScreen">
       <ImageBackground
-        testID="@ImgBG"
-        source={require("resources/img/login-background.png")}
+        testID="@ImageBG"
+        source={require('resources/img/splash-background.png')}
         resizeMode="cover"
-        style={{ flex: 1 }}>
-        <ScrollView>
-          <View style={styles.LogoImageContainer}>
-            {theme.mode === "Dark" ? (
-              <Image
-                source={require("resources/img/naturAlly-logo-dark.png")}
-                style={styles.imageLogo}
-              />
-            ) : (
-              <Image
-                source={require("resources/img/naturAlly-logo-light.png")}
-                style={styles.imageLogo}
-              />
-            )}
-          </View>
-          <Text style={styles.HeadingText}>
-            {t("VerificationCode.HeadingText")}
-          </Text>
-          <View style={styles.paragraphContainer}>
-            <Text style={styles.paragraphText}>
-              {t("VerificationCode.ParagraphText")}
-            </Text>
-          </View>
-          <View style={styles.otpinputcontainer}>
-            {/* <OtpInputs
-              testID="@OTPInput"
-
-              // handleChange={code}
-              numberOfInputs={4}
-              inputContainerStyles={{}}
-              inputStyles={styles.otpInput}
-              style={styles.otpStyle}
-              keyboardType={'phone-pad'}
-              // onSubmitEditing={() => {
-              //   console.log('code');
-              // }}
-              handleChange={code => {
-                if (code.length === 4) {
-                  // setCode(code);
-                  setclickevent(true)
-                  handleSubmit(code)
-                } else {
-                  setCode(code);
-                }
-              }}
-
-            /> */}
-            <OTPInputView
-              testID="@OTPInput"
-
-              style={styles.otpStyle}
-              // code={code}
-              autoFocusOnLoad
-              onCodeChanged={code}
-              codeInputFieldStyle={styles.underlineStyleBase}
-              codeInputHighlightStyle={styles.underlineStyleHighLighted}
-              editable={true}
-              keyboardType={'number-pad'}
-              pinCount={4}
-              onCodeFilled={(code => {
-
-                if (code.length === 4) {
-                  //setCode(code);
-
-                  handleOTP(code)
-                  console.log("otp is this ", code)
-                } else {
-                  console.log("no! otp is wrong ")
-                }
-              })}
-
+        style={{flex: 1}}>
+        <View style={styles.imageContainer}>
+          {theme.mode === 'Dark' ? (
+            <Image
+              source={require('resources/img/naturAlly-logo-dark.png')}
+              style={styles.image}
             />
-          </View>
-          <TouchableOpacity
-            style={styles.bottomLinkContainer}
-            onPress={handleLinkPress}
-          >
-            <Text style={styles.bottomLinkText}>
-              {t("VerificationCode.BottomLink")}{" "}
-              <Text
-                style={{
-                  color: themeColor,
-                }}
-              >
-                {t("VerificationCode.BottomActiveLink")}
-              </Text>
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.iconBtn} onPress={handleSubmit}>
-            {themeColor === theme.GREEN_MERCURY ? (
-              <Image
-                source={require("resources/img/next-btn-green-icon.png")}
-                style={styles.imageIcon}
-              />
-            ) : themeColor === theme.YELLOW_VENUS ? (
-              <Image
-                source={require("resources/img/next-btn-yellow-icon.png")}
-                style={styles.imageIcon}
-              />
-            ) : themeColor === theme.BLUE_EARTH ? (
-              <Image
-                source={require("resources/img/next-btn-blue-icon.png")}
-                style={styles.imageIcon}
-              />
-            ) : themeColor === theme.RED_MARS ? (
-              <Image
-                source={require("resources/img/next-btn-pink-icon.png")}
-                style={styles.imageIcon}
-              />
-            ) : (
-              <Image
-                source={require("resources/img/next-btn-icon.png")}
-                style={styles.imageIcon}
-              />
-            )}
-          </TouchableOpacity>
-        </ScrollView>
+          ) : (
+            <Image
+              source={require('resources/img/naturAlly-logo-light.png')}
+              style={styles.image}
+            />
+          )}
+        </View>
+        <View style={styles.textContainer} testID="@BottomView">
+          <Text style={styles.textnaturally}>naturAlly</Text>
+          <Text style={styles.textnaturallysecond}>Aktiengesellschaft</Text>
+        </View>
       </ImageBackground>
-    </View>
+    </SafeAreaView>
   );
-}
+};
