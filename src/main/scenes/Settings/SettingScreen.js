@@ -6,6 +6,7 @@ import {
   SafeAreaView,
   TouchableOpacity,
   Image,
+  Alert
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import { styles } from "../components/Inputfield/style";
@@ -154,6 +155,17 @@ export default function SettingScreen({ navigation }) {
       }),
     );
   };
+
+  const DeleteAlert = () =>
+    Alert.alert('Delete account confirmation', 'Are you sure? Deleting the account will erase all your data.', [
+      {
+        text: 'Cancel',
+        onPress: () => console.log('Cancel Pressed'),
+        style: 'cancel',
+      },
+      {text: 'Yes', onPress: () => {DeleteUser()}},
+    ]);
+
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
@@ -308,6 +320,20 @@ export default function SettingScreen({ navigation }) {
               switchBorderRadius={50}
             />
           </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>{t('SettingScreen.Delete Account')}</Text>
+            <TouchableOpacity style={styles.rightContainer}
+              onPress={() => { DeleteAlert() }}
+            >
+              <Icon
+                name="keyboard-arrow-right"
+                color={theme.PRIMARY_TEXT_COLOR}
+                size={24}
+              />
+            </TouchableOpacity>
+          </View>
+
 
           <View style={styles.rowContainer}>
             <Text style={styles.label}>{t("SettingScreen.DarkMode")}</Text>
