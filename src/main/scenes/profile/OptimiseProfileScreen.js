@@ -42,7 +42,7 @@ export function OptimiseProfileScreen({route, navigation}) {
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
           titleName={'naturAlly'}
-          leftIßmage={require('../../resources/img/ic-back.png')}
+          leftImage={require('../../resources/img/ic-back.png')}
           onLeftImagePress={() => navigation.goBack()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
