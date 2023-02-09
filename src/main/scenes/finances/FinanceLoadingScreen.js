@@ -158,6 +158,7 @@ const getStyles = theme =>
     loadingContainer: {
       position: 'absolute',
       top: Platform.OS === 'android' ? hp(' %') : hp('65%'),
+      top: Platform.OS === 'ios' ? hp('65%') : hp('73%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
