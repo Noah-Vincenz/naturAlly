@@ -89,14 +89,16 @@ export function ProfileScreen({navigation}) {
   useEffect(() => {
     getAsyncStorage('riskProfilingScore').then(riskScore => {
       if (riskScore === null || riskScore === 'null') {
-        setRiskProfileScore('-');
+        setRiskProfileScore('0');
       } else {
+
         setRiskProfileScore(`${riskScore}`);
+
       }
     });
     AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
       if (esgScore === null || esgScore === 'null') {
-        setEsgProfileScore('-');
+        setEsgProfileScore('0');
       } else {
         setEsgProfileScore(`${esgScore}`);
       }
@@ -140,7 +142,7 @@ export function ProfileScreen({navigation}) {
       }
       getAsyncStorage('srriProfile').then(srriProfileFromStorage => {
         setSrriProfile(srriProfileFromStorage);
-        setLoading(true);
+        // setLoading(true);
         if (srriProfileFromStorage === 0) {
           setSrriZeroColourTone(1);
           setSrriOneColourTone(2);
@@ -198,6 +200,7 @@ export function ProfileScreen({navigation}) {
           setSrriFiveColourTone(2);
           setSrriSixColourTone(1);
         }
+        // setLoading(false);
         getAsyncStorage('esgProfile').then(esgProfileFromStorage => {
           setEsgProfile(esgProfileFromStorage);
           setSymbol(
@@ -263,7 +266,7 @@ export function ProfileScreen({navigation}) {
                         testID="@LinearBG"
                         style={[
                           styles.roundDotViewStyle,
-                          {marginLeft: wp('1%')},
+                          { marginLeft: wp('1%') },
                         ]}>
                         <LinearGradient
                           style={styles.linearGradientContainer}
@@ -275,6 +278,9 @@ export function ProfileScreen({navigation}) {
                               {
                                 position: 'absolute',
                                 alignSelf: 'center',
+
+                                top: 2,
+                                left: 8.5
                               },
                             ]}>
                             {riskProfileScore}
@@ -301,6 +307,9 @@ export function ProfileScreen({navigation}) {
                               {
                                 position: 'absolute',
                                 alignSelf: 'center',
+                                top: 2,
+                                left: 8.5
+
                               },
                             ]}>
                             {esgProfileScore}
@@ -355,7 +364,7 @@ export function ProfileScreen({navigation}) {
                   horizontal={true}
                   showsHorizontalScrollIndicator={false}
                   data={friendsList}
-                  renderItem={({item}) => (
+                  renderItem={({ item }) => (
                     <View style={styles.flatListContainer}>
                       <View style={styles.itemViewStyle}>
                         <LinearGradient
@@ -628,16 +637,23 @@ const getStyles = theme =>
       marginLeft: wp('3%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    linearGradientContainer: {padding: wp('3%'), alignItems: 'center'},
+    linearGradientContainer: { padding: wp('3%'), alignItems: 'center' },
     secondViewContainer: {
       paddingVertical: hp('1%'),
     },
     friendListContainer: {
       flexDirection: 'column',
       marginTop: hp('0.5%'),
+
+
+      // alignItems: 'center',
+      // padding: wp('3.5%'),
+      // marginVertical: hp('1.5%'),
+
     },
     flatListStyle: {
       marginHorizontal: wp('2%'),
+      paddingRight: '7%'
     },
     flatListContainer: {
       width: wp('25%'),
