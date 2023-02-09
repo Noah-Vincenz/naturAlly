@@ -6,19 +6,21 @@ import {
   SafeAreaView,
   TouchableOpacity,
   Image,
-} from "react-native";
-import React, { useEffect, useState } from "react";
-import { styles } from "../components/Inputfield/style";
-import { useDispatch, useSelector } from "react-redux";
-import { useTranslation } from "react-i18next";
+  Pressable,
+  Alert
+} from 'react-native';
+import React, {useEffect, useState, useContext} from 'react';
+import {styles} from '../components/Inputfield/style';
+import {useDispatch, useSelector} from 'react-redux';
+import {useTranslation} from 'react-i18next';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_MEDIUM_18,
   FONT_SIZE_SMALL_15,
   FONT_SIZE_SMALL_16,
   FONT_SIZE_STANDARD_SMALL,
-} from "../../resources/styles/typography";
-import { FONT_FAMILY_NETTO_PRO } from "../../resources/styles/fontfamily";
+} from '../../resources/styles/typography';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -28,24 +30,30 @@ import {
   GREY_EXTRA_DARK_1,
   GREY_MEDIUM,
   WHITE_DARK,
-} from "../../resources/styles/colours";
-import { MyAppBar } from "../../components/MyAppBar";
-import { getAsyncStorage, setAsyncStorage } from "../../util/StorageHelper";
-import { Icon } from "react-native-elements";
+} from '../../resources/styles/colours';
+import {MyAppBar} from '../../components/MyAppBar';
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
+import {Icon} from 'react-native-elements';
 import Popover, {
   PopoverMode,
   PopoverPlacement,
-} from "react-native-popover-view";
-import { Switch } from "react-native-switch";
-import { switchTheme } from "../../state/theme/action-creator";
-import { DarkTheme, LightTheme } from "../../util/theme/Themes";
-import "../../../main/util/i18n.config";
-import { updateUser } from "../../state/auth/action-creator";
+} from 'react-native-popover-view';
+import {Switch} from 'react-native-switch';
+import {switchTheme} from '../../state/theme/action-creator';
+import {DarkTheme, LightTheme} from '../../util/theme/Themes';
+import '../../../main/util/i18n.config';
+import {deleteUserAction} from '../../state/home/action-creator';
+import {MyContext} from '../../util/Context'
+import Modal from 'react-native-modalbox';
 
-export default function SettingScreen({ navigation }) {
-  const theme = useSelector((state) => state.ThemeReducer.theme);
+
+
+
+export default function SettingScreen({navigation}) {
+  const theme = useSelector(state => state.ThemeReducer.theme);
+  const {signOut} = useContext(MyContext);
   const styles = getStyles(theme);
-  const { t, i18n } = useTranslation();
+  const {t, i18n} = useTranslation();
   const [userData, setUserData] = useState();
   const ENGLISH_LANGUAGE = "en_GB";
   const GERMAN_LANGUAGE = "de_DE";
@@ -66,10 +74,13 @@ export default function SettingScreen({ navigation }) {
   const dispatchTheme = useDispatch();
   const dispatch = useDispatch();
 
+
+
   useEffect(() => {
     getAsyncStorage("User_data").then((user) => {
-      console.log("user--->", user);
+      // console.log("userda---=====================>>>>>>>>>>>>", user);
       setUserData(user);
+      // console.log('user', user)
       if (user && user.isBiometrySet && user.isBiometrySet === "Yes") {
         setFaceIdEnabled(true);
       }
@@ -81,7 +92,11 @@ export default function SettingScreen({ navigation }) {
         setThemeEnabled(true);
       }
     });
-  }, []);
+  });
+
+
+
+
 
   const onChangeTheme = async (val) => {
     toggleThemeSwitch(val);
@@ -97,6 +112,7 @@ export default function SettingScreen({ navigation }) {
   const onChangeFaceId = async (val) => {
     toggleFaceIdSwitch(val);
     getAsyncStorage("User_data").then((userTokenFromStorage) => {
+      console.log("onChangeFaceId");
       if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
         const setData = {
           ...userTokenFromStorage,
@@ -136,7 +152,6 @@ export default function SettingScreen({ navigation }) {
         break;
     }
   };
-
   const DeleteUser = () => {
     let Deletedata = {
       headers: {},
@@ -155,11 +170,23 @@ export default function SettingScreen({ navigation }) {
     );
   };
 
+  const DeleteAlert = () =>
+    Alert.alert('Delete account confirmation', 'Are you sure? Deleting the account will erase all your data.', [
+      {
+        text: 'Cancel',
+        onPress: () => console.log('Cancel Pressed'),
+        style: 'cancel',
+      },
+      {text: 'Yes', onPress: () => {DeleteUser()}},
+    ]);
+
+
+
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <MyAppBar
-        imageLeftStyle={{ marginLeft: wp("2%") }}
-        titleName={t("Drawer.Settings")}
+        imageLeftStyle={{ marginLeft: wp('2%') }}
+        titleName={t('Drawer.Settings')}
         titleNameStyle={styles.headerLabel}
         leftImage={require("../../resources/img/ic-logo-1.png")}
         onLeftImagePress={() => navigation.openDrawer()}
@@ -175,14 +202,13 @@ export default function SettingScreen({ navigation }) {
               style={styles.profilePictureImg}
             />
           </TouchableOpacity>
-          <Text style={styles.label}>{`${
-            userData && userData.first_name ? userData.first_name : ""
-          } ${userData && userData.last_name ? userData.last_name : ""}`}</Text>
-          <Text
-            style={[styles.labelText, { fontSize: FONT_SIZE_SMALL_16 }]}
-          >{`${userData && userData.email ? userData.email : ""}`}</Text>
+          <Text style={styles.label}>{`${userData && userData.first_name ? userData.first_name : ''
+            } ${userData && userData.last_name ? userData.last_name : ''}`}</Text>
+
+          <Text style={[styles.labelText, {fontSize: FONT_SIZE_SMALL_16}]}>{`${userData && userData.email ? userData.email : ''
+            }`}</Text>
         </View>
-        <View style={{ marginTop: hp("4%") }}>
+        <View style={{marginTop: hp('4%')}}>
           <TouchableOpacity style={styles.topContainer}>
             <Text style={styles.label}>
               {t("SettingScreen.AccountSettings")}
@@ -196,6 +222,7 @@ export default function SettingScreen({ navigation }) {
                 name="keyboard-arrow-right"
                 color={theme.PRIMARY_TEXT_COLOR}
                 size={24}
+                onPress={() => navigation.navigate('EditProfile')}
               />
             </TouchableOpacity>
           </View>
@@ -208,6 +235,7 @@ export default function SettingScreen({ navigation }) {
               <Icon
                 name="keyboard-arrow-right"
                 color={theme.PRIMARY_TEXT_COLOR}
+                // onPress={() => navigation.navigate('ChangePassword')}
                 size={24}
               />
             </TouchableOpacity>
@@ -309,7 +337,20 @@ export default function SettingScreen({ navigation }) {
           </View>
 
           <View style={styles.rowContainer}>
-            <Text style={styles.label}>{t("SettingScreen.DarkMode")}</Text>
+            <Text style={styles.label}>{t('SettingScreen.Delete Account')}</Text>
+            <TouchableOpacity style={styles.rightContainer}
+              onPress={() => { DeleteAlert() }}
+            >
+              <Icon
+                name="keyboard-arrow-right"
+                color={theme.PRIMARY_TEXT_COLOR}
+                size={24}
+              />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.rowContainer}>
+            <Text style={styles.label}>{t('SettingScreen.DarkMode')}</Text>
             <Switch
               value={themeEnabled}
               onValueChange={(val) => {
@@ -396,12 +437,58 @@ export default function SettingScreen({ navigation }) {
   );
 }
 
-const getStyles = (theme) =>
+
+// const DeleteModal = ({
+//   modalText,
+//   modalAlertEnabled,
+//   setModalAlertEnabled,
+// }) => {
+//   const theme = useSelector(state => state.ThemeReducer.theme);
+//   const styles = getStyles(theme);
+//   const { t } = useTranslation();
+
+//   return (
+//     <Modal
+//       style={styles.bottomModal}
+//       position={'bottom'}
+//       entry={'bottom'}
+//       isOpen={modalAlertEnabled}
+//       coverScreen
+//       isDisabled={!modalAlertEnabled}
+//       onClosed={() => setModalAlertEnabled(false)}>
+//       <Text style={styles.singleButtonModalText}></Text>
+//       <View style={styles.modalButtonsView}>
+//         <TouchableOpacity
+//           style={styles.modalButtonLeft}
+//           onPress={() => {
+//             setModalAlertEnabled(false);
+//           }}>
+//           <Text style={[styles.modalButtonText, styles.uppercase]}>
+//             {t('Goals.GoalScreen.no')}
+//           </Text>
+//         </TouchableOpacity>
+//         <TouchableOpacity
+//           testID='@Button'
+//           style={styles.modalButtonRight}
+//           onPress={() => {
+//             setModalAlertEnabled(false);
+//           }}>
+//           <Text style={[styles.modalButtonText, styles.uppercase]}>
+//             {t('ok')}
+//           </Text>
+//         </TouchableOpacity>
+//       </View>
+//     </Modal>
+//   );
+// };
+
+const getStyles = theme =>
   StyleSheet.create({
     container: {
       flex: 1,
       alignItems: "center",
     },
+
     scrollContainer: {
       paddingBottom: hp("2%"),
     },
@@ -480,3 +567,6 @@ const getStyles = (theme) =>
       borderWidth: 0,
     },
   });
+
+
+
