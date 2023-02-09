@@ -26,6 +26,7 @@ import {
   GREY_EXTRA_DARK_1,
   GREY_MEDIUM,
   RED_ERROR,
+  WHITE,
 } from '../../resources/styles/colours';
 import Icon from 'react-native-vector-icons/Ionicons';
 import {LineChart} from 'react-native-chart-kit';
@@ -55,12 +56,12 @@ export default function InvestmentScreen({navigation}) {
   ];
 
   const labelChartData = [
-    {rangeTime: '1H', isSelected: true},
-    {rangeTime: '1D', isSelected: false},
-    {rangeTime: '1W', isSelected: false},
-    {rangeTime: '1M', isSelected: false},
-    {rangeTime: '1Y', isSelected: false},
-    {rangeTime: 'All', isSelected: false},
+    { rangeTime: '1H', isSelected: true },
+    { rangeTime: '1D', isSelected: false },
+    { rangeTime: '1W', isSelected: false },
+    { rangeTime: '1M', isSelected: false },
+    { rangeTime: '1Y', isSelected: false },
+    { rangeTime: 'All', isSelected: false },
   ];
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -125,19 +126,19 @@ export default function InvestmentScreen({navigation}) {
       <TouchableOpacity
         key={index}
         onPress={() =>
-          navigation.navigate('Investment Details', {assetInvestmentData: item})
+          navigation.navigate('Investment Details', { assetInvestmentData: item})
         }
         style={[styles.block, {paddingVertical: 15, marginVertical: hp('1%')}]}>
         <View style={{flexDirection: 'row', flex: 1}}>
           <View style={{flex: 0.25, alignItems: 'center'}}>
             <View style={styles.round}>
-              <Text style={[styles.label, {fontSize: 12}]}>
+              <Text style={[styles.labelText, {fontSize: 12}]}>
                 {item.shortName}
               </Text>
             </View>
           </View>
           <View style={{flex: 0.55}}>
-            <Text style={[styles.label, {marginTop: 4}]}>{item.longName}</Text>
+            <Text style={[styles.labelText, {marginTop: 4}]}>{item.longName}</Text>
             <Text style={[styles.labelText, {marginTop: 10}]}>
               {item.value1}
             </Text>
@@ -170,8 +171,8 @@ export default function InvestmentScreen({navigation}) {
     return (
       <View>
         <View style={[styles.block, styles.rowContainer]}>
-          <Text style={styles.label}>Your balance</Text>
-          <Text style={styles.label}>45,455.31 €</Text>
+          <Text style={styles.labelText}>Your balance</Text>
+          <Text style={styles.labelText}>45,455.31 €</Text>
         </View>
 
         <Text style={styles.label}>Performance</Text>
@@ -249,7 +250,7 @@ export default function InvestmentScreen({navigation}) {
                   style={[
                     styles.labelText,
                     selectedIndex == index
-                      ? {color: theme.PRIMARY_BACKGROUND_COLOR}
+                      ? { color: theme.PRIMARY_BACKGROUND_COLOR }
                       : null,
                   ]}>
                   {item.rangeTime}
@@ -271,6 +272,7 @@ export default function InvestmentScreen({navigation}) {
         keyExtractor={(item, index) => `list-item-${index}`}
         ListHeaderComponent={listHeaderComponent}
         renderItem={renderAssets}
+        style={styles.b}
       />
     </View>
   );
@@ -331,4 +333,6 @@ const getStyles = theme =>
       borderRadius: 12,
     },
     center: {justifyContent: 'center', alignItems: 'center'},
+
+
   });
