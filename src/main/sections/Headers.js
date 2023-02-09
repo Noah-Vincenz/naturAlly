@@ -21,7 +21,7 @@ export const LeftHeader = () => {
       onPress={() => navigation.openDrawer()}
     >
       <Image
-        source={require("resources/img/profile-dark-gr.png")}
+        source={require("resources/img/naturAlly-logo-dark.png")}
         style={styles.buttonImg}
       />
     </TouchableOpacity>
