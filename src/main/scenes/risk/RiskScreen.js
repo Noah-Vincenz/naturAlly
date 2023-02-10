@@ -44,6 +44,7 @@ import {
   isSrri5,
 } from '../profile/util/RiskProfilingCalculation';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import { SlideOutLeft } from 'react-native-reanimated';
 
 export function RiskScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
@@ -51,7 +52,7 @@ export function RiskScreen({route, navigation}) {
   const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
   const [selectedCount, setSelectedCount] = useState(0);
   const [progressList, setProgressList] = useState([]);
-  const [riskProfileScore, setRiskProfileScore] = useState('-');
+  const [riskProfileScore, setRiskProfileScore] = useState('');
   const [allAnswerCheck, setAllAnswerCheck] = useState(false);
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
@@ -69,8 +70,9 @@ export function RiskScreen({route, navigation}) {
       }
     });
     getAsyncStorage('srriProfile').then(srriProfile => {
+      console.log("jbd rish data", srriProfile)
       if (srriProfile === null || srriProfile === 'null') {
-        setSrriProfile('-');
+        setSrriProfile('0');
       } else {
         setSrriProfile(`${srriProfile}`);
       }
@@ -220,7 +222,7 @@ export function RiskScreen({route, navigation}) {
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,
-                    {color: theme.BUTTON_TEXT_COLOR},
+                    { color: theme.BUTTON_TEXT_COLOR },
                   ]}>
                   {riskProfileScore !== '-'
                     ? t('ImpactScreen.ReAssess')
@@ -352,21 +354,27 @@ const getStyles = theme =>
     linearGradientContainer: {
       padding: wp('3%'),
       alignItems: 'center',
+      backgroundColor: 'white'
+
     },
     roundDotViewStyle: {
       borderRadius: 15,
       borderWidth: wp('0.4%'),
       borderColor: theme.PRIMARY_BORDER_COLOR,
       overflow: 'hidden',
+
     },
     counterMainViewStyle: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+
+
     },
     countTextStyle: {
       color: theme.YELLOW_VENUS,
       fontSize: FONT_SIZE_SMALL_15,
+
     },
     scoreTextStyle: {
       position: 'absolute',
