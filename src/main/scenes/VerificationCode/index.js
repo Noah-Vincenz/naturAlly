@@ -9,7 +9,7 @@ import {
   ScrollView,
 } from 'react-native';
 import OtpInputs from 'react-native-otp-inputs';
-import OTPInputView from '@twotalltotems/react-native-otp-input'
+import OTPInputView from '@twotalltotems/react-native-otp-input';
 
 import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import Toast from 'react-native-toast-message';
