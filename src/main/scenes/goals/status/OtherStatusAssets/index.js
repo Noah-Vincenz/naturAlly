@@ -445,7 +445,7 @@ export function OtherStatusAssets({ navigation, route }) {
     return (
       <View style={styles.buttonContainer}>
         <TouchableOpacity
-          testID="@Button"
+          // testID="@Button"
           style={[styles.continueButton, styles.bgColor]}
           onPress={() => navigation.goBack()}>
           <Text

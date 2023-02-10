@@ -409,7 +409,7 @@ export function Goals({ navigation }) {
             <Text style={styles.aditext}>
               {t('Goals.Status.srriEnum.srri_12')}
             </Text>
-            <View style={styles.underLine}  testID="@InputAmount">
+            <View style={styles.underLine}>
               <Text style={styles.adinumber}>
                 {`${formatAmount(15000)}\u20AC`}
               </Text>
@@ -417,6 +417,8 @@ export function Goals({ navigation }) {
           </View>
 
         </View>
+
+      
 
         <Text style={[styles.label, { textAlign: 'center' }]}>
           {t('Goals.GoalScreen.my')}
@@ -427,7 +429,7 @@ export function Goals({ navigation }) {
           {t('Goals.GoalScreen.moneyValues')}
         </Text>
 
-        <View style={[styles.block, styles.height]}>
+        {/* <View style={[styles.block, styles.height]}>
           <View style={styles.rawContainer}>
             <View style={{ flexDirection: 'row' }}>
               <Text style={[styles.labelText, styles.primaryTextColor]}>
@@ -445,6 +447,21 @@ export function Goals({ navigation }) {
               />
             </View>
           </View>
+        </View> */}
+
+<View style={styles.adibox}>
+          <View style={styles.adirow}>
+            <Text style={styles.aditext}>
+            {t('Goals.GoalScreen.securitiesAccount')}
+            </Text>
+            <View style={styles.underLine}>
+              <Text style={styles.adinumber}>
+                {`${formatAmount(97500)}\u20AC`}
+              </Text>
+            </View>
+          </View>
+        
+
         </View>
 
         <Text style={[styles.label, { textAlign: 'center' }]}>
