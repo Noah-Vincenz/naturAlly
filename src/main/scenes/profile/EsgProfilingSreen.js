@@ -55,7 +55,7 @@ export function EsgProfilingScreen({navigation}) {
     useState(questionFourOptions);
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [overallPoints, setOverallPoints] = useState(0);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
@@ -95,10 +95,10 @@ export function EsgProfilingScreen({navigation}) {
     setDoneDisabled(questionTwoPoints == null || questionFourPoints == null);
     if (questionTwoPoints != null && questionFourPoints != null) {
       setOverallPoints(
-        questionOnePoints +
-          questionTwoPoints +
-          questionThreePoints +
-          questionFourPoints,
+      questionOnePoints +
+      questionTwoPoints +
+      questionThreePoints +
+      questionFourPoints,
       );
     }
   }, [
