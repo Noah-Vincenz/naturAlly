@@ -95,10 +95,10 @@ export function EsgProfilingScreen({navigation}) {
     setDoneDisabled(questionTwoPoints == null || questionFourPoints == null);
     if (questionTwoPoints != null && questionFourPoints != null) {
       setOverallPoints(
-        questionOnePoints +
-          questionTwoPoints +
-          questionThreePoints +
-          questionFourPoints,
+      questionOnePoints +
+      questionTwoPoints +
+      questionThreePoints +
+      questionFourPoints,
       );
     }
   }, [
@@ -221,7 +221,7 @@ const onMultiSelectionRadioBtnClick = (
 
 const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
   let updatedState = list.map(it =>
-    it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    it.id === item.id ? { ...it, selected: true } : { ...it, selected: false },
   );
   setList(updatedState);
   setPoints(item.points);
