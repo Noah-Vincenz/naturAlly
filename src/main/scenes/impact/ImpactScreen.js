@@ -27,6 +27,8 @@ import {
   EBONY_CLAY,
   GRAY_5,
   SWAMP,
+  RED_ERROR,
+  BLUE_NEPTUNE_DARK
 } from '../../resources/styles/colours';
 import {
   FONT_SIZE_SMALL_10,
@@ -37,6 +39,7 @@ import {
 import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
 import {ProgressChart} from 'react-native-chart-kit';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import {GOLD_IMPACT_DARK} from '../../resources/styles/colours';
 
 export function ImpactScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
@@ -49,25 +52,32 @@ export function ImpactScreen({route, navigation}) {
   const [chartData, setChartData] = useState(null);
   const [portfolioList, setPortfolioList] = useState([]);
   const [investorProfile, setInvestorProfile] = useState(null);
-  const [esgProfileScore, setEsgProfileScore] = useState('-');
+  const [esgProfileScore, setEsgProfileScore] = useState('0');
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
+
+
 
   useEffect(() => {
     makeData();
     getAsyncStorage('esgScore').then(esgScore => {
       getAsyncStorage('portfolioList').then(portfolioList => {
-        if (portfolioList) {
+        if (portfolioList){
           let tempAmount = [];
           let tempLabel = [];
           let themeColorsList = [
-            theme.PRIMARY_GREEN,
+
             theme.RED_MARS,
+            RED_ERROR,
             theme.YELLOW_VENUS,
             theme.ORANGE_PRIMARY,
             theme.BLUE_EARTH,
             theme.GREY_PRIMARY,
+            theme.GREEN_MERCURY,
+            BLUE_NEPTUNE_DARK
+
+
           ];
           setPortfolioList(portfolioList);
           for (let i = 0; i < portfolioList.length; i++) {
@@ -87,7 +97,7 @@ export function ImpactScreen({route, navigation}) {
         }
       });
       if (esgScore === null || esgScore === 'null') {
-        setEsgProfileScore('-');
+        setEsgProfileScore('0');
       } else {
         if (esgScore < 9) {
           setEsgProfileScore(1);
@@ -181,9 +191,8 @@ export function ImpactScreen({route, navigation}) {
           ]}
         />
 
-        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${
-          chartData.labels[index]
-        }`}</Text>
+        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${chartData.labels[index]
+          }`}</Text>
       </View>
     );
   };
@@ -195,7 +204,7 @@ export function ImpactScreen({route, navigation}) {
           imageLeftStyle={{marginLeft: wp('2%')}}
           titleName={t('EarthScreen.impact')}
           titleNameStyle={styles.headerTextStyle}
-          leftImage={require('../../resources/img/ic-logo-1.png')}
+          leftImage={require('../../resources/img/naturAlly-logo-dark.png')}
           onLeftImagePress={() => navigation.openDrawer()}
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
@@ -249,7 +258,7 @@ export function ImpactScreen({route, navigation}) {
               style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
               activeOpacity={1}
               disabled={true}
-              onPress={() => {}}>
+              onPress={() => { }}>
               <Text style={styles.investmentButtonTextStyle}>
                 {t('EarthScreen.CompleteSustainabilityProfile')}
               </Text>
@@ -260,7 +269,7 @@ export function ImpactScreen({route, navigation}) {
                   data={chartData}
                   width={Dimensions.get('window').width / 2}
                   height={200}
-                  strokeWidth={10}
+                  strokeWidth={6}
                   radius={22}
                   withCustomBarColorFromData={true}
                   chartConfig={{
@@ -276,7 +285,7 @@ export function ImpactScreen({route, navigation}) {
                   hasLegend={false}
                   hideLegend={true}
                 />
-                {/* <Text style={styles.percentageText}>{data.data[0] * 100}%</Text> */}
+
                 <FlatList
                   style={styles.flatListStyle}
                   horizontal={false}
@@ -337,7 +346,7 @@ export function ImpactScreen({route, navigation}) {
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
-                  {color: theme.WHITE},
+                  { color: theme.WHITE },
                 ]}>
                 {t('EarthScreen.done')}
               </Text>

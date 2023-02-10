@@ -61,7 +61,7 @@ export function ImpactLoadingScreen({navigation}) {
                 </Text>
 
                 <Text
-                  style={[styles.textMessageHeadStyle, {marginTop: hp('2%')}]}>
+                  style={[styles.textMessageHeadStyle, { marginTop: hp('2%')}]}>
                   {t('EarthScreen.esgProfile')}
                 </Text>
 
@@ -189,7 +189,8 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: Platform.OS === 'android' ? hp('78%') : hp('70%'),
+      top: Platform.OS === 'ios' ? hp('65%') : hp('73%'),
+      // top: Platform.OS === 'android' ? hp('78%') : hp('70%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
