@@ -409,7 +409,7 @@ export function Goals({ navigation }) {
             <Text style={styles.aditext}>
               {t('Goals.Status.srriEnum.srri_12')}
             </Text>
-            <View style={styles.underLine}>
+            <View style={styles.underLine}  testID="@InputAmount">
               <Text style={styles.adinumber}>
                 {`${formatAmount(15000)}\u20AC`}
               </Text>
