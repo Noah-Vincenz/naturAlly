@@ -1,10 +1,10 @@
-import {StyleSheet, Dimensions} from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
 import {
   FONT_SIZE_HEADING,
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,
 } from 'resources/styles/typography';
-import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_16,
@@ -120,6 +120,7 @@ export const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_16,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: theme.PRIMARY_TEXT_COLOR,
+      marginBottom: 20
     },
     block: {
       backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
@@ -134,10 +135,18 @@ export const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: theme.SECONDARY_TEXT_COLOR,
     },
+    labelTextTwo: {
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.SECONDARY_TEXT_COLOR,
+      paddingBottom: 12
+    },
     rawContainer: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      margin: 10,
+      // margin: 8,
+      paddingLeft: 10,
+      paddingRight: 10
     },
     underLine: {
       borderBottomWidth: 1,
@@ -190,7 +199,7 @@ export const getStyles = theme =>
       borderTopLeftRadius: 15,
       borderTopRightRadius: 15,
     },
-    centerView: {alignItems: 'center', justifyContent: 'center', height: 200},
+    centerView: { alignItems: 'center', justifyContent: 'center', height: 200 },
     ringView: {
       height: 60,
       width: 60,
@@ -208,8 +217,8 @@ export const getStyles = theme =>
       justifyContent: 'center',
       alignItems: 'center',
     },
-    plusContainer: {position: 'absolute', bottom: 7},
-    plusText: {color: theme.BUTTON_TEXT_COLOR, fontSize: FONT_SIZE_STANDARD},
+    plusContainer: { position: 'absolute', bottom: 7 },
+    plusText: { color: theme.BUTTON_TEXT_COLOR, fontSize: FONT_SIZE_STANDARD },
     primaryTextColor: {
       color: theme.PRIMARY_TEXT_COLOR,
     },
@@ -221,6 +230,7 @@ export const getStyles = theme =>
     },
     dataContainer: {
       // backgroundColor: '#0E0E0E'
+
     },
     line: {
       borderWidth: 1,
@@ -243,5 +253,40 @@ export const getStyles = theme =>
       paddingVertical: 5,
       alignItems: 'center',
     },
-    secondRowContainer: {width: '70%', justifyContent: 'flex-start'},
+    secondRowContainer: { width: '70%', justifyContent: 'flex-start' },
+
+
+
+
+    //adi style
+
+    adibox: {
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      borderRadius: 10,
+      // alignSelf: 'center',
+      marginLeft: 10,
+      paddingTop: 20
+
+    },
+    adirow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingBottom: 20,
+      paddingLeft: 20,
+      paddingRight: 20,
+      paddingTop: 0
+    },
+    aditext: {
+      fontSize: FONT_SIZE_SMALL_16,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+    },
+    adinumber: {
+      color: RED_MARS_DARK,
+      paddingBottom: 10
+
+    }
+
+
+
   });
