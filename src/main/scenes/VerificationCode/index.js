@@ -175,29 +175,7 @@ export function VerificationCode({navigation, route}) {
             </Text>
           </View>
           <View style={styles.otpinputcontainer}>
-            {/* <OtpInputs
-              testID="@OTPInput"
-
-              // handleChange={code}
-              numberOfInputs={4}
-              inputContainerStyles={{}}
-              inputStyles={styles.otpInput}
-              style={styles.otpStyle}
-              keyboardType={'phone-pad'}
-              // onSubmitEditing={() => {
-              //   console.log('code');
-              // }}
-              handleChange={code => {
-                if (code.length === 4) {
-                  // setCode(code);
-                  setclickevent(true)
-                  handleSubmit(code)
-                } else {
-                  setCode(code);
-                }
-              }}
-
-            /> */}
+            
             <OTPInputView
               testID="@OTPInput"
 
