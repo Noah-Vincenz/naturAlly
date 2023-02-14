@@ -271,7 +271,7 @@ export default function EditProfile({ navigation }) {
 
 
     return (
-        <View>
+        <View testID={'@EditProfileScreen'}>
             <View style={styles.editprofile}>
                 <Button style={styles.editbutton} title="Go back" onPress={() => navigation.goBack()} />
                 <Text style={styles.edittext}>Edit Profile</Text>
