@@ -216,7 +216,7 @@ export default function ChangePassword({ navigation }) {
 
 
     return (
-        <View>
+        <View testID="@ChangePasswordScreen">
             <View style={styles.editprofile}>
                 <Button style={styles.editbutton} title="Go back" onPress={() => navigation.goBack()} />
                 <Text style={styles.edittext}>Change password</Text>
@@ -301,6 +301,7 @@ export default function ChangePassword({ navigation }) {
 
                     <View style={styles.inputFieldContainer}>
                         <Inputfield
+                        testID="@password"
                             style={styles.inputStyle}
                             value={password}
                             onChangeText={val => setPassword(val)}
