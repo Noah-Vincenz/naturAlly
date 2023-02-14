@@ -6,13 +6,12 @@ import {
   SafeAreaView,
   TouchableOpacity,
   Image,
-  Pressable,
   Alert
-} from 'react-native';
-import React, {useEffect, useState, useContext} from 'react';
-import {styles} from '../components/Inputfield/style';
-import {useDispatch, useSelector} from 'react-redux';
-import {useTranslation} from 'react-i18next';
+} from "react-native";
+import React, { useEffect, useState } from "react";
+import { styles } from "../components/Inputfield/style";
+import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_MEDIUM_18,
@@ -179,7 +178,6 @@ export default function SettingScreen({navigation}) {
       },
       {text: 'Yes', onPress: () => {DeleteUser()}},
     ]);
-
 
 
   return (
@@ -349,8 +347,9 @@ export default function SettingScreen({navigation}) {
             </TouchableOpacity>
           </View>
 
+
           <View style={styles.rowContainer}>
-            <Text style={styles.label}>{t('SettingScreen.DarkMode')}</Text>
+            <Text style={styles.label}>{t("SettingScreen.DarkMode")}</Text>
             <Switch
               value={themeEnabled}
               onValueChange={(val) => {
