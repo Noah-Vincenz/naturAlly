@@ -406,13 +406,19 @@ export function Goals({ navigation }) {
             </View>
           </View>
           <View style={styles.adirow}>
-            <Text style={styles.aditext}>
+            <Text style={styles.aditext1}>
               {t('Goals.Status.srriEnum.srri_12')}
             </Text>
             <View style={styles.underLine}>
-              <Text style={styles.adinumber}>
+              {/* <Text style={styles.adinumber}>
                 {`${formatAmount(15000)}\u20AC`}
-              </Text>
+              </Text> */}
+               <TextInput
+                testID="@InputAmount"
+                style={styles.adinumber}
+                value={`${formatAmount(15000)}\u20AC`}
+              />
+              
             </View>
           </View>
 

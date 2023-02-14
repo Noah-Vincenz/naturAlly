@@ -72,11 +72,11 @@ describe('Test Goals home Screen', () => {
     expect(element).toHaveProp('data', [0]);
   });
 
-  // it('test amount data include ","', () => {
-  //   const testId = getTestData();
-  //   const element = testId.getByTestId('@InputAmount');
-  //   expect(element.props.value).toMatch(",");
-  // });
+  it('test amount data include ","', () => {
+    const testId = getTestData();
+    const element = testId.getByTestId('@InputAmount');
+    expect(element.props.value).toMatch(/,/);
+  });
 
   it('test alert ChangesModal should visible', () => {
     const testId = getTestData();

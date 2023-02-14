@@ -280,10 +280,18 @@ export const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_16,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: theme.PRIMARY_TEXT_COLOR,
+    
+    },
+    aditext1: {
+      fontSize: FONT_SIZE_SMALL_16,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+      position:'relative',
+      top:20
     },
     adinumber: {
       color: RED_MARS_DARK,
-      paddingBottom: 10
+      paddingBottom: 1
 
     }
 
