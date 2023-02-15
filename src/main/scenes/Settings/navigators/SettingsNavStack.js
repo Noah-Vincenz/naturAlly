@@ -11,6 +11,8 @@ import {
   RightHeader,
 } from '../../../sections/Headers';
 import SettingScreen from '../SettingScreen';
+import EditProfile from '../EditProfile/EditProfile';
+
 const SettingStack = createStackNavigator();
 
 export const SettingsNavStack = ({route, navigation}) => {
@@ -22,6 +24,11 @@ export const SettingsNavStack = ({route, navigation}) => {
         name="SettingScreen"
         component={SettingScreen}
         options={{headerShown: false}}
+      />
+      <SettingStack.Screen
+        name="EditProfile"
+        component={EditProfile}
+        options={{ headerShown: false }}
       />
     </SettingStack.Navigator>
   );
