@@ -42,16 +42,32 @@ export const getUserDetailAction = (params, callback) => {
 };
 
 export const updateUserDetailAction = (params, callback) => {
+  console.log(params, 'paramsparams');
+
   return dispatch => {
     updateUserDetails(params, {
+
       success: async result => {
         if (callback) {
           callback(result);
         }
+        console.log("paramsda", params)
+        console.log('resultupdateda', result);
+        dispatch(
+          getUserDetailAction({}, result => {
+            console.log("useeffecthomeresultdispa", result.data);
+            if (result && result.data) {
+              console.log("useeffecthomeresudis", result.data);
+
+              saveUserDetail(result.data);
+            }
+          }),
+        );
 
         dispatch({ type: UPDATE_USER_DETAIL_SUCCESS, payload: result });
       },
       error: error => {
+        console.log(error, 'updateUserDetailActionerr');
         dispatch({
           type: UPDATE_USER_DETAIL_FAILURE,
           payload: error.message
