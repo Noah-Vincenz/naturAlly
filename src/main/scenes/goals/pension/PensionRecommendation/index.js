@@ -20,7 +20,7 @@ import {
   GoalAmountExplanationModalAlertOK,
   PensionAmountPredictionExplanationModalAlertOK,
 } from '../PensionRecommendationScreenModalAlert';
-import {useSelector} from 'react-redux';
+import {useSelector} from 'react-redux'; 
 import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import Icon from 'react-native-vector-icons/Ionicons';

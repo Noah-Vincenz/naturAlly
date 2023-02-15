@@ -340,21 +340,7 @@ export const SingleButtonAlertModalOKLarge = ({
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
-    // <Modal
-    //   style={[styles.modal, styles.large]}
-    //   position={"bottom"}
-    //   isOpen={modalAlertEnabled}
-    //   isDisabled={!modalAlertEnabled}
-    //   onClosed={() => setModalAlertEnabled(false)}>
-    //     <Text style={styles.singleButtonModalText}>{modalText}</Text>
-    //     <View style={styles.modalButtonsView}>
-    //         <TouchableOpacity style={styles.modalButtonSingle} onPress={() => {
-    //           setModalAlertEnabled(false);
-    //         }}>
-    //             <Text style={styles.modalButtonText}>OK</Text>
-    //         </TouchableOpacity>
-    //     </View>
-    //   </Modal>
+
     <Modal
       style={styles.bottomModal}
       coverScreen
@@ -377,6 +363,9 @@ export const SingleButtonAlertModalOKLarge = ({
     </Modal>
   );
 };
+
+
+
 
 export const SingleButtonAlertModalOKLargeWithOffset = ({
   modalText,
