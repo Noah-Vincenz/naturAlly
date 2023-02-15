@@ -3,9 +3,13 @@ export interface OptionsModel {
   error: Function;
 }
 export interface UserUpdateModel {
-  colorSelection: String;
-  dateOfBirth: String;
-  postCode: String;
+  email: String;
+  phoneNumber: String;
+  firstName: String;
+  lastName: String;
+  // colorSelection: String;
+  // dateOfBirth: String;
+  // postCode: String;
 }
 export interface NaturallyPointsModel {
   naturallyPoints: Number;
