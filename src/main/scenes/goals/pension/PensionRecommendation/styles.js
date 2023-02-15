@@ -1,8 +1,9 @@
 import { StyleSheet, Dimensions } from 'react-native';
 import {
   FONT_SIZE_HEADING,
-  FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_STANDARD_SMALL,
   FONT_SIZE_SMALL,
+  FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL_16,
 } from 'resources/styles/typography';
 import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
@@ -21,25 +22,29 @@ export const getStyles = theme =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    dateTimePicker: {},
     mainContainer: {
       width: '100%',
       height: '100%',
       padding: '2%',
     },
-    rowContainer: {
+    goalDateView: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
+      // backgroundColor: 'red'
     },
+    dateTimePicker: {flex:1},
     goalDateText: {
       color: theme.RED_MARS,
       fontFamily: FONT_FAMILY_NETTO_PRO,
+      fontSize: FONT_SIZE_EXTRA_SMALL,
     },
+    downArrow: { transform: [{ rotate: '90deg' }] },
     anlageTitleView: {
       flexDirection: 'row',
       flex: 2.2,
       marginRight: '1%',
+      alignItems: 'center'
     },
     infoButton: {
       alignSelf: 'center',
@@ -63,9 +68,9 @@ export const getStyles = theme =>
     },
     trackStyle: { height: 8, borderRadius: 6 },
     sliderStyle: {
+      marginTop: '2%',
       width: '80%',
       alignSelf: 'center',
-      marginTop: '2%',
     },
     sliderThumbStyle: {
       borderRadius: 100,
@@ -74,6 +79,9 @@ export const getStyles = theme =>
       borderColor: theme.WHITE,
       borderWidth: 3,
     },
+    horizontalSpace: {
+      paddingHorizontal: wp('2%'),
+    },
     textWhite: {
       fontSize: FONT_SIZE_SMALL_16,
       color: theme.PRIMARY_TEXT_COLOR,
@@ -81,11 +89,18 @@ export const getStyles = theme =>
     },
     textHeader: {
       fontSize: FONT_SIZE_SMALL_16,
-      color: theme.SECONDARY_TEXT_COLOR,
+      color: theme.PRIMARY_TEXT_COLOR,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       opacity: 0.6,
     },
-    centerText: { textAlign: 'center' },
+    centerText: {
+      textAlign: 'center',
+    },
+    rowContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
     textFooter: {
       fontSize: FONT_SIZE_SMALL_16,
       color: theme.PRIMARY_TEXT_COLOR,
