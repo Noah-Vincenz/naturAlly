@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   Text,
   View,
@@ -7,16 +7,16 @@ import {
   Image,
   ImageBackground,
 } from 'react-native';
-import {useTranslation} from 'react-i18next';
-import {useSelector, useDispatch} from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
 import Inputfield from '../components/Inputfield';
-import {getStyles} from './style';
+import { getStyles } from './style';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
-import {setAsyncStorage} from '../../util/StorageHelper';
-import {restoreUsertoken} from '../../state/auth/action-creator';
+import { setAsyncStorage } from '../../util/StorageHelper';
+import { restoreUsertoken, resetPassword } from '../../state/auth/action-creator';
 
-export function NewPasswordScreen({navigation}) {
+export function NewPasswordScreen({ navigation }) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [closePassword, setClosePassword] = useState(true);
@@ -24,7 +24,7 @@ export function NewPasswordScreen({navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color);
 
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const styles = getStyles(theme, themeColor);
 
   const dispatch = useDispatch();
@@ -49,6 +49,7 @@ export function NewPasswordScreen({navigation}) {
       });
       return false;
     } else {
+
       AsyncStorage.getItem('User_data').then(User_data => {
         if (User_data) {
           const userData = JSON.parse(User_data);
@@ -56,8 +57,11 @@ export function NewPasswordScreen({navigation}) {
             ...userData,
             password: password,
           };
+
+          console.log("new passwpord", setData)
           setAsyncStorage('User_data', setData).then(data => {
-            dispatch(restoreUsertoken(setData));
+            dispatch(resetPassword(setData));
+            console.log("newData()()()", setData)
             setTimeout(() => {
               navigation.navigate('Sign In');
             }, 200);
@@ -76,23 +80,23 @@ export function NewPasswordScreen({navigation}) {
     themeColor === theme.PRIMARY_GREEN
       ? require('resources/img/eye-active-green.png')
       : themeColor === theme.PRIMARY_YELLOW
-      ? require('resources/img/eye-active-yellow.png')
-      : themeColor === theme.PRIMARY_BLUE
-      ? require('resources/img/eye-active-blue.png')
-      : themeColor === theme.PRIMARY_RED
-      ? require('resources/img/eye-active-pink.png')
-      : require('resources/img/eye-active.png');
+        ? require('resources/img/eye-active-yellow.png')
+        : themeColor === theme.PRIMARY_BLUE
+          ? require('resources/img/eye-active-blue.png')
+          : themeColor === theme.PRIMARY_RED
+            ? require('resources/img/eye-active-pink.png')
+            : require('resources/img/eye-active.png');
 
   const eyeInActiveIcon =
     themeColor === theme.PRIMARY_GREEN
       ? require('resources/img/eye-close-active-green.png')
       : themeColor === theme.PRIMARY_YELLOW
-      ? require('resources/img/eye-close-active-yellow.png')
-      : themeColor === theme.PRIMARY_BLUE
-      ? require('resources/img/eye-close-active-blue.png')
-      : themeColor === theme.PRIMARY_RED
-      ? require('resources/img/eye-close-active-pink.png')
-      : require('resources/img/eye-close-active.png');
+        ? require('resources/img/eye-close-active-yellow.png')
+        : themeColor === theme.PRIMARY_BLUE
+          ? require('resources/img/eye-close-active-blue.png')
+          : themeColor === theme.PRIMARY_RED
+            ? require('resources/img/eye-close-active-pink.png')
+            : require('resources/img/eye-close-active.png');
 
   return (
     <View style={styles.safeArea} testID="@NewPasswordScreen">
@@ -100,7 +104,7 @@ export function NewPasswordScreen({navigation}) {
         testID="ImageBG"
         source={require('resources/img/login-background.png')}
         resizeMode="cover"
-        style={{flex: 1}}>
+        style={{ flex: 1 }}>
         <ScrollView>
           <View style={styles.logoImageContainer}>
             {theme.mode === 'Dark' ? (
@@ -185,7 +189,7 @@ export function NewPasswordScreen({navigation}) {
             <Text style={styles.bottomLinkText}>
               {t('Login.BottomLink')}
               {'  '}
-              <Text style={{color: themeColor}}>
+              <Text style={{ color: themeColor }}>
                 {t('Login.BottomActiveLink')}
               </Text>
             </Text>
