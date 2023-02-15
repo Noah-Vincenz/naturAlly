@@ -233,7 +233,7 @@ export default function SettingScreen({navigation}) {
               <Icon
                 name="keyboard-arrow-right"
                 color={theme.PRIMARY_TEXT_COLOR}
-                // onPress={() => navigation.navigate('ChangePassword')}
+                onPress={() => navigation.navigate('ChangePassword')}
                 size={24}
               />
             </TouchableOpacity>
