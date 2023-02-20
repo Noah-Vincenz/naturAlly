@@ -45,7 +45,7 @@ export const getStyles = (theme, themeColor) =>
       color: theme.SECONDARY_TEXT_COLOR,
     },
     otpinputcontainer: {
-      marginTop: hp('3%'),
+      marginTop: hp('5%'),
       alignSelf: 'center',
     },
     bottomLinkContainer: {
@@ -78,6 +78,7 @@ export const getStyles = (theme, themeColor) =>
       fontSize: FONT_SIZE_STANDARD_LARGE,
       width: wp('10%'),
       textAlign: 'center',
+
     },
     otpStyle: {
       flexDirection: 'row',
@@ -85,4 +86,38 @@ export const getStyles = (theme, themeColor) =>
       color: themeColor,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
+
+    borderStyleBase: {
+      width: 30,
+      height: 45
+    },
+
+    borderStyleHighLighted: {
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+    },
+
+    underlineStyleBase: {
+      // width: 30,
+      // height: 45,
+      borderWidth: 0,
+      borderBottomWidth: 1,
+      borderBottomWidth: 2,
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+      marginLeft: wp('2%'),
+      marginRight: wp('2%'),
+      color: themeColor,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      // fontSize: FONT_SIZE_STANDARD_LARGE,
+      fontSize: 24,
+      width: wp('13%'),
+      textAlign: 'center',
+      marginTop: 20,
+
+
+    },
+
+    underlineStyleHighLighted: {
+      borderColor: theme.PRIMARY_BORDER_COLOR,
+    },
+
   });
