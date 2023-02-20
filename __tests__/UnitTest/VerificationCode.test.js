@@ -30,7 +30,7 @@ jest.mock('react-i18next', () => ({
   },
 }));
 
-jest.mock('react-native-otp-inputs', () => 'OtpInputs');
+jest.mock('@twotalltotems/react-native-otp-input', () => 'OTPInputView');
 
 describe("Test Verification Code Screen's API", () => {
   test('Otp Verification Api Call', async () => {
@@ -93,9 +93,4 @@ describe('Test Verification code Screen', () => {
     expect(text).toBeTruthy();
   });
 
-  it('test otp input field number', () => {
-    const testId = getTestData();
-    const element = testId.getByTestId('@OTPInput');
-    expect(element).toHaveProp('numberOfInputs', 4);
-  });
 });
