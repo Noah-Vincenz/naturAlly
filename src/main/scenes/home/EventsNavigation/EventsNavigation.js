@@ -17,8 +17,9 @@ export const EventsNavigation = () => {
                 tabBarItemStyle: { height: hp('10%') },
             }}
         >
+             <EventsNavigationStack.Screen name='Upcoming Events' component={UpcomingEvents} />
             <EventsNavigationStack.Screen name='Past Events' component={PastEvents} />
-            <EventsNavigationStack.Screen name='Upcoming Events' component={UpcomingEvents} />
+           
         </EventsNavigationStack.Navigator>
     )
 }
