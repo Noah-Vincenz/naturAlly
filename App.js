@@ -40,7 +40,7 @@ import {
   setCustomView,
 } from 'react-native-global-props';
 import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
-import TouchID from 'react-native-touch-id';
+
 import {clearLoginUserData} from './src/main/database/DatabaseConfig';
 import {getBiometrictype} from './src/main/state/auth/action-creator';
 import {FONT_FAMILY_NETTO_PRO} from './src/main/resources/styles/fontfamily';
@@ -52,7 +52,7 @@ const moment = require('moment');
 export default App = () => {
   // const [state, dispatch] = useReducer(reducer, initialState);
   const dispatch = useDispatch();
-  const consumerKey = process.env['CONSUMER_KEY'];
+  const consumerKey = process.env.CONSUMER_KEY;
   const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed
   const [themeLoading, setThemeLoading] = useState(true);
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -72,8 +72,13 @@ export default App = () => {
       (available && biometryType === BiometryTypes.TouchID) ||
       (available && biometryType === BiometryTypes.FaceID)
     ) {
-      return;
+      alert('I am android');
     } else if (available && biometryType === BiometryTypes.Biometrics) {
+      rnBiometrics.simplePrompt({
+        promptMessage:
+          'Enter phone screen lock pattern, PIN, password or fingerprint',
+        cancelButtonText: '',
+      });
       dispatch(getBiometrictype(BiometryTypes.Biometrics));
     }
   };
@@ -93,6 +98,11 @@ export default App = () => {
     TouchID.isSupported(optionalConfigObject)
       .then(biometryType => {
         if (biometryType === 'FaceID' || biometryType === 'TouchID') {
+          rnBiometrics.simplePrompt({
+            promptMessage:
+              'Enter phone screen lock pattern, PIN, password or fingerprint',
+            fallbackPromptMessage: 'OOPS! Wrong Password',
+          });
           dispatch(getBiometrictype('FaceID'));
         }
       })
