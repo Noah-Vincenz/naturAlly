@@ -8,8 +8,8 @@ import {
   ImageBackground,
   ScrollView,
 } from 'react-native';
-import OtpInputs from 'react-native-otp-inputs';
-import OTPInputView from '@twotalltotems/react-native-otp-input';
+
+import OTPInputView from '@twotalltotems/react-native-otp-input'
 
 import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import Toast from 'react-native-toast-message';
@@ -174,10 +174,32 @@ export function VerificationCode({navigation, route}) {
               {t("VerificationCode.ParagraphText")}
             </Text>
           </View>
-          <View style={styles.otpinputcontainer}>
-            
-            <OTPInputView
+          <View style={styles.otpinputcontainer}   testID="@OTPInput">
+            {/* <OtpInputs
               testID="@OTPInput"
+
+              // handleChange={code}
+              numberOfInputs={4}
+              inputContainerStyles={{}}
+              inputStyles={styles.otpInput}
+              style={styles.otpStyle}
+              keyboardType={'phone-pad'}
+              // onSubmitEditing={() => {
+              //   console.log('code');
+              // }}
+              handleChange={code => {
+                if (code.length === 4) {
+                  // setCode(code);
+                  setclickevent(true)
+                  handleSubmit(code)
+                } else {
+                  setCode(code);
+                }
+              }}
+
+            /> */}
+            <OTPInputView
+              // testID="@OTPInput"
 
               style={styles.otpStyle}
               // code={code}
