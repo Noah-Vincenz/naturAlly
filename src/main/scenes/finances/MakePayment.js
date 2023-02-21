@@ -44,9 +44,6 @@ import {RadioButtonWithText} from 'src/model/RadioButtons.js';
 import Toast from 'react-native-toast-message';
 import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
 import {paymentAuthAction} from '../../state/finance/action-creator';
-import {MakePaymentAuth} from '../../state/auth/action-creator';
-import axios from 'axios'
-import Base64 from "base-64";
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText
@@ -56,8 +53,7 @@ const getValueTextInputChange = numberAsText => {
 };
 export default function MakePayment({route, navigation}) {
   const {fromAccount} = route.params;
-  console.log("jnksdbs",fromAccount)
-  const  {fromAccountInfo} = route.params;
+  let {fromAccountInfo} = route.params;
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
@@ -76,30 +72,18 @@ export default function MakePayment({route, navigation}) {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const dispatch = useDispatch();
   const [transferTypeList, setTransferTypeList] = useState([
-    { id: 1, name: 'One Off Payment', selected: true },
-    { id: 2, name: 'Standing Order', selected: false },
+    {id: 1, name: 'One Off Payment', selected: true},
+    {id: 2, name: 'Standing Order', selected: false},
   ]);
   const fromAccountData = useSelector(
     state => state.financeReducer.fromAccountData,
   );
   const loginUserData = useSelector(state => state.authReducer.loginUserData);
-  function randomStr(len, arr) {
-    var ans = '';
-    for (var i = len; i > 0; i--) {
-        ans +=
-        arr[Math.floor(Math.random() * arr.length)];
-    }
-    return ans;
-}
-console.log(randomStr(35, 'abcced123456789'));
-  // console.log("form data", fromAccountData)
-  // console.log("login uer data", loginUserData)
 
   if (Object.keys(fromAccountInfo).length === 0) {
     fromAccountInfo = fromAccountData;
   }
-  const onAuthorize = async(e) => {
-   
+  const onAuthorize = () => {
     if (!amount) {
       Toast.show({
         type: 'customToast',
@@ -125,93 +109,66 @@ console.log(randomStr(35, 'abcced123456789'));
       });
       return false;
     } else {
-      function randomStr(len, arr) {
-        var ans = '';
-        for (var i = len; i > 0; i--) {
-            ans +=
-            arr[Math.floor(Math.random() * arr.length)];
-        }
-        return ans;
-    }
-    
-      const appUserId = loginUserData &&
-          loginUserData.mercurySection &&
-          loginUserData.mercurySection.yapilyApplicationUserUuid
+      const appUserId =
+        loginUserData &&
+        loginUserData.mercurySection &&
+        loginUserData.mercurySection.yapilyApplicationUserUuid
           ? loginUserData.mercurySection.yapilyApplicationUserUuid
           : '';
-          
       const params = {
-            "applicationUserId": appUserId,
-            "institutionId": "modelo-sandbox",
-            "callback": "https://REDACTED_YAPILY_HOST/callback/",
-            "paymentRequest": {
-                "paymentIdempotencyId": randomStr(35, '12345abcde'),
-                "amount": {
-                    "amount": amount,
-                    "currency": "GBP"
-                },
-                "reference": reference,
-                "type": "DOMESTIC_PAYMENT",
-                "payee": {
-                    "name": fromAccount.recipientName,
-                    "address": {
-                        "country": "GB"
-                    },
-                    "accountIdentifications": fromAccount.accountIdentifications
-                }
-            }
-        }
-     
-      try {
-        
-      
-        console.log("params", params)
-     
-      const tok = 'REDACTED_YAPILY_CREDENTIAL';
-      const hash = Base64.encode(tok);
-      const Basic = 'Basic ' + hash;
-    
-        const res = await axios.post(`https://REDACTED_YAPILY_HOST/payment-auth-requests?raw=true`, params, 
-        {headers : { 'Authorization' : Basic }})
-        console.log("resrpdata-",res.data)
-        if (res && res.data) {
-       
-        
-           Linking.canOpenURL(res.data.data.authorisationUrl).then(
-            supported => {
-              console.log("supported", supported)
-              if (supported) {
-                console.log("auth URL")
-                Linking.openURL(res.data.data.authorisationUrl);
-              } else {
-                Toast.show({
-                  type: 'customToast',
-                  text1: `Something Went wrong to open URI: ${res.data.data.authorisationUrl}`,
-                });
-              }
+        applicationUserId: appUserId,
+        institutionId: fromAccountInfo.institutionId,
+        callback: 'https://display-parameters.com/',
+        paymentRequest: {
+          payee: {
+            accountIdentifications: fromAccount.accountIdentifications,
+            name: fromAccount.recipientName,
+            address: {
+              country: 'ES',
             },
-          );
-        } 
-        else {
-          Toast.show({
-            type: 'customToast',
-            text1: result ? result.message : 'something went wrong finance',
-          });
-        }
-
-
-      } catch (e) {
-        alert(e)
-       
-
-      }
+          },
+          reference: reference,
+          amount: {
+            amount: amount,
+            currency: 'GBP',
+          },
+          paymentIdempotencyId: '61705fd6-089d-45',
+          type: 'DOMESTIC_PAYMENT',
+          contextType: 'PERSON_TO_PERSON',
+          payer: {
+            accountIdentifications: fromAccountInfo.accountIdentifications,
+            name: fromAccountInfo.nickname,
+          },
+          paymentDateTime: moment().toDate(),
+        },
+      };
+      dispatch(
+        paymentAuthAction(params, result => {
+          console.log('result====', result);
+          if (result && result.data) {
+            // setIsModalVisible(true);
+            Linking.canOpenURL(result.data.data.authorisationUrl).then(
+              supported => {
+                if (supported) {
+                  Linking.openURL(result.data.data.authorisationUrl);
+                } else {
+                  Toast.show({
+                    type: 'customToast',
+                    text1: `Something Went wrong to open URI: ${result.data.data.authorisationUrl}`,
+                  });
+                }
+              },
+            );
+          } else {
+            Toast.show({
+              type: 'customToast',
+              text1: result ? result.message : 'something went wrong',
+            });
+          }
+        }),
+      );
     }
-  }
-      
-
-
-
- 
+  };
 
   const onRadioBtnClick = item => {
     // if (item.name != 'Standing Order') {
@@ -255,14 +212,14 @@ console.log(randomStr(35, 'abcced123456789'));
           screenName={'FinanceTabNavStack'}
         />
       )}
-      <View style={{ marginHorizontal: 5 }}>
+      <View style={{marginHorizontal: 5}}>
         <View style={[styles.block, {paddingBottom: 10, paddingTop: 5}]}>
           <View style={styles.rowContainer}>
             <View style={{flex: 0.2, marginHorizontal: 5}}>
               <Image
                 testID="@Image"
                 resizeMode="contain"
-                source={{ uri: fromAccountInfo.bankLogo }}
+                source={{uri: fromAccountInfo.bankLogo}}
                 style={styles.mainContainer}
               />
             </View>
@@ -396,10 +353,10 @@ console.log(randomStr(35, 'abcced123456789'));
                   style={[
                     styles.columView,
                     frequency == item
-                      ? { backgroundColor: theme.GREY_PRIMARY }
+                      ? {backgroundColor: theme.GREY_PRIMARY}
                       : {},
                   ]}>
-                  <Text style={[styles.labelText, { marginLeft: wp('5%') }]}>
+                  <Text style={[styles.labelText, {marginLeft: wp('5%')}]}>
                     {item}
                   </Text>
                 </TouchableOpacity>
@@ -567,7 +524,7 @@ const getStyles = theme =>
       justifyContent: 'space-between',
       padding: 10,
     },
-    separator: { borderBottomWidth: 1, borderColor: GRAY_BLACK },
+    separator: {borderBottomWidth: 1, borderColor: GRAY_BLACK},
     buttonView: {
       height: hp('6%'),
       backgroundColor: theme.GREEN_MERCURY,
