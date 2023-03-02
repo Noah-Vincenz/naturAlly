@@ -43,8 +43,8 @@ export default function MyFamily({navigation, route}) {
   const [childrenDob, setChildrenDob] = useState('');
   const {t} = useTranslation();
   const data = {
-    partner: {name: '', dateOfBirth: ''},
-    children: [{name: '', dateOfBirth: ''}],
+    partnerData: {partnerName: '', dateOfBirth: ''},
+    childrens: [{childName: '', dateOfBirth: ''}],
   };
   const [familyData, setFamilyData] = useState(data);
 
@@ -59,72 +59,25 @@ export default function MyFamily({navigation, route}) {
   const [showChildCalender, setShowChildCalender] = useState(false);
   const [dateChildTextColor, setDateChildTextColor] = useState(false);
   const [iconChildColor, setChildIconColor] = useState(false);
-  const [childdata, setChildData] = useState([]);
-
   const dispatch = useDispatch();
 
   const handleSubmit = () => {
-    console.log("Length isssdjkfljsdkfj",);
     const params = {
-        // myFamily: familyData,
-
-    //   myFamily: {
-    //     partner: {
-    //         name: familyData.partner.name,
-    //         dateOfBirth: familyData.partner.dateOfBirth
-    //     },
-    //     children: [
-    //         {
-    //             name: familyData.children.name,
-    //             dateOfBirth: familyData.children.dateOfBirth
-    //         },
-    //         {
-    //             name: familyData.children.name,
-    //             dateOfBirth: familyData.children.dateOfBirth
-    //         }
-    //     ]
-    // }
-
- 
-
-    myFamily: {
-      partner: {
-                name: familyData.partner.name,
-                dateOfBirth: familyData.partner.dateOfBirth
-            },
-            children: familyData.children[0].name.length == 0 ? [] : familyData.children
-            
-            // [
-            //     // {
-            //     //     "name": "child1",
-            //     //     "dateOfBirth": "2022-10-04T06:43:50.525+00:00"
-            //     // },
-            //     // {
-            //     //     "name": "child2",
-            //     //     "dateOfBirth": "2022-10-04"
-            //     // }
-            // ]
-        }
-    
+      myFamily: familyData,
     };
-   
-      
-    console.log("kjcsdckwgcbawuiabcbwcwg",familyData)
-    console.log("params-1", params)
     dispatch(
       myFamilyProfileDetailsAction(params, result => {
         Toast.show({
           type: 'customToast',
           text1: result.message
             ? result.message.toString()
-            : 'Something Went wrong---',
+            : 'Something Went wrong',
         });
         if (result.type !== 'error') {
           updateUserData();
         }
       }),
     );
-    
   };
 
   const updateUserData = () => {
@@ -160,53 +113,24 @@ export default function MyFamily({navigation, route}) {
   };
 
   const onDateChildChange = date => {
-    let tempData = {...familyData};
     const formattedDate = moment(date).format('YYYY-MM-DD');
+    let tempData = {...familyData};
 
-    const start_date = moment();
-    setSelectedDate(formattedDate);
-    const Dob = start_date.diff(date, 'years')
-    if (Dob >= 1) {
-
-      if (dateTextColor) {
-        tempData.partner.dateOfBirth = formattedDate;
-        setFamilyData(tempData);
-      } else {
-        let itemCopy = {
-          ...tempData.children[setIndex],
-        };
-        itemCopy.dateOfBirth = formattedDate;
-        tempData.children[setIndex] = itemCopy;
-      }
+    if (dateTextColor) {
+      tempData.partnerData.dateOfBirth = formattedDate;
       setFamilyData(tempData);
-      setSelectedChildDate(formattedDate);
-      setSelectedChildStartDate(date);
-      setShowChildCalender(false);
+    } else {
+      let itemCopy = {
+        ...tempData.childrens[setIndex],
+      };
+      itemCopy.dateOfBirth = formattedDate;
+      tempData.childrens[setIndex] = itemCopy;
     }
-
-
-    else {
-      alert("Sorry your selected age does not meet minimum age requirement.")
-    }
-
-
-  }
-
-  //   if (dateTextColor) {
-  //     tempData.partner.dateOfBirth = formattedDate;
-  //     setFamilyData(tempData);
-  //   } else {
-  //     let itemCopy = {
-  //       ...tempData.children[setIndex],
-  //     };
-  //     itemCopy.dateOfBirth = formattedDate;
-  //     tempData.children[setIndex] = itemCopy;
-  //   }
-  //   setFamilyData(tempData);
-  //   setSelectedChildDate(formattedDate);
-  //   setSelectedChildStartDate(date);
-  //   setShowChildCalender(false);
-  // };
+    setFamilyData(tempData);
+    setSelectedChildDate(formattedDate);
+    setSelectedChildStartDate(date);
+    setShowChildCalender(false);
+  };
 
   const handleChildPressCalender = index => {
     setNewIndex(index);
@@ -215,12 +139,11 @@ export default function MyFamily({navigation, route}) {
     setChildIconColor(true);
     setDateTextColor(false);
     setIconColor(false);
-
   };
 
   const setPartnerName = (val, index) => {
     let tempData = {...familyData};
-    tempData.partner.name = val;
+    tempData.partnerData.partnerName = val;
     setFamilyData(tempData);
   };
 
@@ -234,7 +157,6 @@ export default function MyFamily({navigation, route}) {
             onChangeText={val => {
               setPartnerName(val, index);
             }}
-            value={familyData.partner.name}
             labelText={t('MyFamily.Partner')}
             autoCapitalize="none"
           />
@@ -242,7 +164,7 @@ export default function MyFamily({navigation, route}) {
             <View
               style={[
                 styles.calenderInputContainer,
-                {marginTop: selectedDate ? hp('1.5%') : hp('4%')},
+                {marginTop: selectedDate ? hp('1.5%') : hp('3%')},
               ]}>
               {selectedDate && (
                 <Text style={styles.inputParagraphText}>
@@ -266,8 +188,8 @@ export default function MyFamily({navigation, route}) {
                       fontFamily: FONT_FAMILY_NETTO_PRO,
                       fontSize: FONT_SIZE_EXTRA_SMALL,
                     }}>
-                    {familyData.partner.dateOfBirth
-                      ? familyData.partner.dateOfBirth
+                    {familyData.partnerData.dateOfBirth
+                      ? familyData.partnerData.dateOfBirth
                       : t('ColorSelection.DobPlaceholder')}
                   </Text>
                 </View>
@@ -295,7 +217,7 @@ export default function MyFamily({navigation, route}) {
         </View>
 
         <FlatList
-          data={familyData.children}
+          data={familyData.childrens}
           keyExtractor={(item, index) => `list-item-${index}`}
           renderItem={renderChildren}
         />
@@ -304,13 +226,10 @@ export default function MyFamily({navigation, route}) {
   };
 
   const openChildCalendar = () => {
-
     if (showChildCalender) {
       return (
         <View style={styles.calenderContainer}>
           <CalendarPicker
-
-
             onDateChange={date => onDateChildChange(date)}
             selectedDayColor={themeColor}
             selectedDayTextColor={
@@ -369,10 +288,10 @@ export default function MyFamily({navigation, route}) {
   const setInputValue = (val, index) => {
     let tempData = {...familyData};
     let itemCopy = {
-      ...tempData.children[index],
+      ...tempData.childrens[index],
     };
-    itemCopy.name = val;
-    tempData.children[index] = itemCopy;
+    itemCopy.childName = val;
+    tempData.childrens[index] = itemCopy;
     setFamilyData(tempData);
   };
 
@@ -383,7 +302,7 @@ export default function MyFamily({navigation, route}) {
           <Inputfield
             testID="@ChildInput"
             style={styles.inputStyle}
-            value={item.name}
+            value={item.childName}
             onChangeText={val => {
               setInputValue(val, index);
             }}
@@ -397,8 +316,8 @@ export default function MyFamily({navigation, route}) {
                 {
                   marginTop:
                     index == setIndex && selectedChildDate
-                      ? hp('2%')
-                      : hp('4%'),
+                      ? hp('1%')
+                      : hp('3%'),
                 },
               ]}>
               {index == setIndex && selectedChildDate && (
@@ -456,7 +375,7 @@ export default function MyFamily({navigation, route}) {
 
   const addAnotherChild = () => {
     let data = {...familyData};
-    data.children.push({name: '', dateOfBirth: ''});
+    data.childrens.push({childName: '', dateOfBirth: ''});
 
     setFamilyData(data);
   };
