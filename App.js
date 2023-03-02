@@ -2,6 +2,7 @@ import React, {useEffect, useState, useMemo} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
 import {Alert, StatusBar, Text, View} from 'react-native';
 import {MyContext} from './src/main/util/Context';
+import TouchID from 'react-native-touch-id';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
