@@ -87,11 +87,11 @@ export default App = ({navigation}) => {
   //     }).then((success) => {
   //       console.log("success aditya",success)
   //       if(success.success == true){
-  //             alert("hello! AAdi")
+  //            
                 
   //             }
   //             else{
-  //               alert("Bye")
+  //              
                
   //             }
   //             }).catch((error) =>{
@@ -127,7 +127,7 @@ export default App = ({navigation}) => {
         );
         console.log("succcess++++",success)
         if(success.success == true){
-          alert("hiiii")
+          console.log("hiiii")
         }
         else{ 
            BackHandler.exitApp()
@@ -167,15 +167,14 @@ export default App = ({navigation}) => {
               'Enter phone screen lock pattern, PIN, password or fingerprint',
               fallbackPromptMessage: 'OOPS! Wrong Password',
             }).then((success) => {
-      console.log("success neha narang mam",success)
+      console.log("success",success)
       if(success.success == true){
-          //  alert("hello! neha")
-              // setAuthenticated(true)
+        
             }
             else{
-              // alert("Bye neha!")
+           
               setModalVisible(true)
-              // navigation.navigate('Exit Screen')
+             
             }
             }).catch((error) =>{
               console.log("error______", error)
@@ -187,13 +186,6 @@ export default App = ({navigation}) => {
         
       })
       .catch(error => {
-        // setAuthenticated(false);
-        // Alert.alert(
-        //   'Authentication Failed',
-        //   error.message,
-        //   [{ text: 'OK', onPress: () => console.log('OK Pressed') }],
-        //   { cancelable: false }
-        // );
         alert("skjcbskcsbcjbscge")
       
       });
