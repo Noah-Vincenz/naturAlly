@@ -66,44 +66,13 @@ export default function MyFamily({navigation, route}) {
   const handleSubmit = () => {
     console.log("Length isssdjkfljsdkfj",);
     const params = {
-        // myFamily: familyData,
-
-    //   myFamily: {
-    //     partner: {
-    //         name: familyData.partner.name,
-    //         dateOfBirth: familyData.partner.dateOfBirth
-    //     },
-    //     children: [
-    //         {
-    //             name: familyData.children.name,
-    //             dateOfBirth: familyData.children.dateOfBirth
-    //         },
-    //         {
-    //             name: familyData.children.name,
-    //             dateOfBirth: familyData.children.dateOfBirth
-    //         }
-    //     ]
-    // }
-
- 
-
+       
     myFamily: {
       partner: {
                 name: familyData.partner.name,
                 dateOfBirth: familyData.partner.dateOfBirth
             },
             children: familyData.children[0].name.length == 0 ? [] : familyData.children
-            
-            // [
-            //     // {
-            //     //     "name": "child1",
-            //     //     "dateOfBirth": "2022-10-04T06:43:50.525+00:00"
-            //     // },
-            //     // {
-            //     //     "name": "child2",
-            //     //     "dateOfBirth": "2022-10-04"
-            //     // }
-            // ]
         }
     
     };
