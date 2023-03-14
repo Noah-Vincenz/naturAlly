@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import Video from 'react-native-video'; /// alreadyimported this
 import Icon from 'react-native-vector-icons/dist/Ionicons'; // and this
-import Orientation from 'react-native-orientation';
+// import Orientation from 'react-native-orientation';
 import { styles } from "./styles";
 import {
     WHITE,
