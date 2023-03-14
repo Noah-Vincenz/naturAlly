@@ -8,7 +8,7 @@ import {
   Image,
   Alert
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { styles } from "../components/Inputfield/style";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
