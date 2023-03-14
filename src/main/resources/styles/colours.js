@@ -102,7 +102,8 @@ export const BLUE_NEPTUNE_LIGHT = '#1A486A';
 
 export const PRIMARY_ORANGE_DARK = '#FF7035';
 export const PRIMARY_ORANGE_LIGHT = '#CA3F00';
-export const RED_ERROR = '#F43737';
+// export const RED_ERROR = '#F43737';
+export const RED_ERROR = '#A01641';
 export const GREEN_SUCCESS = '#68AA6D';
 export const BLACK_DARK = '#202020';
 export const GRAY_LIGHT = '#4F4F4F';

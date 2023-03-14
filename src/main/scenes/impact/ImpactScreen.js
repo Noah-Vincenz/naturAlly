@@ -56,6 +56,7 @@ export function ImpactScreen({route, navigation}) {
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
+  const [ScoreText , setScoreText] = useState()
 
 
 
@@ -69,7 +70,7 @@ export function ImpactScreen({route, navigation}) {
           let themeColorsList = [
 
             theme.RED_MARS,
-            RED_ERROR,
+             RED_ERROR,
             theme.YELLOW_VENUS,
             theme.ORANGE_PRIMARY,
             theme.BLUE_EARTH,
@@ -113,20 +114,29 @@ export function ImpactScreen({route, navigation}) {
     if (route.params !== undefined) {
       if (route.params.esgScore !== undefined) {
         const {esgScore, portfolioList} = route.params;
+        console.log("nkcimpact",route.params)
         let esgProfileMeaning = '';
         setAsyncStorage('portfolioList', portfolioList).then(_ => {
           if (esgScore < 9) {
             esgProfileMeaning = 'RENDITE';
             setEsgProfileScore(1);
+            setScoreText(esgProfileMeaning)
+            console.log("111111")
           } else if (esgScore < 17) {
             esgProfileMeaning = 'AUSSCHLUSS';
             setEsgProfileScore(2);
+            setScoreText(esgProfileMeaning)
+            console.log("2222")
           } else if (esgScore < 25) {
             esgProfileMeaning = 'ERFOLG';
             setEsgProfileScore(3);
+            setScoreText(esgProfileMeaning)
+            console.log("333333",esgProfileMeaning)
           } else {
             esgProfileMeaning = 'IMPACT';
+            console.log("4444444",esgProfileMeaning)
             setEsgProfileScore(4);
+            setScoreText(esgProfileMeaning)
           }
           setAsyncStorage('esgScore', esgScore);
           setAsyncStorage('esgProfile', esgProfileMeaning).then(() => {
@@ -323,7 +333,7 @@ export function ImpactScreen({route, navigation}) {
             </Text>
             <View style={styles.conservativeContainer}>
               <Text style={styles.conservativeTextStyle}>
-                {`${esgProfileScore} - ${t('EarthScreen.success')}`}
+                {`${esgProfileScore} - ${ScoreText}`}
               </Text>
               <Text style={styles.outOfMsgStyle}>
                 {`${esgProfileScore} ${t('EarthScreen.outOf')} 4`}
