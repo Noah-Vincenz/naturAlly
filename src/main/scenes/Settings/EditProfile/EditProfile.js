@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal';
 import { getStyles } from './style';
+import {Icon} from "react-native-elements";
 import Inputfield from '../../components/Inputfield';
 import { getAsyncStorage, setAsyncStorage } from '../../../util/StorageHelper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -163,6 +164,7 @@ export default function EditProfile({ navigation }) {
 
     useEffect(() => {
         getAsyncStorage("User_data").then((user) => {
+            console.log("user---",user)
             // console.log("user()(((((((++", user);
             setUserData(user);
             setFName(user.first_name)
@@ -195,6 +197,7 @@ export default function EditProfile({ navigation }) {
                     email: emailAdd
                 }
                 const NewUserData = {
+
                     first_name: fname,
                     last_name: lname,
                     email: emailAdd,
@@ -273,7 +276,17 @@ export default function EditProfile({ navigation }) {
     return (
         <View testID={'@EditProfileScreen'}>
             <View style={styles.editprofile}>
-                <Button style={styles.editbutton} title="Go back" onPress={() => navigation.goBack()} />
+                {/* <Button style={styles.editbutton} title="Go back" onPress={() => navigation.goBack()} /> */}
+                <TouchableOpacity
+               style={styles.button}
+               onPress={() => navigation.goBack()}
+            >
+              <Icon
+                 name="keyboard-arrow-left"
+                 color={theme.PRIMARY_BUTTON_COLOR}
+                 size={30}
+               />
+            </TouchableOpacity>
                 <Text style={styles.edittext}>Edit Profile</Text>
             </View>
 
@@ -351,7 +364,7 @@ export default function EditProfile({ navigation }) {
                             autoCapitalize="none"
                         />
                     </View>
-                    <View style={{ flexDirection: "row", alignItems: "flex-end", marginTop: 8, }}>
+                    {/* <View style={{ flexDirection: "row", alignItems: "flex-end", marginTop: 8, }}>
                         <CountryPicker
                             theme={countryPickerTheme}
                             withCallingCode={true}
@@ -405,7 +418,7 @@ export default function EditProfile({ navigation }) {
                             inActiveIcon={require('resources/img/phone-inactive.png')}
                             autoCapitalize="none"
                         />
-                    </View>
+                    </View> */}
 
                     {/* <View style={styles.inputFieldContainer}>
                         <Inputfield
