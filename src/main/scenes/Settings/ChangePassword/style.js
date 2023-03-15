@@ -133,32 +133,32 @@ export const getStyles = (theme, themeColor, newWidth) =>
 
         editprofile: {
             flexDirection: 'row',
-            // justifyContent:'space-between',
+            justifyContent:'space-between',
 
-            marginTop: 20
+            marginTop: 25
         },
-        editbutton: {
+         editbutton: {
+            backgroundColor:'white',
+            color:'white'
+        },
+        button:{
+           marginTop:10,
+           marginLeft:5
+        },
 
-        },
         formContainer: {
             margin: 10
         },
-
         edittext: {
             color: "white",
             textAlign: 'center',
             alignContent: 'center',
             alignItems: 'center',
-            position: 'relative',
-            left: 90,
-            paddingTop: 10
+             position: 'relative',
+             right: 147,
+            marginTop: 15
 
         },
-
-
-
-
-
         inputFieldContainer2: {
             marginTop: hp("1%"),
             paddingTop: 20,

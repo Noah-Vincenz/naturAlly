@@ -8,7 +8,7 @@ import {
   Platform,
   Linking,
 } from 'react-native';
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Icon} from 'react-native-elements';
 import {FONT_SIZE_SMALL} from 'resources/styles/typography';
 import {getImageSourcePath, getLogoSourcePath} from '../../util/AccountUtils';
@@ -44,16 +44,19 @@ import {RadioButtonWithText} from 'src/model/RadioButtons.js';
 import Toast from 'react-native-toast-message';
 import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
 import {paymentAuthAction} from '../../state/finance/action-creator';
+import {MakePaymentAuth} from '../../state/auth/action-creator';
+import axios from 'axios'
+import Base64 from "base-64";
 
 const getValueTextInputChange = numberAsText => {
-  let numberWithoutCommas = numberAsText
-    .replaceAll(',', '')
-    .replaceAll('.', '');
-  return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+  // let numberWithoutCommas = numberAsText
+  //   .replaceAll(',', '')
+  //   .replaceAll('.', '');
+  let numberWithoutCommas = numberAsText.split(',').join('');
+  return formatAmount(numberWithoutCommas); // using Number() to remove leading zeros
 };
 export default function MakePayment({route, navigation}) {
   const {fromAccount} = route.params;
-  let {fromAccountInfo} = route.params;
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
@@ -61,6 +64,7 @@ export default function MakePayment({route, navigation}) {
   const [reference, setReference] = useState('');
   const [frequency, setFrequency] = useState('');
   const [toggle, setToggle] = useState(false);
+  const [xyz, setXyz] = useState({})
   const frequencyData = ['Daily', 'Weekly', 'Bi-weekly', 'Monthly', 'Annually'];
   const [selectedStartDate, setSelectedStartDate] = useState(null);
   const [selectedDate, setSelectedDate] = useState(null);
@@ -71,19 +75,27 @@ export default function MakePayment({route, navigation}) {
   const scrollViewRef = useRef();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const dispatch = useDispatch();
+
   const [transferTypeList, setTransferTypeList] = useState([
-    {id: 1, name: 'One Off Payment', selected: true},
-    {id: 2, name: 'Standing Order', selected: false},
+    { id: 1, name: 'One Off Payment', selected: true },
+    { id: 2, name: 'Standing Order', selected: false },
   ]);
+  
   const fromAccountData = useSelector(
     state => state.financeReducer.fromAccountData,
   );
   const loginUserData = useSelector(state => state.authReducer.loginUserData);
 
-  if (Object.keys(fromAccountInfo).length === 0) {
-    fromAccountInfo = fromAccountData;
-  }
-  const onAuthorize = () => {
+  useEffect(() => {
+    console.log('@hello+++', fromAccountData)
+    console.log('@hello)))', fromAccount)
+  })
+
+  // if (Object.keys(xyz).length === 0) {
+  //   xyz = fromAccountData;
+  // }
+  const onAuthorize = async(e) => {
+   
     if (!amount) {
       Toast.show({
         type: 'customToast',
@@ -96,79 +108,224 @@ export default function MakePayment({route, navigation}) {
         text1: 'Reference cannot be empty',
       });
       return false;
-    } else if (!frequency) {
-      Toast.show({
-        type: 'customToast',
-        text1: 'Frequency cannot be empty',
-      });
-      return false;
-    } else if (!selectedDate) {
-      Toast.show({
-        type: 'customToast',
-        text1: 'Date of first payment cannot be empty',
-      });
-      return false;
-    } else {
-      const appUserId =
-        loginUserData &&
-        loginUserData.mercurySection &&
-        loginUserData.mercurySection.yapilyApplicationUserUuid
-          ? loginUserData.mercurySection.yapilyApplicationUserUuid
-          : '';
-      const params = {
-        applicationUserId: appUserId,
-        institutionId: fromAccountInfo.institutionId,
-        callback: 'https://display-parameters.com/',
-        paymentRequest: {
-          payee: {
-            accountIdentifications: fromAccount.accountIdentifications,
-            name: fromAccount.recipientName,
-            address: {
-              country: 'ES',
-            },
-          },
-          reference: reference,
-          amount: {
-            amount: amount,
-            currency: 'GBP',
-          },
-          paymentIdempotencyId: '61705fd6-089d-45',
-          type: 'DOMESTIC_PAYMENT',
-          contextType: 'PERSON_TO_PERSON',
-          payer: {
-            accountIdentifications: fromAccountInfo.accountIdentifications,
-            name: fromAccountInfo.nickname,
-          },
-          paymentDateTime: moment().toDate(),
-        },
-      };
-      dispatch(
-        paymentAuthAction(params, result => {
-          console.log('result====', result);
-          if (result && result.data) {
-            // setIsModalVisible(true);
-            Linking.canOpenURL(result.data.data.authorisationUrl).then(
+    }
+
+    else if(transferType !== 'One Off Payment'){
+       if (!frequency) {
+        Toast.show({
+          type: 'customToast',
+          text1: 'Frequency cannot be empty',
+        });
+        return false;
+      } else if (!selectedDate) {
+        Toast.show({
+          type: 'customToast',
+          text1: 'Date of first payment cannot be empty',
+        });
+        return false;
+      } 
+      else {
+        function randomStr(len, arr) {
+          var ans = '';
+          for (var i = len; i > 0; i--) {
+              ans +=
+              arr[Math.floor(Math.random() * arr.length)];
+          }
+          return ans;
+      }
+  
+      function randomUserId(len, arr) {
+        var UserId = '';
+        for (var i = len; i > 0; i--) {
+            UserId +=
+            arr[Math.floor(Math.random() * arr.length)];
+        }
+        return UserId;
+    }
+      
+        const appUserId = loginUserData &&
+            loginUserData.mercurySection &&
+            loginUserData.mercurySection.yapilyApplicationUserUuid
+            ? loginUserData.mercurySection.yapilyApplicationUserUuid
+            : '';
+            
+        const params = {
+              "applicationUserId": randomUserId(36,'12345abcde'),
+              "institutionId": "modelo-sandbox",
+              "callback": "https://REDACTED_YAPILY_HOST/callback/",
+              "paymentRequest": {
+                  "paymentIdempotencyId": randomStr(35, '12345abcde'),
+                  "amount": {
+                      "amount": amount,
+                      "currency": "GBP"
+                  },
+                  "reference": reference,
+                  "type": "DOMESTIC_PAYMENT",
+                  "payee": {
+                      "name": fromAccount.recipientName,
+                      "address": {
+                          "country": "GB"
+                      },
+                      
+                      "accountIdentifications": fromAccount.accountIdentifications
+                  },
+                  
+              }
+          }   
+        try {
+          console.log("params", params)
+       
+        const tok = 'REDACTED_YAPILY_CREDENTIAL';
+        const hash = Base64.encode(tok);
+        const Basic = 'Basic ' + hash;
+      
+          const res = await axios.post(`https://REDACTED_YAPILY_HOST/payment-auth-requests?raw=true`, params, 
+          {headers : { 'Authorization' : Basic }})
+          console.log("resrpdata-",res.data)
+          if (res && res.data) {
+            // setIsModalVisible(true);  
+             Linking.canOpenURL(res.data.data.authorisationUrl).then(
               supported => {
+                console.log("supported", supported)
                 if (supported) {
-                  Linking.openURL(result.data.data.authorisationUrl);
+                  console.log("auth URL")
+                  Linking.openURL(res.data.data.authorisationUrl);
+                  setIsModalVisible(true);
+               
                 } else {
                   Toast.show({
                     type: 'customToast',
-                    text1: `Something Went wrong to open URI: ${result.data.data.authorisationUrl}`,
+                    text1: `Something Went wrong to open URI: ${res.data.data.authorisationUrl}`,
                   });
                 }
               },
             );
-          } else {
+          } 
+          else {
             Toast.show({
               type: 'customToast',
-              text1: result ? result.message : 'something went wrong',
+              text1: result ? result.message : 'something went wrong finance',
             });
           }
-        }),
-      );
+  
+  
+        } catch (e) {
+          alert(e)
+         
+  
+        }
+      }
+      
+    } 
+    
+    // else if (!frequency) {
+    //   Toast.show({
+    //     type: 'customToast',
+    //     text1: 'Frequency cannot be empty',
+    //   });
+    //   return false;
+    // } else if (!selectedDate) {
+    //   Toast.show({
+    //     type: 'customToast',
+    //     text1: 'Date of first payment cannot be empty',
+    //   });
+    //   return false;
+    // } 
+    
+    
+    else {
+      function randomStr(len, arr) {
+        var ans = '';
+        for (var i = len; i > 0; i--) {
+            ans +=
+            arr[Math.floor(Math.random() * arr.length)];
+        }
+        return ans;
     }
-  };
+
+    function randomUserId(len, arr) {
+      var UserId = '';
+      for (var i = len; i > 0; i--) {
+          UserId +=
+          arr[Math.floor(Math.random() * arr.length)];
+      }
+      return UserId;
+  }
+    
+      const appUserId = loginUserData &&
+          loginUserData.mercurySection &&
+          loginUserData.mercurySection.yapilyApplicationUserUuid
+          ? loginUserData.mercurySection.yapilyApplicationUserUuid
+          : '';
+          
+      const params = {
+            "applicationUserId": randomUserId(36,'12345abcde'),
+            "institutionId": "modelo-sandbox",
+            "callback": "https://REDACTED_YAPILY_HOST/callback/",
+            "paymentRequest": {
+                "paymentIdempotencyId": randomStr(35, '12345abcde'),
+                "amount": {
+                    "amount": amount,
+                    "currency": "GBP"
+                },
+                "reference": reference,
+                "type": "DOMESTIC_PAYMENT",
+                "payee": {
+                    "name": fromAccount.recipientName,
+                    "address": {
+                        "country": "GB"
+                    },
+                    
+                    "accountIdentifications": fromAccount.accountIdentifications
+                },
+                
+            }
+        }   
+      try {
+        console.log("params", params)
+     
+      const tok = 'REDACTED_YAPILY_CREDENTIAL';
+      const hash = Base64.encode(tok);
+      const Basic = 'Basic ' + hash;
+    
+        const res = await axios.post(`https://REDACTED_YAPILY_HOST/payment-auth-requests?raw=true`, params, 
+        {headers : { 'Authorization' : Basic }})
+        console.log("resrpdata-",res.data)
+        if (res && res.data) {
+          // setIsModalVisible(true);  
+           Linking.canOpenURL(res.data.data.authorisationUrl).then(
+            supported => {
+              console.log("supported", supported)
+              if (supported) {
+                console.log("auth URL")
+                Linking.openURL(res.data.data.authorisationUrl);
+                setIsModalVisible(true);
+             
+              } else {
+                Toast.show({
+                  type: 'customToast',
+                  text1: `Something Went wrong to open URI: ${res.data.data.authorisationUrl}`,
+                });
+              }
+            },
+          );
+        } 
+        else {
+          Toast.show({
+            type: 'customToast',
+            text1: result ? result.message : 'something went wrong finance',
+          });
+        }
+
+
+      } catch (e) {
+        alert(e)
+       
+
+      }
+    }
+  }
+ 
 
   const onRadioBtnClick = item => {
     // if (item.name != 'Standing Order') {
@@ -212,34 +369,34 @@ export default function MakePayment({route, navigation}) {
           screenName={'FinanceTabNavStack'}
         />
       )}
-      <View style={{marginHorizontal: 5}}>
+      <View style={{ marginHorizontal: 5 }}>
         <View style={[styles.block, {paddingBottom: 10, paddingTop: 5}]}>
           <View style={styles.rowContainer}>
             <View style={{flex: 0.2, marginHorizontal: 5}}>
               <Image
                 testID="@Image"
                 resizeMode="contain"
-                source={{uri: fromAccountInfo.bankLogo}}
+                source={{ uri: fromAccountData.bankLogo }}
                 style={styles.mainContainer}
               />
             </View>
             <View style={{flex: 0.8}} testID="@MakePayment">
-              <Text style={styles.label}>{fromAccountInfo.bankName}</Text>
+              <Text style={styles.label}>{fromAccountData.bankName}</Text>
               <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
-                {`${fromAccountInfo.accountType} ACCOUNT`}
+                {`${fromAccountData.accountType} ACCOUNT`}
               </Text>
               <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
-                {fromAccountInfo.balance
-                  ? `${formatAmount(fromAccountInfo.balance)} €`
+                {fromAccountData.balance
+                  ? `${formatAmount(fromAccountData.balance)} €`
                   : 0 + '€'}
               </Text>
             </View>
           </View>
 
           <View style={{marginHorizontal: 15}}>
-            {fromAccountInfo &&
-              fromAccountInfo.accountIdentifications &&
-              fromAccountInfo.accountIdentifications.map((item, index) => {
+            {fromAccountData &&
+              fromAccountData.accountIdentifications &&
+              fromAccountData.accountIdentifications.map((item, index) => {
                 return (
                   <View key={index.toString()}>
                     <Text style={styles.label}>
@@ -291,6 +448,8 @@ export default function MakePayment({route, navigation}) {
           />
         </View>
 
+        
+
         <View style={{marginTop: hp('3%')}}>
           {transferTypeList.map(item => (
             <RadioButtonWithText
@@ -302,18 +461,27 @@ export default function MakePayment({route, navigation}) {
             </RadioButtonWithText>
           ))}
         </View>
-
-        <View style={styles.rowStyle}>
-          <Popover
-            isVisible={toggle}
-            popoverStyle={styles.popoverStyle}
-            onRequestClose={() => setToggle(false)}
-            from={
-              <View>
-                <TouchableOpacity
-                  onPress={() => setToggle(true)}
-                  style={styles.textRow}>
-                  <Text
+        
+{
+  transferType==="Standing Order" &&
+  <>
+        <View 
+        
+        style={[
+          styles.rowStyle,
+          styles.separator,
+          {
+            borderColor: frequency
+              ? theme.GREEN_MERCURY
+              : theme.TERTIARY_TEXT_COLOR,
+          },
+        ]}>
+        <Popover
+         popoverStyle={styles.popoverStyle}
+      from={(
+        <TouchableOpacity  style={styles.textRow}>
+          
+          <Text
                     style={[
                       styles.labelGreyText,
                       {
@@ -329,20 +497,9 @@ export default function MakePayment({route, navigation}) {
                     color={WHITE_DARK}
                     size={25}
                   />
-                </TouchableOpacity>
-                <View
-                  style={[
-                    styles.separator,
-                    {
-                      borderColor: frequency
-                        ? theme.GREEN_MERCURY
-                        : theme.TERTIARY_TEXT_COLOR,
-                    },
-                  ]}
-                />
-              </View>
-            }>
-            {frequencyData.map((item, index) => {
+        </TouchableOpacity>
+      )}>
+       {frequencyData.map((item, index) => {
               return (
                 <TouchableOpacity
                   key={index}
@@ -353,16 +510,16 @@ export default function MakePayment({route, navigation}) {
                   style={[
                     styles.columView,
                     frequency == item
-                      ? {backgroundColor: theme.GREY_PRIMARY}
+                      ? { backgroundColor: theme.GREY_PRIMARY }
                       : {},
                   ]}>
-                  <Text style={[styles.labelText, {marginLeft: wp('5%')}]}>
+                  <Text style={[styles.labelText, { marginLeft: wp('5%') }]}>
                     {item}
                   </Text>
                 </TouchableOpacity>
               );
             })}
-          </Popover>
+    </Popover>
         </View>
 
         <View style={styles.calenderInputContainer}>
@@ -410,6 +567,7 @@ export default function MakePayment({route, navigation}) {
             </View>
           </TouchableOpacity>
         </View>
+       
         <Text style={[styles.labelGreyText, {marginTop: 5, marginLeft: 5}]}>
           {'Please enter your first payment date here.'}
         </Text>
@@ -462,6 +620,10 @@ export default function MakePayment({route, navigation}) {
             />
           </View>
         ) : null}
+         </>
+}
+
+
       </View>
 
       <TouchableOpacity
@@ -513,6 +675,8 @@ const getStyles = theme =>
       textTransform: 'uppercase',
     },
     rowStyle: {
+      borderBottomWidth: 0.6,
+      borderColor: theme.GREEN_MERCURY,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
@@ -524,7 +688,7 @@ const getStyles = theme =>
       justifyContent: 'space-between',
       padding: 10,
     },
-    separator: {borderBottomWidth: 1, borderColor: GRAY_BLACK},
+    separator: { borderBottomWidth: 1, borderColor: GRAY_BLACK },
     buttonView: {
       height: hp('6%'),
       backgroundColor: theme.GREEN_MERCURY,
@@ -532,8 +696,11 @@ const getStyles = theme =>
       justifyContent: 'center',
       borderRadius: 10,
       width: '90%',
-      position: 'absolute',
-      bottom: 10,
+      position: 'relative',
+      bottom: 1,
+      marginTop:20,
+      flex:0
+      
     },
     columView: {
       flex: 1,
@@ -570,6 +737,7 @@ const getStyles = theme =>
       width: wp('95%'),
       alignSelf: 'center',
       marginTop: hp('3%'),
+     
     },
     inputParagraphText: {
       color: theme.SECONDARY_TEXT_COLOR,

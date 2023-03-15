@@ -16,9 +16,11 @@ import {
 } from 'react-native';
 import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal';
 import { getStyles } from './style';
+import {Icon} from "react-native-elements";
 import Inputfield from '../../components/Inputfield';
 import { getAsyncStorage, setAsyncStorage } from '../../../util/StorageHelper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import {
     FONT_SIZE_STANDARD,
     FONT_SIZE_STANDARD_LARGE,
@@ -218,10 +220,22 @@ export default function ChangePassword({ navigation }) {
     return (
         <View testID="@ChangePasswordScreen">
             <View style={styles.editprofile}>
-                <Button style={styles.editbutton} title="Go back" onPress={() => navigation.goBack()} />
+                {/* <Button style={styles.editbutton} title="djkn" onPress={() => navigation.goBack()} > </Button> */}
+
+            <TouchableOpacity
+               style={styles.button}
+               onPress={() => navigation.goBack()}
+            >
+              <Icon
+                 name="keyboard-arrow-left"
+                 color={theme.PRIMARY_BUTTON_COLOR}
+                 size={30}
+               />
+            </TouchableOpacity>
                 <Text style={styles.edittext}>Change password</Text>
             </View>
 
+         
 
             <ScrollView>
                 <View style={styles.logoImageContainer}>
