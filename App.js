@@ -1,8 +1,7 @@
 import React, {useEffect, useState, useMemo} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
-import {Alert, StatusBar, Text, View} from 'react-native';
+import {Alert, StatusBar, Text, View, Modal,StyleSheet} from 'react-native';
 import {MyContext} from './src/main/util/Context';
-import TouchID from 'react-native-touch-id';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -41,7 +40,8 @@ import {
   setCustomView,
 } from 'react-native-global-props';
 import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
-
+import TouchID from 'react-native-touch-id';
+import { AppState, BackHandler } from 'react-native';
 import {clearLoginUserData} from './src/main/database/DatabaseConfig';
 import {getBiometrictype} from './src/main/state/auth/action-creator';
 import {FONT_FAMILY_NETTO_PRO} from './src/main/resources/styles/fontfamily';
@@ -50,18 +50,58 @@ import {FONT_SIZE_EXTRA_SMALL} from './src/main/resources/styles/typography';
 const Stack = createStackNavigator();
 const moment = require('moment');
 
-export default App = () => {
+export default App = ({navigation}) => {
   // const [state, dispatch] = useReducer(reducer, initialState);
   const dispatch = useDispatch();
-  const consumerKey = process.env.CONSUMER_KEY;
+  const consumerKey = process.env['CONSUMER_KEY'];
   const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed
   const [themeLoading, setThemeLoading] = useState(true);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const userData = useSelector(state => state.authReducer.userToken);
   const dispatchTheme = useDispatch();
+
+  const [modalVisible, setModalVisible] = useState(false);
+
   const rnBiometrics = new ReactNativeBiometrics({
     allowDeviceCredentials: true,
   });
+
+  const [authenticated, setAuthenticated] = useState(false);
+
+  // const androidBiometric = async () => {
+  //   //android
+  //   const {available, biometryType} = await rnBiometrics.isSensorAvailable();
+  //   rnBiometrics.createKeys().then(resultObject => {
+  //     const {publicKey} = resultObject;
+  //   });
+  //   if (
+  //     (available && biometryType === BiometryTypes.TouchID) ||
+  //     (available && biometryType === BiometryTypes.FaceID)
+  //   ) {
+  //     return;
+  //   } else if (available && biometryType === BiometryTypes.Biometrics) {
+  //     rnBiometrics.simplePrompt({
+  //       promptMessage:
+  //         'Enter phone screen lock pattern, PIN, password or fingerprint',
+  //       cancelButtonText: '',
+  //     }).then((success) => {
+  //       console.log("success aditya",success)
+  //       if(success.success == true){
+  //             alert("hello! AAdi")
+                
+  //             }
+  //             else{
+  //               alert("Bye")
+               
+  //             }
+  //             }).catch((error) =>{
+  //               console.log("error______", error)
+  //             })
+  //     dispatch(getBiometrictype(BiometryTypes.Biometrics));
+  //   }
+  // };
+
+
 
   const androidBiometric = async () => {
     //android
@@ -73,16 +113,35 @@ export default App = () => {
       (available && biometryType === BiometryTypes.TouchID) ||
       (available && biometryType === BiometryTypes.FaceID)
     ) {
-      alert('I am android');
+      return;
     } else if (available && biometryType === BiometryTypes.Biometrics) {
       rnBiometrics.simplePrompt({
         promptMessage:
           'Enter phone screen lock pattern, PIN, password or fingerprint',
         cancelButtonText: '',
-      });
+      }).then((success) => {
+
+        // const backHandler = BackHandler.addEventListener(
+        //   'hardwareBackPress',
+        //   backAction,
+        // );
+        console.log("succcess++++",success)
+        if(success.success == true){
+          // alert("hiiii")
+        }
+        else{ 
+           BackHandler.exitApp()
+        }
+      
+      }).catch((error) =>{
+
+        console.log("error-=-=-=", error)
+
+       })
       dispatch(getBiometrictype(BiometryTypes.Biometrics));
     }
   };
+
   const optionalConfigObject = {
     title: 'Authentication', // Android
     imageColor: '#c4c4c4', // Android
@@ -94,6 +153,8 @@ export default App = () => {
     unifiedErrors: true, // use unified error messages (default false)
     passcodeFallback: true, // iOS - allows the device to fall back to using the passcode, if faceid/touch is not available. this does not mean that if touchid/faceid fails the first few times it will revert to passcode, rather that if the former are not enrolled, then it will use the passcode.
   };
+
+
   const iosBiometric = () => {
     //ios
     TouchID.isSupported(optionalConfigObject)
@@ -102,12 +163,38 @@ export default App = () => {
           rnBiometrics.simplePrompt({
             promptMessage:
               'Enter phone screen lock pattern, PIN, password or fingerprint',
-            fallbackPromptMessage: 'OOPS! Wrong Password',
-          });
+              fallbackPromptMessage: 'OOPS! Wrong Password',
+            }).then((success) => {
+      console.log("success________",success)
+      if(success.success == true){
+          //  alert("hello! neha")
+              // setAuthenticated(true)
+            }
+            else{
+              // alert("Bye neha!")
+              setModalVisible(true)
+              // navigation.navigate('Exit Screen')
+            }
+            }).catch((error) =>{
+              console.log("error______", error)
+              setModalVisible(true)
+            })
+          
           dispatch(getBiometrictype('FaceID'));
         }
+        
       })
-      .catch(error => {});
+      .catch(error => {
+        // setAuthenticated(false);
+        // Alert.alert(
+        //   'Authentication Failed',
+        //   error.message,
+        //   [{ text: 'OK', onPress: () => console.log('OK Pressed') }],
+        //   { cancelable: false }
+        // );
+        alert("skjcbskcsbcjbscge")
+      
+      });
   };
   //
   useEffect(() => {
@@ -133,10 +220,12 @@ export default App = () => {
     // loadFonts();
     loadTheme();
 
+
+
     if (Platform.OS === 'android') {
       androidBiometric();
     } else {
-      iosBiometric();
+       iosBiometric();
     }
   }, []);
 
@@ -320,6 +409,31 @@ export default App = () => {
 
       <MainNavigator />
       <Toast visibilityTime={1500} position={'bottom'} config={toastConfig} />
+     <View>
+     <Modal
+        animationType="slide"
+        transparent={false}
+        visible={modalVisible}
+        onRequestClose={() => {
+          Alert.alert('Modal has been closed.');
+          setModalVisible(!modalVisible);
+        }}>
+        <View style={styles.centeredView}>
+          <View style={styles.modalView}>
+            <Text style={styles.modalText}>
+             
+            To continue please restart the application.
+            </Text>
+            {/* <Pressable
+              style={[styles.button, styles.buttonClose]}
+              onPress={() => setModalVisible(!modalVisible)}>
+              <Text style={styles.textStyle}>Hide Modal</Text>
+            </Pressable> */}
+          </View>
+        </View>
+      </Modal>
+     </View>
+
     </MyContext.Provider>
   );
 };
@@ -353,3 +467,48 @@ function hasExpired(validTo) {
   const TEN_MIN = 10 * 60 * 1000;
   return expiryDt - currentDt < TEN_MIN;
 }
+
+
+const styles = StyleSheet.create({
+  centeredView: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 22,
+  },
+  modalView: {
+    margin: 20,
+    backgroundColor: 'white',
+    borderRadius: 20,
+    padding: 35,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  button: {
+    borderRadius: 20,
+    padding: 10,
+    elevation: 2,
+  },
+  buttonOpen: {
+    backgroundColor: '#F194FF',
+  },
+  buttonClose: {
+    backgroundColor: '#2196F3',
+  },
+  textStyle: {
+    color: 'white',
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  modalText: {
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+});
