@@ -23,7 +23,7 @@ Login                      |  View accounts            |  Add account           
 ## Pre-requisites
 
 - Homebrew
-- Node
+- Node v14.21.3
 - Android emulator or iOS emulator
 
 ## Initial One Time Setup
