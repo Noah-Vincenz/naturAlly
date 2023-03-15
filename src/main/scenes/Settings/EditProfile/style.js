@@ -135,9 +135,9 @@ export const getStyles = (theme, themeColor, newWidth) =>
 
         editprofile: {
             flexDirection: 'row',
-            // justifyContent:'space-between',
+             justifyContent:'space-between',
 
-            marginTop: 20
+            marginTop: 10
         },
         editbutton: {
 
@@ -146,14 +146,28 @@ export const getStyles = (theme, themeColor, newWidth) =>
             margin: 10
         },
 
+        // edittext: {
+        //     color: "white",
+        //     textAlign: 'center',
+        //     alignContent: 'center',
+        //     alignItems: 'center',
+        //     position: 'relative',
+        //     left: 90,
+        //     paddingTop: 10
+
+        // },
+        button:{
+            marginTop:2,
+            marginLeft:5
+         },
         edittext: {
             color: "white",
             textAlign: 'center',
             alignContent: 'center',
             alignItems: 'center',
-            position: 'relative',
-            left: 90,
-            paddingTop: 10
+              position: 'relative',
+              left: -160,
+            marginTop: 10
 
         },
 
