@@ -56,6 +56,8 @@ export function RiskScreen({route, navigation}) {
   const [allAnswerCheck, setAllAnswerCheck] = useState(false);
   const [investorProfile, setInvestorProfile] = useState(null);
   const [srriProfile, setSrriProfile] = useState(null);
+  const [RiskProfile , setRiskProfile] = useState()
+  const [RiskProfileText , setRiskProfilText] = useState()
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -88,19 +90,38 @@ export function RiskScreen({route, navigation}) {
       if (route.params.timeHorizonScore !== undefined) {
         const {timeHorizonScore, riskToleranceScore} = route.params;
         if (isConservative(timeHorizonScore, riskToleranceScore)) {
+          console.log("1",t('Profile.Risk.RiskOut.ProfileTypes.n1'))
           setInvestorProfile(1);
-        } else if (
+          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
+          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t1'))
+        } else if (    
           isModeratelyConservative(timeHorizonScore, riskToleranceScore)
         ) {
+          console.log("2",t('Profile.Risk.RiskOut.ProfileTypes.n2'))
           setInvestorProfile(2);
+          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
+          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t2'))
+         
         } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
+          console.log("3",t('Profile.Risk.RiskOut.ProfileTypes.n3'))
           setInvestorProfile(3);
+          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n3'))
+          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t3'))
+         
         } else if (
           isModeratelyAggressive(timeHorizonScore, riskToleranceScore)
         ) {
+          console.log("4",t('Profile.Risk.RiskOut.ProfileTypes.n4'))
           setInvestorProfile(4);
+          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n4'))
+          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t4'))
+          
         } else {
+          console.log("5",t('Profile.Risk.RiskOut.ProfileTypes.n5'))
           setInvestorProfile(5);
+          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n5'))
+          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t5'))
+          
         }
         if (isSrri0(timeHorizonScore, riskToleranceScore)) {
           setSrriProfile(0);
@@ -265,7 +286,8 @@ export function RiskScreen({route, navigation}) {
                   style={styles.imgRoundStyle}
                 />
                 <Text style={styles.successMsgStyle}>
-                  {t('ImpactScreen.successRiskProfile')}
+                  {/* {t('ImpactScreen.successRiskProfile')} */}
+                  {RiskProfileText}
                 </Text>
               </View>
             </View>
@@ -274,7 +296,7 @@ export function RiskScreen({route, navigation}) {
             </Text>
             <View style={styles.conservativeContainer}>
               <Text style={styles.conservativeTextStyle}>
-                {`${srriProfile} - ${t('ImpactScreen.conservative')}`}
+                {`${srriProfile} - ${RiskProfile}`}
               </Text>
               <Text style={styles.outOfMsgStyle}>
                 {`${srriProfile} ${t('ImpactScreen.outOf')} 7 ${t(
