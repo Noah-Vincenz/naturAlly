@@ -41,6 +41,15 @@ import Popover, {PopoverMode} from 'react-native-popover-view';
 import {getTransactionsData} from '../../state/finance/action-creator';
 import moment from 'moment';
 
+
+const getValueTextInputChange = numberAsText => {
+  // let numberWithoutCommas = numberAsText
+  //   .replaceAll(',', '')
+  //   .replaceAll('.', '');
+  let numberWithoutCommas = numberAsText.split(',').join('');
+  return formatAmount(numberWithoutCommas); // using Number() to remove leading zeros
+};
+
 export function AccountInformationScreen({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -55,6 +64,8 @@ export function AccountInformationScreen({route, navigation}) {
   const [transactions, setTransactions] = useState({});
   const [filterTransactions, setFilterTransactions] = useState({});
   const [isLoading, setLoading] = useState(false);
+
+  console.log("formyapily",fromAccount)
 
   useEffect(() => {
     const endpoint = `accounts/${fromAccount.id}/transactions`;
@@ -112,8 +123,10 @@ export function AccountInformationScreen({route, navigation}) {
             {dataItem.balance &&
             dataItem.balance.balanceAmount &&
             dataItem.balance.balanceAmount.amount
-              ? dataItem.balance.balanceAmount.amount + '€'
+              ? getValueTextInputChange(dataItem.balance.balanceAmount.amount.toString()) + '€'
               : ''}
+
+
           </Text>
         </View>
       </Pressable>
@@ -133,12 +146,13 @@ export function AccountInformationScreen({route, navigation}) {
               <View style={{flex: 0.2, marginHorizontal: 5}}>
                 <Image
                   testID="@Image"
-                  source={getImageSourcePath(fromAccount.title)}
+                  // source={getImageSourcePath(fromAccount.title)}
+                  source={{ uri: fromAccount.bankLogo }}
                   style={styles.mainContainer}
                 />
               </View>
               <View style={{flex: 0.8}} testID="@AccountInfo">
-                <Text style={styles.label}>{'Account title name'}</Text>
+                <Text style={styles.label}>{fromAccount.bankName}</Text>
                 <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
                   {`${fromAccount.accountType} ACCOUNT`}
                 </Text>
