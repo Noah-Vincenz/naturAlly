@@ -40,6 +40,7 @@ import {
 import Popover, {PopoverMode} from 'react-native-popover-view';
 import {getTransactionsData} from '../../state/finance/action-creator';
 import moment from 'moment';
+import { style } from 'deprecated-react-native-prop-types/DeprecatedImagePropType';
 
 
 const getValueTextInputChange = numberAsText => {
@@ -117,7 +118,7 @@ export function AccountInformationScreen({route, navigation}) {
                 color: dataItem.amount > 0 ? GREEN_SUCCESS : RED_ERROR,
               },
             ]}>
-            {dataItem.amount + '€'}
+            {getValueTextInputChange(dataItem.amount.toString()) + '€'}
           </Text>
           <Text style={styles.label}>
             {dataItem.balance &&
@@ -147,6 +148,7 @@ export function AccountInformationScreen({route, navigation}) {
                 <Image
                   testID="@Image"
                   // source={getImageSourcePath(fromAccount.title)}
+                  resizeMode="contain"
                   source={{ uri: fromAccount.bankLogo }}
                   style={styles.mainContainer}
                 />
@@ -277,10 +279,11 @@ export function AccountInformationScreen({route, navigation}) {
 
           {Object.keys(filterTransactions).map((item, index) => {
             return (
-              <View key={index}>
+              <View key={index} style={styles.transLayout}>
                 <Text style={styles.labelText}>{item}</Text>
                 {filterTransactions[item] && filterTransactions[item].length > 0
                   ? filterTransactions[item].map((dataItem, dataIndex) => {
+                    console.log("hvgv",dataItem)
                       return renderTransaction(dataItem, dataIndex);
                     })
                   : null}
@@ -378,6 +381,7 @@ const getStyles = theme =>
       borderWidth: 1,
       borderColor: GREY_EXTRA_DARK_1,
       padding: 10,
+    
     },
     labelText: {
       fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -481,7 +485,8 @@ const getStyles = theme =>
     },
     separator: {borderBottomWidth: 1, borderColor: GRAY_BLACK},
     bottomView: {
-      position: 'absolute',
+      // position: 'absolute',
+      position:'relative',
       bottom: 0,
       right: 0,
       left: 0,
@@ -504,4 +509,5 @@ const getStyles = theme =>
       width: 117,
       height: 100,
     },
+   
   });
