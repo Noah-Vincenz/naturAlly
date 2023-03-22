@@ -40,8 +40,6 @@ import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
 import {ProgressChart} from 'react-native-chart-kit';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import {GOLD_IMPACT_DARK} from '../../resources/styles/colours';
-import Timer from './Timer';
-
 
 
 
@@ -285,8 +283,7 @@ export function ImpactScreen({route, navigation}) {
                   : t('EarthScreen.Assess')}
               </Text>
             </TouchableOpacity>
-            
-{/* <Timer/> */}
+          
 
             <TouchableOpacity
               style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
