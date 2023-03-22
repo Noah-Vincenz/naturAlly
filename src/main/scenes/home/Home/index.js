@@ -30,7 +30,9 @@ export const HomeScreen = ({navigation}) => {
 
   const supportModal = () => {
     setOpenModalAlertEnabled(false);
-    navigation.getParent()?.setOptions({tabBarStyle: {display: 'flex'}});
+    if (navigation && navigation.getParent) {
+      navigation.getParent().setOptions({tabBarStyle: {display: 'flex'}});
+    }
     return () => navigation.getParent()?.setOptions({ tabBarStyle: undefined });
   };
 
