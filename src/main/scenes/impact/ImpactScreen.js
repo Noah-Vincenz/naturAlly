@@ -41,11 +41,13 @@ import {ProgressChart} from 'react-native-chart-kit';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import {GOLD_IMPACT_DARK} from '../../resources/styles/colours';
 
+
+
 export function ImpactScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
   const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
-  const [selectedCount, setSelectedCount] = useState(0);
+  const [selectedCount, setSelectedCount] = useState('-');
   const [progressList, setProgressList] = useState([]);
   const [amountList, setAmountList] = useState([]);
   const [dataList, setDataList] = useState([]);
@@ -57,10 +59,15 @@ export function ImpactScreen({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const [ScoreText , setScoreText] = useState()
+  const [ESGText, setESGText] = useState()
+
+
+
 
 
 
   useEffect(() => {
+    console.log("chart--",chartData)
     makeData();
     getAsyncStorage('esgScore').then(esgScore => {
       getAsyncStorage('portfolioList').then(portfolioList => {
@@ -69,14 +76,21 @@ export function ImpactScreen({route, navigation}) {
           let tempLabel = [];
           let themeColorsList = [
 
-            theme.ORANGE_SUN,
-            theme.GREEN_MERCURY,
-            theme.GREEN_URANUS,
-            theme.YELLOW_VENUS,
-            theme.YELLOW_SATURN,
-            theme.RED_MARS,
+           
             theme.BLUE_EARTH,
+            theme.GREEN_MERCURY,
+            theme.YELLOW_SATURN,
             theme.BLUE_NEPTUNE,
+            theme.GREEN_URANUS,
+
+             theme.ORANGE_SUN,
+
+            
+             theme.GREEN_URANUS,
+             theme.YELLOW_VENUS,
+           
+             theme.RED_MARS,
+          
 
           ];
           setPortfolioList(portfolioList);
@@ -93,11 +107,13 @@ export function ImpactScreen({route, navigation}) {
             data: tempAmount,
             colors: themeColorsList,
           };
+          console.log("tempChart",tempChartData)
           setChartData(tempChartData);
+          
         }
       });
       if (esgScore === null || esgScore === 'null') {
-        setEsgProfileScore('0');
+        setEsgProfileScore('-');
       } else {
         if (esgScore < 9) {
           setEsgProfileScore(1);
@@ -119,22 +135,27 @@ export function ImpactScreen({route, navigation}) {
           if (esgScore < 9) {
             esgProfileMeaning = 'RENDITE';
             setEsgProfileScore(1);
-            setScoreText(esgProfileMeaning)
-           
+            setScoreText(t('Profile.ESG.ESGProfileMeaning.RENDITE'))
+            setESGText(t('Profile.ESG.ESGout.successMSG'))
+         
           } else if (esgScore < 17) {
             esgProfileMeaning = 'AUSSCHLUSS';
             setEsgProfileScore(2);
-            setScoreText(esgProfileMeaning)
-            
+            setScoreText(t('Profile.ESG.ESGProfileMeaning.AUSSCHLUSS'))
+            setESGText(t('Profile.ESG.ESGout.ausschluss'))
+           
           } else if (esgScore < 25) {
             esgProfileMeaning = 'ERFOLG';
             setEsgProfileScore(3);
-            setScoreText(esgProfileMeaning)
+            setScoreText(t('Profile.ESG.ESGProfileMeaning.ERFOLG'))
+            setESGText(t('Profile.ESG.ESGout.erfolg'))
            
           } else {
-            esgProfileMeaning = 'IMPACT';           
+            esgProfileMeaning = 'IMPACT';        
             setEsgProfileScore(4);
-            setScoreText(esgProfileMeaning)
+            setScoreText(t('Profile.ESG.ESGProfileMeaning.IMPACT'))
+            setESGText(t('Profile.ESG.ESGout.rendite'))
+         
           }
           setAsyncStorage('esgScore', esgScore);
           setAsyncStorage('esgProfile', esgProfileMeaning).then(() => {
@@ -262,6 +283,8 @@ export function ImpactScreen({route, navigation}) {
                   : t('EarthScreen.Assess')}
               </Text>
             </TouchableOpacity>
+          
+
             <TouchableOpacity
               style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
               activeOpacity={1}
@@ -322,7 +345,8 @@ export function ImpactScreen({route, navigation}) {
                   style={styles.imgRoundStyle}
                 />
                 <Text style={styles.successMsgStyle}>
-                  {t('EarthScreen.successSustainbilityProfile')}
+                  {/* {t('EarthScreen.successSustainbilityProfile')} */}
+                  {ESGText}
                 </Text>
               </View>
             </View>
