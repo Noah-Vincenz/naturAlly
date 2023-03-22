@@ -21,7 +21,7 @@ import {MyContext} from '../../../util/Context';
 
 
 export const HomeScreen = ({navigation}) => {
-  const {signOut} = useContext(MyContext);
+  
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
