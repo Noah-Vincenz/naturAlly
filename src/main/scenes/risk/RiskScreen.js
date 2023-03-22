@@ -46,15 +46,16 @@ import {
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 import { SlideOutLeft } from 'react-native-reanimated';
 
+
 export function RiskScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
   const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
-  const [selectedCount, setSelectedCount] = useState(0);
+  const [selectedCount, setSelectedCount] = useState('-');
   const [progressList, setProgressList] = useState([]);
-  const [riskProfileScore, setRiskProfileScore] = useState('');
+  const [riskProfileScore, setRiskProfileScore] = useState('-');
   const [allAnswerCheck, setAllAnswerCheck] = useState(false);
-  const [investorProfile, setInvestorProfile] = useState(null);
+  const [investorProfile, setInvestorProfile] = useState('-');
   const [srriProfile, setSrriProfile] = useState(null);
   const [RiskProfile , setRiskProfile] = useState()
   const [RiskProfileText , setRiskProfilText] = useState()
@@ -62,7 +63,11 @@ export function RiskScreen({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
+
   useEffect(() => {
+    console.log("risk scrroe 1" ,riskProfileScore )
+    console.log("risk scrroe 2" ,selectedCount )
+    console.log("score 3", investorProfile)
     makeData();
     getAsyncStorage('riskProfilingScore').then(riskScore => {
       if (riskScore === null || riskScore === 'null') {
@@ -74,7 +79,7 @@ export function RiskScreen({route, navigation}) {
     getAsyncStorage('srriProfile').then(srriProfile => {
       console.log("jbd rish data", srriProfile)
       if (srriProfile === null || srriProfile === 'null') {
-        setSrriProfile('0');
+        setSrriProfile('-');
       } else {
         setSrriProfile(`${srriProfile}`);
       }
@@ -90,20 +95,20 @@ export function RiskScreen({route, navigation}) {
       if (route.params.timeHorizonScore !== undefined) {
         const {timeHorizonScore, riskToleranceScore} = route.params;
         if (isConservative(timeHorizonScore, riskToleranceScore)) {
-          console.log("1",t('Profile.Risk.RiskOut.ProfileTypes.n1'))
+         
           setInvestorProfile(1);
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t1'))
         } else if (    
           isModeratelyConservative(timeHorizonScore, riskToleranceScore)
         ) {
-          console.log("2",t('Profile.Risk.RiskOut.ProfileTypes.n2'))
+         
           setInvestorProfile(2);
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t2'))
          
         } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
-          console.log("3",t('Profile.Risk.RiskOut.ProfileTypes.n3'))
+         
           setInvestorProfile(3);
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n3'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t3'))
@@ -111,21 +116,23 @@ export function RiskScreen({route, navigation}) {
         } else if (
           isModeratelyAggressive(timeHorizonScore, riskToleranceScore)
         ) {
-          console.log("4",t('Profile.Risk.RiskOut.ProfileTypes.n4'))
+         
           setInvestorProfile(4);
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n4'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t4'))
           
         } else {
-          console.log("5",t('Profile.Risk.RiskOut.ProfileTypes.n5'))
+        
           setInvestorProfile(5);
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n5'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t5'))
           
         }
-        if (isSrri0(timeHorizonScore, riskToleranceScore)) {
-          setSrriProfile(0);
-        } else if (isSrri1(timeHorizonScore, riskToleranceScore)) {
+        // if (isSrri0(timeHorizonScore, riskToleranceScore)) {
+        //   setSrriProfile(0);
+          
+        // } 
+         if (isSrri1(timeHorizonScore, riskToleranceScore)) {
           setSrriProfile(1);
         } else if (isSrri2(timeHorizonScore, riskToleranceScore)) {
           setSrriProfile(2);
@@ -148,7 +155,7 @@ export function RiskScreen({route, navigation}) {
 
   const makeData = () => {
     var arr = [];
-    for (let i = 1; i <= 7; i++) {
+    for (let i = 1; i <= 5; i++) {
       let object = {
         id: i,
       };
@@ -158,7 +165,7 @@ export function RiskScreen({route, navigation}) {
   };
 
   const renderProgessView = () => {
-    let FinalRating = srriProfile;
+    let FinalRating = investorProfile;
     return progressList.map((item, index) => {
       return (
         <TouchableOpacity
@@ -218,7 +225,8 @@ export function RiskScreen({route, navigation}) {
                             styles.countTextStyle,
                             styles.scoreTextStyle,
                           ]}>
-                          {srriProfile}
+                           {/* {srriProfile}  */}
+                           {investorProfile}                   
                         </Text>
                       </LinearGradient>
                     </View>
@@ -226,8 +234,9 @@ export function RiskScreen({route, navigation}) {
                 </View>
               </LinearGradient>
 
-              <Text style={styles.subText}>
-                {t('ImpactScreen.venusSubText')}
+              <Text style={styles.subText} testID="@RiskText">
+                {/* {t('ImpactScreen.venusSubText')} */}
+                {RiskProfileText}
               </Text>
 
               {isReassessClick ? (
@@ -245,7 +254,7 @@ export function RiskScreen({route, navigation}) {
                     styles.investmentButtonTextStyle,
                     { color: theme.BUTTON_TEXT_COLOR },
                   ]}>
-                  {riskProfileScore !== '-'
+                  {investorProfile !== '-'
                     ? t('ImpactScreen.ReAssess')
                     : t('ImpactScreen.Assess')}
                 </Text>
@@ -254,6 +263,7 @@ export function RiskScreen({route, navigation}) {
                 style={[
                   styles.investmentButtonViewStyle,
                   allAnswerCheck ? styles.yellowColor : styles.buttonDisabled,
+                  
                 ]}
                 // onPress={() => setSuccessModalVisible(!isSuccessModalVisible)}>
                 onPress={() =>
@@ -286,8 +296,8 @@ export function RiskScreen({route, navigation}) {
                   style={styles.imgRoundStyle}
                 />
                 <Text style={styles.successMsgStyle}>
-                  {/* {t('ImpactScreen.successRiskProfile')} */}
-                  {RiskProfileText}
+                  {t('Profile.Risk.RiskOut.successMSG')}
+                
                 </Text>
               </View>
             </View>
@@ -296,10 +306,10 @@ export function RiskScreen({route, navigation}) {
             </Text>
             <View style={styles.conservativeContainer}>
               <Text style={styles.conservativeTextStyle}>
-                {`${srriProfile} - ${RiskProfile}`}
+                {`${investorProfile} - ${RiskProfile}`}
               </Text>
               <Text style={styles.outOfMsgStyle}>
-                {`${srriProfile} ${t('ImpactScreen.outOf')} 7 ${t(
+                {`${investorProfile} ${t('ImpactScreen.outOf')} 5 ${t(
                   'ImpactScreen.SRRI',
                 )}`}
               </Text>
@@ -312,7 +322,8 @@ export function RiskScreen({route, navigation}) {
               {renderProgessView()}
             </View>
             <Text style={styles.reassessBottomMsgStyle}>
-              {t('ImpactScreen.reassessMsg')}
+              {/* {t('ImpactScreen.reassessMsg')} */}
+              {RiskProfileText}
             </Text>
 
             <TouchableOpacity
@@ -515,14 +526,14 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     filViewStyle: {
-      width: wp('11.5%'),
+      width: wp('14.5%'),
       borderRadius: wp('10%'),
       height: hp('2%'),
       backgroundColor: theme.YELLOW_VENUS,
       marginHorizontal: wp('0.5%'),
     },
     emptyViewStyle: {
-      width: wp('11.5%'),
+      width: wp('14.5%'),
       borderRadius: wp('10%'),
       borderWidth: wp('0.4%'),
       borderColor: theme.SECONDARY_BUTTON_COLOR,
