@@ -47,6 +47,7 @@ export default function AddAccount({navigation}) {
   const [bankData, setBankData] = useState();
 
   const loginUserData = useSelector(state => state.authReducer.loginUserData);
+  console.log("useDATA",loginUserData)
 
   useEffect(() => {
     dispatch(
@@ -75,20 +76,31 @@ export default function AddAccount({navigation}) {
     setSearch(text);
   };
 
+//   function randomUserId(len, arr) {
+//     var UserId = '';
+//     for (var i = len; i > 0; i--) {
+//         UserId +=
+//         arr[Math.floor(Math.random() * arr.length)];
+//     }
+//     return UserId;
+// }
+
   const onPressAccount = item => {
     const appUserId =
       loginUserData &&
       loginUserData.mercurySection &&
-      loginUserData.mercurySection.yapilyApplicationUserUuid
-        ? loginUserData.mercurySection.yapilyApplicationUserUuid
+      loginUserData.mercurySection._id
+        ? loginUserData.mercurySection._id
         : '';
     const params = {
       applicationUserId: appUserId,
       institutionId: item.id,
       callback: 'https://display-parameters.com/',
     };
+    
     dispatch(
       createAccountAuthRequest(params, result => {
+        console.log("paramssss",params)
         if (
           result.data &&
           result.data.data &&
