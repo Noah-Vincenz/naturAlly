@@ -6,12 +6,14 @@ import {
   SafeAreaView,
   TouchableOpacity,
   Image,
+  Pressable,
   Alert
-} from "react-native";
-import React, { useEffect, useState, useContext } from "react";
-import { styles } from "../components/Inputfield/style";
-import { useDispatch, useSelector } from "react-redux";
-import { useTranslation } from "react-i18next";
+} from 'react-native';
+import React, {useEffect, useState, useContext} from 'react';
+import {styles} from '../components/Inputfield/style';
+import {useDispatch, useSelector} from 'react-redux';
+import {useTranslation} from 'react-i18next';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_MEDIUM_18,
@@ -79,7 +81,7 @@ export default function SettingScreen({navigation}) {
     getAsyncStorage("User_data").then((user) => {
       // console.log("userda---=====================>>>>>>>>>>>>", user);
       setUserData(user);
-      // console.log('user', user)
+      //  console.log('user', user)
       if (user && user.isBiometrySet && user.isBiometrySet === "Yes") {
         setFaceIdEnabled(true);
       }
@@ -159,7 +161,14 @@ export default function SettingScreen({navigation}) {
       }
     }
     dispatch(
-      deleteUserAction(Deletedata, () => {
+      deleteUserAction(Deletedata, async() => {
+        await AsyncStorage.removeItem("token").then((response) => {
+        })
+        await AsyncStorage.removeItem("userInfo")
+        await AsyncStorage.removeItem('riskProfilingScore')
+        await AsyncStorage.removeItem('esgScore')
+        await AsyncStorage.removeItem('portfolioList')
+        // await AsyncStorage.removeItem('User_data')
         signOut()
       }, result => {
         if (result) {
@@ -178,6 +187,7 @@ export default function SettingScreen({navigation}) {
       },
       {text: 'Yes', onPress: () => {DeleteUser()}},
     ]);
+
 
 
   return (
@@ -347,9 +357,8 @@ export default function SettingScreen({navigation}) {
             </TouchableOpacity>
           </View>
 
-
           <View style={styles.rowContainer}>
-            <Text style={styles.label}>{t("SettingScreen.DarkMode")}</Text>
+            <Text style={styles.label}>{t('SettingScreen.DarkMode')}</Text>
             <Switch
               value={themeEnabled}
               onValueChange={(val) => {
