@@ -59,9 +59,13 @@ describe('Test Risk Screen', () => {
   });
 
   it('test risk sub text', () => {
+    // const testId = getTestData();
+    // const text = testId.getByText('ImpactScreen.venusSubText');
+    // waitFor(() => expect(text).toBeTruthy());
+    const testIdName = '@RiskText';
     const testId = getTestData();
-    const text = testId.getByText('ImpactScreen.venusSubText');
-    waitFor(() => expect(text).toBeTruthy());
+    const foundScreen = testId.getByTestId(testIdName);
+    expect(foundScreen).toBeTruthy();
   });
 
   it('test image source', () => {

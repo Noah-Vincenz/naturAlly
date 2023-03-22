@@ -234,7 +234,7 @@ export function RiskScreen({route, navigation}) {
                 </View>
               </LinearGradient>
 
-              <Text style={styles.subText}>
+              <Text style={styles.subText} testID="@RiskText">
                 {/* {t('ImpactScreen.venusSubText')} */}
                 {RiskProfileText}
               </Text>
