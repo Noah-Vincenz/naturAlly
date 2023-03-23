@@ -1,20 +1,19 @@
 import React, {useEffect, useState, useMemo} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
-import {Alert, StatusBar, Text, View, Modal,StyleSheet} from 'react-native';
+import {Alert, StatusBar, Text, View, Modal,StyleSheet, TouchableOpacity} from 'react-native';
 import {MyContext} from './src/main/util/Context';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getAsyncStorage,
   setAsyncStorage,
-  removeAsyncStorage,
+  removeAsyncStorage
 } from './src/main/util/StorageHelper.js';
 import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
 import {reducer, initialState} from './src/main/reducer.js';
 
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
 import {BanksApiUtils} from './src/util/BanksApiUtils.js';
-import {joinPath, base_url, login} from './src/util/BanksApiUtils';
 
 import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
@@ -28,6 +27,7 @@ import {
   signOutManagement,
   notLoading,
   signOutUser,
+  login
 } from './src/main/state/auth/action-creator';
 import {Screens} from 'src/scenes/Screens.js';
 import {ScreensTabNavigator, MyDrawer} from './src/main/scenes/Screens';
@@ -51,7 +51,6 @@ const Stack = createStackNavigator();
 const moment = require('moment');
 
 export default App = ({navigation}) => {
-  // const [state, dispatch] = useReducer(reducer, initialState);
   const dispatch = useDispatch();
   const consumerKey = process.env['CONSUMER_KEY'];
   const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed
@@ -68,39 +67,7 @@ export default App = ({navigation}) => {
 
   const [authenticated, setAuthenticated] = useState(false);
 
-  // const androidBiometric = async () => {
-  //   //android
-  //   const {available, biometryType} = await rnBiometrics.isSensorAvailable();
-  //   rnBiometrics.createKeys().then(resultObject => {
-  //     const {publicKey} = resultObject;
-  //   });
-  //   if (
-  //     (available && biometryType === BiometryTypes.TouchID) ||
-  //     (available && biometryType === BiometryTypes.FaceID)
-  //   ) {
-  //     return;
-  //   } else if (available && biometryType === BiometryTypes.Biometrics) {
-  //     rnBiometrics.simplePrompt({
-  //       promptMessage:
-  //         'Enter phone screen lock pattern, PIN, password or fingerprint',
-  //       cancelButtonText: '',
-  //     }).then((success) => {
-  //       console.log("success aditya",success)
-  //       if(success.success == true){
-  //             alert("hello! AAdi")
-                
-  //             }
-  //             else{
-  //               alert("Bye")
-               
-  //             }
-  //             }).catch((error) =>{
-  //               console.log("error______", error)
-  //             })
-  //     dispatch(getBiometrictype(BiometryTypes.Biometrics));
-  //   }
-  // };
-
+ 
 
 
   const androidBiometric = async () => {
@@ -120,23 +87,40 @@ export default App = ({navigation}) => {
           'Enter phone screen lock pattern, PIN, password or fingerprint',
         cancelButtonText: '',
       }).then((success) => {
-
-        // const backHandler = BackHandler.addEventListener(
-        //   'hardwareBackPress',
-        //   backAction,
-        // );
         console.log("succcess++++",success)
         if(success.success == true){
-          // alert("hiiii")
+          getAsyncStorage('userInfo').then(userInfo => {
+    
+            const loginData = userInfo
+      
+            dispatch(
+              login(loginData, result => {
+                if (result && result.token) {
+                  dispatch(signInUser(result.token));
+                  setAsyncStorage('token', `Bearer ${result.token}`);
+                  console.log("response+++data", loginData, result)
+                  Toast.show({
+                    type: 'customToast',
+                    text1: 'Login Success',
+                  });
+                } else {
+                  Toast.show({
+                    type: 'customToast',
+                    text1: result.message ? result.message : 'Login Failed',
+                  });
+      
+                }
+              }),
+            ); 
+          })
         }
         else{ 
+          setModalVisible(true)
            BackHandler.exitApp()
         }
       
       }).catch((error) =>{
-
         console.log("error-=-=-=", error)
-
        })
       dispatch(getBiometrictype(BiometryTypes.Biometrics));
     }
@@ -167,13 +151,33 @@ export default App = ({navigation}) => {
             }).then((success) => {
       console.log("success________",success)
       if(success.success == true){
-          //  alert("hello! neha")
-              // setAuthenticated(true)
-            }
-            else{
-              // alert("Bye neha!")
+       
+     getAsyncStorage('userInfo').then(userInfo => {
+    
+      const loginData = userInfo
+
+      dispatch(
+        login(loginData, result => {
+          if (result && result.token) {
+            dispatch(signInUser(result.token));
+            setAsyncStorage('token', `Bearer ${result.token}`);
+            console.log("response+++data", loginData, result)
+            Toast.show({
+              type: 'customToast',
+              text1: 'Login Success',
+            });
+          } else {
+            Toast.show({
+              type: 'customToast',
+              text1: result.message ? result.message : 'Login Failed',
+            });
+
+          }
+        }),
+      ); 
+    })}
+            else {
               setModalVisible(true)
-              // navigation.navigate('Exit Screen')
             }
             }).catch((error) =>{
               console.log("error______", error)
@@ -185,15 +189,7 @@ export default App = ({navigation}) => {
         
       })
       .catch(error => {
-        // setAuthenticated(false);
-        // Alert.alert(
-        //   'Authentication Failed',
-        //   error.message,
-        //   [{ text: 'OK', onPress: () => console.log('OK Pressed') }],
-        //   { cancelable: false }
-        // );
-        alert("skjcbskcsbcjbscge")
-      
+         console.error("Caught an error");
       });
   };
   //
@@ -251,7 +247,6 @@ export default App = ({navigation}) => {
           } else {
             setAsyncStorage('User_data', newUserAccessToken);
             dispatch(signInUser(newUserAccessToken));
-            // dispatch({ type: "SIGN_IN_USER", User_data: newUserAccessToken });
           }
         });
       },
@@ -321,7 +316,6 @@ export default App = ({navigation}) => {
         try {
           setAsyncStorage('User_data', 'googleAccessToken');
           dispatch(signInUser('googleAccessToken'));
-          // dispatch({ type: "SIGN_IN_USER", User_data: "googleAccessToken" });
         } catch (error) {
           console.log(error);
         }
@@ -401,6 +395,8 @@ export default App = ({navigation}) => {
   };
 
   return (
+   <>
+      
     <MyContext.Provider value={authContext}>
       <StatusBar
         backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
@@ -435,6 +431,8 @@ export default App = ({navigation}) => {
      </View>
 
     </MyContext.Provider>
+    </>
+   
   );
 };
 
@@ -510,5 +508,6 @@ const styles = StyleSheet.create({
   modalText: {
     marginBottom: 15,
     textAlign: 'center',
+    color:"black"
   },
 });
