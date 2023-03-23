@@ -65,7 +65,7 @@ export function ScreensTabNavigator() {
             iconName = focused
               ? require('resources/img/goals-active.png')
               : require('resources/img/goals-inactive.png');
-          } else if (route.name == 'Docs') {
+          } else if (route.name == 'ImpactScreen') {
             iconName = focused
               ? require('resources/img/impact-active.png')
               : require('resources/img/impact-inactive.png');
@@ -90,7 +90,7 @@ export function ScreensTabNavigator() {
         })}
       />
       <Tab.Screen
-        name="Docs"
+        name="ImpactScreen"
         component={ImpactNavStack}
         options={({route}) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
@@ -237,7 +237,7 @@ export function MyDrawer({navigation}) {
               <DrawerItem label={t('Drawer.Logout')} onPress={async() => {
                 await AsyncStorage.removeItem("token").then((response) => {
                 })
-                await AsyncStorage.removeItem("userInfo")
+                 await AsyncStorage.removeItem("user_data")
                 await AsyncStorage.removeItem('riskProfilingScore')
                 await AsyncStorage.removeItem('esgScore')
                 await AsyncStorage.removeItem('portfolioList')
