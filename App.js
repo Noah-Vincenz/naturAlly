@@ -14,7 +14,6 @@ import {reducer, initialState} from './src/main/reducer.js';
 
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
 import {BanksApiUtils} from './src/util/BanksApiUtils.js';
-// import {joinPath, base_url, login} from './src/util/BanksApiUtils';
 
 import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
@@ -52,7 +51,6 @@ const Stack = createStackNavigator();
 const moment = require('moment');
 
 export default App = ({navigation}) => {
-  // const [state, dispatch] = useReducer(reducer, initialState);
   const dispatch = useDispatch();
   const consumerKey = process.env['CONSUMER_KEY'];
   const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed
@@ -89,11 +87,6 @@ export default App = ({navigation}) => {
           'Enter phone screen lock pattern, PIN, password or fingerprint',
         cancelButtonText: '',
       }).then((success) => {
-
-        // const backHandler = BackHandler.addEventListener(
-        //   'hardwareBackPress',
-        //   backAction,
-        // );
         console.log("succcess++++",success)
         if(success.success == true){
           getAsyncStorage('userInfo').then(userInfo => {
@@ -110,7 +103,6 @@ export default App = ({navigation}) => {
                     type: 'customToast',
                     text1: 'Login Success',
                   });
-                  // saveDataToLocal(result.user);
                 } else {
                   Toast.show({
                     type: 'customToast',
@@ -128,9 +120,7 @@ export default App = ({navigation}) => {
         }
       
       }).catch((error) =>{
-
         console.log("error-=-=-=", error)
-
        })
       dispatch(getBiometrictype(BiometryTypes.Biometrics));
     }
@@ -176,7 +166,6 @@ export default App = ({navigation}) => {
               type: 'customToast',
               text1: 'Login Success',
             });
-            // saveDataToLocal(result.user);
           } else {
             Toast.show({
               type: 'customToast',
@@ -187,10 +176,8 @@ export default App = ({navigation}) => {
         }),
       ); 
     })}
-            else{
-             
+            else {
               setModalVisible(true)
-              // navigation.navigate('Exit Screen')
             }
             }).catch((error) =>{
               console.log("error______", error)
@@ -202,15 +189,7 @@ export default App = ({navigation}) => {
         
       })
       .catch(error => {
-        // setAuthenticated(false);
-        // Alert.alert(
-        //   'Authentication Failed',
-        //   error.message,
-        //   [{ text: 'OK', onPress: () => console.log('OK Pressed') }],
-        //   { cancelable: false }
-        // );
-        // alert("skjcbskcsbcjbscge")
-      
+         console.error("Caught an error");
       });
   };
   //
@@ -268,7 +247,6 @@ export default App = ({navigation}) => {
           } else {
             setAsyncStorage('User_data', newUserAccessToken);
             dispatch(signInUser(newUserAccessToken));
-            // dispatch({ type: "SIGN_IN_USER", User_data: newUserAccessToken });
           }
         });
       },
@@ -338,7 +316,6 @@ export default App = ({navigation}) => {
         try {
           setAsyncStorage('User_data', 'googleAccessToken');
           dispatch(signInUser('googleAccessToken'));
-          // dispatch({ type: "SIGN_IN_USER", User_data: "googleAccessToken" });
         } catch (error) {
           console.log(error);
         }
