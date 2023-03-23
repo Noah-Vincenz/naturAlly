@@ -24,12 +24,17 @@ import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
 import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
 import {SettingsNavStack} from './Settings/navigators/SettingsNavStack';
 import Toast from 'react-native-toast-message';
+import {signOutManagement} from '../../main/state/auth/action-creator'
+import { removeAsyncStorage } from '../util/StorageHelper';
+import {useDispatch} from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
 
 // Tab navigator for all screens
 export function ScreensTabNavigator() {
+  
   return (
     <Tab.Navigator
       initialRouteName="Home1"
@@ -40,15 +45,19 @@ export function ScreensTabNavigator() {
         },
         tabBarIcon: ({focused, color, size}) => {
           let iconName;
+          let iconName2;
           if (route.name == 'Home1') {
             iconName = focused
               ? require('resources/img/home-active.png')
               : require('resources/img/home-inactive.png');
           } else if (route.name == 'Finance') {
-            iconName = focused
+            iconName2 = focused
               ? require('resources/img/finances-active.png')
               : require('resources/img/finances-inactive.png');
-          } else if (route.name == 'RiskLoadingScreen1') {
+            return <Image source={iconName2} style={styles.tabIconImg2} />;
+          }
+
+          else if (route.name == 'RiskLoadingScreen1') {
             iconName = focused
               ? require('resources/img/risk-active.png')
               : require('resources/img/risk-inactive.png');
@@ -71,10 +80,18 @@ export function ScreensTabNavigator() {
         options={({route}) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
+        style={styles.tab}
       />
       <Tab.Screen
         name="RiskLoadingScreen1"
         component={RiskNavStack}
+        options={({route}) => ({
+          tabBarStyle: (route => isTabBarVisible(route))(route),
+        })}
+      />
+      <Tab.Screen
+        name="Docs"
+        component={ImpactNavStack}
         options={({route}) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
@@ -126,14 +143,18 @@ export function ScreensTabNavigator() {
         component={GoalsNavStack}
       /> */}
       {/* <Tab.Screen name="Docs" component={DocsNavStack} /> */}
-      <Tab.Screen
+
+
+      {/* <Tab.Screen
         name="Docs"
         component={ImpactNavStack}
-        options={({route}) => ({
+        options={({ route }) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
-      />
+      /> */}
+
     </Tab.Navigator>
+
   );
 }
 
@@ -151,16 +172,22 @@ const isTabBarVisible = route => {
 };
 
 const comingSoonToast = () => {
- return Toast.show({
+  return Toast.show({
     type: 'customToast',
     text1: 'Coming Soon',
   })
 }
 
-export function MyDrawer() {
+export function MyDrawer({navigation}) {
+  const dispatch = useDispatch();
   const {signOut} = useContext(MyContext);
+
+  const userData = useSelector(state => state.authReducer);
+  console.log("user signout++++", userData)
+ 
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
+
 
   return (
     <Drawer.Navigator
@@ -207,7 +234,17 @@ export function MyDrawer() {
               <DrawerItem label={t('Drawer.InviteFriends')} onPress={() => comingSoonToast()}/>
               <DrawerItem label="FAQ" onPress={() => comingSoonToast()}/>
               <DrawerItem label={t('Drawer.Imprint')} onPress={() => comingSoonToast()}/>
-              <DrawerItem label={t('Drawer.Logout')} onPress={signOut} />
+              <DrawerItem label={t('Drawer.Logout')} onPress={async() => {
+                await AsyncStorage.removeItem("token").then((response) => {
+                })
+                await AsyncStorage.removeItem("userInfo")
+                await AsyncStorage.removeItem('riskProfilingScore')
+                await AsyncStorage.removeItem('esgScore')
+                await AsyncStorage.removeItem('portfolioList')
+                await AsyncStorage.removeItem('checkForAllAnswersGiven')
+                await AsyncStorage.removeItem('esgProfile')
+                signOut()
+              }} />
             </DrawerContentScrollView>
           </>
         );
@@ -273,4 +310,13 @@ const styles = StyleSheet.create({
     height: 48,
     width: 48,
   },
+  tabIconImg2: {
+    marginVertical: '5%',
+    flex: 1,
+    resizeMode: 'contain',
+    height: 48,
+    width: 48,
+  },
+
+
 });
