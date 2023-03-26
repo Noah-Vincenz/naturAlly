@@ -80,11 +80,27 @@ export function SignIn({navigation}) {
           if (result && result.token) {
             dispatch(signInUser(result.token));
             setAsyncStorage('token', `Bearer ${result.token}`);
+            setAsyncStorage('userInfo', loginData);
+            
+            console.log("response----data", loginData)
             Toast.show({
               type: 'customToast',
               text1: 'Login Success',
             });
             saveDataToLocal(result.user);
+            const setData = {   
+              first_name: result.user.firstName,
+              last_name: result.user.lastName,
+              email: result.user.email,
+              phoneNo: result.user.phoneNumber,
+              loggedIn: true,
+              isBiometricAgreed: 'No',
+              userId: result.user._id,
+              isMarsModalVisible: false,
+              isFinanceModalVisible: false,
+            };
+            setAsyncStorage('User_data', setData);
+            console.log("result.user----------------",setData)
           } else {
             Toast.show({
               type: 'customToast',
@@ -105,6 +121,7 @@ export function SignIn({navigation}) {
       userPhoneNumber: user.phoneNumber,
     };
     insertLoginUserData(data);
+
     getAsyncStorage('User_data').then(User_data => {
       const setData = {
         ...User_data,
