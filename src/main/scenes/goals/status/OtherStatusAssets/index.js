@@ -21,6 +21,7 @@ import DropDownPicker from 'react-native-dropdown-picker';
 import { useSelector } from 'react-redux';
 import { getStyles } from './styles';
 import { useTranslation } from 'react-i18next';
+import { Dropdown } from 'react-native-element-dropdown';
 
 const getValueTextInputChange = numberAsText => {
   // let numberWithoutCommas = numberAsText.replace(',', '').replace('.', '');
@@ -29,6 +30,8 @@ const getValueTextInputChange = numberAsText => {
 };
 
 export function OtherStatusAssets({ navigation, route }) {
+  const [value, setValue] = useState(null);
+  const [isFocus, setIsFocus] = useState(false);
   const { t } = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -199,70 +202,41 @@ export function OtherStatusAssets({ navigation, route }) {
               <View>
                 <View style={styles.assetView}>
                   <View style={styles.dropDownPickerView}>
-                    <DropDownPicker
-                      open={sections[section.index].content[item.index].open}
+                   
+                    <Dropdown
+                        style={[styles.dropdown, isFocus && { borderColor: theme.PRIMARY_BORDER_COLOR, color: 'black' }]}
+                        placeholderStyle={styles.placeholderStyle}
+                        selectedTextStyle={styles.selectedTextStyle}
+                        inputSearchStyle={styles.inputSearchStyle}
+                        iconStyle={styles.iconStyle}
+                        itemTextStyle={[styles.itemTextStyle, { color: isFocus ? theme.SECONDARY_TEXT_COLOR : 'black' }]}
+                        // data={data}
+                        // search
+                        // containerStyle={{backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,}}
+                        containerStyle={styles.dropDownContainerStyle}
+                        open={sections[section.index].content[item.index].open}
                       value={
                         sections[section.index].content[item.index].type.label
                           ? sections[section.index].content[item.index].type
                             .label
                           : dropDownItems[section.index][0].label
                       }
-                      listMode="SCROLLVIEW"
-                      style={styles.dropDownStyle}
-                      scrollViewProps={{
-                        // only works for Android
-                        persistentScrollbar: true,
-                      }}
-                      items={dropDownItems[section.index]}
-                      maxHeight={Dimensions.get('window').height / 8}
-                      dropDownStyle={styles.dropDownDropDownStyle}
-                      containerStyle={styles.dropDownContainerStyle}
-                      itemStyle={styles.dropDownItem}
-                      onPress={() => {
-                        // CLOSE (IF OPEN) OR OPEN (IF CLOSE) DROP DOWN PICKER
-                        // 1. Make a shallow copy of the sections
-                        let sectionsCopy = [...sections];
-                        // 2. Make a shallow copy of the item you want to mutate
-                        let itemCopy = {
-                          ...sectionsCopy[section.index].content[item.index],
-                        };
-                        // 3. Mutate the item
-                        var bool =
-                          sections[section.index].content[item.index].open;
-                        itemCopy.open = !bool;
-                        // 4. Put item back into our array (copy)
-                        sectionsCopy[section.index].content[item.index] =
-                          itemCopy;
-                        // 5. Set the state to our new copy
-                        setSections(sectionsCopy);
-                      }}
-                      labelStyle={styles.selectedDropDownItemText}
-                      defaultValue={
-                        sections[section.index].content.length > 0 &&
-                          sections[section.index].content[item.index].type != ''
-                          ? sections[section.index].content[item.index].type
-                            .label
-                          : dropDownItems[section.index][0].value
-                      }
-                      onSelectItem={newSelectedItemType => {
-                        // 1. Make a shallow copy of the sections
-                        let sectionsCopy = [...sections];
-                        // 2. Make a shallow copy of the item you want to mutate
-                        let itemCopy = {
-                          ...sectionsCopy[section.index].content[item.index],
-                        };
-                        // 3. Mutate the item
-                        itemCopy.type = newSelectedItemType;
-                        // 4. Put item back into our array (copy)
-                        sectionsCopy[section.index].content[item.index] =
-                          itemCopy;
-                        // 5. Set the state to our new copy
-                        setSections(sectionsCopy);
-                      }}
-                      selectedLabelStyle={styles.selectedLabelStyle}
-                      arrowColor={theme.RED_MARS}
-                      theme={'DARK'}
-                    />
+                        data={dropDownItems[section.index]}
+                        maxHeight={300}
+                        labelField="label"
+                        valueField="value"
+                        placeholder={!isFocus ? 'Select item' : '...'}
+                        onFocus={() => setIsFocus(true)}
+                        onBlur={() => setIsFocus(false)}
+                        onChange={item => {
+                          setValue(item.value);
+                          setIsFocus(false);
+                        }}
+                        theme={'DARK'}
+
+
+
+                      />
                   </View>
                   <View style={styles.assetBodyView}>
                     <View style={styles.assetContentView}>
@@ -445,7 +419,7 @@ export function OtherStatusAssets({ navigation, route }) {
     return (
       <View style={styles.buttonContainer}>
         <TouchableOpacity
-          // testID="@Button"
+          testID="@Button"
           style={[styles.continueButton, styles.bgColor]}
           onPress={() => navigation.goBack()}>
           <Text
@@ -458,7 +432,7 @@ export function OtherStatusAssets({ navigation, route }) {
         </TouchableOpacity>
 
         <TouchableOpacity
-          testID="@Button"
+          testID="@Button2"
           style={styles.continueButton}
           onPress={() => navigation.navigate(nextScreen)}>
           <Text style={styles.continueButtonText}>{t('continue')}</Text>
@@ -545,7 +519,7 @@ export function OtherStatusAssets({ navigation, route }) {
   };
 
   return (
-    <View style={styles.container} testID="@StatusContinueScreen">
+    <View style={styles.containerField} testID="@StatusContinueScreen">
       <View
         testID="@ListId"
         contentContainerStyle={{ flexGrow: 1 }}
