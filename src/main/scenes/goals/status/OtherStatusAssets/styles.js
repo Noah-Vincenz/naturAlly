@@ -17,7 +17,7 @@ export const getStyles = theme =>
     activityIndicator: {
       marginTop: '5%',
     },
-    container: {
+    containerField: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
@@ -239,5 +239,66 @@ export const getStyles = theme =>
       marginTop: hp('1%'),
       marginBottom: hp('2%'),
       marginLeft: wp('2%'),
+    },
+
+
+
+
+
+
+
+
+
+
+    container: {
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      padding: 16,
+    },
+    dropdown: {
+      height: 50,
+      // borderColor: 'gray',
+      borderWidth: 0.5,
+      borderRadius: 8,
+      paddingHorizontal: 8,
+      backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,
+      
+     
+    },
+    icon: {
+      marginRight: 5,
+    },
+    label: {
+      position: 'absolute',
+      // backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      left: 22,
+      top: 8,
+      zIndex: 999,
+      paddingHorizontal: 8,
+      fontSize: 15,
+    },
+    placeholderStyle: {
+      fontSize: 15,
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    selectedTextStyle: {
+      fontSize: 15,
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    iconStyle: {
+      width: 20,
+      height: 20,
+    },
+    inputSearchStyle: {
+      height: 40,
+      fontSize: 15,
+    },
+    itemTextStyle:{
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    dropDownContainerStyle: {
+      paddingHorizontal: '1%',
+       color: theme.SECONDARY_TEXT_COLOR,
+       backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,
+       borderColor: theme.TERTIARY_BACKGROUND_COLOR,
     },
   });
