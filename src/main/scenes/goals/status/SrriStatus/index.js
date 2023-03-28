@@ -13,7 +13,6 @@ import { FlatList, ScrollView, TextInput } from 'react-native-gesture-handler';
 import { getAsyncStorage } from 'src/util/StorageHelper';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from 'react-native-vector-icons/Ionicons';
-import DropDownPicker from 'react-native-dropdown-picker';
 import { useSelector } from 'react-redux';
 import { getStyles } from './styles';
 import { useTranslation } from 'react-i18next';
@@ -31,6 +30,9 @@ import {
 } from '../../../../resources/styles/typography';
 import moment from 'moment';
 import SliderComponent from './component/SliderComponent';
+import { Dropdown } from 'react-native-element-dropdown';
+
+
 
 const getValueTextInputChange = numberAsText => {
   // let numberWithoutCommas = numberAsText.replace(',', '').replace('.', '');
@@ -194,6 +196,21 @@ export function SrriStatus({ navigation, route }) {
     ],
   ]);
 
+  const data = [
+    { label: 'Item 1', value: '1' },
+    { label: 'Item 2', value: '2' },
+    { label: 'Item 3', value: '3' },
+    { label: 'Item 4', value: '4' },
+    { label: 'Item 5', value: '5' },
+    { label: 'Item 6', value: '6' },
+    { label: 'Item 7', value: '7' },
+    { label: 'Item 8', value: '8' },
+  ];
+
+  const [value, setValue] = useState(null);
+  const [isFocus, setIsFocus] = useState(false);
+
+
   const updateSections = activeSectionsIn => {
     // close open drown down pickers before closing active section
     activeSectionsIn.forEach(activeSection => {
@@ -332,87 +349,50 @@ export function SrriStatus({ navigation, route }) {
             <FlatList
               style={styles.sectionContent}
               data={section.content}
-              scrollEnabled={false}
+              nestedScrollEnabled={true}
+              scrollEnabled={true}
               listKey={(item, index) => `list-item-${index}`}
               renderItem={({ item, index }) => (
+
+
                 <View key={index.toString()}>
+
                   <View style={styles.assetView}>
                     <View style={styles.dropDownPickerView}>
-                      <DropDownPicker
+
+
+                      <Dropdown
+                        style={[styles.dropdown, isFocus && { borderColor: theme.PRIMARY_BORDER_COLOR, color: 'black' }]}
+                        placeholderStyle={styles.placeholderStyle}
+                        selectedTextStyle={styles.selectedTextStyle}
+                        inputSearchStyle={styles.inputSearchStyle}
+                        iconStyle={styles.iconStyle}
+                        itemTextStyle={[styles.itemTextStyle, { color: isFocus ? theme.SECONDARY_TEXT_COLOR : 'black' }]}
+                        // data={data}
+                        // search
+                        // containerStyle={{backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,}}
+                        containerStyle={styles.dropDownContainerStyle}
                         open={sections[section.index].content[item.index].open}
                         value={
                           sections[section.index].content[item.index].type.label
-                            ? sections[section.index].content[item.index].type
-                              .label
+                            ? sections[section.index].content[item.index].type.label
                             : dropDownItems[section.index - 1][0].label
                         }
-                        listMode="SCROLLVIEW"
-                        style={styles.dropDownStyle}
-                        scrollViewProps={{
-                          // only works for Android
-                          persistentScrollbar: true,
+                        data={dropDownItems[section.index - 1]}
+                        maxHeight={300}
+                        labelField="label"
+                        valueField="value"
+                        placeholder={!isFocus ? 'Select item' : '...'}
+                        onFocus={() => setIsFocus(true)}
+                        onBlur={() => setIsFocus(false)}
+                        onChange={item => {
+                          setValue(item.value);
+                          setIsFocus(false);
                         }}
-                        items={dropDownItems[section.index - 1]}
-                        maxHeight={Dimensions.get('window').height / 8} // same as assetBodyView height
-                        dropDownStyle={styles.dropDownDropDownStyle}
-                        containerStyle={styles.dropDownContainerStyle}
-                        itemStyle={styles.dropDownItem}
-                        onPress={() => {
-                          // CLOSE (IF OPEN) OR OPEN (IF CLOSE) DROP DOWN PICKER
-                          // 1. Make a shallow copy of the sections
-                          let sectionsCopy = [...sections];
-                          // 2. Make a shallow copy of the item you want to mutate
-                          let itemCopy = {
-                            ...sectionsCopy[section.index].content[item.index],
-                          };
-                          // 3. Mutate the item
-                          var bool =
-                            sections[section.index].content[item.index].open;
-                          itemCopy.open = !bool;
-                          // 4. Put item back into our array (copy)
-                          sectionsCopy[section.index].content[item.index] =
-                            itemCopy;
-                          // 5. Set the state to our new copy
-                          setSections(sectionsCopy);
-                        }}
-                        labelStyle={styles.selectedDropDownItemText}
-                        onSelectItem={newSelectedItemType => {
-                          // 1. Make a shallow copy of the sections
-                          let sectionsCopy = [...sections];
-                          // 2. Make a shallow copy of the item you want to mutate
-                          let itemCopy = {
-                            ...sectionsCopy[section.index].content[item.index],
-                          };
-                          // 3. Mutate the item
-                          itemCopy.type = newSelectedItemType;
-                          const itemTitle =
-                            itemCopy.type == ''
-                              ? dropDownItems[itemCopy.index + 1][0].value
-                              : itemCopy.type.label;
-                          if (
-                            (itemTitle == t('Goals.Status.creditCard') ||
-                              itemTitle == t('Goals.Status.overdraft') ||
-                              itemTitle == t('Goals.Status.personalLoans')) &&
-                            itemCopy.value > 0
-                          ) {
-                            itemCopy.value = -itemCopy.value;
-                          } else if (
-                            itemTitle != t('Goals.Status.creditCard') &&
-                            itemTitle != t('Goals.Status.overdraft') &&
-                            itemTitle != t('Goals.Status.personalLoans') &&
-                            itemCopy.value < 0
-                          ) {
-                            itemCopy.value = -itemCopy.value;
-                          }
-                          // 4. Put item back into our array (copy)
-                          sectionsCopy[section.index].content[item.index] =
-                            itemCopy;
-                          // 5. Set the state to our new copy
-                          setSections(sectionsCopy);
-                        }}
-                        selectedLabelStyle={styles.selectedLabelStyle}
-                        arrowColor={theme.RED_MARS}
                         theme={'DARK'}
+
+
+
                       />
                     </View>
                     <View style={styles.assetBodyView}>
@@ -813,6 +793,7 @@ export function SrriStatus({ navigation, route }) {
           <FlatList
             style={styles.sectionContent}
             data={[0]}
+            nestedScrollEnabled={true}
             scrollEnabled={true}
             listKey={(item, index) => `list-item-${index}`}
             ListHeaderComponent={listHeaderComponent}
@@ -824,3 +805,6 @@ export function SrriStatus({ navigation, route }) {
     </View>
   );
 }
+
+
+
