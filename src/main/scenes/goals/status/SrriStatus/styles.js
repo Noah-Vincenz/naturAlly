@@ -122,7 +122,12 @@ export const getStyles = (theme, themeColor) =>
       width: '100%',
       justifyContent: 'center',
     },
-    assetView: { marginVertical: hp('1%'), width: '95%', alignSelf: 'center' },
+    assetView: {
+       marginVertical: hp('1%'), 
+       width: '95%', 
+       alignSelf: 'center',
+       
+  },
     textLabel: {
       color: theme.PRIMARY_TEXT_COLOR,
       opacity: 0.6,
@@ -199,7 +204,8 @@ export const getStyles = (theme, themeColor) =>
       textTransform: 'uppercase',
     },
     dropDownPickerView: {
-      zIndex: 10,
+       zIndex: 10,   
+       
     },
     dropDownStyle: {
       backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
@@ -207,17 +213,22 @@ export const getStyles = (theme, themeColor) =>
       borderWidth: 1,
       borderBottomLeftRadius: 0,
       borderBottomRightRadius: 0,
+    
+      
     },
     dropDownDropDownStyle: {
-      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+       backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,    
       borderWidth: 0,
       borderRadius: 0,
       alignSelf: 'center',
+      height:200
     },
-    dropDownContainerStyle: {
-      paddingHorizontal: '1%',
-      color: theme.SECONDARY_TEXT_COLOR,
-    },
+    // dropDownContainerStyle: {
+    //   paddingHorizontal: '1%',
+    //    color: theme.SECONDARY_TEXT_COLOR,
+    //    backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,
+    //    borderColor: theme.TERTIARY_BACKGROUND_COLOR,
+    // },
     dropDownItem: {
       justifyContent: 'flex-start',
       backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
@@ -303,4 +314,72 @@ export const getStyles = (theme, themeColor) =>
       fontSize: FONT_SIZE_EXTRA_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    container: {
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      padding: 16,
+    },
+    dropdown: {
+      height: 50,
+      // borderColor: 'gray',
+      borderWidth: 0.5,
+      borderRadius: 8,
+      paddingHorizontal: 8,
+      backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,
+      
+     
+    },
+    icon: {
+      marginRight: 5,
+    },
+    label: {
+      position: 'absolute',
+      // backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      left: 22,
+      top: 8,
+      zIndex: 999,
+      paddingHorizontal: 8,
+      fontSize: 15,
+    },
+    placeholderStyle: {
+      fontSize: 15,
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    selectedTextStyle: {
+      fontSize: 15,
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    iconStyle: {
+      width: 20,
+      height: 20,
+    },
+    inputSearchStyle: {
+      height: 40,
+      fontSize: 15,
+    },
+    itemTextStyle:{
+      color: theme.SECONDARY_TEXT_COLOR,
+    },
+    dropDownContainerStyle: {
+      paddingHorizontal: '1%',
+       color: theme.SECONDARY_TEXT_COLOR,
+       backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,
+       borderColor: theme.TERTIARY_BACKGROUND_COLOR,
+    },
+
+   
   });
