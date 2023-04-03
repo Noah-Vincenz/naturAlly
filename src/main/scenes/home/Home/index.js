@@ -81,7 +81,7 @@ export const HomeScreen = ({navigation}) => {
             numberOfLines={4}
             style={styles.TextArea}
             placeholder={t('Sun.HomePlaceholder')}
-            placeholderTextColor='grey'
+            placeholderTextColor=theme.SECONDARY_TEXT_COLOR
             textAlignVertical="top"
           />
         </View>
