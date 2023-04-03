@@ -250,7 +250,7 @@ export function MyDrawer({navigation}) {
             </DrawerContentScrollView>
             <View style={styles.textLayout}>
                <Text style={{color:'white'}}>
-                 watch.decide.change.
+                 watch. decide. change.
                </Text>
             </View>
           </>
