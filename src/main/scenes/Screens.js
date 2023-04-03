@@ -244,7 +244,7 @@ export function MyDrawer({navigation}) {
                 await AsyncStorage.removeItem('portfolioList')
                 await AsyncStorage.removeItem('checkForAllAnswersGiven')
                 await AsyncStorage.removeItem('esgProfile')
-                await AsyncStorage.removeItem('srrProfile')   
+                await AsyncStorage.removeItem('srriProfile')   
                 signOut()
               }} />
             </DrawerContentScrollView>
