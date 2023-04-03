@@ -6,6 +6,8 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
+  TouchableWithoutFeedback, 
+  Keyboard 
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {useDispatch, useSelector} from 'react-redux';
@@ -21,12 +23,66 @@ import {MyContext} from '../../../util/Context';
 
 
 export const HomeScreen = ({navigation}) => {
-  
+  const {signOut} = useContext(MyContext);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(false);
   const dispatch = useDispatch();
+
+
+  const TIMEOUT_DURATION = 5 * 1000; // 5 minutes in milliseconds
+
+
+  const [lastInteractionTime, setLastInteractionTime] = useState(Date.now());
+
+  
+  function handleInteraction() {
+    setLastInteractionTime(Date.now());
+  }
+
+ 
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      const now = Date.now();
+      const timeSinceLastInteraction = now - lastInteractionTime;
+      if (timeSinceLastInteraction >= TIMEOUT_DURATION) {
+        // User has been inactive for too long, log them out
+        // Call your logout function here
+       Toast.show({
+          type: 'customToast',
+          text1:"Session Time Out. Please log in again "
+           
+        });
+        // signOut()
+      }
+    }, TIMEOUT_DURATION);
+
+    
+    return () => clearTimeout(timeoutId);
+  }, [lastInteractionTime]);
+
+  function handlePress() {
+    console.log('Button pressed');
+     handleInteraction()
+  }
+
+
+ 
+  useEffect(() => {
+    // Add event listeners to detect user interaction
+    // For example:
+    handlePress()
+    // const mousedownListener = TouchableWithoutFeedback.addEventListener('press', handleInteraction);
+    // const keydownListener = Keyboard.addEventListener('keydown', handleInteraction);
+
+    
+    return () => {
+      // mousedownListener.remove();
+      // keydownListener.remove();
+    };
+  }, []);
+
 
   const supportModal = () => {
     setOpenModalAlertEnabled(false);
@@ -68,7 +124,7 @@ export const HomeScreen = ({navigation}) => {
   };
   
   // const [startTime, setStartTime] = useState(Date.now());
-  // const [timeLeft, setTimeLeft] = useState(10); // 5 minutes in seconds
+  // const [timeLeft, setTimeLeft] = useState(1000000); // 5 minutes in seconds
 
   // useEffect(() => {
   //     const timer = setInterval(() => {
@@ -98,15 +154,16 @@ export const HomeScreen = ({navigation}) => {
   //         return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
   //       };
       
-  //       const handleResetPress = () => {
-  //         setStartTime(Date.now());
-  //         setTimeLeft(10);
+        // const handleResetPress = () => {
+        //   alert("jbcjbadj")
+        //   // setStartTime(Date.now());
+        //   // setTimeLeft(1000000);
          
-  //       };
+        // };
 
   return (
     <View style={styles.SafeArea} testID="@HomeScreen"
-    //  onTouchStart = {handleResetPress}
+       onTouchStart = {handlePress}
      >
       <ScrollView>
         <View style={styles.TextAreaContainer}>
@@ -115,7 +172,7 @@ export const HomeScreen = ({navigation}) => {
             numberOfLines={4}
             style={styles.TextArea}
             placeholder={t('Sun.HomePlaceholder')}
-            placeholderTextColor={theme.PRIMARY_TEXT_COLOR}
+            placeholderTextColor='grey'
             textAlignVertical="top"
           />
         </View>
@@ -164,11 +221,15 @@ export const HomeScreen = ({navigation}) => {
           <View style={styles.innerCardContainerTwo} testID="@BottomContainer">
             <Text style={styles.lineContainer1}>
               {t('Home.WelcomeText.Welcome')}{''}
+              &nbsp;
               <Text style={styles.specialText}>
                 {t('Home.WelcomeText.Ally')}
               </Text>{''}
+              &nbsp;
               {t('Home.WelcomeText.LongText')}{''}
+              &nbsp;
               <Text style={styles.lineContainer2}>
+              
                 {t('Home.WelcomeText.Here')}
               </Text>
               .
@@ -189,6 +250,7 @@ export const HomeScreen = ({navigation}) => {
           setModalAlertEnabled={() => supportModal()}
         />
       )}
+     
     </View>
   );
 };

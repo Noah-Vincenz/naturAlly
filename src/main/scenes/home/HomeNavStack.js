@@ -59,7 +59,7 @@ export const HomeNavStack = ({ route, navigation }) => {
         }}
       />
       <HomeStack.Screen
-        name="VideoStream"
+        name=" Video "
         component={VideoStream}
         options={{
           headerLeft: (props) => <LeftHeaderBackIcon

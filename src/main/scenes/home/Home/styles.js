@@ -117,7 +117,7 @@ export const getStyles = (theme) =>
             color: theme.ORANGE
         },
         lineContainer2: {
-            color: PRIMARY_ORANGE_DARK,
-            textDecorationLine: 'underline'
+            // color: PRIMARY_ORANGE_DARK,
+            // textDecorationLine: 'underline'
         }
     });
