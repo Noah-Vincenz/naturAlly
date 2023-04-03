@@ -249,7 +249,7 @@ export function MyDrawer({navigation}) {
               }} />
             </DrawerContentScrollView>
             <View style={styles.textLayout}>
-               <Text style={{color:'white'}}>
+               <Text style={{color: theme.PRIMARY_TEXT_COLOR}}>
                  watch. decide. change.
                </Text>
             </View>
