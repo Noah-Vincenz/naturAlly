@@ -23,66 +23,13 @@ import {MyContext} from '../../../util/Context';
 
 
 export const HomeScreen = ({navigation}) => {
-  const {signOut} = useContext(MyContext);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(false);
   const dispatch = useDispatch();
 
-
-  const TIMEOUT_DURATION = 5 * 1000; // 5 minutes in milliseconds
-
-
-  const [lastInteractionTime, setLastInteractionTime] = useState(Date.now());
-
-  
-  function handleInteraction() {
-    setLastInteractionTime(Date.now());
-  }
-
  
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      const now = Date.now();
-      const timeSinceLastInteraction = now - lastInteractionTime;
-      if (timeSinceLastInteraction >= TIMEOUT_DURATION) {
-        // User has been inactive for too long, log them out
-        // Call your logout function here
-       Toast.show({
-          type: 'customToast',
-          text1:"Session Time Out. Please log in again "
-           
-        });
-        // signOut()
-      }
-    }, TIMEOUT_DURATION);
-
-    
-    return () => clearTimeout(timeoutId);
-  }, [lastInteractionTime]);
-
-  function handlePress() {
-    console.log('Button pressed');
-     handleInteraction()
-  }
-
-
- 
-  useEffect(() => {
-    // Add event listeners to detect user interaction
-    // For example:
-    handlePress()
-    // const mousedownListener = TouchableWithoutFeedback.addEventListener('press', handleInteraction);
-    // const keydownListener = Keyboard.addEventListener('keydown', handleInteraction);
-
-    
-    return () => {
-      // mousedownListener.remove();
-      // keydownListener.remove();
-    };
-  }, []);
-
 
   const supportModal = () => {
     setOpenModalAlertEnabled(false);
@@ -123,48 +70,10 @@ export const HomeScreen = ({navigation}) => {
     });
   };
   
-  // const [startTime, setStartTime] = useState(Date.now());
-  // const [timeLeft, setTimeLeft] = useState(1000000); // 5 minutes in seconds
-
-  // useEffect(() => {
-  //     const timer = setInterval(() => {
-  //         const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
-  //         const remainingSeconds = Math.max(0, timeLeft - elapsedSeconds);
-  //         setTimeLeft(remainingSeconds);
-  //       }, 1000);
-    
-  //       return () => {
-  //         clearInterval(timer);
-  //       };
-  //     }, [startTime]);
-  //     console.log("time__++__",timeLeft)
-  //     if(timeLeft == 0){
-  //       // signOut()
-  //       console.log("mhgbgf")
-      
-  //       Toast.show({
-  //         type: 'customToast',
-  //         text1: 'Session Time Out',
-  //       });
-
-  //     }
-  //     const formatTime = (seconds) => {
-  //         const minutes = Math.floor(seconds / 60);
-  //         const remainingSeconds = seconds % 60;
-  //         return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
-  //       };
-      
-        // const handleResetPress = () => {
-        //   alert("jbcjbadj")
-        //   // setStartTime(Date.now());
-        //   // setTimeLeft(1000000);
-         
-        // };
+  
 
   return (
-    <View style={styles.SafeArea} testID="@HomeScreen"
-       onTouchStart = {handlePress}
-     >
+    <View style={styles.SafeArea} testID="@HomeScreen">
       <ScrollView>
         <View style={styles.TextAreaContainer}>
           <TextInput
