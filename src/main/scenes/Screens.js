@@ -8,7 +8,7 @@ import {
 import {getFocusedRouteNameFromRoute} from '@react-navigation/native';
 import React, {useContext} from 'react';
 import {useTranslation} from 'react-i18next';
-import {Image, StyleSheet, View,Text} from 'react-native';
+import {Image, StyleSheet, View, Text} from 'react-native';
 import {useSelector} from 'react-redux';
 import {MyContext} from '../util/Context';
 import {DocsNavStack} from './docs/navigators/DocsNavStack';
