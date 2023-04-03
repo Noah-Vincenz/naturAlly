@@ -8,7 +8,7 @@ import {
 import {getFocusedRouteNameFromRoute} from '@react-navigation/native';
 import React, {useContext} from 'react';
 import {useTranslation} from 'react-i18next';
-import {Image, StyleSheet, View} from 'react-native';
+import {Image, StyleSheet, View,Text} from 'react-native';
 import {useSelector} from 'react-redux';
 import {MyContext} from '../util/Context';
 import {DocsNavStack} from './docs/navigators/DocsNavStack';
@@ -222,6 +222,7 @@ export function MyDrawer({navigation}) {
                 />
               )}
             </View>
+
             {/* <DrawerItemList {...props} /> */}
             <DrawerContentScrollView scrollEnabled={true} {...props}>
               <DrawerItemList state={newState} {...rest} />
@@ -243,9 +244,15 @@ export function MyDrawer({navigation}) {
                 await AsyncStorage.removeItem('portfolioList')
                 await AsyncStorage.removeItem('checkForAllAnswersGiven')
                 await AsyncStorage.removeItem('esgProfile')
+                await AsyncStorage.removeItem('srrProfile')   
                 signOut()
               }} />
             </DrawerContentScrollView>
+            <View style={styles.textLayout}>
+               <Text style={{color:'white'}}>
+                 watch.decide.change.
+               </Text>
+            </View>
           </>
         );
       }}>
@@ -284,14 +291,17 @@ export function MyDrawer({navigation}) {
         component={ImpactProfileScreen}
       />
       {/* <Drawer.Screen name="Preferences" component={PreferenceNavStack} /> */}
+     
     </Drawer.Navigator>
   );
 }
 
 const styles = StyleSheet.create({
   logoView: {
-    height: '20%',
+    height: '16%',
     marginVertical: '3%',
+    marginTop:40
+
   },
   logoImg: {
     flex: 1,
@@ -317,6 +327,11 @@ const styles = StyleSheet.create({
     height: 48,
     width: 48,
   },
+  textLayout:{
+    textAlign:'center',
+    alignItems:'center',
+    marginTop:10
+  }
 
 
 });
