@@ -96,18 +96,8 @@ useEffect(()=>{
   });
 }, [])
   useEffect(() => {
-    getAsyncStorage('checkingasync').then((result) => {
-      console.log(result, 'getAsyncStorage1');
-    }) 
-    // setAsyncStorage('checkingasync', 'check');
-      
-    
-    console.log("risk scrroe 1" ,riskProfileScore )
-    console.log("risk scrroe 2" ,srriProfile )
-    console.log("score 3", investorProfile)
     makeData();
     getAsyncStorage('riskProfilingScore').then(riskScore => {
-      console.log("kjsnckn", riskScore)
       if (riskScore === null || riskScore === 'null') {
         setRiskProfileScore('-');
       } else {
@@ -212,7 +202,6 @@ useEffect(()=>{
 
   const renderProgessView = () => {
     let FinalRating = investorProfile;
-    console.log("csdc", FinalRating)
     return progressList.map((item, index) => {
       return (
         <TouchableOpacity
@@ -353,7 +342,6 @@ useEffect(()=>{
             </Text>
             <View style={styles.conservativeContainer}>
               <Text style={styles.conservativeTextStyle}>
-                {console.log("inves___",investorProfile)}
                 {`${investorProfile} - ${RiskProfile}`}
               </Text>
               <Text style={styles.outOfMsgStyle}>
