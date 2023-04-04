@@ -74,14 +74,14 @@ describe('Test Channel Screen', () => {
 
 
   it('should render FlatList data', () => {
-    const API_KEY = 'AIzaSyDkUDuNaYq_WoWvxlhVWdACZKUbhqeeS_A'; // Define API_KEY here
+    const fake_API_KEY = 'AIzaSyDkUDuNaYq_WoWvxlhVWdACZKUbhqeeS_A'; // Define API_KEY here
    
     
     const setMiniCardData = jest.fn();
     const value = 'someValue';
 
     const fetchData = () => {
-      fetchMock(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${API_KEY}`)
+      fetchMock(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${fake_API_KEY}`)
         .then(res => res.json())
         .then(data => {
           console.log("you tube", data.items);
