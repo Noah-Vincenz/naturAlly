@@ -94,7 +94,6 @@ export const HomeScreen = ({navigation}) => {
           <TouchableOpacity
             style={styles.channelContainer}
             onPress={() => navigation.navigate('Channel')}
-          // onPress={() => Linking.openURL('https://www.youtube.com/channel/UCQxtLzG3ckdfsnxd8MDfx2g')}
           >
             <Text style={styles.channelText}>
               {t('Sun.Channel').toUpperCase()}
