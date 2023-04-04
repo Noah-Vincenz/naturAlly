@@ -23,65 +23,14 @@ import {MyContext} from '../../../util/Context';
 
 
 export const HomeScreen = ({navigation}) => {
-  const {signOut} = useContext(MyContext);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(false);
   const dispatch = useDispatch();
-
-
-  const TIMEOUT_DURATION = 5 * 1000; // 5 minutes in milliseconds
-
-
-  const [lastInteractionTime, setLastInteractionTime] = useState(Date.now());
-
+ 
   
-  function handleInteraction() {
-    setLastInteractionTime(Date.now());
-  }
-
- 
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      const now = Date.now();
-      const timeSinceLastInteraction = now - lastInteractionTime;
-      if (timeSinceLastInteraction >= TIMEOUT_DURATION) {
-        // User has been inactive for too long, log them out
-        // Call your logout function here
-       Toast.show({
-          type: 'customToast',
-          text1:"Session Time Out. Please log in again "
-           
-        });
-        // signOut()
-      }
-    }, TIMEOUT_DURATION);
-
     
-    return () => clearTimeout(timeoutId);
-  }, [lastInteractionTime]);
-
-  function handlePress() {
-    console.log('Button pressed');
-     handleInteraction()
-  }
-
-
- 
-  useEffect(() => {
-    // Add event listeners to detect user interaction
-    // For example:
-    handlePress()
-    // const mousedownListener = TouchableWithoutFeedback.addEventListener('press', handleInteraction);
-    // const keydownListener = Keyboard.addEventListener('keydown', handleInteraction);
-
-    
-    return () => {
-      // mousedownListener.remove();
-      // keydownListener.remove();
-    };
-  }, []);
 
 
   const supportModal = () => {
@@ -163,7 +112,6 @@ export const HomeScreen = ({navigation}) => {
 
   return (
     <View style={styles.SafeArea} testID="@HomeScreen"
-       onTouchStart = {handlePress}
      >
       <ScrollView>
         <View style={styles.TextAreaContainer}>
