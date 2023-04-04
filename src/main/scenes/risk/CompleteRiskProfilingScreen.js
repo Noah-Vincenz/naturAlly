@@ -367,7 +367,8 @@ console.log("postion", datapo)
           {subItem === 4 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                <Text style={styles.questionTextStyler}>{questionOneOptionsList[3].value} Person</Text>
+                <Text style={styles.questionTextStyler}>
+              {questionOneOptionsList[3].value} Person</Text>
               <Slider
                 value={questionOneOptionsList[3].value}
                 onSlidingComplete={sliderPosition => {
@@ -379,7 +380,7 @@ console.log("postion", datapo)
                   });
                 }}
                 minimumValue={1}
-                maximumValue={6}
+                maximumValue={5}
                 step={1}
                 minimumTrackTintColor={theme.YELLOW_VENUS}
                 maximumTrackTintColor={theme.SECONDARY_BACKGROUND_COLOR}
@@ -404,7 +405,9 @@ console.log("postion", datapo)
           ) : subItem === 5 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                <Text style={styles.questionTextStyler}>{questionOneOptionsList[4].value} Income</Text>
+                <Text style={styles.questionTextStyler}>
+                {/* {questionOneOptionsList[4].value >= 4 ?'> ' : ''} */}
+                   {questionOneOptionsList[4].value} Income</Text>
               <Slider
                 value={questionOneOptionsList[4].value}
                 onSlidingComplete={sliderPosition => {
@@ -441,7 +444,9 @@ console.log("postion", datapo)
           ) : subItem === 6 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                <Text style={styles.questionTextStyler}>{questionOneOptionsList[5].value}€</Text>
+                <Text style={styles.questionTextStyler}>
+               
+                  {questionOneOptionsList[5].value}€</Text>
               <Slider
                 value={questionOneOptionsList[5].value}
                 
@@ -482,7 +487,8 @@ console.log("postion", datapo)
           ) : subItem === 7 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                  <Text style={styles.questionTextStyler}>{questionOneOptionsList[6].value}€</Text>
+                  <Text style={styles.questionTextStyler}>
+                  {questionOneOptionsList[6].value}€</Text>
               <Slider
                 value={questionOneOptionsList[6].value}
                 onSlidingComplete={sliderPosition => {
@@ -519,7 +525,8 @@ console.log("postion", datapo)
           ) : subItem === 8 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                  <Text style={styles.questionTextStyler}>{questionOneOptionsList[7].value}€</Text>
+                  <Text style={styles.questionTextStyler}>
+                {questionOneOptionsList[7].value}€</Text>
               <Slider
                 value={questionOneOptionsList[7].value}
                 onSlidingComplete={sliderPosition => {
