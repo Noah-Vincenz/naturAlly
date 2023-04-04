@@ -13,7 +13,7 @@ import { VideoList, TopicSuggestion } from '../ListComponent';
 import { getVideos } from "../../../../main/state/home/action-creator.js"
 
 import { getAsyncStorage, setAsyncStorage } from '../../../util/StorageHelper';
- import '../../../../../__tests__/UnitTest/setup'
+
 
 export const Channel = ({ navigation }) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
