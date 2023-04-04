@@ -21,9 +21,6 @@ import {
 /// passing props to VideoComponentAndroid because directly it is not getting navigation
 export const VideoStream = ({ route, navigation }) => {
   const { videoId, item, data } = route.params;
-  console.log("kwugedugdkwugdwbkjed",route.params)
-
-
   const [like, setlike] = useState('')
   const [dislike, setdislike] = useState('')
   const [view, setView] = useState('')
@@ -33,53 +30,12 @@ export const VideoStream = ({ route, navigation }) => {
   const [likeactive, setlikeactive] = useState(false)
   const [dislikeactive, setdislikeactive] = useState(false)
 
-  // const[likecolor , setlikecolor] = useState()
   const [thumbcolor, setthumbcolor] = useState(false)
   const [thumbcolor1, setthumbcolor1] = useState(false)
 
 
   const [likeCount, setLikeCount] = useState(0);
   const [dislikeCount, setDislikeCount] = useState(0);
-
-
-  // function likef() {
-  //   setthumbcolor(!thumbcolor)
-  //   if (likeactive) {
-  //     setlikeactive(false)
-  //     setlike(like - 1)
-  //   }
-  //   else {
-  //     setlikeactive(true)
-  //     setlike(like + 1)
-  //     if (dislikeactive) {
-  //       setdislikeactive(false)
-  //       setlike(like + 1)
-  //       setdislike(dislike - 1)
-  //       setthumbcolor1(!thumbcolor1)
-
-  //     }
-  //   }
-  // }
-
-  // function dislikef() {
-  //   setthumbcolor1(!thumbcolor1)
-
-  //   if (dislikeactive) {
-  //     setdislikeactive(false)
-  //     setdislike(dislike - 1)
-  //   }
-  //   else {
-  //     setdislikeactive(true)
-  //     setdislike(dislike + 1)
-  //     if (likeactive) {
-  //       setlikeactive(false)
-  //       setdislike(dislike + 1)
-  //       setlike(like - 1)
-  //       setthumbcolor(!thumbcolor)
-
-  //     }
-  //   }
-  // }
 
 
   console.log("data.id.videoID", videoId)
@@ -89,8 +45,6 @@ export const VideoStream = ({ route, navigation }) => {
   const [disableFocus1, setDisableFocus1] = useState(false);
   const [orientationType, setOrientation] = useState('PORTRAIT');
   function videoBuffer(isBuffer) {
-    //here you could set the isBuffer value to the state and then do something with it
-    //such as show a loading icon
   }
   const parentBtn = () => {
     setDisableFocus1(!disableFocus1);
@@ -161,29 +115,6 @@ export const VideoStream = ({ route, navigation }) => {
         console.error(error);
       }
     };
-    
-
-  // const likef = () => {
-  //   setLikeCount(likeCount + 1);
-  //   updateStats('likeCount', likeCount + 1);
-  // };
-
-  // const dislikef = () => {
-  //   setDislikeCount(dislikeCount + 1);
-  //   updateStats('dislikeCount', dislikeCount + 1);
-  // };
-
-  // const handleUndoLike = () => {
-  //   setLikeCount(likeCount - 1);
-  //   updateStats('likeCount', likeCount - 1);
-  // };
-
-  // const handleUndoDislike = () => {
-  //   setDislikeCount(dislikeCount - 1);
-  //   updateStats('dislikeCount', dislikeCount - 1);
-  // };
-
-
 
 
   function likef() {
@@ -227,67 +158,11 @@ export const VideoStream = ({ route, navigation }) => {
 
   
 
-
-  // const formatNumber = (value) => {
-  //   if (value >= 1000000) {
-  //        return (value/1000000).toFixed(1) + 'M';
-  //   } else if (value >= 1000) {
-  //       return (value/1000).toFixed(1) + 'K';
-  //   } else {
-  //     return value.toString();
-  //   }
-  // }
-
-  // function increaseCount(count, amount) {
-  //   return count + amount;
-  // }
-  
-  // function decreaseCount(count, amount) {
-  //   return Math.max(count - amount, 0);
-  // }
-
-  
-  // function likef(){
-  //   alert("like")
-  // }
-
-  // function dislikef(){
-  //   alert("dis like")
-  // }
-
-  // const fetchLike = () => {
-  //   fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${videoId}&key=AIzaSyDkUDuNaYq_WoWvxlhVWdACZKUbhqeeS_A`).then(res => res.json()).then(data => {
-  //     console.log("like----",data.items)
-  //      //setlike(data.items[0].statistics.likeCount)
-
-     
-  //       const likeCount = data.items[0].statistics.likeCount
-  //       const formattedLikeCount = formatNumber(likeCount);
-  //       setlike(formattedLikeCount)
-
-  //       const dislikeCount = data.items[0].statistics.commentCount
-  //       const formatteddisLikeCount = formatNumber(dislikeCount);
-  //       setdislike(formatteddisLikeCount)
-
-  //       const increasedLikeCount = increaseCount(likeCount, 1);
-  //       const decreasedDislikeCount = decreaseCount(dislikeCount, 1);
-
-
-  //   console.log(`After increasing the like count by 1000 and decreasing the dislike count by 500, the video has ${formatNumber(increasedLikeCount)} likes and ${formatNumber(decreasedDislikeCount)} dislikes.`);
-
-  //      //setdislike(data.items[0].statistics.commentCount)
-  //      setCount(data.items[0].statistics.viewCount)
-  //   })
-  // }
-
   return (
     <View style={styles.SafeArea}>
-      
-
        
       {Platform.OS == 'android' ? (
         <VideoComponentAndroid
-          // props={props}
           videoId={videoId}
           orientationCheck={val => setOrientation(val)}
         />
@@ -299,7 +174,6 @@ export const VideoStream = ({ route, navigation }) => {
           <View style={styles.bottomContainer}>
             <View style={styles.bottomVideoTextContainer}>
               <View>
-                {/* this texts are dynamic when data comes form api */}
                 <Text style={styles.videoTitleText}>
                   {item.snippet.title}
                 </Text>
@@ -361,17 +235,15 @@ export const VideoStream = ({ route, navigation }) => {
           testID="@TestFlatList"
           data={miniCardData}
           renderItem={({ item, index }) => {
-            // console.log("item y9out----", item.id.videoId)
+          
             return (
               <VideoList
-                // vedioID={item.id.vedioID}
-                // title={item.snippet.title}
                    likeCount= {likeCount}
                    dislikeCount= {dislikeCount}
                 item={item}
                 onPress={() => {
                   console.log("vidioID()()()()()", item.id.videoId)
-                  navigation.navigate(' Video ', {
+                  navigation.navigate('Video', {
                     videoId: item.id.videoId,
                     item: item,
                     data: miniCardData,

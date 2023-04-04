@@ -23,13 +23,17 @@ import {MyContext} from '../../../util/Context';
 
 
 export const HomeScreen = ({navigation}) => {
+  const {signOut} = useContext(MyContext);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(false);
   const dispatch = useDispatch();
 
- 
+
+
+
+
 
   const supportModal = () => {
     setOpenModalAlertEnabled(false);
@@ -71,9 +75,10 @@ export const HomeScreen = ({navigation}) => {
   };
   
   
-
   return (
-    <View style={styles.SafeArea} testID="@HomeScreen">
+    <View style={styles.SafeArea} testID="@HomeScreen"
+       onTouchStart = {handlePress}
+     >
       <ScrollView>
         <View style={styles.TextAreaContainer}>
           <TextInput
@@ -81,7 +86,7 @@ export const HomeScreen = ({navigation}) => {
             numberOfLines={4}
             style={styles.TextArea}
             placeholder={t('Sun.HomePlaceholder')}
-            placeholderTextColor=theme.SECONDARY_TEXT_COLOR
+            placeholderTextColor={theme.SECONDARY_TEXT_COLOR}
             textAlignVertical="top"
           />
         </View>

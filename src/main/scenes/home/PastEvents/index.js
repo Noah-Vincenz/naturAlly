@@ -18,7 +18,7 @@ export const PastEvents = ({navigation}) => {
           return (
             <EventsList
               item={data.item}
-              onPress={() => navigation.navigate(' Video ')}
+              onPress={() => navigation.navigate('Video')}
               style={styles.b}
 
             />
