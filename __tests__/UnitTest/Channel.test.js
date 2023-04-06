@@ -75,7 +75,7 @@ describe('Test Channel Screen', () => {
 
 
   it('should render FlatList data', () => {
-    const API_KEY = process.env['CONSUMER_KEY']; // Define API_KEY here
+    const API_KEY = process.env['YOUTUBE_API_KEY']; // Define API_KEY here
    
     
     const setMiniCardData = jest.fn();
