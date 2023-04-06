@@ -6,6 +6,8 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
+  TouchableWithoutFeedback, 
+  Keyboard 
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {useDispatch, useSelector} from 'react-redux';
@@ -21,12 +23,15 @@ import {MyContext} from '../../../util/Context';
 
 
 export const HomeScreen = ({navigation}) => {
-  
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(false);
   const dispatch = useDispatch();
+ 
+  
+    
+
 
   const supportModal = () => {
     setOpenModalAlertEnabled(false);
@@ -68,7 +73,7 @@ export const HomeScreen = ({navigation}) => {
   };
   
   // const [startTime, setStartTime] = useState(Date.now());
-  // const [timeLeft, setTimeLeft] = useState(10); // 5 minutes in seconds
+  // const [timeLeft, setTimeLeft] = useState(1000000); // 5 minutes in seconds
 
   // useEffect(() => {
   //     const timer = setInterval(() => {
@@ -98,15 +103,15 @@ export const HomeScreen = ({navigation}) => {
   //         return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
   //       };
       
-  //       const handleResetPress = () => {
-  //         setStartTime(Date.now());
-  //         setTimeLeft(10);
+        // const handleResetPress = () => {
+        //   alert("jbcjbadj")
+        //   // setStartTime(Date.now());
+        //   // setTimeLeft(1000000);
          
-  //       };
+        // };
 
   return (
     <View style={styles.SafeArea} testID="@HomeScreen"
-    //  onTouchStart = {handleResetPress}
      >
       <ScrollView>
         <View style={styles.TextAreaContainer}>
@@ -115,7 +120,7 @@ export const HomeScreen = ({navigation}) => {
             numberOfLines={4}
             style={styles.TextArea}
             placeholder={t('Sun.HomePlaceholder')}
-            placeholderTextColor={theme.PRIMARY_TEXT_COLOR}
+            placeholderTextColor={theme.SECONDARY_TEXT_COLOR}
             textAlignVertical="top"
           />
         </View>
@@ -164,11 +169,15 @@ export const HomeScreen = ({navigation}) => {
           <View style={styles.innerCardContainerTwo} testID="@BottomContainer">
             <Text style={styles.lineContainer1}>
               {t('Home.WelcomeText.Welcome')}{''}
+              &nbsp;
               <Text style={styles.specialText}>
                 {t('Home.WelcomeText.Ally')}
               </Text>{''}
+              &nbsp;
               {t('Home.WelcomeText.LongText')}{''}
+              &nbsp;
               <Text style={styles.lineContainer2}>
+              
                 {t('Home.WelcomeText.Here')}
               </Text>
               .
@@ -189,6 +198,7 @@ export const HomeScreen = ({navigation}) => {
           setModalAlertEnabled={() => supportModal()}
         />
       )}
+     
     </View>
   );
 };
