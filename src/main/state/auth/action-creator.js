@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ImageSourcePropType from 'deprecated-react-native-prop-types/DeprecatedImageSourcePropType';
 // import {
 //   createMobileDeviceRequest,
 //   getCheckPhoneVerificationStatusRequest,
@@ -21,7 +22,11 @@ import {
   loginRequest,
   forgotPasswordRequest,
   resetPasswordRequest,
+  makePaymentRequest
 } from '../../services';
+
+
+
 import {
   RESTORE_MANAGEMENTTOKEN,
   RESTORE_USERTOKEN,
@@ -44,6 +49,7 @@ import {
   FORGOT_PW_SUCCESS,
   RESET_PW_FAILURE,
   RESET_PW_SUCCESS,
+  PAYMENT_SUCCESS,
 } from './types';
 
 export const signUp = (params, callback) => {
@@ -68,6 +74,18 @@ export const signUp = (params, callback) => {
     });
   };
 };
+
+
+export const signUpUser = User_data => {
+  return dispatch => {
+    dispatch({
+      type: SIGN_UP_SUCCESS,
+      User_data: User_data,
+    });
+  };
+};
+
+
 export const login = (params, callback) => {
   return dispatch => {
     loginRequest(params, {
@@ -122,6 +140,7 @@ export const resetPassword = (params, callback) => {
   return dispatch => {
     resetPasswordRequest(params, {
       success: async result => {
+        console.log("rsult++++++ password", result)
         // .. set user data
         if (callback) {
           callback(result);
@@ -130,6 +149,7 @@ export const resetPassword = (params, callback) => {
         dispatch({type: RESET_PW_SUCCESS, payload: result});
       },
       error: error => {
+        console.log("rsult++++++ error", error)
         dispatch({
           type: RESET_PW_FAILURE,
           payload: error.data
@@ -255,6 +275,34 @@ export const notLoading = () => {
   return dispatch => {
     dispatch({
       type: NOT_LOADING,
+    });
+  };
+};
+
+
+
+export const MakePaymentAuth = (params, callback) => {
+  
+  return dispatch => {
+    makePaymentRequest(params, {
+      success: async result => {
+        console.log("success+++", result)
+        // .. set user data
+        if (callback) {
+          callback(result);
+        }
+        dispatch({type: PAYMENT_SUCCESS, payload: result});
+      },
+      error: error => {
+        console.log("rsult++++++ error", error)
+        dispatch({
+          type: PAYMENT_FAILURE,
+          payload: error.message
+            ? {message: error.message}
+            : {message: 'cannot make payment'},
+        });
+      },
+      showLoading: true,
     });
   };
 };
