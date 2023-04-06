@@ -38,7 +38,7 @@ const resetForDemo = () => {
         setAsyncStorage('safeRecommendations', null).then(_ => {
           setAsyncStorage('propertyRecommendations', null).then(_ => {
             setAsyncStorage('pensionRecommendations', null).then(_ => {
-              rsetAsyncStorage('additionalGoals', null).then(_ => {
+              setAsyncStorage('additionalGoals', null).then(_ => {
                 return;
               });
             });
@@ -48,10 +48,11 @@ const resetForDemo = () => {
     });
   });
 };
+
+
 const getValueTextInputChange = numberAsText => {
-  // let numberWithoutCommas = numberAsText.replaceAll(',', '').replaceAll('.', '');
-  let numberWithoutCommas = numberAsText.split(',').join('.');
-  return formatAmount(numberWithoutCommas); // using Number() to remove leading zeros
+  let numberWithoutCommas = numberAsText.split(',').join('');
+  return formatAmount(numberWithoutCommas); 
 };
 
 const NUM_OF_LINES = 1;
@@ -456,9 +457,15 @@ export function Goals({ navigation }) {
 
         <View style={styles.adibox}>
           <View style={styles.adirow}>
+          <View style={{flexDirection:'row'}}>
             <Text style={styles.aditext}>
               {t('Goals.GoalScreen.liquidAsset')}
             </Text>
+            <Text style={styles.aditexts}>
+            {t('Goals.Status.srriEnum.srri_12')}
+            </Text>
+            </View>
+
             <View style={styles.underLine}>
               <Text style={styles.adinumber}>
                 {`${formatAmount(7500)}\u20AC`}
@@ -466,9 +473,14 @@ export function Goals({ navigation }) {
             </View>
           </View>
           <View style={styles.adirow}>
+            <View style={{flexDirection:'row'}}>
             <Text style={styles.aditext}>
-              {t('Goals.Status.srriEnum.srri_12')}
+            {t('Goals.GoalScreen.plannsbleAsset')}
             </Text>
+            <Text style={styles.aditexts}>
+               {t('Goals.Status.srriEnum.srri_2')}
+            </Text>
+            </View>
             <View style={styles.underLine}>
               {/* <Text style={styles.adinumber}  testID="@InputAmount">
                 {`${formatAmount(15000)}\u20AC`}
@@ -518,7 +530,7 @@ export function Goals({ navigation }) {
                 {t('Goals.GoalScreen.securitiesAccount')}
               </Text>
               <Text
-                style={[styles.labelText, { color: theme.SECONDARY_TEXT_COLOR }]}>
+                style={[styles.labelText, { color: 'grey'}]}>
                 {t('Goals.Status.srriEnum.srri_37')}
               </Text>
             </View>
