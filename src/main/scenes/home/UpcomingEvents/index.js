@@ -18,7 +18,7 @@ export const UpcomingEvents = ({navigation}) => {
           return (
             <EventsList
               item={data.item}
-              onPress={() => navigation.navigate('VideoStream')}
+              onPress={() => navigation.navigate('Video')}
             />
           );
         }}
