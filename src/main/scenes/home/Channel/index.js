@@ -11,6 +11,7 @@ import { Videosdata, suggestions } from '../dummydata/Data';
 import { getStyles } from './style';
 import { VideoList, TopicSuggestion } from '../ListComponent';
 import { getVideos } from "../../../../main/state/home/action-creator.js"
+import env from '../../../../../env';
 
 import { getAsyncStorage, setAsyncStorage } from '../../../util/StorageHelper';
 
@@ -40,7 +41,7 @@ export const Channel = ({ navigation }) => {
 
 
   const fetchData = () => {
-    fetch(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=AIzaSyDkUDuNaYq_WoWvxlhVWdACZKUbhqeeS_A`).then(res => res.json()).then(data => {
+    fetch(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${env.API_KEY}`).then(res => res.json()).then(data => {
       console.log("you tube", data.items)
       setMiniCardData(data.items)
 
