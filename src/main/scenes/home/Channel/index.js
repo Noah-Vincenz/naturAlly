@@ -41,7 +41,7 @@ export const Channel = ({ navigation }) => {
 
 
   const fetchData = () => {
-    fetch(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${env.API_KEY}`).then(res => res.json()).then(data => {
+    fetch(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${env.YOUTUBE_API_KEY}`).then(res => res.json()).then(data => {
       console.log("you tube", data.items)
       setMiniCardData(data.items)
 
