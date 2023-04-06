@@ -99,7 +99,7 @@ export const Channel = ({ navigation }) => {
 
                 item={item}
                 onPress={() => {
-                  console.log("vidioID()()()()()", item.id.videoId)
+                  console.log("videoID()()()()()", item.id.videoId)
                   navigation.navigate('Video', {
                     videoId: item.id.videoId,
                     item: item,
