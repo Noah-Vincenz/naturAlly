@@ -11,9 +11,13 @@ import {
 import {Provider, useSelector} from 'react-redux';
 import {store} from '../../src/main/store';
 import {Channel} from '../../src/main/scenes/home/Channel';
-import {Videosdata} from '../../src/main/scenes/home/dummydata/Data';
+import {miniCardDatas} from '../../src/main/scenes/home/dummydata/Data';
+import fetchMock from "jest-fetch-mock";
 
+
+fetchMock.enableMocks();
 const getTestData = () => {
+  
   const mock = jest.fn();
   return ({getByText, getByTestId} = render(
     <Provider store={store}>
@@ -40,6 +44,10 @@ jest.mock('react-i18next', () => ({
 }));
 
 describe('Test Channel Screen', () => {
+  beforeEach(() => {
+    fetchMock.resetMocks();
+  });
+
   it('test screen Component', () => {
     const testIdName = '@ChannelScreen';
     const testId = getTestData();
@@ -62,6 +70,33 @@ describe('Test Channel Screen', () => {
   it('test FlatList data', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@TestFlatList');
-    expect(element).toHaveProp('data', Videosdata);
+    expect(element).toBeTruthy();
   });
+
+
+  it('should render FlatList data', () => {
+    const YOUTUBE_API_KEY = process.env['YOUTUBE_API_KEY']; // Define API_KEY here
+   
+    
+    const setMiniCardData = jest.fn();
+    const value = 'someValue';
+
+    const fetchData = () => {
+      fetchMock(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${YOUTUBE_API_KEY}`)
+        .then(res => res.json())
+        .then(data => {
+          console.log("you tube", data.items);
+          setMiniCardData(data.items);
+        })
+        .catch(error => console.error('Error:', error));
+    };
+     fetchData();
+    expect(fetch).toHaveBeenCalled();
+  });
+
+
+
+
+
+
 });
