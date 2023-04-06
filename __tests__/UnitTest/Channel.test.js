@@ -13,7 +13,7 @@ import {store} from '../../src/main/store';
 import {Channel} from '../../src/main/scenes/home/Channel';
 import {miniCardDatas} from '../../src/main/scenes/home/dummydata/Data';
 import fetchMock from "jest-fetch-mock";
-import env from '../../../../../env';
+
 
 fetchMock.enableMocks();
 const getTestData = () => {
@@ -75,14 +75,14 @@ describe('Test Channel Screen', () => {
 
 
   it('should render FlatList data', () => {
-    // const API_KEY = process.env['CONSUMER_KEY']; // Define API_KEY here
+    const API_KEY = process.env['CONSUMER_KEY']; // Define API_KEY here
    
     
     const setMiniCardData = jest.fn();
     const value = 'someValue';
 
     const fetchData = () => {
-      fetchMock(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${env.API_KEY}`)
+      fetchMock(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${API_KEY}`)
         .then(res => res.json())
         .then(data => {
           console.log("you tube", data.items);
