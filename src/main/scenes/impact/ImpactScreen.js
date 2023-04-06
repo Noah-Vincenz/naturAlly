@@ -42,7 +42,6 @@ import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import {GOLD_IMPACT_DARK} from '../../resources/styles/colours';
 
 
-
 export function ImpactScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
@@ -54,7 +53,7 @@ export function ImpactScreen({route, navigation}) {
   const [chartData, setChartData] = useState(null);
   const [portfolioList, setPortfolioList] = useState([]);
   const [investorProfile, setInvestorProfile] = useState(null);
-  const [esgProfileScore, setEsgProfileScore] = useState('0');
+  const [esgProfileScore, setEsgProfileScore] = useState('-');
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -64,7 +63,19 @@ export function ImpactScreen({route, navigation}) {
 
 
 
+  useEffect(()=>{
 
+    getAsyncStorage('ESGRate').then(esgProfileScore => {
+      console.log("esgScore1-", esgProfileScore)
+      if (esgProfileScore === null || esgProfileScore === 'null') {
+        setEsgProfileScore('-')
+      } else {
+        setEsgProfileScore(`${esgProfileScore}`)
+        
+       
+      }
+    });
+  }, [])
 
   useEffect(() => {
     console.log("chart--",chartData)
@@ -158,6 +169,7 @@ export function ImpactScreen({route, navigation}) {
          
           }
           setAsyncStorage('esgScore', esgScore);
+          setAsyncStorage('ESGRate', esgProfileScore)
           setAsyncStorage('esgProfile', esgProfileMeaning).then(() => {
             setSuccessModalVisible(true);
           });
@@ -283,7 +295,8 @@ export function ImpactScreen({route, navigation}) {
                   : t('EarthScreen.Assess')}
               </Text>
             </TouchableOpacity>
-          
+            
+{/* <Timer/> */}
 
             <TouchableOpacity
               style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
@@ -345,8 +358,8 @@ export function ImpactScreen({route, navigation}) {
                   style={styles.imgRoundStyle}
                 />
                 <Text style={styles.successMsgStyle}>
-                  {/* {t('EarthScreen.successSustainbilityProfile')} */}
-                  {ESGText}
+                  {t('EarthScreen.successSustainbilityProfile')}
+                  {/* {ESGText} */}
                 </Text>
               </View>
             </View>

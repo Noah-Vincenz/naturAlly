@@ -63,11 +63,39 @@ export function RiskScreen({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
 
+useEffect(()=>{
 
+  getAsyncStorage('srrProfile').then(srriProfile => {
+    console.log("srrProfile", srriProfile)
+    if (srriProfile === null || srriProfile === 'null') {
+      setInvestorProfile('-')
+    } else {
+      setInvestorProfile(`${srriProfile}`)
+      if(srriProfile == 1){
+        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
+          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t1'))
+      }
+      else if ( srriProfile == 2){
+        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
+        setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t2'))
+      }
+      else if ( srriProfile == 3){
+        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n3'))
+          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t3'))
+      }
+      else if ( srriProfile == 4){
+        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n4'))
+          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t4'))
+      }
+      else {
+        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n5'))
+          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t5'))
+      }
+     
+    }
+  });
+}, [])
   useEffect(() => {
-    console.log("risk scrroe 1" ,riskProfileScore )
-    console.log("risk scrroe 2" ,selectedCount )
-    console.log("score 3", investorProfile)
     makeData();
     getAsyncStorage('riskProfilingScore').then(riskScore => {
       if (riskScore === null || riskScore === 'null') {
@@ -76,8 +104,8 @@ export function RiskScreen({route, navigation}) {
         setRiskProfileScore(`${riskScore}`);
       }
     });
-    getAsyncStorage('srriProfile').then(srriProfile => {
-      console.log("jbd rish data", srriProfile)
+    getAsyncStorage('srrProfile').then(srriProfile => {
+      console.log("srrProfile", srriProfile)
       if (srriProfile === null || srriProfile === 'null') {
         setSrriProfile('-');
       } else {
@@ -95,20 +123,23 @@ export function RiskScreen({route, navigation}) {
       if (route.params.timeHorizonScore !== undefined) {
         const {timeHorizonScore, riskToleranceScore} = route.params;
         if (isConservative(timeHorizonScore, riskToleranceScore)) {
-         
+         console.log(1, 'setInvestorProfile');
           setInvestorProfile(1);
+          
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t1'))
         } else if (    
           isModeratelyConservative(timeHorizonScore, riskToleranceScore)
         ) {
-         
+          console.log(2, 'setInvestorProfile');
+
           setInvestorProfile(2);
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t2'))
          
         } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
-         
+          console.log(3 , 'setInvestorProfile');
+
           setInvestorProfile(3);
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n3'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t3'))
@@ -116,13 +147,15 @@ export function RiskScreen({route, navigation}) {
         } else if (
           isModeratelyAggressive(timeHorizonScore, riskToleranceScore)
         ) {
-         
+          console.log(4, 'setInvestorProfile');
+
           setInvestorProfile(4);
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n4'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t4'))
           
         } else {
-        
+          console.log(5, 'setInvestorProfile');
+
           setInvestorProfile(5);
           setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n5'))
           setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t5'))
@@ -145,11 +178,14 @@ export function RiskScreen({route, navigation}) {
         } else {
           setSrriProfile(6);
         }
-        setAsyncStorage('investorProfile', investorProfile).then(_ => {
-          setAsyncStorage('srriProfile', srriProfile);
+        setAsyncStorage('srrProfile', investorProfile).then(_ => {
+          // setAsyncStorage('srriProfile', srriProfile);
         });
+        console.log("inves new +++", investorProfile)
         setSuccessModalVisible(true);
       }
+    }else{
+      console.log('elese', 'setInvestorProfile', route.params);
     }
   }, [route.params, investorProfile]);
 
@@ -226,7 +262,7 @@ export function RiskScreen({route, navigation}) {
                             styles.scoreTextStyle,
                           ]}>
                            {/* {srriProfile}  */}
-                           {investorProfile}                   
+                            {investorProfile}                    
                         </Text>
                       </LinearGradient>
                     </View>
@@ -262,7 +298,7 @@ export function RiskScreen({route, navigation}) {
               <TouchableOpacity
                 style={[
                   styles.investmentButtonViewStyle,
-                  allAnswerCheck ? styles.yellowColor : styles.buttonDisabled,
+                  investorProfile !=='-' ? styles.yellowColor : styles.buttonDisabled,
                   
                 ]}
                 // onPress={() => setSuccessModalVisible(!isSuccessModalVisible)}>
@@ -423,7 +459,7 @@ const getStyles = theme =>
       backgroundColor: theme.YELLOW_VENUS,
       padding: wp('3.5%'),
       marginBottom: hp('1.5%'),
-      marginTop: hp('3%'),
+      marginTop: hp('0%'),
     },
     investmentButtonViewStyle: {
       width: wp('93%'),
