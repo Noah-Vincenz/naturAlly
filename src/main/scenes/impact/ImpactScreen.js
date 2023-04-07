@@ -41,7 +41,6 @@ import {ProgressChart} from 'react-native-chart-kit';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import {GOLD_IMPACT_DARK} from '../../resources/styles/colours';
 
-
 export function ImpactScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
@@ -359,7 +358,7 @@ export function ImpactScreen({route, navigation}) {
                 />
                 <Text style={styles.successMsgStyle}>
                   {t('EarthScreen.successSustainbilityProfile')}
-                  {/* {ESGText} */}
+                  
                 </Text>
               </View>
             </View>
