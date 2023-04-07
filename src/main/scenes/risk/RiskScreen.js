@@ -96,8 +96,18 @@ useEffect(()=>{
   });
 }, [])
   useEffect(() => {
+    getAsyncStorage('checkingasync').then((result) => {
+      console.log(result, 'getAsyncStorage1');
+    }) 
+    // setAsyncStorage('checkingasync', 'check');
+      
+    
+    console.log("risk scrroe 1" ,riskProfileScore )
+    console.log("risk scrroe 2" ,srriProfile )
+    console.log("score 3", investorProfile)
     makeData();
     getAsyncStorage('riskProfilingScore').then(riskScore => {
+      console.log("kjsnckn", riskScore)
       if (riskScore === null || riskScore === 'null') {
         setRiskProfileScore('-');
       } else {
@@ -180,6 +190,10 @@ useEffect(()=>{
         }
         setAsyncStorage('srrProfile', investorProfile).then(_ => {
           // setAsyncStorage('srriProfile', srriProfile);
+          console.log('inves pro set 1');
+          getAsyncStorage('srrProfile').then(riskScore => {
+            console.log("check scroess after set 1",riskScore )
+          })
         });
         console.log("inves new +++", investorProfile)
         setSuccessModalVisible(true);
@@ -202,6 +216,7 @@ useEffect(()=>{
 
   const renderProgessView = () => {
     let FinalRating = investorProfile;
+    console.log("csdc", FinalRating)
     return progressList.map((item, index) => {
       return (
         <TouchableOpacity
@@ -342,6 +357,7 @@ useEffect(()=>{
             </Text>
             <View style={styles.conservativeContainer}>
               <Text style={styles.conservativeTextStyle}>
+                {console.log("inves___",investorProfile)}
                 {`${investorProfile} - ${RiskProfile}`}
               </Text>
               <Text style={styles.outOfMsgStyle}>
@@ -459,7 +475,7 @@ const getStyles = theme =>
       backgroundColor: theme.YELLOW_VENUS,
       padding: wp('3.5%'),
       marginBottom: hp('1.5%'),
-      marginTop: hp('0%'),
+      marginTop: hp('-0.2%'),
     },
     investmentButtonViewStyle: {
       width: wp('93%'),
