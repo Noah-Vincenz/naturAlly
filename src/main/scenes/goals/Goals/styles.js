@@ -7,6 +7,7 @@ import {
 import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
+  FONT_SIZE_SMALL_10,
   FONT_SIZE_SMALL_16,
   FONT_SIZE_STANDARD,
 } from '../../../resources/styles/typography';
@@ -141,6 +142,12 @@ export const getStyles = theme =>
       color: theme.SECONDARY_TEXT_COLOR,
       paddingBottom: 12
     },
+    labelText1:{
+      fontSize: 13,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.SECONDARY_TEXT_COLOR,
+
+    },
     rawContainer: {
       flexDirection: 'row',
       justifyContent: 'space-between',
@@ -154,6 +161,14 @@ export const getStyles = theme =>
       width: wp('25%'),
       justifyContent: 'flex-end',
       flexDirection: 'row',
+    },
+    underLiner: {
+      borderBottomWidth: 1,
+      borderBottomColor: theme.GREY_PRIMARY,
+      width: wp('25%'),
+      justifyContent: 'flex-end',
+      flexDirection: 'row',
+      marginBottom:10
     },
     marsTextColor: {
       color: RED_MARS_DARK,
@@ -280,20 +295,21 @@ export const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_16,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: theme.PRIMARY_TEXT_COLOR,
-    
     },
-    aditext1: {
-      fontSize: FONT_SIZE_SMALL_16,
-      fontFamily: FONT_FAMILY_NETTO_PRO,
-      color: theme.PRIMARY_TEXT_COLOR,
+    aditexts: {
+      fontSize: 13,
       position:'relative',
-      top:20
+      top:3,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: 'grey',
+      
     },
     adinumber: {
       color: RED_MARS_DARK,
-      paddingBottom: 1
+      paddingBottom: 10
 
-    }
+    },
+    
 
 
 
