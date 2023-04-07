@@ -530,7 +530,7 @@ export function Goals({ navigation }) {
                 {t('Goals.GoalScreen.securitiesAccount')}
               </Text>
               <Text
-                style={[styles.labelText, { color: 'grey'}]}>
+                style={[styles.labelText, { color: theme.SECONDARY_TEXT_COLOR }]}>
                 {t('Goals.Status.srriEnum.srri_37')}
               </Text>
             </View>
