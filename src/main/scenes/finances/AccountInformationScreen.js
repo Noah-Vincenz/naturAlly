@@ -103,7 +103,7 @@ export function AccountInformationScreen({route, navigation}) {
             transaction: dataItem,
           });
         }}>
-        <Text style={styles.label}>
+        <Text style={styles.labelTexts}>
           {dataItem.transactionInformation && dataItem.transactionInformation[0]
             ? dataItem.transactionInformation[0]
             : dataItem.description
@@ -120,7 +120,7 @@ export function AccountInformationScreen({route, navigation}) {
             ]}>
             {getValueTextInputChange(dataItem.amount.toString()) + '€'}
           </Text>
-          <Text style={styles.label}>
+          <Text style={styles.labelText}>
             {dataItem.balance &&
             dataItem.balance.balanceAmount &&
             dataItem.balance.balanceAmount.amount
@@ -154,7 +154,7 @@ export function AccountInformationScreen({route, navigation}) {
                 />
               </View>
               <View style={{flex: 0.8}} testID="@AccountInfo">
-                <Text style={styles.label}>{fromAccount.bankName}</Text>
+                <Text style={styles.labelText}>{fromAccount.bankName}</Text>
                 <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
                   {`${fromAccount.accountType} ACCOUNT`}
                 </Text>
@@ -170,7 +170,7 @@ export function AccountInformationScreen({route, navigation}) {
               {fromAccount.accountIdentifications.map((item, index) => {
                 return (
                   <View key={index.toString()}>
-                    <Text style={styles.label}>
+                    <Text style={styles.labelText}>
                       {item.type}
                       <Text style={styles.labelText}>
                         {'- ' + item.identification}
@@ -422,6 +422,16 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_EXTRA_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: GREY_MEDIUM,
+     
+    },
+    labelTexts: {
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: GREY_MEDIUM,
+      // whiteSpace: 'nowrap',
+      //   overflow: 'hidden',
+      //   textOverflow: 'ellipsis'
+      width:'80%'
     },
     leftButton: {
       borderBottomLeftRadius: 10,
