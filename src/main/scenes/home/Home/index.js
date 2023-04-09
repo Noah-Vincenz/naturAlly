@@ -6,8 +6,8 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
-  TouchableWithoutFeedback, 
-  Keyboard 
+  TouchableWithoutFeedback,
+  Keyboard
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {useDispatch, useSelector} from 'react-redux';
@@ -28,9 +28,9 @@ export const HomeScreen = ({navigation}) => {
   const styles = getStyles(theme);
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(false);
   const dispatch = useDispatch();
- 
-  
-    
+
+
+
 
 
   const supportModal = () => {
@@ -71,7 +71,7 @@ export const HomeScreen = ({navigation}) => {
       setAsyncStorage('User_data', setData);
     });
   };
-  
+
   // const [startTime, setStartTime] = useState(Date.now());
   // const [timeLeft, setTimeLeft] = useState(1000000); // 5 minutes in seconds
 
@@ -81,7 +81,7 @@ export const HomeScreen = ({navigation}) => {
   //         const remainingSeconds = Math.max(0, timeLeft - elapsedSeconds);
   //         setTimeLeft(remainingSeconds);
   //       }, 1000);
-    
+
   //       return () => {
   //         clearInterval(timer);
   //       };
@@ -90,7 +90,7 @@ export const HomeScreen = ({navigation}) => {
   //     if(timeLeft == 0){
   //       // signOut()
   //       console.log("mhgbgf")
-      
+
   //       Toast.show({
   //         type: 'customToast',
   //         text1: 'Session Time Out',
@@ -102,12 +102,12 @@ export const HomeScreen = ({navigation}) => {
   //         const remainingSeconds = seconds % 60;
   //         return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
   //       };
-      
+
         // const handleResetPress = () => {
         //   alert("jbcjbadj")
         //   // setStartTime(Date.now());
         //   // setTimeLeft(1000000);
-         
+
         // };
 
   return (
@@ -176,11 +176,6 @@ export const HomeScreen = ({navigation}) => {
               &nbsp;
               {t('Home.WelcomeText.LongText')}{''}
               &nbsp;
-              <Text style={styles.lineContainer2}>
-              
-                {t('Home.WelcomeText.Here')}
-              </Text>
-              .
             </Text>
           </View>
         </View>
@@ -198,7 +193,7 @@ export const HomeScreen = ({navigation}) => {
           setModalAlertEnabled={() => supportModal()}
         />
       )}
-     
+
     </View>
   );
 };

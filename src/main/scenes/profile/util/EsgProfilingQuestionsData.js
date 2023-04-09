@@ -1,15 +1,43 @@
+// eslint-disable-next-line no-unused-vars
 import React from 'react';
 
 export const categories = {
-	WOHLSTAND_GESUNDHEIT: "Wohlstand & Gesundheit",
-	UMWELT_PLANET: "Umwelt & Planet",
-	WASSER_MEER: "Wasser & Meer",
-	ERNAEHRUNG_LANDWIRTSCHAFT: "Ernährung & Landwirtschaft",
-    LEADERSHIP_SUSTAINABILITY: "Leadership & Sustainability",
-    INNOVATION_TECHNOLOGIE: "Innovation & Technologie",
-    ENERGIE_WENDE: "Energie & Wende",
-    ROHSTOFFE_RESOURCEN: "Rohstoffe & Resourcen",
-    VERANTWORTUNGSBEWUSSTSEIN: "Verantwortungsbewusstsein",
+  WOHLSTAND_GESUNDHEIT: 'Profile.ESG.ESGCategories.WohlstandGesundheit',
+  UMWELT_PLANET: 'Profile.ESG.ESGCategories.UmweltPlanet',
+  WASSER_MEER: 'Profile.ESG.ESGCategories.WasserMeer',
+  ERNAEHRUNG_LANDWIRTSCHAFT:
+    'Profile.ESG.ESGCategories.ErnährungLandwirtschaft',
+  LEADERSHIP_SUSTAINABILITY:
+    'Profile.ESG.ESGCategories.LeadershipSustainability',
+  INNOVATION_TECHNOLOGIE: 'Profile.ESG.ESGCategories.InnovationTechnologie',
+  ENERGIE_WENDE: 'Profile.ESG.ESGCategories.EnergieWende',
+  ROHSTOFFE_RESOURCEN: 'Profile.ESG.ESGCategories.RohstoffeResourcen',
+  VERANTWORTUNGSBEWUSSTSEIN:
+    'Profile.ESG.ESGCategories.Verantwortungsbewusstsein',
+};
+
+export function getColourFromCategoryAndTheme(category, theme) {
+  if (
+    category === categories.WOHLSTAND_GESUNDHEIT ||
+    category === categories.UMWELT_PLANET
+  ) {
+    return theme.GREEN_MERCURY;
+  } else if (category === categories.WASSER_MEER) {
+    return theme.BLUE_EARTH;
+  } else if (category === categories.ERNAEHRUNG_LANDWIRTSCHAFT) {
+    return theme.BLUE_NEPTUNE;
+  } else if (category === categories.LEADERSHIP_SUSTAINABILITY) {
+    return theme.RED_MARS;
+  } else if (category === categories.INNOVATION_TECHNOLOGIE) {
+    return theme.ORANGE_SUN;
+  } else if (category === categories.ENERGIE_WENDE) {
+    return theme.YELLOW_VENUS;
+  } else if (category === categories.ROHSTOFFE_RESOURCEN) {
+    return theme.YELLOW_SATURN;
+  } else {
+    // categories.VERANTWORTUNGSBEWUSSTSEIN
+    return theme.GREEN_URANUS;
+  }
 }
 
 export const weightingsDict = {
@@ -22,7 +50,7 @@ export const weightingsDict = {
     [categories.ENERGIE_WENDE]: 2.778,
     [categories.ROHSTOFFE_RESOURCEN]: 3.703,
     [categories.VERANTWORTUNGSBEWUSSTSEIN]: 0.694
-}
+};
 
 export const questionOneOptions = [
     { id: 1, name: "a1", categories: [categories.WOHLSTAND_GESUNDHEIT, categories.LEADERSHIP_SUSTAINABILITY], points: 1, selected: false },

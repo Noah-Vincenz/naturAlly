@@ -11,8 +11,7 @@
     "WelcomeText": {
       "Welcome": "Willkommen",
       "Ally": "Ally",
-      "LongText": "zum naturAlly Universum. Erfahre mehr über unsere gemeinsame Zukunft",
-      "Here": "Hier"
+      "LongText": "zum naturAlly Universum. Erfahre mehr über unsere gemeinsame Zukunft hier."
     }
   },
   "Finances": {
@@ -538,14 +537,14 @@
         "IMPACT": "IMPACT"
       },
       "ESGCategories": {
-        "Wohlstand & Gesundheit": "Wohlstand & Gesundheit",
-        "Umwelt & Planet": "Umwelt & Planet",
-        "Wasser & Meer": "Wasser & Meer",
-        "Ernährung & Landwirtschaft": "Ernährung & Landwirtschaft",
-        "Leadership & Sustainability": "Leadership & Sustainability",
-        "Innovation & Technologie": "Innovation & Technologie",
-        "Energie & Wende": "Energiewende",
-        "Rohstoffe & Resourcen": "Rohstoffe & Ressourcen",
+        "WohlstandGesundheit": "Wohlstand & Gesundheit",
+        "UmweltPlanet": "Umwelt & Planet",
+        "WasserMeer": "Wasser & Meer",
+        "ErnährungLandwirtschaft": "Ernährung & Landwirtschaft",
+        "LeadershipSustainability": "Leadership & Sustainability",
+        "InnovationTechnologie": "Innovation & Technologie",
+        "EnergieWende": "Energiewende",
+        "RohstoffeResourcen": "Rohstoffe & Ressourcen",
         "Verantwortungsbewusstsein": "Verantwortungsbewusstsein"
       }
     },
