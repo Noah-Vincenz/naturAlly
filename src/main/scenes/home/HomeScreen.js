@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import { SafeAreaView, Text, Image, View, TextInput, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
-import { 
+import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL,
-  FONT_SIZE_EXTRA_SMALL_2 
+  FONT_SIZE_EXTRA_SMALL_2
 } from "resources/styles/typography";
-import { 
+import {
   WHITE_DARK,
   GREY_DARK,
-  GREY_EXTRA_DARK_1 
+  GREY_EXTRA_DARK_1
 } from "resources/styles/colours";
 import { FONT_FAMILY_NETTO_PRO } from "resources/styles/fontfamily";
 import { useTranslation } from "react-i18next";
@@ -25,7 +25,7 @@ export const HomeScreen = ({navigation}) => {
     <View style={styles.SafeArea}>
       <ScrollView>
       <View style={styles.TextAreaContainer}>
-        <TextInput 
+        <TextInput
           multiline={true}
           numberOfLines={4}
           style={styles.TextArea}
@@ -42,11 +42,11 @@ export const HomeScreen = ({navigation}) => {
             <Text style={styles.EVENTText}>EVENT</Text>
         </TouchableOpacity>
       </View>
-    
+
       <View style={styles.cardContainer}>
         <View style={styles.InnerCardContainer}>
             <View style={styles.ImageContainer}>
-               <Image 
+               <Image
                   source={require("resources/img/naturAlly-logo-dark.png")}
                   style={styles.image}
                />
@@ -58,10 +58,10 @@ export const HomeScreen = ({navigation}) => {
                   <Text style={{color:theme.ORANGE_SUN,fontFamily:FONT_FAMILY_NETTO_PRO,fontSize:FONT_SIZE_EXTRA_SMALL_2}}>Heute 11:22</Text>
               </View>
             </View>
-        </View> 
+        </View>
         <View style={styles.InnerCardContainerTwo}>
-            <Text style={{color:theme.PRIMARY_TEXT_COLOR,fontSize:FONT_SIZE_EXTRA_SMALL_2,opacity:0.8}}>Welcome <Text style={{color:theme.ORANGE_SUN}}>Ally</Text> to the naturAlly universe. Learn more about our future together <Text style={{color:theme.ORANGE_SUN,textDecorationLine: 'underline'}}>HERE</Text>.</Text>
-        </View>   
+            <Text style={{color:theme.PRIMARY_TEXT_COLOR,fontSize:FONT_SIZE_EXTRA_SMALL_2,opacity:0.8}}>Welcome <Text style={{color:theme.ORANGE_SUN}}>Ally</Text> to the naturAlly universe. Learn more about our future together here.</Text>
+        </View>
       </View>
       </ScrollView>
     </View>
@@ -76,7 +76,7 @@ const getStyles = (theme) =>
     HeaderContainer:{
       marginTop: Platform.OS === 'ios'? hp('8%') : hp('3%') ,
       width:wp('90%'),
-      alignSelf:'center'  
+      alignSelf:'center'
     },
     TextAreaContainer:{
       marginTop:hp('3%'),
@@ -101,7 +101,7 @@ const getStyles = (theme) =>
       backgroundColor:theme.ORANGE_SUN,
       height:hp('8%'),
       justifyContent:'center',
-      borderRadius:10, 
+      borderRadius:10,
     },
     CHANNELText:{
       textAlign:'center',
@@ -115,7 +115,7 @@ const getStyles = (theme) =>
      marginTop:hp('1.5%'),
      height:hp('8%'),
      justifyContent:'center',
-     borderRadius:10, 
+     borderRadius:10,
     },
     EVENTText:{
       textAlign:'center',
@@ -143,7 +143,7 @@ const getStyles = (theme) =>
     },
     image:{
       width:wp('8%'),
-      height:wp('8%') 
+      height:wp('8%')
     },
     sideContentContainer:{
       justifyContent:'center'
