@@ -4,8 +4,6 @@ import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {FONT_SIZE_SMALL_15} from 'resources/styles/typography';
 import CurrentSavingScreen from '../CurrentSavingScreen';
-import {DepotInformationNavStack} from './DepotInformationNavStack';
-import {PortfolioNavStack} from './PortfolioNavStack';
 import InvestmentScreen from '../InvestmentScreen';
 import {useSelector} from 'react-redux';
 import {GREY_DARK_EXTRA} from '../../../resources/styles/colours';

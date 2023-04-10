@@ -295,9 +295,9 @@ export function AccountInformationScreen({route, navigation}) {
       <View style={styles.bottomView}>
         <TouchableOpacity
           onPress={() => {
-            navigation.navigate('Standing Orders', {
-              fromAccount: fromAccount,
-            });
+            // navigation.navigate('Standing Orders', {
+            //   fromAccount: fromAccount,
+            // });
           }}
           style={styles.row}>
           <Text style={styles.label}>{t('Finances.StandingOrders')}</Text>
@@ -314,9 +314,9 @@ export function AccountInformationScreen({route, navigation}) {
 
         <TouchableOpacity
           onPress={() => {
-            navigation.navigate('Direct Debits', {
-              fromAccount: fromAccount,
-            });
+            // navigation.navigate('Direct Debits', {
+            //   fromAccount: fromAccount,
+            // });
           }}
           style={styles.row}>
           <Text style={styles.label}>{t('Finances.DirectDebits')}</Text>
@@ -381,7 +381,7 @@ const getStyles = theme =>
       borderWidth: 1,
       borderColor: GREY_EXTRA_DARK_1,
       padding: 10,
-    
+
     },
     labelText: {
       fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -422,7 +422,7 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_EXTRA_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: GREY_MEDIUM,
-     
+
     },
     labelTexts: {
       fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -519,5 +519,5 @@ const getStyles = theme =>
       width: 117,
       height: 100,
     },
-   
+
   });

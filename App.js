@@ -2,18 +2,13 @@ import React, {useEffect, useState, useMemo} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
 import {Alert, StatusBar, Text, View, Modal,StyleSheet, TouchableOpacity} from 'react-native';
 import {MyContext} from './src/main/util/Context';
-
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getAsyncStorage,
   setAsyncStorage,
   removeAsyncStorage
 } from './src/main/util/StorageHelper.js';
 import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
-import {reducer, initialState} from './src/main/reducer.js';
 
-import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
-import {BanksApiUtils} from './src/util/BanksApiUtils.js';
 
 import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
@@ -29,20 +24,9 @@ import {
   signOutUser,
   login
 } from './src/main/state/auth/action-creator';
-import {Screens} from 'src/scenes/Screens.js';
-import {ScreensTabNavigator, MyDrawer} from './src/main/scenes/Screens';
-import {
-  setCustomTextInput,
-  setCustomText,
-  setCustomTouchableOpacity,
-  setCustomScrollView,
-  setCustomActivityIndicator,
-  setCustomView,
-} from 'react-native-global-props';
 import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
 import TouchID from 'react-native-touch-id';
 import { AppState, BackHandler } from 'react-native';
-import {clearLoginUserData} from './src/main/database/DatabaseConfig';
 import {getBiometrictype} from './src/main/state/auth/action-creator';
 import {FONT_FAMILY_NETTO_PRO} from './src/main/resources/styles/fontfamily';
 import {FONT_SIZE_EXTRA_SMALL} from './src/main/resources/styles/typography';
@@ -65,11 +49,6 @@ export default App = ({navigation}) => {
     allowDeviceCredentials: true,
   });
 
-  const [authenticated, setAuthenticated] = useState(false);
-
- 
-
-
   const androidBiometric = async () => {
     //android
     const {available, biometryType} = await rnBiometrics.isSensorAvailable();
@@ -87,12 +66,12 @@ export default App = ({navigation}) => {
           'Enter phone screen lock pattern, PIN, password or fingerprint',
         cancelButtonText: '',
       }).then((success) => {
-        console.log("succcess++++",success)
+        console.log("success++++",success)
         if(success.success == true){
           getAsyncStorage('userInfo').then(userInfo => {
-    
+
             const loginData = userInfo
-      
+
             dispatch(
               login(loginData, result => {
                 if (result && result.token) {
@@ -108,17 +87,17 @@ export default App = ({navigation}) => {
                     type: 'customToast',
                     text1: result.message ? result.message : 'Login Failed',
                   });
-      
+
                 }
               }),
-            ); 
+            );
           })
         }
-        else{ 
+        else{
           setModalVisible(true)
            BackHandler.exitApp()
         }
-      
+
       }).catch((error) =>{
         console.log("error-=-=-=", error)
        })
@@ -151,9 +130,9 @@ export default App = ({navigation}) => {
             }).then((success) => {
       console.log("success________",success)
       if(success.success == true){
-       
+
      getAsyncStorage('userInfo').then(userInfo => {
-    
+
       const loginData = userInfo
 
       dispatch(
@@ -174,7 +153,7 @@ export default App = ({navigation}) => {
 
           }
         }),
-      ); 
+      );
     })}
             else {
               setModalVisible(true)
@@ -183,10 +162,10 @@ export default App = ({navigation}) => {
               console.log("error______", error)
               setModalVisible(true)
             })
-          
+
           dispatch(getBiometrictype('FaceID'));
         }
-        
+
       })
       .catch(error => {
          console.error("Caught an error");
@@ -327,19 +306,6 @@ export default App = ({navigation}) => {
   // once app is installed on phone, we want to enable users to be able to set dark / light mode from settings
   // can then make use of useTheme and check if 'light' or 'dark'
   // see: https://reactnavigation.org/docs/themes/
-  const MyDarkTheme = {
-    dark: true,
-    colors: {
-      primary: ORANGE_RISK, // header buttons
-      secondary: ORANGE_RISK, // header buttons
-      background: theme.PRIMARY_BACKGROUND_COLOR,
-      card: theme.PRIMARY_BACKGROUND_COLOR, // header and footer
-      text: theme.PRIMARY_TEXT_COLOR,
-      border: theme.PRIMARY_BORDER_COLOR, // border of header and footer
-      notification: WHITE_DARK,
-    },
-  };
-
   const toastConfig = {
     /*
       Overwrite 'success' type,
@@ -396,7 +362,7 @@ export default App = ({navigation}) => {
 
   return (
    <>
-      
+
     <MyContext.Provider value={authContext}>
       <StatusBar
         backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
@@ -417,7 +383,7 @@ export default App = ({navigation}) => {
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
             <Text style={styles.modalText}>
-             
+
             To continue please restart the application.
             </Text>
             {/* <Pressable
@@ -432,7 +398,7 @@ export default App = ({navigation}) => {
 
     </MyContext.Provider>
     </>
-   
+
   );
 };
 
