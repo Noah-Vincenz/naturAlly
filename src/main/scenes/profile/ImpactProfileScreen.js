@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useRef, useState,useMemo} from 'react';
 import {useTranslation} from 'react-i18next';
 import {
   FlatList,
@@ -81,6 +81,7 @@ export function ImpactProfileScreen({navigation}) {
   };
   const flatListRef = useRef();
   const [allAnswers, setAllAnswers] = useState(getAllESGProfileAnswer());
+  const MemoizedScrollView = React.memo(ScrollView);
 
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
@@ -98,10 +99,10 @@ export function ImpactProfileScreen({navigation}) {
     setDoneDisabled(questionTwoPoints == null || questionFourPoints == null);
     if (questionTwoPoints != null && questionFourPoints != null) {
       setOverallPoints(
-        questionOnePoints +
-          questionTwoPoints +
-          questionThreePoints +
-          questionFourPoints,
+      questionOnePoints +
+      questionTwoPoints +
+      questionThreePoints +
+      questionFourPoints,
       );
     }
   }, [
@@ -275,6 +276,7 @@ export function ImpactProfileScreen({navigation}) {
     }
   };
 
+  
   const setupInsertDataForMultiSelect = ({questionId, item, selected}) => {
     const riskAnswerObject = {
       id: generateUpcomingId(),
@@ -336,8 +338,8 @@ export function ImpactProfileScreen({navigation}) {
 
   const renderItem = ({item}) => {
     return (
-      <View style={styles.questionsContainer} key={`${item}`}>
-        <ScrollView key={generateKey(`scroll${item}`)}>
+      <ScrollView style={styles.questionsContainer} key={`${item}`}>
+        {/* <ScrollView key={generateKey(`scroll${item}`)}> */}
           <View style={styles.subContainer}>
             <Text style={styles.whiteTextStyle}>
               {t('Profile.ESG.sustainability_profile')}
@@ -356,16 +358,18 @@ export function ImpactProfileScreen({navigation}) {
 
           {renderTitle(item)}
           <View
-            key={generateKey(`scrollView${item}`)}
+             key={generateKey(`scrollView${item}`)}
             style={styles.modalContainer}>
             {renderOptionsList(item)}
           </View>
+          
+            
           <View style={styles.buttonContainer}>
             {stepperCurrentIndex === 0 ? (
               <View
                 style={[
                   styles.nextButtonViewStyle,
-                  {backgroundColor: 'translucent'},
+                  { backgroundColor: 'translucent' },
                 ]}
               />
             ) : (
@@ -406,12 +410,13 @@ export function ImpactProfileScreen({navigation}) {
               </TouchableOpacity>
             )}
           </View>
-        </ScrollView>
-      </View>
+        {/* </ScrollView> */}
+      </ScrollView>
     );
   };
 
   const renderOptionsList = optionsItem => {
+
     switch (optionsItem) {
       case 1:
         return questionOneOptionsList.map((item, index) => (
@@ -512,7 +517,7 @@ export function ImpactProfileScreen({navigation}) {
                   setQuestionFourOptionsList,
                   setQuestionFourPoints,
                 );
-                setupInsertData({questionId: 4, item: item});
+                setupInsertData({ questionId: 4, item: item });
               }}
               selected={item.selected}
               key={item.id}>
@@ -537,7 +542,7 @@ export function ImpactProfileScreen({navigation}) {
     );
   };
 
-  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
+  const onViewableItemsChanged = useRef(({ viewableItems, changed }) => {
     if (changed && changed.length > 0) {
       setStepperCurrentIndex(changed[0].index);
     }
@@ -570,7 +575,9 @@ export function ImpactProfileScreen({navigation}) {
   );
 
   return (
-    <SafeAreaView style={{flex: 1}} testID="@ImpactProfileScreen">
+    <SafeAreaView style={{ flex: 1 }}
+      testID="@ImpactProfileScreen"
+    >
       <View style={styles.container} testID="@ImpactProfile">
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
@@ -581,7 +588,8 @@ export function ImpactProfileScreen({navigation}) {
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
         <View testID="@FlatList">
-          <FlatList
+
+        {useMemo(() =>  <FlatList
             ref={flatListRef}
             style={styles.flatListStyle}
             persistentScrollbar={false}
@@ -590,10 +598,13 @@ export function ImpactProfileScreen({navigation}) {
             horizontal={true}
             scrollEventThrottle={0}
             pagingEnabled={true}
-            scrollEnabled={false}
+             scrollEnabled={true}
             data={listArray}
             renderItem={renderItem}
-          />
+            showsVerticalScrollIndicator={false}
+
+          />,[listArray])}
+
         </View>
       </View>
     </SafeAreaView>
@@ -678,6 +689,9 @@ const getStyles = theme =>
       marginHorizontal: wp('2%'),
       paddingBottom: hp('10%'),
       flexGrow: 1,
+
+
+
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),
