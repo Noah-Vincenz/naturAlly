@@ -175,7 +175,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: Platform.OS === 'ios' ? hp('65%') : hp('73%'),
+      top: Platform.OS === 'ios' ? hp('73%') : hp('74%'),
       alignSelf: 'center',
       alignContent: 'center',
       alignItems: 'center',
