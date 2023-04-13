@@ -189,7 +189,7 @@ const getStyles = theme =>
     },
     loadingContainer: {
       position: 'absolute',
-      top: Platform.OS === 'ios' ? hp('65%') : hp('73%'),
+      top: Platform.OS === 'ios' ? hp('73%') : hp('73%'),
       // top: Platform.OS === 'android' ? hp('78%') : hp('70%'),
       alignSelf: 'center',
       alignContent: 'center',
