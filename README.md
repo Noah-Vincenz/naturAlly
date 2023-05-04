@@ -25,6 +25,7 @@ Login                      |  View accounts            |  Add account           
 - Homebrew
 - Node v14.21.3
 - Android emulator or iOS emulator
+> **_NOTE:_**  You may run into dependency issues when using an Apple M1 MacBook.
 
 ## Initial One Time Setup
 
