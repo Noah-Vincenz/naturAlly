@@ -64,22 +64,21 @@ export default function MyFamily({navigation, route}) {
   const dispatch = useDispatch();
 
   const handleSubmit = () => {
-    console.log("Length isssdjkfljsdkfj",);
     const params = {
-       
-    myFamily: {
-      partner: {
+      myFamily: {
+        partner:
+          familyData.partner.name.length !== 0
+            ? {
                 name: familyData.partner.name,
-                dateOfBirth: familyData.partner.dateOfBirth
-            },
-            children: familyData.children[0].name.length == 0 ? [] : familyData.children
-        }
-    
+                dateOfBirth: familyData.partner.dateOfBirth,
+              }
+            : null,
+        children:
+          familyData.children[0].name.length === 0 ? [] : familyData.children,
+      },
     };
-   
-      
-    console.log("kjcsdckwgcbawuiabcbwcwg",familyData)
-    console.log("params-1", params)
+
+    console.log('params for handleSubmit in MyFamily', params);
     dispatch(
       myFamilyProfileDetailsAction(params, result => {
         Toast.show({
@@ -93,12 +92,11 @@ export default function MyFamily({navigation, route}) {
         }
       }),
     );
-    
   };
 
   const updateUserData = () => {
     getAsyncStorage('User_data').then(userTokenFromStorage => {
-      if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+      if (userTokenFromStorage != null) {
         const setData = {
           ...userTokenFromStorage,
           profileCompleted: true,
@@ -131,51 +129,22 @@ export default function MyFamily({navigation, route}) {
   const onDateChildChange = date => {
     let tempData = {...familyData};
     const formattedDate = moment(date).format('YYYY-MM-DD');
-
-    const start_date = moment();
     setSelectedDate(formattedDate);
-    const Dob = start_date.diff(date, 'years')
-    if (Dob >= 1) {
-
-      if (dateTextColor) {
-        tempData.partner.dateOfBirth = formattedDate;
-        setFamilyData(tempData);
-      } else {
-        let itemCopy = {
-          ...tempData.children[setIndex],
-        };
-        itemCopy.dateOfBirth = formattedDate;
-        tempData.children[setIndex] = itemCopy;
-      }
+    if (dateTextColor) {
+      tempData.partner.dateOfBirth = formattedDate;
       setFamilyData(tempData);
-      setSelectedChildDate(formattedDate);
-      setSelectedChildStartDate(date);
-      setShowChildCalender(false);
+    } else {
+      let itemCopy = {
+        ...tempData.children[setIndex],
+      };
+      itemCopy.dateOfBirth = formattedDate;
+      tempData.children[setIndex] = itemCopy;
     }
-
-
-    else {
-      alert("Sorry your selected age does not meet minimum age requirement.")
-    }
-
-
-  }
-
-  //   if (dateTextColor) {
-  //     tempData.partner.dateOfBirth = formattedDate;
-  //     setFamilyData(tempData);
-  //   } else {
-  //     let itemCopy = {
-  //       ...tempData.children[setIndex],
-  //     };
-  //     itemCopy.dateOfBirth = formattedDate;
-  //     tempData.children[setIndex] = itemCopy;
-  //   }
-  //   setFamilyData(tempData);
-  //   setSelectedChildDate(formattedDate);
-  //   setSelectedChildStartDate(date);
-  //   setShowChildCalender(false);
-  // };
+    setFamilyData(tempData);
+    setSelectedChildDate(formattedDate);
+    setSelectedChildStartDate(date);
+    setShowChildCalender(false);
+  };
 
   const handleChildPressCalender = index => {
     setNewIndex(index);
@@ -184,7 +153,6 @@ export default function MyFamily({navigation, route}) {
     setChildIconColor(true);
     setDateTextColor(false);
     setIconColor(false);
-
   };
 
   const setPartnerName = (val, index) => {
@@ -273,17 +241,14 @@ export default function MyFamily({navigation, route}) {
   };
 
   const openChildCalendar = () => {
-
     if (showChildCalender) {
       return (
         <View style={styles.calenderContainer}>
           <CalendarPicker
-
-
             onDateChange={date => onDateChildChange(date)}
             selectedDayColor={themeColor}
             selectedDayTextColor={
-              themeColor == theme.YELLOW_VENUS
+              themeColor === theme.YELLOW_VENUS
                 ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
                 : theme.WHITE_DARK
             }
@@ -365,12 +330,12 @@ export default function MyFamily({navigation, route}) {
                 styles.calenderInputContainer,
                 {
                   marginTop:
-                    index == setIndex && selectedChildDate
+                    index === setIndex && selectedChildDate
                       ? hp('2%')
                       : hp('4%'),
                 },
               ]}>
-              {index == setIndex && selectedChildDate && (
+              {index === setIndex && selectedChildDate && (
                 <Text style={styles.inputParagraphText}>
                   {t('ColorSelection.DobPlaceholder')}
                 </Text>
@@ -379,7 +344,7 @@ export default function MyFamily({navigation, route}) {
                 onPress={() => handleChildPressCalender(index)}
                 style={[
                   styles.calenderInputContainer1,
-                  index == setIndex && dateChildTextColor
+                  index === setIndex && dateChildTextColor
                     ? {borderColor: themeColor}
                     : {borderColor: theme.PRIMARY_BORDER_COLOR},
                 ]}>
@@ -387,7 +352,7 @@ export default function MyFamily({navigation, route}) {
                   <Text
                     style={{
                       color:
-                        index == setIndex && dateChildTextColor
+                        index === setIndex && dateChildTextColor
                           ? themeColor
                           : theme.PRIMARY_BORDER_COLOR,
                       fontFamily: FONT_FAMILY_NETTO_PRO,
@@ -405,7 +370,7 @@ export default function MyFamily({navigation, route}) {
                   }}>
                   <Image
                     source={
-                      index == setIndex && iconChildColor
+                      index === setIndex && iconChildColor
                         ? dateActiveIcon
                         : require('resources/img/date-inactive.png')
                     }
@@ -442,7 +407,7 @@ export default function MyFamily({navigation, route}) {
             navigation={navigation}
             onPressData={() => addAnotherChild()}
             btnTextColor={
-              themeColor == theme.YELLOW_VENUS
+              themeColor === theme.YELLOW_VENUS
                 ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
                 : theme.WHITE_DARK
             }
@@ -457,7 +422,7 @@ export default function MyFamily({navigation, route}) {
             navigation={navigation}
             onPressData={() => handleSubmit()}
             btnTextColor={
-              themeColor == theme.YELLOW_VENUS
+              themeColor === theme.YELLOW_VENUS
                 ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
                 : theme.WHITE_DARK
             }
