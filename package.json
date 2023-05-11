@@ -92,7 +92,7 @@
     "@testing-library/jest-native": "^5.3.2",
     "@testing-library/react-native": "^11.5.0",
     "babel-jest": "^26.6.3",
-    "babel-plugin-module-resolver": "4.1.0",
+    "babel-plugin-module-resolver": "5.0.0",
     "babel-plugin-transform-class-properties": "latest",
     "babel-plugin-transform-inline-environment-variables": "latest",
     "eslint": "^7.32.0",
