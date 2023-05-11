@@ -1,19 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import ImageSourcePropType from 'deprecated-react-native-prop-types/DeprecatedImageSourcePropType';
-// import {
-//   createMobileDeviceRequest,
-//   getCheckPhoneVerificationStatusRequest,
-//   getMobileDeviceRequest,
-//   loginRequest,
-//   mobileAppLoginRequest,
-//   mobileAppLogoutRequest,
-//   mobileConnectRequestRequest,
-//   mobileDisConnectRequestRequest,
-//   postPhoneVerificationStatusRequest,
-//   resetPasswordRequest,
-//   updateMobileDeviceRequest,
-//   updatePhoneVerificationStatusRequest,
-// } from '../../services';
 
 import {
   signupRequest,
@@ -282,7 +268,7 @@ export const notLoading = () => {
 
 
 export const MakePaymentAuth = (params, callback) => {
-  
+
   return dispatch => {
     makePaymentRequest(params, {
       success: async result => {

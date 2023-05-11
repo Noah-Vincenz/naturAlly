@@ -22,7 +22,7 @@ import {
   RESET_PW_SUCCESS,
   RESET_PW_FAILURE,
   PAYMENT_FAILURE,
-  PAYMENT_SUCCESS 
+  PAYMENT_SUCCESS
 } from './types';
 
 export const authReducer = (state = AuthInitialState, action) => {

@@ -74,7 +74,6 @@ export function VerificationCode({navigation, route}) {
 
 
   const handleOTP = (code) => {
-    console.log("k")
     const otpData = {
       email: route.params.toEmail,
       otpCode:
@@ -85,16 +84,16 @@ export function VerificationCode({navigation, route}) {
       verifyOTP(otpData, result => {
        console.log("token+ OTP", result.token)
         if (!result.token) {
-         
+
           Toast.show({
             type: "customToast",
             text1: "Invalid OTP. Please try again",
           });
-         
+
         }
          else {
           setAsyncStorage("token", `Bearer ${result.token}`);
-         
+
           bootstrapAsync();
           Toast.show({
             type: "customToast",
@@ -106,7 +105,7 @@ export function VerificationCode({navigation, route}) {
   }
 
   useEffect(() => {
-    if (route?.params?.forgotPass == true) {
+    if (route?.params?.forgotPass === true) {
       setForgotPass(true);
     }
   }, [route]);
@@ -133,7 +132,7 @@ export function VerificationCode({navigation, route}) {
       navigation.navigate("New Password");
     } else {
       getAsyncStorage("User_data").then((userTokenFromStorage) => {
-        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+        if (userTokenFromStorage != null) {
           const setData = {
             ...userTokenFromStorage,
             loggedIn: true,
@@ -155,7 +154,7 @@ export function VerificationCode({navigation, route}) {
         source={require("resources/img/login-background.png")}
         resizeMode="cover"
         style={{ flex: 1 }}>
-        <ScrollView>
+        <View>
           <View style={styles.LogoImageContainer}>
             {theme.mode === "Dark" ? (
               <Image
@@ -273,7 +272,7 @@ export function VerificationCode({navigation, route}) {
               />
             )}
           </TouchableOpacity>
-        </ScrollView>
+        </View>
       </ImageBackground>
     </View>
   );

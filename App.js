@@ -1,16 +1,22 @@
 import React, {useEffect, useState, useMemo} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
-import {Alert, StatusBar, Text, View, Modal,StyleSheet, TouchableOpacity} from 'react-native';
+import {
+  Alert,
+  StatusBar,
+  Text,
+  View,
+  Modal,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
 import {MyContext} from './src/main/util/Context';
 import {
   getAsyncStorage,
   setAsyncStorage,
-  removeAsyncStorage
+  removeAsyncStorage,
 } from './src/main/util/StorageHelper.js';
 import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
 
-
-import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
 
 import {useSelector, useDispatch} from 'react-redux';
@@ -22,11 +28,11 @@ import {
   signOutManagement,
   notLoading,
   signOutUser,
-  login
+  login,
 } from './src/main/state/auth/action-creator';
 import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
 import TouchID from 'react-native-touch-id';
-import { AppState, BackHandler } from 'react-native';
+import {AppState, BackHandler} from 'react-native';
 import {getBiometrictype} from './src/main/state/auth/action-creator';
 import {FONT_FAMILY_NETTO_PRO} from './src/main/resources/styles/fontfamily';
 import {FONT_SIZE_EXTRA_SMALL} from './src/main/resources/styles/typography';
@@ -36,7 +42,7 @@ const moment = require('moment');
 
 export default App = ({navigation}) => {
   const dispatch = useDispatch();
-  const consumerKey = process.env['CONSUMER_KEY'];
+  const consumerKey = process.env.CONSUMER_KEY;
   const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed
   const [themeLoading, setThemeLoading] = useState(true);
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -61,46 +67,45 @@ export default App = ({navigation}) => {
     ) {
       return;
     } else if (available && biometryType === BiometryTypes.Biometrics) {
-      rnBiometrics.simplePrompt({
-        promptMessage:
-          'Enter phone screen lock pattern, PIN, password or fingerprint',
-        cancelButtonText: '',
-      }).then((success) => {
-        console.log("success++++",success)
-        if(success.success == true){
-          getAsyncStorage('userInfo').then(userInfo => {
+      rnBiometrics
+        .simplePrompt({
+          promptMessage:
+            'Enter phone screen lock pattern, PIN, password or fingerprint',
+          cancelButtonText: '',
+        })
+        .then(success => {
+          console.log('success++++', success);
+          if (success.success === true) {
+            getAsyncStorage('userInfo').then(userInfo => {
+              const loginData = userInfo;
 
-            const loginData = userInfo
-
-            dispatch(
-              login(loginData, result => {
-                if (result && result.token) {
-                  dispatch(signInUser(result.token));
-                  setAsyncStorage('token', `Bearer ${result.token}`);
-                  console.log("response+++data", loginData, result)
-                  Toast.show({
-                    type: 'customToast',
-                    text1: 'Login Success',
-                  });
-                } else {
-                  Toast.show({
-                    type: 'customToast',
-                    text1: result.message ? result.message : 'Login Failed',
-                  });
-
-                }
-              }),
-            );
-          })
-        }
-        else{
-          setModalVisible(true)
-           BackHandler.exitApp()
-        }
-
-      }).catch((error) =>{
-        console.log("error-=-=-=", error)
-       })
+              dispatch(
+                login(loginData, result => {
+                  if (result && result.token) {
+                    dispatch(signInUser(result.token));
+                    setAsyncStorage('token', `Bearer ${result.token}`);
+                    console.log('response+++data', loginData, result);
+                    Toast.show({
+                      type: 'customToast',
+                      text1: 'Login Success',
+                    });
+                  } else {
+                    Toast.show({
+                      type: 'customToast',
+                      text1: result.message ? result.message : 'Login Failed',
+                    });
+                  }
+                }),
+              );
+            });
+          } else {
+            setModalVisible(true);
+            BackHandler.exitApp();
+          }
+        })
+        .catch(error => {
+          console.log('error-=-=-=', error);
+        });
       dispatch(getBiometrictype(BiometryTypes.Biometrics));
     }
   };
@@ -117,58 +122,59 @@ export default App = ({navigation}) => {
     passcodeFallback: true, // iOS - allows the device to fall back to using the passcode, if faceid/touch is not available. this does not mean that if touchid/faceid fails the first few times it will revert to passcode, rather that if the former are not enrolled, then it will use the passcode.
   };
 
-
   const iosBiometric = () => {
     //ios
     TouchID.isSupported(optionalConfigObject)
       .then(biometryType => {
         if (biometryType === 'FaceID' || biometryType === 'TouchID') {
-          rnBiometrics.simplePrompt({
-            promptMessage:
-              'Enter phone screen lock pattern, PIN, password or fingerprint',
+          rnBiometrics
+            .simplePrompt({
+              promptMessage:
+                'Enter phone screen lock pattern, PIN, password or fingerprint',
               fallbackPromptMessage: 'OOPS! Wrong Password',
-            }).then((success) => {
-      console.log("success________",success)
-      if(success.success == true){
-
-     getAsyncStorage('userInfo').then(userInfo => {
-
-      const loginData = userInfo
-
-      dispatch(
-        login(loginData, result => {
-          if (result && result.token) {
-            dispatch(signInUser(result.token));
-            setAsyncStorage('token', `Bearer ${result.token}`);
-            console.log("response+++data", loginData, result)
-            Toast.show({
-              type: 'customToast',
-              text1: 'Login Success',
-            });
-          } else {
-            Toast.show({
-              type: 'customToast',
-              text1: result.message ? result.message : 'Login Failed',
-            });
-
-          }
-        }),
-      );
-    })}
-            else {
-              setModalVisible(true)
-            }
-            }).catch((error) =>{
-              console.log("error______", error)
-              setModalVisible(true)
             })
+            .then(success => {
+              console.log('success________', success);
+              if (success.success === true) {
+                getAsyncStorage('userInfo').then(userInfo => {
+                  console.log('userINFO', userInfo);
+                  const loginData = userInfo;
+
+                  dispatch(
+                    login(loginData, result => {
+                      if (result && result.token) {
+                        dispatch(signInUser(result.token));
+                        setAsyncStorage('token', `Bearer ${result.token}`);
+                        console.log('response+++data', loginData, result);
+                        Toast.show({
+                          type: 'customToast',
+                          text1: 'Login Success',
+                        });
+                      } else {
+                        Toast.show({
+                          type: 'customToast',
+                          text1: result.message
+                            ? result.message
+                            : 'Login Failed',
+                        });
+                      }
+                    }),
+                  );
+                });
+              } else {
+                setModalVisible(true);
+              }
+            })
+            .catch(error => {
+              console.log('error______', error);
+              setModalVisible(true);
+            });
 
           dispatch(getBiometrictype('FaceID'));
         }
-
       })
       .catch(error => {
-         console.error("Caught an error");
+        console.error('Caught an error');
       });
   };
   //
@@ -195,12 +201,10 @@ export default App = ({navigation}) => {
     // loadFonts();
     loadTheme();
 
-
-
     if (Platform.OS === 'android') {
       androidBiometric();
     } else {
-       iosBiometric();
+      iosBiometric();
     }
   }, []);
 
@@ -361,44 +365,40 @@ export default App = ({navigation}) => {
   };
 
   return (
-   <>
+    <>
+      <MyContext.Provider value={authContext}>
+        <StatusBar
+          backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
+          barStyle={theme.mode === 'Light' ? 'dark-content' : 'light-content'}
+        />
 
-    <MyContext.Provider value={authContext}>
-      <StatusBar
-        backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
-        barStyle={theme.mode === 'Light' ? 'dark-content' : 'light-content'}
-      />
-
-      <MainNavigator />
-      <Toast visibilityTime={1500} position={'bottom'} config={toastConfig} />
-     <View>
-     <Modal
-        animationType="slide"
-        transparent={false}
-        visible={modalVisible}
-        onRequestClose={() => {
-          Alert.alert('Modal has been closed.');
-          setModalVisible(!modalVisible);
-        }}>
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <Text style={styles.modalText}>
-
-            To continue please restart the application.
-            </Text>
-            {/* <Pressable
+        <MainNavigator />
+        <Toast visibilityTime={1500} position={'bottom'} config={toastConfig} />
+        <View>
+          <Modal
+            animationType="slide"
+            transparent={false}
+            visible={modalVisible}
+            onRequestClose={() => {
+              Alert.alert('Modal has been closed.');
+              setModalVisible(!modalVisible);
+            }}>
+            <View style={styles.centeredView}>
+              <View style={styles.modalView}>
+                <Text style={styles.modalText}>
+                  To continue please restart the application.
+                </Text>
+                {/* <Pressable
               style={[styles.button, styles.buttonClose]}
               onPress={() => setModalVisible(!modalVisible)}>
               <Text style={styles.textStyle}>Hide Modal</Text>
             </Pressable> */}
-          </View>
+              </View>
+            </View>
+          </Modal>
         </View>
-      </Modal>
-     </View>
-
-    </MyContext.Provider>
+      </MyContext.Provider>
     </>
-
   );
 };
 
@@ -431,7 +431,6 @@ function hasExpired(validTo) {
   const TEN_MIN = 10 * 60 * 1000;
   return expiryDt - currentDt < TEN_MIN;
 }
-
 
 const styles = StyleSheet.create({
   centeredView: {
@@ -474,6 +473,6 @@ const styles = StyleSheet.create({
   modalText: {
     marginBottom: 15,
     textAlign: 'center',
-    color:"black"
+    color: 'black',
   },
 });
