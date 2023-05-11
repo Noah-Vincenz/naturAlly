@@ -104,6 +104,7 @@
   "jest": {
     "preset": "react-native",
     "cacheDirectory": "./cache",
+    "testEnvironment": "jsdom",
     "coveragePathIgnorePatterns": [
       "./app/utils/vendor"
     ],
