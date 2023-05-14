@@ -11,7 +11,6 @@ import React, {useContext, useEffect, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {
   FONT_SIZE_EXTRA_SMALL,
-  FONT_SIZE_SMALL_15,
   FONT_SIZE_SMALL_16,
 } from '../../resources/styles/typography';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
@@ -25,13 +24,11 @@ import {
   GREY_MEDIUM,
 } from '../../resources/styles/colours';
 import {useTranslation} from 'react-i18next';
-import {getImageSourcePath} from '../../util/AccountUtils';
 import {formatAmount} from '../../util/HelperFunctions';
 import {
   createUserData,
   getAccountsData,
   getConsentsData,
-  getConsentData,
   getInstitutionData,
   saveFromAccountData,
   deleteUserData,
