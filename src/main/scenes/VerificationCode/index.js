@@ -74,8 +74,6 @@ export function VerificationCode({navigation, route}) {
 
 
   const handleOTP = (code) => {
-
-    console.log("k")
     const otpData = {
       email: route.params.toEmail,
       otpCode:
@@ -84,19 +82,22 @@ export function VerificationCode({navigation, route}) {
     console.log("otp data", otpData)
     dispatch(
       verifyOTP(otpData, result => {
-        console.log("result++++++", result)
-        if (result.user.isVerified == true && result.token) {
+       console.log("token+ OTP", result.token)
+        if (!result.token) {
+
           Toast.show({
             type: "customToast",
-            text1: "Otp verified successfully",
+            text1: "Invalid OTP. Please try again",
           });
+
+        }
+         else {
           setAsyncStorage("token", `Bearer ${result.token}`);
-          // navigation.navigate('Color Selection');
+
           bootstrapAsync();
-        } else {
           Toast.show({
             type: "customToast",
-            text1: "Invalid Otp",
+            text1: " OTP Verified successfully",
           });
         }
       })
@@ -104,7 +105,7 @@ export function VerificationCode({navigation, route}) {
   }
 
   useEffect(() => {
-    if (route?.params?.forgotPass == true) {
+    if (route?.params?.forgotPass === true) {
       setForgotPass(true);
     }
   }, [route]);
@@ -131,14 +132,15 @@ export function VerificationCode({navigation, route}) {
       navigation.navigate("New Password");
     } else {
       getAsyncStorage("User_data").then((userTokenFromStorage) => {
-        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+        if (userTokenFromStorage != null) {
           const setData = {
             ...userTokenFromStorage,
             loggedIn: true,
           };
           dispatch(restoreUsertoken(setData));
-          console.log("bootstrapAsync");
+          console.log("bootstrapAsync++++");
           setAsyncStorage("User_data", setData).then((_) => {
+            console.log("user OTP",setData)
             navigation.navigate("Face Id");
           });
         }
@@ -152,7 +154,7 @@ export function VerificationCode({navigation, route}) {
         source={require("resources/img/login-background.png")}
         resizeMode="cover"
         style={{ flex: 1 }}>
-        <ScrollView>
+        <View>
           <View style={styles.LogoImageContainer}>
             {theme.mode === "Dark" ? (
               <Image
@@ -218,7 +220,10 @@ export function VerificationCode({navigation, route}) {
                   handleOTP(code)
                   console.log("otp is this ", code)
                 } else {
-                  console.log("no! otp is wrong ")
+                  Toast.show({
+                    type: "customToast",
+                    text1: "Invalid Otp",
+                  });
                 }
               })}
 
@@ -267,7 +272,7 @@ export function VerificationCode({navigation, route}) {
               />
             )}
           </TouchableOpacity>
-        </ScrollView>
+        </View>
       </ImageBackground>
     </View>
   );

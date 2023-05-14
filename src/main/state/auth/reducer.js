@@ -21,6 +21,8 @@ import {
   FORGOT_PW_FAILURE,
   RESET_PW_SUCCESS,
   RESET_PW_FAILURE,
+  PAYMENT_FAILURE,
+  PAYMENT_SUCCESS
 } from './types';
 
 export const authReducer = (state = AuthInitialState, action) => {
@@ -33,6 +35,7 @@ export const authReducer = (state = AuthInitialState, action) => {
         error: '',
         isSignup: true,
         isLoading: false,
+        loginUserData: response && response.user,
       };
     case SIGN_UP_FAILURE:
       return {
@@ -41,6 +44,22 @@ export const authReducer = (state = AuthInitialState, action) => {
         signupError: response,
         isSignup: false,
       };
+
+      case PAYMENT_SUCCESS:
+      return {
+        ...state,
+        error: '',
+        isPayment: true,
+        isLoading: false,
+      };
+    case PAYMENT_FAILURE:
+      return {
+        ...state,
+        isLoading: false,
+        paymentError: response,
+        isPayment: false,
+      };
+
     case LOGIN_SUCCESS:
       return {
         ...state,

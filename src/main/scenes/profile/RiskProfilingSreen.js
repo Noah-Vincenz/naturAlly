@@ -122,7 +122,7 @@ export function RiskProfilingScreen({ navigation }) {
       ))}
       {riskToleranceDisabled && (
         <Text style={styles.noteText}>
-          {t("Profile.Risk.LowScoreMSG")}
+          {t('Profile.Risk.LowScoreMSG')}
           </Text>
       )}
       {riskToleranceDisabled == false && (
@@ -208,17 +208,17 @@ const getStyles =(theme)=> StyleSheet.create({
     color: theme.SECONDARY_TEXT_COLOR
   },
   tableBorder: {
-    borderWidth: 0.5, 
+    borderWidth: 0.5,
     borderColor: theme.PRIMARY_BORDER_COLOR
   },
-  tableHead: { 
+  tableHead: {
   },
   tableHeadText: {
     fontSize: FONT_SIZE_STANDARD_SMALL,
     alignSelf: 'center',
     margin: '2%',
     color: theme.PRIMARY_TEXT_COLOR,
-    
+
   },
   tableRowText: {
     fontSize: FONT_SIZE_SMALL,

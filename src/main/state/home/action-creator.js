@@ -17,6 +17,7 @@ import {
   DELETE_USER_SUCESS,
   DELETE_USER_FAILURE,
 } from './types';
+import Toast from 'react-native-toast-message';
 
 export const getUserDetailAction = (params, callback) => {
   return dispatch => {

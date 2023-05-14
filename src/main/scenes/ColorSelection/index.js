@@ -13,7 +13,6 @@ import {
   FONT_SIZE_SMALL,
   FONT_SIZE_EXTRA_SMALL,
 } from 'resources/styles/typography';
-import {BLACK} from 'resources/styles/colours';
 import {useTranslation} from 'react-i18next';
 import {useSelector, useDispatch} from 'react-redux';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
@@ -377,7 +376,7 @@ export const ColorSelection = ({navigation, route}) => {
               navigation={navigation}
               onPressData={() => handleSubmit()}
               btnTextColor={
-                themeColor == theme.YELLOW_VENUS
+                themeColor === theme.YELLOW_VENUS
                   ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
                   : theme.WHITE_DARK
               }

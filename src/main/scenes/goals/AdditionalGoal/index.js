@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import {
   SafeAreaView,
   Text,
@@ -7,29 +7,29 @@ import {
   TouchableOpacity,
   ScrollView,
   Platform,
-  Alert
+  Alert,
 } from 'react-native';
 import Inputfield from '../../components/Inputfield';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_EXTRA_SMALL,
 } from 'resources/styles/typography';
-import { useTranslation } from 'react-i18next';
-import { useSelector, useDispatch } from 'react-redux';
-import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
+import {useTranslation} from 'react-i18next';
+import {useSelector, useDispatch} from 'react-redux';
+import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import CalendarPicker from 'react-native-calendar-picker';
 import Toast from 'react-native-toast-message';
-import { getAsyncStorage, setAsyncStorage } from 'src/util/StorageHelper.js';
+import {getAsyncStorage, setAsyncStorage} from 'src/util/StorageHelper.js';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import moment from 'moment';
-import { getStyles } from './style';
+import {getStyles} from './style';
 import Button from '../../components/Button';
-import { formatAmount } from 'src/util/HelperFunctions';
-import { calculateGoalSuggestions } from '../util/GoalsCalculationUtil';
-import { getRandomNumber } from '../../../util/RandomGenerator';
+import {formatAmount} from 'src/util/HelperFunctions';
+import {calculateGoalSuggestions} from '../util/GoalsCalculationUtil';
+import {getRandomNumber} from '../../../util/RandomGenerator';
 
 const getValueTextInputChange = numberAsText => {
   // let numberAsText = numberAsText.replaceAll(',', '').replaceAll('.', '');
@@ -37,7 +37,7 @@ const getValueTextInputChange = numberAsText => {
 
   return formatAmount(numberWithoutCommas); // using Number() to remove leading zeros
 };
-export const AdditionalGoal = ({ navigation, route }) => {
+export const AdditionalGoal = ({navigation, route}) => {
   const displayGoalValue =
     route.params && route.params.displayGoalValue
       ? route.params.displayGoalValue
@@ -82,7 +82,7 @@ export const AdditionalGoal = ({ navigation, route }) => {
 
   const dispatchColor = useDispatch();
 
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const styles = getStyles(theme);
 
   const onDateChange = date => {
@@ -174,12 +174,10 @@ export const AdditionalGoal = ({ navigation, route }) => {
                 console.log('Completed goals calculation, navigating to Goals');
                 // Alert.alert('Goal created successfully.', ' ')
                 // navigation.navigate(t('Goals.Screens.Goals'));
-
               });
-
             });
         });
-        Alert.alert('Goal created successfully.', ' ')
+        Alert.alert('Goal created successfully.', ' ');
         navigation.navigate(t('Goals.Screens.Goals'));
       });
     }
@@ -233,10 +231,10 @@ export const AdditionalGoal = ({ navigation, route }) => {
             style={[
               styles.calenderInputContainer1,
               dateTextColor || displayGoalValue
-                ? { borderColor: theme.RED_MARS }
-                : { borderColor: theme.PRIMARY_BORDER_COLOR },
+                ? {borderColor: theme.RED_MARS}
+                : {borderColor: theme.PRIMARY_BORDER_COLOR},
             ]}>
-            <View style={{ justifyContent: 'center' }} testID="@SelectedDay">
+            <View style={{justifyContent: 'center'}} testID="@SelectedDay">
               <Text
                 style={{
                   color:

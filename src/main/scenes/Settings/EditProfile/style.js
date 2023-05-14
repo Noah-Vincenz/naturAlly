@@ -131,12 +131,9 @@ export const getStyles = (theme, themeColor, newWidth) =>
         imageStyle: {
             left: wp('71%')
         },
-
-
         editprofile: {
             flexDirection: 'row',
-            // justifyContent:'space-between',
-
+            justifyContent: 'space-between',
             marginTop: 20
         },
         editbutton: {
@@ -146,20 +143,24 @@ export const getStyles = (theme, themeColor, newWidth) =>
             margin: 10
         },
 
+        button: {
+            marginTop: 12,
+            marginLeft: 5
+        },
+        headerTextStyle: {
+            fontFamily: FONT_FAMILY_NETTO_PRO,
+            color: theme.PRIMARY_TEXT_COLOR,
+        },
         edittext: {
             color: "white",
             textAlign: 'center',
             alignContent: 'center',
             alignItems: 'center',
             position: 'relative',
-            left: 90,
-            paddingTop: 10
+            left: -170,
+            marginTop: 20
 
         },
-
-
-
-
 
         inputFieldContainer2: {
             marginTop: hp("1%"),

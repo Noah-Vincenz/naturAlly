@@ -8,7 +8,7 @@ import {
 import {getFocusedRouteNameFromRoute} from '@react-navigation/native';
 import React, {useContext} from 'react';
 import {useTranslation} from 'react-i18next';
-import {Image, StyleSheet, View} from 'react-native';
+import {Image, StyleSheet, View, Text} from 'react-native';
 import {useSelector} from 'react-redux';
 import {MyContext} from '../util/Context';
 import {DocsNavStack} from './docs/navigators/DocsNavStack';
@@ -24,12 +24,17 @@ import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
 import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
 import {SettingsNavStack} from './Settings/navigators/SettingsNavStack';
 import Toast from 'react-native-toast-message';
+import {signOutManagement} from '../../main/state/auth/action-creator'
+import { removeAsyncStorage } from '../util/StorageHelper';
+import {useDispatch} from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Tab = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
 
 // Tab navigator for all screens
 export function ScreensTabNavigator() {
+  
   return (
     <Tab.Navigator
       initialRouteName="Home1"
@@ -40,15 +45,19 @@ export function ScreensTabNavigator() {
         },
         tabBarIcon: ({focused, color, size}) => {
           let iconName;
+          let iconName2;
           if (route.name == 'Home1') {
             iconName = focused
               ? require('resources/img/home-active.png')
               : require('resources/img/home-inactive.png');
           } else if (route.name == 'Finance') {
-            iconName = focused
+            iconName2 = focused
               ? require('resources/img/finances-active.png')
               : require('resources/img/finances-inactive.png');
-          } else if (route.name == 'RiskLoadingScreen1') {
+            return <Image source={iconName2} style={styles.tabIconImg2} />;
+          }
+
+          else if (route.name == 'RiskLoadingScreen1') {
             iconName = focused
               ? require('resources/img/risk-active.png')
               : require('resources/img/risk-inactive.png');
@@ -56,7 +65,7 @@ export function ScreensTabNavigator() {
             iconName = focused
               ? require('resources/img/goals-active.png')
               : require('resources/img/goals-inactive.png');
-          } else if (route.name == 'Docs') {
+          } else if (route.name == 'ImpactScreen') {
             iconName = focused
               ? require('resources/img/impact-active.png')
               : require('resources/img/impact-inactive.png');
@@ -71,10 +80,18 @@ export function ScreensTabNavigator() {
         options={({route}) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
+        style={styles.tab}
       />
       <Tab.Screen
         name="RiskLoadingScreen1"
         component={RiskNavStack}
+        options={({route}) => ({
+          tabBarStyle: (route => isTabBarVisible(route))(route),
+        })}
+      />
+      <Tab.Screen
+        name="ImpactScreen"
+        component={ImpactNavStack}
         options={({route}) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
@@ -126,14 +143,18 @@ export function ScreensTabNavigator() {
         component={GoalsNavStack}
       /> */}
       {/* <Tab.Screen name="Docs" component={DocsNavStack} /> */}
-      <Tab.Screen
+
+
+      {/* <Tab.Screen
         name="Docs"
         component={ImpactNavStack}
-        options={({route}) => ({
+        options={({ route }) => ({
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
-      />
+      /> */}
+
     </Tab.Navigator>
+
   );
 }
 
@@ -151,16 +172,22 @@ const isTabBarVisible = route => {
 };
 
 const comingSoonToast = () => {
- return Toast.show({
+  return Toast.show({
     type: 'customToast',
     text1: 'Coming Soon',
   })
 }
 
-export function MyDrawer() {
+export function MyDrawer({navigation}) {
+  const dispatch = useDispatch();
   const {signOut} = useContext(MyContext);
+
+  const userData = useSelector(state => state.authReducer);
+  console.log("user signout++++", userData)
+ 
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
+
 
   return (
     <Drawer.Navigator
@@ -195,6 +222,7 @@ export function MyDrawer() {
                 />
               )}
             </View>
+
             {/* <DrawerItemList {...props} /> */}
             <DrawerContentScrollView scrollEnabled={true} {...props}>
               <DrawerItemList state={newState} {...rest} />
@@ -207,8 +235,24 @@ export function MyDrawer() {
               <DrawerItem label={t('Drawer.InviteFriends')} onPress={() => comingSoonToast()}/>
               <DrawerItem label="FAQ" onPress={() => comingSoonToast()}/>
               <DrawerItem label={t('Drawer.Imprint')} onPress={() => comingSoonToast()}/>
-              <DrawerItem label={t('Drawer.Logout')} onPress={signOut} />
+              <DrawerItem label={t('Drawer.Logout')} onPress={async() => {
+                await AsyncStorage.removeItem("token").then((response) => {
+                })
+                 await AsyncStorage.removeItem("user_data")
+                await AsyncStorage.removeItem('riskProfilingScore')
+                await AsyncStorage.removeItem('esgScore')
+                await AsyncStorage.removeItem('portfolioList')
+                await AsyncStorage.removeItem('checkForAllAnswersGiven')
+                await AsyncStorage.removeItem('esgProfile')
+                await AsyncStorage.removeItem('srriProfile')   
+                signOut()
+              }} />
             </DrawerContentScrollView>
+            <View style={styles.textLayout}>
+               <Text style={{color: theme.PRIMARY_TEXT_COLOR}}>
+                 watch. decide. change.
+               </Text>
+            </View>
           </>
         );
       }}>
@@ -247,14 +291,17 @@ export function MyDrawer() {
         component={ImpactProfileScreen}
       />
       {/* <Drawer.Screen name="Preferences" component={PreferenceNavStack} /> */}
+     
     </Drawer.Navigator>
   );
 }
 
 const styles = StyleSheet.create({
   logoView: {
-    height: '20%',
+    height: '16%',
     marginVertical: '3%',
+    marginTop:40
+
   },
   logoImg: {
     flex: 1,
@@ -273,4 +320,18 @@ const styles = StyleSheet.create({
     height: 48,
     width: 48,
   },
+  tabIconImg2: {
+    marginVertical: '5%',
+    flex: 1,
+    resizeMode: 'contain',
+    height: 48,
+    width: 48,
+  },
+  textLayout:{
+    textAlign:'center',
+    alignItems:'center',
+    marginTop:10
+  }
+
+
 });

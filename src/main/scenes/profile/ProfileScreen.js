@@ -33,6 +33,7 @@ import {
 import {getAsyncStorage} from '../../util/StorageHelper';
 import {getSymbolUrl} from './util/CalculationUtil';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import moment from "moment";
 
 export function ProfileScreen({navigation}) {
   // const { investorProfile } = route.params;
@@ -59,6 +60,8 @@ export function ProfileScreen({navigation}) {
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
+  const [userData, setUserData] = useState();
+  const [date, setDate] = useState()
   const [friendsList, setFriendsList] = useState([
     {
       id: 1,
@@ -86,24 +89,60 @@ export function ProfileScreen({navigation}) {
     },
   ]);
 
+
+  
+
   useEffect(() => {
-    getAsyncStorage('riskProfilingScore').then(riskScore => {
-      if (riskScore === null || riskScore === 'null') {
-        setRiskProfileScore('0');
-      } else {
-
-        setRiskProfileScore(`${riskScore}`);
-
+    getAsyncStorage("User_data").then((user) => {
+      setUserData(user);
+      setDate(moment(user.dateOfBirth).format("YYYY-MM-DD"))
+      
+      if (user && user.isBiometrySet && user.isBiometrySet === "Yes") {
+        setFaceIdEnabled(true);
       }
     });
-    AsyncStorage.getItem('esgProfilingScore').then(esgScore => {
-      if (esgScore === null || esgScore === 'null') {
-        setEsgProfileScore('0');
+    getAsyncStorage("themeMode").then((theme) => {
+      if (theme == "Light") {
+        setThemeEnabled(false);
       } else {
-        setEsgProfileScore(`${esgScore}`);
+        setThemeEnabled(true);
       }
     });
-  }, []);
+  },[]);
+
+
+  const fetchDatarisk = async () => {
+      await getAsyncStorage('srrProfile').then(riskScore => {
+                console.log("scroessss",riskScore )
+                if (riskScore === null || riskScore === '') {
+                  setRiskProfileScore('-');
+                } else {
+          
+                  setRiskProfileScore(`${riskScore}`);
+          
+                }
+              })
+  };
+
+  const fetchDataimpact = async () => {
+    await getAsyncStorage('ESGRate').then(esgProfileScore => {
+          console.log("esgScore1-", esgProfileScore)
+          if (esgProfileScore === null || esgProfileScore === '') {
+            setEsgProfileScore('-')
+          } else {
+            setEsgProfileScore(`${esgProfileScore}`)
+          }
+        });
+};
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      fetchDatarisk();
+      fetchDataimpact();
+    });
+  
+    return unsubscribe;
+  }, [navigation]);
 
   useEffect(() => {
     getAsyncStorage('investorProfile').then(investorProfileFromStorage => {
@@ -244,11 +283,15 @@ export function ProfileScreen({navigation}) {
                     />
                   </TouchableOpacity>
                   <View style={styles.counterMainViewStyle}>
-                    <Text style={styles.whiteTextStyle}>Max Mustermann</Text>
-                    <Text style={styles.whiteTextStyle}>
+                    {/* <Text style={styles.whiteTextStyle}>Max Mustermann</Text> */}
+                    <Text style={styles.whiteTextStyle1}>{`${userData && userData.first_name ? userData.first_name : ''
+            } ${userData && userData.last_name ? userData.last_name : ''}`}</Text>
+                    {/* <Text style={styles.whiteTextStyle}>
                       {' '}
                       Software Engineer
-                    </Text>
+                    </Text> */}
+                    <Text style={[styles.whiteTextStyle]}>{`${userData && userData.email ? userData.email : ''
+            }`}</Text>
                   </View>
                 </View>
 
@@ -322,7 +365,10 @@ export function ProfileScreen({navigation}) {
                     <Text style={styles.whiteTextStyle}>
                       {t('Profile.dateOfBirth')}
                     </Text>
-                    <Text style={styles.orangeTextStyle}>21-12-1998</Text>
+                    <Text style={styles.orangeTextStyle}>{date?date:'1964-04-24'}</Text>
+                  
+                    {/* <Text style={[styles.orangeTextStyle]}>{`${userData && userData.dateOfBirth ? userData.dateOfBirth : ''
+            }`}</Text> */}
                   </View>
                   <View style={styles.secondViewStyle}>
                     <Text style={styles.whiteTextStyle}>
@@ -472,8 +518,9 @@ const getStyles = theme =>
       width: wp('95%'),
       alignItems: 'center',
       flexDirection: 'row',
-      backgroundColor: DARK_BACKGROUND,
-      borderRadius: 15,
+      // backgroundColor: DARK_BACKGROUND,
+      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
+      // borderRadius: 15,
       borderColor: theme.GREDIENT_GREY_BORDER,
     },
 
@@ -508,7 +555,7 @@ const getStyles = theme =>
       width: wp('95%'),
       alignSelf: 'center',
       flexDirection: 'column',
-      borderColor: theme.PRIMARY_BORDER_COLOR,
+      borderColor: theme.TERTIARY_BACKGROUND_COLOR,
       borderRadius: 15,
       borderWidth: wp('0.4%'),
       overflow: 'hidden',
@@ -544,6 +591,12 @@ const getStyles = theme =>
       color: theme.PRIMARY_TEXT_COLOR,
       marginHorizontal: wp('1%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    whiteTextStyle1: {
+      color: theme.SECONDARY_TEXT_COLOR,
+      marginHorizontal: wp('1%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      fontSize:17
     },
     orangeTextStyle: {
       color: theme.ORANGE_SUN,
@@ -608,12 +661,13 @@ const getStyles = theme =>
     },
     itemViewStyle: {
       alignSelf: 'center',
-      borderColor: theme.PRIMARY_BORDER_COLOR,
+      // borderColor: theme.PRIMARY_BORDER_COLOR,
       borderRadius: 15,
       borderWidth: wp('0.4%'),
       alignItems: 'center',
       overflow: 'hidden',
       marginVertical: hp('1%'),
+      
     },
     investmentButtonViewStyle: {
       width: wp('93%'),
@@ -639,7 +693,7 @@ const getStyles = theme =>
     },
     linearGradientContainer: { padding: wp('3%'), alignItems: 'center' },
     secondViewContainer: {
-      paddingVertical: hp('1%'),
+      paddingVertical: hp('0%'),
     },
     friendListContainer: {
       flexDirection: 'column',
@@ -658,6 +712,7 @@ const getStyles = theme =>
     flatListContainer: {
       width: wp('25%'),
       marginHorizontal: wp('1.5%'),
+      
     },
     flatListSubContainer: {
       flexDirection: 'row',

@@ -5,9 +5,7 @@ import {
   Dimensions,
   FlatList,
   Image,
-  Platform,
   SafeAreaView,
-  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -27,11 +25,8 @@ import {
   EBONY_CLAY,
   GRAY_5,
   SWAMP,
-  RED_ERROR,
-  BLUE_NEPTUNE_DARK
 } from '../../resources/styles/colours';
 import {
-  FONT_SIZE_SMALL_10,
   FONT_SIZE_SMALL_11,
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
@@ -39,65 +34,78 @@ import {
 import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
 import {ProgressChart} from 'react-native-chart-kit';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
-import {GOLD_IMPACT_DARK} from '../../resources/styles/colours';
+import {getColourFromCategoryAndTheme} from '../profile/util/EsgProfilingQuestionsData';
 
 export function ImpactScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
-  const [isReassessClick, setIsReassessClick] = useState(false);
   const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
-  const [selectedCount, setSelectedCount] = useState(0);
+  const [selectedCount, setSelectedCount] = useState('-');
   const [progressList, setProgressList] = useState([]);
   const [amountList, setAmountList] = useState([]);
   const [dataList, setDataList] = useState([]);
   const [chartData, setChartData] = useState(null);
   const [portfolioList, setPortfolioList] = useState([]);
   const [investorProfile, setInvestorProfile] = useState(null);
-  const [esgProfileScore, setEsgProfileScore] = useState('0');
+  const [esgProfileScore, setEsgProfileScore] = useState('-');
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-
-
+  const [ScoreText, setScoreText] = useState();
+  const [ESGText, setESGText] = useState();
 
   useEffect(() => {
+    getAsyncStorage('ESGRate').then(esgProfileScore => {
+      console.log('esgScore1-', esgProfileScore);
+      if (esgProfileScore === null || esgProfileScore === 'null') {
+        setEsgProfileScore('-');
+      } else {
+        setEsgProfileScore(`${esgProfileScore}`);
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    console.log('chart--', chartData);
     makeData();
     getAsyncStorage('esgScore').then(esgScore => {
       getAsyncStorage('portfolioList').then(portfolioList => {
-        if (portfolioList){
+        if (portfolioList) {
           let tempAmount = [];
           let tempLabel = [];
-          let themeColorsList = [
-
-            theme.RED_MARS,
-            RED_ERROR,
-            theme.YELLOW_VENUS,
-            theme.ORANGE_PRIMARY,
-            theme.BLUE_EARTH,
-            theme.GREY_PRIMARY,
-            theme.GREEN_MERCURY,
-            BLUE_NEPTUNE_DARK
-
-
-          ];
+          let tempColorsList = [];
           setPortfolioList(portfolioList);
           for (let i = 0; i < portfolioList.length; i++) {
             const element = portfolioList[i];
-            let amountData = element.amount / 100;
-            tempAmount.push(amountData);
-            tempLabel.push(element.name);
+            let currentAmount = element.amount / 100;
+            var indexInArray = 0;
+            // keep items sorted by decreasing amount by inserting at specific index
+            while (
+              indexInArray < tempAmount.length &&
+              tempAmount[indexInArray] > currentAmount
+            ) {
+              indexInArray++;
+            }
+            tempAmount.splice(indexInArray, 0, currentAmount);
+            tempLabel.splice(indexInArray, 0, t(element.name)); // use 't' to use translation text
+            tempColorsList.splice(
+              indexInArray,
+              0,
+              getColourFromCategoryAndTheme(element.name, theme),
+            );
           }
           setAmountList(tempAmount);
           setDataList(tempLabel);
           let tempChartData = {
             labels: tempLabel,
             data: tempAmount,
-            colors: themeColorsList,
+            colors: tempColorsList,
           };
+          console.log('tempChart', tempChartData);
           setChartData(tempChartData);
         }
       });
       if (esgScore === null || esgScore === 'null') {
-        setEsgProfileScore('0');
+        setEsgProfileScore('-');
       } else {
         if (esgScore < 9) {
           setEsgProfileScore(1);
@@ -113,22 +121,32 @@ export function ImpactScreen({route, navigation}) {
     if (route.params !== undefined) {
       if (route.params.esgScore !== undefined) {
         const {esgScore, portfolioList} = route.params;
+        console.log('nkcimpact', route.params);
         let esgProfileMeaning = '';
         setAsyncStorage('portfolioList', portfolioList).then(_ => {
           if (esgScore < 9) {
             esgProfileMeaning = 'RENDITE';
             setEsgProfileScore(1);
+            setScoreText(t('Profile.ESG.ESGProfileMeaning.RENDITE'));
+            setESGText(t('Profile.ESG.ESGout.successMSG'));
           } else if (esgScore < 17) {
             esgProfileMeaning = 'AUSSCHLUSS';
             setEsgProfileScore(2);
+            setScoreText(t('Profile.ESG.ESGProfileMeaning.AUSSCHLUSS'));
+            setESGText(t('Profile.ESG.ESGout.ausschluss'));
           } else if (esgScore < 25) {
             esgProfileMeaning = 'ERFOLG';
             setEsgProfileScore(3);
+            setScoreText(t('Profile.ESG.ESGProfileMeaning.ERFOLG'));
+            setESGText(t('Profile.ESG.ESGout.erfolg'));
           } else {
             esgProfileMeaning = 'IMPACT';
             setEsgProfileScore(4);
+            setScoreText(t('Profile.ESG.ESGProfileMeaning.IMPACT'));
+            setESGText(t('Profile.ESG.ESGout.rendite'));
           }
           setAsyncStorage('esgScore', esgScore);
+          setAsyncStorage('ESGRate', esgProfileScore);
           setAsyncStorage('esgProfile', esgProfileMeaning).then(() => {
             setSuccessModalVisible(true);
           });
@@ -191,8 +209,9 @@ export function ImpactScreen({route, navigation}) {
           ]}
         />
 
-        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${chartData.labels[index]
-          }`}</Text>
+        <Text style={styles.labelStyle}>{`${getValueFromPercentage(item)}% ${
+          chartData.labels[index]
+        }`}</Text>
       </View>
     );
   };
@@ -254,11 +273,14 @@ export function ImpactScreen({route, navigation}) {
                   : t('EarthScreen.Assess')}
               </Text>
             </TouchableOpacity>
+
+            {/* <Timer/> */}
+
             <TouchableOpacity
               style={[styles.investmentButtonViewStyle, styles.buttonDisabled]}
               activeOpacity={1}
               disabled={true}
-              onPress={() => { }}>
+              onPress={() => {}}>
               <Text style={styles.investmentButtonTextStyle}>
                 {t('EarthScreen.CompleteSustainabilityProfile')}
               </Text>
@@ -323,7 +345,7 @@ export function ImpactScreen({route, navigation}) {
             </Text>
             <View style={styles.conservativeContainer}>
               <Text style={styles.conservativeTextStyle}>
-                {`${esgProfileScore} - ${t('EarthScreen.success')}`}
+                {`${esgProfileScore} - ${ScoreText}`}
               </Text>
               <Text style={styles.outOfMsgStyle}>
                 {`${esgProfileScore} ${t('EarthScreen.outOf')} 4`}
@@ -346,7 +368,7 @@ export function ImpactScreen({route, navigation}) {
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
-                  { color: theme.WHITE },
+                  {color: theme.WHITE},
                 ]}>
                 {t('EarthScreen.done')}
               </Text>

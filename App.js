@@ -1,23 +1,22 @@
 import React, {useEffect, useState, useMemo} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
-import {Alert, StatusBar, Text, View} from 'react-native';
+import {
+  Alert,
+  StatusBar,
+  Text,
+  View,
+  Modal,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
 import {MyContext} from './src/main/util/Context';
-import TouchID from 'react-native-touch-id';
-
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getAsyncStorage,
   setAsyncStorage,
   removeAsyncStorage,
 } from './src/main/util/StorageHelper.js';
 import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
-import {reducer, initialState} from './src/main/reducer.js';
 
-import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
-import {BanksApiUtils} from './src/util/BanksApiUtils.js';
-import {joinPath, base_url, login} from './src/util/BanksApiUtils';
-
-import {WHITE_DARK, ORANGE_RISK} from './src/main/resources/styles/colours';
 import './src/main/util/i18n.config';
 
 import {useSelector, useDispatch} from 'react-redux';
@@ -29,20 +28,11 @@ import {
   signOutManagement,
   notLoading,
   signOutUser,
+  login,
 } from './src/main/state/auth/action-creator';
-import {Screens} from 'src/scenes/Screens.js';
-import {ScreensTabNavigator, MyDrawer} from './src/main/scenes/Screens';
-import {
-  setCustomTextInput,
-  setCustomText,
-  setCustomTouchableOpacity,
-  setCustomScrollView,
-  setCustomActivityIndicator,
-  setCustomView,
-} from 'react-native-global-props';
 import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
-
-import {clearLoginUserData} from './src/main/database/DatabaseConfig';
+import TouchID from 'react-native-touch-id';
+import {AppState, BackHandler} from 'react-native';
 import {getBiometrictype} from './src/main/state/auth/action-creator';
 import {FONT_FAMILY_NETTO_PRO} from './src/main/resources/styles/fontfamily';
 import {FONT_SIZE_EXTRA_SMALL} from './src/main/resources/styles/typography';
@@ -50,8 +40,7 @@ import {FONT_SIZE_EXTRA_SMALL} from './src/main/resources/styles/typography';
 const Stack = createStackNavigator();
 const moment = require('moment');
 
-export default App = () => {
-  // const [state, dispatch] = useReducer(reducer, initialState);
+export default App = ({navigation}) => {
   const dispatch = useDispatch();
   const consumerKey = process.env.CONSUMER_KEY;
   const [fontsLoading, setFontsLoading] = useState(false); // TODO: needs to be changed when the fonts are fixed
@@ -59,6 +48,9 @@ export default App = () => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const userData = useSelector(state => state.authReducer.userToken);
   const dispatchTheme = useDispatch();
+
+  const [modalVisible, setModalVisible] = useState(false);
+
   const rnBiometrics = new ReactNativeBiometrics({
     allowDeviceCredentials: true,
   });
@@ -73,16 +65,51 @@ export default App = () => {
       (available && biometryType === BiometryTypes.TouchID) ||
       (available && biometryType === BiometryTypes.FaceID)
     ) {
-      alert('I am android');
+      return;
     } else if (available && biometryType === BiometryTypes.Biometrics) {
-      rnBiometrics.simplePrompt({
-        promptMessage:
-          'Enter phone screen lock pattern, PIN, password or fingerprint',
-        cancelButtonText: '',
-      });
+      rnBiometrics
+        .simplePrompt({
+          promptMessage:
+            'Enter phone screen lock pattern, PIN, password or fingerprint',
+          cancelButtonText: '',
+        })
+        .then(success => {
+          console.log('success++++', success);
+          if (success.success === true) {
+            getAsyncStorage('userInfo').then(userInfo => {
+              const loginData = userInfo;
+
+              dispatch(
+                login(loginData, result => {
+                  if (result && result.token) {
+                    dispatch(signInUser(result.token));
+                    setAsyncStorage('token', `Bearer ${result.token}`);
+                    console.log('response+++data', loginData, result);
+                    Toast.show({
+                      type: 'customToast',
+                      text1: 'Login Success',
+                    });
+                  } else {
+                    Toast.show({
+                      type: 'customToast',
+                      text1: result.message ? result.message : 'Login Failed',
+                    });
+                  }
+                }),
+              );
+            });
+          } else {
+            setModalVisible(true);
+            BackHandler.exitApp();
+          }
+        })
+        .catch(error => {
+          console.log('error-=-=-=', error);
+        });
       dispatch(getBiometrictype(BiometryTypes.Biometrics));
     }
   };
+
   const optionalConfigObject = {
     title: 'Authentication', // Android
     imageColor: '#c4c4c4', // Android
@@ -94,20 +121,61 @@ export default App = () => {
     unifiedErrors: true, // use unified error messages (default false)
     passcodeFallback: true, // iOS - allows the device to fall back to using the passcode, if faceid/touch is not available. this does not mean that if touchid/faceid fails the first few times it will revert to passcode, rather that if the former are not enrolled, then it will use the passcode.
   };
+
   const iosBiometric = () => {
     //ios
     TouchID.isSupported(optionalConfigObject)
       .then(biometryType => {
         if (biometryType === 'FaceID' || biometryType === 'TouchID') {
-          rnBiometrics.simplePrompt({
-            promptMessage:
-              'Enter phone screen lock pattern, PIN, password or fingerprint',
-            fallbackPromptMessage: 'OOPS! Wrong Password',
-          });
+          rnBiometrics
+            .simplePrompt({
+              promptMessage:
+                'Enter phone screen lock pattern, PIN, password or fingerprint',
+              fallbackPromptMessage: 'OOPS! Wrong Password',
+            })
+            .then(success => {
+              console.log('success________', success);
+              if (success.success === true) {
+                getAsyncStorage('userInfo').then(userInfo => {
+                  console.log('userINFO', userInfo);
+                  const loginData = userInfo;
+
+                  dispatch(
+                    login(loginData, result => {
+                      if (result && result.token) {
+                        dispatch(signInUser(result.token));
+                        setAsyncStorage('token', `Bearer ${result.token}`);
+                        console.log('response+++data', loginData, result);
+                        Toast.show({
+                          type: 'customToast',
+                          text1: 'Login Success',
+                        });
+                      } else {
+                        Toast.show({
+                          type: 'customToast',
+                          text1: result.message
+                            ? result.message
+                            : 'Login Failed',
+                        });
+                      }
+                    }),
+                  );
+                });
+              } else {
+                setModalVisible(true);
+              }
+            })
+            .catch(error => {
+              console.log('error______', error);
+              setModalVisible(true);
+            });
+
           dispatch(getBiometrictype('FaceID'));
         }
       })
-      .catch(error => {});
+      .catch(error => {
+        console.error('Caught an error');
+      });
   };
   //
   useEffect(() => {
@@ -162,7 +230,6 @@ export default App = () => {
           } else {
             setAsyncStorage('User_data', newUserAccessToken);
             dispatch(signInUser(newUserAccessToken));
-            // dispatch({ type: "SIGN_IN_USER", User_data: newUserAccessToken });
           }
         });
       },
@@ -232,7 +299,6 @@ export default App = () => {
         try {
           setAsyncStorage('User_data', 'googleAccessToken');
           dispatch(signInUser('googleAccessToken'));
-          // dispatch({ type: "SIGN_IN_USER", User_data: "googleAccessToken" });
         } catch (error) {
           console.log(error);
         }
@@ -244,19 +310,6 @@ export default App = () => {
   // once app is installed on phone, we want to enable users to be able to set dark / light mode from settings
   // can then make use of useTheme and check if 'light' or 'dark'
   // see: https://reactnavigation.org/docs/themes/
-  const MyDarkTheme = {
-    dark: true,
-    colors: {
-      primary: ORANGE_RISK, // header buttons
-      secondary: ORANGE_RISK, // header buttons
-      background: theme.PRIMARY_BACKGROUND_COLOR,
-      card: theme.PRIMARY_BACKGROUND_COLOR, // header and footer
-      text: theme.PRIMARY_TEXT_COLOR,
-      border: theme.PRIMARY_BORDER_COLOR, // border of header and footer
-      notification: WHITE_DARK,
-    },
-  };
-
   const toastConfig = {
     /*
       Overwrite 'success' type,
@@ -312,15 +365,40 @@ export default App = () => {
   };
 
   return (
-    <MyContext.Provider value={authContext}>
-      <StatusBar
-        backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
-        barStyle={theme.mode === 'Light' ? 'dark-content' : 'light-content'}
-      />
+    <>
+      <MyContext.Provider value={authContext}>
+        <StatusBar
+          backgroundColor={theme.PRIMARY_BACKGROUND_COLOR}
+          barStyle={theme.mode === 'Light' ? 'dark-content' : 'light-content'}
+        />
 
-      <MainNavigator />
-      <Toast visibilityTime={1500} position={'bottom'} config={toastConfig} />
-    </MyContext.Provider>
+        <MainNavigator />
+        <Toast visibilityTime={1500} position={'bottom'} config={toastConfig} />
+        <View>
+          <Modal
+            animationType="slide"
+            transparent={false}
+            visible={modalVisible}
+            onRequestClose={() => {
+              Alert.alert('Modal has been closed.');
+              setModalVisible(!modalVisible);
+            }}>
+            <View style={styles.centeredView}>
+              <View style={styles.modalView}>
+                <Text style={styles.modalText}>
+                  To continue please restart the application.
+                </Text>
+                {/* <Pressable
+              style={[styles.button, styles.buttonClose]}
+              onPress={() => setModalVisible(!modalVisible)}>
+              <Text style={styles.textStyle}>Hide Modal</Text>
+            </Pressable> */}
+              </View>
+            </View>
+          </Modal>
+        </View>
+      </MyContext.Provider>
+    </>
   );
 };
 
@@ -353,3 +431,48 @@ function hasExpired(validTo) {
   const TEN_MIN = 10 * 60 * 1000;
   return expiryDt - currentDt < TEN_MIN;
 }
+
+const styles = StyleSheet.create({
+  centeredView: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 22,
+  },
+  modalView: {
+    margin: 20,
+    backgroundColor: 'white',
+    borderRadius: 20,
+    padding: 35,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  button: {
+    borderRadius: 20,
+    padding: 10,
+    elevation: 2,
+  },
+  buttonOpen: {
+    backgroundColor: '#F194FF',
+  },
+  buttonClose: {
+    backgroundColor: '#2196F3',
+  },
+  textStyle: {
+    color: 'white',
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  modalText: {
+    marginBottom: 15,
+    textAlign: 'center',
+    color: 'black',
+  },
+});

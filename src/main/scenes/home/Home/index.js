@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState,useContext} from 'react';
 import {
   Text,
   Image,
@@ -6,6 +6,8 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
+  TouchableWithoutFeedback,
+  Keyboard
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {useDispatch, useSelector} from 'react-redux';
@@ -15,28 +17,43 @@ import {getUserDetailAction} from '../../../state/home/action-creator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getAsyncStorage, setAsyncStorage} from '../../../util/StorageHelper';
 import moment from 'moment';
+import {Linking} from 'react-native';
+import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
+import {MyContext} from '../../../util/Context';
+
 
 export const HomeScreen = ({navigation}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const {t} = useTranslation();
   const styles = getStyles(theme);
-  const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(true);
+  const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(false);
   const dispatch = useDispatch();
+
+
+
+
 
   const supportModal = () => {
     setOpenModalAlertEnabled(false);
-    navigation.getParent()?.setOptions({tabBarStyle: {display: 'flex'}});
-    return () => navigation.getParent()?.setOptions({tabBarStyle: undefined});
+    if (navigation && navigation.getParent) {
+      navigation.getParent().setOptions({tabBarStyle: {display: 'flex'}});
+    }
+    return () => navigation.getParent()?.setOptions({ tabBarStyle: undefined });
   };
 
   useEffect(() => {
+    console.log("useeffects");
     dispatch(
       getUserDetailAction({}, result => {
+        console.log("useeffecthomeresult", result.data);
         if (result && result.data) {
+          console.log("useeffecthomeresu", result.data);
+
           saveUserDetail(result.data);
         }
       }),
     );
+    supportModal()
   }, []);
 
   const saveUserDetail = data => {
@@ -55,8 +72,47 @@ export const HomeScreen = ({navigation}) => {
     });
   };
 
+  // const [startTime, setStartTime] = useState(Date.now());
+  // const [timeLeft, setTimeLeft] = useState(1000000); // 5 minutes in seconds
+
+  // useEffect(() => {
+  //     const timer = setInterval(() => {
+  //         const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+  //         const remainingSeconds = Math.max(0, timeLeft - elapsedSeconds);
+  //         setTimeLeft(remainingSeconds);
+  //       }, 1000);
+
+  //       return () => {
+  //         clearInterval(timer);
+  //       };
+  //     }, [startTime]);
+  //     console.log("time__++__",timeLeft)
+  //     if(timeLeft == 0){
+  //       // signOut()
+  //       console.log("mhgbgf")
+
+  //       Toast.show({
+  //         type: 'customToast',
+  //         text1: 'Session Time Out',
+  //       });
+
+  //     }
+  //     const formatTime = (seconds) => {
+  //         const minutes = Math.floor(seconds / 60);
+  //         const remainingSeconds = seconds % 60;
+  //         return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
+  //       };
+
+        // const handleResetPress = () => {
+        //   alert("jbcjbadj")
+        //   // setStartTime(Date.now());
+        //   // setTimeLeft(1000000);
+
+        // };
+
   return (
-    <View style={styles.SafeArea} testID="@HomeScreen">
+    <View style={styles.SafeArea} testID="@HomeScreen"
+     >
       <ScrollView>
         <View style={styles.TextAreaContainer}>
           <TextInput
@@ -64,14 +120,16 @@ export const HomeScreen = ({navigation}) => {
             numberOfLines={4}
             style={styles.TextArea}
             placeholder={t('Sun.HomePlaceholder')}
-            placeholderTextColor={theme.PRIMARY_TEXT_COLOR}
+            placeholderTextColor={theme.SECONDARY_TEXT_COLOR}
             textAlignVertical="top"
           />
         </View>
         <View style={styles.buttonToggleContainer}>
           <TouchableOpacity
             style={styles.channelContainer}
-            onPress={() => navigation.navigate('Channel')}>
+            onPress={() => navigation.navigate('Channel')}
+          // onPress={() => Linking.openURL('https://www.youtube.com/channel/UCQxtLzG3ckdfsnxd8MDfx2g')}
+          >
             <Text style={styles.channelText}>
               {t('Sun.Channel').toUpperCase()}
             </Text>
@@ -110,15 +168,14 @@ export const HomeScreen = ({navigation}) => {
           </View>
           <View style={styles.innerCardContainerTwo} testID="@BottomContainer">
             <Text style={styles.lineContainer1}>
-              {t('Home.WelcomeText.Welcome')}{' '}
+              {t('Home.WelcomeText.Welcome')}{''}
+              &nbsp;
               <Text style={styles.specialText}>
                 {t('Home.WelcomeText.Ally')}
-              </Text>{' '}
-              {t('Home.WelcomeText.LongText')}{' '}
-              <Text style={styles.lineContainer2}>
-                {t('Home.WelcomeText.Here')}
-              </Text>
-              .
+              </Text>{''}
+              &nbsp;
+              {t('Home.WelcomeText.LongText')}{''}
+              &nbsp;
             </Text>
           </View>
         </View>
@@ -136,6 +193,7 @@ export const HomeScreen = ({navigation}) => {
           setModalAlertEnabled={() => supportModal()}
         />
       )}
+
     </View>
   );
 };

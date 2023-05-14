@@ -4,7 +4,9 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
+  
 } from 'react-native';
+import {Picker} from '@react-native-picker/picker';
 import React, {useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {
@@ -54,7 +56,12 @@ export default function PaySomeoneNew({navigation, route}) {
   const currencyData = ['GBP', 'EUR', 'CHF', 'DKK'];
   const fromAccountInfo = route.params ? route.params.fromAccountInfo : {};
 
+
+  const [selectedValue, setSelectedValue] = useState('');
+
   const onContinue = () => {
+    const pattern = /^[0-9]{6}$/;
+    const patternAccount = /^[0-9]{8}$/
     if (!firstName) {
       Toast.show({
         type: 'customToast',
@@ -79,13 +86,29 @@ export default function PaySomeoneNew({navigation, route}) {
         text1: 'UK sort code cannot be empty',
       });
       return false;
-    } else if (!accountNumber && paymentType == ACCOUNT_NUMBER) {
+    }
+      else if (!pattern.test(ukSortCode)){
+        Toast.show({
+          type: 'customToast',
+          text1: 'UK sort code cannot be greater or less than 6 digit',
+        });
+        return false;
+      }    
+    else if (!accountNumber && paymentType == ACCOUNT_NUMBER) {
       Toast.show({
         type: 'customToast',
         text1: 'Account number cannot be empty',
       });
       return false;
-    } else if (!iban && paymentType == IBAN && paymentType == IBAN) {
+    }
+     else if (!patternAccount.test(accountNumber)){
+      Toast.show({
+        type: 'customToast',
+        text1: 'Account number cannot be greater or less than 8 digit',
+      });
+      return false;
+     }
+    else if (!iban && paymentType == IBAN && paymentType == IBAN) {
       Toast.show({
         type: 'customToast',
         text1: 'Iban number cannot be empty',
@@ -151,7 +174,7 @@ export default function PaySomeoneNew({navigation, route}) {
         autoCapitalize="none"
         borderColorProp={theme.GREEN_MERCURY}
       />
-
+      
       <View style={styles.mainContainer}>
         <TouchableOpacity
           onPress={() => setPaymentType(IBAN)}
@@ -171,9 +194,65 @@ export default function PaySomeoneNew({navigation, route}) {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.rowStyle}>
+
+  <View   style={[
+    styles.rowStyle,
+                  styles.separator,
+                  {
+                    borderColor: currency
+                      ? theme.GREEN_MERCURY
+                      : theme.TERTIARY_TEXT_COLOR,
+                  },
+                ]}>
+  <Popover
+   popoverStyle={styles.popoverStyle}
+      from={
+        <TouchableOpacity  style={styles.textRow}>
+          <Text
+                  style={[
+                    styles.labelGreyText,
+                    {
+                      color: currency
+                        ? theme.GREEN_MERCURY
+                        : theme.TERTIARY_TEXT_COLOR,
+                    },
+                  ]}>
+                  {currency ? currency : 'Currency'}
+                </Text>
+          {/* <Text>Press here to open popover!</Text> */}
+          <Icon
+                  name={!toggle ? 'keyboard-arrow-down' : 'keyboard-arrow-up'}
+                  color={WHITE_DARK}
+                  size={25}
+                />
+        </TouchableOpacity>    
+      }>
+     
+      {currencyData.map((item, index) => {
+            return (
+              <TouchableOpacity
+                key={index}
+                onPress={() => {
+                  setCurrency(item);
+                  // setToggle(false);
+                }}
+                style={[
+                  styles.columView,
+                  currency == item ? {backgroundColor: theme.GREY_PRIMARY} : {},
+                ]}>
+                <Text style={[styles.labelText, {marginLeft: wp('5%')}]}>
+                  {item}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+    </Popover>
+</View>
+
+
+      {/* <View style={styles.rowStyle}>
         <Popover
-          isVisible={toggle}
+           isVisible={toggle}
           popoverStyle={styles.popoverStyle}
           onRequestClose={() => setToggle(false)}
           from={
@@ -229,16 +308,20 @@ export default function PaySomeoneNew({navigation, route}) {
             );
           })}
         </Popover>
-      </View>
+      </View> */}
+
+
       {paymentType == ACCOUNT_NUMBER ? (
         <View>
           <Inputfield
             style={styles.inputStyle}
             onChangeText={text => setUkSortCode(text)}
             value={ukSortCode}
+            type="number"
             labelText="UK Sort code"
             autoCapitalize="none"
             borderColorProp={theme.GREEN_MERCURY}
+            keyboardType='numeric'
           />
           <Inputfield
             style={styles.inputStyle}
@@ -247,6 +330,7 @@ export default function PaySomeoneNew({navigation, route}) {
             labelText="Account Number"
             autoCapitalize="none"
             borderColorProp={theme.GREEN_MERCURY}
+            keyboardType='numeric'
           />
         </View>
       ) : (
@@ -281,7 +365,7 @@ export default function PaySomeoneNew({navigation, route}) {
 
 const getStyles = theme =>
   StyleSheet.create({
-    container: {flex: 1, alignItems: 'center'},
+    container: {flex: 0, alignItems: 'center'},
     mainContainer: {
       flexDirection: 'row',
       marginTop: hp('3%'),
@@ -346,7 +430,7 @@ const getStyles = theme =>
       flex: 1,
       justifyContent: 'center',
     },
-    separator: {borderBottomWidth: 1, marginTop: 2},
+    separator: {borderBottomWidth: 1, marginTop: 13},
     textRow: {
       flexDirection: 'row',
       justifyContent: 'space-between',
@@ -359,6 +443,16 @@ const getStyles = theme =>
       width: wp('90%'),
       minHeight: hp('20%'),
     },
+    // buttonView: {
+    //   height: hp('6%'),
+    //   backgroundColor: theme.GREEN_MERCURY,
+    //   alignItems: 'center',
+    //   justifyContent: 'center',
+    //   borderRadius: 10,
+    //   width: '90%',
+    //   position: 'absolute',
+    //   bottom: 10,
+    // },
     buttonView: {
       height: hp('6%'),
       backgroundColor: theme.GREEN_MERCURY,
@@ -366,7 +460,32 @@ const getStyles = theme =>
       justifyContent: 'center',
       borderRadius: 10,
       width: '90%',
-      position: 'absolute',
-      bottom: 10,
+      position: 'relative',
+      bottom: 1,
+      marginTop:20,
+    
+      
     },
+
+
+
+
+
+
+
+    
+    // picker: {
+    //   width: 300,
+    //   height: 50,
+    //   backgroundColor: 'red',
+    //   // borderWidth: 1,
+    //   // borderColor: 'black',
+    //   // borderRadius: 8,
+    //   color:'black'
+    // },
+    // container: {
+    //   flex: 1,
+    //   justifyContent: 'center',
+    //   alignItems: 'center',
+    // },
   });

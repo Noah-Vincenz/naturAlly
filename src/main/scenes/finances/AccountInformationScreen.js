@@ -40,6 +40,16 @@ import {
 import Popover, {PopoverMode} from 'react-native-popover-view';
 import {getTransactionsData} from '../../state/finance/action-creator';
 import moment from 'moment';
+import { style } from 'deprecated-react-native-prop-types/DeprecatedImagePropType';
+
+
+const getValueTextInputChange = numberAsText => {
+  // let numberWithoutCommas = numberAsText
+  //   .replaceAll(',', '')
+  //   .replaceAll('.', '');
+  let numberWithoutCommas = numberAsText.split(',').join('');
+  return formatAmount(numberWithoutCommas); // using Number() to remove leading zeros
+};
 
 export function AccountInformationScreen({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -55,6 +65,8 @@ export function AccountInformationScreen({route, navigation}) {
   const [transactions, setTransactions] = useState({});
   const [filterTransactions, setFilterTransactions] = useState({});
   const [isLoading, setLoading] = useState(false);
+
+  console.log("formyapily",fromAccount)
 
   useEffect(() => {
     const endpoint = `accounts/${fromAccount.id}/transactions`;
@@ -91,7 +103,7 @@ export function AccountInformationScreen({route, navigation}) {
             transaction: dataItem,
           });
         }}>
-        <Text style={styles.label}>
+        <Text style={styles.labelTexts}>
           {dataItem.transactionInformation && dataItem.transactionInformation[0]
             ? dataItem.transactionInformation[0]
             : dataItem.description
@@ -106,14 +118,16 @@ export function AccountInformationScreen({route, navigation}) {
                 color: dataItem.amount > 0 ? GREEN_SUCCESS : RED_ERROR,
               },
             ]}>
-            {dataItem.amount + '€'}
+            {getValueTextInputChange(dataItem.amount.toString()) + '€'}
           </Text>
-          <Text style={styles.label}>
+          <Text style={styles.labelText}>
             {dataItem.balance &&
             dataItem.balance.balanceAmount &&
             dataItem.balance.balanceAmount.amount
-              ? dataItem.balance.balanceAmount.amount + '€'
+              ? getValueTextInputChange(dataItem.balance.balanceAmount.amount.toString()) + '€'
               : ''}
+
+
           </Text>
         </View>
       </Pressable>
@@ -133,12 +147,14 @@ export function AccountInformationScreen({route, navigation}) {
               <View style={{flex: 0.2, marginHorizontal: 5}}>
                 <Image
                   testID="@Image"
-                  source={getImageSourcePath(fromAccount.title)}
+                  // source={getImageSourcePath(fromAccount.title)}
+                  resizeMode="contain"
+                  source={{ uri: fromAccount.bankLogo }}
                   style={styles.mainContainer}
                 />
               </View>
               <View style={{flex: 0.8}} testID="@AccountInfo">
-                <Text style={styles.label}>{'Account title name'}</Text>
+                <Text style={styles.labelText}>{fromAccount.bankName}</Text>
                 <Text style={[styles.labelText, {marginTop: hp('1%')}]}>
                   {`${fromAccount.accountType} ACCOUNT`}
                 </Text>
@@ -154,7 +170,7 @@ export function AccountInformationScreen({route, navigation}) {
               {fromAccount.accountIdentifications.map((item, index) => {
                 return (
                   <View key={index.toString()}>
-                    <Text style={styles.label}>
+                    <Text style={styles.labelText}>
                       {item.type}
                       <Text style={styles.labelText}>
                         {'- ' + item.identification}
@@ -263,10 +279,11 @@ export function AccountInformationScreen({route, navigation}) {
 
           {Object.keys(filterTransactions).map((item, index) => {
             return (
-              <View key={index}>
+              <View key={index} style={styles.transLayout}>
                 <Text style={styles.labelText}>{item}</Text>
                 {filterTransactions[item] && filterTransactions[item].length > 0
                   ? filterTransactions[item].map((dataItem, dataIndex) => {
+                    console.log("hvgv",dataItem)
                       return renderTransaction(dataItem, dataIndex);
                     })
                   : null}
@@ -278,9 +295,9 @@ export function AccountInformationScreen({route, navigation}) {
       <View style={styles.bottomView}>
         <TouchableOpacity
           onPress={() => {
-            navigation.navigate('Standing Orders', {
-              fromAccount: fromAccount,
-            });
+            // navigation.navigate('Standing Orders', {
+            //   fromAccount: fromAccount,
+            // });
           }}
           style={styles.row}>
           <Text style={styles.label}>{t('Finances.StandingOrders')}</Text>
@@ -297,9 +314,9 @@ export function AccountInformationScreen({route, navigation}) {
 
         <TouchableOpacity
           onPress={() => {
-            navigation.navigate('Direct Debits', {
-              fromAccount: fromAccount,
-            });
+            // navigation.navigate('Direct Debits', {
+            //   fromAccount: fromAccount,
+            // });
           }}
           style={styles.row}>
           <Text style={styles.label}>{t('Finances.DirectDebits')}</Text>
@@ -364,6 +381,7 @@ const getStyles = theme =>
       borderWidth: 1,
       borderColor: GREY_EXTRA_DARK_1,
       padding: 10,
+
     },
     labelText: {
       fontSize: FONT_SIZE_EXTRA_SMALL,
@@ -404,6 +422,16 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_EXTRA_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: GREY_MEDIUM,
+
+    },
+    labelTexts: {
+      fontSize: FONT_SIZE_EXTRA_SMALL,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: GREY_MEDIUM,
+      // whiteSpace: 'nowrap',
+      //   overflow: 'hidden',
+      //   textOverflow: 'ellipsis'
+      width:'80%'
     },
     leftButton: {
       borderBottomLeftRadius: 10,
@@ -467,7 +495,8 @@ const getStyles = theme =>
     },
     separator: {borderBottomWidth: 1, borderColor: GRAY_BLACK},
     bottomView: {
-      position: 'absolute',
+      // position: 'absolute',
+      position:'relative',
       bottom: 0,
       right: 0,
       left: 0,
@@ -490,4 +519,5 @@ const getStyles = theme =>
       width: 117,
       height: 100,
     },
+
   });

@@ -47,7 +47,7 @@ export function Signup({navigation}) {
   const [fname, setFName] = useState('');
   const [lname, setLName] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
-  const [verifyEmail, setVerifyEmail] = useState(false);
+  const [isEmailValid, setIsEmailValid] = useState(false);
   const [phoneNo, setPhoneNo] = useState('');
   const [createPassword, setCreatePassword] = useState('');
   const [confirmPass, setConfirmPass] = useState('');
@@ -147,7 +147,7 @@ export function Signup({navigation}) {
           'Choose strong password with minimum length of 8 characters containing 1 special character, 1 capital letter and a combination of alphanumeric characters.',
       });
       return false;
-    } else if (!verifyEmail) {
+    } else if (!isEmailValid) {
       Toast.show({
         type: 'customToast',
         text1: 'Enter a valid email address',
@@ -366,9 +366,11 @@ export function Signup({navigation}) {
                 onChangeText={val => {
                   setEmailAdd(val);
                   let validEmail = emailRegex.test(val);
-                  validEmail === true
-                    ? setVerifyEmail(true)
-                    : setVerifyEmail(false);
+                  if (validEmail) {
+                    setIsEmailValid(true);
+                  } else {
+                    setIsEmailValid(false);
+                  }
                 }}
                 labelText={t('Register.EmailPlaceholder')}
                 activeIcon={messageActiveIcon}

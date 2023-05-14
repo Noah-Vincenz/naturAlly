@@ -1,35 +1,35 @@
 import '@testing-library/jest-native/extend-expect';
 import 'react-native-gesture-handler/jestSetup';
-import axios from 'axios';
-import {baseurl} from '../../src/main/config/authConfig';
 import {
-  fireEvent,
   render,
-  screen,
-  toHaveProp,
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {Goals} from '../../src/main/scenes/goals/Goals/index';
 import realm from '../../src/main/database/DatabaseConfig';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
 
 const getTestData = () => {
   const mock = jest.fn();
   return ({getByText, getByTestId} = render(
-    <Provider store={store}>
-      <Goals
-        navigation={{
-          addListener: jest.fn().mockImplementation((event, callback) => {
-            callback();
-            //returning value for `navigationSubscription`
-            return {
-              remove: jest.fn(),
-            };
-          }),
-        }}
-        changesModalAlertEnabled={true}
-      />
-    </Provider>,
+    <GestureHandlerRootView style={{flex: 1}}>
+      {
+        <Provider store={store}>
+          <Goals
+            navigation={{
+              addListener: jest.fn().mockImplementation((event, callback) => {
+                callback();
+                //returning value for `navigationSubscription`
+                return {
+                  remove: jest.fn(),
+                };
+              }),
+            }}
+            changesModalAlertEnabled={true}
+          />
+        </Provider>
+      }
+    </GestureHandlerRootView>,
   ));
 };
 

@@ -41,6 +41,7 @@ import {MyAppBar} from '../../components/MyAppBar';
 import {TableWrapper, Cols, Row, Table} from 'react-native-table-component';
 import {Slider} from '@miblanchard/react-native-slider';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import {formatAmount} from 'src/util/HelperFunctions';
 
 //create your forceUpdate hook
 function useForceUpdate() {
@@ -59,6 +60,14 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
   const [questionThreePoints, setQuestionThreePoints] = useState(null);
   const [questionThreeOptionsList, setQuestionThreeOptionsList] =
     useState(questionThreeOptions);
+
+    const [datapo, setDatapo] = useState()
+
+  
+    
+console.log("postion", datapo)
+    
+
 
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [timeHorizonScore, setTimeHorizonScore] = useState(null);
@@ -331,20 +340,39 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
   const setFlatListOfQuestions = item => {
     if (item === 1) {
       return question1Array.map(subItem => (
+        
         <View key={generateKey(`mmView${item}${subItem}`)}>
           <View style={{flexDirection: 'row'}}>
             <Text style={styles.questionTextStyle}>{`${subItem}.`}</Text>
             <Text style={[styles.questionTextStyle, {flex: 1}]}>
               {t(`Profile.CompleteRisk.Question${item}${subItem}.q`)}
             </Text>
+           {/* {
+            subItem === 4? 
+            <Text style={styles.questionTextStyle}>{questionOneOptionsList[3].value} Person</Text>:
+            subItem === 5? 
+            <Text style={styles.questionTextStyle}>{questionOneOptionsList[4].value} Income</Text>:      
+             subItem === 6? 
+             <Text style={styles.questionTextStyle}>{questionOneOptionsList[5].value}€</Text>:
+             subItem === 7?
+             <Text  style={styles.questionTextStyle}>{questionOneOptionsList[6].value}€</Text>:
+             subItem === 8?
+             <Text  style={styles.questionTextStyle}>{questionOneOptionsList[7].value}€</Text>
+             
+             
+             :''
+           } */}
           </View>
 
           {subItem === 4 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
+                <Text style={styles.questionTextStyler}>
+              {questionOneOptionsList[3].value} Person</Text>
               <Slider
                 value={questionOneOptionsList[3].value}
                 onSlidingComplete={sliderPosition => {
+                  setDatapo(sliderPosition)
                   setupSliderInsertData({
                     questionId: 4,
                     item: questionOneOptionsList[3],
@@ -352,7 +380,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
                   });
                 }}
                 minimumValue={1}
-                maximumValue={3}
+                maximumValue={5}
                 step={1}
                 minimumTrackTintColor={theme.YELLOW_VENUS}
                 maximumTrackTintColor={theme.SECONDARY_BACKGROUND_COLOR}
@@ -377,9 +405,13 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
           ) : subItem === 5 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
+                <Text style={styles.questionTextStyler}>
+                {/* {questionOneOptionsList[4].value >= 4 ?'> ' : ''} */}
+                   {questionOneOptionsList[4].value} Income</Text>
               <Slider
                 value={questionOneOptionsList[4].value}
                 onSlidingComplete={sliderPosition => {
+                  setDatapo(sliderPosition)
                   setupSliderInsertData({
                     questionId: 5,
                     item: questionOneOptionsList[4],
@@ -387,7 +419,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
                   });
                 }}
                 minimumValue={1}
-                maximumValue={3}
+                maximumValue={5}
                 step={1}
                 minimumTrackTintColor={theme.YELLOW_VENUS}
                 maximumTrackTintColor={theme.SECONDARY_BACKGROUND_COLOR}
@@ -412,15 +444,23 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
           ) : subItem === 6 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
+                <Text style={styles.questionTextStyler}>
+               
+                  {questionOneOptionsList[5].value}€</Text>
               <Slider
                 value={questionOneOptionsList[5].value}
+                
                 onSlidingComplete={sliderPosition => {
+                 
+                  setDatapo(sliderPosition)
                   setupSliderInsertData({
                     questionId: 6,
                     item: questionOneOptionsList[5],
                     sliderValue: sliderPosition[0],
                   });
+                
                 }}
+  
                 minimumValue={500}
                 maximumValue={5000}
                 step={500}
@@ -447,9 +487,12 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
           ) : subItem === 7 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
+                  <Text style={styles.questionTextStyler}>
+                  {questionOneOptionsList[6].value}€</Text>
               <Slider
                 value={questionOneOptionsList[6].value}
                 onSlidingComplete={sliderPosition => {
+                  setDatapo(sliderPosition)
                   setupSliderInsertData({
                     questionId: 7,
                     item: questionOneOptionsList[6],
@@ -482,9 +525,12 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
           ) : subItem === 8 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
+                  <Text style={styles.questionTextStyler}>
+                {questionOneOptionsList[7].value}€</Text>
               <Slider
                 value={questionOneOptionsList[7].value}
                 onSlidingComplete={sliderPosition => {
+                  setDatapo(sliderPosition)
                   setupSliderInsertData({
                     questionId: 8,
                     item: questionOneOptionsList[7],
@@ -976,6 +1022,16 @@ const getStyles = theme =>
       marginVertical: hp('0.8%'),
       padding: wp('1.5%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    questionTextStyler: {
+       color: theme.PRIMARY_TEXT_COLOR,
+       fontSize: FONT_SIZE_SMALL_15,
+       marginVertical: hp('0.8%'),
+       padding: wp('1.5%'),
+       fontFamily: FONT_FAMILY_NETTO_PRO,
+        textAlign:'right'
+    
+  
     },
     buttonContainer: {
       flexDirection: 'row',

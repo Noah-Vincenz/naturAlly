@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import CountryPicker, { DARK_THEME } from 'react-native-country-picker-modal';
 import { getStyles } from './style';
+import {Icon} from "react-native-elements";
 import Inputfield from '../../components/Inputfield';
 import { getAsyncStorage, setAsyncStorage } from '../../../util/StorageHelper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -34,6 +35,11 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { emailRegex, phoneNoRegex } from '../../../util/constants';
+import { MyAppBar } from '../../../components/MyAppBar';
+import {
+    heightPercentageToDP as hp,
+    widthPercentageToDP as wp,
+  } from 'react-native-responsive-screen';
 
 export default function EditProfile({ navigation }) {
     const [email, onChangeEmail] = React.useState('Enter Email');
@@ -163,6 +169,7 @@ export default function EditProfile({ navigation }) {
 
     useEffect(() => {
         getAsyncStorage("User_data").then((user) => {
+            console.log("user---",user)
             // console.log("user()(((((((++", user);
             setUserData(user);
             setFName(user.first_name)
@@ -195,6 +202,7 @@ export default function EditProfile({ navigation }) {
                     email: emailAdd
                 }
                 const NewUserData = {
+
                     first_name: fname,
                     last_name: lname,
                     email: emailAdd,
@@ -229,41 +237,7 @@ export default function EditProfile({ navigation }) {
         });
     }
 
-    // const handleSignUp = () => {
-    //     AsyncStorage.getItem('User_data').then(User_data => {
-    //         if (User_data) {
-    //             const userData = JSON.parse(User_data);
-    //             const setData = {
-    //                 // ...userData,
-    //                 phoneNo: phoneNo,
-    //                 first_name: fname,
-    //                 last_name: lname,
-    //                 email: emailAdd
-    //             }
-
-
-    //             console.log('userData', userData);
-    //             console.log("setData API", setData)
-
-    //             setAsyncStorage('User_data', setData).then(data => {
-    //                 dispatch(updateUserDetailAction(setData));
-    //                 console.log("updated API-------", data, setData)
-
-    //                 setTimeout(() => {
-    //                     navigation.navigate('SettingScreen');
-    //                 }, 200);
-    //                 // navigation.goBack()
-
-
-    //             });
-    //         } else {
-    //             Toast.show({
-    //                 type: 'customToast',
-    //                 text1: 'No account found',
-    //             });
-    //         }
-    //     });
-    // }
+   
 
 
 
@@ -272,10 +246,17 @@ export default function EditProfile({ navigation }) {
 
     return (
         <View testID={'@EditProfileScreen'}>
+           
             <View style={styles.editprofile}>
-                <Button style={styles.editbutton} title="Go back" onPress={() => navigation.goBack()} />
-                <Text style={styles.edittext}>Edit Profile</Text>
-            </View>
+             <MyAppBar
+          imageLeftStyle={{ width: wp('12%') }}
+          titleNameStyle={styles.headerTextStyle}
+          titleName={t('SettingScreen.EditProfile')}
+          leftImage={require('../../../resources/img/ic-back.png')}
+          onLeftImagePress={() => navigation.goBack()}
+        //   rightFirstImage={require('../../resources/img/ic-chat.png')}
+        />
+        </View>
 
 
             <ScrollView>
@@ -294,15 +275,7 @@ export default function EditProfile({ navigation }) {
                 </View>
 
                 <View style={styles.formContainer}>
-                    {/* <View style={styles.inputFieldContainer}>
-                    <TextInput
-                        style={styles.input}
-                        onChangeText={onChangeEmail}
-                        value={email}
-                    />
-
-                </View> */}
-
+                    
                     <View style={styles.inputFieldContainer}>
                         <Inputfield
                             testID="@FirstName"
@@ -351,99 +324,7 @@ export default function EditProfile({ navigation }) {
                             autoCapitalize="none"
                         />
                     </View>
-                    <View style={{ flexDirection: "row", alignItems: "flex-end", marginTop: 8, }}>
-                        <CountryPicker
-                            theme={countryPickerTheme}
-                            withCallingCode={true}
-                            withCallingCodeButton={true}
-                            withFilter={true}
-                            withFlag={false}
-                            withFlagButton={false}
-                            countryCode={pickr.cca2}
-                            containerButtonStyle={[
-                                styles.countryPickerButtonStyle,
-                                // {marginBottom:-2},
-                                phoneNo || isFocused
-                                    ? styles.countrySelected
-                                    : styles.countryNotSelected,
-                            ]}
-                            translation="eng"
-                            onSelect={data => {
-                                setPickr(data);
-                            }}
-                        />
-                        <Inputfield
-                            testID="@PhoneNo"
-                            isPhoneInput={true}
-                            isValueLengthFour={newWidth}
-                            keyboardType={'numeric'}
-                            imageStyle={styles.imageStyle}
-                            // value={userData && userData.phoneNo ? userData.phoneNo : ''}
-                            value={phoneNo}
-                            onChangeText={val => {
-                                if (val) {
-                                    setPhoneNo(val);
-                                    setFormattedText(
-                                        phoneNoRegex.test('+' + pickr.callingCode[0] + val),
-                                    );
-                                } else {
-                                    setPhoneNo('');
-                                    setFormattedText(false);
-                                }
-                            }}
-                            style={[
-                                styles.inputStyle,
-                                Platform.OS === 'ios'
-                                    ? styles.phoneInputIos
-                                    : styles.phoneInputAndroid,
-                            ]}
-                            isFocused={val => {
-                                setIsFocused(val);
-                            }}
-                            labelText={t('Register.PhonePlaceholder')}
-                            activeIcon={phoneActiveIcon}
-                            inActiveIcon={require('resources/img/phone-inactive.png')}
-                            autoCapitalize="none"
-                        />
-                    </View>
-
-                    {/* <View style={styles.inputFieldContainer}>
-                        <Inputfield
-                            testID="@password"
-                            style={styles.inputStyle}
-                            // value={userData && userData.password ? userData.password : ''}
-                            value={createPassword}
-                            onChangeText={val => {
-                                setCreatePassword(val);
-                                let validPass = isValidPassword(val);
-                                if (validPass) {
-                                    setIsPasswordValid(true);
-                                } else {
-                                    setIsPasswordValid(false);
-                                }
-                            }}
-                            labelText={t('Register.CreatePasswordPlaceholder')}
-                            activeIcon={closePassword1 ? eyeInActiveIcon : eyeActiveIcon}
-                            inActiveIcon={require('resources/img/eye-open-inactive.png')}
-                            secureTextEntry={closePassword1}
-                            onIconPress={() => setClosePassword1(!closePassword1)}
-                            autoCapitalize="none"
-                        />
-                    </View>
-                    <View style={styles.inputFieldContainer}>
-                        <Inputfield
-                            style={styles.inputStyle}
-                            value={confirmPass}
-                            onChangeText={val => setConfirmPass(val)}
-                            labelText={t('Register.ConfirmPasswordPlaceholder')}
-                            activeIcon={closePassword2 ? eyeInActiveIcon : eyeActiveIcon}
-                            inActiveIcon={require('resources/img/eye-open-inactive.png')}
-                            secureTextEntry={closePassword2}
-                            onIconPress={() => setClosePassword2(!closePassword2)}
-                            autoCapitalize="none"
-                        />
-                    </View> */}
-
+                   
                 </View>
             </ScrollView>
 
@@ -484,37 +365,3 @@ export default function EditProfile({ navigation }) {
     )
 }
 
-// const styles = StyleSheet.create({
-
-//     editprofile: {
-//         flexDirection: 'row',
-//         // justifyContent:'space-between',
-
-//         marginTop: 20
-//     },
-//     editbutton: {
-
-//     },
-//     formContainer: {
-//         margin: 10
-//     },
-//     edittext: {
-//         color: "white",
-//         textAlign: 'center',
-//         alignContent: 'center',
-//         alignItems: 'center',
-//         position: 'relative',
-//         left: 90,
-//         paddingTop: 10
-
-//     },
-//     input: {
-//         color: 'grey',
-//         borderBottomColor: 'orange',
-//         borderBottomWidth: 1.5,
-//         padding: 10,
-//         fontSize: 17
-
-//     }
-
-// })

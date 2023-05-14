@@ -11,8 +11,7 @@
     "WelcomeText": {
       "Welcome": "Welcome",
       "Ally": "Ally",
-      "LongText": "to the naturAlly universe. Learn more about our future together",
-      "Here": "Here"
+      "LongText": "to the naturAlly universe. Learn more about our future together here."
     }
   },
   "Finances": {
@@ -671,14 +670,14 @@
         "IMPACT": "IMPACT"
       },
       "ESGCategories": {
-        "Wohlstand & Gesundheit": "Prosperity & Health",
-        "Umwelt & Planet": "Environment & Planet",
-        "Wasser & Meer": "Water & Sea",
-        "Ernährung & Landwirtschaft": "Food & Agriculture",
-        "Leadership & Sustainability": "Leadership & Sustainability",
-        "Innovation & Technologie": "Innovation & Technology",
-        "Energie & Wende": "Energy revolution",
-        "Rohstoffe & Resourcen": "Commodities & Resources",
+        "WohlstandGesundheit": "Prosperity & Health",
+        "UmweltPlanet": "Environment & Planet",
+        "WasserMeer": "Water & Sea",
+        "ErnährungLandwirtschaft": "Food & Agriculture",
+        "LeadershipSustainability": "Leadership & Sustainability",
+        "InnovationTechnologie": "Innovation & Technology",
+        "EnergieWende": "Energy revolution",
+        "RohstoffeResourcen": "Commodities & Resources",
         "Verantwortungsbewusstsein": "Sense of responsibility"
       }
     },
@@ -799,7 +798,7 @@
     "personalMsg": "Personal naturAlly sustainability profile",
     "loading": "Loading...",
     "reassessMsg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
-    "successSustainbilityProfile": "Congratulations! You have successfully assessed your sustainability profile:",
+    "successSustainbilityProfile": "Congratulations! You have successfully assessed your sustainability profile. You have collected 50 naturAlly points (NP)",
     "sustainabilityProfile": "Sustainability Profile",
     "outOf": "out of",
     "sheetMsg": "Great! You represent values and are committed to achieving the 17 UN Sustainable Development Goals. In particular, the BLI and BLUB sectors stand out in your ESG profile, according to your survey. You are part of a movement towards a sustainable future.",
