@@ -15,6 +15,7 @@ import {OtherStatusAssets} from '../../src/main/scenes/goals/status/OtherStatusA
 import {I18nManager, Platform} from 'react-native';
 import {getAppToken} from '../../src/main/util/appToken';
 import realm from '../../src/main/database/DatabaseConfig';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -23,9 +24,13 @@ const getTestData = () => {
     navigation: '',
   };
   return ({getByText, getByTestId} = render(
-    <Provider store={store}>
-      <OtherStatusAssets {...mockedParams} />
-    </Provider>,
+    <GestureHandlerRootView style={{flex: 1}}>
+      {
+        <Provider store={store}>
+          <OtherStatusAssets {...mockedParams} />
+        </Provider>
+      }
+    </GestureHandlerRootView>,
   ));
 };
 
