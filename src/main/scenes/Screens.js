@@ -8,7 +8,7 @@ import {
 import {getFocusedRouteNameFromRoute} from '@react-navigation/native';
 import React, {useContext} from 'react';
 import {useTranslation} from 'react-i18next';
-import {Image, StyleSheet, View, Text} from 'react-native';
+import {Image, StyleSheet, View, Text, Linking, Alert} from 'react-native';
 import {useSelector} from 'react-redux';
 import {MyContext} from '../util/Context';
 import {DocsNavStack} from './docs/navigators/DocsNavStack';
@@ -24,8 +24,8 @@ import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
 import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
 import {SettingsNavStack} from './Settings/navigators/SettingsNavStack';
 import Toast from 'react-native-toast-message';
-import {signOutManagement} from '../../main/state/auth/action-creator'
-import { removeAsyncStorage } from '../util/StorageHelper';
+import {signOutManagement} from '../../main/state/auth/action-creator';
+import {removeAsyncStorage} from '../util/StorageHelper';
 import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -34,7 +34,6 @@ const Drawer = createDrawerNavigator();
 
 // Tab navigator for all screens
 export function ScreensTabNavigator() {
-  
   return (
     <Tab.Navigator
       initialRouteName="Home1"
@@ -55,9 +54,7 @@ export function ScreensTabNavigator() {
               ? require('resources/img/finances-active.png')
               : require('resources/img/finances-inactive.png');
             return <Image source={iconName2} style={styles.tabIconImg2} />;
-          }
-
-          else if (route.name == 'RiskLoadingScreen1') {
+          } else if (route.name == 'RiskLoadingScreen1') {
             iconName = focused
               ? require('resources/img/risk-active.png')
               : require('resources/img/risk-inactive.png');
@@ -144,7 +141,6 @@ export function ScreensTabNavigator() {
       /> */}
       {/* <Tab.Screen name="Docs" component={DocsNavStack} /> */}
 
-
       {/* <Tab.Screen
         name="Docs"
         component={ImpactNavStack}
@@ -152,9 +148,7 @@ export function ScreensTabNavigator() {
           tabBarStyle: (route => isTabBarVisible(route))(route),
         })}
       /> */}
-
     </Tab.Navigator>
-
   );
 }
 
@@ -175,19 +169,18 @@ const comingSoonToast = () => {
   return Toast.show({
     type: 'customToast',
     text1: 'Coming Soon',
-  })
-}
+  });
+};
 
 export function MyDrawer({navigation}) {
   const dispatch = useDispatch();
   const {signOut} = useContext(MyContext);
 
   const userData = useSelector(state => state.authReducer);
-  console.log("user signout++++", userData)
- 
+  console.log('user signout++++', userData);
+
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
-
 
   return (
     <Drawer.Navigator
@@ -230,28 +223,61 @@ export function MyDrawer({navigation}) {
                 label={t('Drawer.Community')}
                 onPress={() => comingSoonToast()}
               />
-              <DrawerItem label={t('Drawer.Balance')} onPress={() => comingSoonToast()}/>
-              <DrawerItem label={t('Drawer.Events')} onPress={() => comingSoonToast()}/>
-              <DrawerItem label={t('Drawer.InviteFriends')} onPress={() => comingSoonToast()}/>
-              <DrawerItem label="FAQ" onPress={() => comingSoonToast()}/>
-              <DrawerItem label={t('Drawer.Imprint')} onPress={() => comingSoonToast()}/>
-              <DrawerItem label={t('Drawer.Logout')} onPress={async() => {
-                await AsyncStorage.removeItem("token").then((response) => {
-                })
-                 await AsyncStorage.removeItem("user_data")
-                await AsyncStorage.removeItem('riskProfilingScore')
-                await AsyncStorage.removeItem('esgScore')
-                await AsyncStorage.removeItem('portfolioList')
-                await AsyncStorage.removeItem('checkForAllAnswersGiven')
-                await AsyncStorage.removeItem('esgProfile')
-                await AsyncStorage.removeItem('srriProfile')   
-                signOut()
-              }} />
+              <DrawerItem
+                label={t('Drawer.Balance')}
+                onPress={() => comingSoonToast()}
+              />
+              <DrawerItem
+                label={t('Drawer.Events')}
+                onPress={() => comingSoonToast()}
+              />
+              <DrawerItem
+                label={t('Drawer.InviteFriends')}
+                onPress={() => comingSoonToast()}
+              />
+              <DrawerItem
+                label="FAQ"
+                onPress={async () => {
+                  const url = 'https://naturally.finance/en/faq/';
+                  const supported = await Linking.canOpenURL(url); // To check if URL is supported or not.
+                  if (supported) {
+                    await Linking.openURL(url); // It will open the URL on browser.
+                  } else {
+                    return comingSoonToast();
+                  }
+                }}
+              />
+              <DrawerItem
+                label={t('Drawer.Imprint')}
+                onPress={async () => {
+                  const url = 'https://naturally.finance/en/impressum/';
+                  const supported = await Linking.canOpenURL(url); // To check if URL is supported or not.
+                  if (supported) {
+                    await Linking.openURL(url); // It will open the URL on browser.
+                  } else {
+                    return comingSoonToast();
+                  }
+                }}
+              />
+              <DrawerItem
+                label={t('Drawer.Logout')}
+                onPress={async () => {
+                  await AsyncStorage.removeItem('token').then(response => {});
+                  await AsyncStorage.removeItem('user_data');
+                  await AsyncStorage.removeItem('riskProfilingScore');
+                  await AsyncStorage.removeItem('esgScore');
+                  await AsyncStorage.removeItem('portfolioList');
+                  await AsyncStorage.removeItem('checkForAllAnswersGiven');
+                  await AsyncStorage.removeItem('esgProfile');
+                  await AsyncStorage.removeItem('srriProfile');
+                  signOut();
+                }}
+              />
             </DrawerContentScrollView>
             <View style={styles.textLayout}>
-               <Text style={{color: theme.PRIMARY_TEXT_COLOR}}>
-                 watch. decide. change.
-               </Text>
+              <Text style={{color: theme.PRIMARY_TEXT_COLOR}}>
+                watch. decide. change.
+              </Text>
             </View>
           </>
         );
@@ -290,8 +316,6 @@ export function MyDrawer({navigation}) {
         name="ImpactProfileScreen1"
         component={ImpactProfileScreen}
       />
-      {/* <Drawer.Screen name="Preferences" component={PreferenceNavStack} /> */}
-     
     </Drawer.Navigator>
   );
 }
@@ -300,8 +324,7 @@ const styles = StyleSheet.create({
   logoView: {
     height: '16%',
     marginVertical: '3%',
-    marginTop:40
-
+    marginTop: 40,
   },
   logoImg: {
     flex: 1,
@@ -327,11 +350,9 @@ const styles = StyleSheet.create({
     height: 48,
     width: 48,
   },
-  textLayout:{
-    textAlign:'center',
-    alignItems:'center',
-    marginTop:10
-  }
-
-
+  textLayout: {
+    textAlign: 'center',
+    alignItems: 'center',
+    marginTop: 10,
+  },
 });
