@@ -52,7 +52,7 @@
     "react-native-dynamic-search-bar": "^2.0.2",
     "react-native-element-dropdown": "^2.9.0",
     "react-native-elements": "latest",
-    "react-native-gesture-handler": "^2.4.2",
+    "react-native-gesture-handler": "latest",
     "react-native-global-props": "latest",
     "react-native-linear-gradient": "^2.5.6",
     "react-native-modalbox": "^2.0.2",

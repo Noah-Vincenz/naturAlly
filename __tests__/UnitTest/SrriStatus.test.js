@@ -1,18 +1,11 @@
 import '@testing-library/jest-native/extend-expect';
 import 'react-native-gesture-handler/jestSetup';
-import axios from 'axios';
-import {baseurl} from '../../src/main/config/authConfig';
-import {
-  fireEvent,
-  render,
-  screen,
-  toHaveProp,
-  waitFor,
-} from '@testing-library/react-native';
+import {render, waitFor} from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {SrriStatus} from '../../src/main/scenes/goals/status/SrriStatus/index';
 import realm from '../../src/main/database/DatabaseConfig';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
 
 const getTestData = () => {
   const mock = jest.fn();
@@ -21,9 +14,13 @@ const getTestData = () => {
     navigation: '',
   };
   return ({getByText, getByTestId} = render(
-    <Provider store={store}>
-      <SrriStatus {...mockedParams} />
-    </Provider>,
+    <GestureHandlerRootView style={{flex: 1}}>
+      {
+        <Provider store={store}>
+          <SrriStatus {...mockedParams} />
+        </Provider>
+      }
+    </GestureHandlerRootView>,
   ));
 };
 
