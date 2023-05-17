@@ -1,108 +1,64 @@
-import React, {useState, useRef, useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
-  SafeAreaView,
   Text,
   TouchableOpacity,
   View,
   Image,
   ImageBackground,
-  ScrollView,
 } from 'react-native';
+import OTPInputView from '@twotalltotems/react-native-otp-input';
 
-import OTPInputView from '@twotalltotems/react-native-otp-input'
-
-import { FONT_FAMILY_NETTO_PRO } from 'resources/styles/fontfamily';
 import Toast from 'react-native-toast-message';
 import {useTranslation} from 'react-i18next';
 import {useSelector, useDispatch} from 'react-redux';
 import {getStyles} from './style';
-import {
-  widthPercentageToDP as wp,
-  heightPercentageToDP as hp,
-} from 'react-native-responsive-screen';
-import {BLACK} from 'resources/styles/colours';
-import {FONT_SIZE_STANDARD_LARGE} from 'resources/styles/typography';
 import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
 import {
   resendOTP,
   restoreUsertoken,
   verifyOTP,
-} from "../../state/auth/action-creator";
+} from '../../state/auth/action-creator';
 
 export function VerificationCode({navigation, route}) {
-  const [otpcode, setOtpCode] = useState(route?.params?.otp);
   const [forgotPass, setForgotPass] = useState(false);
   const [code, setCode] = useState('');
   const [resendCode, setResendCode] = useState('');
   const theme = useSelector(state => state.ThemeReducer.theme);
-  const { t } = useTranslation();
-  const [clickevnt, setclickevent] = useState(false);
+  const {t} = useTranslation();
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const states = useSelector(state => state.authReducer);
   const styles = getStyles(theme, themeColor);
   const dispatch = useDispatch();
 
-  const handleSubmit = (handlecode) => {
-    // const otpData = {
-    //   email: route.params.toEmail,
-    //   otpCode: clickevnt ? Number(handlecode) : Number(code),
-    // };
-    // console.log("jhbdccb", {
-    //   email: route.params.toEmail,
-    //   otpCode: clickevnt ? Number(handlecode) : Number(code),
-    // });
-    // console.log("good to go otp")
-    // dispatch(
-    //   verifyOTP(otpData, result => {
-    //     if (result && result.token) {
-    //       Toast.show({
-    //         type: 'customToast',
-    //         text1: 'Otp verified successfully',
-    //       });
-    //       setAsyncStorage('token', `Bearer ${result.token}`);
-    //       // navigation.navigate('Color Selection');
-    //       bootstrapAsync();
-    //     } else {
-    //       Toast.show({
-    //         type: 'customToast',
-    //         text1: 'Invalid Otp',
-    //       });
-    //     }
-    //   }),
-    // );
-  };
-
-
-  const handleOTP = (code) => {
+  const handleSubmit = handleCode => {
+    console.debug('handling OTP code');
     const otpData = {
       email: route.params.toEmail,
-      otpCode:
-        Number(code),
+      otpCode: Number(handleCode),
     };
-    console.log("otp data", otpData)
+    console.debug('handleSubmit otp data', otpData);
     dispatch(
       verifyOTP(otpData, result => {
-       console.log("token+ OTP", result.token)
-        if (!result.token) {
-
+        if (result && result.token) {
+          console.debug('verifyOTP succeeded', result.token);
           Toast.show({
-            type: "customToast",
-            text1: "Invalid OTP. Please try again",
+            type: 'customToast',
+            text1: 'Otp verified successfully',
           });
-
-        }
-         else {
-          setAsyncStorage("token", `Bearer ${result.token}`);
-
+          setAsyncStorage('token', `Bearer ${result.token}`);
+          // navigation.navigate('Color Selection');
           bootstrapAsync();
+        } else {
+          console.debug('verifyOTP failed', result);
+          setCode(''); // remove entered code
           Toast.show({
-            type: "customToast",
-            text1: " OTP Verified successfully",
+            type: 'customToast',
+            text1: 'Invalid OTP. Please try again',
           });
         }
-      })
+      }),
     );
-  }
+  };
 
   useEffect(() => {
     if (route?.params?.forgotPass === true) {
@@ -115,33 +71,33 @@ export function VerificationCode({navigation, route}) {
       email: route.params.toEmail,
     };
     dispatch(
-      resendOTP(otpData, (result) => {
+      resendOTP(otpData, result => {
         if (result && result.message) {
           Toast.show({
-            type: "customToast",
+            type: 'customToast',
             text1: result.message.toString(),
           });
         }
-      })
+      }),
     );
   };
 
-
   const bootstrapAsync = async () => {
     if (forgotPass) {
-      navigation.navigate("New Password");
+      console.debug('navigating to "New Password" screen');
+      navigation.navigate('New Password', {
+        toEmail: route.params.toEmail,
+      });
     } else {
-      getAsyncStorage("User_data").then((userTokenFromStorage) => {
+      getAsyncStorage('User_data').then(userTokenFromStorage => {
         if (userTokenFromStorage != null) {
           const setData = {
             ...userTokenFromStorage,
             loggedIn: true,
           };
           dispatch(restoreUsertoken(setData));
-          console.log("bootstrapAsync++++");
-          setAsyncStorage("User_data", setData).then((_) => {
-            console.log("user OTP",setData)
-            navigation.navigate("Face Id");
+          setAsyncStorage('User_data', setData).then(_ => {
+            navigation.navigate('Face Id');
           });
         }
       });
@@ -151,123 +107,93 @@ export function VerificationCode({navigation, route}) {
     <View style={styles.safeArea} testID="@VerificationCodeScreen">
       <ImageBackground
         testID="@ImgBG"
-        source={require("resources/img/login-background.png")}
+        source={require('resources/img/login-background.png')}
         resizeMode="cover"
-        style={{ flex: 1 }}>
+        style={{flex: 1}}>
         <View>
           <View style={styles.LogoImageContainer}>
-            {theme.mode === "Dark" ? (
+            {theme.mode === 'Dark' ? (
               <Image
-                source={require("resources/img/naturAlly-logo-dark.png")}
+                source={require('resources/img/naturAlly-logo-dark.png')}
                 style={styles.imageLogo}
               />
             ) : (
               <Image
-                source={require("resources/img/naturAlly-logo-light.png")}
+                source={require('resources/img/naturAlly-logo-light.png')}
                 style={styles.imageLogo}
               />
             )}
           </View>
           <Text style={styles.HeadingText}>
-            {t("VerificationCode.HeadingText")}
+            {t('VerificationCode.HeadingText')}
           </Text>
           <View style={styles.paragraphContainer}>
             <Text style={styles.paragraphText}>
-              {t("VerificationCode.ParagraphText")}
+              {t('VerificationCode.ParagraphText')}
             </Text>
           </View>
-          <View style={styles.otpinputcontainer}   testID="@OTPInput">
-            {/* <OtpInputs
-              testID="@OTPInput"
-
-              // handleChange={code}
-              numberOfInputs={4}
-              inputContainerStyles={{}}
-              inputStyles={styles.otpInput}
-              style={styles.otpStyle}
-              keyboardType={'phone-pad'}
-              // onSubmitEditing={() => {
-              //   console.log('code');
-              // }}
-              handleChange={code => {
-                if (code.length === 4) {
-                  // setCode(code);
-                  setclickevent(true)
-                  handleSubmit(code)
-                } else {
-                  setCode(code);
-                }
-              }}
-
-            /> */}
+          <View style={styles.otpinputcontainer} testID="@OTPInput">
             <OTPInputView
-              // testID="@OTPInput"
-
               style={styles.otpStyle}
-              // code={code}
+              code={code}
               autoFocusOnLoad
-              onCodeChanged={code}
+              onCodeChanged={codeChanged => {
+                setCode(codeChanged);
+              }}
               codeInputFieldStyle={styles.underlineStyleBase}
               codeInputHighlightStyle={styles.underlineStyleHighLighted}
               editable={true}
               keyboardType={'number-pad'}
               pinCount={4}
-              onCodeFilled={(code => {
-
-                if (code.length === 4) {
-                  //setCode(code);
-
-                  handleOTP(code)
-                  console.log("otp is this ", code)
+              onCodeFilled={codeFilled => {
+                if (codeFilled.length === 4) {
+                  handleSubmit(codeFilled);
                 } else {
                   Toast.show({
-                    type: "customToast",
-                    text1: "Invalid Otp",
+                    type: 'customToast',
+                    text1: 'Invalid Otp',
                   });
                 }
-              })}
-
+              }}
             />
           </View>
           <TouchableOpacity
             style={styles.bottomLinkContainer}
-            onPress={handleLinkPress}
-          >
+            onPress={handleLinkPress}>
             <Text style={styles.bottomLinkText}>
-              {t("VerificationCode.BottomLink")}{" "}
+              {t('VerificationCode.BottomLink')}{' '}
               <Text
                 style={{
                   color: themeColor,
-                }}
-              >
-                {t("VerificationCode.BottomActiveLink")}
+                }}>
+                {t('VerificationCode.BottomActiveLink')}
               </Text>
             </Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.iconBtn} onPress={handleSubmit}>
             {themeColor === theme.GREEN_MERCURY ? (
               <Image
-                source={require("resources/img/next-btn-green-icon.png")}
+                source={require('resources/img/next-btn-green-icon.png')}
                 style={styles.imageIcon}
               />
             ) : themeColor === theme.YELLOW_VENUS ? (
               <Image
-                source={require("resources/img/next-btn-yellow-icon.png")}
+                source={require('resources/img/next-btn-yellow-icon.png')}
                 style={styles.imageIcon}
               />
             ) : themeColor === theme.BLUE_EARTH ? (
               <Image
-                source={require("resources/img/next-btn-blue-icon.png")}
+                source={require('resources/img/next-btn-blue-icon.png')}
                 style={styles.imageIcon}
               />
             ) : themeColor === theme.RED_MARS ? (
               <Image
-                source={require("resources/img/next-btn-pink-icon.png")}
+                source={require('resources/img/next-btn-pink-icon.png')}
                 style={styles.imageIcon}
               />
             ) : (
               <Image
-                source={require("resources/img/next-btn-icon.png")}
+                source={require('resources/img/next-btn-icon.png')}
                 style={styles.imageIcon}
               />
             )}

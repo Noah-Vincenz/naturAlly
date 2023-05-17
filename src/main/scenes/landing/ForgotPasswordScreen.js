@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   StyleSheet,
   Text,
@@ -11,7 +11,6 @@ import {
   FONT_SIZE_SMALL,
   FONT_SIZE_STANDARD_LARGE,
 } from '../../resources/styles/typography';
-import { BLACK } from '../../resources/styles/typography';
 import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
 import {
@@ -34,7 +33,7 @@ export function ForgotPasswordScreen({ navigation }) {
 
   const validateMail = mail => {
     let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;
-    if (mail == '') {
+    if (mail === '') {
       Toast.show({
         type: 'customToast',
         text1: "Email can't be empty",
@@ -59,7 +58,7 @@ export function ForgotPasswordScreen({ navigation }) {
     };
     dispatch(
       forgotPassword(params, result => {
-        if (result) {
+        if (result && result.data) {
           setTimeout(() => {
             Toast.show({
               type: 'customToast',
@@ -75,7 +74,7 @@ export function ForgotPasswordScreen({ navigation }) {
         } else {
           Toast.show({
             type: 'customToast',
-            text1: 'Something went wrong',
+            text1: result.message ? result.message : 'Something went wrong',
           });
         }
       }),
@@ -85,12 +84,12 @@ export function ForgotPasswordScreen({ navigation }) {
     themeColor === theme.PRIMARY_GREEN
       ? require('resources/img/message-active-green.png')
       : themeColor === theme.PRIMARY_YELLOW
-        ? require('resources/img/message-active-yellow.png')
-        : themeColor === theme.PRIMARY_BLUE
-          ? require('resources/img/message-active-blue.png')
-          : themeColor === theme.PRIMARY_RED
-            ? require('resources/img/message-active-pink.png')
-            : require('resources/img/message-active.png');
+      ? require('resources/img/message-active-yellow.png')
+      : themeColor === theme.PRIMARY_BLUE
+      ? require('resources/img/message-active-blue.png')
+      : themeColor === theme.PRIMARY_RED
+      ? require('resources/img/message-active-pink.png')
+      : require('resources/img/message-active.png');
 
   return (
     <View style={styles.container} testID="@ForgotPasswordScreen">

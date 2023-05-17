@@ -90,24 +90,24 @@ export function ProfileScreen({navigation}) {
   ]);
 
 
-  
+
 
   useEffect(() => {
-    getAsyncStorage("User_data").then((user) => {
-      setUserData(user);
-      setDate(moment(user.dateOfBirth).format("YYYY-MM-DD"))
-      
-      if (user && user.isBiometrySet && user.isBiometrySet === "Yes") {
-        setFaceIdEnabled(true);
-      }
-    });
-    getAsyncStorage("themeMode").then((theme) => {
-      if (theme == "Light") {
-        setThemeEnabled(false);
-      } else {
-        setThemeEnabled(true);
-      }
-    });
+    // getAsyncStorage("User_data").then((user) => {
+    //   setUserData(user);
+    //   setDate(moment(user.dateOfBirth).format("YYYY-MM-DD"))
+    //
+    //   if (user && user.isBiometrySet && user.isBiometrySet === "Yes") {
+    //     setFaceIdEnabled(true);
+    //   }
+    // });
+    // getAsyncStorage("themeMode").then((theme) => {
+    //   if (theme == "Light") {
+    //     setThemeEnabled(false);
+    //   } else {
+    //     setThemeEnabled(true);
+    //   }
+    // });
   },[]);
 
 
@@ -117,9 +117,9 @@ export function ProfileScreen({navigation}) {
                 if (riskScore === null || riskScore === '') {
                   setRiskProfileScore('-');
                 } else {
-          
+
                   setRiskProfileScore(`${riskScore}`);
-          
+
                 }
               })
   };
@@ -140,7 +140,7 @@ export function ProfileScreen({navigation}) {
       fetchDatarisk();
       fetchDataimpact();
     });
-  
+
     return unsubscribe;
   }, [navigation]);
 
@@ -366,7 +366,7 @@ export function ProfileScreen({navigation}) {
                       {t('Profile.dateOfBirth')}
                     </Text>
                     <Text style={styles.orangeTextStyle}>{date?date:'1964-04-24'}</Text>
-                  
+
                     {/* <Text style={[styles.orangeTextStyle]}>{`${userData && userData.dateOfBirth ? userData.dateOfBirth : ''
             }`}</Text> */}
                   </View>
@@ -667,7 +667,7 @@ const getStyles = theme =>
       alignItems: 'center',
       overflow: 'hidden',
       marginVertical: hp('1%'),
-      
+
     },
     investmentButtonViewStyle: {
       width: wp('93%'),
@@ -712,7 +712,7 @@ const getStyles = theme =>
     flatListContainer: {
       width: wp('25%'),
       marginHorizontal: wp('1.5%'),
-      
+
     },
     flatListSubContainer: {
       flexDirection: 'row',
