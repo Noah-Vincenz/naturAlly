@@ -177,7 +177,7 @@ export function MyDrawer({navigation}) {
   const {signOut} = useContext(MyContext);
 
   const userData = useSelector(state => state.authReducer);
-  console.log('user signout++++', userData);
+  console.debug('user data++++', userData);
 
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -270,6 +270,7 @@ export function MyDrawer({navigation}) {
                   await AsyncStorage.removeItem('checkForAllAnswersGiven');
                   await AsyncStorage.removeItem('esgProfile');
                   await AsyncStorage.removeItem('srriProfile');
+                  console.debug('ASYNC STORAGE ALL RESET');
                   signOut();
                 }}
               />

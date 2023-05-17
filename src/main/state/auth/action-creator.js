@@ -110,11 +110,14 @@ export const forgotPassword = (params, callback) => {
         dispatch({type: FORGOT_PW_SUCCESS, payload: result});
       },
       error: error => {
+        if (callback) {
+          callback(error);
+        }
         dispatch({
           type: FORGOT_PW_FAILURE,
           payload: error.data
             ? {message: error.data.message, status: error.status}
-            : {message: 'cannot_FORGOT'},
+            : {message: 'Forgot Password Failed'},
         });
       },
       showLoading: true,
@@ -159,6 +162,9 @@ export const verifyOTP = (params, callback) => {
         dispatch({type: OTP_VERIFY_SUCCESS, payload: result});
       },
       error: error => {
+        if (callback) {
+          callback(error);
+        }
         dispatch({
           type: OTP_VERIFY_FAILURE,
           payload: error.data
