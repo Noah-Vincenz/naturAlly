@@ -10,7 +10,7 @@ import {
 const { POST, GET, PATCH, DELETE } = axios;
 
 const getUserDetails = (params, options: OptionsModel) => {
-  POST('getUserDetails', params, options);
+  GET('userDetails', params, options);
 };
 
 const updateUserDetails = (params: UserUpdateModel, options: OptionsModel) => {
