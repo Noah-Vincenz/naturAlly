@@ -7,7 +7,7 @@ import {
   View,
   Modal,
   StyleSheet,
-  TouchableOpacity,
+  TouchableOpacity, Platform,
 } from 'react-native';
 import {MyContext} from './src/main/util/Context';
 import {
@@ -36,6 +36,7 @@ import {AppState, BackHandler} from 'react-native';
 import {getBiometrictype} from './src/main/state/auth/action-creator';
 import {FONT_FAMILY_NETTO_PRO} from './src/main/resources/styles/fontfamily';
 import {FONT_SIZE_EXTRA_SMALL} from './src/main/resources/styles/typography';
+import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
 
 const Stack = createStackNavigator();
 const moment = require('moment');
@@ -58,15 +59,12 @@ export default App = ({navigation}) => {
   const androidBiometric = async () => {
     //android
     const {available, biometryType} = await rnBiometrics.isSensorAvailable();
-    rnBiometrics.createKeys().then(resultObject => {
-      const {publicKey} = resultObject;
-    });
     if (
       (available && biometryType === BiometryTypes.TouchID) ||
       (available && biometryType === BiometryTypes.FaceID)
-    ) {
+    ) { // iOS
       return;
-    } else if (available && biometryType === BiometryTypes.Biometrics) {
+    } else if (available && biometryType === BiometryTypes.Biometrics) { // Android
       rnBiometrics
         .simplePrompt({
           promptMessage:
@@ -76,9 +74,7 @@ export default App = ({navigation}) => {
         .then(success => {
           console.log('success++++', success);
           if (success.success === true) {
-            getAsyncStorage('userInfo').then(userInfo => {
-              const loginData = userInfo;
-
+            getAsyncStorage('userInfo').then(loginData => {
               dispatch(
                 login(loginData, result => {
                   if (result && result.token) {
@@ -126,7 +122,10 @@ export default App = ({navigation}) => {
     //ios
     TouchID.isSupported(optionalConfigObject)
       .then(biometryType => {
-        if (biometryType === 'FaceID' || biometryType === 'TouchID') {
+        if (biometryType === BiometryTypes.Biometrics) { // Android
+          return;
+        }
+        if (biometryType === 'FaceID' || biometryType === 'TouchID') { // iOS
           rnBiometrics
             .simplePrompt({
               promptMessage:
@@ -219,7 +218,7 @@ export default App = ({navigation}) => {
           consumerKey,
           dispatch,
         ).then(newUserAccessToken => {
-          if (newUserAccessToken == null || newUserAccessToken == undefined) {
+          if (newUserAccessToken == null) {
             dispatch({type: 'NOT_LOADING'});
             Alert.alert(
               'Authentication Error',
@@ -243,8 +242,7 @@ export default App = ({navigation}) => {
           dispatch,
         ).then(existingUserAccessToken => {
           if (
-            existingUserAccessToken == null ||
-            existingUserAccessToken == undefined
+            existingUserAccessToken == null
           ) {
             // user does not yet exist
             getAsyncStorage('managementToken').then(
@@ -284,14 +282,11 @@ export default App = ({navigation}) => {
         });
 
         getAsyncStorage('User_data').then(userTokenFromStorage => {
-          if (
-            userTokenFromStorage != null &&
-            userTokenFromStorage != undefined
-          ) {
+          if (userTokenFromStorage != null) {
             userTokenFromStorage.loggedIn = false;
-            setAsyncStorage('User_data', userTokenFromStorage).then(data => {
-              dispatch(signOutUser());
-            });
+            setAsyncStorage('User_data', userTokenFromStorage);
+            console.debug('dispatching signOutUser()');
+            dispatch(signOutUser());
           }
         });
       },

@@ -25,7 +25,7 @@ import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
 import {SettingsNavStack} from './Settings/navigators/SettingsNavStack';
 import Toast from 'react-native-toast-message';
 import {signOutManagement} from '../../main/state/auth/action-creator';
-import {removeAsyncStorage} from '../util/StorageHelper';
+import {getAsyncStorage, removeAsyncStorage} from '../util/StorageHelper';
 import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -45,24 +45,24 @@ export function ScreensTabNavigator() {
         tabBarIcon: ({focused, color, size}) => {
           let iconName;
           let iconName2;
-          if (route.name == 'Home1') {
+          if (route.name === 'Home1') {
             iconName = focused
               ? require('resources/img/home-active.png')
               : require('resources/img/home-inactive.png');
-          } else if (route.name == 'Finance') {
+          } else if (route.name === 'Finance') {
             iconName2 = focused
               ? require('resources/img/finances-active.png')
               : require('resources/img/finances-inactive.png');
             return <Image source={iconName2} style={styles.tabIconImg2} />;
-          } else if (route.name == 'RiskLoadingScreen1') {
+          } else if (route.name === 'RiskLoadingScreen1') {
             iconName = focused
               ? require('resources/img/risk-active.png')
               : require('resources/img/risk-inactive.png');
-          } else if (route.name == 'Goal') {
+          } else if (route.name === 'Goal') {
             iconName = focused
               ? require('resources/img/goals-active.png')
               : require('resources/img/goals-inactive.png');
-          } else if (route.name == 'ImpactScreen') {
+          } else if (route.name === 'ImpactScreen') {
             iconName = focused
               ? require('resources/img/impact-active.png')
               : require('resources/img/impact-inactive.png');
@@ -262,8 +262,10 @@ export function MyDrawer({navigation}) {
               <DrawerItem
                 label={t('Drawer.Logout')}
                 onPress={async () => {
-                  await AsyncStorage.removeItem('token').then(response => {});
+                  console.debug('RESETTING ALL ASYNC STORAGE');
+                  await AsyncStorage.removeItem('token');
                   await AsyncStorage.removeItem('user_data');
+                  await AsyncStorage.removeItem('userInfo');
                   await AsyncStorage.removeItem('riskProfilingScore');
                   await AsyncStorage.removeItem('esgScore');
                   await AsyncStorage.removeItem('portfolioList');
