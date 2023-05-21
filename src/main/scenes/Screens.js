@@ -177,7 +177,7 @@ export function MyDrawer({navigation}) {
   const {signOut} = useContext(MyContext);
 
   const userData = useSelector(state => state.authReducer);
-  console.debug('user data++++', userData);
+  // console.debug('user data++++', userData);
 
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -265,6 +265,7 @@ export function MyDrawer({navigation}) {
                   console.debug('RESETTING ALL ASYNC STORAGE');
                   await AsyncStorage.removeItem('token');
                   await AsyncStorage.removeItem('user_data');
+                  await AsyncStorage.removeItem('User_data');
                   await AsyncStorage.removeItem('userInfo');
                   await AsyncStorage.removeItem('riskProfilingScore');
                   await AsyncStorage.removeItem('esgScore');
@@ -272,6 +273,9 @@ export function MyDrawer({navigation}) {
                   await AsyncStorage.removeItem('checkForAllAnswersGiven');
                   await AsyncStorage.removeItem('esgProfile');
                   await AsyncStorage.removeItem('srriProfile');
+                  await AsyncStorage.removeItem('srriRecommendations');
+                  await AsyncStorage.removeItem('pensionRecommendations');
+                  await AsyncStorage.removeItem('propertyRecommendations');
                   console.debug('ASYNC STORAGE ALL RESET');
                   signOut();
                 }}
