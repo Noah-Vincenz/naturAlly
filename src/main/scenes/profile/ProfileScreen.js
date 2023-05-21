@@ -1,9 +1,7 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, {useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {
   ActivityIndicator,
-  Dimensions,
   FlatList,
   Image,
   SafeAreaView,
@@ -18,42 +16,19 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {MyAppBar} from '../../components/MyAppBar';
-import {
-  BALTIC_SEA,
-  EBONY,
-  DARK_BACKGROUND,
-} from '../../resources/styles/colours';
+import {BALTIC_SEA, EBONY} from '../../resources/styles/colours';
 import {
   FONT_SIZE_SMALL,
   FONT_SIZE_SMALL_12,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import {getAsyncStorage} from '../../util/StorageHelper';
-import {getSymbolUrl} from './util/CalculationUtil';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
-import moment from "moment";
+import {getUserDetailAction} from '../../state/home/action-creator';
+import moment from 'moment';
 
 export function ProfileScreen({navigation}) {
-  // const { investorProfile } = route.params;
-  const [investorProfile, setInvestorProfile] = useState(null);
-  const [srriProfile, setSrriProfile] = useState(null);
-  const [esgProfile, setEsgProfile] = useState(null);
-  const [riskOneColourTone, setRiskOneColourTone] = useState(1);
-  const [riskTwoColourTone, setRiskTwoColourTone] = useState(1);
-  const [riskThreeColourTone, setRiskThreeColourTone] = useState(1);
-  const [riskFourColourTone, setRiskFourColourTone] = useState(1);
-  const [riskFiveColourTone, setRiskFiveColourTone] = useState(1);
-  const [srriZeroColourTone, setSrriZeroColourTone] = useState(1);
-  const [srriOneColourTone, setSrriOneColourTone] = useState(1);
-  const [srriTwoColourTone, setSrriTwoColourTone] = useState(1);
-  const [srriThreeColourTone, setSrriThreeColourTone] = useState(1);
-  const [srriFourColourTone, setSrriFourColourTone] = useState(1);
-  const [srriFiveColourTone, setSrriFiveColourTone] = useState(1);
-  const [srriSixColourTone, setSrriSixColourTone] = useState(1);
-  const [symbol, setSymbol] = useState(null);
-  const [portfolioList, setPortfolioList] = useState([]);
   const [riskProfileScore, setRiskProfileScore] = useState('-');
   const [esgProfileScore, setEsgProfileScore] = useState('-');
   const [isLoading, setLoading] = useState(false);
@@ -61,7 +36,8 @@ export function ProfileScreen({navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const [userData, setUserData] = useState();
-  const [date, setDate] = useState()
+  const [dateOfBirth, setDateOfBirth] = useState();
+  const dispatch = useDispatch();
   const [friendsList, setFriendsList] = useState([
     {
       id: 1,
@@ -89,174 +65,42 @@ export function ProfileScreen({navigation}) {
     },
   ]);
 
-
-
-
   useEffect(() => {
-    // getAsyncStorage("User_data").then((user) => {
-    //   setUserData(user);
-    //   setDate(moment(user.dateOfBirth).format("YYYY-MM-DD"))
-    //
-    //   if (user && user.isBiometrySet && user.isBiometrySet === "Yes") {
-    //     setFaceIdEnabled(true);
-    //   }
-    // });
-    // getAsyncStorage("themeMode").then((theme) => {
-    //   if (theme == "Light") {
-    //     setThemeEnabled(false);
-    //   } else {
-    //     setThemeEnabled(true);
-    //   }
-    // });
-  },[]);
-
-
-  const fetchDatarisk = async () => {
-      await getAsyncStorage('srrProfile').then(riskScore => {
-                console.log("scroessss",riskScore )
-                if (riskScore === null || riskScore === '') {
-                  setRiskProfileScore('-');
-                } else {
-
-                  setRiskProfileScore(`${riskScore}`);
-
-                }
-              })
-  };
-
-  const fetchDataimpact = async () => {
-    await getAsyncStorage('ESGRate').then(esgProfileScore => {
-          console.log("esgScore1-", esgProfileScore)
-          if (esgProfileScore === null || esgProfileScore === '') {
-            setEsgProfileScore('-')
+    // to run whenever screen is loading
+    return navigation.addListener('focus', () => {
+      dispatch(
+        getUserDetailAction({}, userDataFromDb => {
+          if (userDataFromDb && userDataFromDb.data) {
+            console.debug(
+              'Successfully got user data from DB',
+              userDataFromDb.data,
+            );
+            setUserData(userDataFromDb.data);
+            setDateOfBirth(
+              moment(userDataFromDb.data.dateOfBirth).format('YYYY-MM-DD'),
+            );
+            setRiskProfileScore(
+              `${
+                userDataFromDb.data.venusSection.riskProfileScore
+                  ? userDataFromDb.data.venusSection.riskProfileScore
+                  : '-'
+              }`,
+            );
+            setEsgProfileScore(
+              `${
+                userDataFromDb.data.earthSection.sustainabilityProfileScore
+                  ? userDataFromDb.data.earthSection.sustainabilityProfileScore
+                  : '-'
+              }`,
+            );
           } else {
-            setEsgProfileScore(`${esgProfileScore}`)
+            console.debug('Failed to get user data from DB');
           }
-        });
-};
-
-  useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
-      fetchDatarisk();
-      fetchDataimpact();
+        }),
+      );
     });
+  }, [dispatch, navigation]);
 
-    return unsubscribe;
-  }, [navigation]);
-
-  useEffect(() => {
-    getAsyncStorage('investorProfile').then(investorProfileFromStorage => {
-      setInvestorProfile(investorProfileFromStorage);
-      setInvestorProfile(investorProfileFromStorage);
-      if (investorProfileFromStorage === 1) {
-        setRiskOneColourTone(1);
-        setRiskTwoColourTone(2);
-        setRiskThreeColourTone(3);
-        setRiskFourColourTone(3);
-        setRiskFiveColourTone(3);
-      } else if (investorProfileFromStorage === 2) {
-        setRiskOneColourTone(2);
-        setRiskTwoColourTone(1);
-        setRiskThreeColourTone(2);
-        setRiskFourColourTone(3);
-        setRiskFiveColourTone(3);
-      } else if (investorProfileFromStorage === 3) {
-        setRiskOneColourTone(3);
-        setRiskTwoColourTone(2);
-        setRiskThreeColourTone(1);
-        setRiskFourColourTone(2);
-        setRiskFiveColourTone(3);
-      } else if (investorProfileFromStorage === 4) {
-        setRiskOneColourTone(3);
-        setRiskTwoColourTone(3);
-        setRiskThreeColourTone(2);
-        setRiskFourColourTone(1);
-        setRiskFiveColourTone(2);
-      } else if (investorProfileFromStorage != null) {
-        setRiskOneColourTone(3);
-        setRiskTwoColourTone(3);
-        setRiskThreeColourTone(3);
-        setRiskFourColourTone(2);
-        setRiskFiveColourTone(1);
-      }
-      getAsyncStorage('srriProfile').then(srriProfileFromStorage => {
-        setSrriProfile(srriProfileFromStorage);
-        // setLoading(true);
-        if (srriProfileFromStorage === 0) {
-          setSrriZeroColourTone(1);
-          setSrriOneColourTone(2);
-          setSrriTwoColourTone(3);
-          setSrriThreeColourTone(3);
-          setSrriFourColourTone(3);
-          setSrriFiveColourTone(3);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 1) {
-          setSrriZeroColourTone(2);
-          setSrriOneColourTone(1);
-          setSrriTwoColourTone(2);
-          setSrriThreeColourTone(3);
-          setSrriFourColourTone(3);
-          setSrriFiveColourTone(3);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 2) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(2);
-          setSrriTwoColourTone(1);
-          setSrriThreeColourTone(1);
-          setSrriFourColourTone(3);
-          setSrriFiveColourTone(3);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 3) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(3);
-          setSrriTwoColourTone(2);
-          setSrriThreeColourTone(1);
-          setSrriFourColourTone(2);
-          setSrriFiveColourTone(3);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 4) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(3);
-          setSrriTwoColourTone(3);
-          setSrriThreeColourTone(2);
-          setSrriFourColourTone(1);
-          setSrriFiveColourTone(2);
-          setSrriSixColourTone(3);
-        } else if (srriProfileFromStorage === 5) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(3);
-          setSrriTwoColourTone(3);
-          setSrriThreeColourTone(3);
-          setSrriFourColourTone(2);
-          setSrriFiveColourTone(1);
-          setSrriSixColourTone(2);
-        } else if (srriProfileFromStorage != null) {
-          setSrriZeroColourTone(3);
-          setSrriOneColourTone(3);
-          setSrriTwoColourTone(3);
-          setSrriThreeColourTone(3);
-          setSrriFourColourTone(3);
-          setSrriFiveColourTone(2);
-          setSrriSixColourTone(1);
-        }
-        // setLoading(false);
-        getAsyncStorage('esgProfile').then(esgProfileFromStorage => {
-          setEsgProfile(esgProfileFromStorage);
-          setSymbol(
-            getSymbolUrl(investorProfileFromStorage, esgProfileFromStorage),
-          );
-          getAsyncStorage('portfolioList').then(portfolioListFromStorage => {
-            if (portfolioListFromStorage != null) {
-              setPortfolioList(portfolioListFromStorage);
-            }
-            setLoading(false);
-          });
-        });
-      });
-    });
-  });
-
-  // 5 (Risk Profile) and 7 (SRRI Profile) classes for risks
   return (
     <SafeAreaView style={{flex: 1}} testID="@ProfileScreen">
       <View style={styles.container} testID="@Profile">
@@ -284,14 +128,18 @@ export function ProfileScreen({navigation}) {
                   </TouchableOpacity>
                   <View style={styles.counterMainViewStyle}>
                     {/* <Text style={styles.whiteTextStyle}>Max Mustermann</Text> */}
-                    <Text style={styles.whiteTextStyle1}>{`${userData && userData.first_name ? userData.first_name : ''
-            } ${userData && userData.last_name ? userData.last_name : ''}`}</Text>
+                    <Text style={styles.whiteTextStyle1}>{`${
+                      userData && userData.firstName ? userData.firstName : ''
+                    } ${
+                      userData && userData.lastName ? userData.lastName : ''
+                    }`}</Text>
                     {/* <Text style={styles.whiteTextStyle}>
                       {' '}
                       Software Engineer
                     </Text> */}
-                    <Text style={[styles.whiteTextStyle]}>{`${userData && userData.email ? userData.email : ''
-            }`}</Text>
+                    <Text style={[styles.whiteTextStyle]}>{`${
+                      userData && userData.email ? userData.email : ''
+                    }`}</Text>
                   </View>
                 </View>
 
@@ -309,7 +157,7 @@ export function ProfileScreen({navigation}) {
                         testID="@LinearBG"
                         style={[
                           styles.roundDotViewStyle,
-                          { marginLeft: wp('1%') },
+                          {marginLeft: wp('1%')},
                         ]}>
                         <LinearGradient
                           style={styles.linearGradientContainer}
@@ -323,7 +171,7 @@ export function ProfileScreen({navigation}) {
                                 alignSelf: 'center',
 
                                 top: 2,
-                                left: 8.5
+                                left: 8.5,
                               },
                             ]}>
                             {riskProfileScore}
@@ -351,8 +199,7 @@ export function ProfileScreen({navigation}) {
                                 position: 'absolute',
                                 alignSelf: 'center',
                                 top: 2,
-                                left: 8.5
-
+                                left: 8.5,
                               },
                             ]}>
                             {esgProfileScore}
@@ -365,7 +212,9 @@ export function ProfileScreen({navigation}) {
                     <Text style={styles.whiteTextStyle}>
                       {t('Profile.dateOfBirth')}
                     </Text>
-                    <Text style={styles.orangeTextStyle}>{date?date:'1964-04-24'}</Text>
+                    <Text style={styles.orangeTextStyle}>
+                      {dateOfBirth ? dateOfBirth : ''}
+                    </Text>
 
                     {/* <Text style={[styles.orangeTextStyle]}>{`${userData && userData.dateOfBirth ? userData.dateOfBirth : ''
             }`}</Text> */}
@@ -387,7 +236,7 @@ export function ProfileScreen({navigation}) {
                 <View style={styles.starViewStyle}>
                   <Text style={styles.starTextStyle}>
                     {t('Profile.collectedStarText')}
-                    <Text style={styles.starTotalStyle}>{` 255*`}</Text>
+                    <Text style={styles.starTotalStyle}>{' 255*'}</Text>
                   </Text>
                 </View>
 
@@ -410,7 +259,7 @@ export function ProfileScreen({navigation}) {
                   horizontal={true}
                   showsHorizontalScrollIndicator={false}
                   data={friendsList}
-                  renderItem={({ item }) => (
+                  renderItem={({item}) => (
                     <View style={styles.flatListContainer}>
                       <View style={styles.itemViewStyle}>
                         <LinearGradient
@@ -596,7 +445,7 @@ const getStyles = theme =>
       color: theme.SECONDARY_TEXT_COLOR,
       marginHorizontal: wp('1%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
-      fontSize:17
+      fontSize: 17,
     },
     orangeTextStyle: {
       color: theme.ORANGE_SUN,
@@ -667,7 +516,6 @@ const getStyles = theme =>
       alignItems: 'center',
       overflow: 'hidden',
       marginVertical: hp('1%'),
-
     },
     investmentButtonViewStyle: {
       width: wp('93%'),
@@ -691,28 +539,21 @@ const getStyles = theme =>
       marginLeft: wp('3%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    linearGradientContainer: { padding: wp('3%'), alignItems: 'center' },
+    linearGradientContainer: {padding: wp('3%'), alignItems: 'center'},
     secondViewContainer: {
       paddingVertical: hp('0%'),
     },
     friendListContainer: {
       flexDirection: 'column',
       marginTop: hp('0.5%'),
-
-
-      // alignItems: 'center',
-      // padding: wp('3.5%'),
-      // marginVertical: hp('1.5%'),
-
     },
     flatListStyle: {
       marginHorizontal: wp('2%'),
-      paddingRight: '7%'
+      paddingRight: '7%',
     },
     flatListContainer: {
       width: wp('25%'),
       marginHorizontal: wp('1.5%'),
-
     },
     flatListSubContainer: {
       flexDirection: 'row',
