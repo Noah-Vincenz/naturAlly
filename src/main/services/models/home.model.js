@@ -7,11 +7,7 @@ import {
   deleteuserModel
 } from '../models.definitions/home.definition';
 
-const { POST, GET, PATCH, DELETE } = axios;
-
-const getUserDetails = (params, options: OptionsModel) => {
-  GET('userDetails', params, options);
-};
+const {POST, GET, PATCH, DELETE} = axios;
 
 const updateUserDetails = (params: UserUpdateModel, options: OptionsModel) => {
   POST('userBasicInfoUpdate', params, options);
@@ -44,10 +40,8 @@ export interface UserLoginModel {
 }
 
 export {
-  getUserDetails,
   updateUserDetails,
   myFamilyProfileDetails,
   naturallyPointsData,
-  deleteUserModule
-
+  deleteUserModule,
 };

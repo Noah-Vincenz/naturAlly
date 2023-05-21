@@ -25,7 +25,7 @@ export const homeReducer = (state = HomeInitialState, action) => {
       return {
         ...state,
         isLoading: false,
-        userDetailError: response,
+        error: response,
         userDetails: {},
       };
     case UPDATE_USER_DETAIL_SUCCESS:
@@ -39,7 +39,7 @@ export const homeReducer = (state = HomeInitialState, action) => {
       return {
         ...state,
         isLoading: false,
-        updateUserDetailError: response,
+        error: response,
         updatedUserDetails: {},
       };
     case MY_FAMILY_DETAIL_SUCCESS:

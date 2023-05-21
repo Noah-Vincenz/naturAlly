@@ -25,8 +25,8 @@ import {
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
-import {getUserDetailAction} from '../../state/home/action-creator';
 import moment from 'moment';
+import {getUserDetailAction} from '../../state/user/action-creator';
 
 export function ProfileScreen({navigation}) {
   const [riskProfileScore, setRiskProfileScore] = useState('-');
