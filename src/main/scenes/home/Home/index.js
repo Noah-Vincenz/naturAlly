@@ -1,4 +1,4 @@
-import React, {useEffect, useState,useContext} from 'react';
+import React, {useEffect, useState, useContext} from 'react';
 import {
   Text,
   Image,
@@ -7,20 +7,19 @@ import {
   TouchableOpacity,
   ScrollView,
   TouchableWithoutFeedback,
-  Keyboard
+  Keyboard,
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {useDispatch, useSelector} from 'react-redux';
 import {OpenModalTwoButton} from '../util/GoalsScreenModalAlert';
 import {getStyles} from './styles';
-import {getUserDetailAction} from '../../../state/home/action-creator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getAsyncStorage, setAsyncStorage} from '../../../util/StorageHelper';
 import moment from 'moment';
 import {Linking} from 'react-native';
 import Toast, {BaseToast, ErrorToast} from 'react-native-toast-message';
 import {MyContext} from '../../../util/Context';
-
+import {getUserDetailAction} from '../../../state/user/action-creator';
 
 export const HomeScreen = ({navigation}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -29,31 +28,27 @@ export const HomeScreen = ({navigation}) => {
   const [openModalAlertEnabled, setOpenModalAlertEnabled] = useState(false);
   const dispatch = useDispatch();
 
-
-
-
-
   const supportModal = () => {
     setOpenModalAlertEnabled(false);
     if (navigation && navigation.getParent) {
       navigation.getParent().setOptions({tabBarStyle: {display: 'flex'}});
     }
-    return () => navigation.getParent()?.setOptions({ tabBarStyle: undefined });
+    return () => navigation.getParent()?.setOptions({tabBarStyle: undefined});
   };
 
   useEffect(() => {
-    console.log("useeffects");
+    console.log('useeffects');
     dispatch(
       getUserDetailAction({}, result => {
-        console.log("useeffecthomeresult", result.data);
+        console.log('useeffecthomeresult', result.data);
         if (result && result.data) {
-          console.log("useeffecthomeresu", result.data);
+          console.log('useeffecthomeresu', result.data);
 
           saveUserDetail(result.data);
         }
       }),
     );
-    supportModal()
+    supportModal();
   }, []);
 
   const saveUserDetail = data => {
@@ -103,16 +98,15 @@ export const HomeScreen = ({navigation}) => {
   //         return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
   //       };
 
-        // const handleResetPress = () => {
-        //   alert("jbcjbadj")
-        //   // setStartTime(Date.now());
-        //   // setTimeLeft(1000000);
+  // const handleResetPress = () => {
+  //   alert("jbcjbadj")
+  //   // setStartTime(Date.now());
+  //   // setTimeLeft(1000000);
 
-        // };
+  // };
 
   return (
-    <View style={styles.SafeArea} testID="@HomeScreen"
-     >
+    <View style={styles.SafeArea} testID="@HomeScreen">
       <ScrollView>
         <View style={styles.TextAreaContainer}>
           <TextInput
@@ -128,7 +122,7 @@ export const HomeScreen = ({navigation}) => {
           <TouchableOpacity
             style={styles.channelContainer}
             onPress={() => navigation.navigate('Channel')}
-          // onPress={() => Linking.openURL('https://www.youtube.com/channel/UCQxtLzG3ckdfsnxd8MDfx2g')}
+            // onPress={() => Linking.openURL('https://www.youtube.com/channel/UCQxtLzG3ckdfsnxd8MDfx2g')}
           >
             <Text style={styles.channelText}>
               {t('Sun.Channel').toUpperCase()}
@@ -168,13 +162,16 @@ export const HomeScreen = ({navigation}) => {
           </View>
           <View style={styles.innerCardContainerTwo} testID="@BottomContainer">
             <Text style={styles.lineContainer1}>
-              {t('Home.WelcomeText.Welcome')}{''}
+              {t('Home.WelcomeText.Welcome')}
+              {''}
               &nbsp;
               <Text style={styles.specialText}>
                 {t('Home.WelcomeText.Ally')}
-              </Text>{''}
+              </Text>
+              {''}
               &nbsp;
-              {t('Home.WelcomeText.LongText')}{''}
+              {t('Home.WelcomeText.LongText')}
+              {''}
               &nbsp;
             </Text>
           </View>
@@ -193,7 +190,6 @@ export const HomeScreen = ({navigation}) => {
           setModalAlertEnabled={() => supportModal()}
         />
       )}
-
     </View>
   );
 };
