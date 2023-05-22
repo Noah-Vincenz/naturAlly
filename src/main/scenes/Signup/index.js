@@ -1,6 +1,5 @@
-import React, {useState, useRef, useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
-  SafeAreaView,
   Text,
   View,
   Image,
@@ -9,27 +8,15 @@ import {
   ScrollView,
   Platform,
 } from 'react-native';
-import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import Toast from 'react-native-toast-message';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useTranslation} from 'react-i18next';
 import {useDispatch, useSelector} from 'react-redux';
 import Inputfield from '../components/Inputfield';
 import {getStyles} from './style';
-import {BLACK} from 'resources/styles/colours';
-// import PhoneInput from "react-native-phone-number-input";
-// import Icon from 'react-native-vector-icons/dist/FontAwesome'
 import CountryPicker, {DARK_THEME} from 'react-native-country-picker-modal';
 import {
-  FONT_SIZE_STANDARD,
-  FONT_SIZE_STANDARD_LARGE,
-  FONT_SIZE_LARGE,
-  FONT_SIZE_LOGO,
-  FONT_SIZE_SMALL,
-  FONT_WEIGHT_REGULAR,
   FONT_FAMILY_NETTO_PRO,
   FONT_SIZE_EXTRA_SMALL,
-  FONT_SIZE_SMALL_15,
 } from 'resources/styles/typography';
 import {signUp} from '../../state/auth/action-creator';
 import {SIGN_UP_FAILURE} from '../../state/auth/types';
@@ -49,6 +36,7 @@ export function Signup({navigation}) {
   const [emailAdd, setEmailAdd] = useState('');
   const [isEmailValid, setIsEmailValid] = useState(false);
   const [phoneNo, setPhoneNo] = useState('');
+  const [phoneNoWithCountryCode, setPhoneNoWithCountryCode] = useState('');
   const [createPassword, setCreatePassword] = useState('');
   const [confirmPass, setConfirmPass] = useState('');
   const [closePassword1, setClosePassword1] = useState(false);
@@ -70,7 +58,7 @@ export function Signup({navigation}) {
   const lowercaseLetterRegex = new RegExp('[a-z]+');
   const uppercaseLetterRegex = new RegExp('[A-Z]+');
   const digitRegex = new RegExp('[0-9]+');
-  const specialCharRegex = new RegExp('[!,@,#,%,&,-,_]+');
+  const specialCharRegex = new RegExp('[!@#%&-_*^<>\\[\\]}{]+');
   const theme = useSelector(state => state.ThemeReducer.theme);
   const themeColor = useSelector(state => state.ThemeReducer.color);
   const isSignupError = useSelector(state => state.authReducer.signupError);
@@ -156,7 +144,7 @@ export function Signup({navigation}) {
       const signupData = {
         email: emailAdd,
         password: createPassword,
-        phoneNumber: phoneNo,
+        phoneNumber: phoneNoWithCountryCode,
         firstName: fname,
         lastName: lname,
       };
@@ -173,7 +161,9 @@ export function Signup({navigation}) {
             text1: result.message.toString(),
           });
           const uId = result && result.data && result.data._id;
-          if (uId) saveDataToLocal(uId);
+          if (uId) {
+            saveDataToLocal(uId);
+          }
         }
       }),
     );
@@ -184,7 +174,7 @@ export function Signup({navigation}) {
       first_name: fname,
       last_name: lname,
       email: emailAdd,
-      phoneNo: phoneNo,
+      phoneNo: phoneNoWithCountryCode,
       loggedIn: false,
       profileCompleted: false,
       isBiometricAgreed: 'NoResponse',
@@ -198,14 +188,14 @@ export function Signup({navigation}) {
       userFirstName: fname,
       userLastName: lname,
       userEmail: emailAdd,
-      userPhoneNumber: phoneNo,
+      userPhoneNumber: phoneNoWithCountryCode,
     };
     const logData = getUserProfileData();
     const isIdExist = logData.map(item => item.userId).indexOf(userId);
     if (isIdExist !== -1) {
-      deletePensionData(item.userId);
-      deletePropertyData(item.userId);
-      deleteSafeData(item.userId);
+      deletePensionData(userId);
+      deletePropertyData(userId);
+      deleteSafeData(userId);
     }
     insertLoginUserData(data);
     setTimeout(() => {
@@ -415,11 +405,13 @@ export function Signup({navigation}) {
                 onChangeText={val => {
                   if (val) {
                     setPhoneNo(val);
+                    setPhoneNoWithCountryCode('+' + pickr.callingCode[0] + val);
                     setFormattedText(
                       phoneNoRegex.test('+' + pickr.callingCode[0] + val),
                     );
                   } else {
                     setPhoneNo('');
+                    setPhoneNoWithCountryCode('');
                     setFormattedText(false);
                   }
                 }}
