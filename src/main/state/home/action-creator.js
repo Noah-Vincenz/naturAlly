@@ -1,7 +1,7 @@
 import {
   myFamilyProfileDetails,
   naturallyPointsData,
-  updateUserDetails,
+  updateUserRegistrationDetails,
   deleteUserModule,
 } from '../../services';
 import {
@@ -20,7 +20,7 @@ export const updateUserDetailAction = (params, callback) => {
   console.log(params, 'paramsparams');
 
   return dispatch => {
-    updateUserDetails(params, {
+    updateUserRegistrationDetails(params, {
       success: async result => {
         if (callback) {
           callback(result);
