@@ -15,7 +15,7 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {BottomSheet} from '../../components/BottomSheet';
 import {MyAppBar} from '../../components/MyAppBar';
 import {
@@ -23,210 +23,98 @@ import {
   EBONY,
   EBONY_CLAY,
   GRAY_5,
-  SWAMP,
   GREY_MEDIUM,
+  SWAMP,
 } from '../../resources/styles/colours';
 import {
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
 } from '../../resources/styles/typography';
-import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {
-  isConservative,
-  isModerate,
-  isModeratelyAggressive,
-  isModeratelyConservative,
-  isSrri0,
-  isSrri1,
-  isSrri2,
-  isSrri3,
-  isSrri4,
-  isSrri5,
-} from '../profile/util/RiskProfilingCalculation';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
-import { SlideOutLeft } from 'react-native-reanimated';
-
+import {getUserDetailAction} from '../../state/user/action-creator';
 
 export function RiskScreen({route, navigation}) {
   const [isLoading, setLoading] = useState(false);
   const [isReassessClick, setIsReassessClick] = useState(false);
-  const [isSuccessModalVisible, setSuccessModalVisible] = useState(false);
-  const [selectedCount, setSelectedCount] = useState('-');
   const [progressList, setProgressList] = useState([]);
-  const [riskProfileScore, setRiskProfileScore] = useState('-');
-  const [allAnswerCheck, setAllAnswerCheck] = useState(false);
-  const [investorProfile, setInvestorProfile] = useState('-');
   const [srriProfile, setSrriProfile] = useState(null);
-  const [RiskProfile , setRiskProfile] = useState()
-  const [RiskProfileText , setRiskProfilText] = useState()
+  const [riskProfileName, setRiskProfileName] = useState();
+  const [RiskProfileText, setRiskProfilText] = useState();
+  const [userVenusSectionFromStorage, setUserVenusSectionFromStorage] =
+    useState(null);
+  const dispatch = useDispatch();
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
+  const {isSuccessModalVisible} = route.params;
+  const [successModalVisible, setSuccessModalVisible] = useState(false);
 
-useEffect(()=>{
-
-  getAsyncStorage('srrProfile').then(srriProfile => {
-    console.log("srrProfile", srriProfile)
-    if (srriProfile === null || srriProfile === 'null') {
-      setInvestorProfile('-')
-    } else {
-      setInvestorProfile(`${srriProfile}`)
-      if(srriProfile == 1){
-        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
-          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t1'))
-      }
-      else if ( srriProfile == 2){
-        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
-        setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t2'))
-      }
-      else if ( srriProfile == 3){
-        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n3'))
-          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t3'))
-      }
-      else if ( srriProfile == 4){
-        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n4'))
-          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t4'))
-      }
-      else {
-        setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n5'))
-          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t5'))
-      }
-     
-    }
-  });
-}, [])
   useEffect(() => {
-    getAsyncStorage('checkingasync').then((result) => {
-      console.log(result, 'getAsyncStorage1');
-    }) 
-    // setAsyncStorage('checkingasync', 'check');
-      
-    
-    console.log("risk scrroe 1" ,riskProfileScore )
-    console.log("risk scrroe 2" ,srriProfile )
-    console.log("score 3", investorProfile)
-    makeData();
-    getAsyncStorage('riskProfilingScore').then(riskScore => {
-      console.log("kjsnckn", riskScore)
-      if (riskScore === null || riskScore === 'null') {
-        setRiskProfileScore('-');
-      } else {
-        setRiskProfileScore(`${riskScore}`);
-      }
+    setSuccessModalVisible(isSuccessModalVisible);
+    console.log('pulling risk profile from DB');
+    // to run whenever screen is loading
+    return navigation.addListener('focus', () => {
+      dispatch(
+        getUserDetailAction({}, userDataFromDb => {
+          if (userDataFromDb && userDataFromDb.data) {
+            console.debug(
+              'Successfully got user data from DB:',
+              userDataFromDb.data,
+            );
+            setUserVenusSectionFromStorage(userDataFromDb.data.venusSection);
+            let riskProfileScoreFromStorage =
+              userDataFromDb.data.venusSection.riskProfileScore;
+            if (riskProfileScoreFromStorage === 1) {
+              console.log('isConservative');
+              // setInvestorProfile(1);
+              setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n1'));
+              setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t1'));
+              setSrriProfile(1);
+            } else if (riskProfileScoreFromStorage === 2) {
+              console.log('isModeratelyConservative');
+              setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n2'));
+              setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t2'));
+              setSrriProfile(2);
+            } else if (riskProfileScoreFromStorage === 3) {
+              console.log('isModerate');
+              setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n3'));
+              setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t3'));
+              setSrriProfile(3);
+            } else if (riskProfileScoreFromStorage === 4) {
+              console.log('isModeratelyAggressive');
+              setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n4'));
+              setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t4'));
+              setSrriProfile(4);
+            } else if (riskProfileScoreFromStorage === 5) {
+              console.log('isAggressive');
+              setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n5'));
+              setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t5'));
+              setSrriProfile(5);
+            } else {
+              // no risk profile calculated yet
+              console.warn(
+                'could not retrieve riskProfileScore from DB; setting to -',
+              );
+              setSrriProfile('-');
+            }
+          } else {
+            console.debug('Failed to retrieve user risk score data');
+          }
+        }),
+      );
     });
-    getAsyncStorage('srrProfile').then(srriProfile => {
-      console.log("srrProfile", srriProfile)
-      if (srriProfile === null || srriProfile === 'null') {
-        setSrriProfile('-');
-      } else {
-        setSrriProfile(`${srriProfile}`);
-      }
-    });
-    getAsyncStorage('checkForAllAnswersGiven').then(answer => {
-      if (answer) {
-        setAllAnswerCheck(true);
-      } else {
-        setAllAnswerCheck(false);
-      }
-    });
-    if (route.params !== undefined) {
-      if (route.params.timeHorizonScore !== undefined) {
-        const {timeHorizonScore, riskToleranceScore} = route.params;
-        if (isConservative(timeHorizonScore, riskToleranceScore)) {
-         console.log(1, 'setInvestorProfile');
-          setInvestorProfile(1);
-          
-          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
-          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t1'))
-        } else if (    
-          isModeratelyConservative(timeHorizonScore, riskToleranceScore)
-        ) {
-          console.log(2, 'setInvestorProfile');
-
-          setInvestorProfile(2);
-          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n1'))
-          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t2'))
-         
-        } else if (isModerate(timeHorizonScore, riskToleranceScore)) {
-          console.log(3 , 'setInvestorProfile');
-
-          setInvestorProfile(3);
-          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n3'))
-          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t3'))
-         
-        } else if (
-          isModeratelyAggressive(timeHorizonScore, riskToleranceScore)
-        ) {
-          console.log(4, 'setInvestorProfile');
-
-          setInvestorProfile(4);
-          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n4'))
-          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t4'))
-          
-        } else {
-          console.log(5, 'setInvestorProfile');
-
-          setInvestorProfile(5);
-          setRiskProfile(t('Profile.Risk.RiskOut.ProfileTypes.n5'))
-          setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t5'))
-          
-        }
-        // if (isSrri0(timeHorizonScore, riskToleranceScore)) {
-        //   setSrriProfile(0);
-          
-        // } 
-         if (isSrri1(timeHorizonScore, riskToleranceScore)) {
-          setSrriProfile(1);
-        } else if (isSrri2(timeHorizonScore, riskToleranceScore)) {
-          setSrriProfile(2);
-        } else if (isSrri3(timeHorizonScore, riskToleranceScore)) {
-          setSrriProfile(3);
-        } else if (isSrri4(timeHorizonScore, riskToleranceScore)) {
-          setSrriProfile(4);
-        } else if (isSrri5(timeHorizonScore, riskToleranceScore)) {
-          setSrriProfile(5);
-        } else {
-          setSrriProfile(6);
-        }
-        setAsyncStorage('srrProfile', investorProfile).then(_ => {
-          // setAsyncStorage('srriProfile', srriProfile);
-          console.log('inves pro set 1');
-          getAsyncStorage('srrProfile').then(riskScore => {
-            console.log("check scroess after set 1",riskScore )
-          })
-        });
-        console.log("inves new +++", investorProfile)
-        setSuccessModalVisible(true);
-      }
-    }else{
-      console.log('elese', 'setInvestorProfile', route.params);
-    }
-  }, [route.params, investorProfile]);
-
-  const makeData = () => {
-    var arr = [];
-    for (let i = 1; i <= 5; i++) {
-      let object = {
-        id: i,
-      };
-      arr.push(object);
-    }
-    setProgressList(arr);
-  };
+  }, [dispatch, isSuccessModalVisible, navigation, t]);
 
   const renderProgessView = () => {
-    let FinalRating = investorProfile;
-    console.log("csdc", FinalRating)
     return progressList.map((item, index) => {
       return (
         <TouchableOpacity
           key={`${item}${index}`}
           disabled
-          style={styles.progressContainerStyle}
-          onPress={() => setSelectedCount(index + 1)}>
+          style={styles.progressContainerStyle}>
           <View
             style={
-              item.id <= FinalRating
+              item.id <= srriProfile
                 ? styles.filViewStyle
                 : styles.emptyViewStyle
             }
@@ -276,8 +164,7 @@ useEffect(()=>{
                             styles.countTextStyle,
                             styles.scoreTextStyle,
                           ]}>
-                           {/* {srriProfile}  */}
-                            {investorProfile}                    
+                          {srriProfile}
                         </Text>
                       </LinearGradient>
                     </View>
@@ -286,7 +173,6 @@ useEffect(()=>{
               </LinearGradient>
 
               <Text style={styles.subText} testID="@RiskText">
-                {/* {t('ImpactScreen.venusSubText')} */}
                 {RiskProfileText}
               </Text>
 
@@ -299,13 +185,17 @@ useEffect(()=>{
               <TouchableOpacity
                 testID="@Button"
                 style={[styles.assessButtonViewStyle]}
-                onPress={() => navigation.navigate('RiskProfilingScreen')}>
+                onPress={() =>
+                  navigation.navigate('RiskProfilingScreen', {
+                    userVenusSection: userVenusSectionFromStorage,
+                  })
+                }>
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,
-                    { color: theme.BUTTON_TEXT_COLOR },
+                    {color: theme.BUTTON_TEXT_COLOR},
                   ]}>
-                  {investorProfile !== '-'
+                  {srriProfile && srriProfile !== '-'
                     ? t('ImpactScreen.ReAssess')
                     : t('ImpactScreen.Assess')}
                 </Text>
@@ -313,17 +203,24 @@ useEffect(()=>{
               <TouchableOpacity
                 style={[
                   styles.investmentButtonViewStyle,
-                  investorProfile !=='-' ? styles.yellowColor : styles.buttonDisabled,
-                  
+                  srriProfile && srriProfile !== '-'
+                    ? styles.yellowColor
+                    : styles.buttonDisabled,
                 ]}
-                // onPress={() => setSuccessModalVisible(!isSuccessModalVisible)}>
                 onPress={() =>
-                  navigation.navigate('CompleteRiskProfilingScreen')
+                  navigation.navigate('CompleteRiskProfilingScreen', {
+                    userVenusSection: userVenusSectionFromStorage,
+                  })
                 }>
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,
-                    {color: allAnswerCheck ? theme.BLACK : theme.WHITE},
+                    {
+                      color:
+                        srriProfile && srriProfile !== '-'
+                          ? theme.BLACK
+                          : theme.WHITE,
+                    },
                   ]}>
                   {t('ImpactScreen.CompleteRiskProfile')}
                 </Text>
@@ -332,9 +229,9 @@ useEffect(()=>{
           </ScrollView>
         )}
       </View>
-      {isSuccessModalVisible && (
+      {successModalVisible && (
         <BottomSheet
-          show={isSuccessModalVisible}
+          show={successModalVisible}
           onOuterClick={() => setSuccessModalVisible(false)}>
           <LinearGradient
             colors={[EBONY_CLAY, SWAMP, GRAY_5]}
@@ -348,7 +245,6 @@ useEffect(()=>{
                 />
                 <Text style={styles.successMsgStyle}>
                   {t('Profile.Risk.RiskOut.successMSG')}
-                
                 </Text>
               </View>
             </View>
@@ -357,11 +253,10 @@ useEffect(()=>{
             </Text>
             <View style={styles.conservativeContainer}>
               <Text style={styles.conservativeTextStyle}>
-                {console.log("inves___",investorProfile)}
-                {`${investorProfile} - ${RiskProfile}`}
+                {`${srriProfile} - ${riskProfileName}`}
               </Text>
               <Text style={styles.outOfMsgStyle}>
-                {`${investorProfile} ${t('ImpactScreen.outOf')} 5 ${t(
+                {`${srriProfile} ${t('ImpactScreen.outOf')} 5 ${t(
                   'ImpactScreen.SRRI',
                 )}`}
               </Text>
@@ -373,14 +268,11 @@ useEffect(()=>{
               }}>
               {renderProgessView()}
             </View>
-            <Text style={styles.reassessBottomMsgStyle}>
-              {/* {t('ImpactScreen.reassessMsg')} */}
-              {RiskProfileText}
-            </Text>
+            <Text style={styles.reassessBottomMsgStyle}>{RiskProfileText}</Text>
 
             <TouchableOpacity
               style={styles.investmentButtonViewStyle}
-              onPress={() => setSuccessModalVisible(!isSuccessModalVisible)}>
+              onPress={() => setSuccessModalVisible(false)}>
               <Text
                 style={[
                   styles.investmentButtonTextStyle,
@@ -439,27 +331,22 @@ const getStyles = theme =>
     linearGradientContainer: {
       padding: wp('3%'),
       alignItems: 'center',
-      backgroundColor: 'white'
-
+      backgroundColor: 'white',
     },
     roundDotViewStyle: {
       borderRadius: 15,
       borderWidth: wp('0.4%'),
       borderColor: theme.PRIMARY_BORDER_COLOR,
       overflow: 'hidden',
-
     },
     counterMainViewStyle: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-
-
     },
     countTextStyle: {
       color: theme.YELLOW_VENUS,
       fontSize: FONT_SIZE_SMALL_15,
-
     },
     scoreTextStyle: {
       position: 'absolute',

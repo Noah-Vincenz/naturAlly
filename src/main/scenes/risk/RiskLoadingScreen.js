@@ -20,7 +20,6 @@ import {useSelector} from 'react-redux';
 import {MyAppBar} from '../../components/MyAppBar';
 import {
   FONT_SIZE_SMALL,
-  FONT_SIZE_SMALL_12,
   FONT_SIZE_SMALL_13,
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
@@ -67,9 +66,13 @@ export function RiskLoadingScreen({navigation}) {
                   {t('ImpactScreen.message')}
                 </Text>
                 <TouchableOpacity
-                  testID='@Button'
+                  testID="@Button"
                   style={[styles.assessButtonViewStyle]}
-                  onPress={() => navigation.navigate('RiskScreen')}>
+                  onPress={() =>
+                    navigation.navigate('RiskScreen', {
+                      isSuccessModalVisible: false,
+                    })
+                  }>
                   <Text
                     style={[
                       styles.investmentButtonTextStyle,

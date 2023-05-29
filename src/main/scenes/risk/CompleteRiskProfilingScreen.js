@@ -16,10 +16,9 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {
   getAllCompleteRiskProfileAnswer,
-  getAllRiskProfileAnswer,
   insertCompleteRiskProfileAnswer,
 } from '../../database/DatabaseConfig';
 import {
@@ -36,12 +35,12 @@ import {
   questionThreeOptions,
   questionTwoOptions,
 } from '../profile/util/CompleteRiskProfilingQuestionsData';
-import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
+import {STEPPER_GRAY, WHITE} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
-import {TableWrapper, Cols, Row, Table} from 'react-native-table-component';
+import {Cols, Row, Table, TableWrapper} from 'react-native-table-component';
 import {Slider} from '@miblanchard/react-native-slider';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
-import {formatAmount} from 'src/util/HelperFunctions';
+import {updateUserDetailsAction} from '../../state/user/action-creator';
 
 //create your forceUpdate hook
 function useForceUpdate() {
@@ -61,22 +60,24 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
   const [questionThreeOptionsList, setQuestionThreeOptionsList] =
     useState(questionThreeOptions);
 
-    const [datapo, setDatapo] = useState()
+  const [datapo, setDatapo] = useState();
 
-  
-    
-console.log("postion", datapo)
-    
-
+  console.log('postion', datapo);
 
   const [doneDisabled, setDoneDisabled] = useState(true);
+  const dispatch = useDispatch();
   const [timeHorizonScore, setTimeHorizonScore] = useState(null);
   const [riskToleranceScore, setRiskToleranceScore] = useState(null);
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const tableHead = ['', 'Highest profit', 'Highest loss'];
-  const SCROLL_POSITION_Y = 10;
+  const {userVenusSection} = route.params;
+  const [allAnswers, setAllAnswers] = useState(
+    userVenusSection.completeRiskProfileAssessment
+      ? userVenusSection.completeRiskProfileAssessment
+      : [],
+  );
 
   const elementRadioButton = (index, element) => (
     <TableRadioButtonNew
@@ -88,13 +89,14 @@ console.log("postion", datapo)
           setQuestionThreePoints,
           9,
         );
-        setupInsertData({
+        setupAndInsertData({
           questionId: 9,
           item: element,
         });
       }}
       selected={element.selected}
       key={element.id}
+      colour="venus"
     />
   );
   const tableData = [
@@ -139,10 +141,9 @@ console.log("postion", datapo)
   const question1Array = [1, 2, 3, 4, 5, 6, 7, 8];
   const question2Array = [1, 2, 3, 4];
   const question3Array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  const [allAnswers, setAllAnswers] = useState(getAllRiskProfileAnswer());
   const forceUpdate = useForceUpdate();
 
-  const setupInsertData = ({questionId, item}) => {
+  const setupAndInsertData = ({questionId, item}) => {
     const riskAnswerObject = {
       id: questionId,
       questionNumber: questionId,
@@ -188,21 +189,6 @@ console.log("postion", datapo)
     }
   };
 
-  const callFetchSavedAnswers = async () => {
-    let data = getAllCompleteRiskProfileAnswer();
-    if (data) {
-      setAllAnswers(data);
-      setUpAnswersOfAllQuestions(data);
-    }
-  };
-
-  const setUpAnswersOfAllQuestions = data => {
-    for (let i = 0; i < data.length; i++) {
-      const element = data[i];
-      checkAndUpdateDataOfRadioList(element);
-    }
-  };
-
   function lastDigit(n) {
     // return the last digit
     return n % 10;
@@ -220,19 +206,39 @@ console.log("postion", datapo)
       item.questionNumber === 7 ||
       item.questionNumber === 8
     ) {
-      let updatedState = (list[index].value = item.value);
-      // list[index] = updatedState;
       return list;
     } else {
-      let updatedState = list[index].map(it =>
+      list[index] = list[index].map(it =>
         it.id === item.optionId
           ? {...it, selected: true}
           : {...it, selected: false},
       );
-      list[index] = updatedState;
       return list;
     }
   };
+
+  const callFetchSavedAnswers = async () => {
+    let data = getAllCompleteRiskProfileAnswer();
+    if (data) {
+      setAllAnswers(data);
+    } else {
+      // if no data in realm storage we will use DB data
+      setAllAnswers(
+        userVenusSection.completeRiskProfileAssessment
+          ? userVenusSection.completeRiskProfileAssessment
+          : [],
+      );
+    }
+    setUpAnswersOfAllQuestions();
+  };
+
+  const setUpAnswersOfAllQuestions = () => {
+    for (let i = 0; i < allAnswers.length; i++) {
+      const element = allAnswers[i];
+      checkAndUpdateDataOfRadioList(element);
+    }
+  };
+
   const checkAndUpdateDataOfRadioList = element => {
     if (
       element.questionNumber === 11 ||
@@ -279,14 +285,6 @@ console.log("postion", datapo)
     forceUpdate();
   };
 
-  const updateOptionsState = (optionList, element) => {
-    return optionList.map(it =>
-      it.id === element.optionId
-        ? {...it, selected: true}
-        : {...it, selected: false},
-    );
-  };
-
   const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
     let updatedState = [
       ...list.slice(0, 8),
@@ -302,21 +300,22 @@ console.log("postion", datapo)
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
   useEffect(() => {
-    callFetchSavedAnswers();
-    setDoneDisabled(
-      questionOnePoints == null ||
-        questionTwoPoints == null ||
-        questionThreePoints == null,
-    );
+    callFetchSavedAnswers().then(r => {
+      setDoneDisabled(
+        questionOnePoints == null ||
+          questionTwoPoints == null ||
+          questionThreePoints == null,
+      );
 
-    if (questionOnePoints != null && questionTwoPoints != null) {
-      setTimeHorizonScore(questionOnePoints + questionTwoPoints);
-    }
-    if (questionThreePoints != null) {
-      setRiskToleranceScore(questionThreePoints);
-    }
+      if (questionOnePoints != null && questionTwoPoints != null) {
+        setTimeHorizonScore(questionOnePoints + questionTwoPoints);
+      }
+      if (questionThreePoints != null) {
+        setRiskToleranceScore(questionThreePoints);
+      }
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questionOnePoints, questionTwoPoints, questionThreePoints]);
+  }, [questionOnePoints, questionThreePoints, questionTwoPoints]);
 
   const generateKey = pre => {
     return `${pre}_${new Date().getTime()}`;
@@ -328,11 +327,9 @@ console.log("postion", datapo)
     setPoints,
     index,
   ) => {
-    let updatedState = list[index].map(it =>
+    list[index] = list[index].map(it =>
       it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
-
-    list[index] = updatedState;
     setList(list);
     setPoints(item.id);
   };
@@ -340,39 +337,24 @@ console.log("postion", datapo)
   const setFlatListOfQuestions = item => {
     if (item === 1) {
       return question1Array.map(subItem => (
-        
         <View key={generateKey(`mmView${item}${subItem}`)}>
           <View style={{flexDirection: 'row'}}>
             <Text style={styles.questionTextStyle}>{`${subItem}.`}</Text>
             <Text style={[styles.questionTextStyle, {flex: 1}]}>
               {t(`Profile.CompleteRisk.Question${item}${subItem}.q`)}
             </Text>
-           {/* {
-            subItem === 4? 
-            <Text style={styles.questionTextStyle}>{questionOneOptionsList[3].value} Person</Text>:
-            subItem === 5? 
-            <Text style={styles.questionTextStyle}>{questionOneOptionsList[4].value} Income</Text>:      
-             subItem === 6? 
-             <Text style={styles.questionTextStyle}>{questionOneOptionsList[5].value}€</Text>:
-             subItem === 7?
-             <Text  style={styles.questionTextStyle}>{questionOneOptionsList[6].value}€</Text>:
-             subItem === 8?
-             <Text  style={styles.questionTextStyle}>{questionOneOptionsList[7].value}€</Text>
-             
-             
-             :''
-           } */}
           </View>
 
           {subItem === 4 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                <Text style={styles.questionTextStyler}>
-              {questionOneOptionsList[3].value} Person</Text>
+              <Text style={styles.questionTextStyler}>
+                {questionOneOptionsList[3].value} Person
+              </Text>
               <Slider
                 value={questionOneOptionsList[3].value}
                 onSlidingComplete={sliderPosition => {
-                  setDatapo(sliderPosition)
+                  setDatapo(sliderPosition);
                   setupSliderInsertData({
                     questionId: 4,
                     item: questionOneOptionsList[3],
@@ -385,7 +367,6 @@ console.log("postion", datapo)
                 minimumTrackTintColor={theme.YELLOW_VENUS}
                 maximumTrackTintColor={theme.SECONDARY_BACKGROUND_COLOR}
                 thumbTintColor={theme.YELLOW_VENUS}
-                // thumbImage={require('../../resources/img/thumb-venus.png')}
                 style={styles.sliderStyle}
                 thumbStyle={styles.sliderThumbStyle}
                 trackStyle={styles.trackStyle}
@@ -405,13 +386,13 @@ console.log("postion", datapo)
           ) : subItem === 5 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                <Text style={styles.questionTextStyler}>
-                {/* {questionOneOptionsList[4].value >= 4 ?'> ' : ''} */}
-                   {questionOneOptionsList[4].value} Income</Text>
+              <Text style={styles.questionTextStyler}>
+                {questionOneOptionsList[4].value} Income
+              </Text>
               <Slider
                 value={questionOneOptionsList[4].value}
                 onSlidingComplete={sliderPosition => {
-                  setDatapo(sliderPosition)
+                  setDatapo(sliderPosition);
                   setupSliderInsertData({
                     questionId: 5,
                     item: questionOneOptionsList[4],
@@ -424,7 +405,6 @@ console.log("postion", datapo)
                 minimumTrackTintColor={theme.YELLOW_VENUS}
                 maximumTrackTintColor={theme.SECONDARY_BACKGROUND_COLOR}
                 thumbTintColor={theme.YELLOW_VENUS}
-                // thumbImage={require('../../resources/img/thumb-venus.png')}
                 style={styles.sliderStyle}
                 thumbStyle={styles.sliderThumbStyle}
                 trackStyle={styles.trackStyle}
@@ -444,30 +424,25 @@ console.log("postion", datapo)
           ) : subItem === 6 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                <Text style={styles.questionTextStyler}>
-               
-                  {questionOneOptionsList[5].value}€</Text>
+              <Text style={styles.questionTextStyler}>
+                {questionOneOptionsList[5].value}€
+              </Text>
               <Slider
                 value={questionOneOptionsList[5].value}
-                
                 onSlidingComplete={sliderPosition => {
-                 
-                  setDatapo(sliderPosition)
+                  setDatapo(sliderPosition);
                   setupSliderInsertData({
                     questionId: 6,
                     item: questionOneOptionsList[5],
                     sliderValue: sliderPosition[0],
                   });
-                
                 }}
-  
                 minimumValue={500}
                 maximumValue={5000}
                 step={500}
                 minimumTrackTintColor={theme.YELLOW_VENUS}
                 maximumTrackTintColor={theme.SECONDARY_BACKGROUND_COLOR}
                 thumbTintColor={theme.YELLOW_VENUS}
-                // thumbImage={require('../../resources/img/thumb-venus.png')}
                 style={styles.sliderStyle}
                 thumbStyle={styles.sliderThumbStyle}
                 trackStyle={styles.trackStyle}
@@ -487,12 +462,13 @@ console.log("postion", datapo)
           ) : subItem === 7 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                  <Text style={styles.questionTextStyler}>
-                  {questionOneOptionsList[6].value}€</Text>
+              <Text style={styles.questionTextStyler}>
+                {questionOneOptionsList[6].value}€
+              </Text>
               <Slider
                 value={questionOneOptionsList[6].value}
                 onSlidingComplete={sliderPosition => {
-                  setDatapo(sliderPosition)
+                  setDatapo(sliderPosition);
                   setupSliderInsertData({
                     questionId: 7,
                     item: questionOneOptionsList[6],
@@ -505,7 +481,6 @@ console.log("postion", datapo)
                 minimumTrackTintColor={theme.YELLOW_VENUS}
                 maximumTrackTintColor={theme.SECONDARY_BACKGROUND_COLOR}
                 thumbTintColor={theme.YELLOW_VENUS}
-                // thumbImage={require('../../resources/img/thumb-venus.png')}
                 style={styles.sliderStyle}
                 thumbStyle={styles.sliderThumbStyle}
                 trackStyle={styles.trackStyle}
@@ -525,12 +500,13 @@ console.log("postion", datapo)
           ) : subItem === 8 ? (
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
-                  <Text style={styles.questionTextStyler}>
-                {questionOneOptionsList[7].value}€</Text>
+              <Text style={styles.questionTextStyler}>
+                {questionOneOptionsList[7].value}€
+              </Text>
               <Slider
                 value={questionOneOptionsList[7].value}
                 onSlidingComplete={sliderPosition => {
-                  setDatapo(sliderPosition)
+                  setDatapo(sliderPosition);
                   setupSliderInsertData({
                     questionId: 8,
                     item: questionOneOptionsList[7],
@@ -543,7 +519,6 @@ console.log("postion", datapo)
                 minimumTrackTintColor={theme.YELLOW_VENUS}
                 maximumTrackTintColor={theme.SECONDARY_BACKGROUND_COLOR}
                 thumbTintColor={theme.YELLOW_VENUS}
-                // thumbImage={require('../../resources/img/thumb-venus.png')}
                 style={styles.sliderStyle}
                 thumbStyle={styles.sliderThumbStyle}
                 trackStyle={styles.trackStyle}
@@ -576,11 +551,15 @@ console.log("postion", datapo)
                         subItem - 1,
                       );
                       let qID = `${item}${subItem}`;
-                      let intQId = parseInt(qID);
+                      let intQId = parseInt(qID, 10);
                       forceUpdate();
-                      setupInsertData({questionId: intQId, item: optionItem});
+                      setupAndInsertData({
+                        questionId: intQId,
+                        item: optionItem,
+                      });
                     }}
                     selected={optionItem.selected}
+                    colour="venus"
                     key={generateKey(`radioButton${index}${subItem}`)}>
                     {t(
                       `Profile.CompleteRisk.Question${item}${subItem}.${optionItem.name}`,
@@ -620,11 +599,15 @@ console.log("postion", datapo)
                         subItem - 1,
                       );
                       let qID = `${item}${subItem}`;
-                      let intQId = parseInt(qID);
+                      let intQId = parseInt(qID, 10);
                       forceUpdate();
-                      setupInsertData({questionId: intQId, item: optionItem});
+                      setupAndInsertData({
+                        questionId: intQId,
+                        item: optionItem,
+                      });
                     }}
                     selected={optionItem.selected}
+                    colour="venus"
                     key={`${item}${subItem}${index}`}>
                     {t(
                       `Profile.CompleteRisk.Question${item}${subItem}.${optionItem.name}`,
@@ -685,14 +668,15 @@ console.log("postion", datapo)
                           subItem - 1,
                         );
                         let qID = `${item}${subItem}`;
-                        let intQId = parseInt(qID);
+                        let intQId = parseInt(qID, 10);
                         forceUpdate();
-                        setupInsertData({
+                        setupAndInsertData({
                           questionId: intQId,
                           item: optionItem,
                         });
                       }}
                       selected={optionItem.selected}
+                      colour="venus"
                       key={`${item}${subItem}${index}`}>
                       {t(
                         `Profile.CompleteRisk.Question${item}${subItem}.${optionItem.name}`,
@@ -759,11 +743,28 @@ console.log("postion", datapo)
                 <TouchableOpacity
                   testID="@Button"
                   onPress={() => {
-                    // setAsyncStorage(
-                    //   'riskProfilingScore',
-                    //   timeHorizonScore + '',
-                    // );
-                    navigation.navigate('RiskScreen');
+                    const answersToBeSavedFromRealm =
+                      getAllCompleteRiskProfileAnswer();
+                    console.log('updating DB with', answersToBeSavedFromRealm);
+                    userVenusSection.completeRiskProfileAssessment =
+                      answersToBeSavedFromRealm;
+                    dispatch(
+                      updateUserDetailsAction(
+                        {
+                          venusSection: userVenusSection,
+                        },
+                        apiResponseStatus => {
+                          if (apiResponseStatus && apiResponseStatus === 204) {
+                            console.debug('Successfully updated user data');
+                          } else {
+                            console.debug('Failed to update user data');
+                          }
+                          navigation.navigate('RiskScreen', {
+                            isSuccessModalVisible: false, // we are not re-calculating the risk profile score
+                          });
+                        },
+                      ),
+                    );
                   }}
                   style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                   <Text style={styles.nextButtonTextStyle}>
@@ -816,13 +817,11 @@ console.log("postion", datapo)
   };
 
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
-    const iconConfig = {
+    return {
       name: 'check',
       color: stepStatus === 'finished' ? theme.WHITE : theme.YELLOW_VENUS,
       size: 10,
     };
-
-    return iconConfig;
   };
 
   const renderStepIndicator = (params: any) => (
@@ -841,11 +840,7 @@ console.log("postion", datapo)
           }
         }
       }
-      if (count === 3) {
-        return true;
-      } else {
-        return false;
-      }
+      return count === 3;
     } else if (currentIndex === 1) {
       let count = 0;
       for (let i = 0; i < questionTwoOptionsList.length; i++) {
@@ -857,11 +852,7 @@ console.log("postion", datapo)
           }
         }
       }
-      if (count === questionTwoOptionsList.length) {
-        return true;
-      } else {
-        return false;
-      }
+      return count === questionTwoOptionsList.length;
     } else if (currentIndex === 2) {
       let count = 0;
       for (let i = 0; i < questionThreeOptionsList.length; i++) {
@@ -873,17 +864,14 @@ console.log("postion", datapo)
           }
         }
       }
-      if (count === questionThreeOptionsList.length) {
-        return true;
-      } else {
-        return false;
-      }
+      return count === questionThreeOptionsList.length;
     }
   };
   let type;
-  if (stepperCurrentIndex == 0) {
+  if (stepperCurrentIndex === 0) {
+    // to step between different screens
     type = 'risk_bearing_capacity_income';
-  } else if (stepperCurrentIndex == 1) {
+  } else if (stepperCurrentIndex === 1) {
     type = 'risk_bearing_capacity_assets';
   } else {
     type = 'risk_appetite';
@@ -1024,14 +1012,12 @@ const getStyles = theme =>
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     questionTextStyler: {
-       color: theme.PRIMARY_TEXT_COLOR,
-       fontSize: FONT_SIZE_SMALL_15,
-       marginVertical: hp('0.8%'),
-       padding: wp('1.5%'),
-       fontFamily: FONT_FAMILY_NETTO_PRO,
-        textAlign:'right'
-    
-  
+      color: theme.PRIMARY_TEXT_COLOR,
+      fontSize: FONT_SIZE_SMALL_15,
+      marginVertical: hp('0.8%'),
+      padding: wp('1.5%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      textAlign: 'right',
     },
     buttonContainer: {
       flexDirection: 'row',
@@ -1045,7 +1031,7 @@ const getStyles = theme =>
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),
-      width: wp('95%'),
+      marginHorizontal: -wp('18%'),
     },
     questionsContainer: {
       width: wp('96%'),
