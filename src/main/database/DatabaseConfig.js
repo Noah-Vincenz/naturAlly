@@ -194,7 +194,7 @@ let realm = new Realm({
 let insertRiskProfileAnswer = data => {
   const userId = getUserId();
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       RISK_PROFILE_ANSWERS_SCHEMA,
       {
         id: data.id,
@@ -206,7 +206,6 @@ let insertRiskProfileAnswer = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
@@ -221,7 +220,7 @@ let getAllRiskProfileAnswer = () => {
 let insertSafeRecommendationData = data => {
   const userId = getUserId();
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       SAFE_RECOMMENDATION_SCHEMA,
       {
         userId: userId,
@@ -239,7 +238,6 @@ let insertSafeRecommendationData = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
@@ -262,7 +260,7 @@ let updateSafeRecommendationData = (key, value) => {
 let insertPropertyRecommendationData = data => {
   const userId = getUserId();
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       PROPERTY_RECOMMENDATION_SCHEMA,
       {
         userId: userId,
@@ -285,7 +283,6 @@ let insertPropertyRecommendationData = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
@@ -310,7 +307,7 @@ let insertPensionRecommendationData = data => {
   const userId = getUserId();
 
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       PENSION_RECOMMENDATION_SCHEMA,
       {
         userId: userId,
@@ -333,7 +330,6 @@ let insertPensionRecommendationData = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
@@ -381,7 +377,7 @@ let deleteSafeData = userId => {
 let insertESGProfileAnswer = data => {
   const userId = getUserId();
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       ESG_PROFILE_ANSWERS_SCHEMA,
       {
         id: data.id,
@@ -393,7 +389,6 @@ let insertESGProfileAnswer = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
@@ -424,14 +419,13 @@ let fetchESGAnswerFromQuestionAndId = (questionNumber, optionId) => {
   const answers = realm
     .objects(ESG_PROFILE_ANSWERS_SCHEMA)
     .filtered("userId == '" + userId + "'");
-  const filteredAnswers = answers.filtered(
+  return answers.filtered(
     "questionNumber == '" +
       questionNumber +
       "' && optionId == '" +
       optionId +
       "'",
   );
-  return filteredAnswers;
 };
 
 let fetchESGAnswerFromQuestionNumber = questionNumber => {
@@ -473,7 +467,7 @@ let getAllProfileAnswer = () => {
 let insertCompleteRiskProfileAnswer = data => {
   const userId = getUserId();
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA,
       {
         id: data.id,
@@ -487,17 +481,16 @@ let insertCompleteRiskProfileAnswer = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
 // insert registration signup data
 let insertRegistrationData = data => {
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       REGISTRATION_SCHEMA,
       {
-        userId: parseInt(new Date().getTime()),
+        userId: parseInt(new Date().getTime(), 10),
         firstName: data.firstName,
         lastName: data.lastName,
         userEmail: data.userEmail,
@@ -505,7 +498,6 @@ let insertRegistrationData = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
@@ -537,7 +529,7 @@ let clearLoginUserData = () => {
 // insert login user data for auth
 let insertLoginUserData = data => {
   realm.write(() => {
-    const res = realm.create(
+    return realm.create(
       USER_PROFILE_SCHEMA,
       {
         userId: data.userId,
@@ -548,7 +540,6 @@ let insertLoginUserData = data => {
       },
       Realm.UpdateMode.Modified,
     );
-    return res;
   });
 };
 
