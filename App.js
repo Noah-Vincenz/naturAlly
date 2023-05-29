@@ -7,7 +7,7 @@ import {
   View,
   Modal,
   StyleSheet,
-  TouchableOpacity, Platform,
+  Platform,
 } from 'react-native';
 import {MyContext} from './src/main/util/Context';
 import {
@@ -38,7 +38,6 @@ import {FONT_FAMILY_NETTO_PRO} from './src/main/resources/styles/fontfamily';
 import {FONT_SIZE_EXTRA_SMALL} from './src/main/resources/styles/typography';
 import {createUser, createUserAccessToken} from './src/main/util/BanksApiUtils';
 
-const Stack = createStackNavigator();
 const moment = require('moment');
 
 export default App = ({navigation}) => {
@@ -62,8 +61,8 @@ export default App = ({navigation}) => {
     if (
       (available && biometryType === BiometryTypes.TouchID) ||
       (available && biometryType === BiometryTypes.FaceID)
-    ) { // iOS
-      return;
+    ) {
+      // iOS
     } else if (available && biometryType === BiometryTypes.Biometrics) { // Android
       rnBiometrics
         .simplePrompt({
@@ -241,9 +240,7 @@ export default App = ({navigation}) => {
           consumerKey,
           dispatch,
         ).then(existingUserAccessToken => {
-          if (
-            existingUserAccessToken == null
-          ) {
+          if (existingUserAccessToken == null) {
             // user does not yet exist
             getAsyncStorage('managementToken').then(
               managementAccessTokenFromStorage => {
@@ -284,15 +281,19 @@ export default App = ({navigation}) => {
         getAsyncStorage('User_data').then(userTokenFromStorage => {
           if (userTokenFromStorage != null) {
             userTokenFromStorage.loggedIn = false;
-            setAsyncStorage('User_data', userTokenFromStorage);
-            console.debug('dispatching signOutUser()');
+            setAsyncStorage('User_data', userTokenFromStorage).then(r => {
+              console.debug('User_data is not null; dispatching signOutUser()');
+              dispatch(signOutUser());
+            });
+          } else {
+            console.debug('User_data is null; dispatching signOutUser()');
             dispatch(signOutUser());
           }
         });
       },
       signInGoogle: async () => {
         try {
-          setAsyncStorage('User_data', 'googleAccessToken');
+          await setAsyncStorage('User_data', 'googleAccessToken');
           dispatch(signInUser('googleAccessToken'));
         } catch (error) {
           console.log(error);
