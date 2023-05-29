@@ -567,11 +567,7 @@ export function RiskProfilingScreen({route, navigation}) {
         return isSelected;
       }
     }
-    if (count === 7) {
-      return true;
-    } else {
-      return false;
-    }
+    return count === 7;
   };
   return (
     <SafeAreaView style={{flex: 1}} testID="@RiskProfileScreen">
