@@ -2,8 +2,6 @@ import {HomeInitialState} from './state';
 import {
   UPDATE_USER_DETAIL_FAILURE,
   UPDATE_USER_DETAIL_SUCCESS,
-  USER_DETAIL_FAILURE,
-  USER_DETAIL_SUCCESS,
   MY_FAMILY_DETAIL_SUCCESS,
   MY_FAMILY_DETAIL_FAILURE,
   NATURALLY_POINTS_SUCCESS,
@@ -14,20 +12,6 @@ export const homeReducer = (state = HomeInitialState, action) => {
   const type = action.type;
   const response = action.payload;
   switch (type) {
-    case USER_DETAIL_SUCCESS:
-      return {
-        ...state,
-        error: '',
-        userDetails: response,
-        isLoading: false,
-      };
-    case USER_DETAIL_FAILURE:
-      return {
-        ...state,
-        isLoading: false,
-        error: response,
-        userDetails: {},
-      };
     case UPDATE_USER_DETAIL_SUCCESS:
       return {
         ...state,
