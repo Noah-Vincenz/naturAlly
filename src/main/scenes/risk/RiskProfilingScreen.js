@@ -15,7 +15,7 @@ import {
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
 import {Row, Table, TableWrapper, Cols} from 'react-native-table-component';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {
   getAllRiskProfileAnswer,
   insertRiskProfileAnswer,
@@ -36,11 +36,18 @@ import {
   questionSixOptions,
   questionThreeOptions,
   questionTwoOptions,
-} from './util/RiskProfilingQuestionsData';
+} from '../profile/util/RiskProfilingQuestionsData';
 
 import {MyAppBar} from '../../components/MyAppBar';
-import {setAsyncStorage} from '../../util/StorageHelper';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import {updateUserDetailsAction} from '../../state/user/action-creator';
+import {
+  isSrri1,
+  isSrri2,
+  isSrri3,
+  isSrri4,
+  isSrri5,
+} from '../profile/util/RiskProfilingCalculation';
 
 // create a component
 export function RiskProfilingScreen({route, navigation}) {
@@ -69,6 +76,14 @@ export function RiskProfilingScreen({route, navigation}) {
   const [doneDisabled, setDoneDisabled] = useState(true);
   const [timeHorizonScore, setTimeHorizonScore] = useState(null);
   const [riskToleranceScore, setRiskToleranceScore] = useState(null);
+  const {userVenusSection} = route.params;
+
+  const [allAnswers, setAllAnswers] = useState(
+    userVenusSection.riskProfileAssessment
+      ? userVenusSection.riskProfileAssessment
+      : [],
+  );
+  const dispatch = useDispatch();
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -83,13 +98,14 @@ export function RiskProfilingScreen({route, navigation}) {
           setQuestionSevenPoints,
           7,
         );
-        setupInsertData({
+        setupAndInsertData({
           questionId: 7,
           item: questionSevenOptionsList[index],
         });
       }}
       selected={questionSevenOptionsList[index].selected}
       key={questionSevenOptionsList[index].id}
+      colour="venus"
     />
   );
 
@@ -108,9 +124,8 @@ export function RiskProfilingScreen({route, navigation}) {
 
   const flatListRef = useRef();
   const listArray = [1, 2, 3, 4, 5, 6, 7];
-  const [allAnswers, setAllAnswers] = useState(getAllRiskProfileAnswer());
 
-  const setupInsertData = ({questionId, item}) => {
+  const setupAndInsertData = ({questionId, item}) => {
     const riskAnswerObject = {
       id: questionId,
       questionNumber: questionId,
@@ -130,8 +145,15 @@ export function RiskProfilingScreen({route, navigation}) {
     let data = getAllRiskProfileAnswer();
     if (data) {
       setAllAnswers(data);
-      setUpAnswersOfAllQuestions();
+    } else {
+      // if no data in realm storage we will use DB data
+      setAllAnswers(
+        userVenusSection.riskProfileAssessment
+          ? userVenusSection.riskProfileAssessment
+          : [],
+      );
     }
+    setUpAnswersOfAllQuestions();
   };
 
   const setUpAnswersOfAllQuestions = () => {
@@ -195,6 +217,25 @@ export function RiskProfilingScreen({route, navigation}) {
     );
   };
 
+  const getRiskProfileScore = () => {
+    if (isSrri1(timeHorizonScore, riskToleranceScore)) {
+      return 1;
+    } else if (isSrri2(timeHorizonScore, riskToleranceScore)) {
+      return 2;
+    } else if (isSrri3(timeHorizonScore, riskToleranceScore)) {
+      return 3;
+    } else if (isSrri4(timeHorizonScore, riskToleranceScore)) {
+      return 4;
+    } else if (isSrri5(timeHorizonScore, riskToleranceScore)) {
+      return 5;
+    } else {
+      console.warn(
+        `could not calculate risk profile from timeHorizonScore [${timeHorizonScore}] riskToleranceScore [${riskToleranceScore}]; setting to -`,
+      );
+      return '-';
+    }
+  };
+
   const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
     let updatedState = list.map(it =>
       it.id === item.id ? {...it, selected: true} : {...it, selected: false},
@@ -206,34 +247,35 @@ export function RiskProfilingScreen({route, navigation}) {
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
   useEffect(() => {
-    callFetchSavedAnswers();
-    setDoneDisabled(
-      questionOnePoints == null ||
-        questionTwoPoints == null ||
-        questionThreePoints == null ||
-        questionFourPoints == null ||
-        questionFivePoints == null ||
-        questionSixPoints == null ||
-        questionSevenPoints == null,
-    );
-
-    if (questionOnePoints != null && questionTwoPoints != null) {
-      setTimeHorizonScore(questionOnePoints + questionTwoPoints);
-    }
-    if (
-      questionThreePoints != null &&
-      questionFourPoints != null &&
-      questionFivePoints != null &&
-      questionSixPoints != null
-    ) {
-      setRiskToleranceScore(
-        questionThreePoints +
-          questionFourPoints +
-          questionFivePoints +
-          questionSixPoints +
-          questionSevenPoints,
+    callFetchSavedAnswers().then(r => {
+      setDoneDisabled(
+        questionOnePoints == null ||
+          questionTwoPoints == null ||
+          questionThreePoints == null ||
+          questionFourPoints == null ||
+          questionFivePoints == null ||
+          questionSixPoints == null ||
+          questionSevenPoints == null,
       );
-    }
+
+      if (questionOnePoints != null && questionTwoPoints != null) {
+        setTimeHorizonScore(questionOnePoints + questionTwoPoints);
+      }
+      if (
+        questionThreePoints != null &&
+        questionFourPoints != null &&
+        questionFivePoints != null &&
+        questionSixPoints != null
+      ) {
+        setRiskToleranceScore(
+          questionThreePoints +
+            questionFourPoints +
+            questionFivePoints +
+            questionSixPoints +
+            questionSevenPoints,
+        );
+      }
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     questionOnePoints,
@@ -277,19 +319,32 @@ export function RiskProfilingScreen({route, navigation}) {
             <View
               key={generateKey(`mainView7${item}`)}
               style={styles.buttonContainer}>
-              {checkForAllAnswersGiven() ? (
+              {checkForAllAnswersGiven() && !doneDisabled ? (
                 <TouchableOpacity
                   onPress={() => {
-                    setAsyncStorage(
-                      'riskProfilingScore',
-                      timeHorizonScore + '',
+                    const answersToBeSavedFromRealm = getAllRiskProfileAnswer();
+                    console.log('updating DB with', answersToBeSavedFromRealm);
+                    userVenusSection.riskProfileAssessment =
+                      answersToBeSavedFromRealm;
+                    userVenusSection.riskProfileScore = getRiskProfileScore();
+                    userVenusSection.riskProfileCompleted = true;
+                    dispatch(
+                      updateUserDetailsAction(
+                        {
+                          venusSection: userVenusSection,
+                        },
+                        apiResponseStatus => {
+                          if (apiResponseStatus && apiResponseStatus === 204) {
+                            console.debug('Successfully updated user data');
+                          } else {
+                            console.debug('Failed to update user data');
+                          }
+                          navigation.navigate('RiskScreen', {
+                            isSuccessModalVisible: true,
+                          });
+                        },
+                      ),
                     );
-                    const answerGiven = checkForAllAnswersGiven();
-                    setAsyncStorage('checkForAllAnswersGiven', answerGiven);
-                    navigation.navigate('RiskScreen', {
-                      timeHorizonScore: timeHorizonScore,
-                      riskToleranceScore: riskToleranceScore,
-                    });
                   }}
                   style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
                   <Text style={styles.nextButtonTextStyle}>{'Submit'}</Text>
@@ -326,10 +381,11 @@ export function RiskProfilingScreen({route, navigation}) {
                   setQuestionOnePoints,
                   1,
                 );
-                setupInsertData({questionId: 1, item: item});
+                setupAndInsertData({questionId: 1, item: item});
                 updateRiskToleranceDisabled(item.points, questionTwoPoints);
               }}
               selected={item.selected}
+              colour="venus"
               key={item.id}>
               {t(`Profile.Risk.Question1.${item.name}`)}
             </RadioButtonWithTextNew>
@@ -348,10 +404,11 @@ export function RiskProfilingScreen({route, navigation}) {
                   setQuestionTwoPoints,
                   2,
                 );
-                setupInsertData({questionId: 2, item: item});
+                setupAndInsertData({questionId: 2, item: item});
                 updateRiskToleranceDisabled(item.points, questionOnePoints);
               }}
               selected={item.selected}
+              colour="venus"
               key={item.id}>
               {t(`Profile.Risk.Question2.${item.name}`)}
             </RadioButtonWithTextNew>
@@ -370,9 +427,10 @@ export function RiskProfilingScreen({route, navigation}) {
                   setQuestionThreePoints,
                   3,
                 );
-                setupInsertData({questionId: 3, item: item});
+                setupAndInsertData({questionId: 3, item: item});
               }}
               selected={item.selected}
+              colour="venus"
               key={item.id}
               disabled={riskToleranceDisabled === true}>
               {t(`Profile.Risk.Question3.${item.name}`)}
@@ -392,9 +450,10 @@ export function RiskProfilingScreen({route, navigation}) {
                   setQuestionFourPoints,
                   4,
                 );
-                setupInsertData({questionId: 4, item: item});
+                setupAndInsertData({questionId: 4, item: item});
               }}
               selected={item.selected}
+              colour="venus"
               key={item.id}
               disabled={riskToleranceDisabled === true}>
               {t(`Profile.Risk.Question4.${item.name}`)}
@@ -414,9 +473,10 @@ export function RiskProfilingScreen({route, navigation}) {
                   setQuestionFivePoints,
                   5,
                 );
-                setupInsertData({questionId: 5, item: item});
+                setupAndInsertData({questionId: 5, item: item});
               }}
               selected={item.selected}
+              colour="venus"
               key={item.id}
               disabled={riskToleranceDisabled === true}>
               {t(`Profile.Risk.Question5.${item.name}`)}
@@ -436,9 +496,10 @@ export function RiskProfilingScreen({route, navigation}) {
                   setQuestionSixPoints,
                   6,
                 );
-                setupInsertData({questionId: 6, item: item});
+                setupAndInsertData({questionId: 6, item: item});
               }}
               selected={item.selected}
+              colour="venus"
               key={item.id}
               disabled={riskToleranceDisabled === true}>
               {t(`Profile.Risk.Question6.${item.name}`)}
@@ -485,7 +546,7 @@ export function RiskProfilingScreen({route, navigation}) {
         </View>
         {item === 7 ? (
           <View style={{flexDirection: 'row'}}>
-            <Text style={styles.questionTextStyle}>{`     `}</Text>
+            <Text style={styles.questionTextStyle}>{'     '}</Text>
             <Text style={[styles.noteText, {flex: 1}]}>
               {t('Profile.Risk.Question7.note')}
             </Text>
