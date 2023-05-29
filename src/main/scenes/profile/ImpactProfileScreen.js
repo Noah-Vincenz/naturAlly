@@ -1,37 +1,15 @@
-import React, {useEffect, useRef, useState,useMemo} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {
-  FlatList,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {FlatList, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
-import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import {heightPercentageToDP as hp, widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
 import {useSelector} from 'react-redux';
-import {
-  deleteESGProfileAnswer,
-  fetchESGAnswerFromQuestionNumber,
-  getAllESGProfileAnswer,
-  insertESGProfileAnswer,
-} from '../../database/DatabaseConfig';
+import {deleteESGProfileAnswer, fetchESGAnswerFromQuestionNumber, getAllESGProfileAnswer, insertESGProfileAnswer} from '../../database/DatabaseConfig';
 import {RadioButtonWithTextNew} from '../../model/RadioButtons';
 import {FONT_SIZE_SMALL_15} from 'resources/styles/typography';
-import {
-  questionFourOptions,
-  questionOneOptions,
-  questionThreeOptions,
-  questionTwoOptions,
-  weightingsDict,
-} from './util/EsgProfilingQuestionsData';
-import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
+import {questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions, weightingsDict} from './util/EsgProfilingQuestionsData';
+import {STEPPER_GRAY, WHITE} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 
@@ -99,10 +77,10 @@ export function ImpactProfileScreen({navigation}) {
     setDoneDisabled(questionTwoPoints == null || questionFourPoints == null);
     if (questionTwoPoints != null && questionFourPoints != null) {
       setOverallPoints(
-      questionOnePoints +
-      questionTwoPoints +
-      questionThreePoints +
-      questionFourPoints,
+        questionOnePoints +
+          questionTwoPoints +
+          questionThreePoints +
+          questionFourPoints,
       );
     }
   }, [
@@ -232,11 +210,7 @@ export function ImpactProfileScreen({navigation}) {
     for (let i = 0; i < optionList.length; i++) {
       const element = optionList[i];
       if (element.id === item.id) {
-        if (item.selected) {
-          element.selected = false;
-        } else {
-          element.selected = true;
-        }
+        element.selected = !item.selected;
       }
       returnList.push(element);
     }
@@ -276,7 +250,6 @@ export function ImpactProfileScreen({navigation}) {
     }
   };
 
-  
   const setupInsertDataForMultiSelect = ({questionId, item, selected}) => {
     const riskAnswerObject = {
       id: generateUpcomingId(),
@@ -340,83 +313,81 @@ export function ImpactProfileScreen({navigation}) {
     return (
       <ScrollView style={styles.questionsContainer} key={`${item}`}>
         {/* <ScrollView key={generateKey(`scroll${item}`)}> */}
-          <View style={styles.subContainer}>
-            <Text style={styles.whiteTextStyle}>
-              {t('Profile.ESG.sustainability_profile')}
-            </Text>
-            <View style={styles.stepperContainer}>
-              <StepIndicator
-                customStyles={customStyles}
-                // labels={labels}
-                renderStepIndicator={renderStepIndicator}
-                currentPosition={stepperCurrentIndex}
-                direction="horizontal"
-                stepCount={listArray.length}
-              />
-            </View>
+        <View style={styles.subContainer}>
+          <Text style={styles.whiteTextStyle}>
+            {t('Profile.ESG.sustainability_profile')}
+          </Text>
+          <View style={styles.stepperContainer}>
+            <StepIndicator
+              customStyles={customStyles}
+              // labels={labels}
+              renderStepIndicator={renderStepIndicator}
+              currentPosition={stepperCurrentIndex}
+              direction="horizontal"
+              stepCount={listArray.length}
+            />
           </View>
+        </View>
 
-          {renderTitle(item)}
-          <View
-             key={generateKey(`scrollView${item}`)}
-            style={styles.modalContainer}>
-            {renderOptionsList(item)}
-          </View>
-          
-            
-          <View style={styles.buttonContainer}>
-            {stepperCurrentIndex === 0 ? (
-              <View
-                style={[
-                  styles.nextButtonViewStyle,
-                  { backgroundColor: 'translucent' },
-                ]}
-              />
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex - 1);
-                }}
-                style={styles.backButtonViewStyle}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.ESG.backBTN')}
-                </Text>
-              </TouchableOpacity>
-            )}
-            {stepperCurrentIndex === listArray.length - 1 ? (
-              <TouchableOpacity
-                onPress={() => {
-                  var portfolioList = calculatePortfolio(overallPoints);
-                  scrollFlatListToPosition(0);
-                  navigation.navigate('ImpactScreen', {
-                    esgScore: overallPoints,
-                    portfolioList: portfolioList,
-                  });
-                }}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.ESG.saveBTN')}
-                </Text>
-              </TouchableOpacity>
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  scrollFlatListToPosition(stepperCurrentIndex + 1);
-                }}
-                style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                <Text style={styles.nextButtonTextStyle}>
-                  {t('Profile.ESG.nextBTN')}
-                </Text>
-              </TouchableOpacity>
-            )}
-          </View>
+        {renderTitle(item)}
+        <View
+          key={generateKey(`scrollView${item}`)}
+          style={styles.modalContainer}>
+          {renderOptionsList(item)}
+        </View>
+
+        <View style={styles.buttonContainer}>
+          {stepperCurrentIndex === 0 ? (
+            <View
+              style={[
+                styles.nextButtonViewStyle,
+                {backgroundColor: 'translucent'},
+              ]}
+            />
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                scrollFlatListToPosition(stepperCurrentIndex - 1);
+              }}
+              style={styles.backButtonViewStyle}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.ESG.backBTN')}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {stepperCurrentIndex === listArray.length - 1 ? (
+            <TouchableOpacity
+              onPress={() => {
+                var portfolioList = calculatePortfolio(overallPoints);
+                scrollFlatListToPosition(0);
+                navigation.navigate('ImpactScreen', {
+                  esgScore: overallPoints,
+                  portfolioList: portfolioList,
+                });
+              }}
+              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.ESG.saveBTN')}
+              </Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                scrollFlatListToPosition(stepperCurrentIndex + 1);
+              }}
+              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              <Text style={styles.nextButtonTextStyle}>
+                {t('Profile.ESG.nextBTN')}
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
         {/* </ScrollView> */}
       </ScrollView>
     );
   };
 
   const renderOptionsList = optionsItem => {
-
     switch (optionsItem) {
       case 1:
         return questionOneOptionsList.map((item, index) => (
@@ -437,6 +408,7 @@ export function ImpactProfileScreen({navigation}) {
                 );
               }}
               selected={item.selected}
+              colour="earth"
               key={item.id}>
               {t(`Profile.ESG.Question1.${item.name}`)}
             </RadioButtonWithTextNew>
@@ -460,6 +432,7 @@ export function ImpactProfileScreen({navigation}) {
                 setupInsertData({questionId: 2, item: item});
               }}
               selected={item.selected}
+              colour="earth"
               key={item.id}>
               {t(`Profile.ESG.Question2.${item.name}`)}
             </RadioButtonWithTextNew>
@@ -498,6 +471,7 @@ export function ImpactProfileScreen({navigation}) {
                 // });
               }}
               selected={item.selected}
+              colour="earth"
               key={item.id}>
               {t(`Profile.ESG.Question3.${item.name}`)}
             </RadioButtonWithTextNew>
@@ -517,9 +491,10 @@ export function ImpactProfileScreen({navigation}) {
                   setQuestionFourOptionsList,
                   setQuestionFourPoints,
                 );
-                setupInsertData({ questionId: 4, item: item });
+                setupInsertData({questionId: 4, item: item});
               }}
               selected={item.selected}
+              colour="earth"
               key={item.id}>
               {t(`Profile.ESG.Question4.${item.name}`)}
             </RadioButtonWithTextNew>
@@ -542,7 +517,7 @@ export function ImpactProfileScreen({navigation}) {
     );
   };
 
-  const onViewableItemsChanged = useRef(({ viewableItems, changed }) => {
+  const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
     if (changed && changed.length > 0) {
       setStepperCurrentIndex(changed[0].index);
     }
@@ -561,13 +536,11 @@ export function ImpactProfileScreen({navigation}) {
   };
 
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
-    const iconConfig = {
+    return {
       name: 'check',
       color: stepStatus === 'finished' ? theme.WHITE : theme.BLUE_EARTH,
       size: 10,
     };
-
-    return iconConfig;
   };
 
   const renderStepIndicator = (params: any) => (
@@ -575,9 +548,7 @@ export function ImpactProfileScreen({navigation}) {
   );
 
   return (
-    <SafeAreaView style={{ flex: 1 }}
-      testID="@ImpactProfileScreen"
-    >
+    <SafeAreaView style={{flex: 1}} testID="@ImpactProfileScreen">
       <View style={styles.container} testID="@ImpactProfile">
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
@@ -588,23 +559,25 @@ export function ImpactProfileScreen({navigation}) {
           rightFirstImage={require('../../resources/img/ic-chat.png')}
         />
         <View testID="@FlatList">
-
-        {useMemo(() =>  <FlatList
-            ref={flatListRef}
-            style={styles.flatListStyle}
-            persistentScrollbar={false}
-            onViewableItemsChanged={onViewableItemsChanged.current}
-            viewabilityConfig={viewabilityConfig}
-            horizontal={true}
-            scrollEventThrottle={0}
-            pagingEnabled={true}
-             scrollEnabled={true}
-            data={listArray}
-            renderItem={renderItem}
-            showsVerticalScrollIndicator={false}
-
-          />,[listArray])}
-
+          {useMemo(
+            () => (
+              <FlatList
+                ref={flatListRef}
+                style={styles.flatListStyle}
+                persistentScrollbar={false}
+                onViewableItemsChanged={onViewableItemsChanged.current}
+                viewabilityConfig={viewabilityConfig}
+                horizontal={true}
+                scrollEventThrottle={0}
+                pagingEnabled={true}
+                scrollEnabled={true}
+                data={listArray}
+                renderItem={renderItem}
+                showsVerticalScrollIndicator={false}
+              />
+            ),
+            [listArray],
+          )}
         </View>
       </View>
     </SafeAreaView>
@@ -689,9 +662,6 @@ const getStyles = theme =>
       marginHorizontal: wp('2%'),
       paddingBottom: hp('10%'),
       flexGrow: 1,
-
-
-
     },
     stepperContainer: {
       marginVertical: hp('1.8%'),
