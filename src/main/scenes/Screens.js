@@ -21,7 +21,7 @@ import {RiskNavStack} from './risk/navigators/RiskNavStack';
 import {PreferenceNavStack} from './preferences/PreferenceNavStack';
 import {ImpactProfileScreen} from './profile/ImpactProfileScreen';
 import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
-import {RiskProfilingScreen} from './profile/RiskProfilingScreen';
+import {RiskProfilingScreen} from './risk/RiskProfilingScreen';
 import {SettingsNavStack} from './Settings/navigators/SettingsNavStack';
 import Toast from 'react-native-toast-message';
 import {signOutManagement} from '../../main/state/auth/action-creator';
