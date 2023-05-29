@@ -363,6 +363,7 @@ export function EsgProfilingNewScreen({navigation}) {
               );
             }}
             selected={item.selected}
+            colour="earth"
             key={item.id}>
             {t(`Profile.ESG.Question1.${item.name}`)}
           </RadioButtonWithTextNew>
@@ -382,6 +383,7 @@ export function EsgProfilingNewScreen({navigation}) {
               setupInsertData({questionId: 2, item: item});
             }}
             selected={item.selected}
+            colour="earth"
             key={item.id}>
             {t(`Profile.ESG.Question2.${item.name}`)}
           </RadioButtonWithTextNew>
@@ -416,6 +418,7 @@ export function EsgProfilingNewScreen({navigation}) {
               // });
             }}
             selected={item.selected}
+            colour="earth"
             key={item.id}>
             {t(`Profile.ESG.Question3.${item.name}`)}
           </RadioButtonWithTextNew>
@@ -434,6 +437,7 @@ export function EsgProfilingNewScreen({navigation}) {
               setupInsertData({questionId: 4, item: item});
             }}
             selected={item.selected}
+            colour="earth"
             key={item.id}>
             {t(`Profile.ESG.Question4.${item.name}`)}
           </RadioButtonWithTextNew>
