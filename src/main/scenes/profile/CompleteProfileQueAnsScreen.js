@@ -1,40 +1,15 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {
-  FlatList,
-  SafeAreaView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  ScrollView,
-  Platform,
-} from 'react-native';
+import {FlatList, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
-import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from 'react-native-responsive-screen';
+import {heightPercentageToDP as hp, widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
 import {useSelector} from 'react-redux';
-import {
-  getAllProfileAnswer,
-  insertProfileAnswer,
-} from '../../database/DatabaseConfig';
+import {getAllProfileAnswer, insertProfileAnswer} from '../../database/DatabaseConfig';
 import {RadioButtonWithTextNew} from '../../model/RadioButtons';
-import {
-  FONT_SIZE_SMALL,
-  FONT_SIZE_SMALL_12,
-  FONT_SIZE_SMALL_15,
-} from '../../resources/styles/typography';
-import {
-  questionFiveOptions,
-  questionFourOptions,
-  questionOneOptions,
-  questionThreeOptions,
-  questionTwoOptions,
-} from './util/CompletProfileQuestionsData';
-import {WHITE, STEPPER_GRAY} from 'resources/styles/colours';
+import {FONT_SIZE_SMALL, FONT_SIZE_SMALL_12, FONT_SIZE_SMALL_15} from '../../resources/styles/typography';
+import {questionFiveOptions, questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions} from './util/CompletProfileQuestionsData';
+import {STEPPER_GRAY, WHITE} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 
@@ -181,10 +156,9 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   }
 
   const updateMultipleOptionsState = (list, item, index) => {
-    let updatedState = list[index].map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    list[index] = list[index].map(it =>
+        it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
-    list[index] = updatedState;
     return list;
   };
   const updateOptionsState = (optionList, element) => {
@@ -213,10 +187,9 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     setPoints,
     index,
   ) => {
-    let updatedState = list[index].map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+    list[index] = list[index].map(it =>
+        it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
-    list[index] = updatedState;
     setList(list);
     setPoints(item.id);
   };
@@ -272,11 +245,12 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                         subItem - 1,
                       );
                       let qID = `${item}${subItem}`;
-                      let intQId = parseInt(qID);
+                      let intQId = parseInt(qID, 10);
                       forceUpdate();
                       setupInsertData({questionId: intQId, item: optionItem});
                     }}
                     selected={optionItem.selected}
+                    colour="sun"
                     key={generateKey(`radioButton${index}${subItem}`)}>
                     {t(
                       `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
@@ -318,6 +292,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                       setupInsertData({questionId: intQId, item: optionItem});
                     }}
                     selected={optionItem.selected}
+                    colour="sun"
                     key={`${item}${subItem}${index}`}>
                     {t(
                       `Profile.CompleteProfile.Question${item}${subItem}.${optionItem.name}`,
@@ -372,6 +347,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                 setupInsertData({questionId: 1, item: item});
               }}
               selected={item.selected}
+              colour="sun"
               key={item.id}>
               {t(`Profile.CompleteProfile.Question1.${item.name}`)}
             </RadioButtonWithTextNew>
@@ -393,6 +369,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                 setupInsertData({questionId: 2, item: item});
               }}
               selected={item.selected}
+              colour="sun"
               key={item.id}>
               {t(`Profile.CompleteProfile.Question2.${item.name}`)}
             </RadioButtonWithTextNew>
@@ -414,6 +391,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                 setupInsertData({questionId: 3, item: item});
               }}
               selected={item.selected}
+              colour="sun"
               key={item.id}>
               {t(`Profile.CompleteProfile.Question3.${item.name}`)}
             </RadioButtonWithTextNew>
@@ -496,13 +474,11 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   };
 
   const getStepIndicatorIconConfig = ({position, stepStatus}) => {
-    const iconConfig = {
+    return {
       name: 'check',
       color: stepStatus === 'finished' ? theme.WHITE : theme.ORANGE_SUN,
       size: 10,
     };
-
-    return iconConfig;
   };
 
   const renderStepIndicator = (params: any) => (
