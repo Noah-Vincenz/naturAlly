@@ -3,7 +3,6 @@ import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
 import {ORANGE_RISK} from '../resources/styles/colours';
 import {
   FONT_SIZE_EXTRA_SMALL,
-  FONT_SIZE_STANDARD_SMALL,
 } from '../resources/styles/typography';
 import {useSelector} from 'react-redux';
 import {
@@ -40,7 +39,9 @@ export const RadioButtonWithText = ({
         <Text
           style={[
             styles.radioButtonText,
-            !selected && unSelectedTextColor ? {color: theme.TERTIARY_TEXT_COLOR} : {},
+            !selected && unSelectedTextColor
+              ? {color: theme.TERTIARY_TEXT_COLOR}
+              : {},
           ]}>
           {children}
         </Text>
@@ -52,7 +53,12 @@ const generateKey = pre => {
   return `${pre}_${new Date().getTime()}`;
 };
 
-export const RadioButtonWithTextNew = ({onPress, selected, children}) => {
+export const RadioButtonWithTextNew = ({
+  onPress,
+  selected,
+  children,
+  colour,
+}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
@@ -61,7 +67,11 @@ export const RadioButtonWithTextNew = ({onPress, selected, children}) => {
         <Image
           source={
             selected === true
-              ? require('../resources/img/ic-radio-check.png')
+              ? colour === 'earth'
+                ? require('../resources/img/ic-radio-check-earth.png')
+                : colour === 'venus'
+                ? require('../resources/img/ic-radio-check-venus.png')
+                : require('../resources/img/ic-radio-check-sun.png')
               : require('../resources/img/ic-radio-uncheck.png')
           }
           style={styles.radioIconStyle}
@@ -75,7 +85,7 @@ export const RadioButtonWithTextNew = ({onPress, selected, children}) => {
   );
 };
 
-export const TableRadioButtonNew = ({onPress, selected}) => {
+export const TableRadioButtonNew = ({onPress, selected, colour}) => {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   return (
@@ -84,7 +94,11 @@ export const TableRadioButtonNew = ({onPress, selected}) => {
         <Image
           source={
             selected === true
-              ? require('../resources/img/ic-radio-check.png')
+              ? colour === 'earth'
+                ? require('../resources/img/ic-radio-check-earth.png')
+                : colour === 'venus'
+                ? require('../resources/img/ic-radio-check-venus.png')
+                : require('../resources/img/ic-radio-check-sun.png')
               : require('../resources/img/ic-radio-uncheck.png')
           }
           style={styles.radioIconStyle}
