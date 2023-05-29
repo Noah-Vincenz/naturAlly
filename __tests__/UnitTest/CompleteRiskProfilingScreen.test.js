@@ -1,23 +1,24 @@
 import '@testing-library/jest-native/extend-expect';
 import 'react-native-gesture-handler/jestSetup';
-import axios from 'axios';
-import {baseurl} from '../../src/main/config/authConfig';
-import {
-  fireEvent,
-  render,
-  screen,
-  toHaveProp,
-} from '@testing-library/react-native';
+import {render} from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {CompleteRiskProfilingScreen} from '../../src/main/scenes/risk/CompleteRiskProfilingScreen';
 import realm from '../../src/main/database/DatabaseConfig';
 
 const getTestData = () => {
-  const mock = jest.fn();
+  const mockedParams = {
+    route: {
+      params: {
+        userVenusSection: {
+          completeRiskProfileAssessment: [],
+        },
+      },
+    },
+  };
   return ({getByText, getByTestId} = render(
     <Provider store={store}>
-      <CompleteRiskProfilingScreen />
+      <CompleteRiskProfilingScreen {...mockedParams} />
     </Provider>,
   ));
 };
@@ -60,7 +61,7 @@ describe('Test Risk loading Screen', () => {
 
   it('test App bar title', () => {
     const testId = getTestData();
-    const element = testId.getByTestId('@CompleteRisk').children[0]
+    const element = testId.getByTestId('@CompleteRisk').children[0];
     expect(element.props.titleName).toBe('Profile.CompleteRisk.header');
   });
 
