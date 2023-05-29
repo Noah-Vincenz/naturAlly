@@ -9,7 +9,10 @@ import {
 
 const {POST, GET, PATCH, DELETE} = axios;
 
-const updateUserDetails = (params: UserUpdateModel, options: OptionsModel) => {
+const updateUserRegistrationDetails = (
+  params: UserUpdateModel,
+  options: OptionsModel,
+) => {
   POST('userBasicInfoUpdate', params, options);
 };
 
@@ -40,7 +43,7 @@ export interface UserLoginModel {
 }
 
 export {
-  updateUserDetails,
+  updateUserRegistrationDetails,
   myFamilyProfileDetails,
   naturallyPointsData,
   deleteUserModule,

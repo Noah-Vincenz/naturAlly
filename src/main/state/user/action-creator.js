@@ -8,6 +8,7 @@ import {
   getUserDetails,
   getUserRiskProfileScore,
   getUserSustainabilityProfileScore,
+  updateUserDetails,
 } from '../../services/models/user.model';
 
 export const getUserDetailAction = (params, callback) => {
@@ -25,6 +26,31 @@ export const getUserDetailAction = (params, callback) => {
           payload: error.message
             ? {message: error.message}
             : {message: 'Failed to retrieve user details'},
+        });
+      },
+      showLoading: true,
+    });
+  };
+};
+
+export const updateUserDetailsAction = (params, callback) => {
+  return dispatch => {
+    updateUserDetails(params, {
+      success: async (data, status) => {
+        if (callback) {
+          callback(status);
+        }
+        dispatch({
+          type: USER_DETAIL_SUCCESS,
+          payload: 'User updated successfully',
+        });
+      },
+      error: error => {
+        dispatch({
+          type: USER_DETAIL_FAILURE,
+          payload: error.message
+            ? {message: error.message}
+            : {message: 'Failed to update user details'},
         });
       },
       showLoading: true,
