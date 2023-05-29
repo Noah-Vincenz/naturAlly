@@ -47,11 +47,12 @@ export function RiskScreen({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {isSuccessModalVisible} = route.params;
-  const [successModalVisible, setSuccessModalVisible] = useState(false);
+  const [successModalVisible, setSuccessModalVisible] = useState(
+    isSuccessModalVisible,
+  );
 
   useEffect(() => {
     setSuccessModalVisible(isSuccessModalVisible);
-    console.log('pulling risk profile from DB');
     // to run whenever screen is loading
     return navigation.addListener('focus', () => {
       dispatch(
@@ -99,6 +100,7 @@ export function RiskScreen({route, navigation}) {
             }
           } else {
             console.debug('Failed to retrieve user risk score data');
+            setSrriProfile('-');
           }
         }),
       );
