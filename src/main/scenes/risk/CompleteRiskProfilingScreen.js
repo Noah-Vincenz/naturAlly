@@ -62,8 +62,6 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
 
   const [datapo, setDatapo] = useState();
 
-  console.log('postion', datapo);
-
   const [doneDisabled, setDoneDisabled] = useState(true);
   const dispatch = useDispatch();
   const [timeHorizonScore, setTimeHorizonScore] = useState(null);
