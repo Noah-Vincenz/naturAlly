@@ -8,7 +8,7 @@ import {useSelector} from 'react-redux';
 import {deleteESGProfileAnswer, fetchESGAnswerFromQuestionNumber, getAllESGProfileAnswer, insertESGProfileAnswer} from '../../database/DatabaseConfig';
 import {RadioButtonWithTextNew} from '../../model/RadioButtons';
 import {FONT_SIZE_SMALL_15} from 'resources/styles/typography';
-import {questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions, weightingsDict} from './util/EsgProfilingQuestionsData';
+import {questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions, weightingsDict} from '../profile/util/EsgProfilingQuestionsData';
 import {STEPPER_GRAY, WHITE} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
