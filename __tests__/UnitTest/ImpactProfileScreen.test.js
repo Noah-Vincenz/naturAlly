@@ -10,7 +10,7 @@ import {
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import {ImpactProfileScreen} from '../../src/main/scenes/profile/ImpactProfileScreen';
+import {ImpactProfilingScreen} from '../../src/main/scenes/impact/ImpactProfilingScreen.js';
 import {getAppToken} from '../../src/main/util/appToken';
 import {I18nManager, Platform} from 'react-native';
 import realm from '../../src/main/database/DatabaseConfig';
@@ -22,7 +22,7 @@ const getTestData = () => {
   };
   return ({getByText, getByTestId} = render(
     <Provider store={store}>
-      <ImpactProfileScreen {...props} />
+      <ImpactProfilingScreen {...props} />
     </Provider>,
   ));
 };
@@ -91,7 +91,7 @@ describe("Test Impact profile screen's APIs", () => {
 
 describe('Test Impact Profile Screen', () => {
   it('test screen Component', () => {
-    const testIdName = '@ImpactProfileScreen';
+    const testIdName = '@ImpactProfilingScreen';
     const testId = getTestData();
     const foundScreen = testId.getByTestId(testIdName);
     expect(foundScreen).toBeTruthy();

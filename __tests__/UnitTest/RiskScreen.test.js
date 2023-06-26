@@ -1,10 +1,10 @@
+import React from 'react';
 import '@testing-library/jest-native/extend-expect';
 import 'react-native-gesture-handler/jestSetup';
 import {render, waitFor} from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
 import {RiskScreen} from '../../src/main/scenes/risk/RiskScreen';
-import React from 'react';
 
 const getTestData = () => {
   const mockedParams = {
