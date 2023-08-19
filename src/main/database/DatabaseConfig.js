@@ -3,10 +3,11 @@ import Realm from 'realm';
 export const QUESTIONS_SCHEMA = 'QuestionsSchema';
 export const OPTIONS_SCHEMA = 'OptionsSchema';
 export const CATEGORIES_SCHEMA = 'CategoriesSchema';
-export const PROFILE_ANSWERS_SCHEMA = 'ProfileAnswersSchema';
+export const COMPLETE_PROFILE_ANSWERS_SCHEMA = 'CompleteProfileAnswersSchema';
 export const RISK_PROFILE_ANSWERS_SCHEMA = 'RiskProfileAnswersSchema';
 export const COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA =
   'CompleteRiskProfileAnswersSchema';
+export const ESG_PROFILE_ANSWERS_SUB_SCHEMA = 'ESGProfileAnswersSubSchema';
 export const ESG_PROFILE_ANSWERS_SCHEMA = 'ESGProfileAnswersSchema';
 export const USER_PROFILE_SCHEMA = 'UserProfileSchema';
 export const REGISTRATION_SCHEMA = 'RegistrationSchema';
@@ -146,9 +147,9 @@ CompleteRiskProfileAnswerSchema = {
   primaryKey: 'id',
 };
 
-class ESGProfileAnswerSchema extends Realm.Object {}
-ESGProfileAnswerSchema = {
-  name: ESG_PROFILE_ANSWERS_SCHEMA,
+class ESGProfileAnswerSubSchema extends Realm.Object {}
+ESGProfileAnswerSubSchema = {
+  name: ESG_PROFILE_ANSWERS_SUB_SCHEMA,
   properties: {
     id: 'int',
     questionNumber: 'int?',
@@ -160,9 +161,22 @@ ESGProfileAnswerSchema = {
   primaryKey: 'id',
 };
 
-class ProfileAnswerSchema extends Realm.Object {}
-ProfileAnswerSchema = {
-  name: PROFILE_ANSWERS_SCHEMA,
+class ESGProfileAnswerSchema extends Realm.Object {}
+ESGProfileAnswerSchema = {
+  name: ESG_PROFILE_ANSWERS_SCHEMA,
+  properties: {
+    esgProfileAnswerSchema: {
+      type: 'list',
+      objectType: ESG_PROFILE_ANSWERS_SUB_SCHEMA,
+    },
+    userId: 'string',
+  },
+  primaryKey: 'userId',
+};
+
+class CompleteProfileAnswerSchema extends Realm.Object {}
+CompleteProfileAnswerSchema = {
+  name: COMPLETE_PROFILE_ANSWERS_SCHEMA,
   properties: {
     id: 'int',
     questionNumber: 'int?',
@@ -178,8 +192,9 @@ ProfileAnswerSchema = {
 let realm = new Realm({
   schema: [
     RiskProfileAnswerSchema,
+    ESGProfileAnswerSubSchema,
     ESGProfileAnswerSchema,
-    ProfileAnswerSchema,
+    CompleteProfileAnswerSchema,
     CompleteRiskProfileAnswerSchema,
     UserProfileSchema,
     RegistrationSchema,
@@ -190,8 +205,7 @@ let realm = new Realm({
   schemaVersion: 8,
 });
 
-// Add a Risk Profile Answers using parameters
-let insertRiskProfileAnswer = data => {
+let insertRiskProfileAnswerFromDb = data => {
   const userId = getUserId();
   realm.write(() => {
     return realm.create(
@@ -206,6 +220,43 @@ let insertRiskProfileAnswer = data => {
       },
       Realm.UpdateMode.Modified,
     );
+  });
+};
+
+// Add a Risk Profile Answers using parameters
+let insertRiskProfileAnswer = data => {
+  const userId = getUserId();
+  realm.write(() => {
+    let dataToBeInserted = {
+      id: data.id,
+      questionNumber: data.questionNumber,
+      optionId: data.optionId,
+      optionName: data.optionName,
+      points: data.points,
+      userId: userId,
+    };
+    const existingData = realm
+      .objects(RISK_PROFILE_ANSWERS_SCHEMA)
+      .filtered("userId == '" + userId + "'");
+    if (existingData.length === 0) {
+      return realm.create(
+        RISK_PROFILE_ANSWERS_SCHEMA,
+        dataToBeInserted,
+        Realm.UpdateMode.Modified,
+      );
+    } else {
+      // delete sub schema items first and then insert parent schema so that we only have single option selected and do not keep old options
+      const existingOptions = realm
+        .objects(RISK_PROFILE_ANSWERS_SCHEMA)
+        .filtered("userId == '" + userId + "'")
+        .filtered("questionNumber == '" + data.questionNumber + "'");
+      realm.delete(existingOptions);
+      return realm.create(
+        RISK_PROFILE_ANSWERS_SCHEMA,
+        dataToBeInserted,
+        Realm.UpdateMode.Modified,
+      );
+    }
   });
 };
 
@@ -373,12 +424,11 @@ let deleteSafeData = userId => {
   });
 };
 
-// Add a ESG Profile Answers using parameters
-let insertESGProfileAnswer = data => {
+let insertESGProfileAnswerFromDb = data => {
   const userId = getUserId();
   realm.write(() => {
     return realm.create(
-      ESG_PROFILE_ANSWERS_SCHEMA,
+      ESG_PROFILE_ANSWERS_SUB_SCHEMA,
       {
         id: data.id,
         questionNumber: data.questionNumber,
@@ -389,6 +439,72 @@ let insertESGProfileAnswer = data => {
       },
       Realm.UpdateMode.Modified,
     );
+  });
+};
+
+// Add a ESG Profile Answers using parameters
+let insertESGProfileAnswer = data => {
+  const userId = getUserId();
+  realm.write(() => {
+    let dataToBeInserted = {
+      id: data.id,
+      questionNumber: data.questionNumber,
+      optionId: data.optionId,
+      optionName: data.optionName,
+      points: data.points,
+      userId: userId,
+    };
+    console.debug('data to be inserted', dataToBeInserted);
+    let nestedDataToBeInserted = {
+      esgProfileAnswerSchema: [dataToBeInserted],
+      userId: userId,
+    };
+    const existingData = realm
+      .objects(ESG_PROFILE_ANSWERS_SUB_SCHEMA)
+      .filtered("userId == '" + userId + "'");
+    if (existingData.length === 0) {
+      console.debug('no corresponding data found in realm');
+      return realm.create(
+        ESG_PROFILE_ANSWERS_SCHEMA,
+        nestedDataToBeInserted,
+        Realm.UpdateMode.Modified,
+      );
+    } else {
+      // we already have data stored
+      console.debug('corresponding data found in realm');
+      const filteredUserQuestionData = existingData.filtered(
+        "questionNumber == '" + data.questionNumber + "'",
+      );
+      if (
+        filteredUserQuestionData.length > 0 &&
+        (data.questionNumber === 1 || data.questionNumber === 3)
+      ) {
+        // if we have multi select radio buttons we want to allow multiple options instead of replacing current selection
+        let filteredDataCopy = [...filteredUserQuestionData];
+        filteredDataCopy.push(dataToBeInserted);
+        return realm.create(
+          ESG_PROFILE_ANSWERS_SCHEMA,
+          {
+            esgProfileAnswerSchema: filteredDataCopy,
+            userId: userId,
+          },
+          Realm.UpdateMode.Modified,
+        );
+      } else {
+        // delete sub schema items first and then insert parent schema so that we only have single option selected and do not keep old options
+        console.debug('single selection item');
+        const existingOptions = realm
+          .objects(ESG_PROFILE_ANSWERS_SUB_SCHEMA)
+          .filtered("userId == '" + userId + "'")
+          .filtered("questionNumber == '" + data.questionNumber + "'");
+        realm.delete(existingOptions);
+        return realm.create(
+          ESG_PROFILE_ANSWERS_SCHEMA,
+          nestedDataToBeInserted,
+          Realm.UpdateMode.Modified,
+        );
+      }
+    }
   });
 };
 
@@ -396,75 +512,128 @@ let insertESGProfileAnswer = data => {
 let getAllESGProfileAnswer = () => {
   const userId = getUserId();
   return realm
-    .objects(ESG_PROFILE_ANSWERS_SCHEMA)
+    .objects(ESG_PROFILE_ANSWERS_SUB_SCHEMA)
     .filtered("userId == '" + userId + "'");
 };
 
 // Delete ESG Profile Answer
 let deleteESGProfileAnswer = (questionNumber, optionId) => {
+  const userId = getUserId();
   realm.write(() => {
-    const answers = realm.objects(ESG_PROFILE_ANSWERS_SCHEMA);
-    const filteredQuestion = answers.filtered(
-      "questionNumber == '" + questionNumber + "'",
-    );
+    const answers = realm.objects(ESG_PROFILE_ANSWERS_SUB_SCHEMA);
+    const filteredQuestion = answers
+      .filtered("userId == '" + userId + "'")
+      .filtered("questionNumber == '" + questionNumber + "'");
     const filteredAnswers = filteredQuestion.filtered(
-      " optionId == '" + optionId + "'",
+      "optionId == '" + optionId + "'",
     );
     realm.delete(filteredAnswers);
   });
 };
 
-let fetchESGAnswerFromQuestionAndId = (questionNumber, optionId) => {
+// Delete Risk Profile Answer
+let deleteRiskProfileAnswer = (questionNumber, optionId) => {
   const userId = getUserId();
-  const answers = realm
-    .objects(ESG_PROFILE_ANSWERS_SCHEMA)
-    .filtered("userId == '" + userId + "'");
-  return answers.filtered(
-    "questionNumber == '" +
-      questionNumber +
-      "' && optionId == '" +
-      optionId +
-      "'",
-  );
+  realm.write(() => {
+    const answers = realm.objects(RISK_PROFILE_ANSWERS_SCHEMA);
+    const filteredQuestion = answers
+      .filtered("userId == '" + userId + "'")
+      .filtered("questionNumber == '" + questionNumber + "'");
+    const filteredAnswers = filteredQuestion.filtered(
+      "optionId == '" + optionId + "'",
+    );
+    realm.delete(filteredAnswers);
+  });
 };
 
-let fetchESGAnswerFromQuestionNumber = questionNumber => {
+// Delete Complete Risk Profile Answer
+let deleteCompleteRiskProfileAnswer = (questionNumber, optionId) => {
   const userId = getUserId();
-  const answers = realm
-    .objects(ESG_PROFILE_ANSWERS_SCHEMA)
-    .filtered("userId == '" + userId + "'");
-  return answers.filtered("questionNumber = '" + questionNumber + "'");
+  realm.write(() => {
+    const answers = realm.objects(COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA);
+    console.debug('deleting for questionNumber', questionNumber);
+    console.debug('and userId', userId);
+    console.debug(answers);
+    const filteredQuestion = answers
+      .filtered("userId == '" + userId + "'")
+      .filtered("questionNumber == '" + questionNumber + "'");
+    console.debug(filteredQuestion);
+    const filteredAnswers = filteredQuestion.filtered(
+      "optionId == '" + optionId + "'",
+    );
+    console.debug(filteredAnswers);
+    realm.delete(filteredAnswers);
+  });
+};
+
+// Delete a Profile Answers using parameters
+let deleteCompleteProfileAnswer = (questionNumber, optionId) => {
+  const userId = getUserId();
+  realm.write(() => {
+    const answers = realm.objects(COMPLETE_PROFILE_ANSWERS_SCHEMA);
+    console.debug('deleting for questionNumber', questionNumber);
+    console.debug('and userId', userId);
+    console.debug(answers);
+    const filteredQuestion = answers
+      .filtered("userId == '" + userId + "'")
+      .filtered("questionNumber == '" + questionNumber + "'");
+    console.debug(filteredQuestion);
+    const filteredAnswers = filteredQuestion.filtered(
+      "optionId == '" + optionId + "'",
+    );
+    console.debug('filteredAnswers');
+    console.debug(filteredAnswers);
+    realm.delete(filteredAnswers);
+  });
 };
 
 // Add a Profile Answers using parameters
-let insertProfileAnswer = data => {
+let insertCompleteProfileAnswer = data => {
   const userId = getUserId();
   realm.write(() => {
-    return realm.create(
-      PROFILE_ANSWERS_SCHEMA,
-      {
-        id: data.id,
-        questionNumber: data.questionNumber,
-        optionId: data.optionId,
-        optionName: data.optionName,
-        points: data.points,
-        userId: userId,
-      },
-      Realm.UpdateMode.Modified,
-    );
+    let dataToBeInserted = {
+      id: data.id,
+      questionNumber: data.questionNumber,
+      optionId: data.optionId,
+      optionName: data.optionName,
+      points: data.points,
+      userId: userId,
+    };
+    const existingData = realm
+      .objects(COMPLETE_PROFILE_ANSWERS_SCHEMA)
+      .filtered("userId == '" + userId + "'");
+    if (existingData.length === 0) {
+      return realm.create(
+        COMPLETE_PROFILE_ANSWERS_SCHEMA,
+        dataToBeInserted,
+        Realm.UpdateMode.Modified,
+      );
+    } else {
+      // we already have data stored
+      // delete sub schema items first and then insert parent schema so that we only have single option selected and do not keep old options
+      const existingOptions = realm
+        .objects(COMPLETE_PROFILE_ANSWERS_SCHEMA)
+        .filtered("userId == '" + userId + "'")
+        .filtered("questionNumber == '" + data.questionNumber + "'");
+      realm.delete(existingOptions);
+      return realm.create(
+        COMPLETE_PROFILE_ANSWERS_SCHEMA,
+        dataToBeInserted,
+        Realm.UpdateMode.Modified,
+      );
+    }
   });
 };
 
 // Return all Risk Profile Answers
-let getAllProfileAnswer = () => {
+let getAllCompleteProfileAnswer = () => {
   const userId = getUserId();
   return realm
-    .objects(PROFILE_ANSWERS_SCHEMA)
+    .objects(COMPLETE_PROFILE_ANSWERS_SCHEMA)
     .filtered("userId == '" + userId + "'");
 };
 
-// Add a complete Risk Profile Answers using parameters
-let insertCompleteRiskProfileAnswer = data => {
+let insertCompleteRiskProfileAnswerFromDb = data => {
   const userId = getUserId();
   realm.write(() => {
     return realm.create(
@@ -481,6 +650,64 @@ let insertCompleteRiskProfileAnswer = data => {
       },
       Realm.UpdateMode.Modified,
     );
+  });
+};
+
+let insertCompleteProfileAnswerFromDb = data => {
+  const userId = getUserId();
+  realm.write(() => {
+    return realm.create(
+      COMPLETE_PROFILE_ANSWERS_SCHEMA,
+      {
+        id: data.id,
+        questionNumber: data.questionNumber,
+        optionId: data.optionId,
+        optionName: data.optionName,
+        points: data.points,
+        userId: userId,
+      },
+      Realm.UpdateMode.Modified,
+    );
+  });
+};
+
+// Add a complete Risk Profile Answers using parameters
+let insertCompleteRiskProfileAnswer = data => {
+  const userId = getUserId();
+  realm.write(() => {
+    let dataToBeInserted = {
+      id: data.id,
+      questionNumber: data.questionNumber,
+      optionId: data.optionId,
+      optionName: data.optionName,
+      points: data.points,
+      type: data.type,
+      value: data.value,
+      userId: userId,
+    };
+    const existingData = realm
+      .objects(COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA)
+      .filtered("userId == '" + userId + "'");
+    if (existingData.length === 0) {
+      return realm.create(
+        COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA,
+        dataToBeInserted,
+        Realm.UpdateMode.Modified,
+      );
+    } else {
+      // we already have data stored
+      // delete sub schema items first and then insert parent schema so that we only have single option selected and do not keep old options
+      const existingOptions = realm
+        .objects(COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA)
+        .filtered("userId == '" + userId + "'")
+        .filtered("questionNumber == '" + data.questionNumber + "'");
+      realm.delete(existingOptions);
+      return realm.create(
+        COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA,
+        dataToBeInserted,
+        Realm.UpdateMode.Modified,
+      );
+    }
   });
 };
 
@@ -557,15 +784,20 @@ export default realm;
 // Export other functions so other files can access it
 export {
   getAllRiskProfileAnswer,
+  insertRiskProfileAnswerFromDb,
   insertRiskProfileAnswer,
+  insertESGProfileAnswerFromDb,
+  deleteRiskProfileAnswer,
+  deleteCompleteRiskProfileAnswer,
   insertESGProfileAnswer,
   getAllESGProfileAnswer,
   deleteESGProfileAnswer,
-  fetchESGAnswerFromQuestionAndId,
-  fetchESGAnswerFromQuestionNumber,
-  insertProfileAnswer,
-  getAllProfileAnswer,
+  deleteCompleteProfileAnswer,
+  insertCompleteProfileAnswer,
+  insertCompleteProfileAnswerFromDb,
+  getAllCompleteProfileAnswer,
   insertCompleteRiskProfileAnswer,
+  insertCompleteRiskProfileAnswerFromDb,
   getAllCompleteRiskProfileAnswer,
   getUserProfileData,
   insertLoginUserData,

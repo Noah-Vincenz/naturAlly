@@ -1,33 +1,63 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {FlatList, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {
+  FlatList,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
-import {heightPercentageToDP as hp, widthPercentageToDP as wp} from 'react-native-responsive-screen';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import {useSelector} from 'react-redux';
-import {deleteESGProfileAnswer, fetchESGAnswerFromQuestionNumber, getAllESGProfileAnswer, insertESGProfileAnswer} from '../../database/DatabaseConfig';
+import {useDispatch, useSelector} from 'react-redux';
+import {
+  deleteESGProfileAnswer,
+  fetchESGAnswerFromQuestionNumber,
+  getAllESGProfileAnswer,
+  insertESGProfileAnswerFromDb,
+  insertESGProfileAnswer,
+} from '../../database/DatabaseConfig';
 import {RadioButtonWithTextNew} from '../../model/RadioButtons';
 import {FONT_SIZE_SMALL_15} from 'resources/styles/typography';
-import {questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions, weightingsDict} from '../profile/util/EsgProfilingQuestionsData';
+import {
+  questionFourOptions,
+  questionOneOptions,
+  questionThreeOptions,
+  questionTwoOptions,
+  weightingsDict,
+} from '../profile/util/EsgProfilingQuestionsData';
 import {STEPPER_GRAY, WHITE} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
+import {updateUserDetailsAction} from '../../state/user/action-creator';
 
-export function ImpactProfileScreen({navigation}) {
-  const [questionOnePoints, setQuestionOnePoints] = useState(0);
+export function ImpactProfilingScreen({route, navigation}) {
+  const [questionOnePoints, setQuestionOnePoints] = useState(null);
   const [questionOneOptionsList, setQuestionOneOptionsList] =
     useState(questionOneOptions);
+  const [questionOneNextDisabled, setQuestionOneNextDisabled] = useState(true);
   const [questionTwoPoints, setQuestionTwoPoints] = useState(null);
   const [questionTwoOptionsList, setQuestionTwoOptionsList] =
     useState(questionTwoOptions);
-  const [questionThreePoints, setQuestionThreePoints] = useState(0);
+  const [questionTwoNextDisabled, setQuestionTwoNextDisabled] = useState(true);
+  const [questionThreePoints, setQuestionThreePoints] = useState(null);
   const [questionThreeOptionsList, setQuestionThreeOptionsList] =
     useState(questionThreeOptions);
+  const [questionThreeNextDisabled, setQuestionThreeNextDisabled] =
+    useState(true);
   const [questionFourPoints, setQuestionFourPoints] = useState(null);
   const [questionFourOptionsList, setQuestionFourOptionsList] =
     useState(questionFourOptions);
-  const [doneDisabled, setDoneDisabled] = useState(true);
+  const [questionFourNextDisabled, setQuestionFourNextDisabled] =
+    useState(true);
   const [overallPoints, setOverallPoints] = useState(0);
+  const dispatch = useDispatch();
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -58,57 +88,73 @@ export function ImpactProfileScreen({navigation}) {
     currentStepLabelColor: theme.BLUE_EARTH,
   };
   const flatListRef = useRef();
-  const [allAnswers, setAllAnswers] = useState(getAllESGProfileAnswer());
-  const MemoizedScrollView = React.memo(ScrollView);
+  const {userEarthSection} = route.params;
 
-  // updating state is done asynchronously
-  // this function gets triggered whenever one of the dependencies in the square brackets gets changed
-  useEffect(() => {
-    callFetchSavedAnswers();
-    // ensure that points per question (number of selected options) are not set to 0 when the screen is reloaded but options are selected
-    // from previous load
-    setQuestionOnePoints(
-      questionOneOptions.filter(option => option.selected).length,
-    );
-    setQuestionThreePoints(
-      questionThreeOptions.filter(option => option.selected).length,
-    );
+  const [allAnswers, setAllAnswers] = useState(
+    userEarthSection.sustainabilityProfileAssessment
+      ? userEarthSection.sustainabilityProfileAssessment
+      : [],
+  );
 
-    setDoneDisabled(questionTwoPoints == null || questionFourPoints == null);
-    if (questionTwoPoints != null && questionFourPoints != null) {
-      setOverallPoints(
-        questionOnePoints +
-          questionTwoPoints +
-          questionThreePoints +
-          questionFourPoints,
-      );
+  const setupAndInsertData = ({questionId, item}) => {
+    const esgAnswerObject = {
+      id: item.id,
+      questionNumber: questionId,
+      optionId: item.id,
+      optionName: item.name,
+      points: item.points,
+    };
+    if (!item.selected) {
+      deleteESGProfileAnswer(questionId, item.id);
+    } else {
+      insertESGProfileAnswer(esgAnswerObject);
     }
-  }, [
-    questionOnePoints,
-    questionTwoPoints,
-    questionThreePoints,
-    questionFourPoints,
-  ]);
+  };
 
   const callFetchSavedAnswers = async () => {
     let data = getAllESGProfileAnswer();
-    setAllAnswers(data);
-    setUpAnswersOfAllQuestions();
+    if (data && data.length > 0) {
+      setAllAnswers(data);
+    } else {
+      // if no data in realm storage we will use DB data
+      if (userEarthSection.sustainabilityProfileAssessment) {
+        // if DB data is present then 1) copy all the data into realm 1 by 1 and 2) set the data state to be this data
+        userEarthSection.sustainabilityProfileAssessment.forEach(elem => {
+          insertESGProfileAnswerFromDb(elem);
+        });
+        setAllAnswers(userEarthSection.sustainabilityProfileAssessment);
+      } else {
+        setAllAnswers([]);
+      }
+    }
+    setUpSelectionsOfAllQuestions();
   };
 
-  const setUpAnswersOfAllQuestions = () => {
+  const setUpSelectionsOfAllQuestions = () => {
     for (let i = 0; i < allAnswers.length; i++) {
       const element = allAnswers[i];
-      checkAndUpdateDataOfRadioList(element);
+      if (element.questionNumber === 1 || element.questionNumber === 3) {
+        checkAndUpdateDataOfMultiSelectRadioList(element);
+      } else {
+        checkAndUpdateDataOfRadioList(element);
+      }
     }
-    checkAndUpdateDataOfMultiSelectRadioList();
   };
 
-  const checkAndUpdateDataOfMultiSelectRadioList = () => {
-    let updateStateOne = updateMultiSelect(questionOneOptionsList, 1);
-    setQuestionOneOptionsList(updateStateOne);
-    let updateStateThree = updateMultiSelect(questionThreeOptionsList, 3);
-    setQuestionThreeOptionsList(updateStateThree);
+  const checkAndUpdateDataOfMultiSelectRadioList = element => {
+    if (element.questionNumber === 1) {
+      let updateStateOne = updateMultiSelect(questionOneOptionsList, 1);
+      setQuestionOneOptionsList(updateStateOne);
+      setQuestionOnePoints(
+        questionOneOptions.filter(option => option.selected).length,
+      );
+    } else if (element.questionNumber === 3) {
+      let updateStateThree = updateMultiSelect(questionThreeOptionsList, 3);
+      setQuestionThreeOptionsList(updateStateThree);
+      setQuestionThreePoints(
+        questionThreeOptions.filter(option => option.selected).length,
+      );
+    }
   };
 
   const checkAndUpdateDataOfRadioList = element => {
@@ -126,31 +172,19 @@ export function ImpactProfileScreen({navigation}) {
     }
   };
 
-  const setupInsertData = ({questionId, item}) => {
-    const riskAnswerObject = {
-      id: generateUpcomingId(),
-      questionNumber: questionId,
-      optionId: item.id,
-      optionName: item.name,
-      points: item.points,
-    };
-
-    try {
-      insertESGProfileAnswer(riskAnswerObject);
-    } catch (error) {
-      console.error('Error occurred when trying to insert ESG profile answer');
-      throw error;
-    }
-  };
-
   const updateMultiSelect = (optionList, questionId) => {
-    let answersList = fetchESGAnswerFromQuestionNumber(questionId);
-
+    // let answersList = fetchESGAnswerFromQuestionNumber(questionId);
+    let answersList = allAnswers.filter(
+      answer => answer.questionNumber === questionId,
+    );
     let returnList = [];
     if (answersList.length > 0) {
       for (let i = 0; i < optionList.length; i++) {
         const element = optionList[i];
-        element.selected = checkIfDataIsTrue(answersList, element);
+        element.selected = getSelectedValueForMultiSelectRadioButton(
+          answersList,
+          element,
+        );
         returnList.push(element);
       }
     } else {
@@ -160,24 +194,13 @@ export function ImpactProfileScreen({navigation}) {
         returnList.push(element);
       }
     }
-    if (questionId === 1) {
-      let finalPoints = 0;
-      if (questionOnePoints < 5) {
-        finalPoints = questionOnePoints + 1;
-      }
-      setQuestionOnePoints(finalPoints);
-    } else if (questionId === 3) {
-      let finalPoints = 0;
-      if (questionThreePoints < 5) {
-        finalPoints = questionThreePoints + 1;
-      }
-      setQuestionThreePoints(finalPoints);
-    }
-
     return returnList;
   };
 
-  const checkIfDataIsTrue = (returnList, answerItem) => {
+  const getSelectedValueForMultiSelectRadioButton = (
+    returnList,
+    answerItem,
+  ) => {
     for (let j = 0; j < returnList.length; j++) {
       const elementIn = returnList[j];
       if (elementIn.optionId === answerItem.id) {
@@ -186,6 +209,7 @@ export function ImpactProfileScreen({navigation}) {
     }
     return false;
   };
+
   const updateOptionsState = (optionList, element) => {
     return optionList.map(it =>
       it.id === element.optionId
@@ -194,30 +218,9 @@ export function ImpactProfileScreen({navigation}) {
     );
   };
 
-  const generateUpcomingId = () => {
-    let data = getAllESGProfileAnswer();
-    if (data.length === 0) {
-      return 1;
-    } else {
-      let tempData = data[data.length - 1];
-      let newId = tempData.id + 1;
-      return newId;
-    }
-  };
-
-  const updateMultiSelectListStates = (item, optionList) => {
-    let returnList = [];
-    for (let i = 0; i < optionList.length; i++) {
-      const element = optionList[i];
-      if (element.id === item.id) {
-        element.selected = !item.selected;
-      }
-      returnList.push(element);
-    }
-    return returnList;
-  };
-
-  // ESG Kategorien Fragen
+  /**
+   * Called when multi select radio button is pressed.
+   */
   const onMultiSelectionRadioBtnClick = (
     item,
     setPoints,
@@ -228,31 +231,40 @@ export function ImpactProfileScreen({navigation}) {
     questionId,
   ) => {
     if (item.selected) {
-      item.selected = false;
+      // if item is already selected
+      let updatedState = optionList.map(it => {
+        if (it.id === item.id) {
+          it.selected = false;
+        }
+        return it;
+      });
+      setOptionList(updatedState);
       setPoints(currentPoints - 1);
-      setupInsertDataForMultiSelect({
+      setupAndInsertDataForMultiSelect({
         questionId: questionId,
         item: item,
         selected: false,
       });
-      let updatedOptionList = updateMultiSelectListStates(item, optionList);
-      setOptionList(updatedOptionList);
     } else if (currentPoints < maxPoints) {
-      item.selected = true;
+      let updatedState = optionList.map(it => {
+        if (it.id === item.id) {
+          it.selected = true;
+        }
+        return it;
+      });
+      setOptionList(updatedState);
       setPoints(currentPoints + 1);
-      setupInsertDataForMultiSelect({
+      setupAndInsertDataForMultiSelect({
         questionId: questionId,
         item: item,
         selected: true,
       });
-      let updatedOptionList = updateMultiSelectListStates(item, optionList);
-      setOptionList(updatedOptionList);
     }
   };
 
-  const setupInsertDataForMultiSelect = ({questionId, item, selected}) => {
-    const riskAnswerObject = {
-      id: generateUpcomingId(),
+  const setupAndInsertDataForMultiSelect = ({questionId, item, selected}) => {
+    const esgAnswerObject = {
+      id: item.id,
       questionNumber: questionId,
       optionId: item.id,
       optionName: item.name,
@@ -262,19 +274,30 @@ export function ImpactProfileScreen({navigation}) {
     if (!selected) {
       deleteESGProfileAnswer(questionId, item.id);
     } else {
-      insertESGProfileAnswer(riskAnswerObject);
+      insertESGProfileAnswer(esgAnswerObject);
     }
   };
 
   const onSingleSelectionRadioBtnClick = (item, list, setList, setPoints) => {
-    let updatedState = list.map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
-    );
-    setList(updatedState);
-    setPoints(item.points);
+    if (item.selected) {
+      // if item is already selected
+      let updatedState = list.map(it => {
+        it.selected = false;
+        return it;
+      });
+      setList(updatedState);
+      setPoints(0);
+    } else {
+      let updatedState = list.map(it => {
+        it.selected = it.id === item.id;
+        return it;
+      });
+      setList(updatedState);
+      setPoints(item.points);
+    }
   };
 
-  const calculatePortfolio = overallPoints => {
+  const calculatePortfolio = () => {
     var countsDict = {};
     questionOneOptions.concat(questionThreeOptions).forEach(option => {
       if (option.selected) {
@@ -287,7 +310,7 @@ export function ImpactProfileScreen({navigation}) {
         });
       }
     });
-    var sumOfWeightings = 0;
+    let sumOfWeightings = 0;
     for (const [key, value] of Object.entries(countsDict)) {
       countsDict[key] = value * weightingsDict[key]; // replace count value with count * weighting
       sumOfWeightings = sumOfWeightings + countsDict[key]; // update sum
@@ -305,6 +328,71 @@ export function ImpactProfileScreen({navigation}) {
 
     return portfolioList;
   };
+
+  // updating state is done asynchronously
+  // this function gets triggered whenever one of the dependencies in the square brackets gets changed
+  useEffect(() => {
+    callFetchSavedAnswers().then(r => {
+      // ensure that points per question (number of selected options) are not set to 0 when the screen is reloaded but options are selected
+      // from previous load
+      let q1Selected = questionOneOptionsList.filter(
+        option => option.selected,
+      ).length;
+      let q2Selected = questionTwoOptionsList.filter(
+        option => option.selected,
+      ).length;
+      let q3Selected = questionThreeOptionsList.filter(
+        option => option.selected,
+      ).length;
+      let q4Selected = questionFourOptionsList.filter(
+        option => option.selected,
+      ).length;
+
+      if (q1Selected === 0) {
+        setQuestionOneNextDisabled(true);
+      } else {
+        setQuestionOneNextDisabled(false);
+      }
+      if (q2Selected === 0) {
+        setQuestionTwoNextDisabled(true);
+      } else {
+        setQuestionTwoNextDisabled(false);
+      }
+      if (q3Selected === 0) {
+        setQuestionThreeNextDisabled(true);
+      } else {
+        setQuestionThreeNextDisabled(false);
+      }
+      if (q4Selected === 0) {
+        setQuestionFourNextDisabled(true);
+      } else {
+        setQuestionFourNextDisabled(false);
+      }
+      setQuestionOnePoints(q1Selected);
+      setQuestionThreePoints(q3Selected);
+
+      if (
+        questionOnePoints != null &&
+        questionTwoPoints != null &&
+        questionThreePoints != null &&
+        questionFourPoints != null
+      ) {
+        setOverallPoints(
+          questionOnePoints +
+            questionTwoPoints +
+            questionThreePoints +
+            questionFourPoints,
+        );
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    questionOnePoints,
+    questionTwoPoints,
+    questionThreePoints,
+    questionFourPoints,
+  ]);
+
   const generateKey = pre => {
     return `${pre}_${new Date().getTime()}`;
   };
@@ -312,7 +400,6 @@ export function ImpactProfileScreen({navigation}) {
   const renderItem = ({item}) => {
     return (
       <ScrollView style={styles.questionsContainer} key={`${item}`}>
-        {/* <ScrollView key={generateKey(`scroll${item}`)}> */}
         <View style={styles.subContainer}>
           <Text style={styles.whiteTextStyle}>
             {t('Profile.ESG.sustainability_profile')}
@@ -339,10 +426,11 @@ export function ImpactProfileScreen({navigation}) {
         <View style={styles.buttonContainer}>
           {stepperCurrentIndex === 0 ? (
             <View
-              style={[
-                styles.nextButtonViewStyle,
-                {backgroundColor: 'translucent'},
-              ]}
+              style={
+                questionOneNextDisabled
+                  ? [styles.nextButtonViewStyleDisabled, {marginLeft: 0, backgroundColor: 'translucent'}]
+                  : [styles.nextButtonViewStyle, {marginLeft: 0, backgroundColor: 'translucent'}]
+              }
             />
           ) : (
             <TouchableOpacity
@@ -355,17 +443,54 @@ export function ImpactProfileScreen({navigation}) {
               </Text>
             </TouchableOpacity>
           )}
-          {stepperCurrentIndex === listArray.length - 1 ? (
+          {stepperCurrentIndex === listArray.length - 1 ? ( // in final set of questions
             <TouchableOpacity
+              disabled={questionFourNextDisabled}
               onPress={() => {
-                var portfolioList = calculatePortfolio(overallPoints);
-                scrollFlatListToPosition(0);
-                navigation.navigate('ImpactScreen', {
-                  esgScore: overallPoints,
-                  portfolioList: portfolioList,
-                });
+                const answersToBeSavedFromRealm = getAllESGProfileAnswer();
+                userEarthSection.sustainabilityProfileAssessment =
+                  answersToBeSavedFromRealm;
+                let finalEsgScore;
+                if (overallPoints < 9) {
+                  finalEsgScore = 1;
+                } else if (overallPoints < 17) {
+                  finalEsgScore = 2;
+                } else if (overallPoints < 25) {
+                  finalEsgScore = 3;
+                } else {
+                  finalEsgScore = 4;
+                }
+                userEarthSection.sustainabilityProfileScore = finalEsgScore;
+                userEarthSection.sustainabilityProfilePortfolioList =
+                  calculatePortfolio(overallPoints);
+                userEarthSection.sustainabilityProfileCompleted = true;
+                dispatch(
+                  updateUserDetailsAction(
+                    {
+                      earthSection: userEarthSection,
+                    },
+                    apiResponseStatus => {
+                      if (apiResponseStatus && apiResponseStatus === 204) {
+                        console.debug('Successfully updated user data');
+                      } else {
+                        console.debug('Failed to update user data');
+                      }
+                      scrollFlatListToPosition(0);
+                      navigation.navigate('ImpactScreen', {
+                        isSuccessModalVisible: true,
+                      });
+                    },
+                  ),
+                );
               }}
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              style={
+                (stepperCurrentIndex === 0 && questionOneNextDisabled) ||
+                (stepperCurrentIndex === 1 && questionTwoNextDisabled) ||
+                (stepperCurrentIndex === 2 && questionThreeNextDisabled) ||
+                (stepperCurrentIndex === 3 && questionFourNextDisabled)
+                  ? styles.nextButtonViewStyleDisabled
+                  : styles.nextButtonViewStyle
+              }>
               <Text style={styles.nextButtonTextStyle}>
                 {t('Profile.ESG.saveBTN')}
               </Text>
@@ -375,14 +500,26 @@ export function ImpactProfileScreen({navigation}) {
               onPress={() => {
                 scrollFlatListToPosition(stepperCurrentIndex + 1);
               }}
-              style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
+              disabled={
+                (stepperCurrentIndex === 0 && questionOneNextDisabled) ||
+                (stepperCurrentIndex === 1 && questionTwoNextDisabled) ||
+                (stepperCurrentIndex === 2 && questionThreeNextDisabled) ||
+                (stepperCurrentIndex === 3 && questionFourNextDisabled)
+              }
+              style={
+                (stepperCurrentIndex === 0 && questionOneNextDisabled) ||
+                (stepperCurrentIndex === 1 && questionTwoNextDisabled) ||
+                (stepperCurrentIndex === 2 && questionThreeNextDisabled) ||
+                (stepperCurrentIndex === 3 && questionFourNextDisabled)
+                  ? styles.nextButtonViewStyleDisabled
+                  : styles.nextButtonViewStyle
+              }>
               <Text style={styles.nextButtonTextStyle}>
                 {t('Profile.ESG.nextBTN')}
               </Text>
             </TouchableOpacity>
           )}
         </View>
-        {/* </ScrollView> */}
       </ScrollView>
     );
   };
@@ -429,7 +566,7 @@ export function ImpactProfileScreen({navigation}) {
                   setQuestionTwoOptionsList,
                   setQuestionTwoPoints,
                 );
-                setupInsertData({questionId: 2, item: item});
+                setupAndInsertData({questionId: 2, item: item});
               }}
               selected={item.selected}
               colour="earth"
@@ -446,14 +583,6 @@ export function ImpactProfileScreen({navigation}) {
             <RadioButtonWithTextNew
               id={`${optionsItem}${item.id}`}
               onPress={() => {
-                // onMultiSelectionRadioBtnClick(
-                //   item,
-                //   setQuestionThreePoints,
-                //   questionThreePoints,
-                //   7,
-                //   questionThreeOptionsList,
-                //   setQuestionThreeOptionsList,
-                // );
                 onMultiSelectionRadioBtnClick(
                   item,
                   setQuestionThreePoints,
@@ -463,12 +592,6 @@ export function ImpactProfileScreen({navigation}) {
                   setQuestionThreeOptionsList,
                   3,
                 );
-                // setupInsertData({
-                //   questionId: 3,
-                //   item: item,
-                //   maxPoint: 7,
-                //   currentPoint: questionThreePoints,
-                // });
               }}
               selected={item.selected}
               colour="earth"
@@ -491,7 +614,7 @@ export function ImpactProfileScreen({navigation}) {
                   setQuestionFourOptionsList,
                   setQuestionFourPoints,
                 );
-                setupInsertData({questionId: 4, item: item});
+                setupAndInsertData({questionId: 4, item: item});
               }}
               selected={item.selected}
               colour="earth"
@@ -505,6 +628,7 @@ export function ImpactProfileScreen({navigation}) {
         return <View />;
     }
   };
+
   const renderTitle = item => {
     const key = `Profile.ESG.Question${item}.q`;
 
@@ -548,7 +672,7 @@ export function ImpactProfileScreen({navigation}) {
   );
 
   return (
-    <SafeAreaView style={{flex: 1}} testID="@ImpactProfileScreen">
+    <SafeAreaView style={{flex: 1}} testID="@ImpactProfilingScreen">
       <View style={styles.container} testID="@ImpactProfile">
         <MyAppBar
           imageLeftStyle={{width: wp('12%')}}
@@ -576,7 +700,7 @@ export function ImpactProfileScreen({navigation}) {
                 showsVerticalScrollIndicator={false}
               />
             ),
-            [listArray],
+            [listArray, renderItem, styles.flatListStyle, viewabilityConfig],
           )}
         </View>
       </View>
@@ -636,6 +760,16 @@ const getStyles = theme =>
       backgroundColor: theme.BLUE_EARTH,
       padding: wp('3.5%'),
       marginVertical: hp('1.8%'),
+      marginLeft: wp('2%'),
+    },
+    nextButtonViewStyleDisabled: {
+      flex: 1,
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.LIGHT_BUTTON_COLOR,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
+      marginLeft: wp('2%'),
     },
     nextButtonTextStyle: {
       color: theme.WHITE,

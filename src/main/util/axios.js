@@ -92,10 +92,11 @@ class restapi {
       'forgotPassword',
       'resetPassword',
     ];
-    if (token && !discardAPI.includes(endPoint))
-      headers['Authorization'] = token;
+    if (token && !discardAPI.includes(endPoint)) {
+      headers.Authorization = token;
+    }
 
-    if (extraHeaders) {
+    if (extraHeaders) { // append extraheaders to standard headers
       headers = {
         ...headers,
         ...extraHeaders,
@@ -109,6 +110,7 @@ class restapi {
     if (options.silentLoading) {
       store.dispatch(silentLoading());
     }
+    console.debug(`sending ${method} request to ${url}`);
     this.request({
       method,
       url,
@@ -116,17 +118,25 @@ class restapi {
       params,
     })
       .then(response => {
+        console.debug('received response data');
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
         }
         if (options.success) {
           try {
-            const { data, status } = response;
+            console.debug('options.success callback exists');
+            const {data, status} = response;
             options.success(data, status);
-          } catch (error) { }
+          } catch (error) {
+            console.error(
+              'error occurred when trying to call success callback',
+              error,
+            );
+          }
         }
       })
       .catch(async error => {
+        console.error('Error occurred');
         const message = this.returnMessage(error?.response);
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());

@@ -1,17 +1,45 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {FlatList, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {
+  FlatList,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
-import {heightPercentageToDP as hp, widthPercentageToDP as wp} from 'react-native-responsive-screen';
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 import StepIndicator from 'react-native-step-indicator';
-import {useSelector} from 'react-redux';
-import {getAllProfileAnswer, insertProfileAnswer} from '../../database/DatabaseConfig';
+import {useDispatch, useSelector} from 'react-redux';
 import {RadioButtonWithTextNew} from '../../model/RadioButtons';
-import {FONT_SIZE_SMALL, FONT_SIZE_SMALL_12, FONT_SIZE_SMALL_15} from '../../resources/styles/typography';
-import {questionFiveOptions, questionFourOptions, questionOneOptions, questionThreeOptions, questionTwoOptions} from './util/CompletProfileQuestionsData';
+import {
+  FONT_SIZE_SMALL,
+  FONT_SIZE_SMALL_12,
+  FONT_SIZE_SMALL_15,
+} from '../../resources/styles/typography';
+import {
+  questionFiveOptions,
+  questionFourOptions,
+  questionOneOptions,
+  questionThreeOptions,
+  questionTwoOptions,
+} from './util/CompleteProfileQuestionsData';
 import {STEPPER_GRAY, WHITE} from 'resources/styles/colours';
 import {MyAppBar} from '../../components/MyAppBar';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import {
+  deleteCompleteProfileAnswer,
+  getAllCompleteProfileAnswer,
+  insertCompleteProfileAnswer,
+  insertCompleteProfileAnswerFromDb,
+} from '../../database/DatabaseConfig';
+import {updateUserDetailsAction} from '../../state/user/action-creator';
 
 //create your forceUpdate hook
 function useForceUpdate() {
@@ -36,17 +64,16 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const [questionFivePoints, setQuestionFivePoints] = useState(null);
   const [questionFiveOptionsList, setQuestionFiveOptionsList] =
     useState(questionFiveOptions);
-  const [doneDisabled, setDoneDisabled] = useState(true);
-  const [timeHorizonScore, setTimeHorizonScore] = useState(null);
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const tableHead = [
-    'Selection',
-    'Average Annual Return',
-    'Best-case',
-    'Worst-case',
-  ];
+  const dispatch = useDispatch();
+  const {userProfileSection} = route.params;
+  const [allAnswers, setAllAnswers] = useState(
+    userProfileSection.completeProfileAssessment
+      ? userProfileSection.completeProfileAssessment
+      : [],
+  );
 
   const [stepperCurrentIndex, setStepperCurrentIndex] = useState(0);
   const customStyles = {
@@ -77,31 +104,40 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
   const listArray = [1, 2, 3, 4, 5];
   const question4Array = [1, 2, 3, 4, 5];
   const question5Array = [1, 2, 3, 4, 5];
-  const [allAnswers, setAllAnswers] = useState(getAllProfileAnswer());
   const forceUpdate = useForceUpdate();
 
   const setupInsertData = ({questionId, item}) => {
     const profileAnswerObject = {
-      id: questionId,
+      id: item.id,
       questionNumber: questionId,
       optionId: item.id,
       optionName: item.name,
       points: item.points,
     };
-    try {
-      insertProfileAnswer(profileAnswerObject);
-    } catch (error) {
-      console.error('Error occurred when trying to insert into profile answer');
-      throw error;
+    if (!item.selected) {
+      deleteCompleteProfileAnswer(questionId, item.id);
+    } else {
+      insertCompleteProfileAnswer(profileAnswerObject);
     }
   };
 
   const callFetchSavedAnswers = async () => {
-    let data = getAllProfileAnswer();
-    if (data) {
+    let data = getAllCompleteProfileAnswer();
+    if (data && data.length > 0) {
       setAllAnswers(data);
-      setUpAnswersOfAllQuestions();
+    } else {
+      // if no data in realm storage we will use DB data
+      if (userProfileSection.completeProfileAssessment) {
+        // if DB data is present then 1) copy all the data into realm 1 by 1 and 2) set the data state to be this data
+        userProfileSection.completeProfileAssessment.forEach(elem => {
+          insertCompleteProfileAnswerFromDb(elem);
+        });
+        setAllAnswers(userProfileSection.completeProfileAssessment);
+      } else {
+        setAllAnswers([]);
+      }
     }
+    setUpAnswersOfAllQuestions();
   };
 
   const setUpAnswersOfAllQuestions = () => {
@@ -127,7 +163,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
       );
       setQuestionThreeOptionsList(updateStateThree);
       setQuestionThreePoints(element.points);
-    } else if (element.questionNumber === 4) {
+    } else if (element.questionNumber > 40 && element.questionNumber < 50) {
       let index = lastDigit(element.questionNumber);
       let updateStateFour = updateMultipleOptionsState(
         questionFourOptionsList,
@@ -135,12 +171,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
         index - 1,
       );
       setQuestionFourOptionsList(updateStateFour);
-    } else if (element.questionNumber === 5) {
-      // let updateStateFive = updateOptionsState(
-      //   questionFiveOptionsList,
-      //   element,
-      // );
-      // setQuestionFiveOptionsList(updateStateFive);
+    } else if (element.questionNumber > 50) {
       let index = lastDigit(element.questionNumber);
       let updateStateFive = updateMultipleOptionsState(
         questionFiveOptionsList,
@@ -150,6 +181,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
       setQuestionFiveOptionsList(updateStateFive);
     }
   };
+
   function lastDigit(n) {
     // return the last digit
     return n % 10;
@@ -157,10 +189,11 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
 
   const updateMultipleOptionsState = (list, item, index) => {
     list[index] = list[index].map(it =>
-        it.id === item.id ? {...it, selected: true} : {...it, selected: false},
+      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
     );
     return list;
   };
+
   const updateOptionsState = (optionList, element) => {
     return optionList.map(it =>
       it.id === element.optionId
@@ -169,17 +202,31 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     );
   };
 
+  // for radio buttons in screen 1, 2 and 3
   const onRadioBtnClick = (item, list, setList, setPoints) => {
-    let updatedState = list.map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
-    );
-    setList(updatedState);
-    setPoints(item.points);
+    if (item.selected) {
+      // if item is already selected
+      let updatedState = list.map(it => {
+        it.selected = false;
+        return it;
+      });
+      setList(updatedState);
+      setPoints(null);
+    } else {
+      let updatedState = list.map(it => {
+        it.selected = it.id === item.id;
+        return it;
+      });
+      setList(updatedState);
+      setPoints(item.points);
+    }
   };
+
   const generateKey = pre => {
     return `${pre}_${new Date().getTime()}`;
   };
 
+  // for radio buttons in stepper screen 4 and 5
   const onMultipleListRadioBtnClick = (
     item,
     list,
@@ -187,29 +234,36 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     setPoints,
     index,
   ) => {
-    list[index] = list[index].map(it =>
-        it.id === item.id ? {...it, selected: true} : {...it, selected: false},
-    );
-    setList(list);
-    setPoints(item.id);
+    if (item.selected) {
+      // if item is already selected
+      let updatedState = [
+        ...list.slice(0, index),
+        list[index].map(it => {
+          it.selected = false;
+          return it;
+        }),
+        ...list.slice(index + 1, list.length),
+      ];
+      setList(updatedState);
+      setPoints(null);
+    } else {
+      let updatedState = [
+        ...list.slice(0, index),
+        list[index].map(it => {
+          it.selected = it.id === item.id;
+          return it;
+        }),
+        ...list.slice(index + 1, list.length),
+      ];
+      setList(updatedState);
+      setPoints(item.points);
+    }
   };
 
   // updating state is done asynchronously
   // this function gets triggered whenever one of the dependencies in the square brackets gets changed
   useEffect(() => {
-    callFetchSavedAnswers();
-    setDoneDisabled(
-      questionOnePoints == null ||
-        questionTwoPoints == null ||
-        questionThreePoints == null ||
-        questionFourPoints == null ||
-        questionFivePoints == null,
-    );
-
-    if (questionOnePoints != null && questionTwoPoints != null) {
-      setTimeHorizonScore(questionOnePoints + questionTwoPoints);
-    }
-
+    callFetchSavedAnswers().then(r => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     questionOnePoints,
@@ -219,6 +273,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     questionFivePoints,
   ]);
 
+  // for step screens with multiple questions
   const setFlatListOfQuestions = item => {
     if (item === 4) {
       return question4Array.map(subItem => (
@@ -287,7 +342,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                         subItem - 1,
                       );
                       let qID = `${item}${subItem}`;
-                      let intQId = parseInt(qID);
+                      let intQId = parseInt(qID, 10);
                       forceUpdate();
                       setupInsertData({questionId: intQId, item: optionItem});
                     }}
@@ -330,6 +385,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
     );
   };
 
+  // for step screens with single questions
   const renderOptionsList = optionItem => {
     switch (optionItem) {
       case 1:
@@ -406,13 +462,16 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
         return <View />;
     }
   };
+
   const renderTitle = item => {
     if (item === 4 || item === 5) {
       return <View />;
     } else {
-      const key = `Profile.CompleteProfile.Question${item}.q`;
-
-      return <Text style={styles.questionTextStyle}>{t(key)}</Text>;
+      return (
+        <Text style={styles.questionTextStyle}>
+          {t(`Profile.CompleteProfile.Question${item}.q`)}
+        </Text>
+      );
     }
   };
 
@@ -455,6 +514,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
         return <View />;
     }
   };
+
   const onViewableItemsChanged = useRef(({viewableItems, changed}) => {
     if (changed && changed.length > 0) {
       setStepperCurrentIndex(changed[0].index);
@@ -522,11 +582,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           }
         }
       }
-      if (count === questionFourOptionsList.length) {
-        return true;
-      } else {
-        return false;
-      }
+      return count === questionFourOptionsList.length;
     } else if (currentIndex === 4) {
       let count = 0;
       for (let i = 0; i < questionFiveOptionsList.length; i++) {
@@ -538,11 +594,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
           }
         }
       }
-      if (count === questionFiveOptionsList.length) {
-        return true;
-      } else {
-        return false;
-      }
+      return count === questionFiveOptionsList.length;
     }
   };
 
@@ -605,17 +657,36 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
               }}
               style={styles.backButtonViewStyle}>
               <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.Risk.backBTN')}
+                {t('Profile.CompleteProfile.backBTN')}
               </Text>
             </TouchableOpacity>
           )}
           {stepperCurrentIndex === listArray.length - 1 &&
           checkForAllAnswersGiven(stepperCurrentIndex) ? (
             <TouchableOpacity
-              onPress={() => navigation.goBack()}
+              onPress={() => {
+                const answersToBeSavedFromRealm = getAllCompleteProfileAnswer();
+                userProfileSection.completeProfileAssessment =
+                  answersToBeSavedFromRealm;
+                dispatch(
+                  updateUserDetailsAction(
+                    {
+                      completeProfileAssessment: answersToBeSavedFromRealm,
+                    },
+                    apiResponseStatus => {
+                      if (apiResponseStatus && apiResponseStatus === 204) {
+                        console.debug('Successfully updated user data');
+                      } else {
+                        console.debug('Failed to update user data');
+                      }
+                      navigation.goBack();
+                    },
+                  ),
+                );
+              }}
               style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
               <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.Risk.saveBTN')}
+                {t('Profile.CompleteProfile.saveBTN')}
               </Text>
             </TouchableOpacity>
           ) : checkForAllAnswersGiven(stepperCurrentIndex) ? (
@@ -625,7 +696,7 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
               }}
               style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
               <Text style={styles.nextButtonTextStyle}>
-                {t('Profile.Risk.nextBTN')}
+                {t('Profile.CompleteProfile.nextBTN')}
               </Text>
             </TouchableOpacity>
           ) : (
