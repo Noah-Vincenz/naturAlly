@@ -17,8 +17,9 @@ import {
 import {Row, Table, TableWrapper, Cols} from 'react-native-table-component';
 import {useDispatch, useSelector} from 'react-redux';
 import {
-  getAllRiskProfileAnswer,
-  insertRiskProfileAnswer,
+  deleteRiskProfileAnswer,
+  getAllRiskProfileAnswer, insertESGProfileAnswerFromDb,
+  insertRiskProfileAnswer, insertRiskProfileAnswerFromDb,
 } from '../../database/DatabaseConfig';
 import {
   RadioButtonWithTextNew,
@@ -127,36 +128,39 @@ export function RiskProfilingScreen({route, navigation}) {
 
   const setupAndInsertData = ({questionId, item}) => {
     const riskAnswerObject = {
-      id: questionId,
+      id: item.id,
       questionNumber: questionId,
       optionId: item.id,
       optionName: item.name,
       points: item.points,
     };
-    try {
+    if (!item.selected) {
+      deleteRiskProfileAnswer(questionId, item.id);
+    } else {
       insertRiskProfileAnswer(riskAnswerObject);
-    } catch (error) {
-      console.error('Error occurred when trying to insert Risk profile answer');
-      throw error;
     }
   };
 
   const callFetchSavedAnswers = async () => {
     let data = getAllRiskProfileAnswer();
-    if (data) {
+    if (data && data.length > 0) {
       setAllAnswers(data);
     } else {
       // if no data in realm storage we will use DB data
-      setAllAnswers(
-        userVenusSection.riskProfileAssessment
-          ? userVenusSection.riskProfileAssessment
-          : [],
-      );
+      if (userVenusSection.riskProfileAssessment) {
+        // if DB data is present then 1) copy all the data into realm 1 by 1 and 2) set the data state to be this data
+        userVenusSection.riskProfileAssessment.forEach(elem => {
+          insertRiskProfileAnswerFromDb(elem);
+        });
+        setAllAnswers(userVenusSection.riskProfileAssessment);
+      } else {
+        setAllAnswers([]);
+      }
     }
-    setUpAnswersOfAllQuestions();
+    setUpSelectionsOfAllQuestions();
   };
 
-  const setUpAnswersOfAllQuestions = () => {
+  const setUpSelectionsOfAllQuestions = () => {
     for (let i = 0; i < allAnswers.length; i++) {
       const element = allAnswers[i];
       checkAndUpdateDataOfRadioList(element);
@@ -237,11 +241,22 @@ export function RiskProfilingScreen({route, navigation}) {
   };
 
   const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
-    let updatedState = list.map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
-    );
-    setList(updatedState);
-    setPoints(item.points);
+    if (item.selected) {
+      // if item is already selected
+      let updatedState = list.map(it => {
+        it.selected = false;
+        return it;
+      });
+      setList(updatedState);
+      setPoints(null);
+    } else {
+      let updatedState = list.map(it => {
+        it.selected = it.id === item.id;
+        return it;
+      });
+      setList(updatedState);
+      setPoints(item.points);
+    }
   };
 
   // updating state is done asynchronously
@@ -249,13 +264,13 @@ export function RiskProfilingScreen({route, navigation}) {
   useEffect(() => {
     callFetchSavedAnswers().then(r => {
       setDoneDisabled(
-        questionOnePoints == null ||
-          questionTwoPoints == null ||
-          questionThreePoints == null ||
-          questionFourPoints == null ||
-          questionFivePoints == null ||
-          questionSixPoints == null ||
-          questionSevenPoints == null,
+        questionOnePoints === null ||
+          questionTwoPoints === null ||
+          questionThreePoints === null ||
+          questionFourPoints === null ||
+          questionFivePoints === null ||
+          questionSixPoints === null ||
+          questionSevenPoints === null,
       );
 
       if (questionOnePoints != null && questionTwoPoints != null) {
@@ -319,7 +334,7 @@ export function RiskProfilingScreen({route, navigation}) {
             <View
               key={generateKey(`mainView7${item}`)}
               style={styles.buttonContainer}>
-              {checkForAllAnswersGiven() && !doneDisabled ? (
+              {checkForAllAnswersGiven() ? (
                 <TouchableOpacity
                   onPress={() => {
                     const answersToBeSavedFromRealm = getAllRiskProfileAnswer();
@@ -335,9 +350,9 @@ export function RiskProfilingScreen({route, navigation}) {
                         },
                         apiResponseStatus => {
                           if (apiResponseStatus && apiResponseStatus === 204) {
-                            console.debug('Successfully updated user data');
+                            console.debug('Successfully updated user data from RiskProfilingScreen');
                           } else {
-                            console.debug('Failed to update user data');
+                            console.debug('Failed to update user data from RiskProfilingScreen');
                           }
                           navigation.navigate('RiskScreen', {
                             isSuccessModalVisible: true,
@@ -346,8 +361,11 @@ export function RiskProfilingScreen({route, navigation}) {
                       ),
                     );
                   }}
-                  style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                  <Text style={styles.nextButtonTextStyle}>{'Submit'}</Text>
+                  style={doneDisabled ? [styles.nextButtonViewStyleDisabled, {marginLeft: wp('2%')}] : [styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}
+                  disabled={doneDisabled}>
+                  <Text style={doneDisabled ? styles.nextButtonTextStyleDisabled : styles.nextButtonTextStyle}>
+                    {t('Profile.Risk.saveBTN')}
+                  </Text>
                 </TouchableOpacity>
               ) : (
                 <View
@@ -535,6 +553,7 @@ export function RiskProfilingScreen({route, navigation}) {
         return <View />;
     }
   };
+
   const renderTitle = item => {
     const key = `Profile.Risk.Question${item}.q`;
 
@@ -630,6 +649,7 @@ export function RiskProfilingScreen({route, navigation}) {
     }
     return count === 7;
   };
+
   return (
     <SafeAreaView style={{flex: 1}} testID="@RiskProfileScreen">
       <View style={styles.container} testID="@RiskProfile">
@@ -738,6 +758,14 @@ const getStyles = theme =>
       padding: wp('3.5%'),
       marginVertical: hp('1.8%'),
     },
+    nextButtonViewStyleDisabled: {
+      flex: 1,
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.LIGHT_BUTTON_COLOR,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
+    },
     backButtonTextStyle: {
       color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,
@@ -749,7 +777,12 @@ const getStyles = theme =>
       textTransform: 'uppercase',
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-
+    nextButtonTextStyleDisabled: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
     questionTextStyle: {
       color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,

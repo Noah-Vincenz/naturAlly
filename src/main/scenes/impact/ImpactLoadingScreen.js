@@ -85,9 +85,13 @@ export function ImpactLoadingScreen({navigation}) {
                   {t('EarthScreen.personalMsg')}
                 </Text>
                 <TouchableOpacity
-                  testID='@Button'
+                  testID="@Button"
                   style={[styles.assessButtonViewStyle]}
-                  onPress={() => navigation.navigate('ImpactScreen')}>
+                  onPress={() =>
+                    navigation.navigate('ImpactScreen', {
+                      isSuccessModalVisible: false,
+                    })
+                  }>
                   <Text style={styles.investmentButtonTextStyle}>
                     {t('ImpactScreen.getStarted')}
                   </Text>

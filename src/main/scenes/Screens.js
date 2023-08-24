@@ -19,7 +19,7 @@ import {HomeNavStack} from './home/HomeNavStack';
 import {CompleteRiskProfilingScreen} from './risk/CompleteRiskProfilingScreen';
 import {RiskNavStack} from './risk/navigators/RiskNavStack';
 import {PreferenceNavStack} from './preferences/PreferenceNavStack';
-import {ImpactProfileScreen} from './profile/ImpactProfileScreen';
+import {ImpactProfilingScreen} from './impact/ImpactProfilingScreen.js';
 import {ProfileNavStack} from './profile/navigators/ProfileNavStack';
 import {RiskProfilingScreen} from './risk/RiskProfilingScreen';
 import {SettingsNavStack} from './Settings/navigators/SettingsNavStack';
@@ -45,6 +45,7 @@ export function ScreensTabNavigator() {
         tabBarIcon: ({focused, color, size}) => {
           let iconName;
           let iconName2;
+          // TODO: double-check the below
           if (route.name === 'Home1') {
             iconName = focused
               ? require('resources/img/home-active.png')
@@ -321,7 +322,7 @@ export function MyDrawer({navigation}) {
       />
       <Drawer.Screen
         name="ImpactProfileScreen1"
-        component={ImpactProfileScreen}
+        component={ImpactProfilingScreen}
       />
     </Drawer.Navigator>
   );

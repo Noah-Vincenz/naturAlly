@@ -1,7 +1,7 @@
 import {createStackNavigator} from '@react-navigation/stack';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
-import { ImpactProfileScreen } from '../../profile/ImpactProfileScreen';
+import { ImpactProfilingScreen } from '../ImpactProfilingScreen.js';
 import {ImpactLoadingScreen} from '../ImpactLoadingScreen';
 import {ImpactScreen} from '../ImpactScreen';
 const ImpactStack = createStackNavigator();
@@ -20,7 +20,10 @@ export const ImpactNavStack = ({route}) => {
         component={ImpactLoadingScreen}
       />
       <ImpactStack.Screen name="ImpactScreen" component={ImpactScreen} />
-      <ImpactStack.Screen name="ImpactProfileScreen" component={ImpactProfileScreen} />
+      <ImpactStack.Screen
+        name="ImpactProfilingScreen"
+        component={ImpactProfilingScreen}
+      />
     </ImpactStack.Navigator>
   );
 };
