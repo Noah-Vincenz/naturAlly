@@ -18,8 +18,10 @@ import {
 import StepIndicator from 'react-native-step-indicator';
 import {useDispatch, useSelector} from 'react-redux';
 import {
+  deleteCompleteRiskProfileAnswer,
   getAllCompleteRiskProfileAnswer,
-  insertCompleteRiskProfileAnswer,
+  insertCompleteRiskProfileAnswer, insertCompleteRiskProfileAnswerFromDb,
+  insertRiskProfileAnswerFromDb,
 } from '../../database/DatabaseConfig';
 import {
   RadioButtonWithTextNew,
@@ -64,8 +66,6 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
 
   const [doneDisabled, setDoneDisabled] = useState(true);
   const dispatch = useDispatch();
-  const [timeHorizonScore, setTimeHorizonScore] = useState(null);
-  const [riskToleranceScore, setRiskToleranceScore] = useState(null);
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -85,10 +85,10 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
           questionThreeOptionsList,
           setQuestionThreeOptionsList,
           setQuestionThreePoints,
-          9,
+          9 - 1,
         );
         setupAndInsertData({
-          questionId: 9,
+          questionId: 39,
           item: element,
         });
       }}
@@ -99,14 +99,14 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
   );
   const tableData = [
     [
-      elementRadioButton(0, questionThreeOptionsList[8][0]),
-      elementRadioButton(1, questionThreeOptionsList[8][1]),
-      elementRadioButton(2, questionThreeOptionsList[8][2]),
-      elementRadioButton(3, questionThreeOptionsList[8][3]),
-      elementRadioButton(4, questionThreeOptionsList[8][4]),
+      elementRadioButton(79, questionThreeOptionsList[8][0]),
+      elementRadioButton(80, questionThreeOptionsList[8][1]),
+      elementRadioButton(81, questionThreeOptionsList[8][2]),
+      elementRadioButton(82, questionThreeOptionsList[8][3]),
+      elementRadioButton(83, questionThreeOptionsList[8][4]),
     ],
-    ['7500€', '14.800€', '20.500€', '26.800€', '31.500€'],
-    ['-2.100€', '-3.900€', '-7.700€', '-12.100€', '-15.400€'],
+    ['7,500€', '14,800€', '20,500€', '26,800€', '31,500€'],
+    ['-2,100€', '-3,900€', '-7,700€', '-12,100€', '-15,400€'],
   ];
 
   const [stepperCurrentIndex, setStepperCurrentIndex] = useState(0);
@@ -143,7 +143,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
 
   const setupAndInsertData = ({questionId, item}) => {
     const riskAnswerObject = {
-      id: questionId,
+      id: item.id,
       questionNumber: questionId,
       optionId: item.id,
       optionName: item.name,
@@ -151,19 +151,16 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
       type: item.type,
       value: item.value,
     };
-    try {
+    if (!item.selected) {
+      deleteCompleteRiskProfileAnswer(questionId, item.id);
+    } else {
       insertCompleteRiskProfileAnswer(riskAnswerObject);
-    } catch (error) {
-      console.error(
-        'Error occurred when trying to insert Complete Risk profile answer',
-      );
-      throw error;
     }
   };
 
   const setupSliderInsertData = ({questionId, item, sliderValue}) => {
     const riskAnswerObject = {
-      id: questionId,
+      id: item.id,
       questionNumber: questionId,
       optionId: item.id,
       optionName: item.name,
@@ -193,39 +190,58 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
   }
 
   function lastTwoDigit(n) {
-    // return the last digit
+    // return the last two digits
     return n % 100;
   }
-  const updateMultipleOptionsState = (list, item, index) => {
+
+  /**
+   * Update a given question options list to set selected items as selected
+   */
+  const updateMultipleOptionsState = (
+    questionOptionsList,
+    item,
+    subquestionIndex,
+  ) => {
     if (
+      // sliders
       item.questionNumber === 4 ||
       item.questionNumber === 5 ||
       item.questionNumber === 6 ||
       item.questionNumber === 7 ||
       item.questionNumber === 8
     ) {
-      return list;
+      let tempQuestionOneOptionList = questionOptionsList;
+      // tempQuestionOneOptionList[item.questionNumber - 1].selected = true;
+      tempQuestionOneOptionList[item.questionNumber - 1].value = item.value;
+      return tempQuestionOneOptionList;
+      // setQuestionOneOptionsList(tempQuestionOneOptionList);
     } else {
-      list[index] = list[index].map(it =>
+      questionOptionsList[subquestionIndex] = questionOptionsList[
+        subquestionIndex
+      ].map(it =>
         it.id === item.optionId
           ? {...it, selected: true}
           : {...it, selected: false},
       );
-      return list;
     }
+    return questionOptionsList;
   };
 
   const callFetchSavedAnswers = async () => {
     let data = getAllCompleteRiskProfileAnswer();
-    if (data) {
+    if (data && data.length > 0) {
       setAllAnswers(data);
     } else {
       // if no data in realm storage we will use DB data
-      setAllAnswers(
-        userVenusSection.completeRiskProfileAssessment
-          ? userVenusSection.completeRiskProfileAssessment
-          : [],
-      );
+      if (userVenusSection.completeRiskProfileAssessment) {
+        // if DB data is present then 1) copy all the data into realm one by one and 2) set the data state to be this data
+        userVenusSection.completeRiskProfileAssessment.forEach(elem => {
+          insertCompleteRiskProfileAnswerFromDb(elem);
+        });
+        setAllAnswers(userVenusSection.completeRiskProfileAssessment);
+      } else {
+        setAllAnswers([]);
+      }
     }
     setUpAnswersOfAllQuestions();
   };
@@ -239,6 +255,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
 
   const checkAndUpdateDataOfRadioList = element => {
     if (
+      // 4,5,6,7,8 are sliders on first question
       element.questionNumber === 11 ||
       element.questionNumber === 12 ||
       element.questionNumber === 13 ||
@@ -248,11 +265,12 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
       element.questionNumber === 7 ||
       element.questionNumber === 8
     ) {
-      let index = lastDigit(element.questionNumber);
+      // question 1 options
+      let subQuestionNumber = lastDigit(element.questionNumber); // question number per section
       let updateStateOne = updateMultipleOptionsState(
         questionOneOptionsList,
         element,
-        index - 1,
+        subQuestionNumber - 1,
       );
       setQuestionOneOptionsList(updateStateOne);
     } else if (
@@ -261,38 +279,55 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
       element.questionNumber === 23 ||
       element.questionNumber === 24
     ) {
-      let index = lastDigit(element.questionNumber);
+      // question 2 options
+      let subQuestionNumber = lastDigit(element.questionNumber); // question number per section
       let updateStateTwo = updateMultipleOptionsState(
         questionTwoOptionsList,
         element,
-        index - 1,
+        subQuestionNumber - 1,
       );
       setQuestionTwoOptionsList(updateStateTwo);
     } else if (element.questionNumber > 30) {
-      let index = lastDigit(element.questionNumber);
+      // question 3 options
+      let subQuestionNumber = lastDigit(element.questionNumber); // question number per section
       if (element.questionNumber > 100) {
-        index = lastTwoDigit(element.questionNumber);
+        subQuestionNumber = lastTwoDigit(element.questionNumber);
       }
       let updateStateThree = updateMultipleOptionsState(
         questionThreeOptionsList,
         element,
-        index - 1,
+        subQuestionNumber - 1,
       );
       setQuestionThreeOptionsList(updateStateThree);
     }
     forceUpdate();
   };
 
-  const onRadioBtnClick = (item, list, setList, setPoints, questionId) => {
-    let updatedState = [
-      ...list.slice(0, 8),
-      list[8].map(it =>
-        it.id === item.id ? {...it, selected: true} : {...it, selected: false},
-      ),
-      ...list.slice(9, list.length),
-    ];
-    setList(updatedState);
-    setPoints(item.points);
+  const onRadioBtnClick = (item, list, setList, setPoints, questionIndex) => {
+    if (item.selected) {
+      // if item is already selected
+      let updatedState = [
+        ...list.slice(0, questionIndex),
+        list[questionIndex].map(it => {
+          it.selected = false;
+          return it;
+        }),
+        ...list.slice(questionIndex + 1, list.length),
+      ];
+      setList(updatedState);
+      setPoints(null);
+    } else {
+      let updatedState = [
+        ...list.slice(0, questionIndex),
+        list[questionIndex].map(it => {
+          it.selected = it.id === item.id;
+          return it;
+        }),
+        ...list.slice(questionIndex + 1, list.length),
+      ];
+      setList(updatedState);
+      setPoints(item.points);
+    }
   };
 
   // updating state is done asynchronously
@@ -304,32 +339,12 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
           questionTwoPoints == null ||
           questionThreePoints == null,
       );
-
-      if (questionOnePoints != null && questionTwoPoints != null) {
-        setTimeHorizonScore(questionOnePoints + questionTwoPoints);
-      }
-      if (questionThreePoints != null) {
-        setRiskToleranceScore(questionThreePoints);
-      }
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionOnePoints, questionThreePoints, questionTwoPoints]);
 
   const generateKey = pre => {
     return `${pre}_${new Date().getTime()}`;
-  };
-  const onMultipleListRadioBtnClick = (
-    item,
-    list,
-    setList,
-    setPoints,
-    index,
-  ) => {
-    list[index] = list[index].map(it =>
-      it.id === item.id ? {...it, selected: true} : {...it, selected: false},
-    );
-    setList(list);
-    setPoints(item.id);
   };
 
   const setFlatListOfQuestions = item => {
@@ -342,8 +357,8 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
               {t(`Profile.CompleteRisk.Question${item}${subItem}.q`)}
             </Text>
           </View>
-
           {subItem === 4 ? (
+            // slider element
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Text style={styles.questionTextStyler}>
@@ -534,6 +549,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
               </View>
             </View>
           ) : (
+            // radio button element
             <View style={styles.modalContainer} key={generateKey('mView')}>
               {questionOneOptionsList[subItem - 1].map((optionItem, index) => (
                 <View key={generateKey(`view${item}${subItem}${index}`)}>
@@ -541,7 +557,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
 
                   <RadioButtonWithTextNew
                     onPress={() => {
-                      onMultipleListRadioBtnClick(
+                      onRadioBtnClick(
                         optionItem,
                         questionOneOptionsList,
                         setQuestionOneOptionsList,
@@ -589,7 +605,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
 
                   <RadioButtonWithTextNew
                     onPress={() => {
-                      onMultipleListRadioBtnClick(
+                      onRadioBtnClick(
                         optionItem,
                         questionTwoOptionsList,
                         setQuestionTwoOptionsList,
@@ -658,7 +674,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
 
                     <RadioButtonWithTextNew
                       onPress={() => {
-                        onMultipleListRadioBtnClick(
+                        onRadioBtnClick(
                           optionItem,
                           questionThreeOptionsList,
                           setQuestionThreeOptionsList,
@@ -736,59 +752,71 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
                 </Text>
               </TouchableOpacity>
             )}
-            {checkForAllAnswersGiven(stepperCurrentIndex) ? (
-              stepperCurrentIndex === listArray.length - 1 ? (
-                <TouchableOpacity
-                  testID="@Button"
-                  onPress={() => {
-                    const answersToBeSavedFromRealm =
-                      getAllCompleteRiskProfileAnswer();
-                    console.log('updating DB with', answersToBeSavedFromRealm);
-                    userVenusSection.completeRiskProfileAssessment =
-                      answersToBeSavedFromRealm;
-                    dispatch(
-                      updateUserDetailsAction(
-                        {
-                          venusSection: userVenusSection,
-                        },
-                        apiResponseStatus => {
-                          if (apiResponseStatus && apiResponseStatus === 204) {
-                            console.debug('Successfully updated user data');
-                          } else {
-                            console.debug('Failed to update user data');
-                          }
-                          navigation.navigate('RiskScreen', {
-                            isSuccessModalVisible: false, // we are not re-calculating the risk profile score
-                          });
-                        },
-                      ),
-                    );
-                  }}
-                  style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                  <Text style={styles.nextButtonTextStyle}>
-                    {t('Profile.CompleteRisk.saveBTN')}
-                  </Text>
-                </TouchableOpacity>
-              ) : (
-                <TouchableOpacity
-                  testID="@Button"
-                  onPress={() => {
-                    scrollFlatListToPosition(stepperCurrentIndex + 1);
-                  }}
-                  style={[styles.nextButtonViewStyle, {marginLeft: wp('2%')}]}>
-                  <Text style={styles.nextButtonTextStyle}>
-                    {t('Profile.CompleteRisk.nextBTN')}
-                  </Text>
-                </TouchableOpacity>
-              )
-            ) : (
-              <View
+            {stepperCurrentIndex === listArray.length - 1 ? (
+              <TouchableOpacity
                 testID="@Button"
-                style={[
-                  styles.nextButtonViewStyle,
-                  {marginLeft: wp('2%'), backgroundColor: 'translucent'},
-                ]}
-              />
+                disabled={!checkForAllAnswersGiven(stepperCurrentIndex)}
+                onPress={() => {
+                  const answersToBeSavedFromRealm =
+                    getAllCompleteRiskProfileAnswer();
+                  userVenusSection.completeRiskProfileAssessment =
+                    answersToBeSavedFromRealm;
+                  dispatch(
+                    updateUserDetailsAction(
+                      {
+                        venusSection: userVenusSection,
+                      },
+                      apiResponseStatus => {
+                        if (apiResponseStatus && apiResponseStatus === 204) {
+                          console.debug('Successfully updated user data from CompleteRiskProfilingScreen');
+                        } else {
+                          console.debug('Failed to update user data from CompleteRiskProfilingScreen');
+                        }
+                        navigation.navigate('RiskScreen', {
+                          isSuccessModalVisible: false, // we are not re-calculating the risk profile score
+                        });
+                      },
+                    ),
+                  );
+                }}
+                style={
+                  checkForAllAnswersGiven(stepperCurrentIndex)
+                    ? [styles.nextButtonViewStyle, {marginLeft: wp('2%')}]
+                    : [
+                        styles.nextButtonViewStyleDisabled,
+                        {marginLeft: wp('2%')},
+                      ]
+                }>
+                <Text
+                  style={
+                    checkForAllAnswersGiven(stepperCurrentIndex)
+                      ? styles.nextButtonTextStyle
+                      : styles.nextButtonTextStyleDisabled
+                  }>
+                  {t('Profile.CompleteRisk.saveBTN')}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+            <TouchableOpacity
+              testID="@Button"
+              disabled={!checkForAllAnswersGiven(stepperCurrentIndex)}
+              onPress={() => {
+                scrollFlatListToPosition(stepperCurrentIndex + 1);
+              }}
+              style={
+                checkForAllAnswersGiven(stepperCurrentIndex)
+                  ? [styles.nextButtonViewStyle, {marginLeft: wp('2%')}]
+                  : [styles.nextButtonViewStyleDisabled, {marginLeft: wp('2%')}]
+              }>
+              <Text
+                style={
+                  checkForAllAnswersGiven(stepperCurrentIndex)
+                    ? styles.nextButtonTextStyle
+                    : styles.nextButtonTextStyleDisabled
+                }>
+                  {t('Profile.CompleteRisk.nextBTN')}
+              </Text>
+            </TouchableOpacity>
             )}
           </View>
         </View>
@@ -989,6 +1017,14 @@ const getStyles = theme =>
       padding: wp('3.5%'),
       marginVertical: hp('1.8%'),
     },
+    nextButtonViewStyleDisabled: {
+      flex: 1,
+      borderRadius: 8,
+      alignItems: 'center',
+      backgroundColor: theme.LIGHT_BUTTON_COLOR,
+      padding: wp('3.5%'),
+      marginVertical: hp('1.8%'),
+    },
     backButtonTextStyle: {
       color: theme.WHITE_DARK,
       fontSize: FONT_SIZE_SMALL_15,
@@ -1001,7 +1037,12 @@ const getStyles = theme =>
       textTransform: 'uppercase',
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-
+    nextButtonTextStyleDisabled: {
+      color: theme.WHITE,
+      fontSize: FONT_SIZE_SMALL_15,
+      textTransform: 'uppercase',
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
     questionTextStyle: {
       color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_SMALL_15,

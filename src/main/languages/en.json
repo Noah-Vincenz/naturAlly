@@ -231,7 +231,7 @@
       "addAnotherElement": "Add another element",
       "removeElement": "Remove element",
       "srri1_2Explanation": "Your accounts are already included because you have approved our banking app. You can also enter them yourself: current accounts, savings accounts & time deposits and also your short-term liabilities such as overdrafts, credit cards or short-term help from friends.",
-      "srri3Explanation": "Please enter your bonds or bond funds or other funds or securities if you know that they belong to the SRRI 3 class.",
+      "srri3Explanation": "Please enter your bonds or bond funds or other funds or securities if you know that they belong to the SRI 3 class.",
       "srri3_7Explanation": "Now enter all the investment forms that correspond to your individual risk profile. You do not have a risk profile yet, click here to access the profile (link).",
       "cash": "Cash",
       "currentAccount": "Current Account",
@@ -241,22 +241,22 @@
       "personalLoans": "Personal Loans",
       "moneyMarketFunds": "Money Market Funds",
       "shortTermBondFunds": "Short-term Bond Funds",
-      "otherMaxSrri2": "Other (max SRRI 2)",
+      "otherMaxSrri2": "Other (max SRI 2)",
       "bonds": "Bonds",
       "bondOrPensionFunds": "Bond/Pension Funds",
-      "otherMaxSrri3": "Other (max SRRI 3)",
+      "otherMaxSrri3": "Other (max SRI 3)",
       "mixedFunds": "Mixed Funds",
       "equityFunds": "Equity Funds",
       "otherFunds": "Other Funds",
-      "otherMinSrri4": "Other (min SRRI 4)",
+      "otherMinSrri4": "Other (min SRI 4)",
       "srriEnum": {
         "monthlyNetIncome": "Monthly Net Income",
         "liquidAssets": "Liquid Assets",
-        "srri_12": "(SRRI 1-2)",
+        "srri_12": "(SRI 1-2)",
         "plannableAssets": "Plannable Assets",
-        "srri_2": "(SRRI 3)",
+        "srri_2": "(SRI 3)",
         "individualAssets": "Individual Assets",
-        "srri_37": "(SRRI 3-7)"
+        "srri_37": "(SRI 3-7)"
       },
       "otherStatusEnum": {
         "realEstateAssets": "Real Estate Assets",
@@ -358,43 +358,43 @@
       },
       "Question2": {
         "q": "Once I begin withdrawing funds from my investments, I plan to spend all of the funds in:",
-        "a1": "Less than 2 years",
-        "a2": "2–5 years",
-        "a3": "6–10 years",
-        "a4": "11 years or more"
+        "b5": "Less than 2 years",
+        "b6": "2–5 years",
+        "b7": "6–10 years",
+        "b8": "11 years or more"
       },
       "Question3": {
         "q": "I would describe my knowledge of investments as:",
-        "a1": "None",
-        "a2": "Limited",
-        "a3": "Good",
-        "a4": "Extensive"
+        "c9": "None",
+        "c10": "Limited",
+        "c11": "Good",
+        "c12": "Extensive"
       },
       "Question4": {
         "q": "When I invest my money, I am:",
-        "a1": "Most concerned about my investment losing value",
-        "a2": "Equally concerned about my investment losing or gaining value",
-        "a3": "Most concerned about my investment gaining value"
+        "d13": "Most concerned about my investment losing value",
+        "d14": "Equally concerned about my investment losing or gaining value",
+        "d15": "Most concerned about my investment gaining value"
       },
       "Question5": {
         "q": "Select the investments you currently own:",
-        "a1": "Bonds and/or bond funds",
-        "a2": "Stocks and/or stock funds",
-        "a3": "International securities and/ or international funds"
+        "e16": "Bonds and/or bond funds",
+        "e17": "Stocks and/or stock funds",
+        "e18": "International securities and/ or international funds"
       },
       "Question6": {
         "q": "Consider this scenario: Imagine that in the past three months, the overall stock market lost 25% of its value. An individual stock investment you own also lost 25% of its value. What would you do?",
-        "a1": "Sell all of my shares",
-        "a2": "Sell some of my shares",
-        "a3": "Do nothing",
-        "a4": "Buy more shares"
+        "f19": "Sell all of my shares",
+        "f20": "Sell some of my shares",
+        "f21": "Do nothing",
+        "f22": "Buy more shares"
       },
       "Question7": {
         "q": "Review the chart below. We’ve outlined the most likely best-case and worst-case annual returns of five hypothetical investment plans. Which range of possible outcomes is most acceptable to you?",
-        "s1": "Selection",
-        "s2": "Annual result",
-        "s3": "Best year",
-        "s4": "Worst year",
+        "g23": "Selection",
+        "g24": "Annual result",
+        "g25": "Best year",
+        "g26": "Worst year",
         "note": "The figures are hypothetical and do not represent the performance of any particular investment."
       },
       "RiskOut": {
@@ -426,162 +426,162 @@
       "nextBTN": "Next",
       "Question11": {
         "q": "Which of the following statements best describes your current lifestyle?",
-        "a1": "Single with few financial burdens. Willing to accumulate assets for future short- and long term goals Household without children. Prepares for the future, with the aim of owning property if necessary. Expects or already has a high commitment for household and consumer goods.",
+        "a1": "Single with few financial burdens. Willing to accumulate assets for future short- and long term goals. Household without children. Prepares for the future, with the aim of owning property if necessary. Expects or already has a high commitment for household and consumer goods",
         "a2": "Young household with property and a mortgage, childcare costs if applicable and have only a small cash balance",
-        "a3": "Solid household. In prime working age and mortgage under control. Both working, may have children growing up or have left home. Are ready to think about your retirement",
-        "a4": "Are preparing for retirement. Own property and have few financial burdens; Want to ensure that a comfortable retirement is achieved",
+        "a3": "Solid household. In prime working age and mortgage under control. Partner and yourself are working, may have children growing up or have left home. Are ready to think about your retirement",
+        "a4": "Are preparing for retirement. Own property and have few financial burdens. Want to ensure that a comfortable retirement is achieved",
         "a5": "In retirement. Focus on existing funds and investments to maintain lifestyle in retirement. Perhaps already a state pension and/or an occupational pension"
       },
       "Question12": {
         "q": "How secure are your current and future sources of income such as salary, pensions or investment income?",
-        "a1": "Not sure",
-        "a2": "Somewhat sure",
-        "a3": "Fairly sure",
-        "a4": "Very sure"
+        "b6": "Not sure",
+        "b7": "Somewhat sure",
+        "b8": "Fairly sure",
+        "b9": "Very sure"
       },
       "Question13": {
         "q": "Is the main breadwinner:",
-        "a1": "In training",
-        "a2": "Not employed",
-        "a3": "Self-employed",
-        "a4": "Employed",
-        "a5": "Civil servant",
-        "a6": "Pensioner",
-        "a7": "Private",
-        "a8": "Individual"
+        "c10": "In training",
+        "c11": "Not employed",
+        "c12": "Self-employed",
+        "c13": "Employed",
+        "c14": "Civil servant",
+        "c15": "Pensioner",
+        "c16": "Private",
+        "c17": "Individual"
       },
       "Question14": {
         "q": "Household size in persons:",
         "a1": "1 Person",
-        "a2": "2 Person",
-        "a3": "> 5 Person"
+        "a2": "3 Person",
+        "a3": "> 4 Person"
       },
       "Question15": {
         "q": "Number of incomes in the household:",
         "a1": "1 Income",
-        "a2": "2 Income",
-        "a3": "> 5 Income"
+        "a2": "3 Income",
+        "a3": "> 4 Income"
       },
       "Question16": {
         "q": "Our net income is:",
         "a1": "< 500€",
-        "a2": "2500€",
-        "a3": "> 5000€"
+        "a2": "2,500€",
+        "a3": "> 4,500€"
       },
       "Question17": {
         "q": "Our regular financial obligations amount:",
         "a1": "< 500€",
         "a2": "2,500€",
-        "a3": "> 5,000€"
+        "a3": "> 4,500€"
       },
       "Question18": {
-        "q": "After deducting regular financial obligations, more is left over in the month than:",
+        "q": "After deducting regular financial obligations, the leftover income in the month amounts to:",
         "a1": "< 500€",
         "a2": "2,500€",
-        "a3": "> 5,000€"
+        "a3": "> 4,500€"
       },
       "Question21": {
         "q": "I have liquid ø assets in accounts and deposits:",
-        "a1": "Less than 25,000 ",
-        "a2": "25-50,000",
-        "a3": "50-100,000",
-        "a4": "100-250,000",
-        "a5": "250-500,000",
-        "a6": "More than 500,000"
+        "e23": "Less than 25,000",
+        "e24": "25-50,000",
+        "e25": "50-100,000",
+        "e26": "100-250,000",
+        "e27": "250-500,000",
+        "e28": "More than 500,000"
       },
       "Question22": {
-        "q": "My short-term liabilities, such as instalment loans, etc., amount to a total of ø to:",
-        "a1": "Less than 5,000",
-        "a2": "5-10,000",
-        "a3": "10-20,000",
-        "a4": "20-50,000",
-        "a5": "50-100,000",
-        "a6": "More than 100,000"
+        "q": "My short-term liabilities, such as instalment loans etc. amount to a total of:",
+        "f29": "Less than 5,000",
+        "f30": "5-10,000",
+        "f31": "10-20,000",
+        "f32": "20-50,000",
+        "f33": "50-100,000",
+        "f34": "More than 100,000"
       },
       "Question23": {
-        "q": "I have ø tied assets in real estate otherên tied investments etc.:",
-        "a1": "Less than 25,000",
-        "a2": "25-50,000",
-        "a3": "50-100,000",
-        "a4": "100-250,000",
-        "a5": "250-500,000",
-        "a6": "More than 500,000"
+        "q": "I have ø tied assets in real estate and other tied investments etc.:",
+        "g35": "Less than 25,000",
+        "g36": "25-50,000",
+        "g37": "50-100,000",
+        "g38": "100-250,000",
+        "g39": "250-500,000",
+        "g40": "More than 500,000"
       },
       "Question24": {
-        "q": "My long-term liabilities, such as mortgages, etc., amount to a total of ø to:",
-        "a1": "Less than 25,000",
-        "a2": "25-50,000",
-        "a3": "50-100,000",
-        "a4": "100-250,000",
-        "a5": "250-500,000",
-        "a6": "More than 500,000"
+        "q": "My long-term liabilities, such as mortgages etc. amount to a total of:",
+        "h41": "Less than 25,000",
+        "h42": "25-50,000",
+        "h43": "50-100,000",
+        "h44": "100-250,000",
+        "h45": "250-500,000",
+        "h46": "More than 500,000"
       },
       "Question31": {
         "q": "The risk of losing part of my assets weighs heavily on me",
-        "a1": "Do not agree at all",
-        "a2": "Rather disagree",
-        "a3": "Rather agree",
-        "a4": "Agree completely"
+        "i47": "Do not agree at all",
+        "i48": "Rather disagree",
+        "i49": "Rather agree",
+        "i50": "Agree completely"
       },
       "Question32": {
         "q": "The security of an investment is most important to me",
-        "a1": "Do not agree at all",
-        "a2": "Rather disagree",
-        "a3": "Rather agree",
-        "a4": "Agree completely"
+        "j51": "Do not agree at all",
+        "j52": "Rather disagree",
+        "j53": "Rather agree",
+        "j54": "Agree completely"
       },
       "Question33": {
-        "q": "I am reluctant to take risks in money matters ",
-        "a1": "Do not agree at all",
-        "a2": "Rather disagree",
-        "a3": "Rather agree",
-        "a4": "Agree completely"
+        "q": "I am reluctant to take risks in money matters",
+        "k55": "Do not agree at all",
+        "k56": "Rather disagree",
+        "k57": "Rather agree",
+        "k58": "Agree completely"
       },
       "Question34": {
         "q": "Even small losses make me nervous",
-        "a1": "Do not agree at all",
-        "a2": "Rather disagree",
-        "a3": "Rather agree",
-        "a4": "Agree completely"
+        "l59": "Do not agree at all",
+        "l60": "Rather disagree",
+        "l61": "Rather agree",
+        "l62": "Agree completely"
       },
       "Question35": {
-        "q": "I would like to achieve higher returns and am prepared to accept risks ",
-        "a1": "Do not agree at all",
-        "a2": "Rather disagree",
-        "a3": "Rather agree",
-        "a4": "Agree completely"
+        "q": "I would like to achieve higher returns and I am prepared to accept risks",
+        "m63": "Do not agree at all",
+        "m64": "Rather disagree",
+        "m65": "Rather agree",
+        "m66": "Agree completely"
       },
       "Question36": {
         "q": "When you think about your investments and make investment decisions, do you think about the impact of possible losses or possible gains?",
-        "a1": "I always worry about possible losses",
-        "a2": "I am a little worried about possible losses",
-        "a3": "I usually think of possible profits",
-        "a4": "I always think of possible profits"
+        "n67": "I always worry about possible losses",
+        "n68": "I am a little worried about possible losses",
+        "n69": "I usually think of possible profits",
+        "n70": "I always think of possible profits"
       },
       "Question37": {
         "q": "Suppose you had an investment portfolio worth €100,000 at the beginning. If, due to market conditions, your portfolio were to fall to 85,000 within a short period of time, say within one month, you would: (If your portfolio has experienced such a fall, please choose the answer that corresponds to your actual behaviour).",
-        "a1": "Sell all assets, you have no intention of taking risks",
-        "a2": "Sell part of your portfolio to limit your losses and invest in safer assets",
-        "a3": "Hold the investment and sell nothing in the expectation that performance will improve",
-        "a4": "Invest more funds to lower the average investment price"
+        "o71": "Sell all assets, you have no intention of taking risks",
+        "o72": "Sell part of your portfolio to limit your losses and invest in safer assets",
+        "o73": "Hold the investment and sell nothing in the expectation that performance will improve",
+        "o74": "Invest more funds to lower the average investment price"
       },
       "Question38": {
         "q": "If the value of your investments were to fall to €60,000 in the next 12 months, you would:",
-        "a1": "Sell the entire remaining plant ",
-        "a2": "Sell part of the remaining plant",
-        "a3": "Hold my investments and sell nothing in the expectation that conditions will improve",
-        "a4": "Invest more money, I can accept short-term losses in anticipation of future growth"
+        "p75": "Sell the entire remaining plant",
+        "p76": "Sell part of the remaining plant",
+        "p77": "Hold my investments and sell nothing in the expectation that conditions will improve",
+        "p78": "Invest more money, I can accept short-term losses in anticipation of future growth"
       },
       "Question39": {
         "q": "The following table shows the highest one-year gain and the highest one-year loss for five different hypothetical investments of €100,000. Given the possible profit or loss in any given year, where would you invest your money?"
       },
       "Question310": {
         "q": "Which of the following statements describes your feeling when choosing an investment?",
-        "a1": "I would prefer investments that have no or only minor fluctuations in value and are associated with low risk. I am willing to accept the lower return associated with these investments",
-        "a2": "I prefer diversification with a mix of investments that focus on low risk. I agree to invest a small proportion of the portfolio in investments that have a higher risk in order to achieve a slightly higher return",
-        "a3": "I prefer a broad spread of investments in a balanced portfolio",
-        "a4": "I prefer to diversify my investments, focusing on investments with higher returns, but still have a small share of low-risk investments",
-        "a5": "I would choose investments that have a higher degree of price fluctuation so that I can achieve higher returns in the long term"
+        "r84": "I would prefer investments that have no or only minor fluctuations in value and are associated with low risk. I am willing to accept the lower return associated with these investments",
+        "r85": "I prefer diversification with a mix of investments that focus on low risk. I agree to invest a small proportion of the portfolio in investments that have a higher risk in order to achieve a slightly higher return",
+        "r86": "I prefer a broad spread of investments in a balanced portfolio",
+        "r87": "I prefer to diversify my investments, focusing on investments with higher returns, but still have a small share of low-risk investments",
+        "r88": "I would choose investments that have a higher degree of price fluctuation so that I can achieve higher returns in the long term"
       }
     },
     "ESG": {
@@ -614,46 +614,46 @@
       },
       "Question2": {
         "q": "Do you want to know, what kind of activities and companies your money is invested in",
-        "a1": "Yes, this is a requirement for me, otherwise I would not invest in the product.",
-        "a2": "Yes, I will take some time to read through it.",
-        "a3": "No, I won't have time to read through this."
+        "b18": "Yes, this is a requirement for me, otherwise I would not invest in the product.",
+        "b19": "Yes, I will take some time to read through it.",
+        "b20": "No, I won't have time to read through this."
       },
       "Question3": {
         "q": "If you could restrict or even exclude topics in your investment, which of the following would you choose? (max 7)",
-        "a1": "Environmental controversies",
-        "a2": "Coal",
-        "a3": "Genetically modified organisms (GMOs)",
-        "a4": "Oil production",
-        "a5": "Palm oil",
-        "a6": "Pesticides & Biocides",
-        "a7": "Nuclear energy",
-        "a8": "Civil firearms",
-        "a9": "Human rights abuse in the supply chain",
-        "a10": "Labour rights abuse in the supply chain",
-        "a11": "Armaments",
-        "a12": "Controversial weapons like cluster munitions",
-        "a13": "Cannabis",
-        "a14": "Human embryo research",
-        "a15": "Tobacco products",
-        "a16": "Gambling",
-        "a17": "Abortion",
-        "a18": "Pornography",
-        "a19": "Contraceptives",
-        "a20": "Animal experiments",
-        "a21": "Pork based products",
-        "a22": "Violent video games",
-        "a23": "Alcohol",
-        "a24": "Tax avoidance strategies & identified violations",
-        "a25": "Non-disclosure of executive board salaries",
-        "a26": "Corruption controversies",
-        "a27": "No women on the executive/supervisory board"
+        "c21": "Environmental controversies",
+        "c22": "Coal",
+        "c23": "Genetically modified organisms (GMOs)",
+        "c24": "Oil production",
+        "c25": "Palm oil",
+        "c26": "Pesticides & Biocides",
+        "c27": "Nuclear energy",
+        "c28": "Civil firearms",
+        "c29": "Human rights abuse in the supply chain",
+        "c30": "Labour rights abuse in the supply chain",
+        "c31": "Armaments",
+        "c32": "Controversial weapons like cluster munitions",
+        "c33": "Cannabis",
+        "c34": "Human embryo research",
+        "c35": "Tobacco products",
+        "c36": "Gambling",
+        "c37": "Abortion",
+        "c38": "Pornography",
+        "c39": "Contraceptives",
+        "c40": "Animal experiments",
+        "c41": "Pork based products",
+        "c42": "Violent video games",
+        "c43": "Alcohol",
+        "c44": "Tax avoidance strategies & identified violations",
+        "c45": "Non-disclosure of executive board salaries",
+        "c46": "Corruption controversies",
+        "c47": "No women on the executive/supervisory board"
       },
       "Question4": {
         "q": "Which description do you feel most comfortable with? What comes closest to what you imagine?",
-        "a1": "I want my money to be invested in a way that contributes to sustainability.",
-        "a2": "I would like my money to be invested in such a way that sustainability criteria are particularly taken into account, because I believe that you can also earn more money that way.",
-        "a3": "I want my money to be invested in a way that excludes activities that are not in line with my values.",
-        "a4": "I want my money to be invested in a way that increases the profits from the investment."
+        "d48": "I want my money to be invested in a way that contributes to sustainability.",
+        "d49": "I would like my money to be invested in such a way that sustainability criteria are particularly taken into account, because I believe that you can also earn more money that way.",
+        "d50": "I want my money to be invested in a way that excludes activities that are not in line with my values.",
+        "d51": "I want my money to be invested in a way that increases the profits from the investment."
       },
       "ESGout": {
         "successMSG": "Congratulations! You successfully calculated your ESG Profile.",
@@ -686,6 +686,9 @@
       "recommend_naturAlly": "Recommend naturAlly"
     },
     "CompleteProfile": {
+      "backBTN": "Back",
+      "saveBTN": "Submit",
+      "nextBTN": "Next",
       "complete_your_profile": "Complete your profile",
       "education_knowledge_and_experience": "Education, Knowledge & Experience",
       "education_qualification": "Education Qualification",
@@ -702,84 +705,84 @@
       },
       "Question2": {
         "q": "What is your professional experience?",
-        "a1": "I have not yet gained any professional experience with financial services",
-        "a2": "I have already gained some experience with financial services in my professional life",
-        "a3": "I have already gained extensive professional experience in financial services"
+        "b5": "I have not yet gained any professional experience with financial services",
+        "b6": "I have already gained some experience with financial services in my professional life",
+        "b7": "I have already gained extensive professional experience in financial services"
       },
       "Question3": {
         "q": "I have already used the following investment services: ",
-        "a1": "Advisory-free securities purchases and/or sales ",
-        "a2": "Investment advice ",
-        "a3": "Asset management"
+        "c8": "Advisory-free securities purchases and/or sales ",
+        "c9": "Investment advice ",
+        "c10": "Asset management"
       },
       "Question41": {
         "q": "Fund of funds",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "d11": "Never",
+        "d12": "Rarely",
+        "d13": "Occasional",
+        "d14": "Regular"
       },
       "Question42": {
         "q": "Pension funds",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "e15": "Never",
+        "e16": "Rarely",
+        "e17": "Occasional",
+        "e18": "Regular"
       },
       "Question43": {
         "q": "Equity funds",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "f19": "Never",
+        "f20": "Rarely",
+        "f21": "Occasional",
+        "f22": "Regular"
       },
       "Question44": {
         "q": "Certificates",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "g23": "Never",
+        "g24": "Rarely",
+        "g25": "Occasional",
+        "g26": "Regular"
       },
       "Question45": {
         "q": "ETFs",
-        "a1": "Never",
-        "a2": "Rarely",
-        "a3": "Occasional",
-        "a4": "Regular"
+        "h27": "Never",
+        "h28": "Rarely",
+        "h29": "Occasional",
+        "h30": "Regular"
       },
       "Question51": {
         "q": "Fund of funds",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "i31": "Yes",
+        "i32": "No",
+        "i33": "Few"
       },
       "Question52": {
         "q": "Pension funds",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "j34": "Yes",
+        "j35": "No",
+        "j36": "Few"
       },
       "Question53": {
         "q": "Equity funds",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "k37": "Yes",
+        "k38": "No",
+        "k39": "Few"
       },
       "Question54": {
         "q": "Certificates",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "l40": "Yes",
+        "l41": "No",
+        "l42": "Few"
       },
       "Question55": {
         "q": "ETFs",
-        "a1": "Yes",
-        "a2": "No",
-        "a3": "Few"
+        "m43": "Yes",
+        "m44": "No",
+        "m45": "Few"
       }
     },
     "eSGprofile": "ESG Profile:",
-    "sRRIprofile": "SRRI:",
+    "sRRIprofile": "SRI:",
     "newEvalBTN": "Reevaluate",
     "evalBTN": "Evaluate",
     "riskProfile": "Risk Profile:",
@@ -933,7 +936,7 @@
     "successRiskProfile": "Congratulations! You have successfully assessed your risk profile:",
     "conservative": "Conservative",
     "outOf": "out of",
-    "SRRI": "SRRI",
+    "SRRI": "SRI",
     "done": "Done",
     "getStarted": "Get Started",
     "venusRisk": "Venus - Risk",

@@ -52,26 +52,28 @@ export default function CurrentSavingScreen({navigation}) {
 
   const financeGetData = () => {
     setLoading(true);
-
-    dispatch(
+      dispatch(
       getConsentsData((result, error) => {
-        if (result && result.data && result.data.data) {
-          const sortByDate = result.data.data.sort(
+
+          if (result && result.data && result.data.data) {
+
+              const sortByDate = result.data.data.sort(
             (a, b) => a.createdAt - b.createdAt,
           );
-          const filteredData = sortByDate.filter((item, index, self) => {
-            if (item.status == 'AUTHORIZED') {
-              return (
+              const filteredData = sortByDate.filter((item, index, self) => {
+            if (item.status === 'AUTHORIZED') {
+
+                return (
                 index ===
                 self.findIndex(t => t.institutionId === item.institutionId)
               );
             }
           });
 
-          filteredData.map(data => {
+              filteredData.map(data => {
             dispatch(
               getInstitutionData(data.institutionId, result => {
-                if (result) {
+                  if (result) {
                   const extraHeaders = {
                     consent: data.consentToken,
                   };

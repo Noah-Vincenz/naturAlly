@@ -25,8 +25,6 @@ import {
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
-import {RED_MARS_DARK} from '../../resources/styles/colours';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
 import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
 
@@ -104,7 +102,9 @@ export function FinanceLoadingScreen({navigation}) {
                 <TouchableOpacity
                   testID="@Button"
                   style={styles.assessButtonViewStyle}
-                  onPress={() => navigation.navigate('FinanceTabNavStack')}>
+                  onPress={() => {
+                    navigation.navigate('FinanceTabNavStack');
+                  }}>
                   <Text
                     style={[
                       styles.investmentButtonTextStyle,
@@ -176,7 +176,6 @@ const getStyles = theme =>
     textMessageStyle: {
       fontSize: FONT_SIZE_SMALL_13,
       color: theme.WHITE,
-      marginTop: hp('0.3%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
       marginTop: hp('1%'),
       lineHeight: 18,
