@@ -230,7 +230,7 @@
       "addAnotherElement": "Ein weiteres Element hinzufügen",
       "removeElement": "Element entfernen",
       "srri1_2Explanation": "Deine Konten sind bereits enthalten, weil du unsere Banking App freigegeben hast oder du kannst es selbst eintragen: Girokonten, Sparbücher & Festgelder und auch deine kurzfristigen Verbindlichkeiten wie Überziehungskredite, Kreditkarten oder kurzfristige Hilfen von Freunden.",
-      "srri3Explanation": "Deine Anleihen oder Anleihefonds bzw. Rentenfonds ein oder auch andere Fonds oder Wertpapiere soweit du weißt, dass sie zur Klasse SRRI 3 gehören, trägst du bitte hier ein",
+      "srri3Explanation": "Deine Anleihen oder Anleihefonds bzw. Rentenfonds ein oder auch andere Fonds oder Wertpapiere soweit du weißt, dass sie zur Klasse SRI 3 gehören, trägst du bitte hier ein",
       "srri3_7Explanation": "Hier trage nun alle Anlageformen ein, die deinem individuellen Risikoprofil entsprechen. Du hast noch kein Risikoprofil, hier kommst du zum Profil (Link)",
       "cash": "Bargeld",
       "currentAccount": "Girokonto",
@@ -240,22 +240,22 @@
       "personalLoans": "Privatdarlehen",
       "moneyMarketFunds": "Geldmarktfonds",
       "shortTermBondFunds": "Kurzl. Anleihefonds",
-      "otherMaxSrri2": "Sonstiges (max SRRI 2)",
+      "otherMaxSrri2": "Sonstiges (max SRI 2)",
       "bonds": "Anleihen",
-      "bondOrPensionFunds": "Anleihen-/Rentenfonds",
-      "otherMaxSrri3": "Sonstiges (max SRRI 3)",
+      "bondOrPensionFunds": "Anleihenfonds",
+      "otherMaxSrri3": "Sonstiges (max SRI 3)",
       "mixedFunds": "Mischfonds",
       "equityFunds": "Aktienfonds",
       "otherFunds": "Sonstige Fonds",
-      "otherMinSrri4": "Sonstiges (min SRRI 4)",
+      "otherMinSrri4": "Sonstiges (min SRI 4)",
       "srriEnum": {
         "monthlyNetIncome": "Monatliches Nettoeinkommen",
         "liquidAssets": "Liquide Anlagen",
-        "srri_12": "(SRRI 1-2)",
+        "srri_12": "(SRI 1-2)",
         "plannableAssets": "Planbare Anlagen",
-        "srri_2": "(SRRI 3)",
+        "srri_2": "(SRI 3)",
         "individualAssets": "Individuelle Anlagen",
-        "srri_37": "(SRRI 3-7)"
+        "srri_37": "(SRI 3-7)"
       },
       "otherStatusEnum": {
         "realEstateAssets": "Immobilien Vermögen",
@@ -362,43 +362,43 @@
       },
       "Question2": {
         "q": "Wenn ich beginne Geld aus meiner Anlage zu verwenden, soll diese mindestens halten für:",
-        "a1": "Weniger als 2 Jahre",
-        "a2": "2-5 Jahre",
-        "a3": "6-10 Jahre",
-        "a4": "11 Jahre oder mehr"
+        "b5": "Weniger als 2 Jahre",
+        "b6": "2-5 Jahre",
+        "b7": "6-10 Jahre",
+        "b8": "11 Jahre oder mehr"
       },
       "Question3": {
         "q": "Ich würde meine Anlage-Erfahrung beschreiben als:",
-        "a1": "Keine",
-        "a2": "Wenig",
-        "a3": "Gut",
-        "a4": "Exzellent"
+        "c9": "Keine",
+        "c10": "Wenig",
+        "c11": "Gut",
+        "c12": "Exzellent"
       },
       "Question4": {
         "q": "Wenn ich mein Geld investiere, bin ich:",
-        "a1": "am meisten besorgt, dass mein Investment an Wert verliert.",
-        "a2": "gleich besorgt, ob mein Investment an Wert gewinnt oder verliert",
-        "a3": "am meisten besorgt, dass mein Investment an Wert gewinnt"
+        "d13": "am meisten besorgt, dass mein Investment an Wert verliert.",
+        "d14": "gleich besorgt, ob mein Investment an Wert gewinnt oder verliert",
+        "d15": "am meisten besorgt, dass mein Investment an Wert gewinnt"
       },
       "Question5": {
         "q": "Mein Geld ist momentan überwiegend investiert in:",
-        "a1": "Anleihen und/oder Rentenfonds",
-        "a2": "Aktien und/oder Aktienfonds",
-        "a3": "Internationale Sicherheiten und/oder Internationale Fonds"
+        "e16": "Anleihen und/oder Rentenfonds",
+        "e17": "Aktien und/oder Aktienfonds",
+        "e18": "Internationale Sicherheiten und/oder Internationale Fonds"
       },
       "Question6": {
         "q": "Stell dir folgendes Szenario vor: In den letzten drei Monaten gab es einen Kursverlust des Aktienmarktes von 25%. Eine bestimmte von dir gehaltene Aktie hat auch 25% an Wert verloren. Was würdest du tun?",
-        "a1": "Alle meine Anteile verkaufen",
-        "a2": "Einen Teil meiner Anteile verkaufen",
-        "a3": "Nichts tun",
-        "a4": "Mehr Anteile kaufen"
+        "f19": "Alle meine Anteile verkaufen",
+        "f20": "Einen Teil meiner Anteile verkaufen",
+        "f21": "Nichts tun",
+        "f22": "Mehr Anteile kaufen"
       },
       "Question7": {
         "q": "Betrachte die unten abgebildete Tabelle. Wir haben die wahrscheinlichsten bestenfalls und schlechtestenfalls jährlichen Renditen von fünf hypothetischen Investitionsplänen dargestellt. Welche ist die für dich am attraktivsten?",
-        "s1": "Auswahl",
-        "s2": "Jahresergebnis",
-        "s3": "Bestes Jahr",
-        "s4": "Schlechtestes Jahr",
+        "g23": "Auswahl",
+        "g24": "Jahresergebnis",
+        "g25": "Bestes Jahr",
+        "g26": "Schlechtestes Jahr",
         "note": "Die Angaben sind rein hypothetisch und repräsentieren nicht die Performance eines bestimmten Investments"
       },
       "RiskOut": {
@@ -429,26 +429,164 @@
       "backBTN": "Zurück",
       "saveBTN": "Einreichen",
       "nextBTN": "Weiter",
-      "Question1": {
-        "q": "Ich plane über meine Anlage zu verfügen in:",
-        "a1": "Weniger als 3 Jahren",
-        "a2": "3-5 Jahren",
-        "a3": "6-10 Jahren",
-        "a4": "11 Jahren oder mehr"
+      "Question11": {
+        "q": "Welche von den folgenden Aussagen beschreibt deinen derzeitigen Lebensstil am ehesten?",
+        "a1": "Alleinstehend mit finanzieller Belastung. Bereit zum ansammeln von zukünftigen kurz- und langzeitigen Zielen. Haushalt ohne Kinder. Am vorbereiten für die Zukunft, und wenn notwending, mit dem Ziel Immobilien zu besitzen. Hohes Engagement für Haushalts- und Konsumgüter",
+        "a2": "Junger Haushalt mit Immobilie und Hypothek, gegebenenfalls Kinderbetreuungskosten und kleine Bargeld Balance",
+        "a3": "Stabiler Haushalt im souveränen Arbeitsalter mit Hypothek unter Kontrolle. Partner und selber am arbeiten, gegebenenfalls aufwachsende Kinder (welche eventuell bereits das zuhause verlassen haben). Bereit über die Rente nachzudenken",
+        "a4": "Am vorbereiten für die Rente. Besitzt eigene Immobilie und nur wenige finanzielle Belastungen. Willst sicherstellen eine komfortable Pension zu erreichen",
+        "a5": "In der Rente. Fokus auf existierenden Anlagen/Fonds um Lebensstil in der Rente beizubehalten. Vielleicht bereits eine staatliche und/oder Betriebsrente"
       },
-      "Question2": {
-        "q": "Wenn ich beginne Geld aus meiner Anlage zu verwenden, soll diese mindestens halten für:",
-        "a1": "Weniger als 2 Jahre",
-        "a2": "2-5 Jahre",
-        "a3": "6-10 Jahre",
-        "a4": "11 Jahre oder mehr"
+      "Question12": {
+        "q": "Wie sicher sind dein jetziges Einkommen und zukünftige Einkommensquellen, sowie Gehalt, Rente oder Investitionseinkommen?",
+        "b6": "Unsicher",
+        "b7": "Etwas sicher",
+        "b8": "Ziemlich sicher",
+        "b9": "Sehr sicher"
       },
-      "Question3": {
-        "q": "Ich würde meine Anlage-Erfahrung beschreiben als:",
-        "a1": "Keine",
-        "a2": "Wenig",
-        "a3": "Gut",
-        "a4": "Exzellent"
+      "Question13": {
+        "q": "Ist der Hauptversorger:",
+        "c10": "In training",
+        "c11": "Nicht angestellt",
+        "c12": "Selbstständig",
+        "c13": "Angestellt",
+        "c14": "Beamter/-in",
+        "c15": "Rentner/-in",
+        "c16": "Privat",
+        "c17": "Individuell"
+      },
+      "Question14": {
+        "q": "Größe des Haushalts in Personen:",
+        "a1": "1 Person",
+        "a2": "3 Personen",
+        "a3": "> 4 Personen"
+      },
+      "Question15": {
+        "q": "Anzahl an Einkommen im Haushalt:",
+        "a1": "1 Einkommen",
+        "a2": "3 Einkommen",
+        "a3": "> 4 Einkommen"
+      },
+      "Question16": {
+        "q": "Unser Nettoeinkommen ist:",
+        "a1": "< 500€",
+        "a2": "2,500€",
+        "a3": "> 4,500€"
+      },
+      "Question17": {
+        "q": "Unsere regelmäßigen finanziellen Verpflichtungen betragen:",
+        "a1": "< 500€",
+        "a2": "2,500€",
+        "a3": "> 4,500€"
+      },
+      "Question18": {
+        "q": "Nach dem Abziehen von regelmäßgen finanziellen Verpflichtunge, das übrige monatliche Einkommen beträgt:",
+        "a1": "< 500€",
+        "a2": "2,500€",
+        "a3": "> 4,500€"
+      },
+      "Question21": {
+        "q": "Ich habe liquide ø Anlagen in Konten und Kautionen:",
+        "e23": "Weniger als 25,000",
+        "e24": "25-50,000",
+        "e25": "50-100,000",
+        "e26": "100-250,000",
+        "e27": "250-500,000",
+        "e28": "Mehr als 500,000"
+      },
+      "Question22": {
+        "q": "Meine kurzfristigen Verbindlichkeiten, sowie Ratenkredite etc., betragen bis zu:",
+        "f29": "Weniger als 5,000",
+        "f30": "5-10,000",
+        "f31": "10-20,000",
+        "f32": "20-50,000",
+        "f33": "50-100,000",
+        "f34": "Mehr als 100,000"
+      },
+      "Question23": {
+        "q": "Ich habe ø gebundenes Vermögen in Immobilien und anderen gebundenen Investitionen etc.:",
+        "g35": "Weniger als 25,000",
+        "g36": "25-50,000",
+        "g37": "50-100,000",
+        "g38": "100-250,000",
+        "g39": "250-500,000",
+        "g40": "Mehr als 500,000"
+      },
+      "Question24": {
+        "q": "Meine langfristigen Verbindlichkeiten, sowie Hypotheken etc. betragen bis zu:",
+        "h41": "Weniger als 25,000",
+        "h42": "25-50,000",
+        "h43": "50-100,000",
+        "h44": "100-250,000",
+        "h45": "250-500,000",
+        "h46": "Mehr als 500,000"
+      },
+      "Question31": {
+        "q": "Das Risiko Teil meiner Anlagen zu verlieren betrifft mich sehr",
+        "i47": "Stimme nicht zu",
+        "i48": "Stimme eher nicht zu",
+        "i49": "Stimme zu",
+        "i50": "Stimme total zu"
+      },
+      "Question32": {
+        "q": "Die Sicherheit eines Investment's ist wichtig für mich",
+        "j51": "Stimme nicht zu",
+        "j52": "Stimme eher nicht zu",
+        "j53": "Stimme zu",
+        "j54": "Stimme total zu"
+      },
+      "Question33": {
+        "q": "Ich zögere Risikos im Geldbereich einzugehen",
+        "k55": "Stimme nicht zu",
+        "k56": "Stimme eher nicht zu",
+        "k57": "Stimme zu",
+        "k58": "Stimme total zu"
+      },
+      "Question34": {
+        "q": "Sogar kleine Verluste bringen mir Nervösität",
+        "l59": "Stimme nicht zu",
+        "l60": "Stimme eher nicht zu",
+        "l61": "Stimme zu",
+        "l62": "Stimme total zu"
+      },
+      "Question35": {
+        "q": "Ich würde gerne höhere Gewinne machen und bin bereit Risikos einzugehen",
+        "m63": "Stimme nicht zu",
+        "m64": "Stimme eher nicht zu",
+        "m65": "Stimme zu",
+        "m66": "Stimme total zu"
+      },
+      "Question36": {
+        "q": "Wenn du über deine Investitionen nachdenkst und Entscheidungen triffst, denkst du über die Auswirkung von möglichen Verlusten und Gewinnen nach?",
+        "n67": "Ich mache mir immer Sorgen über mögliche Verluste",
+        "n68": "Ich mache mir wenig Sorgen über mögliche Verluste",
+        "n69": "Ich denke normalerweise über mögliche Gewinne nach",
+        "n70": "Ich denke immer über mögliche Gewinne nach"
+      },
+      "Question37": {
+        "q": "Stell dir vor du hast ein Investitionsportfolio im Wert von €100,000. Falls, aufgrund von Marktbedingungen, dein Portfoliowert in kürzestem Zeitraum (angenommen 1 Monat) auf €85,000 fallen würde, würdest du: (Wenn dein Portfolio solch einen Verlust gelitten hat, bitte wähle die Antwort welche deinem Verhalten am ehesten zustimmt)",
+        "o71": "Verkaufe alle Anlagen, Ich möchte auf gar keinen Fall Risiko eingehen",
+        "o72": "Verkaufe einen Teil meines Portfolios um meine Verluste zu limitieren und in sicherere Anlagen zu investieren",
+        "o73": "Behalte meine Investition und verkaufe nichts mit der Erwartung, dass die Performance sich verbessert",
+        "o74": "Investiere mehr um den Durchschnitt Investitionspreis zu reduzieren"
+      },
+      "Question38": {
+        "q": "Wenn der Wert deiner Investitionen in den nächsten 12 Monaten auf €60,000 fallen würde, würdest du:",
+        "p75": "Verkaufe was über ist",
+        "p76": "Verkaufe ein Teil von dem was über ist",
+        "p77": "Behalte meine Investitionen und verkaufe nichts mit der Erwartung, dass sich die Bedingungen verbessern werden",
+        "p78": "Investiere mehr Geld, Ich kann kurzfristige Verluste akzeptieren, da ich zukünftigen Wachstum erwarte"
+      },
+      "Question39": {
+        "q": "Die untenstehende Tabelle zeigt den höhesten ein Jahr Gewinn und den höhesten ein Jahr Verlust für 5 verschiedene hypothetischen Investitionen von €100,000. Mit dem gegebenen möglichen Gewinn und Verlust jedes Jahr, wo würdest du dein Geld investieren?"
+      },
+      "Question310": {
+        "q": "Welche der folgenden Aussagen beschreibt Ihr Gefühl bei der Auswahl einer Anlage?",
+        "r84": "Ich würde Anlagen bevorzugen, die keine oder nur geringe Wertschwankungen aufweisen und mit einem geringen Risiko verbunden sind. Ich bin bereit, die mit diesen Anlagen verbundene geringere Rendite in Kauf zu nehmen",
+        "r85": "Ich bevorzuge eine Diversifizierung mit einer Mischung von Anlagen, die auf ein geringes Risiko ausgerichtet sind. Ich bin bereit, einen kleinen Teil des Portfolios in Anlagen zu investieren, die ein höheres Risiko aufweisen, um eine etwas höhere Rendite zu erzielen",
+        "r86": "Ich bevorzuge eine breite Streuung der Anlagen in einem ausgewogenen Portfolio",
+        "r87": "Ich ziehe es vor, meine Anlagen zu diversifizieren, indem ich mich auf Anlagen mit höheren Renditen konzentriere, aber dennoch einen kleinen Anteil an risikoarmen Anlagen habe",
+        "r88": "Ich würde Anlagen wählen, die ein höheres Maß an Kursschwankungen aufweisen, damit ich langfristig höhere Renditen erzielen kann"
       }
     },
     "ESG": {
@@ -481,46 +619,46 @@
       },
       "Question2": {
         "q": "Willst du wissen, in welche Aktivitäten und Unternehmen dein Geld investiert wird?",
-        "a1": "Ja, das ist Voraussetzung, sonst werde ich nicht in das Produkt investieren.",
-        "a2": "Ja, sehr gerne, ich werde mir die Zeit nehmen, das zu lesen.",
-        "a3": "Nein, ich werde keine Zeit haben, das zu lesen."
+        "b18": "Ja, das ist Voraussetzung, sonst werde ich nicht in das Produkt investieren.",
+        "b19": "Ja, sehr gerne, ich werde mir die Zeit nehmen, das zu lesen.",
+        "b20": "Nein, ich werde keine Zeit haben, das zu lesen."
       },
       "Question3": {
         "q": "Wenn Du Themen bei deiner Investition stark beschränken oder gar ausschließen könntest, welche würdest Du dann ausschließen? (max. 7)",
-        "a1": "Kontroverse bei Umweltschutz ",
-        "a2": "Kohle",
-        "a3": "Gentechnische veränderte Organismen (GMOs)",
-        "a4": "Ölförderung",
-        "a5": "Palmöl",
-        "a6": "Pestizide & Biozide",
-        "a7": "Kernenergie",
-        "a8": "Zivile Schusswaffen",
-        "a9": "Menschenrechtsverletzung in der Lieferkette",
-        "a10": "Arbeitnehmerrechtsverletzung in der Lieferkette",
-        "a11": "Rüstungsgüter",
-        "a12": "Kontroverse Waffen wie Streumunition",
-        "a13": "Cannabis",
-        "a14": "Forschung mit menschlichen Embryonen",
-        "a15": "Tabakwaren",
-        "a16": "Glücksspiel",
-        "a17": "Abtreibung",
-        "a18": "Pornografie",
-        "a19": "Verhütungsmittel",
-        "a20": "Tierversuche",
-        "a21": "Schweinefleisch basierende Produkte",
-        "a22": "Gewaltsame Videospiele",
-        "a23": "Alkohol",
-        "a24": "Steuervermeidungsstrategien & identifizierte Verstöße",
-        "a25": "Nicht-Offenlegung von Vorstandsgehältern",
-        "a26": "Korruption Kontroversen",
-        "a27": "Keine Frauen im Vorstand oder Aufsichtsrat"
+        "c21": "Kontroverse bei Umweltschutz ",
+        "c22": "Kohle",
+        "c23": "Gentechnische veränderte Organismen (GMOs)",
+        "c24": "Ölförderung",
+        "c25": "Palmöl",
+        "c26": "Pestizide & Biozide",
+        "c27": "Kernenergie",
+        "c28": "Zivile Schusswaffen",
+        "c29": "Menschenrechtsverletzung in der Lieferkette",
+        "c30": "Arbeitnehmerrechtsverletzung in der Lieferkette",
+        "c31": "Rüstungsgüter",
+        "c32": "Kontroverse Waffen wie Streumunition",
+        "c33": "Cannabis",
+        "c34": "Forschung mit menschlichen Embryonen",
+        "c35": "Tabakwaren",
+        "c36": "Glücksspiel",
+        "c37": "Abtreibung",
+        "c38": "Pornografie",
+        "c39": "Verhütungsmittel",
+        "c40": "Tierversuche",
+        "c41": "Schweinefleisch basierende Produkte",
+        "c42": "Gewaltsame Videospiele",
+        "c43": "Alkohol",
+        "c44": "Steuervermeidungsstrategien & identifizierte Verstöße",
+        "c45": "Nicht-Offenlegung von Vorstandsgehältern",
+        "c46": "Korruption Kontroversen",
+        "c47": "Keine Frauen im Vorstand oder Aufsichtsrat"
       },
       "Question4": {
         "q": "Bei welcher Beschreibung fühlst du dich am Besten aufgehoben? Was kommt dem, was du dir vorstellst, am nächsten?",
-        "a1": "Ich möchte, dass mein Geld so angelegt wird, dass es einen Beitrag zur Nachhaltigkeit leistet.",
-        "a2": "Ich möchte, dass mein Geld so angelegt wird, dass Nachhaltigkeitskriterien besonders berücksichtigt werden, weil ich glaube, dass man damit auch mehr Geld verdienen kann.",
-        "a3": "Ich möchte, dass mein Geld so angelegt wird, dass Aktivitäten ausgeschlossen werden, die nicht meinen Werten entsprechen.",
-        "a4": "Ich möchte, dass mein Geld so angelegt wird, dass die Profite aus dem Investment gesteigert werden."
+        "d48": "Ich möchte, dass mein Geld so angelegt wird, dass es einen Beitrag zur Nachhaltigkeit leistet.",
+        "d49": "Ich möchte, dass mein Geld so angelegt wird, dass Nachhaltigkeitskriterien besonders berücksichtigt werden, weil ich glaube, dass man damit auch mehr Geld verdienen kann.",
+        "d50": "Ich möchte, dass mein Geld so angelegt wird, dass Aktivitäten ausgeschlossen werden, die nicht meinen Werten entsprechen.",
+        "d51": "Ich möchte, dass mein Geld so angelegt wird, dass die Profite aus dem Investment gesteigert werden."
       },
       "ESGout": {
         "successMSG": "Gratuliere! Du hast erfolgreich dein ESG Profil ausgerechnet:",
@@ -553,6 +691,9 @@
       "recommend_naturAlly": "NaturAlly empfehlen"
     },
     "CompleteProfile": {
+      "backBTN": "Zurück",
+      "saveBTN": "Einreichen",
+      "nextBTN": "Weiter",
       "complete_your_profile": "Vervollständige Dein Profil und nimm teil",
       "education_knowledge_and_experience": "Bildung, Wissen & Erfahrung",
       "education_qualification": "Bildungsabschluss",
@@ -569,84 +710,84 @@
       },
       "Question2": {
         "q": "Welche Berufserfahrung hast du?",
-        "a1": "Ich habe noch keine Berufserfahrung mit Finanzdienstleistungen gesammelt",
-        "a2": "Ich habe in meinem Berufsleben bereits einige Erfahrungen mit Finanzdienstleistungen gesammelt",
-        "a3": "Ich habe bereits umfangreiche Berufserfahrung im Bereich Finanzdienstleistungen gesammelt"
+        "b5": "Ich habe noch keine Berufserfahrung mit Finanzdienstleistungen gesammelt",
+        "b6": "Ich habe in meinem Berufsleben bereits einige Erfahrungen mit Finanzdienstleistungen gesammelt",
+        "b7": "Ich habe bereits umfangreiche Berufserfahrung im Bereich Finanzdienstleistungen gesammelt"
       },
       "Question3": {
         "q": "Ich habe bereits die folgenden Wertpapierdienstleistungen in Anspruch genommen: ",
-        "a1": "Beratungsfreie Wertpapierkäufe und/oder -verkäufe",
-        "a2": "Anlageberatung",
-        "a3": "Vermögensverwaltung"
+        "c8": "Beratungsfreie Wertpapierkäufe und/oder -verkäufe",
+        "c9": "Anlageberatung",
+        "c10": "Vermögensverwaltung"
       },
       "Question41": {
         "q": "Dachfonds",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
+        "d11": "Nie",
+        "d12": "Selten",
+        "d13": "Gelegentlich",
+        "d14": "Regelmäßig"
       },
       "Question42": {
-        "q": "Pensionsfonds",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
+        "q": "Anleihenfonds",
+        "e15": "Nie",
+        "e16": "Selten",
+        "e17": "Gelegentlich",
+        "e18": "Regelmäßig"
       },
       "Question43": {
         "q": "Aktienfonds",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
+        "f19": "Nie",
+        "f20": "Selten",
+        "f21": "Gelegentlich",
+        "f22": "Regelmäßig"
       },
       "Question44": {
-        "q": "Bescheinigungen",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
+        "q": "Zertifikate",
+        "g23": "Nie",
+        "g24": "Selten",
+        "g25": "Gelegentlich",
+        "g26": "Regelmäßig"
       },
       "Question45": {
         "q": "ETFs",
-        "a1": "Nie",
-        "a2": "Selten",
-        "a3": "Gelegentlich",
-        "a4": "Regelmäßig"
+        "h27": "Nie",
+        "h28": "Selten",
+        "h29": "Gelegentlich",
+        "h30": "Regelmäßig"
       },
       "Question51": {
         "q": "Dachfonds",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
+        "i31": "Ja",
+        "i32": "Nein",
+        "i33": "Wenig"
       },
       "Question52": {
-        "q": "Pensionsfonds",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
+        "q": "Anleihenfonds",
+        "j34": "Ja",
+        "j35": "Nein",
+        "j36": "Wenig"
       },
       "Question53": {
         "q": "Aktienfonds",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
+        "k37": "Ja",
+        "k38": "Nein",
+        "k39": "Wenig"
       },
       "Question54": {
-        "q": "Bescheinigungen",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
+        "q": "Zertifikate",
+        "l40": "Ja",
+        "l41": "Nein",
+        "l42": "Wenig"
       },
       "Question55": {
         "q": "ETFs",
-        "a1": "Ja",
-        "a2": "Nein",
-        "a3": "Wenig"
+        "m43": "Ja",
+        "m44": "Nein",
+        "m45": "Wenig"
       }
     },
     "eSGprofile": "ESG Profil:",
-    "sRRIprofile": "SRRI:",
+    "sRRIprofile": "SRI:",
     "newEvalBTN": "Neu bewerten",
     "evalBTN": "Bewerten",
     "riskProfile": "Risiko Profil:",
@@ -799,7 +940,7 @@
     "successRiskProfile": "Herzlichen Glückwunsch! Du hast Dein Risikoprofil erfolgreich bewertet:",
     "conservative": "Konservativ",
     "outOf": "aus",
-    "SRRI": "SRRI",
+    "SRRI": "SRI",
     "done": "Erledigt",
     "getStarted": "Loslegen",
     "venusRisk": "Venus - Risiko",

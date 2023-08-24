@@ -187,11 +187,11 @@ export function RiskScreen({route, navigation}) {
               <TouchableOpacity
                 testID="@Button"
                 style={[styles.assessButtonViewStyle]}
-                onPress={() =>
+                onPress={() => {
                   navigation.navigate('RiskProfilingScreen', {
                     userVenusSection: userVenusSectionFromStorage,
-                  })
-                }>
+                  });
+                }}>
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,
@@ -209,11 +209,11 @@ export function RiskScreen({route, navigation}) {
                     ? styles.yellowColor
                     : styles.buttonDisabled,
                 ]}
-                onPress={() =>
+                onPress={() => {
                   navigation.navigate('CompleteRiskProfilingScreen', {
                     userVenusSection: userVenusSectionFromStorage,
-                  })
-                }>
+                  });
+                }}>
                 <Text
                   style={[
                     styles.investmentButtonTextStyle,

@@ -332,7 +332,9 @@ export function ProfileScreen({navigation}) {
                 testID="@Button"
                 style={styles.investmentButtonViewStyle}
                 onPress={() =>
-                  navigation.navigate('CompleteProfileQueAnsScreen')
+                  navigation.navigate('CompleteProfileQueAnsScreen', {
+                    userProfileSection: userData,
+                  })
                 }>
                 <Text style={styles.investmentButtonTextStyle}>
                   {t('Profile.OptimiseProfile.completeProfileBTN')}
