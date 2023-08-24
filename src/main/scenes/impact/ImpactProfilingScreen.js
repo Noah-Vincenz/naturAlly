@@ -471,9 +471,9 @@ export function ImpactProfilingScreen({route, navigation}) {
                     },
                     apiResponseStatus => {
                       if (apiResponseStatus && apiResponseStatus === 204) {
-                        console.debug('Successfully updated user data');
+                        console.debug('Successfully updated user data from ImpactProfilingScreen');
                       } else {
-                        console.debug('Failed to update user data');
+                        console.debug('Failed to update user data from ImpactProfilingScreen');
                       }
                       scrollFlatListToPosition(0);
                       navigation.navigate('ImpactScreen', {

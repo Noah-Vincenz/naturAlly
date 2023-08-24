@@ -350,9 +350,9 @@ export function RiskProfilingScreen({route, navigation}) {
                         },
                         apiResponseStatus => {
                           if (apiResponseStatus && apiResponseStatus === 204) {
-                            console.debug('Successfully updated user data');
+                            console.debug('Successfully updated user data from RiskProfilingScreen');
                           } else {
-                            console.debug('Failed to update user data');
+                            console.debug('Failed to update user data from RiskProfilingScreen');
                           }
                           navigation.navigate('RiskScreen', {
                             isSuccessModalVisible: true,

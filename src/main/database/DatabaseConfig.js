@@ -454,7 +454,6 @@ let insertESGProfileAnswer = data => {
       points: data.points,
       userId: userId,
     };
-    console.debug('data to be inserted', dataToBeInserted);
     let nestedDataToBeInserted = {
       esgProfileAnswerSchema: [dataToBeInserted],
       userId: userId,
@@ -463,7 +462,6 @@ let insertESGProfileAnswer = data => {
       .objects(ESG_PROFILE_ANSWERS_SUB_SCHEMA)
       .filtered("userId == '" + userId + "'");
     if (existingData.length === 0) {
-      console.debug('no corresponding data found in realm');
       return realm.create(
         ESG_PROFILE_ANSWERS_SCHEMA,
         nestedDataToBeInserted,
@@ -471,7 +469,6 @@ let insertESGProfileAnswer = data => {
       );
     } else {
       // we already have data stored
-      console.debug('corresponding data found in realm');
       const filteredUserQuestionData = existingData.filtered(
         "questionNumber == '" + data.questionNumber + "'",
       );
@@ -492,7 +489,6 @@ let insertESGProfileAnswer = data => {
         );
       } else {
         // delete sub schema items first and then insert parent schema so that we only have single option selected and do not keep old options
-        console.debug('single selection item');
         const existingOptions = realm
           .objects(ESG_PROFILE_ANSWERS_SUB_SCHEMA)
           .filtered("userId == '" + userId + "'")
@@ -551,17 +547,12 @@ let deleteCompleteRiskProfileAnswer = (questionNumber, optionId) => {
   const userId = getUserId();
   realm.write(() => {
     const answers = realm.objects(COMPLETE_RISK_PROFILE_ANSWERS_SCHEMA);
-    console.debug('deleting for questionNumber', questionNumber);
-    console.debug('and userId', userId);
-    console.debug(answers);
     const filteredQuestion = answers
       .filtered("userId == '" + userId + "'")
       .filtered("questionNumber == '" + questionNumber + "'");
-    console.debug(filteredQuestion);
     const filteredAnswers = filteredQuestion.filtered(
       "optionId == '" + optionId + "'",
     );
-    console.debug(filteredAnswers);
     realm.delete(filteredAnswers);
   });
 };
@@ -571,18 +562,12 @@ let deleteCompleteProfileAnswer = (questionNumber, optionId) => {
   const userId = getUserId();
   realm.write(() => {
     const answers = realm.objects(COMPLETE_PROFILE_ANSWERS_SCHEMA);
-    console.debug('deleting for questionNumber', questionNumber);
-    console.debug('and userId', userId);
-    console.debug(answers);
     const filteredQuestion = answers
       .filtered("userId == '" + userId + "'")
       .filtered("questionNumber == '" + questionNumber + "'");
-    console.debug(filteredQuestion);
     const filteredAnswers = filteredQuestion.filtered(
       "optionId == '" + optionId + "'",
     );
-    console.debug('filteredAnswers');
-    console.debug(filteredAnswers);
     realm.delete(filteredAnswers);
   });
 };

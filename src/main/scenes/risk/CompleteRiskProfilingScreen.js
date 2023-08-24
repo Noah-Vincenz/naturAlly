@@ -768,9 +768,9 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
                       },
                       apiResponseStatus => {
                         if (apiResponseStatus && apiResponseStatus === 204) {
-                          console.debug('Successfully updated user data');
+                          console.debug('Successfully updated user data from CompleteRiskProfilingScreen');
                         } else {
-                          console.debug('Failed to update user data');
+                          console.debug('Failed to update user data from CompleteRiskProfilingScreen');
                         }
                         navigation.navigate('RiskScreen', {
                           isSuccessModalVisible: false, // we are not re-calculating the risk profile score
