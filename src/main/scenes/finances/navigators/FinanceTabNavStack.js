@@ -3,7 +3,7 @@ import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs
 
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import {FONT_SIZE_SMALL_15} from 'resources/styles/typography';
-import CurrentSavingScreen from '../CurrentSavingScreen';
+import FinancesScreen from '../FinancesScreen';
 import InvestmentScreen from '../InvestmentScreen';
 import {useSelector} from 'react-redux';
 import {GREY_DARK_EXTRA} from '../../../resources/styles/colours';
@@ -19,8 +19,8 @@ export const FinanceTabNavStack = ({route, navigation}) => {
         tabBarItemStyle: {height: hp('5%')},
       }}>
       <FinanceTabStack.Screen
-        name="CurrentSavingScreen"
-        component={CurrentSavingScreen}
+        name="FinancesScreen"
+        component={FinancesScreen}
         options={({navigation, route}) => {
           const state = navigation.getState();
           const isFocused = state.routes[state.index].key === route.key;
