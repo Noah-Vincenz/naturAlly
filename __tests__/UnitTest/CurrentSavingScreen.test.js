@@ -10,9 +10,9 @@ import {
 } from '@testing-library/react-native';
 import {Provider} from 'react-redux';
 import {store} from '../../src/main/store';
-import CurrentSavingScreen, {
+import FinancesScreen, {
   data,
-} from '../../src/main/scenes/finances/CurrentSavingScreen';
+} from '../../src/main/scenes/finances/FinancesScreen';
 import { MyContext } from '../../src/main/util/Context';
 
 const getTestData = () => {
@@ -20,7 +20,7 @@ const getTestData = () => {
   return ({getByText, getByTestId} = render(
     <MyContext.Provider value={mock}>
       <Provider store={store}>
-        <CurrentSavingScreen />
+        <FinancesScreen />
       </Provider>
     </MyContext.Provider>,
   ));
@@ -43,7 +43,7 @@ jest.mock('react-i18next', () => ({
 
 describe('Test Current & Saving Screen', () => {
   it('test screen Component', () => {
-    const testIdName = '@CurrentSavingScreen';
+    const testIdName = '@FinancesScreen';
     const testId = getTestData();
     const foundScreen = testId.queryAllByTestId(testIdName);
     expect(foundScreen).toBeTruthy();
@@ -51,7 +51,7 @@ describe('Test Current & Saving Screen', () => {
 
   it('test Flat list data', () => {
     const testId = getTestData();
-    const text = testId.getByTestId('@CurrentSavingScreen').children[0];
+    const text = testId.getByTestId('@FinancesScreen').children[0];
     expect(text.props.data).toBeUndefined();
   });
 
