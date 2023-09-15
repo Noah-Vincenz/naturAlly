@@ -35,8 +35,9 @@ import {
 } from '../../state/finance/action-creator';
 import Toast from 'react-native-toast-message';
 import {MyContext} from '../../util/Context';
+import {getUserDetailAction} from '../../state/user/action-creator';
 
-export default function CurrentSavingScreen({navigation}) {
+export default function FinancesScreen({navigation}) {
   const [isLoading, setLoading] = useState(false);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const loginUserData = useSelector(state => state.authReducer.loginUserData);
@@ -52,75 +53,88 @@ export default function CurrentSavingScreen({navigation}) {
 
   const financeGetData = () => {
     setLoading(true);
-      dispatch(
-      getConsentsData((result, error) => {
-
-          if (result && result.data && result.data.data) {
-
-              const sortByDate = result.data.data.sort(
-            (a, b) => a.createdAt - b.createdAt,
-          );
-              const filteredData = sortByDate.filter((item, index, self) => {
-            if (item.status === 'AUTHORIZED') {
-
-                return (
-                index ===
-                self.findIndex(t => t.institutionId === item.institutionId)
-              );
-            }
-          });
-
-              filteredData.map(data => {
-            dispatch(
-              getInstitutionData(data.institutionId, result => {
-                  if (result) {
-                  const extraHeaders = {
-                    consent: data.consentToken,
-                  };
-                  const extraResponse = {
-                    consent: data.consentToken,
-                    institutionId: data.institutionId,
-                    bankName: result.data.name,
-                    bankLogo:
-                      result.data.media &&
-                      result.data.media[0] &&
-                      result.data.media[0].source
-                        ? result.data.media[0].source
-                        : '',
-                  };
-                  dispatch(
-                    getAccountsData(extraHeaders, result => {
-                      if (
-                        result &&
-                        result.data &&
-                        result.data.data &&
-                        result.data.data.length > 0
-                      ) {
-                        const finalArray = result.data.data.map(items =>
-                          Object.assign(items, extraResponse),
-                        );
-                        setConsentsData(finalArray);
-                      }
+    // first get user data, see if yapilyApplicationUserUuid is null, if so, return []
+    // if yapilyApplicationUserUuid exists, we retrieve consents from yapily using this user's data
+    dispatch(
+          getUserDetailAction({}, userDataFromDb => {
+              if (userDataFromDb && userDataFromDb.data) {
+                  if (userDataFromDb.data.mercurySection === null || userDataFromDb.data.mercurySection.yapilyApplicationUserUuid === null) {
+                      console.debug('yapily application user uuid not detected, probably because no yapily user exists; returning empty array');
+                      setConsentsData([]);
                       setLoading(false);
-                    }),
-                  );
-                }
-              }),
-            );
-          });
-        } else {
-          Toast.show({
-            type: 'customToast',
-            text1:
-              (result && result.data && result.data.message) || result.message,
-          });
-          if (error === 401 || error === 400) {
-            signOut();
-          }
-        }
-        setLoading(false);
-      }),
-    );
+                  } else {
+                      console.debug('yapily application user uuid detected, because yapily user exists already; retrieving user consents from yapily API');
+                      dispatch(
+                          getConsentsData((result, error) => {
+                              if (result && result.data && result.data.data) {
+                                  const sortByDate = result.data.data.sort(
+                                      (a, b) => a.createdAt - b.createdAt,
+                                  );
+                                  const filteredData = sortByDate.filter((item, index, self) => {
+                                      if (item.status === 'AUTHORIZED') {
+                                          return (
+                                              index ===
+                                              self.findIndex(t => t.institutionId === item.institutionId)
+                                          );
+                                      }
+                                  });
+
+                                  filteredData.map(data => {
+                                      dispatch(
+                                          getInstitutionData(data.institutionId, result => {
+                                              if (result) {
+                                                  const extraHeaders = {
+                                                      consent: data.consentToken,
+                                                  };
+                                                  const extraResponse = {
+                                                      consent: data.consentToken,
+                                                      institutionId: data.institutionId,
+                                                      bankName: result.data.name,
+                                                      bankLogo:
+                                                          result.data.media &&
+                                                          result.data.media[0] &&
+                                                          result.data.media[0].source
+                                                              ? result.data.media[0].source
+                                                              : '',
+                                                  };
+                                                  dispatch(
+                                                      getAccountsData(extraHeaders, result => {
+                                                          if (
+                                                              result &&
+                                                              result.data &&
+                                                              result.data.data &&
+                                                              result.data.data.length > 0
+                                                          ) {
+                                                              const finalArray = result.data.data.map(items =>
+                                                                  Object.assign(items, extraResponse),
+                                                              );
+                                                              setConsentsData(finalArray);
+                                                          }
+                                                          setLoading(false);
+                                                      }),
+                                                  );
+                                              }
+                                          }),
+                                      );
+                                  });
+                              } else {
+                                  Toast.show({
+                                      type: 'customToast',
+                                      text1:
+                                          (result && result.data && result.data.message) || result.message,
+                                  });
+                                  if (error === 401 || error === 400) {
+                                      signOut();
+                                  }
+                              }
+                              setLoading(false);
+                          }),
+                      );
+                  }
+              } else {
+                  console.warn('Could not get user data from DB');
+              }
+          }));
   };
 
   const onDeleteAccount = id => {
@@ -197,23 +211,25 @@ export default function CurrentSavingScreen({navigation}) {
 
   const onAddAccount = () => {
     if (
-      loginUserData &&
-      loginUserData.mercurySection &&
-      loginUserData.mercurySection.yapilyApplicationUserUuid
+      loginUserData.mercurySection === null ||
+      loginUserData.mercurySection.yapilyApplicationUserUuid === null
     ) {
-      const params = {
-        applicationUserId:
-          loginUserData.mercurySection.yapilyApplicationUserUuid,
-      };
+      console.debug(
+        'yapilyApplicationUserUuid not detected; creating new yapily user',
+      );
       dispatch(
-        createUserData(params, result => {
+        createUserData({}, result => {
           if (result.data) {
             navigation.navigate('Add Account');
           }
         }),
       );
+    } else {
+      console.debug(
+        'yapilyApplicationUserUuid detected, so yapily user already exists; not creating new yapily user',
+      );
+      navigation.navigate('Add Account');
     }
-    navigation.navigate('Add Account');
   };
 
   const ListFooterComponent = () => {
@@ -228,7 +244,7 @@ export default function CurrentSavingScreen({navigation}) {
   };
 
   return (
-    <View testID="@CurrentSavingScreen">
+    <View testID="@FinancesScreen">
       {isLoading ? (
         <ActivityIndicator size="large" />
       ) : (

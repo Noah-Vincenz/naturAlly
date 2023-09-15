@@ -6,20 +6,15 @@ import {
   TouchableOpacity,
   Image,
   ScrollView,
-  Dimensions,
   ActivityIndicator,
   Pressable,
 } from 'react-native';
 import {Icon} from 'react-native-elements';
-import {FONT_SIZE_SMALL} from 'resources/styles/typography';
-import {getImageSourcePath, getLogoSourcePath} from '../../util/AccountUtils';
 import {
   GREY_DARK,
   GREY_MEDIUM,
-  GREY_EXTRA_LIGHT,
   GREY_DARK_EXTRA,
   GREY_EXTRA_DARK,
-  WHITE_DARK,
   GREY_EXTRA_DARK_1,
   GREEN_SUCCESS,
   RED_ERROR,
@@ -37,19 +32,34 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import Popover, {PopoverMode} from 'react-native-popover-view';
+import Popover from 'react-native-popover-view';
 import {getTransactionsData} from '../../state/finance/action-creator';
 import moment from 'moment';
-import { style } from 'deprecated-react-native-prop-types/DeprecatedImagePropType';
 
 
 const getValueTextInputChange = numberAsText => {
-  // let numberWithoutCommas = numberAsText
-  //   .replaceAll(',', '')
-  //   .replaceAll('.', '');
   let numberWithoutCommas = numberAsText.split(',').join('');
-  return formatAmount(numberWithoutCommas); // using Number() to remove leading zeros
+  return formatAmount(addDecimalZeroes(numberWithoutCommas)); // using Number() to remove leading zeros
 };
+
+function addDecimalZeroes(num) {
+  // Convert input string to a number and store as a variable.
+  const numWithoutSign = num.replace(/^-/, ''); // remove -
+  const numWithoutSignAndCommas = numWithoutSign.replace(/^,/, ''); // remove ,
+  let value = Number(numWithoutSignAndCommas);
+  // Split the input string into two arrays containing integers/decimals
+  const res = numWithoutSignAndCommas.split('.');
+  // If there is no decimal point or only one decimal place found.
+  if (res.length === 1 || res[1].length < 3) {
+    // Set the number to two decimal places
+    value = value.toFixed(2);
+  }
+  // Return updated or original number AS STRING
+  if (num.includes('-')) {
+    return '-' + String(value); // re-append -
+  }
+  return String(value);
+}
 
 export function AccountInformationScreen({route, navigation}) {
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -65,9 +75,6 @@ export function AccountInformationScreen({route, navigation}) {
   const [transactions, setTransactions] = useState({});
   const [filterTransactions, setFilterTransactions] = useState({});
   const [isLoading, setLoading] = useState(false);
-
-  console.log("formyapily",fromAccount)
-
   useEffect(() => {
     const endpoint = `accounts/${fromAccount.id}/transactions`;
     const extraHeaders = {consent: fromAccount.consent};
@@ -81,8 +88,8 @@ export function AccountInformationScreen({route, navigation}) {
           result.data.data.length > 0
         ) {
           const groupBy = result.data.data.reduce(function (rv, x) {
-            (rv[moment(x['date']).format('DD MMM YYYY')] =
-              rv[moment(x['date']).format('DD MMM YYYY')] || []).push(x);
+            (rv[moment(x.date).format('DD MMM YYYY')] =
+              rv[moment(x.date).format('DD MMM YYYY')] || []).push(x);
             return rv;
           }, {});
           setTransactions(groupBy);
@@ -124,7 +131,9 @@ export function AccountInformationScreen({route, navigation}) {
             {dataItem.balance &&
             dataItem.balance.balanceAmount &&
             dataItem.balance.balanceAmount.amount
-              ? getValueTextInputChange(dataItem.balance.balanceAmount.amount.toString()) + '€'
+              ? getValueTextInputChange(
+                  dataItem.balance.balanceAmount.amount.toString(),
+                ) + '€'
               : ''}
 
 
@@ -220,7 +229,7 @@ export function AccountInformationScreen({route, navigation}) {
                     }}
                     style={[
                       styles.columView,
-                      selectPaid == ALL_PAYMENTS
+                      selectPaid === ALL_PAYMENTS
                         ? {backgroundColor: theme.GREY_PRIMARY}
                         : {},
                     ]}>
@@ -243,7 +252,7 @@ export function AccountInformationScreen({route, navigation}) {
                     }}
                     style={[
                       styles.columView,
-                      selectPaid == PAID_IN
+                      selectPaid === PAID_IN
                         ? {backgroundColor: theme.GREY_PRIMARY}
                         : {},
                     ]}>
@@ -266,7 +275,7 @@ export function AccountInformationScreen({route, navigation}) {
                     }}
                     style={[
                       styles.columView,
-                      selectPaid == PAID_OUT
+                      selectPaid === PAID_OUT
                         ? {backgroundColor: theme.GREY_PRIMARY}
                         : {},
                     ]}>
@@ -283,7 +292,6 @@ export function AccountInformationScreen({route, navigation}) {
                 <Text style={styles.labelText}>{item}</Text>
                 {filterTransactions[item] && filterTransactions[item].length > 0
                   ? filterTransactions[item].map((dataItem, dataIndex) => {
-                    console.log("hvgv",dataItem)
                       return renderTransaction(dataItem, dataIndex);
                     })
                   : null}
@@ -366,42 +374,6 @@ const getStyles = theme =>
       color: theme.PRIMARY_TEXT_COLOR,
     },
     block: {
-      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
-      borderRadius: 10,
-      marginVertical: hp('1.5%'),
-      justifyContent: 'center',
-      borderWidth: 1,
-      borderColor: GREY_EXTRA_DARK_1,
-    },
-    block1: {
-      backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
-      borderRadius: 10,
-      marginVertical: hp('0.8%'),
-      justifyContent: 'center',
-      borderWidth: 1,
-      borderColor: GREY_EXTRA_DARK_1,
-      padding: 10,
-
-    },
-    labelText: {
-      fontSize: FONT_SIZE_EXTRA_SMALL,
-      fontFamily: FONT_FAMILY_NETTO_PRO,
-      color: theme.SECONDARY_TEXT_COLOR,
-    },
-    leftButton: {
-      borderBottomLeftRadius: 10,
-      backgroundColor: theme.GREEN_MERCURY,
-    },
-    refreshImg: {
-      width: wp('6%'),
-      height: wp('6%'),
-    },
-    label: {
-      fontSize: FONT_SIZE_SMALL_16,
-      fontFamily: FONT_FAMILY_NETTO_PRO,
-      color: theme.PRIMARY_TEXT_COLOR,
-    },
-    block: {
       backgroundColor: GREY_DARK_EXTRA,
       borderRadius: 10,
       marginVertical: hp('1.5%'),
@@ -428,10 +400,7 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_EXTRA_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: GREY_MEDIUM,
-      // whiteSpace: 'nowrap',
-      //   overflow: 'hidden',
-      //   textOverflow: 'ellipsis'
-      width:'80%'
+      width: '80%',
     },
     leftButton: {
       borderBottomLeftRadius: 10,
@@ -449,7 +418,6 @@ const getStyles = theme =>
     },
     rowContainer: {
       flexDirection: 'row',
-      // alignItems: 'center',
       justifyContent: 'center',
       padding: 10,
       borderRadius: 10,
@@ -495,8 +463,7 @@ const getStyles = theme =>
     },
     separator: {borderBottomWidth: 1, borderColor: GRAY_BLACK},
     bottomView: {
-      // position: 'absolute',
-      position:'relative',
+      position: 'relative',
       bottom: 0,
       right: 0,
       left: 0,
@@ -519,5 +486,4 @@ const getStyles = theme =>
       width: 117,
       height: 100,
     },
-
   });

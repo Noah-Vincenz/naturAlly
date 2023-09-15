@@ -15,6 +15,7 @@ import {
   DELETE_USER_FAILURE,
 } from './types';
 import {getUserDetailAction} from '../user/action-creator';
+import Toast from 'react-native-toast-message';
 
 export const updateUserDetailAction = (params, callback) => {
   console.log(params, 'paramsparams');
@@ -25,14 +26,9 @@ export const updateUserDetailAction = (params, callback) => {
         if (callback) {
           callback(result);
         }
-        console.log('paramsda', params);
-        console.log('resultupdateda', result);
         dispatch(
           getUserDetailAction({}, result => {
-            console.log('useeffecthomeresultdispa', result.data);
             if (result && result.data) {
-              console.log('useeffecthomeresudis', result.data);
-
               saveUserDetail(result.data);
             }
           }),
@@ -42,6 +38,10 @@ export const updateUserDetailAction = (params, callback) => {
       },
       error: error => {
         console.log(error, 'updateUserDetailActionerr');
+        Toast.show({
+          type: 'customToast',
+          text1: error.message,
+        });
         dispatch({
           type: UPDATE_USER_DETAIL_FAILURE,
           payload: error.message
