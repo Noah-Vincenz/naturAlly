@@ -93,11 +93,11 @@ export default function AddAccount({navigation}) {
         ? loginUserData.mercurySection._id
         : '';
     const params = {
-      applicationUserId: appUserId,
+      applicationUserId: loginUserData.mercurySection._id, // this is the same as user._id
       institutionId: item.id,
       callback: 'https://display-parameters.com/',
     };
-    
+
     dispatch(
       createAccountAuthRequest(params, result => {
         console.log("paramssss",params)
