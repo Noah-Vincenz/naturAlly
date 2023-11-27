@@ -32,11 +32,10 @@ import {calculateGoalSuggestions} from '../util/GoalsCalculationUtil';
 import {getRandomNumber} from '../../../util/RandomGenerator';
 
 const getValueTextInputChange = numberAsText => {
-  // let numberAsText = numberAsText.replaceAll(',', '').replaceAll('.', '');
   let numberWithoutCommas = numberAsText.split(',').join('');
-
-  return formatAmount(numberWithoutCommas); // using Number() to remove leading zeros
+  return formatAmount(numberWithoutCommas);
 };
+
 export const AdditionalGoal = ({navigation, route}) => {
   const displayGoalValue =
     route.params && route.params.displayGoalValue
@@ -141,6 +140,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             goalMonthlySavingsRate: monthlySavingsRate,
             loginEmail: userData && userData.email ? userData.email : '',
           };
+          console.debug('new additional goal.goalAmount', goalAmount);
           // append to current additional goals list or create new single item list if empty
           var currentAdditionalGoals;
           if (!displayGoalValue) {
@@ -160,7 +160,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             let tempData = []; // Make a new array
             tempData = [...additionalGoalsParsed]; // Copy elements if array is not null
             const editIndex = tempData.findIndex(
-              item => item.goalId == displayGoalValue.goalId,
+              item => item.goalId === displayGoalValue.goalId,
             );
             tempData[editIndex] = newGoal;
             currentAdditionalGoals = tempData;
@@ -177,7 +177,6 @@ export const AdditionalGoal = ({navigation, route}) => {
               });
             });
         });
-        Alert.alert('Goal created successfully.', ' ');
         navigation.navigate(t('Goals.Screens.Goals'));
       });
     }
@@ -339,7 +338,9 @@ export const AdditionalGoal = ({navigation, route}) => {
             // value={
             //   goalAmount ? goalAmount.toString() : ''
             // }
-            onChangeText={val => setGoalAmount(val.toString())}
+            onChangeText={val =>
+              setGoalAmount(getValueTextInputChange(val.toString()))
+            }
             onFocusdata={val => console.log(val)}
             autoCapitalize="none"
             keyboardType={'numeric'}

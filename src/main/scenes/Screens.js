@@ -5,7 +5,7 @@ import {
   DrawerItem,
   DrawerItemList,
 } from '@react-navigation/drawer';
-import {getFocusedRouteNameFromRoute} from '@react-navigation/native';
+import {CommonActions, getFocusedRouteNameFromRoute} from '@react-navigation/native';
 import React, {useContext} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Image, StyleSheet, View, Text, Linking, Alert} from 'react-native';
@@ -222,10 +222,6 @@ export function MyDrawer({navigation}) {
               <DrawerItemList state={newState} {...rest} />
               <DrawerItem
                 label={t('Drawer.Community')}
-                onPress={() => comingSoonToast()}
-              />
-              <DrawerItem
-                label={t('Drawer.Balance')}
                 onPress={() => comingSoonToast()}
               />
               <DrawerItem

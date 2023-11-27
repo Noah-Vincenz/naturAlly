@@ -201,9 +201,7 @@ export default function SettingScreen({navigation}) {
         <View style={styles.container}>
           <TouchableOpacity style={styles.avatarIconViewStyle}>
             <Image
-              source={{
-                uri: 'https://www.gravatar.com/avatar/205e460b479e2e5b48aec07710c08d50',
-              }}
+              source={require('../../resources/img/dummy-profile-picture.jpeg')}
               style={styles.profilePictureImg}
             />
           </TouchableOpacity>

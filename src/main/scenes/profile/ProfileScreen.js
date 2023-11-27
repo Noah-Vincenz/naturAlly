@@ -120,24 +120,17 @@ export function ProfileScreen({navigation}) {
                 <View style={styles.topContainer}>
                   <TouchableOpacity style={styles.avatarIconViewStyle}>
                     <Image
-                      source={{
-                        uri: 'https://www.gravatar.com/avatar/205e460b479e2e5b48aec07710c08d50',
-                      }}
+                      source={require('resources/img/dummy-profile-picture.jpeg')}
                       style={styles.profilePictureImg}
                     />
                   </TouchableOpacity>
-                  <View style={styles.counterMainViewStyle}>
-                    {/* <Text style={styles.whiteTextStyle}>Max Mustermann</Text> */}
+                  <View style={styles.nameAndEmailContainerStyle}>
                     <Text style={styles.whiteTextStyle1}>{`${
                       userData && userData.firstName ? userData.firstName : ''
                     } ${
                       userData && userData.lastName ? userData.lastName : ''
                     }`}</Text>
-                    {/* <Text style={styles.whiteTextStyle}>
-                      {' '}
-                      Software Engineer
-                    </Text> */}
-                    <Text style={[styles.whiteTextStyle]}>{`${
+                    <Text style={[styles.emailWhiteTextStyle]}>{`${
                       userData && userData.email ? userData.email : ''
                     }`}</Text>
                   </View>
@@ -267,9 +260,7 @@ export function ProfileScreen({navigation}) {
                           colors={[BALTIC_SEA, EBONY]}>
                           <View style={styles.avtartItemIconViewStyle}>
                             <Image
-                              source={{
-                                uri: item.avtartUrl,
-                              }}
+                              source={require('resources/img/dummy-profile-picture.jpeg')}
                               style={styles.profilePictureImg}
                             />
                           </View>
@@ -422,9 +413,8 @@ const getStyles = theme =>
       left: wp('3%'),
       position: 'relative',
     },
-    counterMainViewStyle: {
+    nameAndEmailContainerStyle: {
       alignItems: 'center',
-      paddingHorizontal: wp('3%'),
     },
     countTextStyle: {
       color: theme.ORANGE_SUN,
@@ -441,6 +431,11 @@ const getStyles = theme =>
     whiteTextStyle: {
       color: theme.PRIMARY_TEXT_COLOR,
       marginHorizontal: wp('1%'),
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+    },
+    emailWhiteTextStyle: {
+      color: theme.PRIMARY_TEXT_COLOR,
+      marginLeft: wp('4%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
     whiteTextStyle1: {

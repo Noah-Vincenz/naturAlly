@@ -10,14 +10,11 @@ import {
   Platform,
 } from 'react-native';
 import {getStyles} from './style';
-// import { reducer, initialState } from "../../reducer";
 import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
-import {restoreUsertoken} from '../../state/auth/action-creator';
 import ReactNativeBiometrics, {BiometryTypes} from 'react-native-biometrics';
 import TouchID from 'react-native-touch-id';
 
 export const Splash = ({navigation}) => {
-  // const [state, dispatch] = useReducer(reducer, initialState);
   const dispatch = useDispatch();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
@@ -104,12 +101,14 @@ export const Splash = ({navigation}) => {
 
   const navigationFunc = userTokenFromStorage => {
     setTimeout(() => {
-      if (userTokenFromStorage.profileCompleted == false) {
-        navigation.navigate('RootNavigator', {
+      if (userTokenFromStorage.profileCompleted === false) {
+        navigation.replace('RootNavigator', {
           screen: 'LandingNavStack',
-        });
+        }); // 'replace' - move forward to LandingNavStack and remove this splash screen from stack to avoid being able to go back
       } else {
-        navigation.navigate('RootNavigator', {screen: 'Main Tabs'});
+        navigation.replace('RootNavigator', {
+          screen: 'Main Tabs',
+        }); // 'replace' - move forward to LandingNavStack and remove this splash screen from stack to avoid being able to go back
       }
     }, 4000);
   };
@@ -117,11 +116,14 @@ export const Splash = ({navigation}) => {
   useEffect(() => {
     const bootstrapAsync = async () => {
       getAsyncStorage('User_data').then(userTokenFromStorage => {
-        if (userTokenFromStorage != null && userTokenFromStorage != undefined) {
+        if (
+          userTokenFromStorage !== null &&
+          userTokenFromStorage !== undefined
+        ) {
           if (
             userTokenFromStorage &&
             userTokenFromStorage.isBiometrySet === 'Yes' &&
-            userTokenFromStorage.loggedIn == true
+            userTokenFromStorage.loggedIn === true
           ) {
             Platform.OS === 'android'
               ? androidBiometric(userTokenFromStorage)
@@ -131,7 +133,9 @@ export const Splash = ({navigation}) => {
           }
         } else {
           setTimeout(() => {
-            navigation.navigate('RootNavigator', {screen: 'LandingNavStack'});
+            navigation.replace('RootNavigator', {
+              screen: 'LandingNavStack',
+            }); // 'replace' - move forward to LandingNavStack and remove this splash screen from stack to avoid being able to go back
           }, 4000);
         }
       });

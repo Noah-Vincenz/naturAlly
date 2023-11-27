@@ -47,7 +47,7 @@ export default function AddAccount({navigation}) {
   const [bankData, setBankData] = useState();
 
   const loginUserData = useSelector(state => state.authReducer.loginUserData);
-  console.log("useDATA",loginUserData)
+  console.debug("user data inside add account", loginUserData);
 
   useEffect(() => {
     dispatch(

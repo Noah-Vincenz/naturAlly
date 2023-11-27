@@ -26,7 +26,18 @@ export const GoalsNavStack = () => {
   const {t} = useTranslation();
   return (
     <GoalsStack.Navigator
-      initialRouteName={t('Goals.Screens.GoalsLoadingScreen')}>
+      initialRouteName={t('Goals.Screens.GoalsLoadingScreen')}
+      screenOptions={{
+        headerLeft: LeftHeader,
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD_LARGE,
+        },
+        headerStyle: {
+          elevation: 0,
+          shadowOpacity: 0,
+        },
+      }}>
       <GoalsStack.Screen
         name={t('Goals.Screens.GoalsLoadingScreen')}
         component={GoalsLoadingScreen}
