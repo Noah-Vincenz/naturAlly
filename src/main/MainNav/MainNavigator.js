@@ -16,8 +16,8 @@ const RootNavigator = () => {
   return (
     <RootStack.Navigator screenOptions={{headerShown: false}}>
       {state == null ||
-      state?.profileCompleted == false ||
-      state?.loggedIn == false ? (
+      state?.profileCompleted === false ||
+      state?.loggedIn === false ? (
         <RootStack.Screen
           name="LandingNavStack"
           component={LandingNavStack}

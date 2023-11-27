@@ -89,7 +89,7 @@
     "header": "Ziele",
     "Screens": {
       "Goals": "Ziele",
-      "GoalsLoadingScreen": "Ziele",
+      "GoalsLoadingScreen": "ZieleLadeBildschirm",
       "Status": "Status",
       "StatusContinuedAssets": "Status (Vermögen)",
       "StatusContinuedPayments": "Status (Zahlungen)",
@@ -116,9 +116,9 @@
     "GoalScreen": {
       "naturAllyRecommend": "naturAlly Empfehlungen für mich",
       "liquidAsset": "Flüssige Mittel ",
-      "plannsbleAsset": "Planbares Vermögen ",
-      "my": "mein",
-      "moneyValues": "in GELDWERTE",
+      "plannableAsset": "Planbares Vermögen ",
+      "my": "meine",
+      "moneyValues": "in GELDWERTEN",
       "securitiesAccount": "Depot ",
       "opportunities": "Gelegenheiten",
       "productiveValues": "mit PRODUKTIVEN WERTEN",
@@ -319,7 +319,6 @@
     "InviteFriends": "Freunde einladen",
     "Logout": "Ausloggen",
     "Community": "Gemeinschaft",
-    "Balance": "Gleichgewicht",
     "Imprint": "Impressum"
   },
   "Profile": {
@@ -341,9 +340,10 @@
       "optimisingYourProfileText": "Die Optimierung Deines Profils wird Dir nicht nur helfen, optimale Ergebnisse zu erzielen, sondern auch Dein Sternekonto zu füllen.",
       "completeProfileBTN": "Vervollständige Dein Profil",
       "shareText": "Teilen naturAlly",
-      "recommendText": "Naturgemäß empfehlen"
+      "recommendText": "naturAlly empfehlen"
     },
     "Risk": {
+      "RiskScreen": "Risiko",
       "header": "Risiko Profil",
       "header_continue": "Risiko Profil (Fortsetzung)",
       "completeYourRiskProfile": "Vervollständige Dein Risikoprofil",
@@ -688,7 +688,7 @@
     },
     "CommunityScreenText": {
       "share_naturAlly": "NaturAlly teilen",
-      "recommend_naturAlly": "NaturAlly empfehlen"
+      "recommend_naturAlly": "naturAlly empfehlen"
     },
     "CompleteProfile": {
       "backBTN": "Zurück",

@@ -117,7 +117,7 @@
     "GoalScreen": {
       "naturAllyRecommend": "naturAlly recommendations for me",
       "liquidAsset": "Liquid assets ",
-      "plannsbleAsset": "Plannable assets ",
+      "plannableAsset": "Plannable assets ",
       "my": "my",
       "moneyValues": "in MONEY VALUES",
       "securitiesAccount": "Securities account ",
@@ -315,7 +315,6 @@
     "InviteFriends": "Invite Friends",
     "Logout": "Logout",
     "Community": "Community",
-    "Balance": "Balance",
     "Imprint": "Imprint"
   },
   "Profile": {

@@ -1,24 +1,24 @@
-import React, {useState, useCallback, useReducer, useRef, useMemo} from 'react';
-import {
-  Text,
-  View,
-  TouchableOpacity,
-  ActivityIndicator,
-  FlatList,
-  TextInput,
-} from 'react-native';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
+import {FlatList, Text, TextInput, TouchableOpacity, View} from 'react-native';
 import {getAsyncStorage, setAsyncStorage} from 'src/util/StorageHelper';
 import {GoalsProgressChart} from '../util/components/GoalProgressChart';
 import {ScrollView} from 'react-native-gesture-handler';
 import {
-  ChangesModal,
-  SafeExplanationModalAlertLetsGo,
-  PensionExplanationModalAlertLetsGo,
-  PropertyExplanationModalAlertLetsGo,
-  SafeExplanationModalAlertOK,
-  PropertyExplanationModalAlertOK,
-  PensionExplanationModalAlertOK,
   ChangesGoalModal,
+  ChangesModal,
+  PensionExplanationModalAlertLetsGo,
+  PensionExplanationModalAlertOK,
+  PropertyExplanationModalAlertLetsGo,
+  PropertyExplanationModalAlertOK,
+  SafeExplanationModalAlertLetsGo,
+  SafeExplanationModalAlertOK,
 } from '../util/GoalsScreenModalAlert';
 import {goalsReducer, initialState} from '../util/GoalsReducer';
 import {useSelector} from 'react-redux';
@@ -26,6 +26,11 @@ import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {formatAmount} from 'src/util/HelperFunctions';
 import {useFocusEffect} from '@react-navigation/native';
+import {
+  getAllPensionRecommendationData,
+  getAllPropertyRecommendationData,
+  getAllSafeRecommendationData,
+} from '../../../database/DatabaseConfig';
 
 const resetForDemo = () => {
   // for resetting for demo purpose
@@ -52,54 +57,10 @@ const getValueTextInputChange = numberAsText => {
 };
 
 const NUM_OF_LINES = 1;
+
 export function Goals({navigation}) {
   const scrollViewRef = useRef();
   const [index, setIndex] = useState();
-  console.log('index+++', index);
-
-  //   const onContentSizeChange = (index) => {
-  //     if (index == 2) {
-  //       scrollViewRef.current.scrollToEnd({ animated: true });
-  //     } else if (index == 1) {
-  //       scrollViewRef.current.scrollTo({ x: -1, animated: true });
-  //     } else if (index == 0) {
-  //       scrollViewRef.current.scrollTo({ x: -1, animated: true });
-  //     }
-
-  //     // if (index === 2) {
-  //     //   scrollViewRef.current.scrollToEnd({ animated: false });
-
-  //     // } else if (index === 1) {
-  //     //   scrollViewRef.current.scrollTo({ x: -1, animated: true });
-  //     // } else if (index === 0) {
-  //     //   scrollViewRef.current.scrollTo({ x: -1, animated: true });
-  //     // }
-
-  //     // if (index == 2) {
-  //     //   scrollViewRef.current.scrollTo({ animated: true });
-  //     // }
-
-  //     //  else {
-  //     //   scrollViewRef.current.scrollTo({  animated: true });
-  //     // }
-
-  //     // const scrollX = scrollViewRef.current.contentOffset;
-  //     //   scrollViewRef.current.scrollTo({ animated: false, x: scrollX, y: 0 });
-
-  // // if (index == 2) {
-  // //   //  scrollViewRef.current.scrollTo({ animated: true });
-  // //   const scrollX = scrollViewRef.current.contentOffset;
-  // //   scrollViewRef.current.scrollTo({ animated: false, x: scrollX, y: 0 });
-  // //  } else if (index == 1) {
-  // //   //  scrollViewRef.current.scrollTo({  animated: true });
-  // //   const scrollX = scrollViewRef.current.contentOffset;
-  // //   scrollViewRef.current.scrollTo({ animated: false, x: scrollX, y: 0 });
-  // //  } else if (index == 0) {
-  // //   //  scrollViewRef.current.scrollTo({ animated: true });
-  // //   const scrollX = scrollViewRef.current.contentOffset;
-  // //   scrollViewRef.current.scrollToEnd({ animated: false, x: scrollX, y: 0 });
-  // //  }
-  //   };
 
   const [isNewDesign, setIsNewD] = useState(true);
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -185,75 +146,110 @@ export function Goals({navigation}) {
     {
       name: t('Goals.Screens.Safe'),
       goalAmount: safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0,
-      balance: 5,
-      monthlyContribution: 500,
+      balance: 0, // TODO: figure out where to retrieve balance from
+      monthlyContribution: safeRecommendations
+        ? Number(safeRecommendations.SAVINGS_RATE_MONTHLY.toFixed(2))
+        : 0,
     },
     {
       name: t('Goals.Screens.Property'),
       goalAmount: propertyRecommendations
         ? propertyRecommendations.GOAL_AMOUNT
         : 0,
-      balance: 25,
-      monthlyContribution: 100,
+      balance: 0, // TODO: figure out where to retrieve balance from
+      monthlyContribution: propertyRecommendations
+        ? Number(propertyRecommendations.SAVINGS_RATE_MONTHLY.toFixed(2))
+        : 0,
     },
     {
       name: t('Goals.Screens.Pension'),
       goalAmount: pensionRecommendations
         ? pensionRecommendations.GOAL_AMOUNT
         : 0,
-      balance: 65,
-      monthlyContribution: 300,
+      balance: 0, // TODO: figure out where to retrieve balance from
+      monthlyContribution: pensionRecommendations
+        ? Number(pensionRecommendations.SAVINGS_RATE_MONTHLY.toFixed(2))
+        : 0,
     },
   ];
 
   const prioritiesData = [
     {
       name: t('Goals.GoalScreen.optimum'),
-      value: '37500',
+      value:
+        (safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0) +
+        (pensionRecommendations ? pensionRecommendations.GOAL_AMOUNT : 0) +
+        (propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0) +
+        (additionalGoals && additionalGoals.length > 0
+          ? additionalGoals.map(amount).reduce(sum)
+          : 0),
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Safe'),
-      value: '7500',
+      value: safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0,
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Property'),
-      value: '5000',
+      value: propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0,
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Pension'),
-      value: '7500',
+      value: pensionRecommendations ? pensionRecommendations.GOAL_AMOUNT : 0,
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Property')}`,
-      value: '12500',
+      value: safeRecommendations
+        ? safeRecommendations.GOAL_AMOUNT
+        : 0 + propertyRecommendations
+        ? propertyRecommendations.GOAL_AMOUNT
+        : 0,
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Property')} & ${t('Goals.Screens.Pension')}`,
-      value: '12500',
+      value: pensionRecommendations
+        ? pensionRecommendations.GOAL_AMOUNT
+        : 0 + propertyRecommendations
+        ? propertyRecommendations.GOAL_AMOUNT
+        : 0,
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Pension')}`,
-      value: '15000',
+      value: safeRecommendations
+        ? safeRecommendations.GOAL_AMOUNT
+        : 0 + pensionRecommendations
+        ? pensionRecommendations.GOAL_AMOUNT
+        : 0,
       isSelected: false,
     },
     {
       name: t('Goals.GoalScreen.otherGoals'),
-      value: '17500',
+      value:
+        additionalGoals && additionalGoals.length > 0
+          ? additionalGoals.map(amount).reduce(sum)
+          : 0,
       isSelected: false,
     },
   ];
 
+  function amount(item) {
+    return Number(item.goalAmount.split(',').join('')); // additional goal .goalAmount comes as formatted String so we want to remove commas and convert to Nummber
+  }
+
+  function sum(prev, next) {
+    return prev + next;
+  }
+
   const onPressIcon = name => {
     console.log('onpress');
-    if (name == t('Goals.Screens.Pension')) {
+    if (name === t('Goals.Screens.Pension')) {
       setPensionExplanationModalAlertEnabled(true);
-    } else if (name == t('Goals.Screens.Property')) {
+    } else if (name === t('Goals.Screens.Propert-0y')) {
       setPropertyExplanationModalAlertEnabled(true);
     } else {
       setSafeExplanationModalAlertEnabled(true);
@@ -261,9 +257,9 @@ export function Goals({navigation}) {
   };
 
   const onPressGoal = name => {
-    if (name == t('Goals.Screens.Pension')) {
+    if (name === t('Goals.Screens.Pension')) {
       setChangesModalAlertNextScreen(t('Goals.Screens.Pension'));
-    } else if (name == t('Goals.Screens.Property')) {
+    } else if (name === t('Goals.Screens.Property')) {
       setChangesModalAlertNextScreen(t('Goals.Screens.Property'));
     } else {
       setChangesModalAlertNextScreen(t('Goals.Screens.Safe'));
@@ -275,50 +271,42 @@ export function Goals({navigation}) {
     getAsyncStorage('srriRecommendations').then(
       srriRecommendationsFromStorage => {
         setSrriRecommendations(srriRecommendationsFromStorage);
-        getAsyncStorage('safeRecommendations').then(
-          safeRecommendationsFromStorage => {
-            setSafeRecommendations(safeRecommendationsFromStorage);
-            getAsyncStorage('pensionRecommendations').then(
-              pensionRecommendationsFromStorage => {
-                setPensionRecommendations(pensionRecommendationsFromStorage);
-                getAsyncStorage('propertyRecommendations').then(
-                  propertyRecommendationsFromStorage => {
-                    setPropertyRecommendations(
-                      propertyRecommendationsFromStorage,
-                    );
-                    getAsyncStorage('additionalGoals').then(
-                      additionalGoalsFromStorage => {
-                        getAsyncStorage('User_data').then(userData => {
-                          setUserData(userData);
-
-                          console.debug('additionalGoalsFromStorage');
-                          let additionalGoalsParsed = JSON.parse(
-                            additionalGoalsFromStorage,
-                          );
-                          let tempData = []; // Make a new array
-                          if (additionalGoalsParsed != null) {
-                            tempData = [...additionalGoalsParsed];
-                          } // Copy elements if array is not null
-                          setAdditionalGoals(tempData);
-                          console.debug('jhwx w+++++++++', tempData);
-                          dispatch({
-                            type: 'LOAD_RECOMMENDATIONS',
-                            srriRecommendations: srriRecommendationsFromStorage,
-                            pensionRecommendations:
-                              pensionRecommendationsFromStorage,
-                            propertyRecommendations:
-                              propertyRecommendationsFromStorage,
-                            additionalGoals: tempData,
-                          }); // sets loading to false and sets states
-                        });
-                      },
-                    );
-                  },
-                );
-              },
-            );
-          },
-        );
+        getAsyncStorage('additionalGoals').then(additionalGoalsFromStorage => {
+          getAsyncStorage('User_data').then(userData => {
+            setUserData(userData);
+            let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
+            let tempData = []; // Make a new array
+            if (additionalGoalsParsed != null) {
+              tempData = [...additionalGoalsParsed];
+            } // Copy elements if array is not null
+            setAdditionalGoals(tempData);
+            const safe = getAllSafeRecommendationData();
+            if (safe && safe.length > 0) {
+              const safeRecommendationsFromStorage = safe[0];
+              console.debug(safeRecommendationsFromStorage);
+              setSafeRecommendations(safeRecommendationsFromStorage);
+            }
+            const property = getAllPropertyRecommendationData();
+            if (property && property.length > 0) {
+              const propertyRecommendationsFromStorage = property[0];
+              console.debug(propertyRecommendationsFromStorage);
+              setPropertyRecommendations(propertyRecommendationsFromStorage);
+            }
+            const pension = getAllPensionRecommendationData();
+            if (pension && pension.length > 0) {
+              const pensionRecommendationsFromStorage = pension[0];
+              console.debug(pensionRecommendationsFromStorage);
+              setPensionRecommendations(pensionRecommendationsFromStorage);
+            }
+            dispatch({
+              type: 'LOAD_RECOMMENDATIONS',
+              srriRecommendations: srriRecommendationsFromStorage,
+              pensionRecommendations: pensionRecommendations,
+              propertyRecommendations: propertyRecommendations,
+              additionalGoals: tempData,
+            }); // sets loading to false and sets states
+          });
+        });
       },
     );
   };
@@ -328,18 +316,18 @@ export function Goals({navigation}) {
     dispatch({type: 'UNLOAD_RECOMMENDATIONS'}); // sets loading to false and sets states
   };
 
-  useFocusEffect(
-    React.useCallback(() => {
-      loadRecommendations();
-    }, []),
-  );
-  // useEffect(() => {
-  //   // to run whenever screen is loading
-  //   const unsubscribe = navigation.addListener('focus', () => {
+  // useFocusEffect(
+  //   React.useCallback(() => {
   //     loadRecommendations();
-  //   });
-  //   return unsubscribe;
-  // }, [navigation]);
+  //   }, [loadRecommendations]),
+  // );
+
+  useEffect(() => {
+    // to run whenever screen is loading
+    return navigation.addListener('focus', () => {
+      loadRecommendations();
+    });
+  }, [loadRecommendations, navigation]);
 
   const renderActiveGoals = ({item, index}) => {
     return (
@@ -351,7 +339,7 @@ export function Goals({navigation}) {
           <GoalsProgressChart
             onPress={() => onPressIcon(item.name)}
             data={safeData}
-            title={index != 0 ? item.name : ''}
+            title={index !== 0 ? item.name : ''}
           />
         </View>
 
@@ -404,7 +392,7 @@ export function Goals({navigation}) {
   const listHeaderComponent = () => {
     return (
       <View>
-        <Text style={styles.label}>
+        <Text style={styles.naturallyRecommendslabel}>
           {t('Goals.GoalScreen.naturAllyRecommend')}:
         </Text>
         {/* style.height10 */}
@@ -430,7 +418,7 @@ export function Goals({navigation}) {
           <View style={styles.rawContainer}>
             <View style={{ flexDirection: 'row' }}>
               <Text style={[styles.labelText, styles.primaryTextColor]}>
-                {t('Goals.GoalScreen.plannsbleAsset')}
+                {t('Goals.GoalScreen.plannableAsset')}
               </Text>
               <Text
                 style={[styles.labelText, { color: theme.SECONDARY_TEXT_COLOR }]}>
@@ -460,14 +448,18 @@ export function Goals({navigation}) {
 
             <View style={styles.underLine}>
               <Text style={styles.adinumber}>
-                {`${formatAmount(7500)}\u20AC`}
+                {`${formatAmount(
+                  srriRecommendations != null
+                    ? srriRecommendations.ASSETS_SRRI_1_2
+                    : 0,
+                )}\u20AC`}
               </Text>
             </View>
           </View>
           <View style={styles.adirow}>
             <View style={{flexDirection: 'row'}}>
               <Text style={styles.aditext}>
-                {t('Goals.GoalScreen.plannsbleAsset')}
+                {t('Goals.GoalScreen.plannableAsset')}
               </Text>
               <Text style={styles.aditexts}>
                 {t('Goals.Status.srriEnum.srri_2')}
@@ -480,7 +472,11 @@ export function Goals({navigation}) {
               <TextInput
                 testID="@InputAmount"
                 style={styles.adinumber}
-                value={`${formatAmount(15000)}\u20AC`}
+                value={`${formatAmount(
+                  srriRecommendations != null
+                    ? srriRecommendations.ASSETS_SRRI_3
+                    : 0,
+                )}\u20AC`}
               />
             </View>
           </View>
@@ -517,17 +513,20 @@ export function Goals({navigation}) {
         <View style={styles.adibox}>
           <View style={styles.rawContainer}>
             <View style={{flexDirection: 'row'}}>
-              <Text style={[styles.labelTextTwo, styles.primaryTextColor]}>
+              <Text style={styles.aditext}>
                 {t('Goals.GoalScreen.securitiesAccount')}
               </Text>
-              <Text
-                style={[styles.labelText, {color: theme.SECONDARY_TEXT_COLOR}]}>
+              <Text style={styles.aditexts}>
                 {t('Goals.Status.srriEnum.srri_37')}
               </Text>
             </View>
             <View style={styles.underLiner}>
               <Text style={styles.adinumber}>
-                {`${formatAmount(97500)}\u20AC`}
+                {`${formatAmount(
+                  srriRecommendations != null
+                    ? srriRecommendations.ASSETS_SRRI_3_7
+                    : 0,
+                )}\u20AC`}
               </Text>
             </View>
           </View>
@@ -761,7 +760,6 @@ onContentSizeChange={() =>
   const listFooterComponent = () => {
     return (
       <View>
-        {console.log('list')}
         <View style={styles.separator} />
         <Text style={styles.label}>
           {t('Goals.GoalScreen.prioritiseGoals')}:
@@ -779,7 +777,7 @@ onContentSizeChange={() =>
                     {
                       marginVertical: 5,
                       borderColor:
-                        selectedIndex == index ? theme.RED_MARS : null,
+                        selectedIndex === index ? theme.RED_MARS : null,
                     },
                   ]}>
                   <View style={styles.rawContainer}>
@@ -832,9 +830,7 @@ onContentSizeChange={() =>
       //   />
       // }
     >
-      {false ? (
-        <ActivityIndicator size="large" style={styles.activityIndicator} />
-      ) : !isNewDesign ? (
+      {!isNewDesign ? (
         <View style={styles.mainContainer}>
           {state.srriRecommendations == null ? (
             <View>
@@ -959,7 +955,7 @@ onContentSizeChange={() =>
                   </View>
                 </View>
               </View>
-              {state.additionalGoals != null && (
+              {state.additionalGoals != null ? (
                 <View style={styles.bottomZieleView}>
                   <Text style={styles.sichereZukunftTextHeader}>
                     {t('Goals.other')}:
@@ -975,8 +971,8 @@ onContentSizeChange={() =>
                     </View>
                   ))}
                 </View>
-              )}
-              {state.srriRecommendations != null && (
+              ) : null}
+              {state.srriRecommendations != null ? (
                 <TouchableOpacity
                   style={styles.addGoalButton}
                   onPress={() => {
@@ -984,66 +980,65 @@ onContentSizeChange={() =>
                   }}>
                   {/* <Text style={styles.addGoalButtonText}>+</Text> */}
                 </TouchableOpacity>
-              )}
+              ) : null}
             </View>
           </View>
-          {changesModalAlertEnabled && (
+          {changesModalAlertEnabled ? (
             <ChangesModal
               navigation={navigation}
               modalAlertEnabled={changesModalAlertEnabled}
               setModalAlertEnabled={setChangesModalAlertEnabled}
               modalAlertNextScreen={changesModalAlertNextScreen}
             />
-          )}
-          {safeExplanationModalAlertEnabled && (
+          ) : null}
+          {safeExplanationModalAlertEnabled ? (
             <SafeExplanationModalAlertLetsGo
               navigation={navigation}
               modalAlertEnabled={safeExplanationModalAlertEnabled}
               setModalAlertEnabled={setSafeExplanationModalAlertEnabled}
             />
-          )}
-          {propertyExplanationModalAlertEnabled && (
+          ) : null}
+          {propertyExplanationModalAlertEnabled ? (
             <PropertyExplanationModalAlertLetsGo
               navigation={navigation}
               modalAlertEnabled={propertyExplanationModalAlertEnabled}
               setModalAlertEnabled={setPropertyExplanationModalAlertEnabled}
             />
-          )}
-          {pensionExplanationModalAlertEnabled && (
+          ) : null}
+          {pensionExplanationModalAlertEnabled ? (
             <PensionExplanationModalAlertLetsGo
               navigation={navigation}
               modalAlertEnabled={pensionExplanationModalAlertEnabled}
               setModalAlertEnabled={setPensionExplanationModalAlertEnabled}
             />
-          )}
-          {safeInitialExplanationModalAlertEnabled && (
+          ) : null}
+          {safeInitialExplanationModalAlertEnabled ? (
             <SafeExplanationModalAlertOK
               modalAlertEnabled={safeInitialExplanationModalAlertEnabled}
               setModalAlertEnabled={setSafeInitialExplanationModalAlertEnabled}
             />
-          )}
-          {propertyInitialExplanationModalAlertEnabled && (
+          ) : null}
+          {propertyInitialExplanationModalAlertEnabled ? (
             <PropertyExplanationModalAlertOK
               modalAlertEnabled={propertyInitialExplanationModalAlertEnabled}
               setModalAlertEnabled={
                 setPropertyInitialExplanationModalAlertEnabled
               }
             />
-          )}
-          {pensionInitialExplanationModalAlertEnabled && (
+          ) : null}
+          {pensionInitialExplanationModalAlertEnabled ? (
             <PensionExplanationModalAlertOK
               modalAlertEnabled={pensionInitialExplanationModalAlertEnabled}
               setModalAlertEnabled={
                 setPensionInitialExplanationModalAlertEnabled
               }
             />
-          )}
+          ) : null}
         </View>
       ) : (
         <View testID="@Container">
-          {state.additionalGoals != null && (
+          {state.additionalGoals != null ? (
             <View style={styles.bottomZieleView} testID="@ListId">
-              {console.log('rene')}
               {useMemo(
                 () => (
                   <FlatList
@@ -1059,54 +1054,54 @@ onContentSizeChange={() =>
                 [state.additionalGoals],
               )}
             </View>
-          )}
+          ) : null}
 
-          {changesModalAlertEnabled && (
+          {changesModalAlertEnabled ? (
             <ChangesModal
               navigation={navigation}
               modalAlertEnabled={changesModalAlertEnabled}
               setModalAlertEnabled={setChangesModalAlertEnabled}
               modalAlertNextScreen={changesModalAlertNextScreen}
             />
-          )}
+          ) : null}
 
-          {goalModelAlertEnabled && (
+          {goalModelAlertEnabled ? (
             <ChangesGoalModal
               navigation={navigation}
               modalAlertEnabled={goalModelAlertEnabled}
               setModalAlertEnabled={setGoalModelAlertEnabled}
             />
-          )}
+          ) : null}
 
-          {safeExplanationModalAlertEnabled && (
+          {safeExplanationModalAlertEnabled ? (
             <SafeExplanationModalAlertLetsGo
               navigation={navigation}
               modalAlertEnabled={safeExplanationModalAlertEnabled}
               setModalAlertEnabled={setSafeExplanationModalAlertEnabled}
             />
-          )}
+          ) : null}
 
-          {propertyExplanationModalAlertEnabled && (
+          {propertyExplanationModalAlertEnabled ? (
             <PropertyExplanationModalAlertLetsGo
               navigation={navigation}
               modalAlertEnabled={propertyExplanationModalAlertEnabled}
               setModalAlertEnabled={setPropertyExplanationModalAlertEnabled}
             />
-          )}
-          {pensionExplanationModalAlertEnabled && (
+          ) : null}
+          {pensionExplanationModalAlertEnabled ? (
             <PensionExplanationModalAlertLetsGo
               navigation={navigation}
               modalAlertEnabled={pensionExplanationModalAlertEnabled}
               setModalAlertEnabled={setPensionExplanationModalAlertEnabled}
             />
-          )}
+          ) : null}
 
-          {safeInitialExplanationModalAlertEnabled && (
+          {safeInitialExplanationModalAlertEnabled ? (
             <SafeExplanationModalAlertOK
               modalAlertEnabled={safeInitialExplanationModalAlertEnabled}
               setModalAlertEnabled={setSafeInitialExplanationModalAlertEnabled}
             />
-          )}
+          ) : null}
         </View>
       )}
     </View>

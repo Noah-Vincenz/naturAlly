@@ -71,6 +71,8 @@ export const RadioButtonWithTextNew = ({
                 ? require('../resources/img/ic-radio-check-earth.png')
                 : colour === 'venus'
                 ? require('../resources/img/ic-radio-check-venus.png')
+                : colour === 'mars'
+                ? require('../resources/img/ic-radio-check-mars.png')
                 : require('../resources/img/ic-radio-check-sun.png')
               : require('../resources/img/ic-radio-uncheck.png')
           }

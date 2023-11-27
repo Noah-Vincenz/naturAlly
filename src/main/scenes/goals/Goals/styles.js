@@ -121,7 +121,14 @@ export const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL_16,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: theme.PRIMARY_TEXT_COLOR,
-      marginBottom: 20
+      marginBottom: 20,
+    },
+    naturallyRecommendslabel: {
+      fontSize: FONT_SIZE_SMALL_16,
+      fontFamily: FONT_FAMILY_NETTO_PRO,
+      color: theme.PRIMARY_TEXT_COLOR,
+      marginTop: 10,
+      marginBottom: 20,
     },
     block: {
       backgroundColor: theme.TERTIARY_BACKGROUND_COLOR,
@@ -287,9 +294,9 @@ export const getStyles = theme =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       paddingBottom: 20,
-      paddingLeft: 20,
-      paddingRight: 20,
-      paddingTop: 0
+      paddingLeft: 10,
+      paddingRight: 10,
+      paddingTop: 0,
     },
     aditext: {
       fontSize: FONT_SIZE_SMALL_16,
@@ -302,14 +309,14 @@ export const getStyles = theme =>
       top:3,
       fontFamily: FONT_FAMILY_NETTO_PRO,
       color: 'grey',
-      
+
     },
     adinumber: {
       color: RED_MARS_DARK,
       paddingBottom: 10
 
     },
-    
+
 
 
 

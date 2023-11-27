@@ -16,6 +16,7 @@ import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily';
 import {useSelector} from 'react-redux';
 import {FaceIdTouchId} from '../faceIdTouchId';
 import MyFamily from '../MyFamily';
+import {CommonActions} from '@react-navigation/native';
 
 const LandingStack = createStackNavigator();
 
@@ -24,7 +25,7 @@ export const LandingNavStack = ({navigation}) => {
   const state = useSelector(state => state.authReducer.userToken);
   return (
     <LandingStack.Navigator initialRouteName="Sign In">
-      {state == null || state.loggedIn == false ? (
+      {state == null || state.loggedIn === false ? (
         <>
           <LandingStack.Screen
             name="Sign In"
@@ -107,7 +108,7 @@ export const LandingNavStack = ({navigation}) => {
             }}
           />
         </>
-      ) : state.loggedIn == true && state.isBiometricAgreed == 'NoResponse' ? (
+      ) : state.loggedIn === true && state.isBiometricAgreed === 'NoResponse' ? (
         <>
           <LandingStack.Screen
             name="Face Id"

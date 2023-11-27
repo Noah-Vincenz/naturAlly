@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import React, {useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
@@ -15,8 +15,8 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import { useSelector } from 'react-redux';
-import { MyAppBar } from '../../components/MyAppBar';
+import {useSelector} from 'react-redux';
+import {MyAppBar} from '../../components/MyAppBar';
 import {
   FONT_SIZE_26,
   FONT_SIZE_SMALL,
@@ -24,21 +24,21 @@ import {
   FONT_SIZE_SMALL_15,
   FONT_SIZE_STANDARD_SMALL,
 } from '../../resources/styles/typography';
-import { FONT_FAMILY_NETTO_PRO } from '../../resources/styles/fontfamily';
-import { RED_MARS_DARK } from '../../resources/styles/colours';
+import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
+import {RED_MARS_DARK} from '../../resources/styles/colours';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { SingleButtonAlertModalOKLarge } from '../../util/AlertModal';
-import { getAsyncStorage, setAsyncStorage } from '../../util/StorageHelper';
+import {SingleButtonAlertModalOKLarge} from '../../util/AlertModal';
+import {getAsyncStorage, setAsyncStorage} from '../../util/StorageHelper';
 
-export function GoalsLoadingScreen({ navigation }) {
+export function GoalsLoadingScreen({navigation}) {
   const [isLoading, setLoading] = useState(false);
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   useEffect(() => {
-    let isVisible = { isGoalModalShown: true };
+    let isVisible = {isGoalModalShown: true};
     getAsyncStorage('User_data').then(data => {
       if (data && data.isMarsModalVisible) {
         setIsModalVisible(false);
@@ -63,13 +63,13 @@ export function GoalsLoadingScreen({ navigation }) {
             titleNameStyle={styles.headerTextStyle}
           />
 
-          {isModalVisible && (
+          {isModalVisible ? (
             <SingleButtonAlertModalOKLarge
               modalText={t('Goals.marsPointContent')}
               modalAlertEnabled={isModalVisible}
               setModalAlertEnabled={setIsModalVisible}
             />
-          )}
+          ) : null}
 
           <View style={styles.mainTopCont}>
             <Image
@@ -120,14 +120,14 @@ export function GoalsLoadingScreen({ navigation }) {
                           hideHeaderLeft: true,
                         });
                       } else {
-                        navigation.navigate(t('Goals.Screens.Goals'));
+                        navigation.navigate(t('Goals.Screens.Goals'), {});
                       }
                     });
                   }}>
                   <Text
                     style={[
                       styles.investmentButtonTextStyle,
-                      { color: theme.PRIMARY_TEXT_COLOR },
+                      {color: theme.PRIMARY_TEXT_COLOR},
                     ]}>
                     {t('ImpactScreen.getStarted')}
                   </Text>
@@ -140,7 +140,7 @@ export function GoalsLoadingScreen({ navigation }) {
               source={require('../../resources/img/ic-logo-1.png')}
               style={styles.loadingImageStyle}
             />
-            <View style={{ marginTop: hp('1%') }}>
+            <View style={{marginTop: hp('1%')}}>
               <Text style={styles.marsLoadingStyle}>
                 {t('ImpactScreen.loading')}
               </Text>
@@ -151,8 +151,6 @@ export function GoalsLoadingScreen({ navigation }) {
     </SafeAreaView>
   );
 }
-
-
 
 const getStyles = theme =>
   StyleSheet.create({
@@ -196,7 +194,6 @@ const getStyles = theme =>
     textMessageStyle: {
       fontSize: FONT_SIZE_SMALL_13,
       color: theme.WHITE,
-      marginTop: hp('0.3%'),
       fontFamily: FONT_FAMILY_NETTO_PRO,
       marginTop: hp('1%'),
       lineHeight: 18,
@@ -259,7 +256,7 @@ const getStyles = theme =>
       fontSize: FONT_SIZE_SMALL,
       fontFamily: FONT_FAMILY_NETTO_PRO,
     },
-    underLine: { textDecorationLine: 'underline', fontSize: 13 },
-    marginTop2: { marginTop: hp('2%') },
-    marginLeft2: { marginLeft: '2%' },
+    underLine: {textDecorationLine: 'underline', fontSize: 13},
+    marginTop2: {marginTop: hp('2%')},
+    marginLeft2: {marginLeft: '2%'},
   });

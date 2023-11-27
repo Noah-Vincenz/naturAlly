@@ -32,12 +32,9 @@ import moment from 'moment';
 import SliderComponent from './component/SliderComponent';
 import { Dropdown } from 'react-native-element-dropdown';
 
-
-
 const getValueTextInputChange = numberAsText => {
-  // let numberWithoutCommas = numberAsText.replace(',', '').replace('.', '');
   let numberWithoutCommas = numberAsText.split(',').join('');
-  return formatAmount(numberWithoutCommas); // using Number() to remove leading zeros
+  return formatAmount(numberWithoutCommas);
 };
 
 let setIndex;
@@ -196,25 +193,12 @@ export function SrriStatus({ navigation, route }) {
     ],
   ]);
 
-  const data = [
-    { label: 'Item 1', value: '1' },
-    { label: 'Item 2', value: '2' },
-    { label: 'Item 3', value: '3' },
-    { label: 'Item 4', value: '4' },
-    { label: 'Item 5', value: '5' },
-    { label: 'Item 6', value: '6' },
-    { label: 'Item 7', value: '7' },
-    { label: 'Item 8', value: '8' },
-  ];
-
-  const [value, setValue] = useState(null);
   const [isFocus, setIsFocus] = useState(false);
-
 
   const updateSections = activeSectionsIn => {
     // close open drown down pickers before closing active section
     activeSectionsIn.forEach(activeSection => {
-      if (activeSection != 0) {
+      if (activeSection !== 0) {
         // no drop down pickers in section 0
         sections[activeSection].content.forEach(contentElem => {
           contentElem.open = false;
@@ -242,7 +226,9 @@ export function SrriStatus({ navigation, route }) {
 
   // render components
   const renderHeader = section => {
-    if (section.index === 0) return <></>;
+    if (section.index === 0) {
+      return <></>;
+    }
     return (
       <View style={styles.sectionHeader}>
         <View>
@@ -255,7 +241,7 @@ export function SrriStatus({ navigation, route }) {
               ]}>{` ${section.subtitle}`}</Text>
           </View>
           <Text style={styles.sectionHeaderAmountText}>
-            {section.index == 0
+            {section.index === 0
               ? formatAmount(latestNetIncome)
               : getValueTextInputChange(section.overallValue.toString())}{' '}
             €
@@ -340,7 +326,7 @@ export function SrriStatus({ navigation, route }) {
   const renderContent = section => {
     return (
       <View>
-        {section.index == 0 ? null : (
+        {section.index === 0 ? null : (
           <View style={styles.statusView}>
             <View style={styles.explanationTextView}>
               <Text style={styles.explanationText}>{section.explanation}</Text>
@@ -356,11 +342,8 @@ export function SrriStatus({ navigation, route }) {
 
 
                 <View key={index.toString()}>
-
                   <View style={styles.assetView}>
                     <View style={styles.dropDownPickerView}>
-
-
                       <Dropdown
                         style={[styles.dropdown, isFocus && { borderColor: theme.PRIMARY_BORDER_COLOR, color: 'black' }]}
                         placeholderStyle={styles.placeholderStyle}
@@ -374,8 +357,8 @@ export function SrriStatus({ navigation, route }) {
                         containerStyle={styles.dropDownContainerStyle}
                         open={sections[section.index].content[item.index].open}
                         value={
-                          sections[section.index].content[item.index].type.label
-                            ? sections[section.index].content[item.index].type.label
+                          sections[section.index].content[item.index].label
+                            ? sections[section.index].content[item.index].label
                             : dropDownItems[section.index - 1][0].label
                         }
                         data={dropDownItems[section.index - 1]}
@@ -385,14 +368,28 @@ export function SrriStatus({ navigation, route }) {
                         placeholder={!isFocus ? 'Select item' : '...'}
                         onFocus={() => setIsFocus(true)}
                         onBlur={() => setIsFocus(false)}
-                        onChange={item => {
-                          setValue(item.value);
+                        onChange={dropDownItem => {
+                          console.debug(
+                            'onChange triggered for DropDown item',
+                            dropDownItem,
+                          );
+                          // setValue(dropDownItem.value);
                           setIsFocus(false);
+                          // 1. Make a shallow copy of the sections
+                          let sectionsCopy = [...sections];
+                          // 2. Make a shallow copy of the item you want to mutate
+                          let itemCopy = {
+                            ...sectionsCopy[section.index].content[item.index],
+                          };
+                          // 3. Mutate the item
+                          itemCopy.label = dropDownItem.label;
+                          // 4. Put item back into our array (copy)
+                          sectionsCopy[section.index].content[item.index] =
+                            itemCopy;
+                          // 5. Set the state to our new copy
+                          setSections(sectionsCopy);
                         }}
                         theme={'DARK'}
-
-
-
                       />
                     </View>
                     <View style={styles.assetBodyView}>
@@ -440,9 +437,12 @@ export function SrriStatus({ navigation, route }) {
                             maxLength={8}
                             placeholder={'0€'}
                             placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                            value={getValueTextInputChange(
-                              item.value.toString(),
-                            )}
+                            value={
+                              getValueTextInputChange(sections[section.index].content[item.index].value.toString())
+                            }
+                            // getValueTextInputChange(
+                            //   item.value.toString(),
+                            // )}
                             onChangeText={numberAsText => {
                               // UPDATE SINGLE ITEM VALUE
                               // 1. Make a shallow copy of the sections
@@ -450,7 +450,7 @@ export function SrriStatus({ navigation, route }) {
                               // 2. Make a shallow copy of the item you want to mutate
                               let itemCopy = {
                                 ...sectionsCopy[section.index].content[
-                                item.index
+                                  item.index
                                 ],
                               };
                               // 3. Mutate the item
@@ -461,13 +461,13 @@ export function SrriStatus({ navigation, route }) {
                                 numberAsText.split(',').join('')
                               ); // getValueTextInputChange(numberAsText);
                               const itemTitle =
-                                itemCopy.type == ''
+                                itemCopy.type === ''
                                   ? dropDownItems[itemCopy.index + 1][0].value
-                                  : itemCopy.type.label;
+                                  : itemCopy.type;
                               if (
-                                (itemTitle == 'Kreditkarte' ||
-                                  itemTitle == 'Überziehung' ||
-                                  itemTitle == 'Privatdarlehen') &&
+                                (itemTitle === 'Kreditkarte' ||
+                                  itemTitle === 'Überziehung' ||
+                                  itemTitle === 'Privatdarlehen') &&
                                 itemCopy.value > 0
                               ) {
                                 itemCopy.value = -itemCopy.value;
@@ -487,7 +487,7 @@ export function SrriStatus({ navigation, route }) {
                           />
                         </View>
                       </View>
-                      {section.index == 2 ? (
+                      {section.index === 2 ? (
                         <View style={styles.assetContentView}>
                           <View style={styles.rowColum}>
                             <Text style={styles.inputParagraphText}>
@@ -499,12 +499,17 @@ export function SrriStatus({ navigation, route }) {
                               maxLength={8}
                               placeholder={'0€'}
                               placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                              value={getValueTextInputChange(
-                                sections[section.index].content[
-                                  item.index
-                                ].payment.toString(),
-                              )}
-                              onChangeText={newName => {
+                              value={//getValueTextInputChange(
+                                // sections[section.index].content[
+                                //   item.index
+                                // ].payment//.toString(),
+                                getValueTextInputChange(
+                                  item.payment.toString(),
+                                )
+                              }
+                              onChangeText={newPaymentAmount => {
+                                let newPaymentAmountWithoutCommas = newPaymentAmount.split(',').join('');
+                                console.debug('new payment amount', newPaymentAmountWithoutCommas);
                                 // 1. Make a shallow copy of the sections
                                 let sectionsCopy = [...sections];
                                 // 2. Make a shallow copy of the item you want to mutate
@@ -514,7 +519,10 @@ export function SrriStatus({ navigation, route }) {
                                   ],
                                 };
                                 // 3. Mutate the item
-                                itemCopy.payment = newName;
+                                itemCopy.payment = Number(
+                                  newPaymentAmountWithoutCommas,
+                                );
+                                itemCopy.payment = newPaymentAmountWithoutCommas;
                                 // 4. Put item back into our array (copy)
                                 sectionsCopy[section.index].content[
                                   item.index
@@ -618,7 +626,7 @@ export function SrriStatus({ navigation, route }) {
                           }
                           selectedDayColor={themeColor}
                           selectedDayTextColor={
-                            themeColor == theme.RED_MARS
+                            themeColor === theme.RED_MARS
                               ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
                               : theme.WHITE_DARK
                           }
@@ -688,6 +696,7 @@ export function SrriStatus({ navigation, route }) {
                 contentCopy.push({
                   index: contentCopy.length,
                   type: '',
+                  label: '',
                   name: '',
                   value: 0,
                   open: false,
@@ -749,6 +758,15 @@ export function SrriStatus({ navigation, route }) {
         testID="@Button"
         style={styles.continueButton}
         onPress={() => {
+          console.debug('navigating to StatusContinuedAssets --- 1');
+          console.debug(sections);
+          console.debug(sections
+              .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
+          );
+          console.debug(sections
+              .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0].content
+              .filter(it => it.label === t('Goals.Status.pensionSavings'))
+          );
           navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
             nextScreen: nextScreen,
             netIncome: goalNetIncome,
@@ -779,6 +797,8 @@ export function SrriStatus({ navigation, route }) {
           <TouchableOpacity
             style={styles.continueButton}
             onPress={() => {
+              console.debug('navigating to StatusContinuedAssets --- 2');
+              console.debug(sections);
               navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
                 nextScreen: nextScreen,
                 netIncome: goalNetIncome,

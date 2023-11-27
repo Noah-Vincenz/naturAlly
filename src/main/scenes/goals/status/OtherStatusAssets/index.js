@@ -24,9 +24,8 @@ import { useTranslation } from 'react-i18next';
 import { Dropdown } from 'react-native-element-dropdown';
 
 const getValueTextInputChange = numberAsText => {
-  // let numberWithoutCommas = numberAsText.replace(',', '').replace('.', '');
   let numberWithoutCommas = numberAsText.split(',').join('');
-  return formatAmount(Number(numberWithoutCommas)); // using Number() to remove leading zeros
+  return formatAmount(numberWithoutCommas);
 };
 
 export function OtherStatusAssets({ navigation, route }) {
@@ -202,7 +201,7 @@ export function OtherStatusAssets({ navigation, route }) {
               <View>
                 <View style={styles.assetView}>
                   <View style={styles.dropDownPickerView}>
-                   
+
                     <Dropdown
                         style={[styles.dropdown, isFocus && { borderColor: theme.PRIMARY_BORDER_COLOR, color: 'black' }]}
                         placeholderStyle={styles.placeholderStyle}
@@ -293,16 +292,16 @@ export function OtherStatusAssets({ navigation, route }) {
                             };
                             // 3. Mutate the item
                             itemCopy.value = Number(
-                              numberAsText.split(',').join('.')
-                            ); // getValueTextInputChange(numberAsText);
+                              numberAsText.split(',').join('')
+                            );
                             const itemTitle =
-                              itemCopy.type == ''
+                              itemCopy.type === ''
                                 ? dropDownItems[itemCopy.index + 1][0].value
                                 : itemCopy.type.label;
                             if (
-                              (itemTitle == 'Kreditkarte' ||
-                                itemTitle == 'Überziehung' ||
-                                itemTitle == 'Privatdarlehen') &&
+                              (itemTitle === 'Kreditkarte' ||
+                                itemTitle === 'Überziehung' ||
+                                itemTitle === 'Privatdarlehen') &&
                               itemCopy.value > 0
                             ) {
                               itemCopy.value = -itemCopy.value;
@@ -431,14 +430,14 @@ export function OtherStatusAssets({ navigation, route }) {
           </Text>
         </TouchableOpacity>
 
+        {/*<TouchableOpacity*/}
+        {/*  testID="@Button2"*/}
+        {/*  style={styles.continueButton}*/}
+        {/*  onPress={() => navigation.navigate(nextScreen)}>*/}
+        {/*  <Text style={styles.continueButtonText}>{t('continue')}</Text>*/}
+        {/*</TouchableOpacity>*/}
         <TouchableOpacity
           testID="@Button2"
-          style={styles.continueButton}
-          onPress={() => navigation.navigate(nextScreen)}>
-          <Text style={styles.continueButtonText}>{t('continue')}</Text>
-        </TouchableOpacity>
-
-        {/* <TouchableOpacity
           style={styles.continueButton}
           onPress={() => {
             console.log("Pressing NEXT on 'continued status assets' screen");
@@ -447,13 +446,21 @@ export function OtherStatusAssets({ navigation, route }) {
                 setAsyncStorage('currentOtherStatusAssets', sections).then(
                   _ => {
                     return calculateGoalSuggestions(t).then(_ => {
+                      console.debug(srriData);
+                      console.debug(srriData
+                          .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
+                      );
+                      console.debug(srriData
+                          .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0].content
+                          .filter(it => it.label === t('Goals.Status.pensionSavings'))
+                      );
                       // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
                       var pensionSavingsSum = 0;
                       srriData
-                        .filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0]
+                        .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
                         .content.filter(
                           it =>
-                            it.type.label == t('Goals.Status.pensionSavings'),
+                            it.label === t('Goals.Status.pensionSavings'),
                         )
                         .forEach(
                           it =>
@@ -462,20 +469,24 @@ export function OtherStatusAssets({ navigation, route }) {
 
                       var propertySavingsSum = 0;
                       srriData
-                        .filter(it => it.type == srriEnum.ASSETS_SRRI_3)[0]
+                        .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
                         .content.filter(
                           it =>
-                            it.type.label == t('Goals.Status.propertySavings'),
+                            it.label === t('Goals.Status.propertySavings'),
                         )
                         .forEach(
                           it =>
-                          (propertySavingsSum =
-                            propertySavingsSum + it.value),
+                            (propertySavingsSum =
+                              propertySavingsSum + it.value),
                         );
-
-                      if (pensionSavingsSum != 0 || propertySavingsSum != 0) {
-                        console.log("pension-datra", pensionSavingsSum)
-                        if (pensionSavingsSum != 0 && propertySavingsSum != 0) {
+                      console.debug('checking if pensionSavingsSum or propertySavingsSum are non-zero', pensionSavingsSum, propertySavingsSum);
+                      if (pensionSavingsSum !== 0 || propertySavingsSum !== 0) {
+                        console.debug("pensionSavingsSum", pensionSavingsSum);
+                        console.debug("propertySavingsSum", propertySavingsSum);
+                        if (
+                          pensionSavingsSum !== 0 &&
+                          propertySavingsSum !== 0
+                        ) {
                           navigation.navigate(
                             t('Goals.Screens.ExistingPropertyContracts'),
                             {
@@ -483,7 +494,7 @@ export function OtherStatusAssets({ navigation, route }) {
                               nextScreen: nextScreen,
                             },
                           );
-                        } else if (propertySavingsSum != 0) {
+                        } else if (propertySavingsSum !== 0) {
                           navigation.navigate(
                             t('Goals.Screens.ExistingPropertyContracts'),
                             {
@@ -513,7 +524,7 @@ export function OtherStatusAssets({ navigation, route }) {
             });
           }}>
           <Text style={styles.continueButtonText}>{t('continue')}</Text>
-        </TouchableOpacity> */}
+        </TouchableOpacity>
       </View>
     );
   };

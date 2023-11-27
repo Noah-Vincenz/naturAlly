@@ -3,7 +3,7 @@ import {Text, View, TouchableOpacity} from 'react-native';
 import {useSelector} from 'react-redux';
 import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
-import {RadioButtonWithText} from '../../../../model/RadioButtons';
+import {RadioButtonWithTextNew} from '../../../../model/RadioButtons';
 import {reCalculateGoalSuggestions} from '../../util/GoalsCalculationUtil';
 
 export function ExistingPensionContracts({navigation, route}) {
@@ -54,12 +54,13 @@ export function ExistingPensionContracts({navigation, route}) {
 
       <View style={styles.block}>
         {howToContinueList.map(item => (
-          <RadioButtonWithText
+          <RadioButtonWithTextNew
             onPress={() => onRadioBtnClick(item)}
             selected={item.selected}
+            colour="mars"
             key={item.id}>
             {item.name}
-          </RadioButtonWithText>
+          </RadioButtonWithTextNew>
         ))}
       </View>
       <TouchableOpacity
@@ -73,9 +74,9 @@ export function ExistingPensionContracts({navigation, route}) {
             console.debug(
               'NOT moving existing pension savings into naturAlly - recalculating goals with existing pension assets set to 0',
             );
-            if (propertyAssetsAreBeingMoved == false) {
+            if (!propertyAssetsAreBeingMoved) {
               console.debug(
-                `property assets are also not being moved into naturAlly - recalculating goals with existing pension assets set to 0 and existing property assets set to 0`,
+                'property assets are also not being moved into naturAlly - recalculating goals with existing pension assets set to 0 and existing property assets set to 0',
               );
             }
             return reCalculateGoalSuggestions(

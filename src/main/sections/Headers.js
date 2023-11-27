@@ -131,7 +131,7 @@ export const LeftHeaderBackIcon = ({ navigation, navigationScreen }) => {
 const getStyles = (theme) =>
   StyleSheet.create({
     button: {
-      paddingHorizontal: "10%",
+      paddingHorizontal: "3%",
       flex: 1,
       resizeMode: "contain",
       backgroundColor: "transparent",

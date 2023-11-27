@@ -4,13 +4,27 @@ import {useTranslation} from 'react-i18next';
 import {CompleteProfileQueAnsScreen} from '../CompleteProfileQueAnsScreen.js';
 import {ProfileScreen} from '../ProfileScreen.js';
 import {OptimiseProfileNavStack} from './OptimiseProfileNavStack.js';
+import {FONT_SIZE_STANDARD_LARGE} from '../../../resources/styles/typography';
+import {LeftHeader, RightHeader} from '../../../sections/Headers';
 const ProfileStack = createStackNavigator();
 
 // Profile Screens
 export const ProfileNavStack = ({navigation}) => {
   const {t} = useTranslation();
   return (
-    <ProfileStack.Navigator initialRouteName="Profile">
+    <ProfileStack.Navigator
+      initialRouteName="Profile"
+      screenOptions={{
+        headerLeft: LeftHeader,
+        headerRight: RightHeader,
+        headerTitleStyle: {
+          fontSize: FONT_SIZE_STANDARD_LARGE,
+        },
+        headerStyle: {
+          elevation: 0,
+          shadowOpacity: 0,
+        },
+      }}>
       <ProfileStack.Screen
         name="Profile"
         component={ProfileScreen}

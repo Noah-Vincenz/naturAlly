@@ -3,7 +3,7 @@ import {Text, View, TouchableOpacity} from 'react-native';
 import {useSelector} from 'react-redux';
 import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
-import {RadioButtonWithText} from '../../../../model/RadioButtons';
+import {RadioButtonWithTextNew} from '../../../../model/RadioButtons';
 import {reCalculateGoalSuggestions} from '../../util/GoalsCalculationUtil';
 
 export function ExistingPropertyContracts({navigation, route}) {
@@ -60,12 +60,13 @@ export function ExistingPropertyContracts({navigation, route}) {
       </Text>
       <View style={styles.block}>
         {howToContinueList.map(item => (
-          <RadioButtonWithText
+          <RadioButtonWithTextNew
             onPress={() => onRadioBtnClick(item)}
             selected={item.selected}
+            colour="mars"
             key={item.id}>
             {item.name}
-          </RadioButtonWithText>
+          </RadioButtonWithTextNew>
         ))}
       </View>
       <TouchableOpacity
