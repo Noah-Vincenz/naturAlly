@@ -423,6 +423,8 @@
       "backBTN": "Back",
       "saveBTN": "Submit",
       "nextBTN": "Next",
+      "person": "person",
+      "income": "income",
       "Question11": {
         "q": "Which of the following statements best describes your current lifestyle?",
         "a1": "Single with few financial burdens. Willing to accumulate assets for future short- and long term goals. Household without children. Prepares for the future, with the aim of owning property if necessary. Expects or already has a high commitment for household and consumer goods",
@@ -464,8 +466,8 @@
       "Question16": {
         "q": "Our net income is:",
         "a1": "< 500€",
-        "a2": "2,500€",
-        "a3": "> 4,500€"
+        "a2": "5,000€",
+        "a3": "> 10,000€"
       },
       "Question17": {
         "q": "Our regular financial obligations amount:",

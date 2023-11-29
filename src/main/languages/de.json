@@ -429,6 +429,8 @@
       "backBTN": "Zurück",
       "saveBTN": "Einreichen",
       "nextBTN": "Weiter",
+      "person": "Person(en)",
+      "income": "Einkommen",
       "Question11": {
         "q": "Welche von den folgenden Aussagen beschreibt deinen derzeitigen Lebensstil am ehesten?",
         "a1": "Alleinstehend mit finanzieller Belastung. Bereit zum ansammeln von zukünftigen kurz- und langzeitigen Zielen. Haushalt ohne Kinder. Am vorbereiten für die Zukunft, und wenn notwending, mit dem Ziel Immobilien zu besitzen. Hohes Engagement für Haushalts- und Konsumgüter",
@@ -470,8 +472,8 @@
       "Question16": {
         "q": "Unser Nettoeinkommen ist:",
         "a1": "< 500€",
-        "a2": "2,500€",
-        "a3": "> 4,500€"
+        "a2": "5,000€",
+        "a3": "> 10,000€"
       },
       "Question17": {
         "q": "Unsere regelmäßigen finanziellen Verpflichtungen betragen:",

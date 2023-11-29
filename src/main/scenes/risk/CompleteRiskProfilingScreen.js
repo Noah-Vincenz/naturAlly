@@ -43,6 +43,7 @@ import {Cols, Row, Table, TableWrapper} from 'react-native-table-component';
 import {Slider} from '@miblanchard/react-native-slider';
 import {FONT_FAMILY_NETTO_PRO} from '../../resources/styles/fontfamily';
 import {updateUserDetailsAction} from '../../state/user/action-creator';
+import {formatAmount} from '../../util/HelperFunctions';
 
 //create your forceUpdate hook
 function useForceUpdate() {
@@ -362,7 +363,8 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Text style={styles.questionTextStyler}>
-                {questionOneOptionsList[3].value} Person
+                {questionOneOptionsList[3].value}
+                {' ' + t('Profile.CompleteRisk.person')}
               </Text>
               <Slider
                 value={questionOneOptionsList[3].value}
@@ -400,7 +402,8 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Text style={styles.questionTextStyler}>
-                {questionOneOptionsList[4].value} Income
+                {questionOneOptionsList[4].value}
+                {' ' + t('Profile.CompleteRisk.income')}
               </Text>
               <Slider
                 value={questionOneOptionsList[4].value}
@@ -438,7 +441,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Text style={styles.questionTextStyler}>
-                {questionOneOptionsList[5].value}€
+                {formatAmount(questionOneOptionsList[5].value)}€
               </Text>
               <Slider
                 value={questionOneOptionsList[5].value}
@@ -451,7 +454,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
                   });
                 }}
                 minimumValue={500}
-                maximumValue={5000}
+                maximumValue={10500}
                 step={500}
                 minimumTrackTintColor={theme.YELLOW_VENUS}
                 maximumTrackTintColor={theme.SECONDARY_BACKGROUND_COLOR}
@@ -476,7 +479,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Text style={styles.questionTextStyler}>
-                {questionOneOptionsList[6].value}€
+                {formatAmount(questionOneOptionsList[6].value)}€
               </Text>
               <Slider
                 value={questionOneOptionsList[6].value}
@@ -514,7 +517,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
             <View
               style={[styles.modalContainer, {paddingHorizontal: wp('5%')}]}>
               <Text style={styles.questionTextStyler}>
-                {questionOneOptionsList[7].value}€
+                {formatAmount(questionOneOptionsList[7].value)}€
               </Text>
               <Slider
                 value={questionOneOptionsList[7].value}
