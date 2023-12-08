@@ -484,7 +484,7 @@ export function Goals({navigation}) {
 
         <Text style={[styles.label, {textAlign: 'center'}]}>
           {t('Goals.GoalScreen.my')}
-          <Text style={[styles.marsTextColor, {textTransform: 'lowercase'}]}>
+          <Text style={[styles.marsTextColor]}>
             {' '}
             {t('Preference.Names.Security')}
           </Text>{' '}

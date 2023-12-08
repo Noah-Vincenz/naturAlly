@@ -41,7 +41,7 @@ let setIndex;
 let latestNetIncome;
 export function SrriStatus({ navigation, route }) {
   const isNewDesign = true;
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const goalNetIncome = useSelector(state => state.goalReducer.goalNetIncome);
   const themeColor = theme.RED_MARS;
@@ -212,6 +212,7 @@ export function SrriStatus({ navigation, route }) {
   useEffect(() => {
     getAsyncStorage('currentSrriStatus').then(currentSrriStatusFromStorage => {
       if (currentSrriStatusFromStorage != null) {
+        console.debug('seeting sections to be', currentSrriStatusFromStorage); // TODO: i believe the issue is here where we store the data in English
         setSections(currentSrriStatusFromStorage);
         getAsyncStorage('currentIncome').then(currentIncomeFromStorage => {
           if (currentIncomeFromStorage != null) {
