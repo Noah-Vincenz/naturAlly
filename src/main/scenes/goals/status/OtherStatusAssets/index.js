@@ -39,34 +39,26 @@ export function OtherStatusAssets({ navigation, route }) {
   const [activeSections, setActiveSections] = useState([]);
   const [sections, setSections] = useState([
     {
-      title: t('Goals.Status.otherStatusEnum.realEstateAssets'),
       type: otherStatusEnum.REAL_ESTATE_ASSETS,
       index: 0,
-      explanation: t('Goals.Status.propertyCapitalExplanation'),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: [],
     },
     {
-      title: t('Goals.Status.otherStatusEnum.otherAssets'),
       type: otherStatusEnum.OTHER_ASSETS,
       index: 1,
-      explanation: t('Goals.Status.otherCapitalExplanation'),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: [],
     },
     {
-      title: t('Goals.Status.otherStatusEnum.realEstateFinancing'),
       type: otherStatusEnum.REAL_ESTATE_FINANCING,
       index: 2,
-      explanation: t('Goals.Status.propertyFinancingExplanation'),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: [],
     },
     {
-      title: t('Goals.Status.otherStatusEnum.otherLiabilities'),
       type: otherStatusEnum.OTHER_LIABILITIES,
       index: 3,
-      explanation: t('Goals.Status.otherLiabilitiesExplanation'),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: [],
     },
@@ -161,7 +153,7 @@ export function OtherStatusAssets({ navigation, route }) {
     return (
       <View style={styles.sectionHeader}>
         <View>
-          <Text style={styles.sectionHeaderTitleText}>{section.title}</Text>
+          <Text style={styles.sectionHeaderTitleText}>{t(`Goals.Status.otherStatusEnum.title.${section.index}`)}</Text>
           <Text style={styles.sectionHeaderAmountText}>
             {getValueTextInputChange(section.overallValue.toString())} €
           </Text>
@@ -190,7 +182,7 @@ export function OtherStatusAssets({ navigation, route }) {
       <View>
         <View style={styles.statusView}>
           <View style={styles.explanationTextView}>
-            <Text style={styles.explanationText}>{section.explanation}</Text>
+            <Text style={styles.explanationText}>{t(`Goals.Status.otherStatusEnum.explanation.${section.index}`)}</Text>
           </View>
           <FlatList
             style={styles.sectionContent}

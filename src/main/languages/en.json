@@ -159,9 +159,9 @@
     "ourRecommendationHeaderSafe": "Our recommendation of your assets for your safe",
     "liquid": "Liquid",
     "plannable": "Plannable",
-    "mySecurityInMoneyValues": "My Security in MONEY VALUES",
+    "mySecurityInMoneyValues": "My security in MONEY VALUES",
     "portfolio": "PORTFOLIO",
-    "myOpportunitiesWithProductiveValues": "My Opportunities With PRODUCTIVE VALUES",
+    "myOpportunitiesWithProductiveValues": "My opportunities With PRODUCTIVE VALUES",
     "personalRiskProfile": "Personal Risk Profile",
     "personalSustainabilityProfile": "Personal Sustainability Profile",
     "distributionRecommendation": "This is a recommendation for the distribution of your monetary values & productive assets. If you wish, we can offer you a coach and detailed wealth planning.",
@@ -191,10 +191,6 @@
       "ViewAdditionalGoal": "View Additional Goal"
     },
     "Status": {
-      "propertyCapitalExplanation": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
-      "otherCapitalExplanation": "Everything that you could not allocate to other credits before belongs here",
-      "propertyFinancingExplanation": "There are usually one or more loans that were used to finance the property. You may be able to reduce your costs here by providing information.",
-      "otherLiabilitiesExplanation": "Everything that you could not assign to other liabilities before belongs here.",
       "monthlyRatePropertyExplanation": "Do you pay rent for your housing or do you own your own property? If you are a tenant, please enter your total monthly rent here. If you live in your own property, please enter your monthly contribution for your property financing here.",
       "propertySavingsExplanation": "Perhaps you are already saving into a building savings contract, perhaps you have already concluded another contract with regular payments in order to achieve your property goal.",
       "pensionSavingsExplanation": "Do you already have a life or pension insurance policy? Or have you taken out a fund savings plan for your old-age provision?",
@@ -230,9 +226,6 @@
       "myAssetsContinued": "My assets (continued)",
       "addAnotherElement": "Add another element",
       "removeElement": "Remove element",
-      "srri1_2Explanation": "Your accounts are already included because you have approved our banking app. You can also enter them yourself: current accounts, savings accounts & time deposits and also your short-term liabilities such as overdrafts, credit cards or short-term help from friends.",
-      "srri3Explanation": "Please enter your bonds or bond funds or other funds or securities if you know that they belong to the SRI 3 class.",
-      "srri3_7Explanation": "Now enter all the investment forms that correspond to your individual risk profile. You do not have a risk profile yet, click here to access the profile (link).",
       "cash": "Cash",
       "currentAccount": "Current Account",
       "fixedTermDeposits": "Fixed Term Deposits",
@@ -250,19 +243,41 @@
       "otherFunds": "Other Funds",
       "otherMinSrri4": "Other (min SRI 4)",
       "srriEnum": {
-        "monthlyNetIncome": "Monthly Net Income",
-        "liquidAssets": "Liquid Assets",
         "srri_12": "(SRI 1-2)",
-        "plannableAssets": "Plannable Assets",
         "srri_2": "(SRI 3)",
-        "individualAssets": "Individual Assets",
-        "srri_37": "(SRI 3-7)"
+        "srri_37": "(SRI 3-7)",
+        "title": {
+          "0": "Monthly Net Income",
+          "1": "Liquid Assets",
+          "2": "Plannable Assets",
+          "3": "Individual Assets"
+        },
+        "subtitle": {
+          "0": "",
+          "1": "(SRI 1-2)",
+          "2": "(SRI 3)",
+          "3": "(SRI 3-7)"
+        },
+        "explanation": {
+          "0": "",
+          "1": "Your accounts are already included because you have approved our banking app. You can also enter them yourself: current accounts, savings accounts & time deposits and also your short-term liabilities such as overdrafts, credit cards or short-term help from friends.",
+          "2": "Please enter your bonds or bond funds or other funds or securities if you know that they belong to the SRI 3 class.",
+          "3": "Now enter all the investment forms that correspond to your individual risk profile. You do not have a risk profile yet, click here to access the profile (link)."
+        }
       },
       "otherStatusEnum": {
-        "realEstateAssets": "Real Estate Assets",
-        "otherAssets": "Other Assets",
-        "realEstateFinancing": "Real estate financing",
-        "otherLiabilities": "Other Liabilities",
+        "title": {
+          "0": "Real Estate Assets",
+          "1": "Other Assets",
+          "2": "Real estate financing",
+          "3": "Other Liabilities"
+        },
+        "explanation": {
+          "0": "You already have real estate assets? Congratulations. Then please enter it here. You have taken an enormously important step towards securing your future. With your information, it will be possible to perfect your overall wealth strategy.",
+          "1": "Everything that you could not allocate to other credits before belongs here",
+          "2": "There are usually one or more loans that were used to finance the property. You may be able to reduce your costs here by providing information.",
+          "3": "Everything that you could not assign to other liabilities before belongs here."
+        },
         "monthlyRateProperty": "Monthly Rate Property (= \"Warm rent\")",
         "propertySavings": "Property Savings (monthly)",
         "pensionSavings": "Pension Savings (monthly)",
@@ -887,7 +902,7 @@
       "Main": "Preferences",
       "Notification": "Notification",
       "Privacy": "Privacy",
-      "Security": "Security",
+      "Security": "security",
       "Profile": "Profile",
       "Design": "Design",
       "Password": "Password"

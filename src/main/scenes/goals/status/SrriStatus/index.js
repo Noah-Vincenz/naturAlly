@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Text,
   View,
@@ -7,30 +7,30 @@ import {
   Platform,
   Image,
 } from 'react-native';
-import { Dimensions } from 'react-native';
-import { formatAmount } from 'src/util/HelperFunctions';
-import { FlatList, ScrollView, TextInput } from 'react-native-gesture-handler';
-import { getAsyncStorage } from 'src/util/StorageHelper';
+import {Dimensions} from 'react-native';
+import {formatAmount} from 'src/util/HelperFunctions';
+import {FlatList, ScrollView, TextInput} from 'react-native-gesture-handler';
+import {getAsyncStorage} from 'src/util/StorageHelper';
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { useSelector } from 'react-redux';
-import { getStyles } from './styles';
-import { useTranslation } from 'react-i18next';
-import { srriEnum } from '../../util/GoalsCalculationUtil';
-import { GREY_DARK_EXTRA_1 } from '../../../../resources/styles/colours';
+import {useSelector} from 'react-redux';
+import {getStyles} from './styles';
+import {useTranslation} from 'react-i18next';
+import {srriEnum} from '../../util/GoalsCalculationUtil';
+import {GREY_DARK_EXTRA_1} from '../../../../resources/styles/colours';
 import CalendarPicker from 'react-native-calendar-picker';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import { FONT_FAMILY_NETTO_PRO } from '../../../../resources/styles/fontfamily';
+import {FONT_FAMILY_NETTO_PRO} from '../../../../resources/styles/fontfamily';
 import {
   FONT_SIZE_EXTRA_SMALL,
   FONT_SIZE_SMALL,
 } from '../../../../resources/styles/typography';
 import moment from 'moment';
 import SliderComponent from './component/SliderComponent';
-import { Dropdown } from 'react-native-element-dropdown';
+import {Dropdown} from 'react-native-element-dropdown';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText.split(',').join('');
@@ -39,7 +39,7 @@ const getValueTextInputChange = numberAsText => {
 
 let setIndex;
 let latestNetIncome;
-export function SrriStatus({ navigation, route }) {
+export function SrriStatus({navigation, route}) {
   const isNewDesign = true;
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
@@ -51,7 +51,7 @@ export function SrriStatus({ navigation, route }) {
   const [showCalender, setShowCalender] = useState(false);
   const [iconColor, setIconColor] = useState(false);
   const styles = getStyles(theme, themeColor);
-  const { nextScreen } = route.params;
+  const {nextScreen} = route.params;
   const [isLoading, setLoading] = useState(true);
   const [netIncome, setNetIncome] = useState(3600); // TODO: taken from DB (or if possible calculate from open banking API AI)
   const [activeSections, setActiveSections] = useState([
@@ -62,34 +62,23 @@ export function SrriStatus({ navigation, route }) {
   ]);
   const [sections, setSections] = useState([
     {
-      title: t('Goals.Status.srriEnum.monthlyNetIncome'),
-      subtitle: '',
       index: 0,
     },
     {
-      title: t('Goals.Status.srriEnum.liquidAssets'),
-      subtitle: t('Goals.Status.srriEnum.srri_12'),
       type: srriEnum.ASSETS_SRRI_1_2,
       index: 1,
-      explanation: t('Goals.Status.srri1_2Explanation'),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: [],
     },
     {
-      title: t('Goals.Status.srriEnum.plannableAssets'),
-      subtitle: t('Goals.Status.srriEnum.srri_2'),
       type: srriEnum.ASSETS_SRRI_3,
       index: 2,
-      explanation: t('Goals.Status.srri3Explanation'),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: [],
     },
     {
-      title: t('Goals.Status.srriEnum.individualAssets'),
-      subtitle: t('Goals.Status.srriEnum.srri_37'),
       type: srriEnum.ASSETS_SRRI_3_7,
       index: 3,
-      explanation: t('Goals.Status.srri3_7Explanation'),
       overallValue: 0, // TODO: taken from DB (or if possible calculate from open banking API AI)
       content: [],
     },
@@ -212,7 +201,17 @@ export function SrriStatus({ navigation, route }) {
   useEffect(() => {
     getAsyncStorage('currentSrriStatus').then(currentSrriStatusFromStorage => {
       if (currentSrriStatusFromStorage != null) {
-        console.debug('seeting sections to be', currentSrriStatusFromStorage); // TODO: i believe the issue is here where we store the data in English
+        console.debug('setting sections to be', currentSrriStatusFromStorage); // TODO: i believe the issue is here where we store the data in English
+        // // only override content and overallValue, not index, explanation, title, subtitle
+        // for (
+        //   let index = 1;
+        //   index < currentSrriStatusFromStorage.length;
+        //   index++
+        // ) { // skip first item as it is just monthly net income title, subtitle and index
+        //   currentSrriStatusFromStorage[index].content = sections[index].content;
+        //   currentSrriStatusFromStorage[index].overallValue = sections[index].overallValue;
+        // }
+        console.debug('now setting sections to be', currentSrriStatusFromStorage);
         setSections(currentSrriStatusFromStorage);
         getAsyncStorage('currentIncome').then(currentIncomeFromStorage => {
           if (currentIncomeFromStorage != null) {
@@ -233,13 +232,13 @@ export function SrriStatus({ navigation, route }) {
     return (
       <View style={styles.sectionHeader}>
         <View>
-          <View style={{ flexDirection: 'row' }}>
-            <Text style={styles.sectionHeaderTitleText}>{section.title}</Text>
-            <Text
-              style={[
-                styles.sectionHeaderTitleText,
-                styles.greyTextColor,
-              ]}>{` ${section.subtitle}`}</Text>
+          <View style={{flexDirection: 'row'}}>
+            <Text style={styles.sectionHeaderTitleText}>
+              {t(`Goals.Status.srriEnum.title.${section.index}`)}
+            </Text>
+            <Text style={[styles.sectionHeaderTitleText, styles.greyTextColor]}>
+              {' ' + t(`Goals.Status.srriEnum.subtitle.${section.index}`)}
+            </Text>
           </View>
           <Text style={styles.sectionHeaderAmountText}>
             {section.index === 0
@@ -254,14 +253,14 @@ export function SrriStatus({ navigation, route }) {
               name="chevron-down"
               color={theme.PRIMARY_TEXT_COLOR}
               size={22}
-            // style={{ backgroundColor: theme.PRIMARY_BACKGROUND_COLOR }}
+              // style={{ backgroundColor: theme.PRIMARY_BACKGROUND_COLOR }}
             />
           ) : (
             <Icon
               name="chevron-forward"
               color={theme.PRIMARY_TEXT_COLOR}
               size={22}
-            // style={{ backgroundColor: theme.PRIMARY_BACKGROUND_COLOR }}
+              // style={{ backgroundColor: theme.PRIMARY_BACKGROUND_COLOR }}
             />
           )}
         </View>
@@ -330,7 +329,9 @@ export function SrriStatus({ navigation, route }) {
         {section.index === 0 ? null : (
           <View style={styles.statusView}>
             <View style={styles.explanationTextView}>
-              <Text style={styles.explanationText}>{section.explanation}</Text>
+              <Text style={styles.explanationText}>
+                {t(`Goals.Status.srriEnum.explanation.${section.index}`)}
+              </Text>
             </View>
 
             <FlatList
@@ -339,19 +340,30 @@ export function SrriStatus({ navigation, route }) {
               nestedScrollEnabled={true}
               scrollEnabled={true}
               listKey={(item, index) => `list-item-${index}`}
-              renderItem={({ item, index }) => (
-
-
+              renderItem={({item, index}) => (
                 <View key={index.toString()}>
                   <View style={styles.assetView}>
                     <View style={styles.dropDownPickerView}>
                       <Dropdown
-                        style={[styles.dropdown, isFocus && { borderColor: theme.PRIMARY_BORDER_COLOR, color: 'black' }]}
+                        style={[
+                          styles.dropdown,
+                          isFocus && {
+                            borderColor: theme.PRIMARY_BORDER_COLOR,
+                            color: 'black',
+                          },
+                        ]}
                         placeholderStyle={styles.placeholderStyle}
                         selectedTextStyle={styles.selectedTextStyle}
                         inputSearchStyle={styles.inputSearchStyle}
                         iconStyle={styles.iconStyle}
-                        itemTextStyle={[styles.itemTextStyle, { color: isFocus ? theme.SECONDARY_TEXT_COLOR : 'black' }]}
+                        itemTextStyle={[
+                          styles.itemTextStyle,
+                          {
+                            color: isFocus
+                              ? theme.SECONDARY_TEXT_COLOR
+                              : 'black',
+                          },
+                        ]}
                         // data={data}
                         // search
                         // containerStyle={{backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,}}
@@ -414,7 +426,7 @@ export function SrriStatus({ navigation, route }) {
                               // 2. Make a shallow copy of the item you want to mutate
                               let itemCopy = {
                                 ...sectionsCopy[section.index].content[
-                                item.index
+                                  item.index
                                 ],
                               };
                               // 3. Mutate the item
@@ -438,9 +450,11 @@ export function SrriStatus({ navigation, route }) {
                             maxLength={8}
                             placeholder={'0€'}
                             placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                            value={
-                              getValueTextInputChange(sections[section.index].content[item.index].value.toString())
-                            }
+                            value={getValueTextInputChange(
+                              sections[section.index].content[
+                                item.index
+                              ].value.toString(),
+                            )}
                             // getValueTextInputChange(
                             //   item.value.toString(),
                             // )}
@@ -459,7 +473,7 @@ export function SrriStatus({ navigation, route }) {
                                 // numberAsText
                                 //   .replaceAll(',', '')
                                 //   .replaceAll('.', ''),
-                                numberAsText.split(',').join('')
+                                numberAsText.split(',').join(''),
                               ); // getValueTextInputChange(numberAsText);
                               const itemTitle =
                                 itemCopy.type === ''
@@ -500,30 +514,34 @@ export function SrriStatus({ navigation, route }) {
                               maxLength={8}
                               placeholder={'0€'}
                               placeholderTextColor={theme.TERTIARY_TEXT_COLOR}
-                              value={//getValueTextInputChange(
+                              value={
+                                //getValueTextInputChange(
                                 // sections[section.index].content[
                                 //   item.index
                                 // ].payment//.toString(),
-                                getValueTextInputChange(
-                                  item.payment.toString(),
-                                )
+                                getValueTextInputChange(item.payment.toString())
                               }
                               onChangeText={newPaymentAmount => {
-                                let newPaymentAmountWithoutCommas = newPaymentAmount.split(',').join('');
-                                console.debug('new payment amount', newPaymentAmountWithoutCommas);
+                                let newPaymentAmountWithoutCommas =
+                                  newPaymentAmount.split(',').join('');
+                                console.debug(
+                                  'new payment amount',
+                                  newPaymentAmountWithoutCommas,
+                                );
                                 // 1. Make a shallow copy of the sections
                                 let sectionsCopy = [...sections];
                                 // 2. Make a shallow copy of the item you want to mutate
                                 let itemCopy = {
                                   ...sectionsCopy[section.index].content[
-                                  item.index
+                                    item.index
                                   ],
                                 };
                                 // 3. Mutate the item
                                 itemCopy.payment = Number(
                                   newPaymentAmountWithoutCommas,
                                 );
-                                itemCopy.payment = newPaymentAmountWithoutCommas;
+                                itemCopy.payment =
+                                  newPaymentAmountWithoutCommas;
                                 // 4. Put item back into our array (copy)
                                 sectionsCopy[section.index].content[
                                   item.index
@@ -543,10 +561,10 @@ export function SrriStatus({ navigation, route }) {
                               style={[
                                 styles.calenderInputContainer1,
                                 dateTextColor
-                                  ? { borderColor: themeColor }
-                                  : { borderColor: theme.PRIMARY_BORDER_COLOR },
+                                  ? {borderColor: themeColor}
+                                  : {borderColor: theme.PRIMARY_BORDER_COLOR},
                               ]}>
-                              <View style={{ justifyContent: 'center' }}>
+                              <View style={{justifyContent: 'center'}}>
                                 <Text
                                   style={{
                                     color: dateTextColor
@@ -557,8 +575,8 @@ export function SrriStatus({ navigation, route }) {
                                   }}>
                                   {selectedDate
                                     ? sections[section.index].content[
-                                      item.index
-                                    ].date
+                                        item.index
+                                      ].date
                                     : t('Goals.Status.fixedUntil')}
                                 </Text>
                               </View>
@@ -733,13 +751,13 @@ export function SrriStatus({ navigation, route }) {
     );
   };
 
-  const renderItem = ({ item, index }) => {
+  const renderItem = ({item, index}) => {
     return (
       <View key={index.toString()}>
         <Text style={[styles.textLabel, styles.marginContainer]}>
           {t('Goals.Status.myAssets')}
         </Text>
-        <View style={{ width: '100%', }} testID="@Accordion">
+        <View style={{width: '100%'}} testID="@Accordion">
           <Accordion
             containerStyle={styles.accordion}
             sections={sections}
@@ -761,12 +779,15 @@ export function SrriStatus({ navigation, route }) {
         onPress={() => {
           console.debug('navigating to StatusContinuedAssets --- 1');
           console.debug(sections);
-          console.debug(sections
-              .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
+          console.debug(
+            sections.filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0],
           );
-          console.debug(sections
-              .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0].content
-              .filter(it => it.label === t('Goals.Status.pensionSavings'))
+          console.debug(
+            sections
+              .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
+              .content.filter(
+                it => it.label === t('Goals.Status.pensionSavings'),
+              ),
           );
           navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
             nextScreen: nextScreen,
@@ -785,7 +806,7 @@ export function SrriStatus({ navigation, route }) {
     <View contentContainerStyle={styles.container} testID="@GoalStatusScreen">
       {!isNewDesign ? (
         <View
-          contentContainerStyle={{ flexGrow: 1 }}
+          contentContainerStyle={{flexGrow: 1}}
           keyboardShouldPersistTaps="handled"
           style={styles.mainContainer}>
           <Accordion
@@ -794,7 +815,8 @@ export function SrriStatus({ navigation, route }) {
             activeSections={activeSections}
             renderHeader={renderHeader}
             renderContent={renderContent}
-            onChange={updateSections}></Accordion>
+            onChange={updateSections}
+          />
           <TouchableOpacity
             style={styles.continueButton}
             onPress={() => {
@@ -810,7 +832,7 @@ export function SrriStatus({ navigation, route }) {
           </TouchableOpacity>
         </View>
       ) : (
-        <View style={{ marginVertical: 10 }} testID={'@GoalStatusFlatList'}>
+        <View style={{marginVertical: 10}} testID={'@GoalStatusFlatList'}>
           <FlatList
             style={styles.sectionContent}
             data={[0]}
@@ -826,6 +848,3 @@ export function SrriStatus({ navigation, route }) {
     </View>
   );
 }
-
-
-

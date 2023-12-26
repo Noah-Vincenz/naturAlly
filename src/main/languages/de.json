@@ -190,10 +190,6 @@
       "ViewAdditionalGoal": "Weiteres Ziel anzeigen"
     },
     "Status": {
-      "propertyCapitalExplanation": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
-      "otherCapitalExplanation": "Hier gehört alles hinein, was du vorher anderen Guthaben nicht zuordnen konntest",
-      "propertyFinancingExplanation": "Meist gibt es ein oder mehrere Darlehen, die zur Finanzierung der Immobilie dienten. Durch deine Angaben kannst du hier vielleicht deine Kosten reduzieren.",
-      "otherLiabilitiesExplanation": "Hier gehört alles hinein, was du vorher anderen Verbindlichkeiten nicht zuordnen konntest",
       "monthlyRatePropertyExplanation": "Zahlst Du Miete für Dein Wohnen oder hast Du etwas eigenes? Falls Du Mieter bist, trage bitte hier Deine monatliche Gesamtmiete ein. Falls Du in Deinem Eigentum lebst, trage hier bitte Deine monatliche Belastung für Deine Immobilienfinanzierung ein.",
       "propertySavingsExplanation": "Vielleicht sparst Du schon in einen Bausparvertrag, vielleicht hast Du schon anderweitig einen Vertrag mit regelmässigen Zahlungen geschlossen, um Dein Immobilienziel zu erreichen.",
       "pensionSavingsExplanation": "Eine Lebens- oder Rentenversicherung hast Du bereits? Oder hast Du einen Fondssparplan für Deine Altersversorgung abgeschlossen?",
@@ -229,9 +225,6 @@
       "myAssetsContinued": "Mein Vermögen (Fortsetzung)",
       "addAnotherElement": "Ein weiteres Element hinzufügen",
       "removeElement": "Element entfernen",
-      "srri1_2Explanation": "Deine Konten sind bereits enthalten, weil du unsere Banking App freigegeben hast oder du kannst es selbst eintragen: Girokonten, Sparbücher & Festgelder und auch deine kurzfristigen Verbindlichkeiten wie Überziehungskredite, Kreditkarten oder kurzfristige Hilfen von Freunden.",
-      "srri3Explanation": "Deine Anleihen oder Anleihefonds bzw. Rentenfonds ein oder auch andere Fonds oder Wertpapiere soweit du weißt, dass sie zur Klasse SRI 3 gehören, trägst du bitte hier ein",
-      "srri3_7Explanation": "Hier trage nun alle Anlageformen ein, die deinem individuellen Risikoprofil entsprechen. Du hast noch kein Risikoprofil, hier kommst du zum Profil (Link)",
       "cash": "Bargeld",
       "currentAccount": "Girokonto",
       "fixedTermDeposits": "Festgelder",
@@ -249,19 +242,41 @@
       "otherFunds": "Sonstige Fonds",
       "otherMinSrri4": "Sonstiges (min SRI 4)",
       "srriEnum": {
-        "monthlyNetIncome": "Monatliches Nettoeinkommen",
-        "liquidAssets": "Liquide Anlagen",
         "srri_12": "(SRI 1-2)",
-        "plannableAssets": "Planbare Anlagen",
         "srri_2": "(SRI 3)",
-        "individualAssets": "Individuelle Anlagen",
-        "srri_37": "(SRI 3-7)"
+        "srri_37": "(SRI 3-7)",
+        "title": {
+          "0": "Monatliches Nettoeinkommen",
+          "1": "Liquide Anlagen",
+          "2": "Planbare Anlagen",
+          "3": "Individuelle Anlagen"
+        },
+        "subtitle": {
+          "0": "",
+          "1": "(SRI 1-2)",
+          "2": "(SRI 3)",
+          "3": "(SRI 3-7)"
+        },
+        "explanation": {
+          "0": "",
+          "1": "Deine Konten sind bereits enthalten, weil du unsere Banking App freigegeben hast oder du kannst es selbst eintragen: Girokonten, Sparbücher & Festgelder und auch deine kurzfristigen Verbindlichkeiten wie Überziehungskredite, Kreditkarten oder kurzfristige Hilfen von Freunden.",
+          "2": "Deine Anleihen oder Anleihefonds bzw. Rentenfonds ein oder auch andere Fonds oder Wertpapiere soweit du weißt, dass sie zur Klasse SRI 3 gehören, trägst du bitte hier ein",
+          "3": "Hier trage nun alle Anlageformen ein, die deinem individuellen Risikoprofil entsprechen. Du hast noch kein Risikoprofil, hier kommst du zum Profil (Link)"
+        }
       },
       "otherStatusEnum": {
-        "realEstateAssets": "Immobilien Vermögen",
-        "otherAssets": "Sonstiges Vermögen",
-        "realEstateFinancing": "Immobilien Finanzierung",
-        "otherLiabilities": "Sonstige Verbindlichkeiten",
+        "title": {
+          "0": "Immobilien Vermögen",
+          "1": "Sonstiges Vermögen",
+          "2": "Immobilien Finanzierung",
+          "3": "Sonstige Verbindlichkeiten"
+        },
+        "explanation": {
+          "0": "Du hast schon Immobilienvermögen? Wir gratulieren. Dann trage es hier bitte ein. Einen enorm wichtigen Schritt für Deine Zukunftssicherung bist du gegangen. Mit Deinen Angaben wird es möglich werden deine Gesamtvermögensstrategie zu perfektionieren.",
+          "1": "Hier gehört alles hinein, was du vorher anderen Guthaben nicht zuordnen konntest",
+          "2": "Meist gibt es ein oder mehrere Darlehen, die zur Finanzierung der Immobilie dienten. Durch deine Angaben kannst du hier vielleicht deine Kosten reduzieren.",
+          "3": "Hier gehört alles hinein, was du vorher anderen Verbindlichkeiten nicht zuordnen konntest"
+        },
         "monthlyRateProperty": "Monatliche Rate Immobilie (= \"Warmmiete\")",
         "propertySavings": "Immobilien Sparen (monatlich)",
         "pensionSavings": "Renten Sparen (monatlich)",
@@ -948,7 +963,7 @@
     "venusRisk": "Venus - Risiko",
     "venusSubText": "Für Anleger, die laufende Erträge und Stabilität suchen und weniger auf Wachstum bedacht sind."
   },
-  "back": "Der Rücken",
+  "back": "Zurück",
   "ok": "ok",
   "dummyData": {
     "All":"Alle",
