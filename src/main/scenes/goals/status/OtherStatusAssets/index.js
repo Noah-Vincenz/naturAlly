@@ -229,7 +229,7 @@ export function OtherStatusAssets({navigation, route}) {
                       labelField="label"
                       valueField="value"
                       placeholder={
-                        sections[section.index].content[item.index].label &&
+                          (sections[section.index].content[item.index].label &&
                               sections[section.index].content[item.index].label !== '')
                               ? sections[section.index].content[item.index].label
                               : t('Goals.Status.selectItem')
