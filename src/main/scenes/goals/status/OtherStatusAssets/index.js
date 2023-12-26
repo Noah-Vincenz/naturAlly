@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Text,
   View,
@@ -6,10 +6,10 @@ import {
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
-import { Dimensions } from 'react-native';
-import { formatAmount } from 'src/util/HelperFunctions';
-import { FlatList, TextInput } from 'react-native-gesture-handler';
-import { setAsyncStorage, getAsyncStorage } from 'src/util/StorageHelper';
+import {Dimensions} from 'react-native';
+import {formatAmount} from 'src/util/HelperFunctions';
+import {FlatList, TextInput} from 'react-native-gesture-handler';
+import {setAsyncStorage, getAsyncStorage} from 'src/util/StorageHelper';
 import {
   calculateGoalSuggestions,
   srriEnum,
@@ -18,23 +18,23 @@ import {
 import Accordion from 'react-native-collapsible/Accordion';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DropDownPicker from 'react-native-dropdown-picker';
-import { useSelector } from 'react-redux';
-import { getStyles } from './styles';
-import { useTranslation } from 'react-i18next';
-import { Dropdown } from 'react-native-element-dropdown';
+import {useSelector} from 'react-redux';
+import {getStyles} from './styles';
+import {useTranslation} from 'react-i18next';
+import {Dropdown} from 'react-native-element-dropdown';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText.split(',').join('');
   return formatAmount(numberWithoutCommas);
 };
 
-export function OtherStatusAssets({ navigation, route }) {
+export function OtherStatusAssets({navigation, route}) {
   const [value, setValue] = useState(null);
   const [isFocus, setIsFocus] = useState(false);
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const { nextScreen, netIncome, srriData } = route.params;
+  const {nextScreen, netIncome, srriData} = route.params;
   const [isLoading, setLoading] = useState(true);
   const [activeSections, setActiveSections] = useState([]);
   const [sections, setSections] = useState([
@@ -153,7 +153,9 @@ export function OtherStatusAssets({ navigation, route }) {
     return (
       <View style={styles.sectionHeader}>
         <View>
-          <Text style={styles.sectionHeaderTitleText}>{t(`Goals.Status.otherStatusEnum.title.${section.index}`)}</Text>
+          <Text style={styles.sectionHeaderTitleText}>
+            {t(`Goals.Status.otherStatusEnum.title.${section.index}`)}
+          </Text>
           <Text style={styles.sectionHeaderAmountText}>
             {getValueTextInputChange(section.overallValue.toString())} €
           </Text>
@@ -182,52 +184,64 @@ export function OtherStatusAssets({ navigation, route }) {
       <View>
         <View style={styles.statusView}>
           <View style={styles.explanationTextView}>
-            <Text style={styles.explanationText}>{t(`Goals.Status.otherStatusEnum.explanation.${section.index}`)}</Text>
+            <Text style={styles.explanationText}>
+              {t(`Goals.Status.otherStatusEnum.explanation.${section.index}`)}
+            </Text>
           </View>
           <FlatList
             style={styles.sectionContent}
             data={section.content}
             scrollEnabled={false}
             listKey={(item, index) => `list-item-${index}`}
-            renderItem={({ item, index }) => (
+            renderItem={({item, index}) => (
               <View>
                 <View style={styles.assetView}>
                   <View style={styles.dropDownPickerView}>
-
                     <Dropdown
-                        style={[styles.dropdown, isFocus && { borderColor: theme.PRIMARY_BORDER_COLOR, color: 'black' }]}
-                        placeholderStyle={styles.placeholderStyle}
-                        selectedTextStyle={styles.selectedTextStyle}
-                        inputSearchStyle={styles.inputSearchStyle}
-                        iconStyle={styles.iconStyle}
-                        itemTextStyle={[styles.itemTextStyle, { color: isFocus ? theme.SECONDARY_TEXT_COLOR : 'black' }]}
-                        // data={data}
-                        // search
-                        // containerStyle={{backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,}}
-                        containerStyle={styles.dropDownContainerStyle}
-                        open={sections[section.index].content[item.index].open}
+                      style={[
+                        styles.dropdown,
+                        isFocus && {
+                          borderColor: theme.PRIMARY_BORDER_COLOR,
+                          color: 'black',
+                        },
+                      ]}
+                      placeholderStyle={styles.placeholderStyle}
+                      selectedTextStyle={styles.selectedTextStyle}
+                      inputSearchStyle={styles.inputSearchStyle}
+                      iconStyle={styles.iconStyle}
+                      itemTextStyle={[
+                        styles.itemTextStyle,
+                        {color: isFocus ? theme.SECONDARY_TEXT_COLOR : 'black'},
+                      ]}
+                      // data={data}
+                      // search
+                      // containerStyle={{backgroundColor:theme.TERTIARY_BACKGROUND_COLOR,}}
+                      containerStyle={styles.dropDownContainerStyle}
+                      open={sections[section.index].content[item.index].open}
                       value={
-                        sections[section.index].content[item.index].type.label
-                          ? sections[section.index].content[item.index].type
-                            .label
-                          : dropDownItems[section.index][0].label
+                          (sections[section.index].content[item.index].label &&
+                              sections[section.index].content[item.index].label !== '')
+                              ? sections[section.index].content[item.index].label
+                              : dropDownItems[section.index][0].label
                       }
-                        data={dropDownItems[section.index]}
-                        maxHeight={300}
-                        labelField="label"
-                        valueField="value"
-                        placeholder={!isFocus ? 'Select item' : '...'}
-                        onFocus={() => setIsFocus(true)}
-                        onBlur={() => setIsFocus(false)}
-                        onChange={item => {
-                          setValue(item.value);
-                          setIsFocus(false);
-                        }}
-                        theme={'DARK'}
-
-
-
-                      />
+                      data={dropDownItems[section.index]}
+                      maxHeight={300}
+                      labelField="label"
+                      valueField="value"
+                      placeholder={
+                        sections[section.index].content[item.index].label &&
+                              sections[section.index].content[item.index].label !== '')
+                              ? sections[section.index].content[item.index].label
+                              : t('Goals.Status.selectItem')
+                      }
+                      onFocus={() => setIsFocus(true)}
+                      onBlur={() => setIsFocus(false)}
+                      onChange={item => {
+                        setValue(item.value);
+                        setIsFocus(false);
+                      }}
+                      theme={'DARK'}
+                    />
                   </View>
                   <View style={styles.assetBodyView}>
                     <View style={styles.assetContentView}>
@@ -248,7 +262,7 @@ export function OtherStatusAssets({ navigation, route }) {
                             // 2. Make a shallow copy of the item you want to mutate
                             let itemCopy = {
                               ...sectionsCopy[section.index].content[
-                              item.index
+                                item.index
                               ],
                             };
                             // 3. Mutate the item
@@ -279,25 +293,30 @@ export function OtherStatusAssets({ navigation, route }) {
                             // 2. Make a shallow copy of the item you want to mutate
                             let itemCopy = {
                               ...sectionsCopy[section.index].content[
-                              item.index
+                                item.index
                               ],
                             };
                             // 3. Mutate the item
                             itemCopy.value = Number(
-                              numberAsText.split(',').join('')
+                              numberAsText.split(',').join(''),
                             );
+                            // if item has only just been created and type has not been changed via dropdown, we will use the default drop down title (first one in list)
                             const itemTitle =
+                              itemCopy.label === '' &&
+                              itemCopy.name === '' &&
                               itemCopy.type === ''
-                                ? dropDownItems[itemCopy.index + 1][0].value
-                                : itemCopy.type.label;
+                                ? dropDownItems[section.index][0].value
+                                : itemCopy.label;
                             if (
-                              (itemTitle === 'Kreditkarte' ||
-                                itemTitle === 'Überziehung' ||
-                                itemTitle === 'Privatdarlehen') &&
+                              (itemTitle === t('Goals.Status.creditCard') ||
+                                itemTitle === t('Goals.Status.overdraft') ||
+                                itemTitle ===
+                                  t('Goals.Status.personalLoans')) &&
                               itemCopy.value > 0
                             ) {
                               itemCopy.value = -itemCopy.value;
                             }
+                            // itemCopy.label = itemTitle;
                             // 4. Put item back into our array (copy)
                             sectionsCopy[section.index].content[item.index] =
                               itemCopy;
@@ -391,7 +410,7 @@ export function OtherStatusAssets({ navigation, route }) {
     );
   };
 
-  const renderItem = ({ item, index }) => {
+  const renderItem = ({item, index}) => {
     return (
       <View key={index.toString()} testID="@Accordion">
         <Accordion
@@ -416,7 +435,7 @@ export function OtherStatusAssets({ navigation, route }) {
           <Text
             style={[
               styles.continueButtonText,
-              { color: theme.PRIMARY_TEXT_COLOR },
+              {color: theme.PRIMARY_TEXT_COLOR},
             ]}>
             {t('back')}
           </Text>
@@ -439,20 +458,24 @@ export function OtherStatusAssets({ navigation, route }) {
                   _ => {
                     return calculateGoalSuggestions(t).then(_ => {
                       console.debug(srriData);
-                      console.debug(srriData
-                          .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
+                      console.debug(
+                        srriData.filter(
+                          it => it.type === srriEnum.ASSETS_SRRI_3,
+                        )[0],
                       );
-                      console.debug(srriData
-                          .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0].content
-                          .filter(it => it.label === t('Goals.Status.pensionSavings'))
+                      console.debug(
+                        srriData
+                          .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
+                          .content.filter(
+                            it => it.label === t('Goals.Status.pensionSavings'),
+                          ),
                       );
                       // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
                       var pensionSavingsSum = 0;
                       srriData
                         .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
                         .content.filter(
-                          it =>
-                            it.label === t('Goals.Status.pensionSavings'),
+                          it => it.label === t('Goals.Status.pensionSavings'),
                         )
                         .forEach(
                           it =>
@@ -463,18 +486,21 @@ export function OtherStatusAssets({ navigation, route }) {
                       srriData
                         .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
                         .content.filter(
-                          it =>
-                            it.label === t('Goals.Status.propertySavings'),
+                          it => it.label === t('Goals.Status.propertySavings'),
                         )
                         .forEach(
                           it =>
                             (propertySavingsSum =
                               propertySavingsSum + it.value),
                         );
-                      console.debug('checking if pensionSavingsSum or propertySavingsSum are non-zero', pensionSavingsSum, propertySavingsSum);
+                      console.debug(
+                        'checking if pensionSavingsSum or propertySavingsSum are non-zero',
+                        pensionSavingsSum,
+                        propertySavingsSum,
+                      );
                       if (pensionSavingsSum !== 0 || propertySavingsSum !== 0) {
-                        console.debug("pensionSavingsSum", pensionSavingsSum);
-                        console.debug("propertySavingsSum", propertySavingsSum);
+                        console.debug('pensionSavingsSum', pensionSavingsSum);
+                        console.debug('propertySavingsSum', propertySavingsSum);
                         if (
                           pensionSavingsSum !== 0 &&
                           propertySavingsSum !== 0
@@ -525,7 +551,7 @@ export function OtherStatusAssets({ navigation, route }) {
     <View style={styles.containerField} testID="@StatusContinueScreen">
       <View
         testID="@ListId"
-        contentContainerStyle={{ flexGrow: 1 }}
+        contentContainerStyle={{flexGrow: 1}}
         keyboardShouldPersistTaps="handled"
         style={styles.mainContainer}>
         <FlatList

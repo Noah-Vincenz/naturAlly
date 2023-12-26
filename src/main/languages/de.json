@@ -190,6 +190,7 @@
       "ViewAdditionalGoal": "Weiteres Ziel anzeigen"
     },
     "Status": {
+      "selectItem": "Punkt wählen",
       "monthlyRatePropertyExplanation": "Zahlst Du Miete für Dein Wohnen oder hast Du etwas eigenes? Falls Du Mieter bist, trage bitte hier Deine monatliche Gesamtmiete ein. Falls Du in Deinem Eigentum lebst, trage hier bitte Deine monatliche Belastung für Deine Immobilienfinanzierung ein.",
       "propertySavingsExplanation": "Vielleicht sparst Du schon in einen Bausparvertrag, vielleicht hast Du schon anderweitig einen Vertrag mit regelmässigen Zahlungen geschlossen, um Dein Immobilienziel zu erreichen.",
       "pensionSavingsExplanation": "Eine Lebens- oder Rentenversicherung hast Du bereits? Oder hast Du einen Fondssparplan für Deine Altersversorgung abgeschlossen?",

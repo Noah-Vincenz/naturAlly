@@ -370,7 +370,8 @@ export function SrriStatus({navigation, route}) {
                         containerStyle={styles.dropDownContainerStyle}
                         open={sections[section.index].content[item.index].open}
                         value={
-                          sections[section.index].content[item.index].label
+                          (sections[section.index].content[item.index].label &&
+                          sections[section.index].content[item.index].label !== '')
                             ? sections[section.index].content[item.index].label
                             : dropDownItems[section.index - 1][0].label
                         }
@@ -378,7 +379,13 @@ export function SrriStatus({navigation, route}) {
                         maxHeight={300}
                         labelField="label"
                         valueField="value"
-                        placeholder={!isFocus ? 'Select item' : '...'}
+                        placeholder={
+                          (sections[section.index].content[item.index].label &&
+                          sections[section.index].content[item.index].label !== '')
+                            ? sections[section.index].content[item.index].label
+                            : t('Goals.Status.selectItem')
+                        }
+                        // placeholder={!isFocus ? t('Goals.Status.selectItem') : '...'}
                         onFocus={() => setIsFocus(true)}
                         onBlur={() => setIsFocus(false)}
                         onChange={dropDownItem => {
@@ -475,18 +482,22 @@ export function SrriStatus({navigation, route}) {
                                 //   .replaceAll('.', ''),
                                 numberAsText.split(',').join(''),
                               ); // getValueTextInputChange(numberAsText);
+                              // if item has only just been created and type has not been changed via dropdown, we will use the default drop down title (first one in list)
                               const itemTitle =
+                                itemCopy.label === '' &&
+                                itemCopy.name === '' &&
                                 itemCopy.type === ''
-                                  ? dropDownItems[itemCopy.index + 1][0].value
-                                  : itemCopy.type;
+                                  ? dropDownItems[section.index - 1][0].value
+                                  : itemCopy.label;
                               if (
-                                (itemTitle === 'Kreditkarte' ||
-                                  itemTitle === 'Überziehung' ||
-                                  itemTitle === 'Privatdarlehen') &&
+                                (itemTitle === t('Goals.Status.creditCard') ||
+                                  itemTitle === t('Goals.Status.overdraft') ||
+                                  itemTitle === t('Goals.Status.personalLoans')) &&
                                 itemCopy.value > 0
                               ) {
                                 itemCopy.value = -itemCopy.value;
                               }
+                              // itemCopy.label = itemTitle;
                               // 4. Put item back into our array (copy)
                               sectionsCopy[section.index].content[item.index] =
                                 itemCopy;

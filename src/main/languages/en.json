@@ -191,6 +191,7 @@
       "ViewAdditionalGoal": "View Additional Goal"
     },
     "Status": {
+      "selectItem": "Select item",
       "monthlyRatePropertyExplanation": "Do you pay rent for your housing or do you own your own property? If you are a tenant, please enter your total monthly rent here. If you live in your own property, please enter your monthly contribution for your property financing here.",
       "propertySavingsExplanation": "Perhaps you are already saving into a building savings contract, perhaps you have already concluded another contract with regular payments in order to achieve your property goal.",
       "pensionSavingsExplanation": "Do you already have a life or pension insurance policy? Or have you taken out a fund savings plan for your old-age provision?",
