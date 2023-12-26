@@ -730,72 +730,74 @@
         "q": "I have already used the following investment services: ",
         "c8": "Advisory-free securities purchases and/or sales ",
         "c9": "Investment advice ",
-        "c10": "Asset management"
+        "c10": "Asset management",
+        "c11": "All of the above",
+        "c12": "None of the above"
       },
       "Question41": {
         "q": "Fund of funds",
-        "d11": "Never",
-        "d12": "Rarely",
-        "d13": "Occasional",
-        "d14": "Regular"
+        "d13": "Never",
+        "d14": "Rarely",
+        "d15": "Occasional",
+        "d16": "Regular"
       },
       "Question42": {
         "q": "Pension funds",
-        "e15": "Never",
-        "e16": "Rarely",
-        "e17": "Occasional",
-        "e18": "Regular"
+        "e17": "Never",
+        "e18": "Rarely",
+        "e19": "Occasional",
+        "e20": "Regular"
       },
       "Question43": {
         "q": "Equity funds",
-        "f19": "Never",
-        "f20": "Rarely",
-        "f21": "Occasional",
-        "f22": "Regular"
+        "f21": "Never",
+        "f22": "Rarely",
+        "f23": "Occasional",
+        "f24": "Regular"
       },
       "Question44": {
         "q": "Certificates",
-        "g23": "Never",
-        "g24": "Rarely",
-        "g25": "Occasional",
-        "g26": "Regular"
+        "g25": "Never",
+        "g26": "Rarely",
+        "g27": "Occasional",
+        "g28": "Regular"
       },
       "Question45": {
         "q": "ETFs",
-        "h27": "Never",
-        "h28": "Rarely",
-        "h29": "Occasional",
-        "h30": "Regular"
+        "h29": "Never",
+        "h30": "Rarely",
+        "h31": "Occasional",
+        "h32": "Regular"
       },
       "Question51": {
         "q": "Fund of funds",
-        "i31": "Yes",
-        "i32": "No",
-        "i33": "Few"
+        "i33": "Yes",
+        "i34": "No",
+        "i35": "Few"
       },
       "Question52": {
         "q": "Pension funds",
-        "j34": "Yes",
-        "j35": "No",
-        "j36": "Few"
+        "j36": "Yes",
+        "j37": "No",
+        "j38": "Few"
       },
       "Question53": {
         "q": "Equity funds",
-        "k37": "Yes",
-        "k38": "No",
-        "k39": "Few"
+        "k39": "Yes",
+        "k40": "No",
+        "k41": "Few"
       },
       "Question54": {
         "q": "Certificates",
-        "l40": "Yes",
-        "l41": "No",
-        "l42": "Few"
+        "l42": "Yes",
+        "l43": "No",
+        "l44": "Few"
       },
       "Question55": {
         "q": "ETFs",
-        "m43": "Yes",
-        "m44": "No",
-        "m45": "Few"
+        "m45": "Yes",
+        "m46": "No",
+        "m47": "Few"
       }
     },
     "eSGprofile": "ESG Profile:",

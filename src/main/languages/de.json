@@ -736,72 +736,74 @@
         "q": "Ich habe bereits die folgenden Wertpapierdienstleistungen in Anspruch genommen: ",
         "c8": "Beratungsfreie Wertpapierkäufe und/oder -verkäufe",
         "c9": "Anlageberatung",
-        "c10": "Vermögensverwaltung"
+        "c10": "Vermögensverwaltung",
+        "c11": "Alle der oben genannten",
+        "c12": "Keine der oben genannten"
       },
       "Question41": {
         "q": "Dachfonds",
-        "d11": "Nie",
-        "d12": "Selten",
-        "d13": "Gelegentlich",
-        "d14": "Regelmäßig"
+        "d13": "Nie",
+        "d14": "Selten",
+        "d15": "Gelegentlich",
+        "d16": "Regelmäßig"
       },
       "Question42": {
         "q": "Anleihenfonds",
-        "e15": "Nie",
-        "e16": "Selten",
-        "e17": "Gelegentlich",
-        "e18": "Regelmäßig"
+        "e17": "Nie",
+        "e18": "Selten",
+        "e19": "Gelegentlich",
+        "e20": "Regelmäßig"
       },
       "Question43": {
         "q": "Aktienfonds",
-        "f19": "Nie",
-        "f20": "Selten",
-        "f21": "Gelegentlich",
-        "f22": "Regelmäßig"
+        "f21": "Nie",
+        "f22": "Selten",
+        "f23": "Gelegentlich",
+        "f24": "Regelmäßig"
       },
       "Question44": {
         "q": "Zertifikate",
-        "g23": "Nie",
-        "g24": "Selten",
-        "g25": "Gelegentlich",
-        "g26": "Regelmäßig"
+        "g25": "Nie",
+        "g26": "Selten",
+        "g27": "Gelegentlich",
+        "g28": "Regelmäßig"
       },
       "Question45": {
         "q": "ETFs",
-        "h27": "Nie",
-        "h28": "Selten",
-        "h29": "Gelegentlich",
-        "h30": "Regelmäßig"
+        "h29": "Nie",
+        "h30": "Selten",
+        "h31": "Gelegentlich",
+        "h32": "Regelmäßig"
       },
       "Question51": {
         "q": "Dachfonds",
-        "i31": "Ja",
-        "i32": "Nein",
-        "i33": "Wenig"
+        "i33": "Ja",
+        "i34": "Nein",
+        "i35": "Wenig"
       },
       "Question52": {
         "q": "Anleihenfonds",
-        "j34": "Ja",
-        "j35": "Nein",
-        "j36": "Wenig"
+        "j36": "Ja",
+        "j37": "Nein",
+        "j38": "Wenig"
       },
       "Question53": {
         "q": "Aktienfonds",
-        "k37": "Ja",
-        "k38": "Nein",
-        "k39": "Wenig"
+        "k39": "Ja",
+        "k40": "Nein",
+        "k41": "Wenig"
       },
       "Question54": {
         "q": "Zertifikate",
-        "l40": "Ja",
-        "l41": "Nein",
-        "l42": "Wenig"
+        "l42": "Ja",
+        "l43": "Nein",
+        "l44": "Wenig"
       },
       "Question55": {
         "q": "ETFs",
-        "m43": "Ja",
-        "m44": "Nein",
-        "m45": "Wenig"
+        "m45": "Ja",
+        "m46": "Nein",
+        "m47": "Wenig"
       }
     },
     "eSGprofile": "ESG Profil:",
