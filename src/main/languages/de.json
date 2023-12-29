@@ -856,7 +856,7 @@
   },
   "Register": {
     "FirstnamePlaceholder": "Vorname",
-    "LastnamePlaceholder": "Familienname, Nachname",
+    "LastnamePlaceholder": "Familienname/Nachname",
     "EmailPlaceholder":"E-Mail-Addresse",
     "PhonePlaceholder": "Telefonnummer",
     "CreatePasswordPlaceholder": "Passwort erstellen",

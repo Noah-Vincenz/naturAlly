@@ -164,7 +164,7 @@ export default App = ({navigation}) => {
               }
             })
             .catch(error => {
-              console.log('error______', error);
+              console.log('error during biometry check______', error);
               setModalVisible(true);
             });
 
