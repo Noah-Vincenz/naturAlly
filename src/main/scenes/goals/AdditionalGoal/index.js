@@ -30,6 +30,7 @@ import Button from '../../components/Button';
 import {formatAmount} from 'src/util/HelperFunctions';
 import {calculateGoalSuggestions} from '../util/GoalsCalculationUtil';
 import {getRandomNumber} from '../../../util/RandomGenerator';
+import {FONT_SIZE_SMALL_15} from '../../../resources/styles/typography';
 
 const getValueTextInputChange = numberAsText => {
   let numberWithoutCommas = numberAsText.split(',').join('');
@@ -241,7 +242,8 @@ export const AdditionalGoal = ({navigation, route}) => {
                       ? theme.RED_MARS
                       : theme.PRIMARY_BORDER_COLOR,
                   fontFamily: FONT_FAMILY_NETTO_PRO,
-                  fontSize: FONT_SIZE_EXTRA_SMALL,
+                  fontSize: FONT_SIZE_SMALL_15,
+                  marginLeft: wp('1%'),
                 }}>
                 {selectedDate
                   ? selectedDate
@@ -338,9 +340,24 @@ export const AdditionalGoal = ({navigation, route}) => {
             // value={
             //   goalAmount ? goalAmount.toString() : ''
             // }
-            onChangeText={val =>
-              setGoalAmount(getValueTextInputChange(val.toString()))
-            }
+            onChangeText={val => {
+              const newGoalAmount = getValueTextInputChange(val.toString());
+              setGoalAmount(newGoalAmount);
+              if (newGoalAmount === '') {
+                setMonthlySavingsRate('');
+              } else if (
+                newGoalAmount !== null &&
+                newGoalAmount !== '' &&
+                selectedDate !== null &&
+                selectedDate !== ''
+              ) {
+                const monthsUntilGoal = calculateMonthsUntilGoal(selectedDate);
+                const monthlySavingsRt =
+                  parseInt(newGoalAmount.replace(/,/g, ''), 10) /
+                  monthsUntilGoal;
+                setMonthlySavingsRate(Number(monthlySavingsRt).toFixed(2));
+              }
+            }}
             onFocusdata={val => console.log(val)}
             autoCapitalize="none"
             keyboardType={'numeric'}
@@ -348,21 +365,18 @@ export const AdditionalGoal = ({navigation, route}) => {
         </View>
         <View style={styles.inputContainer}>
           <Inputfield
+            disabled={true}
             style={styles.inputStyle}
             themeColor={theme.RED_MARS}
             borderColorProp={theme.RED_MARS}
             labelText={t('Goals.AdditionalGoal.monthlySavingsRatePlaceholder')}
             value={
-              monthlySavingsRate
-                ? getValueTextInputChange(monthlySavingsRate.toString())
+              monthlySavingsRate !== null && monthlySavingsRate !== ''
+                ? getValueTextInputChange(
+                    Number(monthlySavingsRate).toFixed(2).toString(),
+                  )
                 : ''
             }
-            // value={
-            //   monthlySavingsRate
-            //     ? monthlySavingsRate.toString()
-            //     : ''
-            // }
-            onChangeText={val => setMonthlySavingsRate(val.toString())}
             onFocusdata={val => console.log(val)}
             autoCapitalize="none"
             keyboardType={'numeric'}
@@ -372,7 +386,7 @@ export const AdditionalGoal = ({navigation, route}) => {
           <Text style={styles.inputParagraphText}>
             {t('Goals.AdditionalGoal.monthlySavingsRateExplanation')}
             {`${formatAmount(
-              ((monthlySavingsRate.replace(/,/g, '') * 12) / 365).toFixed(2),
+              ((monthlySavingsRate.toString().replace(/,/g, '') * 12) / 365).toFixed(2),
             )}`}
             €
           </Text>
@@ -395,4 +409,17 @@ export const AdditionalGoal = ({navigation, route}) => {
       </ScrollView>
     </SafeAreaView>
   );
+};
+
+const calculateMonthsUntilGoal = goalDate => {
+  const [day, month, year] = goalDate.split('/');
+  const goalDateAsDateObject = new Date(
+    Date.UTC(parseInt(year, 10), parseInt(month, 10) - 1, parseInt(day, 10)),
+  );
+  var today = new Date();
+  var months;
+  months = (goalDateAsDateObject.getFullYear() - today.getFullYear()) * 12;
+  months -= today.getMonth();
+  months += goalDateAsDateObject.getMonth();
+  return months <= 0 ? 0 : months;
 };

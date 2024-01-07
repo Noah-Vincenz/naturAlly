@@ -6,17 +6,16 @@ import {
   TextInput,
   Platform,
   TouchableOpacity,
-  StyleSheet,
 } from 'react-native';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-import {FONT_SIZE_EXTRA_SMALL} from 'resources/styles/typography.js';
 import {FONT_FAMILY_NETTO_PRO} from 'resources/styles/fontfamily.js';
 
 import {useSelector, useDispatch} from 'react-redux';
 import {styles} from './style';
+import {FONT_SIZE_SMALL_15} from '../../../resources/styles/typography';
 
 const Inputfield = ({
   style,
@@ -76,7 +75,7 @@ const Inputfield = ({
         : wp('0.75%'),
     top: value || focusInput ? 0 : 25,
     height: hp('3%'),
-    fontSize: FONT_SIZE_EXTRA_SMALL,
+    fontSize: FONT_SIZE_SMALL_15,
     color: theme.TERTIARY_TEXT_COLOR,
     fontFamily: FONT_FAMILY_NETTO_PRO,
   };
@@ -88,7 +87,7 @@ const Inputfield = ({
         : wp('1%'),
     top: value || focusInput ? 10 : 28,
     height: hp('3%'),
-    fontSize: FONT_SIZE_EXTRA_SMALL,
+    fontSize: FONT_SIZE_SMALL_15,
     color: theme.TERTIARY_TEXT_COLOR,
     fontFamily: FONT_FAMILY_NETTO_PRO,
   };
@@ -121,7 +120,6 @@ const Inputfield = ({
         value={value}
         onFocus={handleFocus}
         onBlur={handleBlur}
-        value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
         secureTextEntry={secureTextEntry}
@@ -134,7 +132,7 @@ const Inputfield = ({
             source={activeIcon}
             style={[
               styles.icon,
-              imageStyle == undefined ? styles.iconDistance : imageStyle,
+              imageStyle === undefined ? styles.iconDistance : imageStyle,
             ]}
           />
         </TouchableOpacity>
@@ -144,7 +142,7 @@ const Inputfield = ({
             source={inActiveIcon}
             style={[
               styles.icon,
-              imageStyle == undefined ? styles.iconDistance : imageStyle,
+              imageStyle === undefined ? styles.iconDistance : imageStyle,
             ]}
           />
         </TouchableOpacity>

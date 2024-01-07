@@ -52,7 +52,7 @@ const resetForDemo = () => {
 };
 
 const getValueTextInputChange = numberAsText => {
-  let numberWithoutCommas = numberAsText.split(',').join('');
+  let numberWithoutCommas = numberAsText.toString().split(',').join('');
   return formatAmount(numberWithoutCommas);
 };
 
@@ -380,7 +380,7 @@ export function Goals({navigation}) {
                     textAlign: 'right',
                   },
                 ]}>
-                {`${formatAmount(item.monthlyContribution)}€`}
+                {`${formatAmount(item.monthlyContribution.toFixed(0))}€`}
               </Text>
             </View>
           </View>
@@ -615,7 +615,7 @@ onContentSizeChange={() =>
                             textAlign: 'right',
                           },
                         ]}>
-                        {`${formatAmount(item.monthlyContribution)}€`}
+                        {`${formatAmount(item.monthlyContribution.toFixed(0))}€`}
                       </Text>
                     </View>
                   </View>
@@ -647,7 +647,7 @@ onContentSizeChange={() =>
 
   const renderOtherGoalsItem = ({item, index}) => {
     const isEnd = index === state.additionalGoals.length - 1;
-    if (item && item.type == 'add') {
+    if (item && item.type === 'add') {
       return (
         <View
           style={[
@@ -673,7 +673,7 @@ onContentSizeChange={() =>
         </View>
       );
     } else {
-      if (item.loginEmail == userData.email) {
+      if (item.loginEmail === userData.email) {
         return (
           <TouchableOpacity
             onPress={() => {
@@ -741,7 +741,7 @@ onContentSizeChange={() =>
                         textAlign: 'right',
                       },
                     ]}>
-                    {getValueTextInputChange(item.goalMonthlySavingsRate) + '€'}
+                    {getValueTextInputChange(Number(item.goalMonthlySavingsRate).toFixed(0)) + '€'}
                   </Text>
                 </View>
               </View>
