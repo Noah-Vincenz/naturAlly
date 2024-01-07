@@ -105,12 +105,6 @@ export const AdditionalGoal = ({navigation, route}) => {
         text1: 'Goal name cannot be empty',
       });
       return false;
-    } else if (description === '') {
-      Toast.show({
-        type: 'customToast',
-        text1: 'Description cannot be empty',
-      });
-      return false;
     } else if (goalAmount === '') {
       Toast.show({
         type: 'customToast',
