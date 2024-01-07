@@ -466,18 +466,13 @@ export function Goals({navigation}) {
               </Text>
             </View>
             <View style={styles.underLine}>
-              {/* <Text style={styles.adinumber}  testID="@InputAmount">
-                {`${formatAmount(15000)}\u20AC`}
-              </Text> */}
-              <TextInput
-                testID="@InputAmount"
-                style={styles.adinumber}
-                value={`${formatAmount(
+              <Text style={styles.adinumber}>
+                {`${formatAmount(
                   srriRecommendations != null
                     ? srriRecommendations.ASSETS_SRRI_3
                     : 0,
                 )}\u20AC`}
-              />
+              </Text>
             </View>
           </View>
         </View>

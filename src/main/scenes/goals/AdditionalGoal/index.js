@@ -274,7 +274,7 @@ export const AdditionalGoal = ({navigation, route}) => {
               onDateChange={onDateChange}
               selectedDayColor={theme.RED_MARS}
               selectedDayTextColor={
-                themeColor == theme.RED_MARS
+                themeColor === theme.RED_MARS
                   ? theme.TEXT_COLOR_FOR_YELLOW_BUTTON
                   : theme.WHITE_DARK
               }
