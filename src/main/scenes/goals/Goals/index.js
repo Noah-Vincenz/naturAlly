@@ -164,7 +164,7 @@ export function Goals({navigation}) {
     {
       name: t('Goals.Screens.Pension'),
       goalAmount: pensionRecommendations
-        ? pensionRecommendations.GOAL_AMOUNT
+        ? pensionRecommendations.CAPITAL_REQUIRED
         : 0,
       balance: 0, // TODO: figure out where to retrieve balance from
       monthlyContribution: pensionRecommendations
@@ -178,10 +178,13 @@ export function Goals({navigation}) {
       name: t('Goals.GoalScreen.optimum'),
       value:
         (safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0) +
-        (pensionRecommendations ? pensionRecommendations.GOAL_AMOUNT : 0) +
+        (pensionRecommendations ? pensionRecommendations.CAPITAL_REQUIRED : 0) +
         (propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0) +
         (additionalGoals && additionalGoals.length > 0
-          ? additionalGoals.map(amount).reduce(sum)
+          ? additionalGoals
+              .filter(goal => goal.loginEmail === userData.email)
+              .map(amount)
+              .reduce(sum)
           : 0),
       isSelected: false,
     },
@@ -197,41 +200,35 @@ export function Goals({navigation}) {
     },
     {
       name: t('Goals.Screens.Pension'),
-      value: pensionRecommendations ? pensionRecommendations.GOAL_AMOUNT : 0,
+      value: pensionRecommendations ? pensionRecommendations.CAPITAL_REQUIRED : 0,
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Property')}`,
-      value: safeRecommendations
-        ? safeRecommendations.GOAL_AMOUNT
-        : 0 + propertyRecommendations
-        ? propertyRecommendations.GOAL_AMOUNT
-        : 0,
+      value:
+        (safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0) +
+        (propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0),
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Property')} & ${t('Goals.Screens.Pension')}`,
-      value: pensionRecommendations
-        ? pensionRecommendations.GOAL_AMOUNT
-        : 0 + propertyRecommendations
-        ? propertyRecommendations.GOAL_AMOUNT
-        : 0,
+      value:
+        (pensionRecommendations ? pensionRecommendations.CAPITAL_REQUIRED : 0) +
+        (propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0),
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Pension')}`,
-      value: safeRecommendations
-        ? safeRecommendations.GOAL_AMOUNT
-        : 0 + pensionRecommendations
-        ? pensionRecommendations.GOAL_AMOUNT
-        : 0,
+      value:
+        (safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0) +
+        (pensionRecommendations ? pensionRecommendations.CAPITAL_REQUIRED : 0),
       isSelected: false,
     },
     {
       name: t('Goals.GoalScreen.otherGoals'),
       value:
         additionalGoals && additionalGoals.length > 0
-          ? additionalGoals.map(amount).reduce(sum)
+          ? additionalGoals.filter(goal => goal.loginEmail === userData.email).map(amount).reduce(sum)
           : 0,
       isSelected: false,
     },
@@ -273,12 +270,16 @@ export function Goals({navigation}) {
         setSrriRecommendations(srriRecommendationsFromStorage);
         getAsyncStorage('additionalGoals').then(additionalGoalsFromStorage => {
           getAsyncStorage('User_data').then(userData => {
+            // TODO: issue is that we receive goals even from other user (see loginEmail), so sum is using all, but view is only using the ones with correct loginEmail
+            console.debug('User_data', userData);
+            console.debug('additionalGoals---', additionalGoalsFromStorage);
             setUserData(userData);
             let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
             let tempData = []; // Make a new array
             if (additionalGoalsParsed != null) {
               tempData = [...additionalGoalsParsed];
             } // Copy elements if array is not null
+            console.debug('new additionalGoals---', tempData);
             setAdditionalGoals(tempData);
             const safe = getAllSafeRecommendationData();
             if (safe && safe.length > 0) {
@@ -672,7 +673,7 @@ onContentSizeChange={() =>
           </TouchableOpacity>
         </View>
       );
-    } else {
+    } else { // only adds current user's data // TODO: filter additionalGoals
       if (item.loginEmail === userData.email) {
         return (
           <TouchableOpacity
