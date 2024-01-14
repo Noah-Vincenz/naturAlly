@@ -509,6 +509,7 @@ export function OtherStatusAssets({navigation, route}) {
                             t('Goals.Screens.ExistingPropertyContracts'),
                             {
                               showExistingPensionContractsScreen: true,
+                              sum: propertySavingsSum,
                               nextScreen: nextScreen,
                             },
                           );
@@ -517,6 +518,7 @@ export function OtherStatusAssets({navigation, route}) {
                             t('Goals.Screens.ExistingPropertyContracts'),
                             {
                               showExistingPensionContractsScreen: false,
+                              sum: propertySavingsSum,
                               nextScreen: nextScreen,
                             },
                           );
@@ -526,6 +528,7 @@ export function OtherStatusAssets({navigation, route}) {
                             t('Goals.Screens.ExistingPensionContracts'),
                             {
                               nextScreen: nextScreen,
+                              sum: pensionSavingsSum,
                               propertyAssetsAreBeingMoved: true, // no existing property contracts
                             },
                           );

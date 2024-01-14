@@ -19,7 +19,6 @@ export const getStyles = theme =>
     percentageText: {
       position: 'absolute',
       top: '31%',
-      left: '42%',
       color: theme.PRIMARY_TEXT_COLOR,
       fontSize: FONT_SIZE_MEDIUM_18,
       fontFamily: FONT_FAMILY_NETTO_PRO,
@@ -52,6 +51,5 @@ export const getStyles = theme =>
       fontSize: FONT_SIZE_EXTRA_SMALL,
       position: 'absolute',
       top: '34%',
-      left: '38%',
     },
   });

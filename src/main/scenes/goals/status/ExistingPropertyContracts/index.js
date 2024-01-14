@@ -4,13 +4,17 @@ import {useSelector} from 'react-redux';
 import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {RadioButtonWithTextNew} from '../../../../model/RadioButtons';
-import {reCalculateGoalSuggestions} from '../../util/GoalsCalculationUtil';
+import {goalEnum, reCalculateGoalSuggestions} from '../../util/GoalsCalculationUtil';
+import {
+  getAllPropertyRecommendationData,
+  updatePropertyRecommendationData,
+} from '../../../../database/DatabaseConfig';
 
 export function ExistingPropertyContracts({navigation, route}) {
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {nextScreen, showExistingPensionContractsScreen} = route.params;
+  const {nextScreen, sum, showExistingPensionContractsScreen} = route.params;
   const [moveIntoNaturAlly, setMoveIntoNaturAlly] = useState(true);
   const [howToContinueList, setHowToContinueList] = useState([
     {
@@ -74,6 +78,14 @@ export function ExistingPropertyContracts({navigation, route}) {
         onPress={() => {
           if (moveIntoNaturAlly === true) {
             console.debug('Moving existing property savings into naturAlly');
+            const propertyRecommendationData =
+              getAllPropertyRecommendationData();
+            if (
+              propertyRecommendationData &&
+              propertyRecommendationData.length > 0
+            ) {
+              updatePropertyRecommendationData(goalEnum.BALANCE, sum);
+            }
             executeNavigation(true);
           } else {
             // update goals calculation with existing property assets set to 0

@@ -133,22 +133,6 @@ export function Goals({navigation}) {
     // loadRecommendations();
   }, []);
 
-  // TODO: the below need to be retrieved from storage
-  const safeData = {
-    labels: [], // optional, not being used currently
-    data: [0.25],
-    colors: [theme.RED_MARS],
-  };
-  const eigentumData = {
-    labels: [], // optional, not being used currently
-    data: [0],
-    colors: [theme.RED_MARS],
-  };
-  const renteData = {
-    labels: [], // optional, not being used currently
-    data: [0],
-    colors: [theme.RED_MARS],
-  };
   const additionalGoalData = {
     labels: [], // optional, not being used currently
     data: [0],
@@ -159,7 +143,7 @@ export function Goals({navigation}) {
     {
       name: t('Goals.Screens.Safe'),
       goalAmount: safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0,
-      balance: 0, // TODO: figure out where to retrieve balance from
+      balance: safeRecommendations ? safeRecommendations.BALANCE : 0,
       monthlyContribution: safeRecommendations
         ? Number(safeRecommendations.SAVINGS_RATE_MONTHLY.toFixed(2))
         : 0,
@@ -169,7 +153,7 @@ export function Goals({navigation}) {
       goalAmount: propertyRecommendations
         ? propertyRecommendations.GOAL_AMOUNT
         : 0,
-      balance: 0, // TODO: figure out where to retrieve balance from
+      balance: propertyRecommendations ? propertyRecommendations.BALANCE : 0,
       monthlyContribution: propertyRecommendations
         ? Number(propertyRecommendations.SAVINGS_RATE_MONTHLY.toFixed(2))
         : 0,
@@ -179,7 +163,7 @@ export function Goals({navigation}) {
       goalAmount: pensionRecommendations
         ? pensionRecommendations.CAPITAL_REQUIRED
         : 0,
-      balance: 0, // TODO: figure out where to retrieve balance from
+      balance: pensionRecommendations ? pensionRecommendations.BALANCE : 0,
       monthlyContribution: pensionRecommendations
         ? Number(pensionRecommendations.SAVINGS_RATE_MONTHLY.toFixed(2))
         : 0,
@@ -334,78 +318,12 @@ export function Goals({navigation}) {
     dispatch({type: 'UNLOAD_RECOMMENDATIONS'}); // sets loading to false and sets states
   };
 
-  // useFocusEffect(
-  //   React.useCallback(() => {
-  //     loadRecommendations();
-  //   }, [loadRecommendations]),
-  // );
-
   useEffect(() => {
     // to run whenever screen is loading
     return navigation.addListener('focus', () => {
       loadRecommendations();
     });
   }, [loadRecommendations, navigation]);
-
-  const renderActiveGoals = ({item, index}) => {
-    return (
-      <TouchableOpacity
-        key={index}
-        style={styles.progressBlock}
-        onPress={() => onPressGoal(item.name)}>
-        <View style={styles.progressContainer}>
-          <GoalsProgressChart
-            onPress={() => onPressIcon(item.name)}
-            data={safeData}
-            title={index !== 0 ? item.name : ''}
-          />
-        </View>
-
-        <View style={styles.dataContainer}>
-          <View style={[styles.rawView, styles.line]}>
-            <Text style={[styles.labelText, {flex: 0.5}]}>
-              {t('Goals.Status.goalEnum.goalAmount')}
-            </Text>
-            <Text
-              style={[
-                styles.labelText,
-                styles.primaryTextColor,
-                {flex: 0.5, textAlign: 'right'},
-              ]}>
-              {`${formatAmount(item.goalAmount)}€`}
-            </Text>
-          </View>
-          <View style={[styles.rawView, styles.line]}>
-            <Text style={styles.labelText}>
-              {t('Goals.GoalScreen.balance')}
-            </Text>
-            <Text style={[styles.labelText, styles.primaryTextColor]}>
-              {`${formatAmount(item.balance)}€`}
-            </Text>
-          </View>
-          <View style={styles.rawView}>
-            <View style={styles.monthlyRowStyle}>
-              <Text style={[styles.labelText, {flex: 0.5}]}>
-                {t('Goals.MarsLoadingScreen.MonthlyContribution')}
-              </Text>
-              <Text
-                numberOfLines={NUM_OF_LINES}
-                style={[
-                  styles.labelText,
-                  styles.primaryTextColor,
-                  {
-                    flex: 0.5,
-                    textAlign: 'right',
-                  },
-                ]}>
-                {`${formatAmount(item.monthlyContribution.toFixed(0))}€`}
-              </Text>
-            </View>
-          </View>
-        </View>
-      </TouchableOpacity>
-    );
-  };
 
   const listHeaderComponent = () => {
     return (
@@ -515,7 +433,11 @@ export function Goals({navigation}) {
                     onPress={() => {
                       onPressIcon(item.name);
                     }}
-                    data={safeData}
+                    data={{
+                      labels: [],
+                      data: [(100 / item.goalAmount) * item.balance],
+                      colors: [theme.RED_MARS],
+                    }}
                     title={index !== 0 ? item.name : ''}
                   />
                 </View>
@@ -639,7 +561,7 @@ export function Goals({navigation}) {
             <View style={styles.progressContainer}>
               <GoalsProgressChart
                 onPress={() => onPressIcon()}
-                data={safeData}
+                data={additionalGoalData}
                 title={item.goalName}
                 isHideInfoIcon={true}
               />

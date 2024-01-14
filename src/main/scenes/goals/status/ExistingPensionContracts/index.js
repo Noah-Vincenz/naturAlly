@@ -4,13 +4,14 @@ import {useSelector} from 'react-redux';
 import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {RadioButtonWithTextNew} from '../../../../model/RadioButtons';
-import {reCalculateGoalSuggestions} from '../../util/GoalsCalculationUtil';
+import {goalEnum, reCalculateGoalSuggestions} from '../../util/GoalsCalculationUtil';
+import {getAllPensionRecommendationData, updatePensionRecommendationData} from '../../../../database/DatabaseConfig';
 
 export function ExistingPensionContracts({navigation, route}) {
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {nextScreen, propertyAssetsAreBeingMoved} = route.params;
+  const {nextScreen, sum, propertyAssetsAreBeingMoved} = route.params;
   const [moveIntoNaturAlly, setMoveIntoNaturAlly] = useState(true);
   const [howToContinueList, setHowToContinueList] = useState([
     {
@@ -68,6 +69,13 @@ export function ExistingPensionContracts({navigation, route}) {
         onPress={() => {
           if (moveIntoNaturAlly === true) {
             console.debug('Moving existing pension savings into naturAlly');
+            const pensionRecommendationData = getAllPensionRecommendationData();
+            if (
+              pensionRecommendationData &&
+              pensionRecommendationData.length > 0
+            ) {
+              updatePensionRecommendationData(goalEnum.BALANCE, sum);
+            }
             executeNavigation();
           } else {
             // update goals calculation with existing pension assets set to 0
