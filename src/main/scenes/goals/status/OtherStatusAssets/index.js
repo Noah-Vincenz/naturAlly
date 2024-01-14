@@ -510,6 +510,7 @@ export function OtherStatusAssets({navigation, route}) {
                             {
                               showExistingPensionContractsScreen: true,
                               sum: propertySavingsSum,
+                              pensionSum: pensionSavingsSum,
                               nextScreen: nextScreen,
                             },
                           );
@@ -519,6 +520,7 @@ export function OtherStatusAssets({navigation, route}) {
                             {
                               showExistingPensionContractsScreen: false,
                               sum: propertySavingsSum,
+                              pensionSum: 0,
                               nextScreen: nextScreen,
                             },
                           );

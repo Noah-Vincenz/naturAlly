@@ -14,7 +14,7 @@ export function ExistingPropertyContracts({navigation, route}) {
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {nextScreen, sum, showExistingPensionContractsScreen} = route.params;
+  const {nextScreen, sum, pensionSum, showExistingPensionContractsScreen} = route.params;
   const [moveIntoNaturAlly, setMoveIntoNaturAlly] = useState(true);
   const [howToContinueList, setHowToContinueList] = useState([
     {
@@ -45,6 +45,7 @@ export function ExistingPropertyContracts({navigation, route}) {
     if (showExistingPensionContractsScreen) {
       navigation.navigate(t('Goals.Screens.ExistingPensionContracts'), {
         nextScreen: nextScreen,
+        sum: pensionSum,
         propertyAssetsAreBeingMoved: propertyAssetsAreBeingMoved,
       });
     } else {
