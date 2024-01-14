@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {FlatList, Text, TextInput, TouchableOpacity, View} from 'react-native';
+import {FlatList, Linking, Text, TextInput, TouchableOpacity, View} from 'react-native';
 import {getAsyncStorage, setAsyncStorage} from 'src/util/StorageHelper';
 import {GoalsProgressChart} from '../util/components/GoalProgressChart';
 import {ScrollView} from 'react-native-gesture-handler';
@@ -31,6 +31,7 @@ import {
   getAllPropertyRecommendationData,
   getAllSafeRecommendationData,
 } from '../../../database/DatabaseConfig';
+import Toast from 'react-native-toast-message';
 
 const resetForDemo = () => {
   // for resetting for demo purpose
@@ -57,6 +58,13 @@ const getValueTextInputChange = numberAsText => {
 };
 
 const NUM_OF_LINES = 1;
+
+const comingSoonToast = () => {
+  return Toast.show({
+    type: 'customToast',
+    text1: 'Coming Soon',
+  });
+};
 
 export function Goals({navigation}) {
   const scrollViewRef = useRef();
@@ -789,15 +797,15 @@ onContentSizeChange={() =>
             : null}
           <TouchableOpacity
             style={styles.buttonView}
-            onPress={() => {
-              // setChangesModalAlertNextScreen(
-              //   t('Goals.Screens.Pension'),
-              // );
-              // setChangesModalAlertEnabled(true);
-              // setChangesModalAlertEnabled(true);
-              // navigation.navigate('Status', {
-              //   nextScreen: changesModalAlertNextScreen,
-              // })
+            onPress={async () => {
+              const url =
+                'https://naturally.finance?tripetto=3b5361e7d28eacf93ca364114a59307198d198255c54536c3aa7b50bf1b0f180';
+              const supported = await Linking.canOpenURL(url); // To check if URL is supported or not.
+              if (supported) {
+                await Linking.openURL(url); // It will open the URL on browser.
+              } else {
+                return comingSoonToast();
+              }
             }}>
             <Text
               style={[
