@@ -6,7 +6,14 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {FlatList, Linking, Text, TextInput, TouchableOpacity, View} from 'react-native';
+import {
+  FlatList,
+  Linking,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {getAsyncStorage, setAsyncStorage} from 'src/util/StorageHelper';
 import {GoalsProgressChart} from '../util/components/GoalProgressChart';
 import {ScrollView} from 'react-native-gesture-handler';
@@ -69,8 +76,6 @@ const comingSoonToast = () => {
 export function Goals({navigation}) {
   const scrollViewRef = useRef();
   const [index, setIndex] = useState();
-
-  const [isNewDesign, setIsNewD] = useState(true);
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
   const {t} = useTranslation();
@@ -208,7 +213,9 @@ export function Goals({navigation}) {
     },
     {
       name: t('Goals.Screens.Pension'),
-      value: pensionRecommendations ? pensionRecommendations.CAPITAL_REQUIRED : 0,
+      value: pensionRecommendations
+        ? pensionRecommendations.CAPITAL_REQUIRED
+        : 0,
       isSelected: false,
     },
     {
@@ -236,7 +243,10 @@ export function Goals({navigation}) {
       name: t('Goals.GoalScreen.otherGoals'),
       value:
         additionalGoals && additionalGoals.length > 0
-          ? additionalGoals.filter(goal => goal.loginEmail === userData.email).map(amount).reduce(sum)
+          ? additionalGoals
+              .filter(goal => goal.loginEmail === userData.email)
+              .map(amount)
+              .reduce(sum)
           : 0,
       isSelected: false,
     },
@@ -251,10 +261,9 @@ export function Goals({navigation}) {
   }
 
   const onPressIcon = name => {
-    console.log('onpress');
     if (name === t('Goals.Screens.Pension')) {
       setPensionExplanationModalAlertEnabled(true);
-    } else if (name === t('Goals.Screens.Propert-0y')) {
+    } else if (name === t('Goals.Screens.Property')) {
       setPropertyExplanationModalAlertEnabled(true);
     } else {
       setSafeExplanationModalAlertEnabled(true);
@@ -404,45 +413,6 @@ export function Goals({navigation}) {
         <Text style={styles.naturallyRecommendslabel}>
           {t('Goals.GoalScreen.naturAllyRecommend')}:
         </Text>
-        {/* style.height10 */}
-        {/* <View style={[styles.block,]}>
-          <View style={styles.rawContainer}>
-            <View style={{ flexDirection: 'row' }}>
-              <Text style={[styles.labelText, styles.primaryTextColor]}>
-                {t('Goals.GoalScreen.liquidAsset')}
-              </Text>
-              <Text
-                style={[styles.labelText, { color: theme.SECONDARY_TEXT_COLOR }]}>
-                {t('Goals.Status.srriEnum.srri_12')}
-              </Text>
-            </View>
-            <View style={styles.underLine}>
-              <TextInput
-                style={[styles.labelText, styles.marsTextColor]}
-                value={`${formatAmount(7500)}\u20AC`}
-              />
-            </View>
-          </View>
-
-          <View style={styles.rawContainer}>
-            <View style={{ flexDirection: 'row' }}>
-              <Text style={[styles.labelText, styles.primaryTextColor]}>
-                {t('Goals.GoalScreen.plannableAsset')}
-              </Text>
-              <Text
-                style={[styles.labelText, { color: theme.SECONDARY_TEXT_COLOR }]}>
-                {t('Goals.Status.srriEnum.srri_2')}
-              </Text>
-            </View>
-            <View style={styles.underLine}>
-              <TextInput
-                testID="@InputAmount"
-                style={[styles.labelText, styles.marsTextColor]}
-                value={`${formatAmount(15000)}\u20AC`}
-              />
-            </View>
-          </View>
-        </View> */}
 
         <View style={styles.adibox}>
           <View style={styles.adirow}>
@@ -494,26 +464,6 @@ export function Goals({navigation}) {
           </Text>{' '}
           {t('Goals.GoalScreen.moneyValues')}
         </Text>
-
-        {/* <View style={[styles.block, styles.height]}>
-          <View style={styles.rawContainer}>
-            <View style={{ flexDirection: 'row' }}>
-              <Text style={[styles.labelTextTwo, styles.primaryTextColor]}>
-                {t('Goals.GoalScreen.securitiesAccount')}
-              </Text>
-              <Text
-                style={[styles.labelText, { color: theme.SECONDARY_TEXT_COLOR }]}>
-                {t('Goals.Status.srriEnum.srri_37')}
-              </Text>
-            </View>
-            <View style={styles.underLine}>
-              <TextInput
-                style={[styles.labelText1, styles.marsTextColor]}
-                value={`${formatAmount(97500)}\u20AC`}
-              />
-            </View>
-          </View>
-        </View> */}
         <View style={styles.adibox}>
           <View style={styles.rawContainer}>
             <View style={{flexDirection: 'row'}}>
@@ -550,23 +500,6 @@ export function Goals({navigation}) {
         <Text style={[styles.label, styles.fontSmall]}>
           {t('Goals.GoalScreen.secureFuture')}:
         </Text>
-
-        {/* <FlatList
-          data={secureGoalsData}
-          horizontal
-          extraData={secureGoalsData}
-          contentContainerStyle={{ flexGrow: 1 }}
-          keyExtractor={(item, index) => `list-item-${index}`}
-          renderItem={renderActiveGoals}
-        /> */}
-        {/* <ScrollView horizontal={true}
-// ref={scrollViewRef}
-onContentSizeChange={() =>
-  setTimeout(() => {
-    onContentSizeChange();
-  }, 10)
-}
-> */}
         <ScrollView horizontal>
           {secureGoalsData.map((item, index) => {
             //  setTimeout(() => {
@@ -583,7 +516,7 @@ onContentSizeChange={() =>
                       onPressIcon(item.name);
                     }}
                     data={safeData}
-                    title={index != 0 ? item.name : ''}
+                    title={index !== 0 ? item.name : ''}
                   />
                 </View>
 
@@ -624,7 +557,9 @@ onContentSizeChange={() =>
                             textAlign: 'right',
                           },
                         ]}>
-                        {`${formatAmount(item.monthlyContribution.toFixed(0))}€`}
+                        {`${formatAmount(
+                          item.monthlyContribution.toFixed(0),
+                        )}€`}
                       </Text>
                     </View>
                   </View>
@@ -681,7 +616,8 @@ onContentSizeChange={() =>
           </TouchableOpacity>
         </View>
       );
-    } else { // only adds current user's data // TODO: filter additionalGoals
+    } else {
+      // only adds current user's data // TODO: filter additionalGoals
       if (item.loginEmail === userData.email) {
         return (
           <TouchableOpacity
@@ -750,7 +686,9 @@ onContentSizeChange={() =>
                         textAlign: 'right',
                       },
                     ]}>
-                    {getValueTextInputChange(Number(item.goalMonthlySavingsRate).toFixed(0)) + '€'}
+                    {getValueTextInputChange(
+                      Number(item.goalMonthlySavingsRate).toFixed(0),
+                    ) + '€'}
                   </Text>
                 </View>
               </View>
@@ -821,228 +759,12 @@ onContentSizeChange={() =>
     );
   };
   return (
-    <View
-      testID="@Goals"
-      style={{flexGrow: 1}}
-      // keyboardShouldPersistTaps="handled"
-      // refreshControl={
-      //   <RefreshControl
-      //     tintColor={WHITE_DARK}
-      //     refreshing={state.isRefreshing}
-      //     value={state.srriRecommendations}
-      //     onRefresh={onRefreshControlPulled}
-      //   />
-      // }
-    >
-      {!isNewDesign ? (
-        <View style={styles.mainContainer}>
-          {state.srriRecommendations == null ? (
-            <View>
-              <Text style={styles.textHeader}>{t('Goals.noActiveGoals')}</Text>
-              <View style={styles.viewInitialExplanation}>
-                <Text style={styles.textInitialExplanation}>
-                  {t('Goals.initialExplanationNoGoals')}
-                </Text>
-              </View>
-            </View>
-          ) : (
-            <View>
-              <Text style={styles.textHeader}>
-                {t('Goals.yourActiveGoals')}
-              </Text>
-              <View style={styles.viewInitialExplanation}>
-                <Text style={styles.textInitialExplanation}>
-                  {t('Goals.initialExplanationGoals')}
-                </Text>
-                <Text style={styles.textInitialExplanation}>
-                  1) {t('Goals.initialExplanationGoalsPart1')}
-                </Text>
-                <Text style={styles.textInitialExplanation}>
-                  2) {t('Goals.initialExplanationGoalsPart2')}
-                </Text>
-                <Text style={styles.textInitialExplanation}>
-                  3) {t('Goals.initialExplanationGoalsPart3')}
-                </Text>
-                <Text style={styles.textInitialExplanation}>
-                  {t('Goals.initialExplanationGoalsFinalRemarks')}
-                </Text>
-              </View>
-            </View>
-          )}
-          <View>
-            <View style={styles.zieleView}>
-              <View style={styles.topZieleView}>
-                <Text style={styles.sichereZukunftTextHeader}>
-                  {t('Goals.secureFuture')}
-                </Text>
-                <View style={styles.pieChartsContainer}>
-                  <View style={styles.pieChartContainer}>
-                    <TouchableOpacity
-                      onPress={() => {
-                        console.debug('---state---');
-                        console.debug(state);
-                        if (state.srriRecommendations == null) {
-                          setSafeExplanationModalAlertEnabled(true);
-                        } else {
-                          setChangesModalAlertNextScreen(
-                            t('Goals.Screens.Safe'),
-                          );
-                          setChangesModalAlertEnabled(true);
-                        }
-                      }}>
-                      <GoalsProgressChart data={safeData} />
-                    </TouchableOpacity>
-                    <View style={styles.subtitleView}>
-                      <Text style={styles.subTitleText}>{t('Goals.safe')}</Text>
-                      <TouchableOpacity
-                        style={styles.infoButton}
-                        onPress={() => {
-                          setSafeInitialExplanationModalAlertEnabled(true);
-                        }}>
-                        <Text style={styles.infoButtonText}>i</Text>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                  <View style={styles.pieChartContainer}>
-                    <TouchableOpacity
-                      onPress={() => {
-                        if (state.srriRecommendations == null) {
-                          setPropertyExplanationModalAlertEnabled(true);
-                        } else {
-                          setChangesModalAlertNextScreen(
-                            t('Goals.Screens.Property'),
-                          );
-                          setChangesModalAlertEnabled(true);
-                        }
-                      }}>
-                      <GoalsProgressChart data={eigentumData} />
-                    </TouchableOpacity>
-                    <View style={styles.subtitleView}>
-                      <Text style={styles.subTitleText}>
-                        {t('Goals.property')}
-                      </Text>
-                      <TouchableOpacity
-                        style={styles.infoButton}
-                        onPress={() => {
-                          setPropertyInitialExplanationModalAlertEnabled(true);
-                        }}>
-                        <Text style={styles.infoButtonText}>i</Text>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                  <View style={styles.pieChartContainer}>
-                    <TouchableOpacity
-                      onPress={() => {
-                        if (state.srriRecommendations == null) {
-                          setPensionExplanationModalAlertEnabled(true);
-                        } else {
-                          setChangesModalAlertNextScreen(
-                            t('Goals.Screens.Pension'),
-                          );
-                          setChangesModalAlertEnabled(true);
-                        }
-                      }}>
-                      <GoalsProgressChart data={renteData} />
-                    </TouchableOpacity>
-                    <View style={styles.subtitleView}>
-                      <Text style={styles.subTitleText}>
-                        {t('Goals.pension')}
-                      </Text>
-                      <TouchableOpacity
-                        style={styles.infoButton}
-                        onPress={() => {
-                          setPensionInitialExplanationModalAlertEnabled(true);
-                        }}>
-                        <Text style={styles.infoButtonText}>i</Text>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                </View>
-              </View>
-              {state.additionalGoals != null ? (
-                <View style={styles.bottomZieleView}>
-                  <Text style={styles.sichereZukunftTextHeader}>
-                    {t('Goals.other')}:
-                  </Text>
-                  {state.additionalGoals.map((item, index) => (
-                    <View style={styles.pieChartContainer} key={index}>
-                      <TouchableOpacity onPress={() => {}}>
-                        <GoalsProgressChart data={additionalGoalData} />
-                      </TouchableOpacity>
-                      <View style={styles.subtitleView}>
-                        <Text style={styles.subTitleText}>{item.goalName}</Text>
-                      </View>
-                    </View>
-                  ))}
-                </View>
-              ) : null}
-              {state.srriRecommendations != null ? (
-                <TouchableOpacity
-                  style={styles.addGoalButton}
-                  onPress={() => {
-                    navigation.navigate(t('Goals.Screens.AdditionalGoal'));
-                  }}>
-                  {/* <Text style={styles.addGoalButtonText}>+</Text> */}
-                </TouchableOpacity>
-              ) : null}
-            </View>
-          </View>
-          {changesModalAlertEnabled ? (
-            <ChangesModal
-              navigation={navigation}
-              modalAlertEnabled={changesModalAlertEnabled}
-              setModalAlertEnabled={setChangesModalAlertEnabled}
-              modalAlertNextScreen={changesModalAlertNextScreen}
-            />
-          ) : null}
-          {safeExplanationModalAlertEnabled ? (
-            <SafeExplanationModalAlertLetsGo
-              navigation={navigation}
-              modalAlertEnabled={safeExplanationModalAlertEnabled}
-              setModalAlertEnabled={setSafeExplanationModalAlertEnabled}
-            />
-          ) : null}
-          {propertyExplanationModalAlertEnabled ? (
-            <PropertyExplanationModalAlertLetsGo
-              navigation={navigation}
-              modalAlertEnabled={propertyExplanationModalAlertEnabled}
-              setModalAlertEnabled={setPropertyExplanationModalAlertEnabled}
-            />
-          ) : null}
-          {pensionExplanationModalAlertEnabled ? (
-            <PensionExplanationModalAlertLetsGo
-              navigation={navigation}
-              modalAlertEnabled={pensionExplanationModalAlertEnabled}
-              setModalAlertEnabled={setPensionExplanationModalAlertEnabled}
-            />
-          ) : null}
-          {safeInitialExplanationModalAlertEnabled ? (
-            <SafeExplanationModalAlertOK
-              modalAlertEnabled={safeInitialExplanationModalAlertEnabled}
-              setModalAlertEnabled={setSafeInitialExplanationModalAlertEnabled}
-            />
-          ) : null}
-          {propertyInitialExplanationModalAlertEnabled ? (
-            <PropertyExplanationModalAlertOK
-              modalAlertEnabled={propertyInitialExplanationModalAlertEnabled}
-              setModalAlertEnabled={
-                setPropertyInitialExplanationModalAlertEnabled
-              }
-            />
-          ) : null}
-          {pensionInitialExplanationModalAlertEnabled ? (
-            <PensionExplanationModalAlertOK
-              modalAlertEnabled={pensionInitialExplanationModalAlertEnabled}
-              setModalAlertEnabled={
-                setPensionInitialExplanationModalAlertEnabled
-              }
-            />
-          ) : null}
-        </View>
-      ) : (
+    <View testID="@Goals" style={{flexGrow: 1}}>
+      {
         <View testID="@Container">
           {state.additionalGoals != null ? (
             <View style={styles.bottomZieleView} testID="@ListId">
+              {/* eslint-disable-next-line react-hooks/rules-of-hooks */}
               {useMemo(
                 () => (
                   <FlatList
@@ -1106,8 +828,26 @@ onContentSizeChange={() =>
               setModalAlertEnabled={setSafeInitialExplanationModalAlertEnabled}
             />
           ) : null}
+
+          {pensionInitialExplanationModalAlertEnabled ? (
+            <PensionExplanationModalAlertOK
+              modalAlertEnabled={pensionInitialExplanationModalAlertEnabled}
+              setModalAlertEnabled={
+                setPensionInitialExplanationModalAlertEnabled
+              }
+            />
+          ) : null}
+
+          {propertyInitialExplanationModalAlertEnabled ? (
+            <PropertyExplanationModalAlertOK
+              modalAlertEnabled={propertyInitialExplanationModalAlertEnabled}
+              setModalAlertEnabled={
+                setPropertyInitialExplanationModalAlertEnabled
+              }
+            />
+          ) : null}
         </View>
-      )}
+      }
     </View>
   );
 }
