@@ -174,70 +174,84 @@ export function Goals({navigation}) {
     {
       name: t('Goals.GoalScreen.optimum'),
       value:
-        (safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0) +
-        (pensionRecommendations ? pensionRecommendations.CAPITAL_REQUIRED : 0) +
-        (propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0) +
-        (additionalGoals && additionalGoals.length > 0
-          ? additionalGoals
-              .filter(goal => goal.loginEmail === userData.email)
-              .map(amount)
-              .reduce(sum)
-          : 0),
+        (Number(
+          safeRecommendations ? safeRecommendations.SAVINGS_RATE_MONTHLY : 0,
+        ) +
+        Number(
+          pensionRecommendations
+            ? pensionRecommendations.SAVINGS_RATE_MONTHLY
+            : 0,
+        ) +
+        Number(
+          propertyRecommendations
+            ? propertyRecommendations.SAVINGS_RATE_MONTHLY
+            : 0,
+        ) +
+        Number(
+          additionalGoals && additionalGoals.length > 0
+            ? additionalGoals
+                .filter(goal => goal.loginEmail === userData.email)
+                .map(amount)
+                .reduce(sum)
+                .toFixed(0)
+            : 0,
+        )
+      ).toFixed(0),
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Safe'),
-      value: safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0,
+      value: safeRecommendations
+        ? Number(safeRecommendations.SAVINGS_RATE_MONTHLY.toFixed(0))
+        : 0,
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Property'),
-      value: propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0,
+      value: propertyRecommendations
+        ? Number(propertyRecommendations.SAVINGS_RATE_MONTHLY.toFixed(0))
+        : 0,
       isSelected: false,
     },
     {
       name: t('Goals.Screens.Pension'),
       value: pensionRecommendations
-        ? pensionRecommendations.CAPITAL_REQUIRED
+        ? Number(pensionRecommendations.SAVINGS_RATE_MONTHLY.toFixed(0))
         : 0,
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Property')}`,
-      value:
-        (safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0) +
-        (propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0),
+      value: (Number(safeRecommendations ? safeRecommendations.SAVINGS_RATE_MONTHLY : 0) + Number(propertyRecommendations ? propertyRecommendations.SAVINGS_RATE_MONTHLY : 0)).toFixed(0),
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Property')} & ${t('Goals.Screens.Pension')}`,
-      value:
-        (pensionRecommendations ? pensionRecommendations.CAPITAL_REQUIRED : 0) +
-        (propertyRecommendations ? propertyRecommendations.GOAL_AMOUNT : 0),
+      value: (Number(pensionRecommendations ? pensionRecommendations.SAVINGS_RATE_MONTHLY : 0) + Number(propertyRecommendations ? propertyRecommendations.SAVINGS_RATE_MONTHLY : 0)).toFixed(0),
       isSelected: false,
     },
     {
       name: `${t('Goals.Screens.Safe')} & ${t('Goals.Screens.Pension')}`,
-      value:
-        (safeRecommendations ? safeRecommendations.GOAL_AMOUNT : 0) +
-        (pensionRecommendations ? pensionRecommendations.CAPITAL_REQUIRED : 0),
+      value: (Number(safeRecommendations ? safeRecommendations.SAVINGS_RATE_MONTHLY : 0) + Number(pensionRecommendations ? pensionRecommendations.SAVINGS_RATE_MONTHLY : 0)).toFixed(0),
       isSelected: false,
     },
     {
       name: t('Goals.GoalScreen.otherGoals'),
-      value:
+      value: Number(
         additionalGoals && additionalGoals.length > 0
           ? additionalGoals
               .filter(goal => goal.loginEmail === userData.email)
               .map(amount)
               .reduce(sum)
+              .toFixed(0)
           : 0,
+      ),
       isSelected: false,
     },
   ];
 
   function amount(item) {
-    return Number(item.goalAmount.split(',').join('')); // additional goal .goalAmount comes as formatted String so we want to remove commas and convert to Nummber
+    return Number(item.goalMonthlySavingsRate.split(',').join('')); // additional goal .goalAmount comes as formatted String so we want to remove commas and convert to Nummber
   }
 
   function sum(prev, next) {
