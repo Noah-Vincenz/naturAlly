@@ -435,7 +435,13 @@ export function Goals({navigation}) {
                     }}
                     data={{
                       labels: [],
-                      data: [(100 / item.goalAmount) * item.balance / 100], // need to do divide by 100 so that 25% is passed as 0.25 to ProgressChart library
+                      data: [
+                        item.balance === 0
+                          ? 0
+                          : Number(
+                              ((100 / item.goalAmount) * item.balance) / 100,
+                            ),
+                      ], // need to do divide by 100 so that 25% is passed as 0.25 to ProgressChart library
                       colors: [theme.RED_MARS],
                     }}
                     title={index !== 0 ? item.name : ''}

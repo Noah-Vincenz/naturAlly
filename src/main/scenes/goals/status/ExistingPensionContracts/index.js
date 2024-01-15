@@ -4,8 +4,15 @@ import {useSelector} from 'react-redux';
 import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {RadioButtonWithTextNew} from '../../../../model/RadioButtons';
-import {goalEnum, reCalculateGoalSuggestions} from '../../util/GoalsCalculationUtil';
-import {getAllPensionRecommendationData, updatePensionRecommendationData} from '../../../../database/DatabaseConfig';
+import {
+  goalEnum,
+  reCalculateGoalSuggestions,
+} from '../../util/GoalsCalculationUtil';
+import {
+  getAllPensionRecommendationData,
+  updatePensionRecommendationData,
+  updatePropertyRecommendationData,
+} from '../../../../database/DatabaseConfig';
 
 export function ExistingPensionContracts({navigation, route}) {
   const {t} = useTranslation();
@@ -74,7 +81,29 @@ export function ExistingPensionContracts({navigation, route}) {
               pensionRecommendationData &&
               pensionRecommendationData.length > 0
             ) {
-              updatePensionRecommendationData(goalEnum.BALANCE, sum);
+              updatePensionRecommendationData(
+                goalEnum.BALANCE,
+                Number(sum.toFixed(2)),
+              );
+              // recalc monthly contribution
+              const pensionRecommendationDataFromStorage =
+                pensionRecommendationData[0];
+              const goalDate =
+                pensionRecommendationDataFromStorage[goalEnum.GOAL_DATE];
+              const goalAmount =
+                pensionRecommendationDataFromStorage[goalEnum.CAPITAL_REQUIRED];
+              const daysUntilGoalPension = calculateDaysUntilGoal(goalDate);
+              const gapPension = goalAmount - sum; // TODO: disregarding gap requiredCapitalPension and toFillPension here, see GoalsCalculationUtil
+              const savingsRateDailyPension = Number(
+                twoDecimals(gapPension / daysUntilGoalPension),
+              );
+              const savingsRateMonthlyPension = Number(
+                twoDecimals(savingsRateDailyPension * 365) / 12,
+              );
+              updatePensionRecommendationData(
+                goalEnum.SAVINGS_RATE_MONTHLY,
+                Number(savingsRateMonthlyPension.toFixed(2)),
+              );
             }
             executeNavigation();
           } else {
@@ -101,3 +130,12 @@ export function ExistingPensionContracts({navigation, route}) {
     </View>
   );
 }
+
+const calculateDaysUntilGoal = goalDate => {
+  const oneDay = 24 * 60 * 60 * 1000; // hours*minutes*seconds*milliseconds
+  return Math.round(Math.abs((goalDate - Date.now()) / oneDay));
+};
+
+const twoDecimals = num => {
+  return (Math.round(num * 100) / 100).toFixed(2);
+};

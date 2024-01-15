@@ -37,7 +37,9 @@ export const GoalsProgressChart = ({
         hasLegend={false}
         hideLegend={true}
       />
-      <Text style={styles.percentageText}>{`${Number(data.data[0] * 100).toFixed(1).replace(/\.0$/, '')}%`}</Text>
+      <Text style={styles.percentageText}>{`${Number(data.data[0] * 100)
+        .toFixed(1)
+        .replace(/\.0$/, '')}%`}</Text>
       {title ? (
         <Text
           style={[

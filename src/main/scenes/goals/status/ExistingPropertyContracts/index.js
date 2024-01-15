@@ -4,17 +4,23 @@ import {useSelector} from 'react-redux';
 import {getStyles} from './styles';
 import {useTranslation} from 'react-i18next';
 import {RadioButtonWithTextNew} from '../../../../model/RadioButtons';
-import {goalEnum, reCalculateGoalSuggestions} from '../../util/GoalsCalculationUtil';
+import {
+  goalEnum,
+  reCalculateGoalSuggestions,
+  srriEnum,
+} from '../../util/GoalsCalculationUtil';
 import {
   getAllPropertyRecommendationData,
   updatePropertyRecommendationData,
 } from '../../../../database/DatabaseConfig';
+import {getAsyncStorage} from '../../../../util/StorageHelper';
 
 export function ExistingPropertyContracts({navigation, route}) {
   const {t} = useTranslation();
   const theme = useSelector(state => state.ThemeReducer.theme);
   const styles = getStyles(theme);
-  const {nextScreen, sum, pensionSum, showExistingPensionContractsScreen} = route.params;
+  const {nextScreen, sum, pensionSum, showExistingPensionContractsScreen} =
+    route.params;
   const [moveIntoNaturAlly, setMoveIntoNaturAlly] = useState(true);
   const [howToContinueList, setHowToContinueList] = useState([
     {
@@ -85,7 +91,29 @@ export function ExistingPropertyContracts({navigation, route}) {
               propertyRecommendationData &&
               propertyRecommendationData.length > 0
             ) {
-              updatePropertyRecommendationData(goalEnum.BALANCE, sum);
+              updatePropertyRecommendationData(
+                goalEnum.BALANCE,
+                Number(sum.toFixed(2)),
+              );
+              // recalc monthly contribution
+              const propertyRecommendationDataFromStorage =
+                propertyRecommendationData[0];
+              const goalDate =
+                propertyRecommendationDataFromStorage[goalEnum.GOAL_DATE];
+              const goalAmount =
+                propertyRecommendationDataFromStorage[goalEnum.GOAL_AMOUNT];
+              const daysUntilGoalProperty = calculateDaysUntilGoal(goalDate);
+              const gapProperty = goalAmount - sum; // TODO: disregarding gap requiredCapitalProperty and toFillProperty here, see GoalsCalculationUtil
+              const savingsRateDailyProperty = Number(
+                twoDecimals(gapProperty / daysUntilGoalProperty),
+              );
+              const savingsRateMonthlyProperty = Number(
+                twoDecimals(savingsRateDailyProperty * 365) / 12,
+              );
+              updatePropertyRecommendationData(
+                goalEnum.SAVINGS_RATE_MONTHLY,
+                Number(savingsRateMonthlyProperty.toFixed(2)),
+              );
             }
             executeNavigation(true);
           } else {
@@ -103,3 +131,12 @@ export function ExistingPropertyContracts({navigation, route}) {
     </View>
   );
 }
+
+const calculateDaysUntilGoal = goalDate => {
+  const oneDay = 24 * 60 * 60 * 1000; // hours*minutes*seconds*milliseconds
+  return Math.round(Math.abs((goalDate - Date.now()) / oneDay));
+};
+
+const twoDecimals = num => {
+  return (Math.round(num * 100) / 100).toFixed(2);
+};
