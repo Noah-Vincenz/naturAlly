@@ -168,11 +168,10 @@ export const AdditionalGoal = ({navigation, route}) => {
               return calculateGoalSuggestions(t).then(_ => {
                 console.log('Completed goals calculation, navigating to Goals');
                 // Alert.alert('Goal created successfully.', ' ')
-                // navigation.navigate(t('Goals.Screens.Goals'));
+                navigation.navigate(t('Goals.Screens.Goals'));
               });
             });
         });
-        navigation.navigate(t('Goals.Screens.Goals'));
       });
     }
   };

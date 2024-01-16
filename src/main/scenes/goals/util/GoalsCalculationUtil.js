@@ -167,11 +167,11 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
                     console.debug(plannableAssets);
                     var propertyAssetsSum = 0;
                     if (propertyAssets == null) {
-                      console.debug('Adding up property savings');
+                      console.debug('Adding up property savings', plannableAssets);
                       plannableAssets.content
                         .filter(
                           it =>
-                            it.type.label === t('Goals.Status.propertySavings'),
+                            it.label === t('Goals.Status.propertySavings'),
                         )
                         .forEach(
                           it =>
@@ -182,13 +182,14 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
                         'Not adding up property savings because existing property savings have been identified which are not being moved into naturAlly solution',
                       );
                     }
+                    console.debug('propertyAssetsSum', propertyAssetsSum);
                     var pensionAssetsSum = 0;
                     if (pensionAssets == null) {
-                      console.debug('Adding up pension savings');
+                      console.debug('Adding up pension savings', plannableAssets);
                       plannableAssets.content
                         .filter(
                           it =>
-                            it.type.label === t('Goals.Status.pensionSavings'),
+                            it.label === t('Goals.Status.pensionSavings'),
                         )
                         .forEach(
                           it =>
@@ -199,6 +200,7 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
                         'Not adding up pension savings because existing pension savings have been identified which are not being moved into naturAlly solution',
                       );
                     }
+                    console.debug('pensionAssetsSum', pensionAssetsSum);
                     const additionalGoalsAfterNext5YearsSum =
                       calculateGoalsAfterNext5YearsSum(
                         0,
@@ -262,8 +264,11 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
                       const safeData = {
                         [goalEnum.GOAL_DATE]: goalDateSafe,
                         [goalEnum.DAYS_UNTIL_GOAL]: daysUntilGoalSafe,
-                        [goalEnum.GOAL_AMOUNT]: goalAmountSafe,
-                        [goalEnum.BALANCE]: 0,
+                        [goalEnum.GOAL_AMOUNT]: currentIncomeFromStorage * 3,
+                        [goalEnum.BALANCE]:
+                          liquidAssets < currentIncomeFromStorage * 3
+                            ? liquidAssets
+                            : currentIncomeFromStorage * 3, // TODO: we should fill up safe first, ie also take srri_3 and srri_3_7 current status and not just srri_1 (liquid assets); so in this case will also have to remove from new_srri_3 and new_srri_3_7
                         [goalEnum.SAVINGS_RATE_DAILY]: savingsRateDailySafe,
                         [goalEnum.SAVINGS_RATE_MONTHLY]: savingsRateMonthlySafe,
                         [goalEnum.MAX_DAYS_UNTIL_GOAL]: daysUntilGoalSafe * 2,
@@ -279,7 +284,7 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
                         [goalEnum.GOAL_DATE]: goalDateProperty,
                         [goalEnum.DAYS_UNTIL_GOAL]: daysUntilGoalProperty,
                         [goalEnum.GOAL_AMOUNT]: goalAmountProperty,
-                        [goalEnum.BALANCE]: 0,
+                        [goalEnum.BALANCE]: propertyAssetsSum,
                         [goalEnum.PENSION_PREDICTION]: pensionProperty,
                         [goalEnum.CAPITAL_REQUIRED]: requiredCapitalProperty,
                         [goalEnum.SAVINGS_RATE_DAILY]: savingsRateDailyProperty,
@@ -303,7 +308,7 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
                         [goalEnum.DAYS_UNTIL_GOAL]: daysUntilGoalPension,
                         [goalEnum.PENSION_PREDICTION]: pensionPension,
                         [goalEnum.GOAL_AMOUNT]: goalAmountPension,
-                        [goalEnum.BALANCE]: 0,
+                        [goalEnum.BALANCE]: pensionAssetsSum,
                         [goalEnum.CAPITAL_REQUIRED]: requiredCapitalPension,
                         [goalEnum.SAVINGS_RATE_DAILY]: savingsRateDailyPension,
                         [goalEnum.SAVINGS_RATE_MONTHLY]:
@@ -356,7 +361,7 @@ export const reCalculateGoalSuggestions = (
 
 const calculateGoalsInNext2YearsSum = (startAmount, additionalGoals) => {
   console.debug(
-    `calculateGoalsInNext2YearsSum with start armount [${startAmount}]`,
+    `calculateGoalsInNext2YearsSum with start amount [${startAmount}]`,
   );
   console.debug(additionalGoals);
   var additionalGoalsInNext2YearsSum = startAmount;
@@ -375,7 +380,11 @@ const calculateGoalsInNext2YearsSum = (startAmount, additionalGoals) => {
         // need to call JSON.parse because AsyncStorage only accepts Strings
         const [day, month, year] = it.goalDate.split('/');
         const goalDate = new Date(
-          Date.UTC(parseInt(year, 10), parseInt(month, 10) - 1, parseInt(day, 10)),
+          Date.UTC(
+            parseInt(year, 10),
+            parseInt(month, 10) - 1,
+            parseInt(day, 10),
+          ),
         );
         return goalDate <= dateIn2Years;
       })
@@ -384,7 +393,8 @@ const calculateGoalsInNext2YearsSum = (startAmount, additionalGoals) => {
           'found an additional goal with goal date in the next two years, adding it to additionalGoalsInNext2YearsSum',
         );
         additionalGoalsInNext2YearsSum =
-          additionalGoalsInNext2YearsSum + elem.goalAmount;
+          additionalGoalsInNext2YearsSum +
+          Number(elem.goalAmount.replace(/,/g, ''));
       });
   }
   console.debug(`returning ${additionalGoalsInNext2YearsSum}`);
@@ -429,7 +439,8 @@ const calculateGoalsInNext5YearsSum = (startAmount, additionalGoals) => {
           'found an additional goal with goal date in the next two to five years, adding it to additionalGoalsInNext5YearsSum',
         );
         additionalGoalsInNext5YearsSum =
-          additionalGoalsInNext5YearsSum + Number(elem.goalAmount);
+          additionalGoalsInNext5YearsSum +
+          Number(elem.goalAmount.replace(/,/g, ''));
       });
   }
   console.debug(`returning ${additionalGoalsInNext5YearsSum}`);
@@ -465,7 +476,8 @@ const calculateGoalsAfterNext5YearsSum = (startAmount, additionalGoals) => {
           'found an additional goal with goal date in the next two to five years, adding it to additionalGoalsInNext5YearsSum',
         );
         additionalGoalsAfterNext5YearsSum =
-          additionalGoalsAfterNext5YearsSum + elem.goalAmount;
+          additionalGoalsAfterNext5YearsSum +
+          Number(elem.goalAmount.replace(/,/g, ''));
       });
   }
   console.debug(`returning ${additionalGoalsAfterNext5YearsSum}`);
@@ -587,13 +599,13 @@ const calculateSrri3 = (
  */
 const calculateSrri3_7 = (currentSrriData, newSrri1_2, newSrri3) => {
   const currentSrri1_2 = currentSrriData.filter(
-    it => it.type == srriEnum.ASSETS_SRRI_1_2,
+    it => it.type === srriEnum.ASSETS_SRRI_1_2,
   )[0].overallValue;
   const currentSrri3 = currentSrriData.filter(
-    it => it.type == srriEnum.ASSETS_SRRI_3,
+    it => it.type === srriEnum.ASSETS_SRRI_3,
   )[0].overallValue;
   const currentSrri3_7 = currentSrriData.filter(
-    it => it.type == srriEnum.ASSETS_SRRI_3_7,
+    it => it.type === srriEnum.ASSETS_SRRI_3_7,
   )[0].overallValue;
   return currentSrri1_2 + currentSrri3 + currentSrri3_7 - newSrri1_2 - newSrri3;
 };
