@@ -214,7 +214,7 @@ const doCalculation = (t, propertyAssets, pensionAssets) => {
                           additionalGoalsAfterNext5YearsSum
                         : 0;
                     const gapProperty =
-                      requiredCapitalProperty -
+                      (requiredCapitalProperty * 0.2) -
                       propertyAssetsSum -
                       toFillProperty;
                     const savingsRateDailyProperty =
