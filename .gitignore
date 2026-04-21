@@ -146,7 +146,6 @@ web-build/
 yarn.lock
 
 # BUCK
-!debug.keystore
 
 # Bundle artifacts
 
@@ -157,6 +156,9 @@ cache/
 default.realm
 default.realm.lock
 default.realm.management/
+
+# Android build artifacts
+android/app/src/main/assets/index.android.bundle
 
 # Environment files
 .env
