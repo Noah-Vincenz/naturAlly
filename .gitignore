@@ -152,3 +152,12 @@ yarn.lock
 
 cache/
 # @end expo-cli
+
+# Realm database
+default.realm
+default.realm.lock
+default.realm.management/
+
+# Environment files
+.env
+.env.*
