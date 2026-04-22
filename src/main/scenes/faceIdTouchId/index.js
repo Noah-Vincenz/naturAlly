@@ -109,7 +109,6 @@ export function FaceIdTouchId({navigation}) {
     const {available, biometryType} = await rnBiometrics.isSensorAvailable();
     rnBiometrics.createKeys().then(resultObject => {
       const {publicKey} = resultObject;
-      console.log(publicKey);
     });
     if (
       (available && biometryType === BiometryTypes.TouchID) ||
