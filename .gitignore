@@ -159,6 +159,7 @@ default.realm.management/
 
 # Android build artifacts
 android/app/src/main/assets/index.android.bundle
+android/app/src/main/res.zip
 
 # Environment files
 .env
