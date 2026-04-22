@@ -32,8 +32,8 @@ describe("Test SignIn screen's APIs", () => {
     };
 
     let bodyParameters = {
-      email: 'REDACTED_TEST_EMAIL',
-      password: 'REDACTED_TEST_PASSWORD',
+      email: 'test@example.com',
+      password: 'TestPass123!',
     };
 
     axios
@@ -112,15 +112,15 @@ describe('Test SignIn Screen', () => {
   it('test email text input', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@email');
-    fireEvent.changeText(element, 'REDACTED_TEST_EMAIL');
+    fireEvent.changeText(element, 'test@example.com');
     expect(element.props.value).toMatch(emailRegex);
   });
 
   test('Should apply the value when changing text', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@email');
-    fireEvent.changeText(element, 'REDACTED_TEST_EMAIL');
-    expect(element.props.value).toBe('REDACTED_TEST_EMAIL');
+    fireEvent.changeText(element, 'test@example.com');
+    expect(element.props.value).toBe('test@example.com');
   });
 
   it('test password text input', () => {

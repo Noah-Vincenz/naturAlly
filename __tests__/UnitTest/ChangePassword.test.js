@@ -54,7 +54,7 @@ describe("Test Change password screen's APIs", () => {
     };
 
     let bodyParameters = {
-      email: 'REDACTED_TEST_EMAIL',
+      email: 'test@example.com',
     };
 
     axios

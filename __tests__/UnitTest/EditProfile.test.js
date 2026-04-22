@@ -50,8 +50,8 @@ afterAll(() => {
 //     };
 
 //     let bodyParameters = {
-//       email: 'REDACTED_TEST_EMAIL',
-//       password: 'REDACTED_TEST_PASSWORD',
+//       email: 'test@example.com',
+//       password: 'TestPass123!',
 //       phoneNumber: '+911236547457',
 //       firstName: 'abc',
 //       lastName: 'qei',
@@ -97,7 +97,7 @@ describe('Test SignIn Screen', () => {
   it('test email text input', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@email');
-    fireEvent.changeText(element, 'REDACTED_TEST_EMAIL');
+    fireEvent.changeText(element, 'test@example.com');
     waitFor(() => expect(element.props.value).toMatch(emailRegex));
   });
 

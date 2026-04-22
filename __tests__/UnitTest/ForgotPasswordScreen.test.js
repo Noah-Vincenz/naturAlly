@@ -53,7 +53,7 @@ describe("Test Forgot password screen's APIs", () => {
     };
 
     let bodyParameters = {
-      email: 'REDACTED_TEST_EMAIL',
+      email: 'test@example.com',
     };
 
     axios
@@ -89,7 +89,7 @@ describe('Test Forgot Password Screen', () => {
   it('test email text input', () => {
     const testId = getTestData();
     const element = testId.getByTestId('@Input');
-    fireEvent.changeText(element, 'REDACTED_TEST_EMAIL');
+    fireEvent.changeText(element, 'test@example.com');
     expect(element.props.value).toMatch(emailRegex);
   });
 
