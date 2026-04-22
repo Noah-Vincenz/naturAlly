@@ -3,7 +3,9 @@ import {loadingFunc} from '../state/auth/action-creator';
 
 export const joinPath = (...paths) => paths.map(it=> it.replace(/^\/|\/$/g, '')).join('/')
 
-export const base_url = 'https://REDACTED_BANKS_HOST' // 'https://test.REDACTED_BANKS_HOST'
+import env from '../../env';
+
+export const base_url = env.BANKS_HOST
 
 // Banks API
 // TODO: to be replaced with our own access token endpoints

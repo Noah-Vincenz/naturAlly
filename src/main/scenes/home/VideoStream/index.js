@@ -13,6 +13,7 @@ import { VideoComponentIOS } from '../VideoComponent/ios';
 import { getStyles } from './styles';
 import { longPressHandlerName } from 'react-native-gesture-handler/lib/typescript/handlers/LongPressGestureHandler';
 import { MyAppBar } from '../../../components/MyAppBar';
+import env from '../../../../../env';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -109,7 +110,7 @@ export const VideoStream = ({ route, navigation }) => {
   
 
   const fetchData = () => {
-    fetch(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=REDACTED_API_KEY`).then(res => res.json()).then(data => {
+    fetch(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${env.YOUTUBE_API_KEY}`).then(res => res.json()).then(data => {
       setMiniCardData(data.items)
 
     })
@@ -131,7 +132,7 @@ export const VideoStream = ({ route, navigation }) => {
     const fetchStats = async () => {
       try {
         const response = await fetch(
-          `https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${videoId}&key=REDACTED_API_KEY`
+          `https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${videoId}&key=${env.YOUTUBE_API_KEY}`
         );
         const json = await response.json();
         
@@ -247,7 +248,7 @@ export const VideoStream = ({ route, navigation }) => {
   // }
 
   // const fetchLike = () => {
-  //   fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${videoId}&key=REDACTED_API_KEY`).then(res => res.json()).then(data => {
+  //   fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${videoId}&key=${env.YOUTUBE_API_KEY}`).then(res => res.json()).then(data => {
   //     console.log("like----",data.items)
   //      //setlike(data.items[0].statistics.likeCount)
 

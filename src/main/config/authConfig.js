@@ -1,3 +1,5 @@
-const baseurl = 'https://REDACTED_HOST/api/';
+import env from '../../env';
+
+const baseurl = `${env.BASE_URL}/api/`;
 
 export {baseurl};

@@ -47,6 +47,7 @@ import {paymentAuthAction} from '../../state/finance/action-creator';
 import {MakePaymentAuth} from '../../state/auth/action-creator';
 import axios from 'axios'
 import Base64 from "base-64";
+import env from '../../../../env';
 
 const getValueTextInputChange = numberAsText => {
   // let numberWithoutCommas = numberAsText
@@ -150,7 +151,7 @@ export default function MakePayment({route, navigation}) {
         const params = {
               "applicationUserId": randomUserId(36,'12345abcde'),
               "institutionId": "modelo-sandbox",
-              "callback": "https://REDACTED_YAPILY_HOST/callback/",
+              "callback": `${env.YAPILY_HOST}/callback/`,
               "paymentRequest": {
                   "paymentIdempotencyId": randomStr(35, '12345abcde'),
                   "amount": {
@@ -171,11 +172,11 @@ export default function MakePayment({route, navigation}) {
               }
           }   
         try {
-        const tok = 'REDACTED_YAPILY_CREDENTIAL';
+        const tok = env.YAPILY_CREDENTIAL;
         const hash = Base64.encode(tok);
         const Basic = 'Basic ' + hash;
 
-          const res = await axios.post(`https://REDACTED_YAPILY_HOST/payment-auth-requests?raw=true`, params,
+          const res = await axios.post(`${env.YAPILY_HOST}/payment-auth-requests?raw=true`, params,
           {headers : { 'Authorization' : Basic }})
           if (res && res.data) {
              Linking.canOpenURL(res.data.data.authorisationUrl).then(
@@ -253,7 +254,7 @@ export default function MakePayment({route, navigation}) {
       const params = {
             "applicationUserId": randomUserId(36,'12345abcde'),
             "institutionId": "modelo-sandbox",
-            "callback": "https://REDACTED_YAPILY_HOST/callback/",
+            "callback": `${env.YAPILY_HOST}/callback/`,
             "paymentRequest": {
                 "paymentIdempotencyId": randomStr(35, '12345abcde'),
                 "amount": {
@@ -274,11 +275,11 @@ export default function MakePayment({route, navigation}) {
             }
         }   
       try {
-      const tok = 'REDACTED_YAPILY_CREDENTIAL';
+      const tok = env.YAPILY_CREDENTIAL;
       const hash = Base64.encode(tok);
       const Basic = 'Basic ' + hash;
 
-        const res = await axios.post(`https://REDACTED_YAPILY_HOST/payment-auth-requests?raw=true`, params,
+        const res = await axios.post(`${env.YAPILY_HOST}/payment-auth-requests?raw=true`, params,
         {headers : { 'Authorization' : Basic }})
         if (res && res.data) {
            Linking.canOpenURL(res.data.data.authorisationUrl).then(

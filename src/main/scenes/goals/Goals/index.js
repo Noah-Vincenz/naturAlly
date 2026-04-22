@@ -39,6 +39,7 @@ import {
   getAllSafeRecommendationData,
 } from '../../../database/DatabaseConfig';
 import Toast from 'react-native-toast-message';
+import env from '../../../../../env';
 
 const resetForDemo = () => {
   // for resetting for demo purpose
@@ -673,7 +674,7 @@ export function Goals({navigation}) {
             style={styles.buttonView}
             onPress={async () => {
               const url =
-                'https://naturally.finance?tripetto=3b5361e7d28eacf93ca364114a59307198d198255c54536c3aa7b50bf1b0f180';
+                `https://naturally.finance?tripetto=${env.TRIPETTO_FORM_ID}`;
               const supported = await Linking.canOpenURL(url); // To check if URL is supported or not.
               if (supported) {
                 await Linking.openURL(url); // It will open the URL on browser.
