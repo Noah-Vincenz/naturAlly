@@ -63,7 +63,8 @@ captures/
 .cxx/
 
 # Google Services (e.g. APIs or Firebase)
-# google-services.json
+google-services.json
+GoogleService-Info.plist
 
 # Freeline
 freeline.py
@@ -160,6 +161,9 @@ default.realm.management/
 # Android build artifacts
 android/app/src/main/assets/index.android.bundle
 android/app/src/main/res.zip
+
+# Test coverage
+coverage/
 
 # Environment files
 .env
