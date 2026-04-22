@@ -82,7 +82,6 @@ export function SignIn({navigation}) {
             setAsyncStorage('token', `Bearer ${result.token}`);
             setAsyncStorage('userInfo', loginData);
             
-            console.log("response----data", loginData)
             Toast.show({
               type: 'customToast',
               text1: 'Login Success',
@@ -100,7 +99,6 @@ export function SignIn({navigation}) {
               isFinanceModalVisible: false,
             };
             setAsyncStorage('User_data', setData);
-            console.log("result.user----------------",setData)
           } else {
             Toast.show({
               type: 'customToast',

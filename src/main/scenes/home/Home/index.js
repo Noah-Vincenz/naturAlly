@@ -37,13 +37,9 @@ export const HomeScreen = ({navigation}) => {
   };
 
   useEffect(() => {
-    console.log('useeffects');
     dispatch(
       getUserDetailAction({}, result => {
-        console.log('useeffecthomeresult', result.data);
         if (result && result.data) {
-          console.log('useeffecthomeresu', result.data);
-
           saveUserDetail(result.data);
         }
       }),

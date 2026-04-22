@@ -85,7 +85,6 @@ describe('Test Channel Screen', () => {
       fetchMock(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=${YOUTUBE_API_KEY}`)
         .then(res => res.json())
         .then(data => {
-          console.log("you tube", data.items);
           setMiniCardData(data.items);
         })
         .catch(error => console.error('Error:', error));

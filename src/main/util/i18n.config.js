@@ -53,7 +53,7 @@ i18n
       returnObjects: true,
     },
     (err, t) => {
-      if (err) return console.log('something went wrong loading', err);
+      if (err) return;
       t('key');
     },
   );

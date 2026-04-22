@@ -367,7 +367,6 @@ function transfer(
                 }
               } else {
                 // There was no challenge, transaction was created immediately
-                console.log('Transaction was successfully created:');
               }
             });
         },

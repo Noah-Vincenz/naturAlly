@@ -332,7 +332,7 @@ export const ColorSelection = ({navigation, route}) => {
             placeholder={t('ColorSelection.PostcodePlaceholder')}
             value={postCode}
             onChangeText={val => setPostCode(val)}
-            onFocusdata={val => console.log(val)}
+            onFocusdata={() => {}}
             activeIcon={postCodeActiveIcon}
             inActiveIcon={require('resources/img/post-code-inactive.png')}
             autoCapitalize="none"

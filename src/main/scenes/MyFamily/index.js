@@ -78,7 +78,6 @@ export default function MyFamily({navigation, route}) {
       },
     };
 
-    console.log('params for handleSubmit in MyFamily', params);
     dispatch(
       myFamilyProfileDetailsAction(params, result => {
         Toast.show({

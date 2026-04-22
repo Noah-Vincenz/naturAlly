@@ -124,22 +124,6 @@ export default function ChangePassword({ navigation }) {
     };
 
     const isValidPassword = password => {
-        console.debug('Validating password strength');
-        console.debug(`password.length > 7: ${password.length > 7}`);
-        console.debug(
-            `lowercaseLetterRegex.test(password): ${lowercaseLetterRegex.test(
-                password,
-            )}`,
-        );
-        console.debug(
-            `uppercaseLetterRegex.test(password): ${uppercaseLetterRegex.test(
-                password,
-            )}`,
-        );
-        console.debug(`digitRegex.test(password): ${digitRegex.test(password)}`);
-        console.debug(
-            `specialCharRegex.test(password): ${specialCharRegex.test(password)}`,
-        );
         return (
             password.length > 7 &&
             lowercaseLetterRegex.test(password) &&
@@ -151,7 +135,6 @@ export default function ChangePassword({ navigation }) {
 
     // useEffect(() => {
     //     getAsyncStorage("User_data").then((user) => {
-    //         console.log("user()(((((((++", user);
     //         setUserData(user);
     //         if (user && user.isBiometrySet && user.isBiometrySet === "Yes") {
     //             setFaceIdEnabled(true);

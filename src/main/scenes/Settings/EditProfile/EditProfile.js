@@ -142,22 +142,6 @@ export default function EditProfile({ navigation }) {
     };
 
     const isValidPassword = password => {
-        console.debug('Validating password strength');
-        console.debug(`password.length > 7: ${password.length > 7}`);
-        console.debug(
-            `lowercaseLetterRegex.test(password): ${lowercaseLetterRegex.test(
-                password,
-            )}`,
-        );
-        console.debug(
-            `uppercaseLetterRegex.test(password): ${uppercaseLetterRegex.test(
-                password,
-            )}`,
-        );
-        console.debug(`digitRegex.test(password): ${digitRegex.test(password)}`);
-        console.debug(
-            `specialCharRegex.test(password): ${specialCharRegex.test(password)}`,
-        );
         return (
             password.length > 7 &&
             lowercaseLetterRegex.test(password) &&
@@ -169,8 +153,6 @@ export default function EditProfile({ navigation }) {
 
     useEffect(() => {
         getAsyncStorage("User_data").then((user) => {
-            console.log("user---",user)
-            // console.log("user()(((((((++", user);
             setUserData(user);
             setFName(user.first_name)
             setLName(user.last_name)
@@ -215,11 +197,8 @@ export default function EditProfile({ navigation }) {
                 };
 
 
-                // console.log('userData', userData);
-                // console.log("setData API", setData)
                 dispatch(updateUserDetailAction(setData));
                 setAsyncStorage('User_data', NewUserData).then(data => {
-                    // console.log("updated API-------", data, setData)
 
                     setTimeout(() => {
                         navigation.navigate('SettingScreen');

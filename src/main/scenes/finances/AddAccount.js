@@ -47,8 +47,6 @@ export default function AddAccount({navigation}) {
   const [bankData, setBankData] = useState();
 
   const loginUserData = useSelector(state => state.authReducer.loginUserData);
-  console.debug("user data inside add account", loginUserData);
-
   useEffect(() => {
     dispatch(
       getInstitutionsData(result => {
@@ -100,7 +98,6 @@ export default function AddAccount({navigation}) {
 
     dispatch(
       createAccountAuthRequest(params, result => {
-        console.log("paramssss",params)
         if (
           result.data &&
           result.data.data &&

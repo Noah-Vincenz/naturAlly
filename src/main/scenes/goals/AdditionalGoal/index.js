@@ -135,7 +135,6 @@ export const AdditionalGoal = ({navigation, route}) => {
             goalMonthlySavingsRate: monthlySavingsRate,
             loginEmail: userData && userData.email ? userData.email : '',
           };
-          console.debug('new additional goal.goalAmount', goalAmount);
           // append to current additional goals list or create new single item list if empty
           var currentAdditionalGoals;
           if (!displayGoalValue) {
@@ -166,7 +165,6 @@ export const AdditionalGoal = ({navigation, route}) => {
           ) // need to use JSON.stringify because AsyncStorage only accepts strings
             .then(_ => {
               return calculateGoalSuggestions(t).then(_ => {
-                console.log('Completed goals calculation, navigating to Goals');
                 // Alert.alert('Goal created successfully.', ' ')
                 navigation.navigate(t('Goals.Screens.Goals'));
               });
@@ -199,7 +197,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             borderColorProp={theme.RED_MARS}
             value={goalName}
             onChangeText={val => setGoalName(val)}
-            onFocusdata={val => console.log(val)}
+            onFocusdata={() => {}}
             autoCapitalize="none"
             labelText={t('Goals.AdditionalGoal.goalNamePlaceholder')}
           />
@@ -212,7 +210,7 @@ export const AdditionalGoal = ({navigation, route}) => {
             borderColorProp={theme.RED_MARS}
             value={description}
             onChangeText={val => setDescription(val)}
-            onFocusdata={val => console.log(val)}
+            onFocusdata={() => {}}
             autoCapitalize="none"
             labelText={t('Goals.AdditionalGoal.descriptionPlaceholder')}
           />
@@ -351,7 +349,7 @@ export const AdditionalGoal = ({navigation, route}) => {
                 setMonthlySavingsRate(Number(monthlySavingsRt).toFixed(2));
               }
             }}
-            onFocusdata={val => console.log(val)}
+            onFocusdata={() => {}}
             autoCapitalize="none"
             keyboardType={'numeric'}
           />
@@ -370,7 +368,7 @@ export const AdditionalGoal = ({navigation, route}) => {
                   )
                 : ''
             }
-            onFocusdata={val => console.log(val)}
+            onFocusdata={() => {}}
             autoCapitalize="none"
             keyboardType={'numeric'}
           />

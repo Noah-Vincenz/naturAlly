@@ -84,7 +84,6 @@ export function ExistingPropertyContracts({navigation, route}) {
         style={styles.buttonView}
         onPress={() => {
           if (moveIntoNaturAlly === true) {
-            console.debug('Moving existing property savings into naturAlly');
             const propertyRecommendationData =
               getAllPropertyRecommendationData();
             if (
@@ -118,9 +117,6 @@ export function ExistingPropertyContracts({navigation, route}) {
             executeNavigation(true);
           } else {
             // update goals calculation with existing property assets set to 0
-            console.debug(
-              'NOT moving existing property savings into naturAlly - recalculating goals with existing property assets set to 0',
-            );
             return reCalculateGoalSuggestions(t, 0, null).then(_ => {
               executeNavigation(false);
             });

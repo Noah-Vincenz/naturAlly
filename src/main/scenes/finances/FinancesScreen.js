@@ -59,11 +59,9 @@ export default function FinancesScreen({navigation}) {
           getUserDetailAction({}, userDataFromDb => {
               if (userDataFromDb && userDataFromDb.data) {
                   if (userDataFromDb.data.mercurySection === null || userDataFromDb.data.mercurySection.yapilyApplicationUserUuid === null) {
-                      console.debug('yapily application user uuid not detected, probably because no yapily user exists; returning empty array');
                       setConsentsData([]);
                       setLoading(false);
                   } else {
-                      console.debug('yapily application user uuid detected, because yapily user exists already; retrieving user consents from yapily API');
                       dispatch(
                           getConsentsData((result, error) => {
                               if (result && result.data && result.data.data) {
@@ -214,9 +212,6 @@ export default function FinancesScreen({navigation}) {
       loginUserData.mercurySection === null ||
       loginUserData.mercurySection.yapilyApplicationUserUuid === null
     ) {
-      console.debug(
-        'yapilyApplicationUserUuid not detected; creating new yapily user',
-      );
       dispatch(
         createUserData({}, result => {
           if (result.data) {
@@ -225,9 +220,6 @@ export default function FinancesScreen({navigation}) {
         }),
       );
     } else {
-      console.debug(
-        'yapilyApplicationUserUuid detected, so yapily user already exists; not creating new yapily user',
-      );
       navigation.navigate('Add Account');
     }
   };

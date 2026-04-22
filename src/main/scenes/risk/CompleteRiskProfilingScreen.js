@@ -655,7 +655,7 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
               <Row
                 data={tableHead}
                 flexArr={[1, 1.2, 1.2, 1.2]}
-                onPress={() => console.log('Clickable')}
+                onPress={() => {}}
                 style={styles.tableHead}
                 textStyle={styles.tableHeadText}
               />
@@ -770,11 +770,6 @@ export function CompleteRiskProfilingScreen({route, navigation}) {
                         venusSection: userVenusSection,
                       },
                       apiResponseStatus => {
-                        if (apiResponseStatus && apiResponseStatus === 204) {
-                          console.debug('Successfully updated user data from CompleteRiskProfilingScreen');
-                        } else {
-                          console.debug('Failed to update user data from CompleteRiskProfilingScreen');
-                        }
                         navigation.navigate('RiskScreen', {
                           isSuccessModalVisible: false, // we are not re-calculating the risk profile score
                         });

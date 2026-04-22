@@ -201,7 +201,7 @@ export function SrriStatus({navigation, route}) {
   useEffect(() => {
     getAsyncStorage('currentSrriStatus').then(currentSrriStatusFromStorage => {
       if (currentSrriStatusFromStorage != null) {
-        console.debug('setting sections to be', currentSrriStatusFromStorage); // TODO: i believe the issue is here where we store the data in English
+        // TODO: i believe the issue is here where we store the data in English
         // // only override content and overallValue, not index, explanation, title, subtitle
         // for (
         //   let index = 1;
@@ -211,7 +211,6 @@ export function SrriStatus({navigation, route}) {
         //   currentSrriStatusFromStorage[index].content = sections[index].content;
         //   currentSrriStatusFromStorage[index].overallValue = sections[index].overallValue;
         // }
-        console.debug('now setting sections to be', currentSrriStatusFromStorage);
         setSections(currentSrriStatusFromStorage);
         getAsyncStorage('currentIncome').then(currentIncomeFromStorage => {
           if (currentIncomeFromStorage != null) {
@@ -389,10 +388,6 @@ export function SrriStatus({navigation, route}) {
                         onFocus={() => setIsFocus(true)}
                         onBlur={() => setIsFocus(false)}
                         onChange={dropDownItem => {
-                          console.debug(
-                            'onChange triggered for DropDown item',
-                            dropDownItem,
-                          );
                           // setValue(dropDownItem.value);
                           setIsFocus(false);
                           // 1. Make a shallow copy of the sections
@@ -535,10 +530,6 @@ export function SrriStatus({navigation, route}) {
                               onChangeText={newPaymentAmount => {
                                 let newPaymentAmountWithoutCommas =
                                   newPaymentAmount.split(',').join('');
-                                console.debug(
-                                  'new payment amount',
-                                  newPaymentAmountWithoutCommas,
-                                );
                                 // 1. Make a shallow copy of the sections
                                 let sectionsCopy = [...sections];
                                 // 2. Make a shallow copy of the item you want to mutate
@@ -788,18 +779,6 @@ export function SrriStatus({navigation, route}) {
         testID="@Button"
         style={styles.continueButton}
         onPress={() => {
-          console.debug('navigating to StatusContinuedAssets --- 1');
-          console.debug(sections);
-          console.debug(
-            sections.filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0],
-          );
-          console.debug(
-            sections
-              .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
-              .content.filter(
-                it => it.label === t('Goals.Status.pensionSavings'),
-              ),
-          );
           navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
             nextScreen: nextScreen,
             netIncome: goalNetIncome,
@@ -831,8 +810,6 @@ export function SrriStatus({navigation, route}) {
           <TouchableOpacity
             style={styles.continueButton}
             onPress={() => {
-              console.debug('navigating to StatusContinuedAssets --- 2');
-              console.debug(sections);
               navigation.navigate(t('Goals.Screens.StatusContinuedAssets'), {
                 nextScreen: nextScreen,
                 netIncome: goalNetIncome,

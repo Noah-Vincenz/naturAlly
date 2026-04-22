@@ -131,7 +131,6 @@ export function ImpactScreen({route, navigation}) {
               setChartData(tempChartData);
             }
           } else {
-            console.debug('Failed to retrieve user sustainability score data');
             setEsgProfileScore('-');
           }
         }),

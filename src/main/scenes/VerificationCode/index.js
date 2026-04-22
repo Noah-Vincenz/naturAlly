@@ -31,16 +31,13 @@ export function VerificationCode({navigation, route}) {
   const dispatch = useDispatch();
 
   const handleSubmit = handleCode => {
-    console.debug('handling OTP code');
     const otpData = {
       email: route.params.toEmail,
       otpCode: Number(handleCode),
     };
-    console.debug('handleSubmit otp data', otpData);
     dispatch(
       verifyOTP(otpData, result => {
         if (result && result.token) {
-          console.debug('verifyOTP succeeded', result.token);
           Toast.show({
             type: 'customToast',
             text1: 'Otp verified successfully',
@@ -49,7 +46,6 @@ export function VerificationCode({navigation, route}) {
           // navigation.navigate('Color Selection');
           bootstrapAsync();
         } else {
-          console.debug('verifyOTP failed', result);
           setCode(''); // remove entered code
           Toast.show({
             type: 'customToast',
@@ -84,7 +80,6 @@ export function VerificationCode({navigation, route}) {
 
   const bootstrapAsync = async () => {
     if (forgotPass) {
-      console.debug('navigating to "New Password" screen');
       navigation.navigate('New Password', {
         toEmail: route.params.toEmail,
       });

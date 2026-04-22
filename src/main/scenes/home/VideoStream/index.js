@@ -21,9 +21,6 @@ import {
 /// passing props to VideoComponentAndroid because directly it is not getting navigation
 export const VideoStream = ({ route, navigation }) => {
   const { videoId, item, data } = route.params;
-  console.log("kwugedugdkwugdwbkjed",route.params)
-
-
   const [like, setlike] = useState('')
   const [dislike, setdislike] = useState('')
   const [view, setView] = useState('')
@@ -82,7 +79,6 @@ export const VideoStream = ({ route, navigation }) => {
   // }
 
 
-  console.log("data.id.videoID", videoId)
   const theme = useSelector(state => state.ThemeReducer.theme);
   const { t } = useTranslation();
   const styles = getStyles(theme);
@@ -114,7 +110,6 @@ export const VideoStream = ({ route, navigation }) => {
 
   const fetchData = () => {
     fetch(`https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=REDACTED_API_KEY`).then(res => res.json()).then(data => {
-      console.log("you tube", data.items)
       setMiniCardData(data.items)
 
     })
@@ -153,10 +148,6 @@ export const VideoStream = ({ route, navigation }) => {
         setLikeCount(likeCount)
         setDislikeCount(dislikeCount)
         setView(viewCount)
-        console.log("like++++",likeCount);
-       
-
-       
       } catch (error) {
         console.error(error);
       }
@@ -370,7 +361,6 @@ export const VideoStream = ({ route, navigation }) => {
                    dislikeCount= {dislikeCount}
                 item={item}
                 onPress={() => {
-                  console.log("vidioID()()()()()", item.id.videoId)
                   navigation.navigate('Video', {
                     videoId: item.id.videoId,
                     item: item,

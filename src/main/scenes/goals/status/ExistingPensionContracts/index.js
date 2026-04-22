@@ -75,7 +75,6 @@ export function ExistingPensionContracts({navigation, route}) {
         style={styles.buttonView}
         onPress={() => {
           if (moveIntoNaturAlly === true) {
-            console.debug('Moving existing pension savings into naturAlly');
             const pensionRecommendationData = getAllPensionRecommendationData();
             if (
               pensionRecommendationData &&
@@ -108,14 +107,6 @@ export function ExistingPensionContracts({navigation, route}) {
             executeNavigation();
           } else {
             // update goals calculation with existing pension assets set to 0
-            console.debug(
-              'NOT moving existing pension savings into naturAlly - recalculating goals with existing pension assets set to 0',
-            );
-            if (!propertyAssetsAreBeingMoved) {
-              console.debug(
-                'property assets are also not being moved into naturAlly - recalculating goals with existing pension assets set to 0 and existing property assets set to 0',
-              );
-            }
             return reCalculateGoalSuggestions(
               t,
               propertyAssetsAreBeingMoved ? null : 0,

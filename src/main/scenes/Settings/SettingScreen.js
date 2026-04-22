@@ -100,7 +100,6 @@ export default function SettingScreen({navigation}) {
   const onChangeFaceId = async val => {
     toggleFaceIdSwitch(val);
     getAsyncStorage('User_data').then(userTokenFromStorage => {
-      console.log('onChangeFaceId');
       if (userTokenFromStorage != null) {
         const setData = {
           ...userTokenFromStorage,
@@ -120,7 +119,7 @@ export default function SettingScreen({navigation}) {
         setSelectedLanguage(language);
         setAsyncStorage('Languages', language);
       })
-      .catch(err => console.log(err));
+      .catch(() => {});
   };
 
   const onChangeNotification = val => {
@@ -160,9 +159,6 @@ export default function SettingScreen({navigation}) {
           signOut();
         },
         result => {
-          if (result) {
-            // console.log("Setting Scree", result);
-          }
         },
       ),
     );
@@ -175,7 +171,7 @@ export default function SettingScreen({navigation}) {
       [
         {
           text: 'Cancel',
-          onPress: () => console.log('Cancel Pressed'),
+          onPress: () => {},
           style: 'cancel',
         },
         {

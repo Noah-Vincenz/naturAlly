@@ -47,7 +47,6 @@ export function NewPasswordScreen({navigation, route}) {
       });
       return false;
     } else {
-      console.debug('sending reset pw request for user', route.params.toEmail);
       const params = {
         email: route.params.toEmail,
         password: password,
@@ -55,7 +54,6 @@ export function NewPasswordScreen({navigation, route}) {
       dispatch(
         resetPassword(params, result => {
           if (result && result.statusCode && result.statusCode === 200) {
-            console.debug('resetPassword succeeded', result.data);
             Toast.show({
               type: 'customToast',
               text1: 'Password updated successfully',
@@ -64,7 +62,6 @@ export function NewPasswordScreen({navigation, route}) {
               navigation.navigate('Sign In');
             }, 200);
           } else {
-            console.debug('resetPassword failed', result);
             Toast.show({
               type: 'customToast',
               text1: result.message

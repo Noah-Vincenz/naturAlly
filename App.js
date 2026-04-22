@@ -71,7 +71,6 @@ export default App = ({navigation}) => {
           cancelButtonText: '',
         })
         .then(success => {
-          console.log('success++++', success);
           if (success.success === true) {
             getAsyncStorage('userInfo').then(loginData => {
               dispatch(
@@ -79,7 +78,6 @@ export default App = ({navigation}) => {
                   if (result && result.token) {
                     dispatch(signInUser(result.token));
                     setAsyncStorage('token', `Bearer ${result.token}`);
-                    console.log('response+++data', loginData, result);
                     Toast.show({
                       type: 'customToast',
                       text1: 'Login Success',
@@ -98,8 +96,7 @@ export default App = ({navigation}) => {
             BackHandler.exitApp();
           }
         })
-        .catch(error => {
-          console.log('error-=-=-=', error);
+        .catch(() => {
         });
       dispatch(getBiometrictype(BiometryTypes.Biometrics));
     }
@@ -132,10 +129,8 @@ export default App = ({navigation}) => {
               fallbackPromptMessage: 'OOPS! Wrong Password',
             })
             .then(success => {
-              console.log('success________', success);
               if (success.success === true) {
                 getAsyncStorage('userInfo').then(userInfo => {
-                  console.log('userINFO', userInfo);
                   const loginData = userInfo;
 
                   dispatch(
@@ -143,7 +138,6 @@ export default App = ({navigation}) => {
                       if (result && result.token) {
                         dispatch(signInUser(result.token));
                         setAsyncStorage('token', `Bearer ${result.token}`);
-                        console.log('response+++data', loginData, result);
                         Toast.show({
                           type: 'customToast',
                           text1: 'Login Success',
@@ -164,7 +158,6 @@ export default App = ({navigation}) => {
               }
             })
             .catch(error => {
-              console.log('error during biometry check______', error);
               setModalVisible(true);
             });
 
@@ -282,11 +275,9 @@ export default App = ({navigation}) => {
           if (userTokenFromStorage != null) {
             userTokenFromStorage.loggedIn = false;
             setAsyncStorage('User_data', userTokenFromStorage).then(r => {
-              console.debug('User_data is not null; dispatching signOutUser()');
               dispatch(signOutUser());
             });
           } else {
-            console.debug('User_data is null; dispatching signOutUser()');
             dispatch(signOutUser());
           }
         });
@@ -296,7 +287,6 @@ export default App = ({navigation}) => {
           await setAsyncStorage('User_data', 'googleAccessToken');
           dispatch(signInUser('googleAccessToken'));
         } catch (error) {
-          console.log(error);
         }
       },
     }),

@@ -63,26 +63,22 @@ export const Splash = ({navigation}) => {
               }
             });
         } else {
-          console.log('Keys do not exist or were deleted');
         }
       });
     } else {
-      console.log('Biometrics not supported', biometryType);
     }
   };
 
   const iosBiometric = userTokenFromStorage => {
     TouchID.isSupported(optionalConfigObject)
       .then(biometryType => {
-        console.log('biometryType', biometryType);
         if (biometryType === 'FaceID' || biometryType === 'TouchID') {
           touchIdFunc(userTokenFromStorage);
         } else {
           touchIdFunc(userTokenFromStorage);
         }
       })
-      .catch(error => {
-        console.log('iosBiometric error', error);
+      .catch(() => {
       });
   };
 
@@ -93,8 +89,7 @@ export const Splash = ({navigation}) => {
           navigationFunc(userTokenFromStorage);
         }
       })
-      .catch(err => {
-        console.log('touchIdFunc error', err);
+      .catch(() => {
       });
   };
 

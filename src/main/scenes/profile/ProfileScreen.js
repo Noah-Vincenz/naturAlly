@@ -71,10 +71,6 @@ export function ProfileScreen({navigation}) {
       dispatch(
         getUserDetailAction({}, userDataFromDb => {
           if (userDataFromDb && userDataFromDb.data) {
-            console.debug(
-              'Successfully got user data from DB',
-              userDataFromDb.data,
-            );
             setUserData(userDataFromDb.data);
             setDateOfBirth(
               moment(userDataFromDb.data.dateOfBirth).format('YYYY-MM-DD'),
@@ -94,7 +90,7 @@ export function ProfileScreen({navigation}) {
               }`,
             );
           } else {
-            console.debug('Failed to get user data from DB');
+            // failed to get user data from DB
           }
         }),
       );
@@ -333,9 +329,7 @@ export function ProfileScreen({navigation}) {
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.investmentButtonViewStyle}
-                onPress={() =>
-                  console.log('On Press Your Sustainability Investments')
-                }>
+                onPress={() => {}}>
                 <Text style={styles.investmentButtonTextStyle}>
                   {t('Profile.yourSustainabilityInvestmentsText')}
                 </Text>

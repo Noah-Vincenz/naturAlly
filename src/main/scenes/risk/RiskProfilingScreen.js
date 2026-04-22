@@ -338,7 +338,6 @@ export function RiskProfilingScreen({route, navigation}) {
                 <TouchableOpacity
                   onPress={() => {
                     const answersToBeSavedFromRealm = getAllRiskProfileAnswer();
-                    console.log('updating DB with', answersToBeSavedFromRealm);
                     userVenusSection.riskProfileAssessment =
                       answersToBeSavedFromRealm;
                     userVenusSection.riskProfileScore = getRiskProfileScore();
@@ -350,9 +349,6 @@ export function RiskProfilingScreen({route, navigation}) {
                         },
                         apiResponseStatus => {
                           if (apiResponseStatus && apiResponseStatus === 204) {
-                            console.debug('Successfully updated user data from RiskProfilingScreen');
-                          } else {
-                            console.debug('Failed to update user data from RiskProfilingScreen');
                           }
                           navigation.navigate('RiskScreen', {
                             isSuccessModalVisible: true,
@@ -533,7 +529,7 @@ export function RiskProfilingScreen({route, navigation}) {
               <Row
                 data={tableHead}
                 flexArr={[0.8, 1.2, 1.2, 1.2]}
-                onPress={() => console.log('Clickable')}
+                onPress={() => {}}
                 style={styles.tableHead}
                 textStyle={styles.tableHeadText}
               />

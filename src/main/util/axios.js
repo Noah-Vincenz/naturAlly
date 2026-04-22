@@ -110,7 +110,6 @@ class restapi {
     if (options.silentLoading) {
       store.dispatch(silentLoading());
     }
-    console.debug(`sending ${method} request to ${url}`);
     this.request({
       method,
       url,
@@ -118,13 +117,11 @@ class restapi {
       params,
     })
       .then(response => {
-        console.debug('received response data');
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
         }
         if (options.success) {
           try {
-            console.debug('options.success callback exists');
             const {data, status} = response;
             options.success(data, status);
           } catch (error) {
@@ -136,7 +133,6 @@ class restapi {
         }
       })
       .catch(async error => {
-        console.debug('Error response retrieved from API');
         const message = this.returnMessage(error?.response);
         if (options.showLoading || options.silentLoading) {
           store.dispatch(stopLoading());
@@ -147,7 +143,6 @@ class restapi {
           (error.response.status === 401 || error.response.status === 400)
         ) {
           const { data, status } = error.response;
-          console.debug(data.message);
           options.error(data, status);
         } else if (error && error.response && error.response.status === 404) {
           const { data, status } = error.response;

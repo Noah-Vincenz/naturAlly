@@ -57,7 +57,6 @@ export function HomeWelcome({navigation}) {
     };
     dispatch(
       naturallyPointsAction(params, result => {
-        console.log('result--++--->', result);
       }),
     );
   };

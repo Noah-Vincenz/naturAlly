@@ -286,32 +286,26 @@ export function Goals({navigation}) {
         getAsyncStorage('additionalGoals').then(additionalGoalsFromStorage => {
           getAsyncStorage('User_data').then(userData => {
             // TODO: issue is that we receive goals even from other user (see loginEmail), so sum is using all, but view is only using the ones with correct loginEmail
-            console.debug('User_data', userData);
-            console.debug('additionalGoals---', additionalGoalsFromStorage);
             setUserData(userData);
             let additionalGoalsParsed = JSON.parse(additionalGoalsFromStorage);
             let tempData = []; // Make a new array
             if (additionalGoalsParsed != null) {
               tempData = [...additionalGoalsParsed];
             } // Copy elements if array is not null
-            console.debug('new additionalGoals---', tempData);
             setAdditionalGoals(tempData);
             const safe = getAllSafeRecommendationData();
             if (safe && safe.length > 0) {
               const safeRecommendationsFromStorage = safe[0];
-              console.debug(safeRecommendationsFromStorage);
               setSafeRecommendations(safeRecommendationsFromStorage);
             }
             const property = getAllPropertyRecommendationData();
             if (property && property.length > 0) {
               const propertyRecommendationsFromStorage = property[0];
-              console.debug(propertyRecommendationsFromStorage);
               setPropertyRecommendations(propertyRecommendationsFromStorage);
             }
             const pension = getAllPensionRecommendationData();
             if (pension && pension.length > 0) {
               const pensionRecommendationsFromStorage = pension[0];
-              console.debug(pensionRecommendationsFromStorage);
               setPensionRecommendations(pensionRecommendationsFromStorage);
             }
             dispatch({

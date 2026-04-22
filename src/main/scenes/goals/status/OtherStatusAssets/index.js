@@ -451,25 +451,11 @@ export function OtherStatusAssets({navigation, route}) {
           testID="@Button2"
           style={styles.continueButton}
           onPress={() => {
-            console.log("Pressing NEXT on 'continued status assets' screen");
             setAsyncStorage('currentIncome', netIncome).then(_ => {
               setAsyncStorage('currentSrriStatus', srriData).then(_ => {
                 setAsyncStorage('currentOtherStatusAssets', sections).then(
                   _ => {
                     return calculateGoalSuggestions(t).then(_ => {
-                      console.debug(srriData);
-                      console.debug(
-                        srriData.filter(
-                          it => it.type === srriEnum.ASSETS_SRRI_3,
-                        )[0],
-                      );
-                      console.debug(
-                        srriData
-                          .filter(it => it.type === srriEnum.ASSETS_SRRI_3)[0]
-                          .content.filter(
-                            it => it.label === t('Goals.Status.pensionSavings'),
-                          ),
-                      );
                       // check whether pension savings / property savings != null and if so display intermediate screen, further passing down nextScreen
                       var pensionSavingsSum = 0;
                       srriData
@@ -493,14 +479,7 @@ export function OtherStatusAssets({navigation, route}) {
                             (propertySavingsSum =
                               propertySavingsSum + it.value),
                         );
-                      console.debug(
-                        'checking if pensionSavingsSum or propertySavingsSum are non-zero',
-                        pensionSavingsSum,
-                        propertySavingsSum,
-                      );
                       if (pensionSavingsSum !== 0 || propertySavingsSum !== 0) {
-                        console.debug('pensionSavingsSum', pensionSavingsSum);
-                        console.debug('propertySavingsSum', propertySavingsSum);
                         if (
                           pensionSavingsSum !== 0 &&
                           propertySavingsSum !== 0

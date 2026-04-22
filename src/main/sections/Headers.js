@@ -34,7 +34,7 @@ export const LeftHeaderIcon = (props) => {
   return (
     <TouchableOpacity
       style={styles.button}
-      onPress={() => props.showDrawer ? props.navigation.openDrawer():console.log("hello")}
+      onPress={() => props.showDrawer ? props.navigation.openDrawer() : null}
     >
       {theme.mode === "Dark" ? (
         <Image

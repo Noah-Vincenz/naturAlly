@@ -97,8 +97,7 @@ export function FaceIdTouchId({navigation}) {
           navigationFunc();
         }
       })
-      .catch(err => {
-        console.log('touchIdFunc error', err);
+      .catch(() => {
       });
   };
 
@@ -134,11 +133,9 @@ export function FaceIdTouchId({navigation}) {
               }
             });
         } else {
-          console.log('Keys do not exist or were deleted');
         }
       });
     } else {
-      console.log('Biometrics not supported', biometryType);
     }
   };
   const iosBiometric = () => {
@@ -152,8 +149,7 @@ export function FaceIdTouchId({navigation}) {
             touchIdFunc();
           }
         })
-        .catch(error => {
-          console.log('iosBiometric error', error);
+        .catch(() => {
         });
     } else {
       setIsBiometrySet(false);

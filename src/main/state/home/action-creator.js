@@ -18,8 +18,6 @@ import {getUserDetailAction} from '../user/action-creator';
 import Toast from 'react-native-toast-message';
 
 export const updateUserDetailAction = (params, callback) => {
-  console.log(params, 'paramsparams');
-
   return dispatch => {
     updateUserRegistrationDetails(params, {
       success: async result => {
@@ -37,7 +35,6 @@ export const updateUserDetailAction = (params, callback) => {
         dispatch({type: UPDATE_USER_DETAIL_SUCCESS, payload: result});
       },
       error: error => {
-        console.log(error, 'updateUserDetailActionerr');
         Toast.show({
           type: 'customToast',
           text1: error.message,
@@ -64,7 +61,6 @@ export const deleteUserAction = (params, callback) => {
         dispatch({type: DELETE_USER_SUCESS, payload: result});
       },
       error: error => {
-        console.log('Action Creator error', error);
         dispatch({
           type: DELETE_USER_FAILURE,
           payload: error.message

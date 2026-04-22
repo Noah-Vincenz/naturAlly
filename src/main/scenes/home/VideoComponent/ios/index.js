@@ -23,7 +23,6 @@ export const VideoComponentIOS = ({navigation}) => {
     //such as show a loading icon
   }
   function videoError(error) {
-    console.log('qwertyu', error);
   }
   const parentBtn = () => {
     setDisableFocus1(!disableFocus1);

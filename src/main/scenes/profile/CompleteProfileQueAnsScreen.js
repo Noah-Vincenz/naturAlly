@@ -674,11 +674,6 @@ export function CompleteProfileQueAnsScreen({route, navigation}) {
                       completeProfileAssessment: answersToBeSavedFromRealm,
                     },
                     apiResponseStatus => {
-                      if (apiResponseStatus && apiResponseStatus === 204) {
-                        console.debug('Successfully updated user data from CompleteProfileQueAnsScreen');
-                      } else {
-                        console.debug('Failed to update user data from CompleteProfileQueAnsScreen');
-                      }
                       navigation.goBack();
                     },
                   ),

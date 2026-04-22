@@ -87,8 +87,6 @@ export default function MakePayment({route, navigation}) {
   const loginUserData = useSelector(state => state.authReducer.loginUserData);
 
   useEffect(() => {
-    console.log('@hello+++', fromAccountData)
-    console.log('@hello)))', fromAccount)
   })
 
   // if (Object.keys(xyz).length === 0) {
@@ -173,25 +171,19 @@ export default function MakePayment({route, navigation}) {
               }
           }   
         try {
-          console.log("params", params)
-       
         const tok = 'REDACTED_YAPILY_CREDENTIAL';
         const hash = Base64.encode(tok);
         const Basic = 'Basic ' + hash;
-      
-          const res = await axios.post(`https://REDACTED_YAPILY_HOST/payment-auth-requests?raw=true`, params, 
+
+          const res = await axios.post(`https://REDACTED_YAPILY_HOST/payment-auth-requests?raw=true`, params,
           {headers : { 'Authorization' : Basic }})
-          console.log("resrpdata-",res.data)
           if (res && res.data) {
-            // setIsModalVisible(true);  
              Linking.canOpenURL(res.data.data.authorisationUrl).then(
               supported => {
-                console.log("supported", supported)
                 if (supported) {
-                  console.log("auth URL")
                   Linking.openURL(res.data.data.authorisationUrl);
                   setIsModalVisible(true);
-               
+
                 } else {
                   Toast.show({
                     type: 'customToast',
@@ -200,23 +192,23 @@ export default function MakePayment({route, navigation}) {
                 }
               },
             );
-          } 
+          }
           else {
             Toast.show({
               type: 'customToast',
               text1: result ? result.message : 'something went wrong finance',
             });
           }
-  
-  
+
+
         } catch (e) {
           alert(e)
-         
-  
+
+
         }
       }
-      
-    } 
+
+    }
     
     // else if (!frequency) {
     //   Toast.show({
@@ -282,25 +274,19 @@ export default function MakePayment({route, navigation}) {
             }
         }   
       try {
-        console.log("params", params)
-     
       const tok = 'REDACTED_YAPILY_CREDENTIAL';
       const hash = Base64.encode(tok);
       const Basic = 'Basic ' + hash;
-    
-        const res = await axios.post(`https://REDACTED_YAPILY_HOST/payment-auth-requests?raw=true`, params, 
+
+        const res = await axios.post(`https://REDACTED_YAPILY_HOST/payment-auth-requests?raw=true`, params,
         {headers : { 'Authorization' : Basic }})
-        console.log("resrpdata-",res.data)
         if (res && res.data) {
-          // setIsModalVisible(true);  
            Linking.canOpenURL(res.data.data.authorisationUrl).then(
             supported => {
-              console.log("supported", supported)
               if (supported) {
-                console.log("auth URL")
                 Linking.openURL(res.data.data.authorisationUrl);
                 setIsModalVisible(true);
-             
+
               } else {
                 Toast.show({
                   type: 'customToast',
@@ -309,7 +295,7 @@ export default function MakePayment({route, navigation}) {
               }
             },
           );
-        } 
+        }
         else {
           Toast.show({
             type: 'customToast',

@@ -58,48 +58,33 @@ export function RiskScreen({route, navigation}) {
       dispatch(
         getUserDetailAction({}, userDataFromDb => {
           if (userDataFromDb && userDataFromDb.data) {
-            console.debug(
-              'Successfully got user data from DB:',
-              userDataFromDb.data,
-            );
             setUserVenusSectionFromStorage(userDataFromDb.data.venusSection);
             let riskProfileScoreFromStorage =
               userDataFromDb.data.venusSection.riskProfileScore;
             if (riskProfileScoreFromStorage === 1) {
-              console.log('isConservative');
-              // setInvestorProfile(1);
               setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n1'));
               setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t1'));
               setSrriProfile(1);
             } else if (riskProfileScoreFromStorage === 2) {
-              console.log('isModeratelyConservative');
               setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n2'));
               setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t2'));
               setSrriProfile(2);
             } else if (riskProfileScoreFromStorage === 3) {
-              console.log('isModerate');
               setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n3'));
               setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t3'));
               setSrriProfile(3);
             } else if (riskProfileScoreFromStorage === 4) {
-              console.log('isModeratelyAggressive');
               setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n4'));
               setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t4'));
               setSrriProfile(4);
             } else if (riskProfileScoreFromStorage === 5) {
-              console.log('isAggressive');
               setRiskProfileName(t('Profile.Risk.RiskOut.ProfileTypes.n5'));
               setRiskProfilText(t('Profile.Risk.RiskOut.ProfileTypes.t5'));
               setSrriProfile(5);
             } else {
-              // no risk profile calculated yet
-              console.warn(
-                'could not retrieve riskProfileScore from DB; setting to -',
-              );
               setSrriProfile('-');
             }
           } else {
-            console.debug('Failed to retrieve user risk score data');
             setSrriProfile('-');
           }
         }),
