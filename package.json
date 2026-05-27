@@ -37,7 +37,7 @@
     "deprecated-react-native-prop-types": "^2.3.0",
     "i18next": "latest",
     "moment": "^2.29.4",
-    "patch-package": "^6.4.7",
+    "patch-package": "^8.0.1",
     "react": "18.1.0",
     "react-dom": "latest",
     "react-i18next": "latest",
